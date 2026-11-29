@@ -98,18 +98,16 @@
     </div>
   </section>
 
-  <section class="panel doc-section">
-    <p class="eyebrow">Supply schedule</p>
-    <h2>Subsidy by era</h2>
-    <div class="era-bars" role="img" aria-label="Block subsidy per era: 50, 25, 12.5, 6.25, 3.125, then 1.5625 bitcoin">
-      <div class="era-row"><span class="era-label num">2009 · 50</span><span class="era-track"><span class="era-fill" style="width:100%"></span></span></div>
-      <div class="era-row"><span class="era-label num">2012 · 25</span><span class="era-track"><span class="era-fill" style="width:50%"></span></span></div>
-      <div class="era-row"><span class="era-label num">2016 · 12.5</span><span class="era-track"><span class="era-fill" style="width:25%"></span></span></div>
-      <div class="era-row"><span class="era-label num">2020 · 6.25</span><span class="era-track"><span class="era-fill" style="width:12.5%"></span></span></div>
-      <div class="era-row"><span class="era-label num">2024 · 3.125</span><span class="era-track"><span class="era-fill" style="width:6.25%"></span></span></div>
-      <div class="era-row"><span class="era-label num">2028 · 1.5625</span><span class="era-track"><span class="era-fill is-next" style="width:4%"></span></span></div>
+  <section class="panel" aria-labelledby="supplyChartTitle">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Supply schedule</p>
+        <h2 id="supplyChartTitle">Issuance toward the 21M cap</h2>
+        <p class="panel-sub">Computed from the protocol schedule itself: 210,000-block eras from the 2009 genesis block, the subsidy halving each era. Switch between cumulative supply and the per-block subsidy steps.</p>
+      </div>
     </div>
-    <p class="note">Bar width is proportional to the subsidy. Each era issues half the bitcoin of the era before it: 10.5M, 5.25M, 2.625M, 1.3125M, 656,250, then 328,125 BTC.</p>
+    <div id="supplyChart"><div class="panel-loading"><span class="spinner"></span> Computing schedule…</div></div>
+    <p class="note">Each era issues half the bitcoin of the era before it: 10.5M, 5.25M, 2.625M, 1.3125M, 656,250, then 328,125 BTC. The subsidy reaches zero around 2140, after 33 halvings.</p>
   </section>
 
 </main>

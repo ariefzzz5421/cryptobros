@@ -1,8 +1,10 @@
-/* Data-integrity tests for the neobank research set.
+/* Data-integrity tests for the stablecoin payments set (Paymentscan).
 
-   The distinctions these guard: a registered-account count is not an active
-   customer count, revenue is not volume, and a figure nobody published is null
-   rather than zero. */
+   The distinctions these guard: an October 2026 figure is a published
+   Paymentscan number or it is null — never estimated; a September 2026
+   trend point is derived from the published month-on-month change and is
+   flagged as such; card spend, ramp volume, commerce and agentic counts
+   are four different measurements and are never substituted. */
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,126 +15,120 @@ const research = JSON.parse(readFileSync(
   fileURLToPath(new URL('../assets/data/neobanks.json', import.meta.url)),
   'utf8',
 ));
-const { neobanks, methodology } = research;
+const { totals, cardPrograms, rampProviders, chains, monthly, methodology } = research;
 
-test('the set holds exactly twenty neobanks with unique ids and ranks', () => {
-  assert.equal(neobanks.length, 20);
-  const ids = neobanks.map((bank) => bank.id);
+test('the totals carry the published October 2026 figures for all four categories', () => {
+  assert.equal(research.asOf, 'October 2026');
+  assert.equal(totals.cards.octUsd, 1_380_000_000);
+  assert.equal(totals.cards.momPct, 11.3);
+  assert.equal(totals.cards.allTimeUsd, 13_900_000_000);
+  assert.equal(totals.ramps.octUsd, 2_186_000_000);
+  assert.equal(totals.ramps.momPct, -5.7);
+  assert.equal(totals.ramps.allTimeUsd, 23_600_000_000);
+  assert.equal(totals.commerce.octUsd, 5_670_000);
+  assert.equal(totals.commerce.allTimeUsd, 350_000_000);
+  assert.equal(totals.agentic.octCount, 4_806_674);
+  assert.equal(totals.agentic.allTimeCount, 254_000_000);
+});
+
+test('the card set holds 33 programs with unique url-safe ids', () => {
+  assert.equal(cardPrograms.length, 33);
+  const ids = cardPrograms.map((program) => program.id);
   assert.equal(new Set(ids).size, ids.length, 'duplicate id');
-  const ranks = neobanks.map((bank) => bank.rank);
-  assert.deepEqual([...ranks].sort((a, b) => a - b), Array.from({ length: 20 }, (_, i) => i + 1));
   for (const id of ids) assert.match(id, /^[a-z0-9-]+$/, `id not url-safe: ${id}`);
+  for (const program of cardPrograms) assert.ok(program.name?.length > 1, `${program.id} has no name`);
 });
 
-test('every entry carries a name, country and official site', () => {
-  for (const bank of neobanks) {
-    assert.ok(bank.name?.length > 1, `${bank.id} has no name`);
-    assert.ok(bank.country?.length > 1, `${bank.id} has no country`);
-    assert.match(bank.site, /^https:\/\//, `${bank.id} has no https official site`);
-    assert.ok(Number.isInteger(bank.founded) && bank.founded > 1990, `${bank.id} has no plausible founding year`);
-    assert.ok(bank.model?.length > 5, `${bank.id} does not state its licensing model`);
+test('card figures are finite, all-time is positive, and October is never negative', () => {
+  for (const program of cardPrograms) {
+    assert.ok(Number.isFinite(program.allTimeUsd) && program.allTimeUsd > 0,
+      `${program.id}.allTimeUsd must be a positive published figure`);
+    assert.ok(Number.isFinite(program.octUsd) && program.octUsd >= 0,
+      `${program.id}.octUsd must be a published figure (a published $0 is allowed)`);
+    assert.ok(program.allTimeUsd >= program.octUsd,
+      `${program.id}: all-time volume is below its October figure`);
   }
 });
 
-test('no numeric figure is negative or zero-as-unknown', () => {
-  for (const bank of neobanks) {
-    for (const [field, value] of [
-      ['customers', bank.customers?.value],
-      ['revenue', bank.revenue?.value],
-      ['volume', bank.volumeUsd?.value],
-      ['volumeOriginal', bank.volumeUsd?.valueOriginal],
-    ]) {
-      if (value == null) continue;
-      assert.equal(typeof value, 'number', `${bank.id}.${field} must be a number or null`);
-      assert.ok(Number.isFinite(value), `${bank.id}.${field} must be finite`);
-      assert.ok(value > 0, `${bank.id}.${field} is zero or negative — unknown must be null, not 0`);
+test('RedotPay, EtherFi and KAST lead October card spend in that order', () => {
+  const byOct = [...cardPrograms].sort((a, b) => b.octUsd - a.octUsd);
+  assert.deepEqual(byOct.slice(0, 3).map((program) => program.name), ['RedotPay', 'EtherFi', 'KAST']);
+  /* Paymentscan's FAQ states the October shares as 31%, 10% and 9%. */
+  const share = (program) => Math.round((program.octUsd / totals.cards.octUsd) * 100);
+  assert.deepEqual(byOct.slice(0, 3).map(share), [31, 10, 9]);
+});
+
+test('the listed October card spend stays below the published total', () => {
+  /* The $1.38B total also covers spend programs report themselves, which the
+     per-program onchain table does not fully enumerate — so the sum of the
+     listed programs must be positive but below the total, never above it. */
+  const listed = cardPrograms.reduce((sum, program) => sum + program.octUsd, 0);
+  assert.ok(listed > 0, 'no October card spend listed');
+  assert.ok(listed < totals.cards.octUsd, `listed October spend ${listed} exceeds the published total`);
+});
+
+test('ramp providers publish an October split only for the top three, with shares', () => {
+  const withOct = rampProviders.filter((provider) => provider.octUsd != null);
+  assert.deepEqual(withOct.map((provider) => provider.name), ['Bridge', 'Tazapay', 'Monerium']);
+  assert.deepEqual(withOct.map((provider) => provider.sharePct), [60, 30, 5]);
+  for (const provider of rampProviders) {
+    if (provider.octUsd == null) {
+      assert.equal(provider.sharePct, null, `${provider.id}: a share without an October figure`);
+    }
+    assert.ok(Number.isFinite(provider.allTimeUsd) && provider.allTimeUsd > 0,
+      `${provider.id}.allTimeUsd must be a positive published figure`);
+  }
+  assert.equal(rampProviders[0].name, 'Bridge');
+});
+
+test('the chain table leads with Base on cards, Ethereum on ramps, Polygon on agentic', () => {
+  assert.equal(chains.length, 10);
+  const top = (pick) => [...chains].sort((a, b) => (pick(b) ?? -1) - (pick(a) ?? -1))[0].name;
+  assert.equal(top((chain) => chain.cardUsd), 'Base');
+  assert.equal(top((chain) => chain.rampUsd), 'Ethereum');
+  assert.equal(top((chain) => chain.agenticCount), 'Polygon');
+  for (const chain of chains) {
+    assert.ok(Number.isFinite(chain.cardUsd) && chain.cardUsd > 0, `${chain.name}: no card spend`);
+    for (const value of [chain.rampUsd, chain.commerceUsd, chain.agenticCount]) {
+      assert.ok(value == null || (Number.isFinite(value) && value >= 0),
+        `${chain.name}: an unpublished chain figure must be null, not zero`);
     }
   }
 });
 
-test('a customer count states its basis and carries a source', () => {
-  for (const bank of neobanks) {
-    if (bank.customers?.value == null) {
-      assert.equal(bank.customers?.basis ?? null, null, `${bank.id} has a basis but no count`);
-      continue;
-    }
-    assert.ok(
-      ['registered', 'active'].includes(bank.customers.basis),
-      `${bank.id}: customer basis must say registered or active, got ${bank.customers.basis}`,
-    );
-    assert.ok(bank.customers.asOf, `${bank.id}: customer count has no as-of date`);
-    assert.ok(bank.customers.source?.url, `${bank.id}: customer count has no source`);
-  }
+test('the trend series ends at the published October totals and flags derived points', () => {
+  const cardsOct = monthly.cards.at(-1);
+  assert.deepEqual([cardsOct.month, cardsOct.usd, cardsOct.derived], ['2026-10', totals.cards.octUsd, false]);
+  const cardsSep = monthly.cards.at(-2);
+  assert.equal(cardsSep.month, '2026-09');
+  assert.equal(cardsSep.derived, true, 'September card spend must be flagged derived');
+  /* Derived = October restated through the published MoM change. */
+  assert.ok(Math.abs(cardsSep.usd * (1 + totals.cards.momPct / 100) - totals.cards.octUsd) < 10,
+    'September card point does not derive from the published +11.3%');
+
+  const rampsOct = monthly.ramps.at(-1);
+  assert.deepEqual([rampsOct.month, rampsOct.usd, rampsOct.derived], ['2026-10', totals.ramps.octUsd, false]);
+  const rampsSep = monthly.ramps.at(-2);
+  assert.equal(rampsSep.derived, true, 'September ramp volume must be flagged derived');
+  assert.ok(Math.abs(rampsSep.usd * (1 + totals.ramps.momPct / 100) - totals.ramps.octUsd) < 10,
+    'September ramp point does not derive from the published −5.7%');
+  const rampsYearAgo = monthly.ramps[0];
+  assert.deepEqual([rampsYearAgo.month, rampsYearAgo.usd, rampsYearAgo.derived], ['2025-10', 983_000_000, false]);
 });
 
-test('revenue names its currency and period, and is never reused as volume', () => {
-  for (const bank of neobanks) {
-    if (bank.revenue?.value == null) continue;
-    assert.ok(bank.revenue.currency, `${bank.id}: revenue has no currency`);
-    assert.ok(bank.revenue.period, `${bank.id}: revenue has no reporting period`);
-    assert.ok(bank.revenue.source?.url, `${bank.id}: revenue has no source`);
-    const volume = bank.volumeUsd?.valueOriginal ?? bank.volumeUsd?.value;
-    if (volume != null) {
-      assert.notEqual(
-        volume, bank.revenue.value,
-        `${bank.id}: volume and revenue are identical — one has been copied from the other`,
-      );
-    }
+test('issuers and settlement currencies carry published October figures, USDC first', () => {
+  assert.deepEqual(research.issuers.map((issuer) => issuer.name), ['Rain', 'StraitsX', 'Wirex']);
+  for (const issuer of research.issuers) {
+    assert.ok(Number.isFinite(issuer.octUsd) && issuer.octUsd > 0, `${issuer.name}: no October figure`);
   }
+  assert.equal(research.currencies[0].symbol, 'USDC');
+  assert.equal(research.currencies[0].octUsd, 482_000_000);
 });
 
-test('a reported volume carries a period and a source', () => {
-  for (const bank of neobanks) {
-    const volume = bank.volumeUsd?.valueOriginal ?? bank.volumeUsd?.value;
-    if (volume == null) continue;
-    assert.ok(bank.volumeUsd.period, `${bank.id}: volume has no period`);
-    assert.ok(bank.volumeUsd.source?.url, `${bank.id}: volume has no source`);
-    if (bank.volumeUsd.valueOriginal != null) {
-      assert.ok(bank.volumeUsd.currencyOriginal, `${bank.id}: original-currency volume does not name its currency`);
-    }
-  }
-});
-
-test('every entry lists at least one source, and every source is absolute and labelled', () => {
-  const kinds = new Set(['official', 'press', 'research', 'on-chain', 'derived']);
-  const check = (source, where) => {
-    if (!source) return;
-    assert.match(source.url, /^https?:\/\//, `${where}: source url is not absolute`);
-    assert.ok(kinds.has(source.kind), `${where}: unknown source kind "${source.kind}"`);
-    assert.ok(source.label?.length > 3, `${where}: source has no label`);
-  };
-  for (const bank of neobanks) {
-    assert.ok(Array.isArray(bank.sources) && bank.sources.length, `${bank.id} has no sources`);
-    bank.sources.forEach((source, i) => check(source, `${bank.id}.sources[${i}]`));
-    check(bank.customers?.source, `${bank.id}.customers.source`);
-    check(bank.revenue?.source, `${bank.id}.revenue.source`);
-    check(bank.volumeUsd?.source, `${bank.id}.volume.source`);
-    assert.ok(
-      bank.sources.some((source) => source.kind === 'official'),
-      `${bank.id}: no official source among its sources`,
-    );
-  }
-});
-
-test('an entry with no attributable figure explains why', () => {
-  for (const bank of neobanks) {
-    if (bank.customers?.value != null) continue;
-    assert.ok(
-      typeof bank.note === 'string' && bank.note.length > 20,
-      `${bank.id}: no customer count and no note explaining the gap`,
-    );
-  }
-});
-
-test('the ranking metric is customers, and the caveats are stated', () => {
-  assert.equal(methodology.rankingMetric, 'customers.value');
-  for (const field of ['rankingRule', 'customerCaveat', 'volumeCaveat', 'revenueCaveat']) {
+test('the set is attributed to Paymentscan and the caveats are stated', () => {
+  assert.equal(research.source.url, 'https://paymentscan.xyz');
+  assert.ok(research.source.label?.length > 3, 'source has no label');
+  for (const field of ['rankingRule', 'cardsCaveat', 'rampsCaveat', 'derivedCaveat']) {
     assert.ok(methodology[field]?.length > 40, `methodology.${field} is missing or too thin`);
   }
-});
-
-test('the largest entry by customers is ranked first', () => {
-  const withCounts = neobanks.filter((bank) => Number.isFinite(bank.customers?.value));
-  const largest = [...withCounts].sort((a, b) => b.customers.value - a.customers.value)[0];
-  assert.equal(largest.rank, 1, `rank 1 should be the largest by customers, got ${largest.name}`);
 });

@@ -5127,3 +5127,154 @@ a.rank-card-title::after {
   .airdrop-card { padding-inline: 2px; }
   .airdrop-card > .airdrop-card-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ============================================================
+   v4 polish pass — site-wide elevation (owner's "make it cool" round).
+   Everything here layers over the existing system through the shared
+   stylesheet, so hand-written and generated pages inherit it alike.
+   Motion is GPU-only (transform/opacity/filter) and reduced-motion
+   disables it wholesale at the bottom of this block.
+   ============================================================ */
+
+/* --- ambient field: richer layered glow over the plane --- */
+body {
+  background:
+    radial-gradient(80rem 36rem at 85% -10%, oklch(62% 0.17 253 / 0.10), transparent 60%),
+    radial-gradient(60rem 30rem at -10% 105%, oklch(66% 0.13 195 / 0.055), transparent 60%),
+    radial-gradient(42rem 20rem at 45% -18%, oklch(76% 0.12 165 / 0.05), transparent 65%),
+    var(--plane);
+}
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(80rem 36rem at 85% -10%, oklch(62% 0.17 253 / 0.07), transparent 60%),
+    radial-gradient(60rem 30rem at -10% 105%, oklch(66% 0.13 195 / 0.04), transparent 60%),
+    radial-gradient(42rem 20rem at 45% -18%, oklch(76% 0.12 165 / 0.035), transparent 65%),
+    var(--plane);
+}
+
+/* --- glass header --- */
+.site-head {
+  -webkit-backdrop-filter: blur(12px) saturate(1.35);
+  backdrop-filter: blur(12px) saturate(1.35);
+}
+
+/* --- panels: sheen + a border that warms on hover --- */
+.panel {
+  background: linear-gradient(180deg, var(--sheen), transparent 46%), var(--surface);
+  transition: border-color var(--dur-short, 220ms) var(--ease-out);
+}
+@media (hover: hover) {
+  .panel:hover { border-color: var(--accent-28); }
+}
+
+/* --- hero: gradient headline + glass primary metric --- */
+.command-copy h2 {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.command-primary-metric {
+  background: linear-gradient(160deg, var(--accent-14), transparent 58%), var(--surface);
+  border-color: var(--accent-28);
+  box-shadow: 0 18px 44px -18px var(--glow-accent);
+}
+.command-link.is-primary {
+  background: linear-gradient(120deg, var(--seq-05, #256abf), var(--seq-mid));
+  border-color: transparent;
+}
+
+/* --- key numbers take the accent gradient --- */
+.hero-kpis strong,
+.command-primary-metric strong {
+  background: var(--grad-num);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --- section eyebrows get a gradient tick --- */
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  margin-right: 8px;
+  border-radius: 2px;
+  vertical-align: middle;
+  background: var(--grad-accent);
+}
+
+/* --- cards: hover lift + glow (transform/opacity only) --- */
+.airdrop-card, .rank-card, .landing-route,
+.hero-kpis article, .command-metric-rail article {
+  transition:
+    transform var(--dur-short, 220ms) var(--ease-out),
+    box-shadow var(--dur-short, 220ms) var(--ease-out),
+    border-color var(--dur-short, 220ms) var(--ease-out);
+}
+@media (hover: hover) {
+  .airdrop-card:hover, .rank-card:hover, .landing-route:hover,
+  .hero-kpis article:hover, .command-metric-rail article:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-35);
+    box-shadow: 0 16px 36px -16px var(--shadow-strong), 0 0 0 1px var(--accent-14);
+  }
+}
+
+/* --- tables: rows answer the pointer --- */
+.data-table tbody tr { transition: background-color var(--dur-micro, 120ms) ease; }
+.data-table tbody tr:hover { background: var(--ink-04); }
+
+/* --- letter marks (payments programs, chains, issuers) --- */
+.neobank-logo.is-fallback {
+  background: linear-gradient(140deg, var(--accent-20), var(--ink-04)), var(--surface-2);
+  border-color: var(--accent-28);
+}
+.neobank-logo.is-fallback .neobank-logo-fallback {
+  color: var(--ink);
+  font-family: var(--font-outlier);
+  letter-spacing: 0.02em;
+}
+
+/* --- payments trend: delta chip + point states --- */
+.payments-delta {
+  align-self: center;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--plane);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.payments-delta.up { color: var(--up); border-color: var(--accent-28); }
+.payments-delta.down { color: var(--down); }
+.history-marker.is-published { fill: var(--seq-hi); stroke: var(--plane); }
+.history-marker.is-derived { fill: var(--plane); stroke: var(--seq-hi); stroke-dasharray: 3 2; }
+
+/* --- halving chart: projected + now markers, era guides --- */
+.history-marker.is-next { fill: var(--plane); stroke: var(--warn); }
+.history-marker.is-now { fill: var(--warn); stroke: var(--plane); }
+.halving-guide { opacity: 0.35; }
+
+/* --- reveal on scroll (JS adds .reveal only when motion is welcome) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+.reveal.is-in { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .airdrop-card, .rank-card, .landing-route,
+  .hero-kpis article, .command-metric-rail article, .panel { transition: none; }
+  .airdrop-card:hover, .rank-card:hover, .landing-route:hover,
+  .hero-kpis article:hover, .command-metric-rail article:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

@@ -66,8 +66,8 @@ export const ROUTE_COLUMNS = [
       },
       {
         href: '/neobank/',
-        label: 'NeoBank',
-        labelId: 'NeoBank',
+        label: 'Payments',
+        labelId: 'Pembayaran',
         /* a card over a phone — banking without a branch */
         icon: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 8h6M9 12h6M11 17h2',
       },

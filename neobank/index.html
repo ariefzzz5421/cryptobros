@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeoBank — Top 20 Digital Banks by Customers</title>
-<meta name="description" content="Sourced research on the world's twenty largest neobanks: customer accounts, transaction volume, revenue and licensing model, each figure attributed to a source and dated. Unattributed figures are shown as unavailable rather than estimated.">
+<title>Stablecoin Payments — Cards &amp; Ramps by Volume — Crypto Bros</title>
+<meta name="description" content="Stablecoin payments tracked by Paymentscan: card spend by program, on/off-ramp volume by provider, commerce and agentic payments by chain — October 2026 figures with all-time totals.">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,61 +13,91 @@
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
 </head>
 <body>
-<a class="skip" href="#neobankRanking">Skip to the neobank ranking</a>
+<a class="skip" href="#cardRankingPanel">Skip to the card program ranking</a>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44" decoding="async"><div><h1>Crypto Bros</h1><p class="brand-sub">Sourced neobank research</p></div></a>
+    <a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44" decoding="async"><div><h1>Crypto Bros</h1><p class="brand-sub">Stablecoin payments research</p></div></a>
     <nav class="primary-nav"></nav>
     <div class="head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span><span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span></button></div>
   </div>
-  <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Loading neobank research…</span></div>
+  <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Loading stablecoin payments…</span></div>
 </header>
 
 <main class="wrap">
   <section class="route-hero cases-hero">
     <div>
-      <p class="eyebrow">Neobank research · ranked by customer accounts</p>
-      <h2>NeoBank</h2>
-      <p>The twenty largest digital banks, with what each one actually reports: customer accounts, transaction volume where it is published, revenue, and whether the bank holds its own licence or rents one.</p>
-      <p class="hero-meta">Research cutoff <strong id="researchCutoff">—</strong></p>
+      <p class="eyebrow">Stablecoin payments · Paymentscan data</p>
+      <h2>Stablecoin Payments</h2>
+      <p>Where stablecoins are spent and moved: card spend by program, on- and off-ramp volume by provider, commerce and agentic payments by chain.</p>
+      <p class="hero-meta">All monthly figures <strong id="asOfLabel">October 2026</strong> · latest full month</p>
     </div>
     <div class="hero-kpis">
-      <article><span>Neobanks researched</span><strong id="kpiCount">—</strong><small id="kpiCountSub">ranked by customer accounts</small></article>
-      <article><span>Combined customers</span><strong id="kpiCustomers">—</strong><small id="kpiCustomersSub">where a count is sourced</small></article>
-      <article><span>Combined revenue</span><strong id="kpiRevenue">—</strong><small id="kpiRevenueSub">USD-reported only</small></article>
-      <article><span>Largest by customers</span><strong id="kpiLargest">—</strong><small id="kpiLargestSub">—</small></article>
+      <article><span>Card spend · Oct 2026</span><strong class="num" id="kpiCards">—</strong><small id="kpiCardsSub">stablecoin cards</small></article>
+      <article><span>Ramp volume · Oct 2026</span><strong class="num" id="kpiRamps">—</strong><small id="kpiRampsSub">on/off-ramps</small></article>
+      <article><span>Commerce · Oct 2026</span><strong class="num" id="kpiCommerce">—</strong><small id="kpiCommerceSub">crypto commerce payments</small></article>
+      <article><span>Agentic payments · Oct 2026</span><strong class="num" id="kpiAgentic">—</strong><small id="kpiAgenticSub">x402 + MPP settlements</small></article>
     </div>
   </section>
 
-  <p class="verified-line"><span class="dot"></span><span>Registered accounts and active customers are different measurements and are never mixed: the basis is stated on every row. Revenue is each company’s own reported top line in its own currency, and a figure this pass could not attribute is shown as <strong>unavailable</strong> rather than estimated.</span></p>
-
-  <section class="panel" id="neobankRanking">
+  <section class="panel" aria-labelledby="trendTitle">
     <div class="panel-head">
       <div>
-        <p class="eyebrow">Ranking</p>
-        <h2 id="rankingTitle">Ranked by customer accounts</h2>
-        <p class="panel-sub" id="rankingNote">Reported customer accounts, newest sourced figure first.</p>
+        <p class="eyebrow">Trend</p>
+        <h2 id="trendTitle">Monthly volume</h2>
+        <p class="panel-sub">Published months only — September 2026 is derived from Paymentscan's published month-on-month change and drawn hollow.</p>
       </div>
-      <div class="seg" role="group" aria-label="Ranking metric" id="rankingControls"></div>
     </div>
-    <div class="rank-board-host" id="neobankTable"><div class="panel-loading"><span class="spinner"></span> Loading research…</div></div>
-    <p class="note" id="rankingNulls"></p>
+    <div id="paymentsTrend"><div class="panel-loading"><span class="spinner"></span> Loading trend…</div></div>
+  </section>
+
+  <section class="panel" id="cardRankingPanel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Cards</p>
+        <h2 id="cardRankingTitle">Card programs</h2>
+        <p class="panel-sub" id="cardRankingNote">Stablecoin card spend by program.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Card ranking metric" id="cardRankingControls"></div>
+    </div>
+    <div class="rank-board-host" id="cardRanking"><div class="panel-loading"><span class="spinner"></span> Loading programs…</div></div>
+  </section>
+
+  <section class="panel" id="rampRankingPanel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Ramps</p>
+        <h2 id="rampRankingTitle">Ramp providers by volume</h2>
+        <p class="panel-sub">On- and off-ramp volume tracked from onchain flows. Paymentscan publishes an October split for the top three providers only; the rest show all-time volume.</p>
+      </div>
+    </div>
+    <div class="rank-board-host" id="rampRanking"><div class="panel-loading"><span class="spinner"></span> Loading providers…</div></div>
+  </section>
+
+  <section class="panel" id="chainPanel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Chains</p>
+        <h2 id="chainTitle">Payments by chain · October 2026</h2>
+        <p class="panel-sub">Card spend settles most on Base; ramp volume runs heaviest on Ethereum; agentic payments concentrate on Polygon.</p>
+      </div>
+    </div>
+    <div id="chainTable"><div class="panel-loading"><span class="spinner"></span> Loading chains…</div></div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Profiles</p>
-    <h2>Open a neobank</h2>
+    <p class="eyebrow">October in short</p>
+    <h2>Issuers, currencies, commerce, agents</h2>
     <div class="airdrop-grid" id="neobankGrid"></div>
   </section>
 
   <details class="panel method-disclosure">
-    <summary>Research methodology</summary>
+    <summary>How these figures are counted</summary>
     <ol id="methodList"></ol>
   </details>
 
 </main>
 
-<footer class="site-foot wrap"><p>Sources are linked per figure on every row · <span id="updatedAt">—</span></p></footer>
+<footer class="site-foot wrap"><p><span class="source-label">Source</span> <a href="https://paymentscan.xyz" target="_blank" rel="noopener noreferrer">Paymentscan</a> · <a href="https://paymentscan.xyz/cards" target="_blank" rel="noopener noreferrer">Card rankings</a> · <a href="https://paymentscan.xyz/ramps" target="_blank" rel="noopener noreferrer">Ramps</a> · <span id="updatedAt">—</span></p></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/neobank-page.js"></script>
 </body>
