@@ -144,7 +144,7 @@
   min-width: 0;
   flex: 1 1 auto;
   color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-family: var(--font-outlier);
   font-size: clamp(12px, 1vw, 16px);
   font-weight: 650;
   line-height: 1.45;

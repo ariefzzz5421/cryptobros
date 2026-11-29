@@ -14,6 +14,9 @@ const template = (item) => `<!DOCTYPE html>
 <title>${item.name} (${item.sym}) — Memecoin Case Study</title>
 <meta name="description" content="${item.name} case study with sourced identity, contract, creator attribution, current market facts, exact-pair DEX chart, and documented catalysts.">
 <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
 </head>
@@ -92,7 +95,6 @@ const template = (item) => `<!DOCTYPE html>
     <div class="source-links" id="caseSources"></div>
   </section>
 
-  <p class="risk-line">⚠ Historical success is not a repeatable setup. Avoid leverage and define position size before entry.</p>
 </main>
 
 <footer class="site-foot wrap"><p>Live market data: CoinGecko · DEX pair: DexScreener · <span id="updatedAt">—</span></p></footer>

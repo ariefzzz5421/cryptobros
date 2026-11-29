@@ -124,9 +124,9 @@
   --space-5: 24px;
   --space-6: 32px;
 
-  --font: "Geist", "Segoe UI", sans-serif;
+  --font: "Inter", "Geist", "Segoe UI", sans-serif;
   /* Titles carry the display serif; everything else stays on Geist. */
-  --font-title: "Playfair Display", "Iowan Old Style", Georgia, serif;
+  --font-title: "Space Grotesk", "Geist", ui-sans-serif, sans-serif;
 }
 
 :root[data-theme="light"] {
@@ -513,7 +513,10 @@ html { scroll-behavior: smooth; overflow-x: clip; }
 
 body {
   margin: 0;
-  background: var(--plane);
+  background:
+    radial-gradient(72rem 34rem at 78% -12%, oklch(62% 0.17 253 / 0.07), transparent 62%),
+    radial-gradient(54rem 28rem at -12% 108%, oklch(62% 0.17 253 / 0.045), transparent 60%),
+    var(--plane);
   color: var(--ink);
   font-family: var(--font);
   font-size: 15px;
@@ -524,7 +527,96 @@ body {
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
 
-.num { font-variant-numeric: tabular-nums; }
+/* v4 redesign: every heading rides the display face at 700 with tight
+   tracking; every numeric surface rides the mono face with tabular figures. */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.num {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- BTC halving page ---------------- */
+
+.halving-count {
+  margin: 6px 0 14px;
+  font-size: clamp(2rem, 7.2vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.halving-progress {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-3);
+  overflow: hidden;
+}
+
+.halving-progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transition: width 600ms var(--ease-out);
+}
+
+.era-bars { display: grid; gap: 8px; margin-top: 10px; }
+
+.era-row {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.era-label { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+
+.era-track {
+  display: block;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--color-paper-3);
+  overflow: hidden;
+}
+
+.era-fill {
+  display: block;
+  height: 100%;
+  background: var(--seq-mid);
+  border-radius: inherit;
+}
+
+.era-fill.is-next { background: var(--color-accent); }
+
+/* v4 §2: source attribution is a small label plus links, never a paragraph. */
+.source-label {
+  font-family: var(--font-outlier);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.clock, .market-tape-price, .market-tape-change, td, th {
+  font-variant-numeric: tabular-nums;
+}
+
+.clock { font-family: var(--font-outlier); }
+
+/* Grid/flex children that carry text or numbers must be allowed to shrink
+   below their content size, or a long value forces the track wider than the
+   viewport (the failure mode the responsive audit measures). */
+.panel > *, .kpi > *, .insight-grid > *, .method-grid > *,
+.command-deck > *, .head-inner > *, .doc-callouts > * {
+  min-width: 0;
+}
 .muted { color: var(--muted); }
 .r { text-align: right; }
 .up { color: var(--up); }

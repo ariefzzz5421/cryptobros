@@ -40,10 +40,13 @@ stay inside the brand mark or a single brand wash—not inside data states.
 
 ## Typography
 
-- Display: locally hosted Geist, weight 700, roman.
-- Body: locally hosted Geist, weight 400–600.
-- Mono: ui-monospace / SFMono-Regular, weight 500.
-- Display tracking: `-0.035em`.
+- Display: Space Grotesk (Google Fonts), weight 600–700, roman. All headings
+  (h1–h3, card titles, brand name) are weight 700 with `-0.02em` tracking.
+- Body: Inter (Google Fonts), weight 400–600.
+- Mono: JetBrains Mono (Google Fonts), weight 400–700, tabular figures on
+  every price, percentage, clock, and table number.
+- Geist remains in the stacks as the locally hosted fallback.
+- Display tracking: `-0.02em` on headings.
 - Type anchor: `--text-display: clamp(2.35rem, 5.4vw, 5.8rem)`.
 
 ## Spacing
@@ -251,9 +254,9 @@ The portable source of truth is `assets/css/tokens.css`.
   --color-rule: oklch(100% 0 0 / 0.11);
   --color-accent: oklch(62% 0.17 253);
   --color-focus: oklch(78% 0.15 252);
-  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: ui-monospace, "SFMono-Regular", monospace;
+  --font-display: "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
   --spacing-3xs: 0.25rem;
   --spacing-2xs: 0.5rem;
   --spacing-xs: 0.75rem;
@@ -281,9 +284,9 @@ The portable source of truth is `assets/css/tokens.css`.
     "accent": { "$value": "oklch(62% 0.17 253)", "$type": "color" }
   },
   "font": {
-    "display": { "$value": "Geist, ui-sans-serif, system-ui, sans-serif", "$type": "fontFamily" },
-    "body": { "$value": "Geist, ui-sans-serif, system-ui, sans-serif", "$type": "fontFamily" },
-    "outlier": { "$value": "ui-monospace, SFMono-Regular, monospace", "$type": "fontFamily" }
+    "display": { "$value": "Space Grotesk, Geist, ui-sans-serif, system-ui, sans-serif", "$type": "fontFamily" },
+    "body": { "$value": "Inter, Geist, ui-sans-serif, system-ui, sans-serif", "$type": "fontFamily" },
+    "outlier": { "$value": "JetBrains Mono, ui-monospace, SFMono-Regular, monospace", "$type": "fontFamily" }
   },
   "duration": {
     "micro": { "$value": "120ms", "$type": "duration" },

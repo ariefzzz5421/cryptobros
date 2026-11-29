@@ -14,6 +14,9 @@ const template = (item) => `<!DOCTYPE html>
 <title>${item.name} (${item.short}) — NFT Floor Case Study</title>
 <meta name="description" content="${item.name} case study: launch date, mint price, sourced peak floor, live floor price, the factors behind the run, and the dated triggers.">
 <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
 </head>
@@ -92,7 +95,6 @@ const template = (item) => `<!DOCTYPE html>
     <div class="source-links" id="docSources"></div>
   </section>
 
-  <p class="risk-line">⚠ A historical floor price is not liquidity. Floors are quoted from the single cheapest listing and can move far faster than an NFT can be sold. Avoid leverage and predefine position size.</p>
 </main>
 
 <footer class="site-foot wrap"><p>Live floors: CoinGecko NFT API · sourced research is linked per claim · <span id="updatedAt">—</span></p></footer>

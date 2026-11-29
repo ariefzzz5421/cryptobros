@@ -58,6 +58,13 @@ export const ROUTE_COLUMNS = [
         icon: 'M12 3a8 8 0 0 0-8 8h16a8 8 0 0 0-8-8zM4 11l5 4M20 11l-5 4M12 3v12M9 15h6l-1.5 6h-3z',
       },
       {
+        href: '/btc-halving/',
+        label: 'BTC halving',
+        labelId: 'Halving BTC',
+        /* a block split in half — the subsidy schedule itself */
+        icon: 'M5 5h14v14H5zM12 5v14',
+      },
+      {
         href: '/neobank/',
         label: 'NeoBank',
         labelId: 'NeoBank',

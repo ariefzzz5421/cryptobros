@@ -6,6 +6,9 @@
 <title>Crypto Bros — Global Volume & Trading Hours</title>
 <meta name="description" content="Interactive global crypto volume map, memecoin heatmap, live leaderboard, and active trading-hour analysis in WIB and UTC.">
 <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
 </head>
@@ -47,7 +50,6 @@
       <span class="market-tape-skeleton"></span><span class="market-tape-skeleton"></span><span class="market-tape-skeleton"></span>
     </div>
   </div>
-  <span class="market-tape-error" data-ticker-error hidden>Live prices temporarily unavailable</span>
   <span class="sr-only">Last update <span data-ticker-updated>—</span></span>
 </section>
 
@@ -213,8 +215,7 @@
 </main>
 
 <footer class="site-foot wrap">
-  <p><a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">CoinGecko</a> · Yahoo Finance · CoinPaprika fallback · Binance / OKX / Kraken · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a> · <span id="footUpdated">—</span></p>
-  <p class="muted">⚠ Volume and momentum are not buy signals. Avoid leverage and size positions before entering.</p>
+  <p><span class="source-label">Source</span> <a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer">CoinGecko</a> · <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a> · <a href="https://coinpaprika.com/" target="_blank" rel="noopener noreferrer">CoinPaprika</a> · <a href="https://www.binance.com/" target="_blank" rel="noopener noreferrer">Binance</a> / <a href="https://www.okx.com/" target="_blank" rel="noopener noreferrer">OKX</a> / <a href="https://www.kraken.com/" target="_blank" rel="noopener noreferrer">Kraken</a> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · <span id="footUpdated">—</span></p>
 </footer>
 <div class="toast" id="toast" hidden></div>
 <script type="module" src="/assets/js/theme.js"></script>

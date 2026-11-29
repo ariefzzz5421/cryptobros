@@ -1,5 +1,6 @@
 import { startAutoRefresh } from './autorefresh.js';
 import { localeTag } from './i18n.js';
+import { TICKER_SNAPSHOT } from './market-snapshot.js';
 
 const ICONS = {
   bitcoin: '/assets/img/coins/majors/btc.png',
@@ -59,16 +60,22 @@ function render(data) {
   latest = data;
   const message = root.querySelector('[data-ticker-error]');
   if (message) message.hidden = true;
-  root.setAttribute('aria-label', 'Live crypto prices, updated automatically');
-  root.dataset.state = data.partial ? 'partial' : 'ready';
+  root.setAttribute('aria-label', data.snapshot
+    ? 'Crypto prices — snapshot, live update pending'
+    : 'Live crypto prices, updated automatically');
+  root.dataset.state = data.snapshot ? 'snapshot' : data.partial ? 'partial' : 'ready';
   root.querySelector('.market-tape-track')?.replaceChildren(
     group(data.assets),
     group(data.assets, true),
   );
   const stamp = root.querySelector('[data-ticker-updated]');
-  if (stamp) stamp.textContent = new Intl.DateTimeFormat(localeTag(), {
-    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
-  }).format(new Date(data.fetchedAt));
+  if (stamp) {
+    stamp.textContent = data.snapshot
+      ? 'Snapshot seed — live update pending'
+      : new Intl.DateTimeFormat(localeTag(), {
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+      }).format(new Date(data.fetchedAt));
+  }
 }
 
 async function refresh() {
@@ -86,7 +93,17 @@ async function refresh() {
 
 function init() {
   if (!root) return;
+  /* Seed first paint from the deterministic snapshot so the tape never
+     opens on skeletons or an error; the live fetch replaces it in place. */
+  render(TICKER_SNAPSHOT);
   refresh().catch(() => {
+    if (latest?.snapshot) {
+      /* Live data has not landed yet: keep the snapshot on screen and let
+         the state label carry the news. The error element is reserved for
+         a failure after live data was already shown. */
+      root.dataset.state = 'snapshot';
+      return;
+    }
     root.dataset.state = 'error';
     const message = root.querySelector('[data-ticker-error]');
     if (message) message.hidden = false;

@@ -10,9 +10,9 @@
   --color-accent: oklch(62% 0.17 253);
   --color-accent-ink: oklch(100% 0.004 255);
   --color-focus: oklch(78% 0.15 252);
-  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: ui-monospace, "SFMono-Regular", monospace;
+  --font-display: "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;
   --space-xs: 0.75rem;
