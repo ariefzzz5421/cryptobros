@@ -10,6 +10,7 @@ import {
 } from './nft-2026-config.js';
 import { fetchNftFloors, fmtEth, fmtResearchDate } from './nft-data.js';
 import { nftMetrics } from './nft-config.js';
+import { rankBoard, rankCard } from './ranking-board.js';
 import { fmtUsd, fmtClock, el } from './utils.js';
 import { brandedSourceLink } from './source-brands.js';
 import { getLocale, localeTag, t } from './i18n.js';
@@ -24,12 +25,16 @@ const copy = () => getLocale() === 'id' ? {
   read: 'Baca riset', market: 'OpenSea', launched: 'launch', confirmed: 'Kualifikasi terkonfirmasi',
   context: 'Studi konteks penting', screened: 'Sudah diperiksa', below: 'di bawah batas',
   partial: 'Sebagian floor langsung tersedia · riset tetap bersumber', ready: 'Floor langsung siap',
+  collection: 'Koleksi', launch: 'Peluncuran', broke: 'Tembus 0,1 ETH', peak: 'Floor puncak',
+  status: 'Status', rankLabel: 'Koleksi NFT 2026 diurutkan dari floor puncak terdokumentasi',
 } : {
   live: 'Live floor', documented: 'Documented', mint: 'Mint', unavailable: 'Unavailable',
   lifetime: 'Lifetime volume', day: '24h volume',
   read: 'Read research', market: 'OpenSea', launched: 'launched', confirmed: 'Confirmed qualifiers',
   context: 'Important context cases', screened: 'Screened', below: 'below threshold',
   partial: 'Live floors partially available · research remains sourced', ready: 'Live floors ready',
+  collection: 'Collection', launch: 'Launch', broke: 'Broke 0.1 ETH', peak: 'Peak floor',
+  status: 'Status', rankLabel: '2026 NFT collections ranked by documented peak floor',
 };
 
 function setStatus(text, kind = 'busy') {
@@ -92,8 +97,81 @@ function card(sourceItem, live) {
   );
 }
 
+function nameCell(item, live) {
+  const ui = copy();
+  return el('span', { class: 'nft-name-cell' },
+    el('img', {
+      class: 'nft-name-logo', src: live?.image || item.logo, alt: '', width: 28, height: 28,
+      loading: 'lazy', decoding: 'async',
+      onerror: (event) => {
+        const image = event.currentTarget;
+        if (!image.dataset.localFallback) {
+          image.dataset.localFallback = '1';
+          image.src = item.logoFallback;
+          return;
+        }
+        image.hidden = true;
+      },
+    }),
+    el('a', { class: 'nft-name-link', href: `/nft-2026/${item.slug}/` }, item.name),
+  );
+}
+
+/* Confirmed qualifiers only, in peak-floor order — the context case is never
+   ranked against a rule it does not claim to meet. */
+function renderRanking(snapshot) {
+  const host = $('nft2026Ranking');
+  if (!host) return;
+  const ui = copy();
+  const rows = CONFIRMED_NFT_2026
+    .map((sourceItem) => ({
+      item: localizeNft2026(sourceItem, getLocale()),
+      live: snapshot?.collections?.[sourceItem.slug] || null,
+    }))
+    .sort((a, b) => (b.item.peakFloor?.eth ?? 0) - (a.item.peakFloor?.eth ?? 0));
+
+  const table = el('table', { class: 'data-table nft-table' });
+  table.append(el('thead', {}, el('tr', {},
+    el('th', { scope: 'col' }, '#'),
+    el('th', { scope: 'col' }, ui.collection),
+    el('th', { scope: 'col' }, ui.launch),
+    el('th', { scope: 'col' }, ui.mint),
+    el('th', { scope: 'col' }, ui.broke),
+    el('th', { class: 'r', scope: 'col' }, ui.peak),
+    el('th', { scope: 'col' }, ui.status),
+  )));
+  const body = el('tbody');
+  rows.forEach(({ item, live }, index) => body.append(el('tr', {},
+    el('td', { class: 'muted num' }, String(index + 1)),
+    el('td', {}, nameCell(item, live)),
+    el('td', { class: 'num' }, fmtResearchDate(item.launch, localeTag())),
+    el('td', {}, item.mint),
+    el('td', { class: 'num' }, item.thresholdBreak ? fmtResearchDate(item.thresholdBreak.d, localeTag()) : '—'),
+    el('td', { class: 'r num' }, item.peakFloor?.label || ui.unavailable),
+    el('td', {}, item.statusLabel),
+  )));
+  table.append(body);
+
+  const cards = rows.map(({ item }, index) => rankCard({
+    rank: String(index + 1),
+    logo: collectionLogo(item, null),
+    title: item.name,
+    subtitle: `${item.chain} · ${ui.launched} ${fmtResearchDate(item.launch, localeTag())}`,
+    href: `/nft-2026/${item.slug}/`,
+    metrics: [
+      { label: ui.mint, value: item.mint },
+      { label: ui.broke, value: item.thresholdBreak ? fmtResearchDate(item.thresholdBreak.d, localeTag()) : '—' },
+      { label: ui.peak, value: item.peakFloor?.label || ui.unavailable, note: item.peakFloor?.at ? fmtResearchDate(item.peakFloor.at, localeTag()) : null },
+      { label: ui.status, value: item.statusLabel },
+    ],
+  }));
+
+  host.replaceChildren(rankBoard({ table, cards, label: ui.rankLabel }));
+}
+
 function renderGrid(snapshot = latestSnapshot) {
   latestSnapshot = snapshot;
+  renderRanking(snapshot);
   const confirmedRows = CONFIRMED_NFT_2026.map((item) => ({ item, live: snapshot?.collections?.[item.slug] || null }));
   const contextRows = CONTEXT_NFT_2026.map((item) => ({ item, live: snapshot?.collections?.[item.slug] || null }));
   $('nftGrid').replaceChildren(...confirmedRows.map(({ item, live }) => card(item, live)));
