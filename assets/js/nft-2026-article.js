@@ -64,6 +64,9 @@ function renderMeta() {
   $('docMeta').replaceChildren(
     metaCard(text.launch, fmtResearchDate(item.launch, localeTag())),
     metaCard(text.mint, item.mint),
+    ...(item.thresholdBreak
+      ? [metaCard(getLocale() === 'id' ? 'Tembus 0,1 ETH' : 'Broke 0.1 ETH', fmtResearchDate(item.thresholdBreak.d, localeTag()))]
+      : []),
     metaCard(text.supply, fmtNum(item.supply)),
     metaCard(text.peak, item.peakFloor?.label || text.unavailable),
     metaCard(text.live, floorText, true),
@@ -110,6 +113,8 @@ function renderArticle() {
   $('docNarrative').textContent = item.narrative;
   $('docWhy').replaceChildren(el('p', {}, item.whyItPumped));
 
+  $('docLore').replaceChildren(...item.lore.split('\n\n').map((paragraph) => el('p', {}, paragraph)));
+
   $('docSuccessClaim').textContent = item.success.claim;
   $('docSuccessMarkers').replaceChildren(...item.success.markers.map((marker) =>
     el('li', {}, marker)));
@@ -124,7 +129,7 @@ function renderArticle() {
     el('p', {}, trigger.t),
   )));
 
-  $('docIdentity').replaceChildren(
+  $('docIdentity').replaceChildren(...[
     el('div', { class: 'identity-item' },
       el('span', {}, text.creator),
       el('strong', {}, item.creator),
@@ -141,9 +146,13 @@ function renderArticle() {
       el('span', {}, text.peakNote),
       el('strong', {}, item.peakFloor?.note || text.unavailable),
     ),
+    item.thresholdBreak ? el('div', { class: 'identity-item' },
+      el('span', {}, getLocale() === 'id' ? 'Peristiwa tembus 0,1 ETH' : 'The 0.1 ETH break'),
+      el('strong', {}, item.thresholdBreak.note),
+    ) : null,
     item.contract ? el('div', { class: 'identity-item is-wide' },
       el('span', {}, 'Contract'), el('code', {}, item.contract)) : null,
-  );
+  ].filter(Boolean));
 
   $('docSources').replaceChildren(...[
     { label: text.collection, url: item.marketplace, note: text.marketNote },

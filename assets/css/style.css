@@ -4525,6 +4525,10 @@ a.rank-card-title::after {
 .airdrop-card-head { padding-right: 0 !important; }
 
 .neobank-name-cell { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+.nft-name-cell { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+.nft-name-logo { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 8px; border: 1px solid var(--border); background: var(--plane); object-fit: cover; }
+.nft-name-link { color: var(--ink); font-weight: 600; text-decoration: none; }
+.nft-name-link:hover, .nft-name-link:focus-visible { color: var(--accent); }
 .neobank-logo {
   position: relative;
   display: inline-grid;

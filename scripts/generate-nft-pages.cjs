@@ -59,6 +59,12 @@ const template = (item) => `<!DOCTYPE html>
   </section>
 
   <section class="panel doc-section">
+    <p class="eyebrow">Lore</p>
+    <h2>The story of the collection</h2>
+    <div class="doc-prose" id="docLore"></div>
+  </section>
+
+  <section class="panel doc-section">
     <p class="eyebrow">Reasons and factors</p>
     <h2>What carried the floor</h2>
     <ul class="doc-factors" id="docFactors"></ul>

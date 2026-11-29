@@ -33,6 +33,7 @@ function renderMeta() {
   $('docMeta').replaceChildren(
     metaCard('Launch', fmtResearchDate(item.launch)),
     metaCard('Mint price', item.mint),
+    metaCard('Broke 1 ETH', fmtResearchDate(item.thresholdBreak.d)),
     metaCard('Supply', fmtNum(item.supply)),
     metaCard('Peak floor', item.peakFloor?.label || 'Not sourced'),
     /* Lifetime volume is the second half of the inclusion rule, so it sits in
@@ -82,6 +83,8 @@ function renderArticle() {
   $('docNarrative').textContent = item.narrative;
   $('docWhy').replaceChildren(el('p', {}, item.whyItPumped));
 
+  $('docLore').replaceChildren(...item.lore.split('\n\n').map((paragraph) => el('p', {}, paragraph)));
+
   $('docSuccessClaim').textContent = item.success.claim;
   $('docSuccessMarkers').replaceChildren(...item.success.markers.map((marker) =>
     el('li', {}, marker)));
@@ -112,6 +115,10 @@ function renderArticle() {
     el('div', { class: 'identity-item' },
       el('span', {}, 'Peak floor note'),
       el('strong', {}, item.peakFloor?.note || 'Not sourced'),
+    ),
+    el('div', { class: 'identity-item' },
+      el('span', {}, 'The 1 ETH break'),
+      el('strong', {}, item.thresholdBreak.note),
     ),
   );
 

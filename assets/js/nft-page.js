@@ -1,8 +1,9 @@
 /* NFT history index.
 
-   Historical inclusion is two conditions, not one floor:
+   The set is curated around one event — the floor broke above 1 ETH — and
+   historical inclusion is two conditions, not one floor:
 
-     documented peak floor      >= 0.1 ETH
+     documented peak floor      >= 1 ETH
      documented lifetime volume >= 25 ETH
 
    The test is on the peak floor a collection reached, never on today's floor —
@@ -15,6 +16,7 @@ import {
   nftMetrics, qualificationLabel,
 } from './nft-config.js';
 import { fmtEth, fmtResearchDate, fetchNftFloors } from './nft-data.js';
+import { rankBoard, rankCard } from './ranking-board.js';
 import { fmtClock, el } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 
@@ -120,6 +122,81 @@ function card(item, live) {
   );
 }
 
+function shortStatus(metrics) {
+  if (metrics.qualifiesHistoricalRule === 'qualified') return 'Qualified';
+  if (metrics.qualifiesHistoricalRule === 'excluded') return 'Below the rule';
+  return metrics.peakMeets ? 'Peak confirmed · volume pending' : 'Peak not sourced';
+}
+
+function nameCell(item, live) {
+  return el('span', { class: 'nft-name-cell' },
+    el('img', {
+      class: 'nft-name-logo', src: live?.image || item.logo, alt: '', width: 28, height: 28,
+      loading: 'lazy', decoding: 'async',
+      onerror: (event) => {
+        const image = event.currentTarget;
+        if (!image.dataset.localFallback) {
+          image.dataset.localFallback = '1';
+          image.src = item.logoFallback;
+          return;
+        }
+        image.hidden = true;
+      },
+    }),
+    el('a', { class: 'nft-name-link', href: `/nft/${item.slug}/` }, item.name),
+  );
+}
+
+/* The ranking the route exists to show: every collection that broke 1 ETH,
+   in peak-floor order, with the break date beside the mint that preceded it. */
+function renderRanking(rows) {
+  const table = el('table', { class: 'data-table nft-table' });
+  table.append(el('thead', {}, el('tr', {},
+    el('th', { scope: 'col' }, '#'),
+    el('th', { scope: 'col' }, 'Collection'),
+    el('th', { scope: 'col' }, 'Launch'),
+    el('th', { scope: 'col' }, 'Mint'),
+    el('th', { scope: 'col' }, 'Broke 1 ETH'),
+    el('th', { class: 'r', scope: 'col' }, 'Peak floor'),
+    el('th', { scope: 'col' }, 'Status'),
+  )));
+  const body = el('tbody');
+  rows.forEach(({ item, live, metrics }, index) => body.append(el('tr', {},
+    el('td', { class: 'muted num' }, String(index + 1)),
+    el('td', {}, nameCell(item, live)),
+    el('td', { class: 'num' }, fmtResearchDate(item.launch)),
+    el('td', {}, item.mint),
+    el('td', { class: 'num' }, fmtResearchDate(item.thresholdBreak.d)),
+    el('td', { class: 'r num' }, Number.isFinite(metrics.documentedPeakFloorEth)
+      ? fmtEth(metrics.documentedPeakFloorEth, 1) : 'Not sourced'),
+    el('td', {}, shortStatus(metrics)),
+  )));
+  table.append(body);
+
+  const cards = rows.map(({ item, metrics }, index) => rankCard({
+    rank: String(index + 1),
+    logo: collectionLogo(item, null),
+    title: item.name,
+    subtitle: `${item.chain} · launched ${fmtResearchDate(item.launch)}`,
+    href: `/nft/${item.slug}/`,
+    metrics: [
+      { label: 'Mint', value: item.mint },
+      { label: 'Broke 1 ETH', value: fmtResearchDate(item.thresholdBreak.d) },
+      {
+        label: 'Peak floor',
+        value: Number.isFinite(metrics.documentedPeakFloorEth)
+          ? fmtEth(metrics.documentedPeakFloorEth, 1) : 'Not sourced',
+        note: item.peakFloor?.at ? fmtResearchDate(item.peakFloor.at) : null,
+      },
+      { label: 'Status', value: shortStatus(metrics) },
+    ],
+  }));
+
+  $('nftRanking').replaceChildren(rankBoard({
+    table, cards, label: 'NFT collections ranked by documented peak floor',
+  }));
+}
+
 function renderGrid(snapshot) {
   const rows = NFT_CASES
     .map((item) => ({ item, live: liveFor(snapshot, item), metrics: nftMetrics(item, liveFor(snapshot, item)) }))
@@ -127,6 +204,7 @@ function renderGrid(snapshot) {
        measurement this route researches. */
     .sort((a, b) => (b.metrics.documentedPeakFloorEth ?? 0) - (a.metrics.documentedPeakFloorEth ?? 0));
 
+  renderRanking(rows);
   $('nftGrid').replaceChildren(...rows.map(({ item, live }) => card(item, live)));
 
   const qualified = rows.filter(({ metrics }) => metrics.qualifiesHistoricalRule === 'qualified');

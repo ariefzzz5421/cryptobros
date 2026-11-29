@@ -12,8 +12,8 @@ import * as openSea from '../server/providers/opensea.mjs';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 
-test('the historical rule is peak floor >= 0.1 ETH and lifetime volume >= 25 ETH', () => {
-  assert.equal(HISTORICAL_RULE.peakFloorEth, 0.1);
+test('the historical rule is peak floor >= 1 ETH and lifetime volume >= 25 ETH', () => {
+  assert.equal(HISTORICAL_RULE.peakFloorEth, 1);
   assert.equal(HISTORICAL_RULE.lifetimeVolumeEth, 25);
 });
 
@@ -86,7 +86,7 @@ test('every researched collection clears the peak-floor condition or says why no
     }
     assert.ok(
       metrics.documentedPeakFloorEth >= HISTORICAL_RULE.peakFloorEth,
-      `${item.slug}: documented peak floor is below the 0.1 ETH condition`,
+      `${item.slug}: documented peak floor is below the 1 ETH condition`,
     );
   }
 });
