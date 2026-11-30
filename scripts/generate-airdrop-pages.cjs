@@ -55,6 +55,12 @@ const template = (item) => `<!DOCTYPE html>
     <div id="rankingFlag"></div>
   </header>
 
+  <section class="panel doc-section" id="loreSection">
+    <p class="eyebrow">Lore</p>
+    <h2>The story of the drop</h2>
+    <div class="doc-prose" id="docLore"></div>
+  </section>
+
   <section class="panel doc-section">
     <p class="eyebrow">Evidence board</p>
     <h2>What was actually measured</h2>
@@ -72,6 +78,12 @@ const template = (item) => `<!DOCTYPE html>
     <p class="eyebrow">Valuation</p>
     <h2>Two measurements, never mixed</h2>
     <div class="valuation-board" id="valuationBoard"></div>
+  </section>
+
+  <section class="panel doc-section" id="tokenomicsSection">
+    <p class="eyebrow">Tokenomics</p>
+    <h2>Tokenomics &amp; distribution</h2>
+    <dl class="tokenomics-grid" id="tokenomicsPanel"></dl>
   </section>
 
   <section class="panel doc-section">

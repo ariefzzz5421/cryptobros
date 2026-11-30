@@ -237,11 +237,39 @@
   grid-column: 2 / -1;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 12px;
   color: var(--muted);
   font-size: 11px;
 }
+
+.airdrop-card-year { font-weight: 650; }
+
+/* Case-open button: the board's single action since the external
+   source links moved into each case's Sources footer. */
+.airdrop-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink-2);
+  background: var(--plane);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.airdrop-open-btn:hover,
+.airdrop-open-btn:focus-visible {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.airdrop-open-arrow { color: var(--accent); font-weight: 700; }
 
 .airdrop-top30-foot {
   display: flex;

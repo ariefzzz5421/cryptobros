@@ -10,7 +10,7 @@
 import { el, fmtClock } from './utils.js';
 import { brandedSourceLink } from './source-brands.js';
 import {
-  loadAirdrops, findCase, walletFunnel,
+  loadAirdrops, findCase, walletFunnel, recipientCount, recipientCountLabel,
   fmtBigUsd, fmtWallets, fmtTokens, fmtAirdropDate,
 } from './airdrop-config.js';
 import { airdropLogoUrl, airdropInitials, ALL_TIME_AIRDROP_TOP_30 } from './airdrop-leaderboard.js';
@@ -43,6 +43,87 @@ function statCard({ label, value, sub, source, tone }) {
     sub ? el('p', { class: 'evidence-sub' }, sub) : null,
     source ? el('p', { class: 'evidence-source' }, sourceTag(source)) : null,
   );
+}
+
+/* The lore: a short sourced narrative, mirroring the NFT case pages.
+   A case with no lore yet loses the section rather than showing a
+   placeholder. */
+function renderLore(item) {
+  const section = $('loreSection');
+  if (!section) return;
+  if (!item.lore) {
+    section.remove();
+    return;
+  }
+  $('docLore').replaceChildren(
+    ...item.lore.split('\n\n').map((paragraph) => el('p', {}, paragraph)),
+  );
+}
+
+/* Tokenomics & distribution: the structured facts in one panel. A fact
+   the research could not source is omitted — the panel never prints an
+   estimate in place of a missing number. */
+function renderTokenomics(item) {
+  const rows = [];
+  const row = (label, valueNode, note, source) => rows.push(el('div', {},
+    el('dt', {}, label),
+    el('dd', { class: 'num' }, valueNode),
+    note ? el('p', { class: 'tokenomics-note' }, note) : null,
+    source ? el('p', { class: 'evidence-source' }, sourceTag(source)) : null,
+  ));
+  const withUnit = (text) => [text, el('span', { class: 'unit' }, ` ${item.tokenSymbol}`)];
+
+  if (Number.isFinite(item.totalSupply)) {
+    row('Total supply', withUnit(fmtTokens(item.totalSupply)));
+  }
+  if (Number.isFinite(item.maxSupply)) {
+    row('Max supply', withUnit(fmtTokens(item.maxSupply)), item.maxSupplyNote || null);
+  } else if (item.maxSupplyNote) {
+    rows.push(el('div', {},
+      el('dt', {}, 'Max supply'),
+      el('dd', {}, 'No fixed cap'),
+      el('p', { class: 'tokenomics-note' }, item.maxSupplyNote),
+    ));
+  }
+  const allocation = item.tokensAllocated ?? item.tokensActuallyDistributed;
+  if (Number.isFinite(allocation)) {
+    row(
+      item.tokensAllocated != null ? 'Allocated to the airdrop' : 'Tokens distributed',
+      withUnit(fmtTokens(allocation)),
+    );
+  }
+  if (Number.isFinite(item.percentSupplyDistributed)) {
+    row('Share of supply', `${item.percentSupplyDistributed}%`, 'of total supply, as distributed');
+  }
+  if (Number.isFinite(item.valueAtDistributionUsd)) {
+    row('Value at distribution',
+      fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier),
+      null, item.valueAtDistributionSource || null);
+  }
+  const recipients = recipientCount(item);
+  if (Number.isFinite(recipients)) {
+    row('Recipients', fmtWallets(recipients), recipientCountLabel(item));
+  }
+  if (item.claimStart) {
+    row('Claim window',
+      `${fmtAirdropDate(item.claimStart)} → ${item.claimEnd ? fmtAirdropDate(item.claimEnd) : 'no fixed end'}`);
+  }
+  if (item.airdropVesting?.text) {
+    rows.push(el('div', {},
+      el('dt', {}, 'Airdrop vesting'),
+      el('p', { class: 'tokenomics-note' }, item.airdropVesting.text),
+      item.airdropVesting.source
+        ? el('p', { class: 'evidence-source' }, sourceTag(item.airdropVesting.source))
+        : null,
+    ));
+  }
+
+  const panel = $('tokenomicsPanel');
+  if (!rows.length) {
+    $('tokenomicsSection')?.remove();
+    return;
+  }
+  panel.replaceChildren(...rows);
 }
 
 function renderTopCards(item) {
@@ -281,9 +362,11 @@ async function init() {
     const item = findCase(data, slug);
     if (!item) throw new Error(`No airdrop case for “${slug}”`);
     renderHero(item);
+    renderLore(item);
     renderTopCards(item);
     renderFlow(item);
     renderValuations(item);
+    renderTokenomics(item);
     factorList('whyList', item.whyItSucceeded, 'No success factors are documented for this distribution.');
     factorList('weaknessList', item.weaknesses, 'No weaknesses are documented for this distribution.');
     $('mechanism').textContent = item.distributionMechanism;

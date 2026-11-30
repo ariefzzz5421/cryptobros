@@ -107,7 +107,7 @@ const COPY = {
     'label.publishedCountSummary': 'across {matched} of {total} cases that published a count',
     'label.atDistribution': 'at distribution', 'label.airdropResearchReady': 'Airdrop research ready · top 30 + sourced deep cases',
     'label.publishedCount': 'cases that published a count', 'label.launchDayBasis': 'by value at distribution',
-    'label.peakHistoricalTable': 'Historical table', 'label.reconstructed': 'Reconstructed',
+
     'label.projectResearch': 'Project research', 'label.openCase': 'Open case',
     'label.thesis': 'Thesis', 'label.whyItPumped': 'Why it pumped', 'label.reasonsFactors': 'Reasons and factors',
     'label.marketSnapshot': 'Market snapshot', 'label.triggers': 'Triggers', 'label.identity': 'Identity',
@@ -219,7 +219,7 @@ const COPY = {
     'label.publishedCountSummary': 'tercatat pada {matched} dari {total} kasus yang mengumumkan jumlah',
     'label.atDistribution': 'saat distribusi', 'label.airdropResearchReady': 'Riset airdrop siap · 30 teratas + kasus bersumber',
     'label.publishedCount': 'kasus yang mengumumkan jumlahnya', 'label.launchDayBasis': 'berdasarkan nilai saat distribusi',
-    'label.peakHistoricalTable': 'Tabel historis', 'label.reconstructed': 'Direkonstruksi',
+
     'label.projectResearch': 'Riset proyek', 'label.openCase': 'Buka kasus',
     'label.thesis': 'Tesis', 'label.whyItPumped': 'Alasan harga naik', 'label.reasonsFactors': 'Alasan dan faktor',
     'label.marketSnapshot': 'Snapshot pasar', 'label.triggers': 'Pemicu', 'label.identity': 'Identitas',
@@ -331,7 +331,7 @@ const COPY = {
     'label.publishedCountSummary': '在已公布数量的 {total} 个案例中有 {matched} 个',
     'label.atDistribution': '在发放时', 'label.airdropResearchReady': '空投研究已就绪 · 前30名与有来源案例',
     'label.publishedCount': '个已公布数量的案例', 'label.launchDayBasis': '按分发时价值排序',
-    'label.peakHistoricalTable': '历史数据表', 'label.reconstructed': '重建估算',
+
     'label.projectResearch': '项目研究', 'label.openCase': '查看案例',
     'label.thesis': '核心论点', 'label.whyItPumped': '上涨原因', 'label.reasonsFactors': '原因与因素',
     'label.marketSnapshot': '市场概况', 'label.triggers': '催化因素', 'label.identity': '身份信息',
@@ -443,7 +443,7 @@ const COPY = {
     'label.publishedCountSummary': '件数を公表した {total} 件中 {matched} 件',
     'label.atDistribution': '配布時', 'label.airdropResearchReady': 'エアドロップ調査の準備完了 · 上位30件と出典付き事例',
     'label.publishedCount': '件の公表済み件数', 'label.launchDayBasis': '配布時価値順',
-    'label.peakHistoricalTable': '過去の一覧', 'label.reconstructed': '再構成値',
+
     'label.projectResearch': 'プロジェクト調査', 'label.openCase': '事例を開く',
     'label.thesis': '投資仮説', 'label.whyItPumped': '上昇した理由', 'label.reasonsFactors': '理由と要因',
     'label.marketSnapshot': '市場スナップショット', 'label.triggers': 'きっかけ', 'label.identity': 'プロジェクト情報',

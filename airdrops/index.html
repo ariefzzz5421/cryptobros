@@ -27,18 +27,18 @@
 <main class="wrap">
   <section class="route-hero cases-hero">
     <div>
-      <p class="eyebrow">Airdrop intelligence · historical distributions</p>
       <h2>Airdrop cases</h2>
-      <p>Compare historical distribution value and open sourced project dossiers.</p>
-      <p class="hero-meta">Research cutoff <strong id="researchCutoff">—</strong></p>
     </div>
-    <div class="hero-kpis">
-      <article><span>Top leaderboard</span><strong>30</strong><small>ranked historical airdrop events</small></article>
-      <article><span>Project cases</span><strong id="kpiCases">—</strong><small id="kpiCasesSub">with sourced distribution research</small></article>
-      <article><span>Total launch-day value</span><strong id="kpiValue">—</strong><small>strict sourced case set only</small></article>
-      <article><span>Recipient wallets</span><strong id="kpiWallets">—</strong><small id="kpiWalletsSub">where a count was published</small></article>
-      <article><span>Largest launch-day case</span><strong id="kpiLargest">—</strong><small id="kpiLargestSub">by value at distribution</small></article>
+  </section>
+
+  <section class="panel" aria-labelledby="airdropYearTitle">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">All-time board · by distribution year</p>
+        <h2 id="airdropYearTitle">Airdrop value by year</h2>
+      </div>
     </div>
+    <div id="airdropYearChart"><div class="panel-loading"><span class="spinner"></span> Building yearly chart…</div></div>
   </section>
 
   <section class="panel airdrop-top30-panel" id="airdropTop30">
@@ -55,7 +55,7 @@
     </div>
     <div id="top30Board"><div class="panel-loading"><span class="spinner"></span> Building top-30 board…</div></div>
     <div class="airdrop-top30-foot">
-      <span>2020–2023 legacy rows use CoinGecko's historical table. Large 2024–2025 additions are reconstructed from disclosed allocations and token ATH prices. Round-specific airdrops remain separate events.</span>
+      <span>2020–2023 legacy rows use CoinGecko's historical table. Large 2024–2025 additions are built from disclosed allocations and token ATH prices. Round-specific airdrops remain separate events.</span>
       <a href="https://www.coingecko.com/research/publications/biggest-crypto-airdrops" target="_blank" rel="noreferrer">Base historical dataset ↗</a>
     </div>
   </section>

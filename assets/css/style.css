@@ -5372,6 +5372,52 @@ a.rank-card-title::after {
   align-items: center;
   flex-wrap: wrap;
 }
+/* The airdrop yearly chart follows the same one-row controls rule
+   (basis note left, year select right). */
+#airdropYearChart .interactive-chart-controls {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.chart-controls-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* --- airdrop case: lore + tokenomics & distribution panel -------------- */
+.tokenomics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.tokenomics-grid > div {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.tokenomics-grid dt {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.tokenomics-grid dd {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.tokenomics-grid dd .unit { color: var(--muted); font-size: 12px; font-weight: 500; }
+.tokenomics-grid .tokenomics-note {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.tokenomics-grid .evidence-source { margin: 6px 0 0; }
 .pay-legend {
   display: flex;
   flex-wrap: wrap;

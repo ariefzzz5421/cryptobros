@@ -33,6 +33,15 @@
   --seg-moonpay: #9a6bff;
   --seg-p2p: #ec5b9d;
   --seg-other: #767e87;
+  /* Airdrop yearly chart segment palette: one flat colour per top token,
+     stable across years (brand-adjacent hues, lifted for the dark plane). */
+  --seg-hype: #3ddc97;
+  --seg-uni: #ff007a;
+  --seg-ape: #5b8cff;
+  --seg-strk: #f0714f;
+  --seg-pengu: #7cc7e8;
+  --seg-dydx: #8a87ff;
+  --seg-jup: #a3d635;
   --color-focus: oklch(78% 0.15 252);
   --font-display: "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
@@ -84,6 +93,13 @@
   --seg-moonpay: #7c3aed;
   --seg-p2p: #db2777;
   --seg-other: #9aa3ab;
+  --seg-hype: #0d9d6c;
+  --seg-uni: #d6006d;
+  --seg-ape: #2456d6;
+  --seg-strk: #ea580c;
+  --seg-pengu: #0284c7;
+  --seg-dydx: #4f46e5;
+  --seg-jup: #65a30d;
   --color-paper: oklch(92.5% 0.012 255);
   --color-paper-2: oklch(98% 0.004 255);
   --color-paper-3: oklch(95% 0.008 255);

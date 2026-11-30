@@ -11,15 +11,15 @@ import { t } from './i18n.js';
 import { chainChip } from './chain-icons.js';
 import { rankBoard, rankCard } from './ranking-board.js';
 import {
-  loadAirdrops, RANKINGS, rankByDistributionValue, recipientCount, recipientCountLabel,
+  loadAirdrops, RANKINGS, recipientCount, recipientCountLabel,
   fmtBigUsd, fmtWallets, fmtTokens, fmtAirdropDate,
 } from './airdrop-config.js';
 import {
   ALL_TIME_AIRDROP_TOP_30,
-  AIRDROP_RESEARCH_CUTOFF,
   airdropLogoUrl,
   airdropInitials,
 } from './airdrop-leaderboard.js';
+import { renderAirdropChart } from './airdrop-chart.js';
 
 const $ = (id) => document.getElementById(id);
 const state = { data: null, ranking: 'distribution', top30Year: 'all' };
@@ -105,6 +105,19 @@ function renderTop30Controls() {
   }, entry.label)));
 }
 
+/* The small case-open button that replaced the board's Source links:
+   the external sources themselves now live in each case's Sources
+   footer (the board rows' links were added to the case source lists),
+   so the board only needs one action — open the case. */
+function caseOpenButton(item) {
+  if (!item.slug) return null;
+  return el('a', {
+    class: 'airdrop-open-btn',
+    href: `/airdrops/${item.slug}/`,
+    'aria-label': `Open the ${item.project} airdrop case`,
+  }, 'Case', el('span', { class: 'airdrop-open-arrow', 'aria-hidden': 'true' }, '→'));
+}
+
 function renderTop30() {
   const rows = top30Rows();
   const table = el('table', { class: 'data-table airdrop-top30-table' });
@@ -113,8 +126,7 @@ function renderTop30() {
     el('th', { scope: 'col' }, 'Project'),
     el('th', { scope: 'col' }, 'Year'),
     el('th', { class: 'r', scope: 'col' }, 'Peak value of allocation'),
-    el('th', { scope: 'col' }, 'Basis'),
-    el('th', { class: 'r', scope: 'col' }, 'Source'),
+    el('th', { class: 'r', scope: 'col' }, ''),
   )));
   const body = el('tbody');
 
@@ -123,16 +135,6 @@ function renderTop30() {
       projectNameNode(item),
       el('small', {}, `$${item.symbol}${item.round ? ` · round ${item.round}` : ''}`),
     );
-    const sourceLinks = [
-      item.sourceHref ? el('a', {
-        class: 'airdrop-source-link', href: item.sourceHref, target: '_blank', rel: 'noreferrer',
-        title: item.sourceLabel || 'Airdrop source', 'aria-label': `${item.project} airdrop source`,
-      }, 'Source') : null,
-      item.marketHref ? el('a', {
-        class: 'airdrop-source-link', href: item.marketHref, target: '_blank', rel: 'noreferrer',
-        title: 'Token ATH market record', 'aria-label': `${item.project} ATH market record`,
-      }, 'ATH') : null,
-    ].filter(Boolean);
 
     body.append(el('tr', {},
       el('td', { class: 'rank-cell num' }, String(item.rank)),
@@ -142,11 +144,7 @@ function renderTop30() {
         el('span', { class: 'airdrop-value-main' }, fmtBigUsd(item.valueUsd)),
         item.formula ? el('small', { class: 'airdrop-formula' }, item.formula) : null,
       ),
-      el('td', {},
-        el('span', { class: 'airdrop-source-kind' }, item.formula ? 'Reconstructed' : 'Historical table'),
-        item.allocation ? el('small', { class: 'airdrop-formula' }, item.allocation) : null,
-      ),
-      el('td', { class: 'r' }, ...sourceLinks),
+      el('td', { class: 'r' }, caseOpenButton(item)),
     ));
   });
   table.append(body);
@@ -166,13 +164,8 @@ function renderTop30() {
         item.formula ? el('small', { class: 'airdrop-formula' }, item.formula) : null,
       ),
       el('div', { class: 'airdrop-card-meta' },
-        el('span', {}, String(item.year)),
-        el('span', {}, '·'),
-        el('span', { class: 'airdrop-source-kind' }, item.formula ? 'Reconstructed' : 'Historical table'),
-        item.sourceHref ? el('a', {
-          class: 'airdrop-source-link', href: item.sourceHref, target: '_blank', rel: 'noreferrer',
-          'aria-label': `${item.project} source`,
-        }, 'Source') : null,
+        el('span', { class: 'airdrop-card-year num' }, String(item.year)),
+        caseOpenButton(item),
       ),
     )));
 
@@ -333,37 +326,17 @@ function renderMethod() {
   $('methodWhy').textContent = method.whyNotTheUsualList;
 }
 
-function renderKpis() {
-  const ranked = rankByDistributionValue(state.data.cases);
-  const total = ranked.reduce((sum, item) => sum + item.valueAtDistributionUsd, 0);
-  const walletRows = state.data.cases.filter((item) => Number.isFinite(recipientCount(item)));
-  const wallets = walletRows.reduce((sum, item) => sum + recipientCount(item), 0);
-
-  $('kpiCases').textContent = String(state.data.cases.length);
-  $('kpiCasesSub').textContent = t('label.sourcedCases');
-  $('kpiValue').textContent = fmtBigUsd(total);
-  $('kpiWallets').textContent = fmtWallets(wallets);
-  $('kpiWalletsSub').textContent = t('label.publishedCountSummary')
-    .replace('{matched}', fmtWallets(walletRows.length))
-    .replace('{total}', fmtWallets(state.data.cases.length));
-  $('kpiLargest').textContent = ranked[0] ? ranked[0].tokenSymbol : 'Unavailable';
-  $('kpiLargestSub').textContent = ranked[0]
-    ? `${fmtBigUsd(ranked[0].valueAtDistributionUsd, ranked[0].valueAtDistributionQualifier)} ${t('label.atDistribution')}`
-    : t('label.launchDayBasis');
-  $('researchCutoff').textContent = fmtAirdropDate(state.data.researchCutoff || AIRDROP_RESEARCH_CUTOFF);
-  $('updatedAt').textContent = fmtClock(Date.now());
-}
-
 async function init() {
   try {
     renderTop30Controls();
     renderTop30();
+    renderAirdropChart($('airdropYearChart'));
     state.data = await loadAirdrops();
-    renderKpis();
     renderControls();
     renderRanking();
     renderGrid();
     renderMethod();
+    $('updatedAt').textContent = fmtClock(Date.now());
     setStatus(t('label.airdropResearchReady'), 'ok');
   } catch (error) {
     console.error(error);
@@ -379,7 +352,6 @@ window.addEventListener('localechange', () => {
   if (!state.data) return;
   renderTop30Controls();
   renderTop30();
-  renderKpis();
   renderControls();
   renderRanking();
   renderGrid();
