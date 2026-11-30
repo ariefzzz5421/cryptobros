@@ -191,9 +191,29 @@ function renderJurisdictionTable(agg) {
   holder.append(table);
 }
 
+/* Mirror the globe selection in the homepage ranking: highlight the
+   matching row and reveal it inside the list if it is out of view. */
+function syncRankSelection(name) {
+  const list = $('rankList');
+  if (!list) return;
+  list.querySelectorAll('.rank-item').forEach((item) => {
+    const match = name != null && item.querySelector('.rank-name')?.textContent === name;
+    item.classList.toggle('is-selected', match);
+    if (!match) return;
+    const box = list.getBoundingClientRect();
+    const rect = item.getBoundingClientRect();
+    if (rect.top < box.top || rect.bottom > box.bottom) {
+      item.scrollIntoView({
+        block: 'nearest',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    }
+  });
+}
+
 function renderDetail(row) {
   const card = $('detailCard');
-  if (!row) { card.hidden = true; card.innerHTML = ''; return; }
+  if (!row) { card.hidden = true; card.innerHTML = ''; syncRankSelection(null); return; }
   const agg = state.agg;
   const rank = agg.rows.indexOf(row) + 1;
 
@@ -218,6 +238,7 @@ function renderDetail(row) {
     exchangeTable(row),
   );
   card.hidden = false;
+  syncRankSelection(row.name);
 }
 
 function stat(label, value) {

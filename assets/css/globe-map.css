@@ -248,10 +248,26 @@
   overflow-y: auto;
   background: var(--surface);
 }
-.map-route-panel:fullscreen .globe-holder #mapCanvas {
+.map-route-panel:fullscreen .globe-holder #mapCanvas,
+.map-route-panel.is-fullview .globe-holder #mapCanvas {
   height: calc(100dvh - 280px);
   min-height: 420px;
 }
+
+/* CSS full-view: the fallback for platforms without an element
+   fullscreen API (iPhone Safari). The panel pins to the viewport and
+   scrolls internally; the root element locks page scroll behind it.
+   Entering/leaving resizes the holder, so the globe's ResizeObserver
+   redraws the canvas at the new size exactly as in native fullscreen. */
+.map-route-panel.is-fullview {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow-y: auto;
+  border-radius: 0;
+  background: var(--surface);
+}
+html.globe-fullview-lock { overflow: hidden; }
 
 @media (max-width: 980px) {
   .globe-holder { height: auto; }

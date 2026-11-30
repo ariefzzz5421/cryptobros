@@ -35,7 +35,6 @@
       <p class="eyebrow">Bitcoin · supply schedule</p>
       <h2>Bitcoin Halving</h2>
       <p>Every 210,000 blocks the block subsidy paid to miners is cut in half. Four halvings have completed; the fifth, at block 1,050,000, cuts the reward from 3.125 to 1.5625 BTC.</p>
-      <p class="hero-meta">Countdown basis <strong>block-height estimate — not a live node feed</strong></p>
     </div>
     <div class="hero-kpis">
       <article><span>Next halving block</span><strong class="num">1,050,000</strong><small>the fifth halving</small></article>
@@ -64,7 +63,6 @@
       <div>
         <p class="eyebrow">History</p>
         <h2>Four completed halvings</h2>
-        <p class="panel-sub">Dates and block heights are chain record. Prices are the approximate BTC/USD level on the day.</p>
       </div>
     </div>
     <div class="table-scroll">
@@ -92,9 +90,13 @@
   <section class="panel doc-section">
     <p class="eyebrow">Mechanics</p>
     <h2>What the halving is</h2>
-    <div class="doc-prose">
-      <p>Bitcoin issues new coins as a subsidy inside each block's coinbase transaction. The subsidy started at 50 BTC and is halved every 210,000 blocks — roughly four years at the protocol's ten-minute block target. The halving is not scheduled by date; it triggers at an exact block height, which is why every countdown, this one included, is an estimate.</p>
-      <p>Because each era issues half the previous era's total, the supply series converges on a hard cap of 21 million BTC. About 95% of that supply has already been mined. The subsidy falls below one satoshi and ends around the year 2140, after 32 halvings; from then on miners are paid from transaction fees alone.</p>
+    <div class="fact-grid">
+      <article><span>Blocks per era</span><strong class="num">210,000</strong><small>then the subsidy halves</small></article>
+      <article><span>Supply cap</span><strong class="num">21,000,000</strong><small>BTC, hard limit</small></article>
+      <article><span>Already mined</span><strong class="num">≈95%</strong><small>of the cap</small></article>
+      <article><span>First subsidy</span><strong class="num">50 BTC</strong><small>per block, 2009</small></article>
+      <article><span>Block target</span><strong class="num">~10 min</strong><small>per block</small></article>
+      <article><span>Subsidy ends</span><strong class="num">≈2140</strong><small>after 32 halvings</small></article>
     </div>
   </section>
 
@@ -103,11 +105,9 @@
       <div>
         <p class="eyebrow">Supply schedule</p>
         <h2 id="supplyChartTitle">Issuance toward the 21M cap</h2>
-        <p class="panel-sub">Computed from the protocol schedule itself: 210,000-block eras from the 2009 genesis block, the subsidy halving each era. Switch between cumulative supply and the per-block subsidy steps.</p>
       </div>
     </div>
     <div id="supplyChart"><div class="panel-loading"><span class="spinner"></span> Computing schedule…</div></div>
-    <p class="note">Each era issues half the bitcoin of the era before it: 10.5M, 5.25M, 2.625M, 1.3125M, 656,250, then 328,125 BTC. The subsidy reaches zero around 2140, after 33 halvings.</p>
   </section>
 
 </main>

@@ -82,19 +82,47 @@ setInterval(() => {
 
 /* --- issuance chart -------------------------------------------------------
  *
- * Everything below is computed from the protocol schedule itself, so it
- * needs no data feed: eras of 210,000 blocks from the 2009 genesis block,
- * subsidy 50 / 2^era BTC, 33 subsidised eras, converging on the 21M cap.
- * Cumulative supply is piecewise-linear in block height (constant subsidy
- * inside an era), so era-boundary points describe it exactly. */
+ * One clean chart: cumulative BTC issued over TIME. Everything is
+ * computed from the protocol schedule itself, so it needs no data feed:
+ * eras of 210,000 blocks from the 2009 genesis block, subsidy 50 / 2^era
+ * BTC, converging on the 21M cap.
+ *
+ * The window runs genesis → ~2036 (the start of era 7) so the curve's
+ * shape stays readable; plotting all 33 eras to block 6,930,000 crushed
+ * everything that matters into the left sliver of the old chart.
+ *
+ * Block → date mapping: completed eras are placed on their chain-record
+ * dates (the same dates the history table carries); future blocks use
+ * the page's estimate basis (ESTIMATE anchor + ten-minute blocks), so
+ * the chart, the countdown and the KPIs always agree. */
+
+const el = (tag, attrs = {}, ...children) => {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value == null || value === false) continue;
+    if (key === 'class') node.className = value;
+    else if (key === 'hidden') node.hidden = Boolean(value);
+    else node.setAttribute(key, String(value));
+  }
+  node.append(...children);
+  return node;
+};
+const svgEl = (tag, attrs = {}, ...children) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value != null) node.setAttribute(key, String(value));
+  }
+  node.append(...children);
+  return node;
+};
 
 const ERA_BLOCKS = 210_000;
 const SUBSIDISED_ERAS = 33;
 const FINAL_BLOCK = ERA_BLOCKS * SUBSIDISED_ERAS; // 6,930,000
 const CAP_BTC = 21_000_000;
+const WINDOW_END_BLOCK = ERA_BLOCKS * 7; // 1,470,000 — start of era 7
 
 const subsidyAtEra = (era) => (era >= SUBSIDISED_ERAS ? 0 : 50 / 2 ** era);
-const eraOfBlock = (block) => Math.min(SUBSIDISED_ERAS - 1, Math.floor(block / ERA_BLOCKS));
 
 function supplyAtBlock(block) {
   let issued = 0;
@@ -107,262 +135,262 @@ function supplyAtBlock(block) {
   return issued;
 }
 
-const HALVING_MARKERS = [
-  { block: 210_000, year: '2012', done: true },
-  { block: 420_000, year: '2016', done: true },
-  { block: 630_000, year: '2020', done: true },
-  { block: 840_000, year: '2024', done: true },
-  { block: 1_050_000, year: '2028 est.', done: false },
+/* Chain-record dates of the era boundaries (genesis + four halvings). */
+const ERA_START_MS = [
+  Date.parse('2009-01-03T00:00:00.000Z'),
+  Date.parse('2012-11-28T00:00:00.000Z'),
+  Date.parse('2016-07-09T00:00:00.000Z'),
+  Date.parse('2020-05-11T00:00:00.000Z'),
+  Date.parse('2024-04-20T00:00:00.000Z'),
 ];
 
-const fmtBlock = (block) => (block >= 1e6
-  ? `${(block / 1e6).toFixed(2).replace(/0$/, '')}M`
-  : `${Math.round(block / 1000)}k`);
-const fmtBtc = (value) => value.toLocaleString('en-US', { maximumFractionDigits: value < 10 ? 4 : 0 });
+function dateForBlock(block) {
+  if (block <= ERA_START_MS.length * ERA_BLOCKS - ERA_BLOCKS) {
+    const era = Math.min(ERA_START_MS.length - 2, Math.floor(block / ERA_BLOCKS));
+    const frac = (block - era * ERA_BLOCKS) / ERA_BLOCKS;
+    return ERA_START_MS[era] + frac * (ERA_START_MS[era + 1] - ERA_START_MS[era]);
+  }
+  return ESTIMATE.asOfMs + (block - ESTIMATE.heightAtAsOf) * ESTIMATE.blockMs;
+}
+
+const WINDOW_START_MS = ERA_START_MS[0];
+const WINDOW_END_MS = dateForBlock(WINDOW_END_BLOCK);
+
+const fmtDateLong = (ms) => new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(ms));
+const fmtReward = (value) => (Number.isInteger(value) ? String(value) : String(value).replace(/0+$/, '').replace(/\.$/, ''));
+
+/* The six halvings inside the window. Dates for #1–#4 are the chain
+   record (identical to the history table); #5 takes its date from the
+   page estimate (the same etaMs the countdown counts to) and #6 is one
+   era beyond it on the same basis. */
+const nextEtaMs = estimateState(Date.now()).etaMs;
+const HALVINGS = [1, 2, 3, 4, 5, 6].map((n) => {
+  const block = n * ERA_BLOCKS;
+  const done = n <= 4;
+  const dateMs = done ? ERA_START_MS[n] : nextEtaMs + (n - 5) * ERA_BLOCKS * ESTIMATE.blockMs;
+  return {
+    n,
+    block,
+    dateMs,
+    done,
+    dateLabel: done ? fmtDateLong(dateMs) : `≈ ${fmtDateLong(dateMs)}`,
+    yearLabel: done ? String(new Date(dateMs).getUTCFullYear()) : `${new Date(dateMs).getUTCFullYear()} est.`,
+    rewardBefore: subsidyAtEra(n - 1),
+    rewardAfter: subsidyAtEra(n),
+    supply: supplyAtBlock(block),
+  };
+});
 
 function initSupplyChart() {
-  const holder = document.getElementById('supplyChart');
-  if (!holder) return;
-  const NS = 'http://www.w3.org/2000/svg';
-  const svgNode = (tag, attrs = {}) => {
-    const node = document.createElementNS(NS, tag);
-    Object.entries(attrs).forEach(([key, value]) => {
-      if (value != null) node.setAttribute(key, String(value));
-    });
-    return node;
-  };
-  const make = (tag, attrs = {}, ...kids) => {
-    const node = document.createElement(tag);
-    Object.entries(attrs).forEach(([key, value]) => {
-      if (value == null || value === false) return;
-      if (key === 'class') node.className = value;
-      else if (key.startsWith('on') && typeof value === 'function') node.addEventListener(key.slice(2), value);
-      else node.setAttribute(key, value);
-    });
-    kids.flat().forEach((kid) => {
-      if (kid != null && kid !== false) node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
-    });
-    return node;
+  const host = document.getElementById('supplyChart');
+  if (!host) return;
+  host.replaceChildren();
+  const state = {
+    selected: HALVINGS.findIndex((halving) => halving.n === 5),
+    hover: null,
+    width: 0,
+    height: 0,
+    view: null,
   };
 
-  const state = { mode: 'supply' };
-  const toggles = make('div', { class: 'chart-toggle-group', role: 'tablist', 'aria-label': 'Issuance chart mode' },
-    make('button', {
-      type: 'button', class: 'chart-toggle', role: 'tab', 'data-mode': 'supply',
-      onclick: () => { state.mode = 'supply'; draw(); },
-    }, 'Cumulative supply'),
-    make('button', {
-      type: 'button', class: 'chart-toggle', role: 'tab', 'data-mode': 'subsidy',
-      onclick: () => { state.mode = 'subsidy'; draw(); },
-    }, 'Block subsidy'),
-  );
-  const controls = make('div', { class: 'interactive-chart-controls' }, toggles,
-    make('span', { class: 'payments-delta num' }, '21M cap · 33 eras'));
-  const stage = make('div', { class: 'interactive-chart-stage' });
-  const live = make('div', { class: 'chart-selection', 'aria-live': 'polite' });
-  const coverage = make('p', { class: 'chart-coverage' },
-    'Computed from the subsidy schedule — no price or node data. Era boundaries are exact block heights; calendar years for completed halvings are the chain record, 2028 is the page estimate.');
-  holder.replaceChildren(controls, stage, live, coverage);
+  const readout = el('div', { class: 'halving-readout', 'aria-live': 'polite' });
+  const svg = svgEl('svg', {
+    class: 'history-chart halving-chart',
+    role: 'application',
+    tabindex: '0',
+    'aria-label': 'Cumulative bitcoin issued, 2009 to 2036. Use the left and right arrow keys to step between halvings.',
+  });
+  const tooltip = el('div', { class: 'chart-hover-card', hidden: true });
+  host.append(el('div', { class: 'history-chart-wrap' }, svg, tooltip), readout);
 
-  const boundaryBlocks = Array.from({ length: SUBSIDISED_ERAS + 1 }, (_, i) => i * ERA_BLOCKS);
+  const xFor = (ms, view) => view.left + ((ms - WINDOW_START_MS) / (WINDOW_END_MS - WINDOW_START_MS)) * view.plotW;
+  const yFor = (btc, view) => view.top + view.plotH - (btc / (CAP_BTC * 1.05)) * view.plotH;
+  const supplyPath = (view) => {
+    let d = '';
+    for (let block = 0; block <= WINDOW_END_BLOCK; block += 10_500) {
+      const x = xFor(dateForBlock(block), view).toFixed(1);
+      const y = yFor(supplyAtBlock(block), view).toFixed(1);
+      d += `${d ? 'L' : 'M'}${x} ${y}`;
+    }
+    return d;
+  };
 
-  function draw() {
-    toggles.querySelectorAll('button').forEach((button) => {
-      const active = button.dataset.mode === state.mode;
-      button.classList.toggle('is-active', active);
-      button.setAttribute('aria-selected', String(active));
-    });
-    stage.replaceChildren();
-
-    const width = Math.max(stage.clientWidth || 720, 300);
-    const height = width < 560 ? 320 : 380;
-    const pad = { top: 40, right: 18, bottom: 42, left: width < 560 ? 52 : 66 };
-    const plotWidth = width - pad.left - pad.right;
-    const plotHeight = height - pad.top - pad.bottom;
-    const x = (block) => pad.left + (block / FINAL_BLOCK) * plotWidth;
-
-    const isSupply = state.mode === 'supply';
-    const yMax = isSupply ? CAP_BTC * 1.04 : 55;
-    const valueAt = (block) => (isSupply ? supplyAtBlock(block) : subsidyAtEra(eraOfBlock(block)));
-    const y = (value) => pad.top + (1 - value / yMax) * plotHeight;
-
-    const root = svgNode('svg', {
-      viewBox: `0 0 ${width} ${height}`,
-      role: 'img',
-      tabindex: '0',
-      'aria-label': isSupply
-        ? 'Cumulative bitcoin issued by block height, approaching the 21 million cap. Use left and right arrow keys to inspect.'
-        : 'Block subsidy by block height, halving every 210,000 blocks from 50 bitcoin to zero. Use left and right arrow keys to inspect.',
-    });
-    const defs = svgNode('defs');
-    const gradient = svgNode('linearGradient', { id: 'supply-fill', x1: '0', y1: '0', x2: '0', y2: '1' });
-    gradient.append(
-      svgNode('stop', { offset: '0%', 'stop-color': PALETTE.seq[7], 'stop-opacity': 0.32 }),
-      svgNode('stop', { offset: '100%', 'stop-color': PALETTE.seq[7], 'stop-opacity': 0.02 }),
+  function renderReadout() {
+    const halving = HALVINGS[state.selected];
+    if (!halving) { readout.replaceChildren(); return; }
+    const cell = (label, value) => el('div', {}, el('span', {}, label), el('strong', { class: 'num' }, value));
+    readout.replaceChildren(
+      cell('Halving', `#${halving.n}${halving.done ? '' : ' · est.'}`),
+      cell('Date', halving.dateLabel),
+      cell('Block', halving.block.toLocaleString('en-US')),
+      cell('Block reward', `${fmtReward(halving.rewardBefore)} → ${fmtReward(halving.rewardAfter)} BTC`),
+      cell('Supply at block', `${Math.round(halving.supply).toLocaleString('en-US')} BTC`),
+      cell('Share of cap', `${((halving.supply / CAP_BTC) * 100).toFixed(2)}%`),
     );
-    defs.append(gradient);
-    root.append(defs);
-
-    /* y grid */
-    const yTicks = isSupply ? [0, 5e6, 1e7, 1.5e7, 2.1e7] : [0, 10, 20, 30, 40, 50];
-    yTicks.forEach((value) => {
-      const gy = y(value);
-      root.append(svgNode('line', { x1: pad.left, y1: gy, x2: width - pad.right, y2: gy, class: 'chart-grid-line' }));
-      const label = svgNode('text', { x: pad.left - 10, y: gy + 4, 'text-anchor': 'end', class: 'chart-axis-label' });
-      label.textContent = isSupply ? (value === 0 ? '0' : `${value / 1e6}M`) : String(value);
-      root.append(label);
-    });
-    if (isSupply) {
-      const capLabel = svgNode('text', {
-        x: width - pad.right, y: y(CAP_BTC) - 6, 'text-anchor': 'end', class: 'history-marker-label',
-      });
-      capLabel.textContent = '21M cap';
-      root.append(capLabel);
-    }
-
-    /* x ticks: halving blocks first, then every 1.05M */
-    const xTicks = [...new Set([0, ...HALVING_MARKERS.map((m) => m.block), 2_100_000, 3_150_000, 4_200_000, 5_250_000, 6_300_000, FINAL_BLOCK])];
-    xTicks.forEach((block) => {
-      const label = svgNode('text', {
-        x: x(block), y: pad.top + plotHeight + 18,
-        'text-anchor': block === 0 ? 'start' : block === FINAL_BLOCK ? 'end' : 'middle',
-        class: 'chart-axis-label',
-      });
-      label.textContent = block === 0 ? '0' : fmtBlock(block);
-      root.append(label);
-    });
-    const axisNote = svgNode('text', {
-      x: pad.left, y: height - 4, class: 'chart-axis-label',
-    });
-    axisNote.textContent = 'Block height';
-    root.append(axisNote);
-
-    /* series */
-    if (isSupply) {
-      const points = boundaryBlocks.map((block) => [x(block), y(supplyAtBlock(block))]);
-      const area = `M${points[0][0]},${y(0)} ${points.map(([px, py]) => `L${px.toFixed(1)},${py.toFixed(1)}`).join(' ')} L${points.at(-1)[0]},${y(0)} Z`;
-      root.append(svgNode('path', { d: area, fill: 'url(#supply-fill)' }));
-      root.append(svgNode('path', {
-        d: points.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)},${py.toFixed(1)}`).join(' '),
-        class: 'history-line',
-      }));
-    } else {
-      let d = '';
-      for (let era = 0; era < SUBSIDISED_ERAS; era++) {
-        const x0 = x(era * ERA_BLOCKS);
-        const x1 = x((era + 1) * ERA_BLOCKS);
-        const yy = y(subsidyAtEra(era));
-        d += `${era === 0 ? `M${x0},${yy}` : ` L${x0},${yy}`} L${x1},${yy}`;
-      }
-      root.append(svgNode('path', { d, class: 'history-line' }));
-    }
-
-    /* halving markers */
-    HALVING_MARKERS.forEach((marker) => {
-      const cx = x(marker.block);
-      root.append(svgNode('line', {
-        x1: cx, y1: pad.top, x2: cx, y2: pad.top + plotHeight,
-        class: 'history-crosshair halving-guide',
-      }));
-      root.append(svgNode('circle', {
-        cx, cy: y(valueAt(marker.block)), r: 4.5,
-        class: `history-marker${marker.done ? '' : ' is-next'}`,
-      }));
-      const label = svgNode('text', {
-        x: cx, y: pad.top - 10,
-        'text-anchor': cx > width - pad.right - 50 ? 'end' : 'middle',
-        class: 'history-marker-label',
-      });
-      label.textContent = marker.year;
-      root.append(label);
-    });
-
-    /* now marker (estimated height, same basis as the countdown) */
-    const { height: nowBlock } = estimateState(Date.now());
-    if (nowBlock <= FINAL_BLOCK) {
-      const cx = x(nowBlock);
-      root.append(svgNode('circle', {
-        cx, cy: y(valueAt(nowBlock)), r: 5, class: 'history-marker is-now',
-      }));
-      const label = svgNode('text', {
-        x: cx, y: y(valueAt(nowBlock)) - 12, 'text-anchor': 'middle', class: 'history-marker-label',
-      });
-      label.textContent = 'Now (est.)';
-      root.append(label);
-    }
-
-    const crosshair = svgNode('line', { y1: pad.top, y2: pad.top + plotHeight, class: 'history-crosshair', visibility: 'hidden' });
-    const hoverDot = svgNode('circle', { r: 5, class: 'history-hover-dot', visibility: 'hidden' });
-    root.append(crosshair, hoverDot);
-
-    const tip = make('div', { class: 'chart-hover-card', hidden: true });
-    const showBlock = (block, clientX = null, clientY = null) => {
-      const clamped = Math.max(0, Math.min(FINAL_BLOCK, Math.round(block)));
-      const era = eraOfBlock(clamped);
-      const issued = supplyAtBlock(clamped);
-      const cx = x(clamped);
-      const cy = y(valueAt(clamped));
-      crosshair.setAttribute('x1', cx);
-      crosshair.setAttribute('x2', cx);
-      crosshair.setAttribute('visibility', 'visible');
-      hoverDot.setAttribute('cx', cx);
-      hoverDot.setAttribute('cy', cy);
-      hoverDot.setAttribute('visibility', 'visible');
-      live.replaceChildren(
-        make('strong', {}, `Block ${fmtNumLocal(clamped)}`),
-        make('span', { class: 'num' }, isSupply
-          ? `${fmtBtc(issued)} BTC issued · ${(issued / CAP_BTC * 100).toFixed(2)}% of cap · subsidy ${fmtBtc(subsidyAtEra(era))} BTC`
-          : `Era ${era + 1} · subsidy ${fmtBtc(subsidyAtEra(era))} BTC per block · ${fmtBtc(issued)} BTC issued by here`),
-      );
-      tip.replaceChildren(
-        make('strong', {}, `Block ${fmtNumLocal(clamped)}`),
-        make('span', { class: 'num' }, isSupply ? `${fmtBtc(issued)} BTC` : `${fmtBtc(subsidyAtEra(era))} BTC / block`),
-        make('small', {}, `Era ${era + 1} of ${SUBSIDISED_ERAS}`),
-      );
-      tip.hidden = clientX == null;
-      if (clientX != null) {
-        const box = stage.getBoundingClientRect();
-        let left = clientX - box.left + 14;
-        let top = clientY - box.top + 14;
-        if (left + 190 > box.width) left = clientX - box.left - 194;
-        if (top + 84 > box.height) top = clientY - box.top - 88;
-        tip.style.left = `${Math.max(6, left)}px`;
-        tip.style.top = `${Math.max(6, top)}px`;
-      }
-    };
-    const fmtNumLocal = (value) => value.toLocaleString('en-US');
-
-    const overlay = svgNode('rect', {
-      x: pad.left, y: pad.top, width: plotWidth, height: plotHeight,
-      fill: 'transparent', class: 'history-overlay',
-    });
-    overlay.addEventListener('pointermove', (event) => {
-      const box = root.getBoundingClientRect();
-      const pointerX = ((event.clientX - box.left) / box.width) * width;
-      showBlock(((pointerX - pad.left) / plotWidth) * FINAL_BLOCK, event.clientX, event.clientY);
-    });
-    overlay.addEventListener('pointerleave', () => {
-      tip.hidden = true;
-      crosshair.setAttribute('visibility', 'hidden');
-      hoverDot.setAttribute('visibility', 'hidden');
-    });
-    let keyboardBlock = nowBlock;
-    root.addEventListener('keydown', (event) => {
-      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      if (event.key === 'Home') keyboardBlock = 0;
-      else if (event.key === 'End') keyboardBlock = FINAL_BLOCK;
-      else keyboardBlock += (event.key === 'ArrowLeft' ? -1 : 1) * ERA_BLOCKS / 7;
-      showBlock(keyboardBlock);
-    });
-    root.append(overlay);
-    stage.append(root, tip);
-    showBlock(nowBlock);
   }
 
-  draw();
-  window.addEventListener('themechange', draw);
-  window.addEventListener('resize', draw);
+  function render() {
+    const width = Math.max(300, host.clientWidth || 720);
+    const height = width < 560 ? 300 : 360;
+    state.width = width;
+    state.height = height;
+    const view = {
+      left: width < 560 ? 42 : 50,
+      right: 14,
+      top: 30,
+      bottom: 30,
+    };
+    view.plotW = width - view.left - view.right;
+    view.plotH = height - view.top - view.bottom;
+    state.view = view;
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.replaceChildren();
+
+    /* Y grid: 0/5M/10M/15M/20M — five mono labels, always ≥60px apart. */
+    for (const tick of [0, 5_000_000, 10_000_000, 15_000_000, 20_000_000]) {
+      const y = yFor(tick, view);
+      svg.append(
+        svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }),
+        svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 3, 'text-anchor': 'end' }, tick === 0 ? '0' : `${tick / 1_000_000}M`),
+      );
+    }
+    /* The 21M cap: dashed, labelled in the empty top-left of the plot. */
+    const capY = yFor(CAP_BTC, view);
+    svg.append(
+      svgEl('line', { class: 'halving-cap-line', x1: view.left, x2: width - view.right, y1: capY, y2: capY }),
+      svgEl('text', { class: 'chart-axis-label', x: view.left + 2, y: capY - 6 }, '21M cap'),
+    );
+
+    /* X grid: five-year ticks — ≈48px apart even at 360px. */
+    for (const year of [2010, 2015, 2020, 2025, 2030, 2035]) {
+      const x = xFor(Date.UTC(year, 0, 1), view);
+      svg.append(svgEl('text', {
+        class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle',
+      }, String(year)));
+    }
+
+    svg.append(svgEl('path', { class: 'history-line', d: supplyPath(view) }));
+
+    /* "Now" sits on the curve at the estimated current height. */
+    const nowState = estimateState(Date.now());
+    const nowX = xFor(dateForBlock(nowState.height), view);
+    const nowY = yFor(supplyAtBlock(nowState.height), view);
+    svg.append(svgEl('circle', { class: 'history-marker is-now', cx: nowX, cy: nowY, r: 3.5 }));
+
+    /* Halving markers with collision-free year labels: labels alternate
+       above/below, and a label that would still overlap its neighbour
+       flips to the other side. */
+    const points = HALVINGS.map((halving) => ({
+      halving,
+      x: xFor(halving.dateMs, view),
+      y: yFor(halving.supply, view),
+    }));
+    const placed = [];
+    points.forEach((point, index) => {
+      const halfW = point.halving.yearLabel.length * 3.4 + 4;
+      let side = index % 2 === 0 ? -1 : 1;
+      const collides = (s) => placed.some((other) => other.side === s
+        && Math.abs(other.x - point.x) < other.halfW + halfW + 6);
+      if (collides(side)) side = -side;
+      if (collides(side)) side = index % 2 === 0 ? -1 : 1;
+      placed.push({ x: point.x, halfW, side });
+      point.side = side;
+    });
+    for (const point of points) {
+      const { halving } = point;
+      const selected = HALVINGS[state.selected] === halving;
+      if (selected) {
+        svg.append(svgEl('line', {
+          class: 'history-crosshair', x1: point.x, x2: point.x, y1: view.top, y2: view.top + view.plotH,
+        }));
+      }
+      svg.append(svgEl('circle', {
+        class: `history-marker${selected ? ' is-selected' : halving.done ? '' : ' is-next'}`,
+        cx: point.x, cy: point.y, r: selected ? 6 : 4.5,
+      }));
+      svg.append(svgEl('text', {
+        class: 'history-marker-label',
+        x: point.x,
+        y: point.side < 0 ? point.y - 12 : point.y + 20,
+        'text-anchor': 'middle',
+      }, halving.yearLabel));
+    }
+
+    /* Hover guide for the marker nearest the pointer. */
+    if (state.hover) {
+      svg.append(
+        svgEl('line', {
+          class: 'history-crosshair', x1: state.hover.x, x2: state.hover.x, y1: view.top, y2: view.top + view.plotH,
+        }),
+        svgEl('circle', { class: 'history-hover-dot', cx: state.hover.x, cy: state.hover.y, r: 5 }),
+      );
+    }
+    svg.append(svgEl('rect', {
+      class: 'history-overlay', x: view.left, y: view.top, width: view.plotW, height: view.plotH, fill: 'transparent',
+    }));
+    renderReadout();
+  }
+
+  const nearestHalving = (clientX) => {
+    const view = state.view;
+    if (!view) return null;
+    const rect = svg.getBoundingClientRect();
+    const px = (clientX - rect.left) * (state.width / rect.width);
+    let best = null;
+    for (const halving of HALVINGS) {
+      const x = xFor(halving.dateMs, view);
+      if (!best || Math.abs(x - px) < Math.abs(best.x - px)) best = { halving, x, y: yFor(halving.supply, view) };
+    }
+    return best;
+  };
+
+  const select = (index) => {
+    state.selected = Math.max(0, Math.min(HALVINGS.length - 1, index));
+    render();
+  };
+
+  svg.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    const near = nearestHalving(event.clientX);
+    state.hover = near;
+    if (near) {
+      const wrap = svg.parentElement.getBoundingClientRect();
+      tooltip.hidden = false;
+      tooltip.replaceChildren(
+        el('strong', {}, `Halving #${near.halving.n}${near.halving.done ? '' : ' · est.'}`),
+        el('span', {}, `${near.halving.dateLabel} · ${fmtReward(near.halving.rewardBefore)} → ${fmtReward(near.halving.rewardAfter)} BTC`),
+      );
+      tooltip.style.left = `${Math.min(wrap.width - 170, Math.max(4, event.clientX - wrap.left + 12))}px`;
+      tooltip.style.top = `${Math.max(4, event.clientY - wrap.top - 12)}px`;
+    }
+    render();
+  });
+  svg.addEventListener('pointerleave', () => {
+    state.hover = null;
+    tooltip.hidden = true;
+    render();
+  });
+  svg.addEventListener('click', (event) => {
+    const near = nearestHalving(event.clientX);
+    if (near) select(HALVINGS.indexOf(near.halving));
+  });
+  svg.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') { event.preventDefault(); select(state.selected + 1); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); select(state.selected - 1); }
+    else if (event.key === 'Home') { event.preventDefault(); select(0); }
+    else if (event.key === 'End') { event.preventDefault(); select(HALVINGS.length - 1); }
+  });
+
+  render();
+  let resizeTimer;
+  const observer = new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(render, 80);
+  });
+  observer.observe(host);
+  window.addEventListener('themechange', render);
 }
 
 initSupplyChart();

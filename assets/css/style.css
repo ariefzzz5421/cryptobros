@@ -593,6 +593,57 @@ h1, h2, h3 {
 
 .era-fill.is-next { background: var(--color-accent); }
 
+/* Mechanics facts as compact stat cells (data, not prose). */
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.fact-grid article {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+.fact-grid span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.fact-grid strong { margin-top: 6px; font-size: 21px; line-height: 1.1; letter-spacing: -.02em; }
+.fact-grid small { margin-top: 5px; color: var(--ink-2); }
+
+@media (max-width: 720px) {
+  .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Halving chart selection readout: the tapped halving as data rows. */
+.halving-readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 22px;
+  margin-top: 12px;
+}
+.halving-readout > div { min-width: 0; }
+.halving-readout span {
+  display: block;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.halving-readout strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .halving-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.history-marker.is-selected { fill: var(--warn); stroke: var(--plane); stroke-width: 2; }
+.halving-cap-line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; opacity: .8; }
+
 /* v4 §2: source attribution is a small label plus links, never a paragraph. */
 .source-label {
   font-family: var(--font-outlier);
@@ -5343,34 +5394,62 @@ body {
 }
 
 /* ============================================================
-   Header fit — the brand must never be clipped on small phones
+   Header fit v2 — the brand must never be clipped on small phones
    ------------------------------------------------------------
-   Root cause: the header row's min-content width outgrew small
-   viewports. The brand wordmark is `white-space: nowrap` at 16px and
-   its wrapper had no `min-width: 0`, so the brand could not shrink;
-   beside it, `.head-actions` (also no `min-width: 0`) packs four
-   fixed-width controls — search 40px, the uiverse theme pill 54px
-   (its two-class selector in ui-upgrades.css outranks the 40px rule
-   earlier in this file), language 40px, nav launcher 40px — plus
-   gaps, ≈198px. Brand ≈150px + gap + actions ≈198px ≈ 356px of
-   min-content inside the 336px a 360px viewport offers the `.wrap`,
-   so the row was laid out wider than the sticky header and the
-   page's `overflow-x: clip` guard cut the excess at the left edge —
-   the logo and the "C" of "Crypto Bros" went off-screen.
-   The fix lets the brand text truncate instead of forcing width,
-   lets the actions row shrink, and trims the small-screen control
-   sizes so the whole row fits with room to spare at 360px.
+   The first pass (min-width: 0 + ellipsis + 38px controls) still
+   clipped on the owner's iPhone at 390–430px. Re-measured with every
+   header element at its real rendered size, the row's fixed content
+   was ≈324px — inside a 360px viewport's 336px, but with only ~12px
+   of slack, so iOS text inflation (no text-size-adjust guard was
+   set), a wider fallback font while Space Grotesk loads, or a small
+   page-zoom setting pushed it over and the sticky header's left
+   edge — logo first — went off-screen.
+
+   This pass removes the failure modes instead of shaving harder:
+   - text-size-adjust is pinned so iOS cannot inflate header text
+     beyond the sizes the budget assumes;
+   - flex discipline: `.head-actions` is `flex: none` (its buttons
+     are fixed-size and must never be squeezed), `.brand` is the
+     ONLY shrinkable item, the mark inside it is `flex: none`, and
+     the wordmark absorbs 100% of any squeeze via ellipsis. The
+     logo therefore cannot be compressed or pushed at any width;
+   - a hard small-screen budget (≤36rem), worst case at 360px:
+       wrap padding        2 × 12px          =  24px
+       brand mark          32px
+       brand gap           6px
+       wordmark            14px ≈ 88px (ellipsises below this)
+       head-inner gap      6px
+       search              36px
+       theme pill          44px (ui-upgrades.css ≤36rem rule)
+       language            36px
+       nav launcher        36px
+       action gaps         3 × 5px           =  15px
+       total fixed content                     ≈ 307px
+     → ≥29px of headroom at 360px, ≥59px at 390px, and the row
+     still fits at 390px under ~115% page zoom (339px effective).
    ============================================================ */
 
-.brand { min-width: 0; }
-.brand > div { min-width: 0; }
-.brand h1 { overflow: hidden; text-overflow: ellipsis; }
-.head-actions { min-width: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
-@media (max-width: 33.99rem) {
+.brand { min-width: 0; flex: 0 1 auto; }
+.brand > div { min-width: 0; }
+.brand-mark { flex: none; }
+.brand h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.head-actions { min-width: 0; flex: none; }
+
+/* Landscape phones: keep the logo clear of the notch cutout. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .site-head .wrap {
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (max-width: 36rem) {
   .head-inner { gap: 6px; }
   .brand { gap: 6px; }
-  .brand h1 { font-size: 15px; }
-  .head-actions { gap: 6px; }
-  .theme-toggle, .language-toggle, .nav-launcher { width: 38px; height: 38px; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 8px; }
+  .brand h1 { font-size: 14px; }
+  .head-actions { gap: 5px; }
+  .theme-toggle, .language-toggle, .nav-launcher { width: 36px; height: 36px; }
 }

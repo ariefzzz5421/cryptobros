@@ -46,6 +46,23 @@ function renderMapData(exchanges, btc) {
   renderSourceState();
 }
 
+/* Keep the ranking in step with the globe selection: if the selected
+   row sits outside the list's visible box, scroll the list itself just
+   enough to reveal it (the page is not scrolled). */
+function syncRankingSelection() {
+  const list = $('rankList');
+  const item = list?.querySelector('.rank-item.is-selected');
+  if (!list || !item) return;
+  const box = list.getBoundingClientRect();
+  const rect = item.getBoundingClientRect();
+  if (rect.top < box.top || rect.bottom > box.bottom) {
+    item.scrollIntoView({
+      block: 'nearest',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }
+}
+
 function renderDetail(row) {
   const card = $('detailCard');
   if (!row) {
@@ -79,6 +96,7 @@ function renderDetail(row) {
   );
   card.hidden = false;
   renderRankings();
+  syncRankingSelection();
 }
 
 function stat(label, value) {

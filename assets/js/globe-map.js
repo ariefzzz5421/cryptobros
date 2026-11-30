@@ -35,6 +35,8 @@ export class GlobeMap {
     this.selectedName = null;
     this.hoverName = null;
     this.markers = [];
+    this.labelRects = [];
+    this.flight = null;
     this._flagImages = new Map();
     this.ready = false;
     this.drag = null;
@@ -70,12 +72,14 @@ export class GlobeMap {
   }
 
   zoom(factor) {
+    this.flight = null;
     this.zoomLevel = clamp(this.zoomLevel * factor, this.minZoom, this.maxZoom);
     this._interacted();
     this.render();
   }
 
   reset() {
+    this.flight = null;
     this.centerLon = 12;
     this.centerLat = 12;
     this.zoomLevel = 1;
@@ -88,13 +92,43 @@ export class GlobeMap {
   focus(name) {
     const row = this.data?.rows?.find((item) => item.name === name && item.lat != null && item.lon != null);
     if (!row) return;
-    this.centerLon = wrapLon(row.lon);
-    this.centerLat = clamp(row.lat, -58, 68);
-    this.zoomLevel = Math.max(this.zoomLevel, 1.35);
+    this.flyTo(row);
+    this.onSelect(row);
+  }
+
+  /* Animated counterpart to the old instant focus(): rotate (and ease
+     the zoom in) until the jurisdiction sits at the centre of the
+     sphere. Longitude travels the short way around. The flight is
+     stepped from the render loop (_animate) so it stays in sync with
+     the frames that draw it; a drag, a wheel zoom or a reset cancels
+     it. Selection is applied up front so auto-rotate stays out of the
+     way and the ranking/detail sync happens immediately. */
+  flyTo(row) {
+    if (!row || row.lat == null || row.lon == null) return;
+    const toLon = wrapLon(row.lon);
+    const toLat = clamp(row.lat, -58, 68);
+    const toZoom = Math.max(this.zoomLevel, 1.35);
     this.selectedName = row.name;
     this._interacted();
+    if (this.reduceMotion) {
+      this.flight = null;
+      this.centerLon = toLon;
+      this.centerLat = toLat;
+      this.zoomLevel = toZoom;
+      this.render();
+      return;
+    }
+    this.flight = {
+      t0: performance.now(),
+      dur: 800,
+      fromLon: this.centerLon,
+      fromLat: this.centerLat,
+      fromZoom: this.zoomLevel,
+      dLon: wrapLon(toLon - this.centerLon),
+      toLat,
+      toZoom,
+    };
     this.render();
-    this.onSelect(row);
   }
 
   resize() {
@@ -115,6 +149,7 @@ export class GlobeMap {
 
     canvas.addEventListener('pointerdown', (event) => {
       canvas.setPointerCapture?.(event.pointerId);
+      this.flight = null;
       this.drag = { x: event.clientX, y: event.clientY, lon: this.centerLon, lat: this.centerLat };
       this.moved = false;
       this._interacted();
@@ -162,11 +197,24 @@ export class GlobeMap {
     canvas.addEventListener('click', (event) => {
       if (this.moved) return;
       const point = this._pos(event);
-      const marker = this._hitTest(point.x, point.y);
-      this.selectedName = marker?.row?.name === this.selectedName ? null : marker?.row?.name || null;
+      const hit = this._hitTest(point.x, point.y);
       this._interacted();
-      this.render();
-      this.onSelect(marker && this.selectedName ? marker.row : null);
+      if (!hit) {
+        if (this.selectedName) {
+          this.selectedName = null;
+          this.render();
+          this.onSelect(null);
+        }
+        return;
+      }
+      if (hit.row.name === this.selectedName) {
+        this.selectedName = null;
+        this.render();
+        this.onSelect(null);
+        return;
+      }
+      this.flyTo(hit.row);
+      this.onSelect(hit.row);
     });
 
     canvas.addEventListener('wheel', (event) => {
@@ -228,6 +276,16 @@ export class GlobeMap {
   }
 
   _hitTest(x, y) {
+    /* Label chips are drawn above the markers, so they win the hit
+       test: tapping a country's name flies to it, same as its dot. */
+    if (this.showLabels) {
+      for (let i = this.labelRects.length - 1; i >= 0; i -= 1) {
+        const rect = this.labelRects[i];
+        if (x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h) {
+          return rect.marker;
+        }
+      }
+    }
     for (let i = this.markers.length - 1; i >= 0; i -= 1) {
       const marker = this.markers[i];
       const rr = Math.max(11, marker.radius + 5);
@@ -240,7 +298,19 @@ export class GlobeMap {
   _animate(now) {
     const dt = Math.min(50, now - this.lastFrame);
     this.lastFrame = now;
-    if (!document.hidden && this.ready && this.autoRotate && !this.reduceMotion && !this.drag
+    if (this.flight) {
+      const flight = this.flight;
+      const progress = clamp((now - flight.t0) / flight.dur, 0, 1);
+      const eased = progress < .5
+        ? 4 * progress * progress * progress
+        : 1 - ((-2 * progress + 2) ** 3) / 2;
+      this.centerLon = wrapLon(flight.fromLon + flight.dLon * eased);
+      this.centerLat = flight.fromLat + (flight.toLat - flight.fromLat) * eased;
+      this.zoomLevel = flight.fromZoom + (flight.toZoom - flight.fromZoom) * eased;
+      if (progress >= 1) this.flight = null;
+      if (this.ready) this.render();
+    }
+    if (!document.hidden && this.ready && this.autoRotate && !this.reduceMotion && !this.drag && !this.flight
       && now - this.lastInteraction > 2400 && !this.selectedName) {
       this.centerLon = wrapLon(this.centerLon + dt * .0016);
       this.render();
@@ -276,6 +346,7 @@ export class GlobeMap {
 
     this._drawAtmosphere(ctx, cx, cy, r);
     this._drawMarkers(ctx);
+    this.labelRects = [];
     if (this.showLabels) this._drawLabels(ctx);
     this._syncViewLabel();
   }
@@ -470,11 +541,13 @@ export class GlobeMap {
       const flagGap = flag ? 4 : 0;
       const x = marker.x + marker.radius + 8;
       const y = marker.tipY;
+      const chip = { x: x - 5, y: y - 10, w: width + 10 + flagW + flagGap, h: 20 };
       ctx.fillStyle = PALETTE.map.labelBg;
-      ctx.fillRect(x - 5, y - 10, width + 10 + flagW + flagGap, 20);
+      ctx.fillRect(chip.x, chip.y, chip.w, chip.h);
       if (flag) ctx.drawImage(flag, x, y - 5, flagW, 10);
       ctx.fillStyle = PALETTE.ink;
       ctx.fillText(text, x + flagW + flagGap, y);
+      this.labelRects.push({ ...chip, marker });
     }
     ctx.restore();
   }
@@ -509,12 +582,21 @@ export class GlobeMap {
   }
 }
 
-/* Fullscreen toggle for a globe panel: a glass chip at the holder's
-   bottom-right corner. Fullscreen targets the whole panel so the ranking
-   context travels with the globe; the map's ResizeObserver on the canvas
-   picks up the new size and redraws, so no resize hook is needed here.
-   Icons are lucide maximize-2 / minimize-2, swapped on fullscreenchange
-   (which also covers the native ESC exit). */
+/* Full-view toggle for a globe panel: a glass chip at the holder's
+   bottom-right corner. Two mechanisms, one button:
+   - Native fullscreen where the platform offers it (desktop, Android,
+     iPad): requestFullscreen on the whole panel, so the ranking context
+     travels with the globe. fullscreenchange keeps the icon honest,
+     including the native ESC exit.
+   - CSS full-view everywhere else — iPhone Safari has no element
+     fullscreen API at all (it exists only for <video> there), which is
+     why the button used to do nothing on the owner's phone. The panel
+     gets .is-fullview (position:fixed; inset:0), body scroll locks,
+     and the same button (now showing minimize) or ESC exits.
+   In both modes the canvas box changes size, so the map's
+   ResizeObserver on the canvas redraws the globe at the new size —
+   no resize hook is needed here.
+   Icons are lucide maximize-2 / minimize-2. */
 const FULLSCREEN_MAXIMIZE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>';
 const FULLSCREEN_MINIMIZE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M10 14l-7 7"/></svg>';
 
@@ -530,17 +612,59 @@ export function attachFullscreenToggle(holder, panel) {
     button.className = 'globe-fullscreen-btn';
   }
   button.dataset.fullscreenWired = 'true';
+
+  const nativeRequest = typeof panel.requestFullscreen === 'function'
+    ? () => panel.requestFullscreen()
+    : (typeof panel.webkitRequestFullscreen === 'function'
+      ? () => panel.webkitRequestFullscreen()
+      : null);
+  const inNative = () => document.fullscreenElement === panel
+    || document.webkitFullscreenElement === panel;
+  const inCssView = () => panel.classList.contains('is-fullview');
+  const isActive = () => inNative() || inCssView();
+
   const sync = () => {
-    const active = document.fullscreenElement === panel;
+    const active = isActive();
     button.innerHTML = active ? FULLSCREEN_MINIMIZE : FULLSCREEN_MAXIMIZE;
-    button.setAttribute('aria-label', active ? 'Exit fullscreen' : 'View globe fullscreen');
+    button.setAttribute('aria-label', active ? 'Exit full view' : 'View globe full screen');
     button.setAttribute('aria-pressed', active ? 'true' : 'false');
   };
+  const enterCssView = () => {
+    panel.classList.add('is-fullview');
+    document.documentElement.classList.add('globe-fullview-lock');
+    sync();
+  };
+  const exitCssView = () => {
+    panel.classList.remove('is-fullview');
+    document.documentElement.classList.remove('globe-fullview-lock');
+    sync();
+  };
+
   button.addEventListener('click', () => {
-    if (document.fullscreenElement === panel) document.exitFullscreen?.();
-    else panel.requestFullscreen?.().catch(() => {});
+    if (inNative()) {
+      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+      return;
+    }
+    if (inCssView()) {
+      exitCssView();
+      return;
+    }
+    if (nativeRequest) {
+      try {
+        const pending = nativeRequest();
+        if (pending && typeof pending.catch === 'function') pending.catch(() => enterCssView());
+      } catch {
+        enterCssView();
+      }
+    } else {
+      enterCssView();
+    }
   });
   document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && inCssView()) exitCssView();
+  });
   sync();
   holder.append(button);
   return button;
