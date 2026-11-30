@@ -41,7 +41,6 @@ const state = {
   basket: 'meme',
   timeframe: '30d',
   changeField: '24h',
-  moverTimeframe: '1d',
   memeView: 'map',
   hourly: null,
   analysis: null,
@@ -635,6 +634,8 @@ function renderCapSection() {
   if (!holder) return;
   const stamp = $('capSnapshotStamp');
   if (stamp) stamp.textContent = snapshotStamp();
+  const top10Stamp = $('top10Stamp');
+  if (top10Stamp) top10Stamp.textContent = snapshotStamp();
   renderMarketCapTop10($('capTop10'), MARKETCAP_SNAPSHOT);
   renderDivLegend($('capLegend'), '24h');
   renderMarketCapTreemap(holder, MARKETCAP_SNAPSHOT.coins, {
@@ -673,78 +674,6 @@ function renderMemeSection() {
   }
 
   renderMemeInsights(coins);
-  renderMarketMovers(coins);
-}
-
-const MOVER_TIMEFRAMES = {
-  '1d': { field: 'ch24h', label: '1D' },
-  '1w': { field: 'ch7d', label: '1W' },
-  '1m': { field: 'ch30d', label: '1M' },
-  '1y': { field: 'ch1y', label: '1Y' },
-};
-
-function moverRow(coin, field, index) {
-  return el('a', {
-    class: 'mover-row',
-    href: tokenDetailHref(coin),
-  },
-    el('span', { class: 'mover-rank num' }, String(index + 1).padStart(2, '0')),
-    el('img', {
-      class: 'row-logo',
-      src: coin.image,
-      alt: '',
-      width: '30',
-      height: '30',
-      loading: 'lazy',
-      decoding: 'async',
-    }),
-    el('span', { class: 'mover-name' },
-      el('strong', {}, coin.sym),
-      el('small', {}, coin.name),
-    ),
-    el('span', { class: 'mover-market-cap' },
-      el('small', {}, 'Market cap'),
-      el('strong', { class: 'num' }, fmtUsd(coin.mcap)),
-    ),
-    el('strong', { class: `mover-change num ${coin[field] >= 0 ? 'up' : 'down'}` }, fmtPct(coin[field], 1)),
-  );
-}
-
-function renderMoverList(holder, rows, field) {
-  holder.replaceChildren();
-  if (!rows.length) {
-    holder.append(el('p', { class: 'mover-empty' }, 'No source coverage for this timeframe.'));
-    return;
-  }
-  rows.forEach((coin, index) => holder.append(moverRow(coin, field, index)));
-}
-
-function renderMarketMovers(coins) {
-  const gainersHolder = $('topGainers');
-  const losersHolder = $('topLosers');
-  if (!gainersHolder || !losersHolder) return;
-
-  const timeframe = MOVER_TIMEFRAMES[state.moverTimeframe] || MOVER_TIMEFRAMES['1d'];
-  const eligible = coins.filter((coin) =>
-    Number.isFinite(coin.mcap)
-    && coin.mcap >= 10_000_000
-    && Number.isFinite(coin.vol)
-    && coin.vol >= 100_000);
-  const covered = eligible.filter((coin) => Number.isFinite(coin[timeframe.field]));
-  const gainers = covered
-    .filter((coin) => coin[timeframe.field] > 0)
-    .sort((a, b) => b[timeframe.field] - a[timeframe.field])
-    .slice(0, 5);
-  const losers = covered
-    .filter((coin) => coin[timeframe.field] < 0)
-    .sort((a, b) => a[timeframe.field] - b[timeframe.field])
-    .slice(0, 5);
-
-  $('gainersTimeframe').textContent = timeframe.label;
-  $('losersTimeframe').textContent = timeframe.label;
-  $('moverCoverage').textContent = `${covered.length}/${eligible.length} eligible tokens have ${timeframe.label} provider coverage · missing values excluded`;
-  renderMoverList(gainersHolder, gainers, timeframe.field);
-  renderMoverList(losersHolder, losers, timeframe.field);
 }
 
 function renderMemeMarketShare() {
@@ -959,17 +888,6 @@ function wireControls() {
       state.changeField = b.dataset.change;
       document.querySelectorAll('[data-change]').forEach((x) => x.classList.toggle('is-on', x === b));
       renderMemeSection();
-    });
-  });
-
-  document.querySelectorAll('[data-mover-timeframe]').forEach((button) => {
-    button.addEventListener('click', () => {
-      if (state.moverTimeframe === button.dataset.moverTimeframe) return;
-      state.moverTimeframe = button.dataset.moverTimeframe;
-      document.querySelectorAll('[data-mover-timeframe]').forEach((item) => {
-        item.classList.toggle('is-on', item === button);
-      });
-      renderMarketMovers(state.coins);
     });
   });
 

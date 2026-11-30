@@ -60,8 +60,7 @@
         <h2 id="commandDeckTitle">Know the move.<br>Read the history.</h2>
         <p>Market direction, liquidity, and token research in one focused view.</p>
         <div class="command-links">
-          <a class="command-link is-primary" href="#movers">View market movers</a>
-          <a class="command-link" href="/cases/">Read token research</a>
+          <a class="command-link is-primary" href="/cases/">Read token research</a>
         </div>
       </div>
       <article class="command-primary-metric" aria-label="Global crypto market capitalization">
@@ -79,31 +78,16 @@
       <article><span>Stablecoin share</span><strong class="num" id="commandStableShare">—</strong></article>
     </div>
 
-    <div class="command-movers" id="movers">
-      <div class="movers-head">
-        <div>
-          <p class="eyebrow">Percentage performance</p>
-          <h3>Top gainers &amp; losers</h3>
-        </div>
-        <div class="seg" role="group" aria-label="Mover timeframe">
-          <button class="seg-btn is-on" data-mover-timeframe="1d" type="button">1D</button>
-          <button class="seg-btn" data-mover-timeframe="1w" type="button">1W</button>
-          <button class="seg-btn" data-mover-timeframe="1m" type="button">1M</button>
-          <button class="seg-btn" data-mover-timeframe="1y" type="button">1Y</button>
-        </div>
+  </section>
+
+  <section class="panel" id="top10">
+    <div class="panel-head">
+      <div>
+        <h2>Top 10 by market cap</h2>
+        <p class="panel-sub"><span id="top10Stamp">Snapshot · CoinGecko</span></p>
       </div>
-      <div class="movers-grid">
-        <section aria-labelledby="gainersTitle">
-          <div class="mover-column-head"><h4 id="gainersTitle">Top gainers</h4><span id="gainersTimeframe">1D</span></div>
-          <div class="mover-list" id="topGainers"><div class="panel-loading"><span class="spinner"></span> Loading…</div></div>
-        </section>
-        <section aria-labelledby="losersTitle">
-          <div class="mover-column-head"><h4 id="losersTitle">Top losers</h4><span id="losersTimeframe">1D</span></div>
-          <div class="mover-list" id="topLosers"><div class="panel-loading"><span class="spinner"></span> Loading…</div></div>
-        </section>
-      </div>
-      <p class="mover-coverage" id="moverCoverage">Top 100 category · market cap ≥ $10M · 24h volume ≥ $100K</p>
     </div>
+    <ol class="cap-top10" id="capTop10" aria-label="Top 10 cryptocurrencies by market cap"></ol>
   </section>
 
   <section class="panel" id="marketcap">
@@ -113,8 +97,6 @@
         <p class="panel-sub">Area = market capitalization. Color = 24h price change. <span id="capSnapshotStamp">Snapshot · CoinGecko</span></p>
       </div>
     </div>
-    <h3 class="cap-top10-title">Top 10 by market cap</h3>
-    <ol class="cap-top10" id="capTop10" aria-label="Top 10 cryptocurrencies by market cap"></ol>
     <div class="legend" id="capLegend"></div>
     <div class="treemap-holder" id="capTreemap"></div>
     <div class="tooltip" id="capTip" hidden></div>
