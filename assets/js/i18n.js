@@ -1,5 +1,8 @@
-/* Lightweight UI-only localization. Research copy, project names and provider
-   payloads are intentionally left in their sourced/original language. */
+/* Lightweight UI localization. Project names and provider payloads are
+   intentionally left in their sourced/original language; airdrop case
+   research copy carries per-locale overlays in the data itself (see
+   `content` in assets/data/airdrops.json) and is swapped by the article
+   renderer, not by this dictionary. */
 
 import { localeFlagImage } from './country-flags.js';
 
@@ -131,6 +134,13 @@ const COPY = {
     'case.lessonsTitle': 'What can we learn?', 'case.skipToArticle': 'Skip to the article',
     'case.allocationBreakdown': 'Allocation breakdown', 'case.allocationAirdrop': 'Airdrop',
     'case.allocationOther': 'All other allocations',
+    'case.priceTitle': 'Token price history',
+    'case.priceAria': 'Daily price chart for {symbol}, {from} to {to}.',
+    'case.priceRangeAria': 'Price chart time range',
+    'case.priceLabel': 'Price',
+    'case.airdropMarker': 'Airdrop',
+    'case.claimEndMarker': 'Claim end',
+    'case.priceCoverage': 'Daily closing prices · {from} → {to} · {source}',
     'case.statusUnavailable': 'Case research unavailable',
     'pay.cardSpend': 'Card spend', 'pay.rampVolume': 'Ramp volume',
     'pay.topProgram': 'Top program', 'pay.topProvider': 'Top provider',
@@ -562,6 +572,13 @@ const COPY = {
     'case.lessonsTitle': 'Apa yang bisa kita pelajari?', 'case.skipToArticle': 'Lewati ke artikel',
     'case.allocationBreakdown': 'Rincian alokasi', 'case.allocationAirdrop': 'Airdrop',
     'case.allocationOther': 'Semua alokasi lainnya',
+    'case.priceTitle': 'Riwayat harga token',
+    'case.priceAria': 'Grafik harga harian {symbol}, {from} sampai {to}.',
+    'case.priceRangeAria': 'Rentang waktu grafik harga',
+    'case.priceLabel': 'Harga',
+    'case.airdropMarker': 'Airdrop',
+    'case.claimEndMarker': 'Akhir klaim',
+    'case.priceCoverage': 'Harga penutupan harian · {from} → {to} · {source}',
     'case.statusUnavailable': 'Riset kasus tidak tersedia',
     'pay.cardSpend': 'Pengeluaran kartu', 'pay.rampVolume': 'Volume ramp',
     'pay.topProgram': 'Program teratas', 'pay.topProvider': 'Penyedia teratas',
@@ -993,6 +1010,13 @@ const COPY = {
     'case.lessonsTitle': '我们可以学到什么？', 'case.skipToArticle': '跳到文章',
     'case.allocationBreakdown': '分配明细', 'case.allocationAirdrop': '空投',
     'case.allocationOther': '其他所有分配',
+    'case.priceTitle': '代币价格历史',
+    'case.priceAria': '{symbol} 每日价格图,{from} 至 {to}。',
+    'case.priceRangeAria': '价格图时间范围',
+    'case.priceLabel': '价格',
+    'case.airdropMarker': '空投',
+    'case.claimEndMarker': '领取结束',
+    'case.priceCoverage': '每日收盘价 · {from} → {to} · {source}',
     'case.statusUnavailable': '案例研究不可用',
     'pay.cardSpend': '卡消费', 'pay.rampVolume': '出入金量',
     'pay.topProgram': '榜首计划', 'pay.topProvider': '榜首提供商',
@@ -1424,6 +1448,13 @@ const COPY = {
     'case.lessonsTitle': 'ここから学べることは？', 'case.skipToArticle': '記事へスキップ',
     'case.allocationBreakdown': '配分の内訳', 'case.allocationAirdrop': 'エアドロップ',
     'case.allocationOther': 'その他のすべての配分',
+    'case.priceTitle': 'トークン価格の推移',
+    'case.priceAria': '{symbol}の日次価格チャート({from}〜{to})。',
+    'case.priceRangeAria': '価格チャートの期間',
+    'case.priceLabel': '価格',
+    'case.airdropMarker': 'エアドロップ',
+    'case.claimEndMarker': '請求終了',
+    'case.priceCoverage': '日次終値 · {from} → {to} · {source}',
     'case.statusUnavailable': 'ケース調査は利用できません',
     'pay.cardSpend': 'カード支出', 'pay.rampVolume': 'ランプ取引量',
     'pay.topProgram': 'トッププログラム', 'pay.topProvider': 'トッププロバイダー',

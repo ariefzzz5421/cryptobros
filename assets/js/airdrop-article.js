@@ -8,7 +8,8 @@
 */
 
 import { el } from './utils.js';
-import { t, localeTag } from './i18n.js';
+import { t, localeTag, getLocale } from './i18n.js';
+import { mountPriceChart } from './airdrop-price-chart.js';
 import { sourceBrand, sourceLogo } from './source-brands.js';
 import {
   loadAirdrops, findCase, walletFunnel, recipientCount, recipientCountLabel,
@@ -374,6 +375,77 @@ function renderFlow(item) {
   )));
 }
 
+/* True when a case's tokenPriceNote is the bookkeeping variant (no
+   distribution price exists because none was verified against a
+   primary source) rather than sourced price context. */
+function isUnpublishedNote(item) {
+  if (item.tokenPriceAtDistribution != null || !item.tokenPriceNote) return false;
+  return /not published|no (single |per-token |figure )?[\w-]* ?(price |figure )?is published|neither is published/i.test(item.tokenPriceNote);
+}
+
+/* The localized view of a case. English lives in the base fields; the
+   case's `content` overlays carry the same fields in id / zh-CN / ja.
+   Every renderer below reads the view, so a locale switch re-renders
+   the editorial content with the chrome. A field the overlay lacks —
+   or whose array shape drifted from the base — falls back to English
+   for that field only. Citations, names, tickers and numbers are never
+   overlaid. */
+function localizeItem(item) {
+  const locale = getLocale();
+  if (locale === 'en' || !item?.content?.[locale]) return item;
+  const overlay = item.content[locale];
+  const view = { ...item };
+  const str = (key, apply) => { if (typeof overlay[key] === 'string' && overlay[key]) apply(overlay[key]); };
+  const arr = (key, base, apply) => {
+    if (Array.isArray(overlay[key]) && Array.isArray(base) && overlay[key].length === base.length) apply(overlay[key]);
+  };
+  str('lore', (v) => { view.lore = v; });
+  str('productBeforeToken', (v) => { view.productBeforeToken = v; });
+  str('rankingExclusionReason', (v) => { view.rankingExclusionReason = v; });
+  str('tokensDistributedNote', (v) => { view.tokensDistributedNote = v; });
+  str('maxSupplyNote', (v) => { view.maxSupplyNote = v; });
+  str('tokenPriceNote', (v) => { view.tokenPriceNote = v; });
+  str('distributionMechanism', (v) => { view.distributionMechanism = v; });
+  str('antiSybilNote', (v) => { view.antiSybilNote = v; });
+  str('postAirdropOutcome', (v) => { view.postAirdropOutcome = v; });
+  str('valueAtDistributionBasisWord', (v) => { view.valueAtDistributionBasis = v; });
+  arr('eligibilityCriteria', item.eligibilityCriteria, (v) => { view.eligibilityCriteria = v; });
+  arr('antiSybilRules', item.antiSybilRules, (v) => { view.antiSybilRules = v; });
+  arr('lessons', item.lessons, (v) => { view.lessons = v; });
+  arr('whyItSucceeded', item.whyItSucceeded, (v) => {
+    view.whyItSucceeded = item.whyItSucceeded.map((entry, i) => ({
+      ...entry,
+      factor: v[i]?.factor ?? entry.factor,
+      detail: v[i]?.detail ?? entry.detail,
+    }));
+  });
+  arr('weaknesses', item.weaknesses, (v) => {
+    view.weaknesses = item.weaknesses.map((entry, i) => ({
+      ...entry,
+      factor: v[i]?.factor ?? entry.factor,
+      detail: v[i]?.detail ?? entry.detail,
+    }));
+  });
+  const stage = (base, definitionKey, noteKey) => {
+    if (!base) return base;
+    const next = { ...base };
+    if (typeof overlay[definitionKey] === 'string' && overlay[definitionKey]) next.definition = overlay[definitionKey];
+    if (noteKey && typeof overlay[noteKey] === 'string' && overlay[noteKey]) next.note = overlay[noteKey];
+    return next;
+  };
+  view.eligibleWallets = stage(item.eligibleWallets, 'eligibleDefinition', 'eligibleNote');
+  view.initialClaimants = stage(item.initialClaimants, 'claimantsDefinition');
+  view.finalRecipientAddresses = stage(item.finalRecipientAddresses, 'recipientsDefinition');
+  if (item.airdropVesting && typeof overlay.airdropVestingText === 'string' && overlay.airdropVestingText) {
+    view.airdropVesting = { ...item.airdropVesting, text: overlay.airdropVestingText };
+  }
+  if (Array.isArray(item.allocation) && Array.isArray(overlay.allocationLabels)
+    && overlay.allocationLabels.length === item.allocation.length) {
+    view.allocation = item.allocation.map((slice, i) => ({ ...slice, label: overlay.allocationLabels[i] ?? slice.label }));
+  }
+  return view;
+}
+
 /* The two valuations, side by side and named differently, so the page can be
    read at a glance without confusing them. */
 function renderValuations(item) {
@@ -388,7 +460,11 @@ function renderValuations(item) {
         Number.isFinite(item.tokenPriceAtDistribution)
           ? `$${item.tokenPriceAtDistribution} ${t('case.atDistribution')}`
           : t('case.distributionPriceUnavailable')),
-      item.tokenPriceNote ? el('p', { class: 'valuation-note' }, item.tokenPriceNote) : null,
+      /* A tokenPriceNote whose substance is "no price is published
+         here" is the same bookkeeping as priceAfterNote and is not
+         rendered either; substantive sourced price notes (volatility,
+         reference prints, why a figure is a floor) still render. */
+      item.tokenPriceNote && !isUnpublishedNote(item) ? el('p', { class: 'valuation-note' }, item.tokenPriceNote) : null,
       item.valueAtDistributionSource ? el('p', { class: 'evidence-source' },
         t('case.basis').replace('{basis}', item.valueAtDistributionBasis), ' ', sourceTag(item.valueAtDistributionSource)) : null,
     ),
@@ -428,9 +504,12 @@ function renderAfter(item) {
       el('dt', {}, mark.label),
       el('dd', { class: 'num' }, mark.value),
     ])));
-  } else if (item.priceAfterNote) {
-    rows.push(el('p', { class: 'doc-note' }, item.priceAfterNote));
   }
+  /* item.priceAfterNote is deliberately never rendered: every case
+     carries the same meta-note explaining that dated 30/90-day price
+     marks were omitted for lack of a verified primary source. That is
+     research bookkeeping, not case content — the data stays in the
+     JSON; the page does not narrate its own gaps. */
   $('afterBoard').replaceChildren(...rows);
 }
 
@@ -558,23 +637,24 @@ function renderHero(item) {
 let currentItem = null;
 
 function renderAll(item) {
-  renderHero(item);
-  renderLore(item);
-  renderTopCards(item);
-  renderFlow(item);
-  renderValuations(item);
-  renderTokenomics(item);
-  factorList('whyList', item.whyItSucceeded, t('case.noSuccessFactors'));
-  factorList('weaknessList', item.weaknesses, t('case.noWeaknesses'));
-  $('mechanism').textContent = item.distributionMechanism;
+  const view = localizeItem(item);
+  renderHero(view);
+  renderLore(view);
+  renderTopCards(view);
+  renderFlow(view);
+  renderValuations(view);
+  renderTokenomics(view);
+  factorList('whyList', view.whyItSucceeded, t('case.noSuccessFactors'));
+  factorList('weaknessList', view.weaknesses, t('case.noWeaknesses'));
+  $('mechanism').textContent = view.distributionMechanism;
   $('antiSybil').replaceChildren(
-    ...(item.antiSybilRules?.length
-      ? item.antiSybilRules.map((rule) => el('li', {}, rule))
-      : [el('li', { class: 'muted' }, item.antiSybilNote || t('case.noAntiSybil'))]),
+    ...(view.antiSybilRules?.length
+      ? view.antiSybilRules.map((rule) => el('li', {}, rule))
+      : [el('li', { class: 'muted' }, view.antiSybilNote || t('case.noAntiSybil'))]),
   );
-  renderAfter(item);
-  $('lessonList').replaceChildren(...item.lessons.map((lesson) => el('li', {}, lesson)));
-  renderSources(item);
+  renderAfter(view);
+  $('lessonList').replaceChildren(...view.lessons.map((lesson) => el('li', {}, lesson)));
+  renderSources(view);
 }
 
 async function init() {
@@ -585,6 +665,7 @@ async function init() {
     if (!item) throw new Error(`No airdrop case for “${slug}”`);
     currentItem = item;
     renderAll(item);
+    mountPriceChart(item);
   } catch (error) {
     console.error(error);
   }

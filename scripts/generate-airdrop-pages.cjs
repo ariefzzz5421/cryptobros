@@ -80,6 +80,11 @@ const template = (item) => `<!DOCTYPE html>
     <dl class="tokenomics-grid" id="tokenomicsPanel"></dl>
   </section>
 
+  <section class="panel doc-section" id="priceSection">
+    <h2>Token price history</h2>
+    <div id="priceChart" class="price-chart-holder" data-no-i18n></div>
+  </section>
+
   <section class="panel doc-section">
     <h2>How the distribution worked</h2>
     <p class="doc-lead" id="mechanism"></p>
