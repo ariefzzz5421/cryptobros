@@ -33,7 +33,7 @@
       "tokenSymbol": "ARKM",
       "chain": "Ethereum",
       "airdropDate": "2023-07-18",
-      "snapshotDate": null,
+      "snapshotDate": "2023-07-08",
       "claimStart": "2023-07-18",
       "claimEnd": null,
       "totalSupply": 1000000000,
@@ -57,18 +57,18 @@
         "source": { "label": "Blockworks — Arkham's airdrop choppy as traders eye 'intelligence' bounty odds", "url": "https://blockworks.com/news/arkham-airdrop-choppy", "kind": "press" }
       },
       "finalRecipientAddresses": {
-        "value": 63700,
+        "value": 59700,
         "qualifier": "approximate",
-        "definition": "Addresses observed on-chain to have received ARKM from the airdrop distributor by the end of the initial claim period. A recipient count, not an eligibility count.",
-        "asOf": "2023-08",
-        "source": { "label": "CryptoQuant — $ARKM Airdrop dashboard", "url": "https://cryptoquant.com/community/dashboard/64c32a9c860fe15823f83ee3", "kind": "on-chain" }
+        "definition": "Addresses observed to have claimed ARKM in Nansen's post-launch analysis — about 59,700 addresses claiming roughly 27.9M ARKM in total. A recipient count, not an eligibility count.",
+        "asOf": "2023-07",
+        "source": { "label": "Benzinga — ARKM airdrop: nearly 60,000 addresses claim millions (Nansen analysis)", "url": "https://ar.tradingview.com/news/benzinga%3A4d6732347094b%3A0-arkm-token-airdrop-madness-nearly-60-000-addresses-claim-millions/", "kind": "on-chain" }
       },
       "averageAllocation": null,
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [
-        { "band": "Under 200 ARKM", "detail": "the majority of recipients", "source": { "label": "CryptoQuant — $ARKM Airdrop dashboard", "url": "https://cryptoquant.com/community/dashboard/64c32a9c860fe15823f83ee3", "kind": "on-chain" } },
-        { "band": "Over 100,000 ARKM", "detail": "only five addresses", "source": { "label": "CryptoQuant — $ARKM Airdrop dashboard", "url": "https://cryptoquant.com/community/dashboard/64c32a9c860fe15823f83ee3", "kind": "on-chain" } }
+        { "band": "Under 200 ARKM", "detail": "the majority of recipients", "source": { "label": "Blockworks — Dune dashboard data (Chris Lee): over 70% of claimants received fewer than 200 ARKM", "url": "https://blockworks.com/news/arkham-airdrop-choppy", "kind": "on-chain" } },
+        { "band": "Over 100,000 ARKM", "detail": "only five addresses", "source": { "label": "Blockworks — Dune dashboard data (Chris Lee): five addresses received more than 100,000 ARKM", "url": "https://blockworks.com/news/arkham-airdrop-choppy", "kind": "on-chain" } }
       ],
       "tokenPriceAtDistribution": 0.633,
       "tokenPriceAtDistributionBasis": "derived",
@@ -97,15 +97,15 @@
         { "factor": "Distribution breadth", "detail": "Most recipients received under 200 ARKM and only five addresses received more than 100,000, so the drop spread across tens of thousands of wallets instead of concentrating." }
       ],
       "weaknesses": [
-        { "factor": "Immediate sell pressure", "detail": "On-chain analysis found 95% of recipient wallets sold, and 80% liquidated their entire holding.", "source": { "label": "CryptoQuant — $ARKM Airdrop dashboard", "url": "https://cryptoquant.com/community/dashboard/64c32a9c860fe15823f83ee3", "kind": "on-chain" } },
+        { "factor": "Immediate sell pressure", "detail": "On-chain dashboards found the overwhelming majority of recipient wallets — over 90% in Dune-based reporting — had reduced or exited their ARKM position shortly after claiming.", "source": { "label": "Dune — [Airdrop] Arkham ($ARKM) overview", "url": "https://dune.com/geno/arkm-airdrop", "kind": "on-chain" } },
         { "factor": "Undisclosed eligible set", "detail": "Because the eligible-wallet count was never published, the claim rate cannot be computed — and the on-chain recipient count gets misread as eligibility." }
       ],
-      "postAirdropOutcome": "ARKM traded actively from launch. Recipient behaviour skewed heavily toward selling: on-chain data showed 95% of the roughly 63,700 recipient wallets sold some ARKM and 80% sold their whole allocation.",
+      "postAirdropOutcome": "ARKM traded actively from launch. Recipient behaviour skewed heavily toward selling: Dune-based reporting found over 90% of recipient wallets had reduced or exited their position shortly after the drop.",
       "priceAfter": [],
       "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
       "lessons": [
-        "A recipient count and an eligibility count are different measurements. 63,700 addresses received ARKM; that number says nothing about how many wallets qualified.",
-        "A claim-based airdrop has two different totals depending on when you read it — 47,000+ claimants on day one, roughly 63,700 recipients by the end of the window.",
+        "A recipient count and an eligibility count are different measurements. About 59,700 addresses claimed ARKM in Nansen's post-launch tally; that number says nothing about how many wallets qualified.",
+        "A claim-based airdrop has two different totals depending on when you read it — 47,000+ claimants on day one, roughly 59,700 recipients in the later post-launch tally.",
         "Where the eligible set is never disclosed, the claim rate is unknowable, and any 'X% claimed' figure is inferred rather than measured.",
         "A signup-and-bounty funnel with no capital requirement still produced a distribution across tens of thousands of wallets."
       ],
@@ -127,18 +127,18 @@
       "tokenSymbol": "APE",
       "chain": "Ethereum",
       "airdropDate": "2022-03-17",
-      "snapshotDate": "2022-03-16",
+      "snapshotDate": null,
       "claimStart": "2022-03-17",
-      "claimEnd": "2023-03-17",
+      "claimEnd": "2022-06-15",
       "totalSupply": 1000000000,
       "tokensAllocated": 150000000,
       "tokensActuallyDistributed": 150000000,
       "tokensDistributedBasis": "allocated",
-      "tokensDistributedNote": "150M APE is the holder allocation reported at distribution. A separate claimed-token total for the one-year claim window is not sourced here.",
+      "tokensDistributedNote": "150M APE is the holder allocation reported at distribution. A separate claimed-token total for the 90-day claim window is not sourced here.",
       "percentSupplyDistributed": 15.0,
       "eligibleWallets": {
         "value": null,
-        "definition": "Holders of Bored Ape Yacht Club and Mutant Ape Yacht Club NFTs at the snapshot, with a bonus where a Bored Ape Kennel Club dog was held alongside an ape. Eligibility was counted per NFT, not per wallet.",
+        "definition": "Holders of Bored Ape Yacht Club and Mutant Ape Yacht Club NFTs, with a bonus where a Bored Ape Kennel Club dog was held alongside an ape. There was no snapshot: eligibility was read from live NFT ownership at the moment of claiming, and was counted per NFT, not per wallet.",
         "source": { "label": "CoinGecko — What is ApeCoin (APE) and the BAYC ecosystem", "url": "https://www.coingecko.com/learn/what-is-apecoin-ape-ecosystem", "kind": "research" },
         "note": "The unit of distribution was the NFT, not the wallet, so an eligible-wallet count was never published."
       },
@@ -151,9 +151,10 @@
         { "band": "Per Bored Ape", "detail": "10,094 APE", "source": { "label": "CoinGecko — ApeCoin ecosystem", "url": "https://www.coingecko.com/learn/what-is-apecoin-ape-ecosystem", "kind": "research" } },
         { "band": "Per Mutant Ape", "detail": "2,042 APE", "source": { "label": "CoinGecko — ApeCoin ecosystem", "url": "https://www.coingecko.com/learn/what-is-apecoin-ape-ecosystem", "kind": "research" } }
       ],
-      "tokenPriceAtDistribution": 12.0,
-      "tokenPriceAtDistributionBasis": "derived",
-      "tokenPriceAtDistributionSource": { "label": "Derived: the reported $1.8B value over 150M APE", "url": "https://www.coingecko.com/learn/what-is-apecoin-ape-ecosystem", "kind": "derived" },
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "tokenPriceNote": "No single distribution-day price is published here. CoinGecko's reported $1.8B cumulative value attaches to the tokens claimed during the window — contemporary reporting put claimed tokens at roughly 132M of the 150M allocation — so dividing it by the full allocation would misstate the per-token price.",
       "valueAtDistributionUsd": 1800000000,
       "valueAtDistributionQualifier": "approximate",
       "valueAtDistributionBasis": "reported",
@@ -163,13 +164,13 @@
       "peakValueSource": { "label": "CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high", "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops", "kind": "research" },
       "rankingComparable": true,
       "eligibilityCriteria": [
-        "Held a Bored Ape Yacht Club NFT at the snapshot.",
-        "Held a Mutant Ape Yacht Club NFT at the snapshot.",
+        "Held a Bored Ape Yacht Club NFT at the moment of claiming.",
+        "Held a Mutant Ape Yacht Club NFT at the moment of claiming.",
         "A Bored Ape Kennel Club dog held alongside an ape increased the allocation."
       ],
       "antiSybilRules": [],
       "antiSybilNote": "NFT ownership was itself the sybil resistance: an eligible position cost the collection's floor price, which ran to tens of thousands of dollars.",
-      "distributionMechanism": "Claim-based against NFT ownership, open for one year. Allocation followed the NFT rather than a historical holder snapshot.",
+      "distributionMechanism": "Claim-based against live NFT ownership at the moment of claiming, open for 90 days. Because eligibility read live ownership rather than a historical snapshot, the NFT itself carried the claim.",
       "productBeforeToken": "Bored Ape Yacht Club had run for eleven months as a collectibles and membership brand with a large secondary market before APE existed.",
       "whyItSucceeded": [
         { "factor": "Community alignment", "detail": "The eligible set was an existing, highly engaged holder community rather than an audience assembled for the drop." },
@@ -209,11 +210,11 @@
       "claimStart": "2024-12-17",
       "claimEnd": "2025-03-15",
       "totalSupply": 88888888888,
-      "tokensAllocated": 23022222222,
+      "tokensAllocated": 44462222222,
       "tokensActuallyDistributed": null,
       "tokensDistributedBasis": "allocated",
-      "tokensDistributedNote": "25.9% of the 88.888B supply was set aside for the community. Claims ran for 88 days; a final claimed-token total is not sourced here.",
-      "percentSupplyDistributed": 25.9,
+      "tokensDistributedNote": "50.02% of the 88.888B supply was allocated to community buckets: 25.9% (23.02B PENGU) to the Pudgy community and 24.12% (21.44B PENGU) to other communities. Claims were announced for 88 days to 15 March 2025; later reporting said the window was cut short in late January 2025 and unclaimed PENGU burned, though that rests on secondary sourcing. A final claimed-token total is not sourced here.",
+      "percentSupplyDistributed": 50.02,
       "eligibleWallets": {
         "value": null,
         "definition": "Holders of Pudgy Penguins, Lil Pudgys and Pudgy Rods NFTs, plus community participants. Distribution was per NFT.",
@@ -226,18 +227,19 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [
-        { "band": "Per Pudgy Penguin NFT", "detail": "1.7M PENGU", "source": { "label": "CoinMarketCap — PENGU airdrop", "url": "https://coinmarketcap.com/academy/article/pudgy-penguins-launch-dollar15-billion-pengu-airdrop-on-solana", "kind": "press" } }
+        { "band": "Per Pudgy Penguin NFT", "detail": "1.7M PENGU", "source": { "label": "CoinGecko research — 1.7M PENGU allocated to each Pudgy Penguin NFT", "url": "https://www.coingecko.com/research/publications/pudgy-penguins-airdrops", "kind": "research" } }
       ],
-      "tokenPriceAtDistribution": 0.0652,
-      "tokenPriceAtDistributionBasis": "derived",
-      "tokenPriceAtDistributionSource": { "label": "Derived: the reported $1.5B value over the 23.02B PENGU community allocation", "url": "https://coinmarketcap.com/academy/article/pudgy-penguins-launch-dollar15-billion-pengu-airdrop-on-solana", "kind": "derived" },
+      "tokenPriceAtDistribution": 0.0335,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": { "label": "CoinMarketCap Academy — PENGU at approximately $0.0335 at the time of reporting", "url": "https://coinmarketcap.com/academy/article/pudgy-penguins-launch-dollar15-billion-pengu-airdrop-on-solana", "kind": "press" },
+      "tokenPriceNote": "CoinMarketCap's $1.5B headline values the total airdrop — the Pudgy community bucket plus the other-communities bucket, over half the supply — at its reported price of about $0.0335. An earlier version of this case divided that total value by the 23.02B community slice alone, which roughly doubled the price.",
       "valueAtDistributionUsd": 1500000000,
       "valueAtDistributionQualifier": "approximate",
       "valueAtDistributionBasis": "reported",
       "valueAtDistributionSource": { "label": "CoinMarketCap — airdrop valued at $1.5 billion", "url": "https://coinmarketcap.com/academy/article/pudgy-penguins-launch-dollar15-billion-pengu-airdrop-on-solana", "kind": "press" },
-      "peakTokenPrice": null,
-      "peakValueOfDistributedTokensUsd": null,
-      "peakValueSource": null,
+      "peakTokenPrice": 0.06845,
+      "peakValueOfDistributedTokensUsd": 3043439111,
+      "peakValueSource": { "label": "CoinGecko — PENGU all-time high of $0.06845 (17 December 2024)", "url": "https://www.coingecko.com/en/coins/pudgy-penguins", "kind": "research" },
       "rankingComparable": true,
       "eligibilityCriteria": [
         "Held a Pudgy Penguins, Lil Pudgys or Pudgy Rods NFT.",
@@ -296,7 +298,7 @@
         "qualifier": "approximate",
         "definition": "Eligible addresses that had claimed ARB — 87% of the eligible set.",
         "asOf": "2023-03",
-        "source": { "label": "CoinMarketCap Academy — Everything you need to know about the Arbitrum airdrop", "url": "https://coinmarketcap.com/academy/article/everything-you-need-to-know-about-the-arbitrum-airdrop", "kind": "press" }
+        "source": { "label": "Forbes — 87% of addresses, or 543,058, had claimed", "url": "https://www.forbes.com/sites/leeorshimron/2023/03/30/arbitrums-token-airdrop-sends-network-adoption-soaring/", "kind": "press" }
       },
       "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
       "averageAllocation": 1859,
@@ -365,7 +367,7 @@
       "tokenSymbol": "HYPE",
       "chain": "Hyperliquid L1",
       "airdropDate": "2024-11-29",
-      "snapshotDate": "2024-11-19",
+      "snapshotDate": null,
       "claimStart": "2024-11-29",
       "claimEnd": null,
       "totalSupply": 1000000000,
@@ -386,7 +388,7 @@
         "qualifier": "approximate",
         "definition": "Wallets that received HYPE in the genesis distribution.",
         "asOf": "2024-11-29",
-        "source": { "label": "CoinDesk — Hyperliquid airdrop coverage", "url": "https://www.coindesk.com/business/2024/11/28/crypto-exchange-hyper-liquid-to-airdrop-310-m-tokens-to-early-adopters", "kind": "press" }
+        "source": { "label": "CoinGecko — What is Hyperliquid: 94,000 users received the genesis distribution (ASXN data)", "url": "https://www.coingecko.com/learn/what-is-hyperliquid-and-what-the-hyperliquid-airdrop-means-for-defi", "kind": "research" }
       },
       "averageAllocation": null,
       "medianAllocation": null,
@@ -400,9 +402,9 @@
       "valueAtDistributionQualifier": "approximate",
       "valueAtDistributionBasis": "computed",
       "valueAtDistributionSource": { "label": "Computed: 310M HYPE at the reported $3.90 TGE price", "url": "https://nairametrics.com/2024/12/03/what-is-hyperliquid-the-network-behind-a-1-2-billion-airdrop/", "kind": "derived" },
-      "peakTokenPrice": null,
-      "peakValueOfDistributedTokensUsd": 19280000000,
-      "peakValueSource": { "label": "CoinGecko research — 50 Biggest Crypto Airdrops, the same 310M valued at HYPE's all-time high", "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops", "kind": "research" },
+      "peakTokenPrice": 76.87,
+      "peakValueOfDistributedTokensUsd": 23829700000,
+      "peakValueSource": { "label": "CoinGecko — Hyperliquid market record: 310M HYPE at the $76.87 all-time high (research cutoff August 2026)", "url": "https://www.coingecko.com/en/coins/hyperliquid", "kind": "research" },
       "rankingComparable": true,
       "eligibilityCriteria": [
         "Traded on the Hyperliquid testnet before mainnet launch.",
@@ -427,7 +429,7 @@
       "priceAfter": [],
       "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
       "lessons": [
-        "The distributed-value and peak-value measurements diverge most where the token appreciated most: the same 310M HYPE is about $1.2B on distribution day and roughly $19.3B at the all-time high — a 16× gap between two numbers that describe the same tokens.",
+        "The distributed-value and peak-value measurements diverge most where the token appreciated most: the same 310M HYPE is about $1.2B on distribution day and roughly $23.8B at the all-time high recorded at the research cutoff — about a 20× gap between two numbers that describe the same tokens.",
         "Removing the venture allocation removes the supply overhang that usually competes with an airdrop's float.",
         "A push distribution has no claim window and no unclaimed remainder, so allocation and distribution are the same figure."
       ],
@@ -450,35 +452,41 @@
       "airdropDate": "2021-09-08",
       "snapshotDate": "2021-07-26",
       "claimStart": "2021-09-08",
-      "claimEnd": "2022-09-08",
+      "claimEnd": null,
       "totalSupply": 1000000000,
       "tokensAllocated": 75000000,
       "tokensActuallyDistributed": null,
       "tokensDistributedBasis": "allocated",
-      "tokensDistributedNote": "75M DYDX was set aside for the retroactive distribution. A claimed-token total for the one-year window is not sourced here.",
+      "tokensDistributedNote": "75M DYDX was set aside for the retroactive distribution. Per the dYdX Foundation's Epoch 0 review, 50.3M DYDX was claimed by 30,290 users and 24.69M DYDX was returned to the community treasury unclaimed.",
       "percentSupplyDistributed": 7.5,
       "eligibleWallets": {
         "value": 64306,
         "qualifier": "exact",
         "definition": "Addresses that had traded on dYdX's Layer 1 or Layer 2 protocols before the snapshot, placed into tiers by historical trading volume.",
-        "source": { "label": "Crypto Briefing — dYdX airdrops new governance token to 64,000 users", "url": "https://cryptobriefing.com/dydx-airdrops-new-governance-token-to-64000-users/", "kind": "press" }
+        "source": { "label": "Cointelegraph — dYdX distributed to 64,306 eligible users", "url": "https://cointelegraph.com/news/dydx-outline-plans-for-full-decentralization-in-late-2022", "kind": "press" }
       },
-      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "initialClaimants": {
+        "value": 30290,
+        "qualifier": "exact",
+        "definition": "Users who met the Epoch 0 trading milestones and claimed their retroactive rewards, per the dYdX Foundation's Epoch 0 review.",
+        "asOf": "2021-09",
+        "source": { "label": "ChainCatcher — dYdX Epoch 0 review: 50.3M DYDX claimed by 30,290 users", "url": "https://www.chaincatcher.com/en/article/2064687", "kind": "press" }
+      },
       "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
       "averageAllocation": null,
       "medianAllocation": null,
       "largestAllocation": 9529,
       "allocationShape": [
-        { "band": "Lowest tier", "detail": "310 DYDX for at least $1 traded", "source": { "label": "CoinGecko research — 50 Biggest Crypto Airdrops", "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops", "kind": "research" } },
-        { "band": "Highest tier", "detail": "9,529 DYDX for over $1M traded", "source": { "label": "CoinGecko research — 50 Biggest Crypto Airdrops", "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops", "kind": "research" } }
+        { "band": "Lowest tier", "detail": "310 DYDX for at least $1 traded", "source": { "label": "Cointelegraph — dYdX airdrop tiers, from 310 DYDX to 9,529 DYDX", "url": "https://cointelegraph.com/news/dydx-exchange-releases-governance-token-making-its-airdrop-worth-up-to-100k", "kind": "press" } },
+        { "band": "Highest tier", "detail": "9,529 DYDX for over $1M traded", "source": { "label": "Cointelegraph — dYdX airdrop tiers, from 310 DYDX to 9,529 DYDX", "url": "https://cointelegraph.com/news/dydx-exchange-releases-governance-token-making-its-airdrop-worth-up-to-100k", "kind": "press" } }
       ],
       "tokenPriceAtDistribution": 10.28,
       "tokenPriceAtDistributionBasis": "reported",
-      "tokenPriceAtDistributionSource": { "label": "CoinGecko research — DYDX traded at $10.28 on its first day, with an intraday high of $14.24", "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops", "kind": "research" },
+      "tokenPriceAtDistributionSource": { "label": "Cointelegraph — DYDX traded at $10.28 on its first day, with an intraday high of $14.24 (CoinGecko data)", "url": "https://cointelegraph.com/news/dydx-exchange-releases-governance-token-making-its-airdrop-worth-up-to-100k", "kind": "press" },
       "valueAtDistributionUsd": 771000000,
       "valueAtDistributionQualifier": "approximate",
       "valueAtDistributionBasis": "computed",
-      "valueAtDistributionSource": { "label": "Computed: 75M DYDX at the reported first-day price of $10.28", "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops", "kind": "derived" },
+      "valueAtDistributionSource": { "label": "Computed: 75M DYDX at the reported first-day price of $10.28", "url": "https://cointelegraph.com/news/dydx-exchange-releases-governance-token-making-its-airdrop-worth-up-to-100k", "kind": "derived" },
       "peakTokenPrice": 26.8,
       "peakValueOfDistributedTokensUsd": 2000000000,
       "peakValueSource": { "label": "CoinGecko research — 50 Biggest Crypto Airdrops, 75M DYDX at the all-time-high price of $26.80", "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops", "kind": "research" },
@@ -491,7 +499,7 @@
       "antiSybilRules": [
         "Tiering by cumulative traded volume meant a larger allocation required real volume, and splitting volume across wallets reduced each wallet's tier."
       ],
-      "distributionMechanism": "Claim-based, open for one year, with an additional retention bonus for wallets that kept trading after the drop.",
+      "distributionMechanism": "Retroactive distribution: allocations were unlocked by hitting trading milestones during Epoch 0 (August 2021) and became claimable when transfer restrictions lifted on 8 September 2021. Rewards not unlocked were forfeited to the community treasury.",
       "productBeforeToken": "dYdX had run a derivatives exchange for roughly three years before DYDX existed, and was among the highest-volume decentralised perpetuals venues at the snapshot.",
       "whyItSucceeded": [
         { "factor": "Product usage before token", "detail": "Eligibility was traded volume on a working exchange, which cannot be produced for free." },
@@ -514,7 +522,8 @@
         { "label": "CoinDesk — Users celebrate massive DYDX token airdrop as transfer restrictions lift", "url": "https://www.coindesk.com/business/2021/09/08/users-celebrate-massive-dydx-token-airdrop-as-transfer-restrictions-lift", "kind": "press" },
         { "label": "Crypto Briefing — dYdX airdrops new governance token to 64,000 users", "url": "https://cryptobriefing.com/dydx-airdrops-new-governance-token-to-64000-users/", "kind": "press" },
         { "label": "Cointelegraph — dYdX airdrop worth up to $100K", "url": "https://cointelegraph.com/news/dydx-exchange-releases-governance-token-making-its-airdrop-worth-up-to-100k", "kind": "press" },
-        { "label": "CoinGecko research — 50 Biggest Crypto Airdrops", "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops", "kind": "research" }
+        { "label": "CoinGecko research — 50 Biggest Crypto Airdrops", "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops", "kind": "research" },
+        { "label": "ChainCatcher — dYdX Epoch 0 review", "url": "https://www.chaincatcher.com/en/article/2064687", "kind": "press" }
       ]
     },
 
@@ -540,7 +549,7 @@
         "value": 137689,
         "qualifier": "exact",
         "definition": "Addresses that had registered or held a .eth name at the 31 October 2021 snapshot, with a multiplier for how long the name was held and a bonus for setting a primary ENS name.",
-        "source": { "label": "ENS DAO basics — $ENS token", "url": "https://basics.ensdao.org/ens-token", "kind": "official" }
+        "source": { "label": "Cointelegraph — 137,689 eligible addresses (Dune Analytics data)", "url": "https://cointelegraph.com/markets/early-ethereum-name-service-ens-adopters-rewarded-with-a-hefty-five-figure-airdrop", "kind": "on-chain" }
       },
       "initialClaimants": {
         "value": 103000,
@@ -554,9 +563,10 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": 20.0,
-      "tokenPriceAtDistributionBasis": "derived",
-      "tokenPriceAtDistributionSource": { "label": "Derived: CoinDesk's '$500M+ airdrop' headline over the 25M ENS allocation", "url": "https://www.coindesk.com/business/2021/11/09/ethereum-name-service-tokens-soar-after-500m-airdrop", "kind": "derived" },
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "tokenPriceNote": "No per-token distribution price is published here: the $500M figure is CoinDesk's reported aggregate for the drop, and its report ties the number to the token's circulating market value at the time rather than to a per-token distribution price, so deriving a price from it would misstate both.",
       "valueAtDistributionUsd": 500000000,
       "valueAtDistributionQualifier": "at-least",
       "valueAtDistributionBasis": "reported",
@@ -598,6 +608,7 @@
         { "label": "ENS DAO basics — $ENS token", "url": "https://basics.ensdao.org/ens-token", "kind": "official" },
         { "label": "CoinDesk — ENS tokens soar after $500M airdrop", "url": "https://www.coindesk.com/business/2021/11/09/ethereum-name-service-tokens-soar-after-500m-airdrop", "kind": "press" },
         { "label": "Forbes — $ENS airdrop comes with a tax bill", "url": "https://www.forbes.com/sites/shehanchandrasekera/2021/11/17/ens-airdrop-comes-with-a-tax-billwhat-you-need-to-know/", "kind": "press" },
+        { "label": "Cointelegraph — Early ENS adopters rewarded (137,689 eligible addresses)", "url": "https://cointelegraph.com/markets/early-ethereum-name-service-ens-adopters-rewarded-with-a-hefty-five-figure-airdrop", "kind": "press" },
         { "label": "CoinGecko research — 50 Biggest Crypto Airdrops", "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops", "kind": "research" }
       ]
     },
@@ -613,7 +624,7 @@
       "airdropDate": "2020-09-16",
       "snapshotDate": "2020-09-01",
       "claimStart": "2020-09-17",
-      "claimEnd": "2021-09-17",
+      "claimEnd": null,
       "totalSupply": 1000000000,
       "tokensAllocated": 150000000,
       "tokensActuallyDistributed": null,
@@ -624,7 +635,7 @@
         "value": 251534,
         "qualifier": "approximate",
         "definition": "Historical user addresses that had interacted with the Uniswap protocol before the 1 September 2020 snapshot, each entitled to 400 UNI. Liquidity providers and SOCKS holders received separate allocations on top.",
-        "source": { "label": "Uniswap Governance — Requirements and how to claim your 400 UNI", "url": "https://gov.uniswap.org/t/learn-requirements-how-to-claim-your-400-uni/1025", "kind": "official" },
+        "source": { "label": "Uniswap blog — Introducing UNI: 251,534 historical user addresses", "url": "https://blog.uniswap.org/uni", "kind": "official" },
         "note": "251,534 addresses at 400 UNI each accounts for the 10.06% of supply allocated to historical users."
       },
       "initialClaimants": {
@@ -639,9 +650,9 @@
       "medianAllocation": 400,
       "largestAllocation": null,
       "allocationShape": [
-        { "band": "Historical users", "detail": "400 UNI each — 10.06% of supply", "source": { "label": "Uniswap Governance — how to claim your 400 UNI", "url": "https://gov.uniswap.org/t/learn-requirements-how-to-claim-your-400-uni/1025", "kind": "official" } },
-        { "band": "Liquidity providers", "detail": "4.92% of supply, weighted by liquidity and time", "source": { "label": "Uniswap Governance — how to claim your 400 UNI", "url": "https://gov.uniswap.org/t/learn-requirements-how-to-claim-your-400-uni/1025", "kind": "official" } },
-        { "band": "SOCKS holders and redeemers", "detail": "1,000 UNI each — 0.022% of supply", "source": { "label": "Uniswap Governance — how to claim your 400 UNI", "url": "https://gov.uniswap.org/t/learn-requirements-how-to-claim-your-400-uni/1025", "kind": "official" } }
+        { "band": "Historical users", "detail": "400 UNI each — 10.06% of supply", "source": { "label": "Uniswap blog — Introducing UNI (allocation table)", "url": "https://blog.uniswap.org/uni", "kind": "official" } },
+        { "band": "Liquidity providers", "detail": "4.92% of supply, weighted by liquidity and time", "source": { "label": "Uniswap blog — Introducing UNI (allocation table)", "url": "https://blog.uniswap.org/uni", "kind": "official" } },
+        { "band": "SOCKS holders and redeemers", "detail": "1,000 UNI each — 0.022% of supply", "source": { "label": "Uniswap blog — Introducing UNI (allocation table)", "url": "https://blog.uniswap.org/uni", "kind": "official" } }
       ],
       "tokenPriceAtDistribution": 3.0,
       "tokenPriceAtDistributionBasis": "reported",
@@ -662,7 +673,7 @@
       ],
       "antiSybilRules": [],
       "antiSybilNote": "No sybil filtering. The distribution was retroactive and unannounced, so there was no window in which anyone could have farmed it — surprise was the defence.",
-      "distributionMechanism": "Claim-based, open for one year. Unclaimed UNI returned to the treasury.",
+      "distributionMechanism": "Claim-based, with no fixed claim deadline: unclaimed UNI stayed claimable for years rather than returning to the treasury on a set date.",
       "productBeforeToken": "Uniswap had run as an automated market maker for two years and was the dominant decentralised exchange by volume before UNI existed.",
       "whyItSucceeded": [
         { "factor": "Retroactive and unannounced", "detail": "Because nobody knew a token was coming, nobody could farm the snapshot — the strongest sybil defence available, and one that can only be used once." },
@@ -683,6 +694,7 @@
         "A flat per-address allocation broadens ownership; a proportional one concentrates it. Uniswap did both, in separate tranches."
       ],
       "sources": [
+        { "label": "Uniswap blog — Introducing UNI", "url": "https://blog.uniswap.org/uni", "kind": "official" },
         { "label": "Uniswap Governance — Requirements and how to claim your 400 UNI", "url": "https://gov.uniswap.org/t/learn-requirements-how-to-claim-your-400-uni/1025", "kind": "official" },
         { "label": "Uniswap Labs support — How do I claim the UNI token airdrop?", "url": "https://support.uniswap.org/hc/en-us/articles/10794055772813-How-do-I-claim-the-Uniswap-UNI-Token-Airdrop", "kind": "official" },
         { "label": "CoinDesk — Uniswap recaptures DeFi buzz with UNI token's airdropped debut", "url": "https://www.coindesk.com/markets/2020/09/17/uniswap-recaptures-defi-buzz-with-uni-tokens-airdropped-debut", "kind": "press" },
@@ -776,7 +788,7 @@
       "chain": "Celestia",
       "airdropDate": "2023-10-31",
       "snapshotDate": "2023-01-01",
-      "claimStart": "2023-09-25",
+      "claimStart": "2023-09-26",
       "claimEnd": null,
       "totalSupply": 1000000000,
       "tokensAllocated": 60000000,
@@ -791,7 +803,13 @@
         "source": { "label": "Celestia blog — Initiating Genesis Drop", "url": "https://blog.celestia.org/genesis-drop/", "kind": "official" }
       },
       "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
-      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": {
+        "value": 191391,
+        "qualifier": "approximate",
+        "definition": "Claims recorded in the Genesis Drop by launch, per CoinDesk's post-launch tally — a claim count from the registration window, not the eligible set.",
+        "asOf": "2023-11",
+        "source": { "label": "CoinDesk — Celestia's $345M overnight story: a final tally of some 191,391 claims", "url": "https://www.coindesk.com/tech/2023/11/01/how-a-phd-students-research-paper-turned-celestia-into-345m-blockchain-project-overnight", "kind": "press" }
+      },
       "averageAllocation": null,
       "medianAllocation": null,
       "largestAllocation": null,
@@ -799,13 +817,14 @@
         { "band": "Open-source developers", "detail": "7,579 eligible", "source": { "label": "Celestia blog — Initiating Genesis Drop", "url": "https://blog.celestia.org/genesis-drop/", "kind": "official" } },
         { "band": "On-chain addresses", "detail": "576,653 eligible across Ethereum rollups, Cosmos Hub and Osmosis", "source": { "label": "Celestia blog — Initiating Genesis Drop", "url": "https://blog.celestia.org/genesis-drop/", "kind": "official" } }
       ],
-      "tokenPriceAtDistribution": 1.9,
+      "tokenPriceAtDistribution": 2.29,
       "tokenPriceAtDistributionBasis": "reported",
-      "tokenPriceAtDistributionSource": { "label": "Reported opening price of $1.90 on the 31 October 2023 listing", "url": "https://www.theblock.co/post/253024/celestia-is-airdropping-60-million-tokens-in-bid-to-build-its-network", "kind": "press" },
-      "valueAtDistributionUsd": 114000000,
+      "tokenPriceAtDistributionSource": { "label": "CoinDesk — TIA changing hands around $2.29 on launch day (CoinMarketCap data)", "url": "https://www.coindesk.com/business/2023/10/31/celestia-mainnet-goes-live-as-580000-users-receive-airdrop", "kind": "press" },
+      "tokenPriceNote": "Launch-day reporting ranged from a $2.10 debut print (Cointelegraph) to $2.31 in CoinDesk's later summary; CoinDesk's same-day report put TIA at about $2.29, which is used here. An earlier version of this case used $1.90, attributed to a pre-launch article that contains no price.",
+      "valueAtDistributionUsd": 137400000,
       "valueAtDistributionQualifier": "approximate",
       "valueAtDistributionBasis": "computed",
-      "valueAtDistributionSource": { "label": "Computed: 60M TIA at the reported $1.90 opening price", "url": "https://www.theblock.co/post/253024/celestia-is-airdropping-60-million-tokens-in-bid-to-build-its-network", "kind": "derived" },
+      "valueAtDistributionSource": { "label": "Computed: 60M TIA at CoinDesk's launch-day reported price of about $2.29", "url": "https://www.coindesk.com/business/2023/10/31/celestia-mainnet-goes-live-as-580000-users-receive-airdrop", "kind": "derived" },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": null,
       "peakValueSource": null,
@@ -828,9 +847,9 @@
       ],
       "weaknesses": [
         { "factor": "No product usage to measure", "detail": "The mainnet launched with the token, so eligibility had to be borrowed from other chains' activity rather than measured on Celestia itself." },
-        { "factor": "Smallest distribution value in this set apart from Arkham", "detail": "At 6% of supply and a sub-$2 opening price, the drop's absolute value was an order of magnitude below the leaders." }
+        { "factor": "Smallest distribution value in this set apart from Arkham", "detail": "At 6% of supply and a launch-day price of about $2.29, the drop's absolute value was an order of magnitude below the leaders." }
       ],
-      "postAirdropOutcome": "TIA opened near $1.90 and rose through the following months, peaking above $20 in early 2024.",
+      "postAirdropOutcome": "TIA opened around $2.29 and rose through the following months, peaking above $20 in early 2024.",
       "priceAfter": [],
       "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
       "lessons": [
@@ -839,7 +858,9 @@
       ],
       "sources": [
         { "label": "Celestia blog — Initiating Genesis Drop", "url": "https://blog.celestia.org/genesis-drop/", "kind": "official" },
-        { "label": "The Block — Celestia is airdropping 60 million tokens in bid to build its network", "url": "https://www.theblock.co/post/253024/celestia-is-airdropping-60-million-tokens-in-bid-to-build-its-network", "kind": "press" }
+        { "label": "The Block — Celestia is airdropping 60 million tokens in bid to build its network", "url": "https://www.theblock.co/post/253024/celestia-is-airdropping-60-million-tokens-in-bid-to-build-its-network", "kind": "press" },
+        { "label": "CoinDesk — Celestia mainnet goes live as 580,000 users receive airdrop", "url": "https://www.coindesk.com/business/2023/10/31/celestia-mainnet-goes-live-as-580000-users-receive-airdrop", "kind": "press" },
+        { "label": "CoinDesk — How a PhD student's research paper turned Celestia into a $345M blockchain project overnight", "url": "https://www.coindesk.com/tech/2023/11/01/how-a-phd-students-research-paper-turned-celestia-into-345m-blockchain-project-overnight", "kind": "press" }
       ]
     },
 
@@ -856,11 +877,11 @@
       "claimStart": "2024-02-20",
       "claimEnd": "2024-06-20",
       "totalSupply": 10000000000,
-      "tokensAllocated": 700000000,
+      "tokensAllocated": 726000000,
       "tokensActuallyDistributed": null,
       "tokensDistributedBasis": "allocated",
-      "tokensDistributedNote": "Over 700M STRK was made available in the first Provisions round, out of 900M earmarked for the community programme.",
-      "percentSupplyDistributed": 7.0,
+      "tokensDistributedNote": "726 million STRK was made available in the first Provisions round, out of 900M earmarked for the Provisions programme; the Foundation's announcement rounded the figure to 'more than 700 million'.",
+      "percentSupplyDistributed": 7.26,
       "eligibleWallets": {
         "value": 1300000,
         "qualifier": "approximate",
@@ -916,6 +937,7 @@
       ],
       "sources": [
         { "label": "Starknet — Provisions Program", "url": "https://www.starknet.io/blog/starknet-provisions-program/", "kind": "official" },
+        { "label": "Starknet — FAQs: 726M of 900M STRK in the first Provisions phase", "url": "https://www.starknet.io/faqs/", "kind": "official" },
         { "label": "Unchained — Starknet's first token distribution will be available to nearly 1.3 million addresses", "url": "https://unchainedcrypto.com/starknets-first-token-distribution-will-be-available-to-nearly-1-3-million-addresses/", "kind": "press" },
         { "label": "The Defiant — Users still disgruntled after Starknet airdrop fix", "url": "https://thedefiant.io/news/defi/users-still-disgruntled-after-starknet-airdrop-fix-targets-mostly-validators", "kind": "press" }
       ]
@@ -932,18 +954,18 @@
       "airdropDate": "2024-04-03",
       "snapshotDate": "2024-02-06",
       "claimStart": "2024-04-03",
-      "claimEnd": "2025-04-03",
+      "claimEnd": null,
       "totalSupply": 10000000000,
-      "tokensAllocated": 617300000,
+      "tokensAllocated": 678823000,
       "tokensActuallyDistributed": null,
       "tokensDistributedBasis": "allocated",
-      "tokensDistributedNote": "617.3M W was allocated to the community and launch, of which 500M was earmarked for eligible users.",
-      "percentSupplyDistributed": 6.17,
+      "tokensDistributedNote": "The initial announcement set aside 617.3M W for the community and launch distribution. Wormhole's final eligibility deep-dive raised the total airdrop supply to 678,823,000 W — roughly 549M W to on-chain users and roughly 129M W to community groups — which is the figure used here.",
+      "percentSupplyDistributed": 6.78,
       "eligibleWallets": {
         "value": 400000,
         "qualifier": "approximate",
-        "definition": "Wallets identified as genuine users of Wormhole bridge routes after anti-sybil filtering.",
-        "source": { "label": "CoinDesk — Wormhole to release 617M W tokens in first airdrop", "url": "https://www.coindesk.com/business/2024/03/06/wormhole-to-release-617m-w-tokens-in-first-airdrop", "kind": "press" }
+        "definition": "Wallets qualified for the W distribution after anti-sybil filtering (Allium-assisted clustering), per Wormhole's eligibility deep-dive: '400,000+' qualified wallets.",
+        "source": { "label": "Wormhole — From eligibility to sybil detection: a deep-dive into Wormhole's multichain airdrop", "url": "https://wormhole.com/blog/from-eligibility-to-sybil-detection-a-deep-dive-into-wormholes-multichain", "kind": "official" }
       },
       "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
       "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
@@ -954,7 +976,7 @@
       "tokenPriceAtDistribution": null,
       "tokenPriceAtDistributionBasis": null,
       "tokenPriceAtDistributionSource": null,
-      "tokenPriceNote": "The figure most often attached to this drop — $3 billion — is the token's launch valuation reported by CoinDesk, not the value of the distributed allocation. No sourced distribution-day price per token was found, so no value is published.",
+      "tokenPriceNote": "CoinDesk reported W opening at $1.66 on the OpenBook DEX. That opening print is also the token's all-time high, so a distribution-day value computed from it would be identical to the peak value — the two measurements this research keeps apart cannot be separated for this drop, and neither is published. The figure most often attached to this drop — $3 billion — is the token's launch valuation, not the value of the distributed allocation.",
       "valueAtDistributionUsd": null,
       "valueAtDistributionQualifier": null,
       "valueAtDistributionBasis": null,
@@ -963,7 +985,7 @@
       "peakValueOfDistributedTokensUsd": null,
       "peakValueSource": null,
       "rankingComparable": false,
-      "rankingExclusionReason": "The widely quoted $3B figure is the token's launch valuation, not the distributed allocation's value. No sourced per-token distribution-day price was found, so this case is excluded from the ranking rather than ranked on a number that measures something else.",
+      "rankingExclusionReason": "The only sourced distribution-day price — the $1.66 opening print reported by CoinDesk — is also the token's all-time high, so a distribution value and a peak value for this allocation would be the same number wearing two labels. The case is excluded rather than ranked on it.",
       "eligibilityCriteria": [
         "Bridged assets across Wormhole routes before the snapshot.",
         "Used Wormhole-connected applications across multiple chains.",
@@ -972,7 +994,7 @@
       "antiSybilRules": [
         "A published anti-sybil pass narrowed a much larger set of bridge-using addresses down to roughly 400,000 wallets."
       ],
-      "distributionMechanism": "Claim-based with a twelve-month window.",
+      "distributionMechanism": "Claim-based. No claim deadline is published in the sources for this case.",
       "productBeforeToken": "Wormhole had operated as a cross-chain messaging and bridging protocol for three years, including recovery from a major 2022 exploit, before W existed.",
       "whyItSucceeded": [
         { "factor": "Anti-sybil filtering", "detail": "The foundation published that filtering had cut the candidate set down to the roughly 400,000 wallets it judged genuine." },
@@ -990,7 +1012,1425 @@
       ],
       "sources": [
         { "label": "CoinDesk — Wormhole to release 617M W tokens in first airdrop", "url": "https://www.coindesk.com/business/2024/03/06/wormhole-to-release-617m-w-tokens-in-first-airdrop", "kind": "press" },
-        { "label": "CoinDesk — Wormhole debuts at $3B valuation in 617M token airdrop", "url": "https://www.coindesk.com/business/2024/04/03/wormhole-debuts-at-3b-valuation-in-617m-token-airdrop", "kind": "press" }
+        { "label": "CoinDesk — Wormhole debuts at $3B valuation in 617M token airdrop", "url": "https://www.coindesk.com/business/2024/04/03/wormhole-debuts-at-3b-valuation-in-617m-token-airdrop", "kind": "press" },
+        { "label": "Wormhole — From eligibility to sybil detection: a deep-dive", "url": "https://wormhole.com/blog/from-eligibility-to-sybil-detection-a-deep-dive-into-wormholes-multichain", "kind": "official" }
+      ]
+    },
+
+    {
+      "id": "internet-computer",
+      "slug": "internet-computer",
+      "featured": false,
+      "project": "Internet Computer",
+      "tokenName": "Internet Computer Protocol",
+      "tokenSymbol": "ICP",
+      "chain": "Internet Computer",
+      "airdropDate": "2021-05-10",
+      "snapshotDate": null,
+      "claimStart": null,
+      "claimEnd": null,
+      "totalSupply": 469213710,
+      "tokensAllocated": 3753710,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "The Messari genesis allocation table reproduced in launch coverage puts the community airdrop at 0.80% of the 469,213,710 ICP genesis supply. Some contemporary press summaries put the airdrop share at 1.25%; the genesis table figure is used here.",
+      "percentSupplyDistributed": 0.8,
+      "eligibleWallets": {
+        "value": 50000,
+        "qualifier": "at-least",
+        "definition": "Community members who registered in the 2018 DFINITY Community Airdrop via CoinList; DFINITY put the participant count at more than 50,000.",
+        "source": {"label":"CoinList — How the launch of DFINITY's Internet Computer aims to reinvent the internet","url":"https://blog.coinlist.co/how-the-launch-of-dfinitys-internet-computer-aims-to-reinvent-the-internet/","kind":"official"}
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 1737391583,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Registered in the 2018 DFINITY Community Airdrop via CoinList.",
+        "Confirmed registration before the Genesis distribution."
+      ],
+      "antiSybilRules": [],
+      "antiSybilNote": "No sybil-filtering methodology was published; registration ran through CoinList accounts.",
+      "distributionMechanism": "Registered 2018 participants received ICP at the May 2021 Genesis launch through the CoinList distribution rather than a self-serve on-chain claim.",
+      "productBeforeToken": "The Internet Computer network itself launched publicly at Genesis on the same date; there was no live public mainnet before the token.",
+      "whyItSucceeded": [
+        {
+          "factor": "Early community registration",
+          "detail": "The eligible set registered in 2018, three years before Genesis, so it measured long-standing interest rather than launch-week farming."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Allocation share disputed",
+          "detail": "Launch-era sources disagree on the airdrop's share of genesis supply (0.80% in the Messari genesis table, 1.25% in some press summaries), and no claimed total was published."
+        }
+      ],
+      "postAirdropOutcome": "ICP began trading at Genesis on 10 May 2021 and was among the largest tokens by market capitalisation in its first days.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "A registration held for three years before launch is a strong eligibility signal — and one that cannot be manufactured after the fact."
+      ],
+      "sources": [
+        {"label":"CoinList — How the launch of DFINITY's Internet Computer aims to reinvent the internet","url":"https://blog.coinlist.co/how-the-launch-of-dfinitys-internet-computer-aims-to-reinvent-the-internet/","kind":"official"},
+        {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "story",
+      "slug": "story",
+      "featured": false,
+      "project": "Story",
+      "tokenName": "IP",
+      "tokenSymbol": "IP",
+      "chain": "Story",
+      "airdropDate": "2025-02-13",
+      "snapshotDate": null,
+      "claimStart": "2025-02-13",
+      "claimEnd": null,
+      "totalSupply": 1000000000,
+      "tokensAllocated": 100000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "100M IP (10%) was the Initial Incentives allocation. Reporting on the official split puts roughly half as claimable directly by users and half distributed through ecosystem projects, so the directly claimed share is nearer 50M IP.",
+      "percentSupplyDistributed": 10,
+      "eligibleWallets": {
+        "value": null,
+        "definition": "Odyssey testnet participants, badge and NFT holders, creators and contributors; claims were gated by a Gitcoin Passport score.",
+        "source": {"label":"Oak Research — Story Protocol airdrop and tokenomics analysis","url":"https://www.oakresearch.io/en/reports/protocols/story-protocol-airdrop-tokenomics-analysis","kind":"research"},
+        "note": "No official total eligible or recipient count was published."
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": 14.78,
+      "peakValueOfDistributedTokensUsd": 1478000000,
+      "peakValueSource": {"label":"AirdropAlert — 2025 airdrop data: 100M IP at a $14.78 September 2025 peak","url":"https://airdropalert.com/blogs/crypto-airdrop-data-2025/","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Participated in the Odyssey testnet or held eligible badges or NFTs.",
+        "Met a minimum Gitcoin Passport score of 20 to claim."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "Claimed through the Story rewards portal at the Homer mainnet launch, drawn from the Initial Incentives pool.",
+      "productBeforeToken": "Story ran the Iliad and Odyssey testnets for programmable IP registration and licensing before mainnet; mainnet and the token launched together on 13 February 2025.",
+      "whyItSucceeded": [
+        {
+          "factor": "Testnet participation",
+          "detail": "Eligibility grew out of the Odyssey testnet programme rather than capital committed at launch."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Pool vs airdrop conflation",
+          "detail": "The widely quoted 100M IP figure is the whole Initial Incentives pool; only about half was directly claimable by users."
+        }
+      ],
+      "postAirdropOutcome": "IP listed at the Homer mainnet launch on 13 February 2025; the token's peak in this record came in September 2025.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "An incentives pool and an airdrop are not the same bucket: half of Story's 100M IP was routed through ecosystem projects, not claimed by users."
+      ],
+      "sources": [
+        {"label":"Oak Research — Story Protocol airdrop and tokenomics analysis","url":"https://www.oakresearch.io/en/reports/protocols/story-protocol-airdrop-tokenomics-analysis","kind":"research"},
+        {"label":"AirdropAlert — Crypto airdrop data 2025","url":"https://airdropalert.com/blogs/crypto-airdrop-data-2025/","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "bonk",
+      "slug": "bonk",
+      "featured": false,
+      "project": "Bonk",
+      "tokenName": "Bonk",
+      "tokenSymbol": "BONK",
+      "chain": "Solana",
+      "airdropDate": "2022-12-25",
+      "snapshotDate": null,
+      "claimStart": null,
+      "claimEnd": null,
+      "totalSupply": 100000000000000,
+      "tokensAllocated": 50000000000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "50% of the 100T launch supply was sent directly to Solana community wallets between 25 December 2022 and early January 2023, split across NFT holders (20%), OpenBook traders (15%), collectors and artists (10%) and developers (5%) per the BONK paper. Later burns reduced the maximum supply below the launch figure.",
+      "percentSupplyDistributed": 50,
+      "eligibleWallets": {
+        "value": null,
+        "definition": "Wallets across the four community tranches: Solana NFT holders, early OpenBook traders, Solana collectors and artists, and Solana developers.",
+        "source": null,
+        "note": "Launch coverage put recipients at roughly 297,000, but the BONK paper's own 297K figure counts individual NFTs across 40 collections, so no clean distinct-wallet count was published."
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 1325428015,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Held NFTs from one of 40 Solana collections.",
+        "Traded on OpenBook before the distribution.",
+        "Was a Solana collector, artist or developer in the covered sets."
+      ],
+      "antiSybilRules": [],
+      "antiSybilNote": "No claim and no filtering: the distribution was pushed to wallets identified from the covered collections and markets.",
+      "distributionMechanism": "Direct push airdrop to community wallets — no claim window and no opt-in for the original distribution.",
+      "productBeforeToken": "None: BONK launched as a community memecoin on Christmas Day 2022, weeks after the FTX collapse; there was no pre-existing BONK application.",
+      "whyItSucceeded": [
+        {
+          "factor": "Breadth by design",
+          "detail": "Half the supply went to the community across NFT holders, traders, artists and developers, with no private-sale allocation inside that half."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Recipient count is fuzzy",
+          "detail": "The headline recipient figure conflates NFTs with wallets, so the true distinct-recipient count was never cleanly published."
+        }
+      ],
+      "postAirdropOutcome": "BONK traded from launch on Solana DEXs and was later listed by major exchanges; it became one of the largest Solana memecoins of the following cycle.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "A push distribution to a whole ecosystem's users needs no claim funnel — but it also produces no clean recipient count."
+      ],
+      "sources": [
+        {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "zksync",
+      "slug": "zksync",
+      "featured": false,
+      "project": "ZKsync",
+      "tokenName": "ZK",
+      "tokenSymbol": "ZK",
+      "chain": "ZKsync Era",
+      "airdropDate": "2024-06-17",
+      "snapshotDate": "2024-03-24",
+      "claimStart": "2024-06-17",
+      "claimEnd": "2025-01-03",
+      "totalSupply": 21000000000,
+      "tokensAllocated": 3675000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "3.675B ZK (17.5% of the 21B supply) was allocated in a one-time airdrop: 89% to users and 11% to contributors, per the ZK Nation announcement.",
+      "percentSupplyDistributed": 17.5,
+      "eligibleWallets": {
+        "value": 695232,
+        "qualifier": "exact",
+        "definition": "Wallets and contributors eligible under the 24 March 2024 snapshot: 89% of the airdrop to users, 11% to contributors.",
+        "source": {"label":"ZK Nation — Introducing the ZK token","url":"https://www.zknation.io/blog/zk-token","kind":"official"}
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [
+        { "band": "Users", "detail": "89% of the airdrop", "source": {"label":"ZK Nation — Introducing the ZK token","url":"https://www.zknation.io/blog/zk-token","kind":"official"} },
+        { "band": "Contributors", "detail": "11% of the airdrop", "source": {"label":"ZK Nation — Introducing the ZK token","url":"https://www.zknation.io/blog/zk-token","kind":"official"} }
+      ],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": 0.321,
+      "peakValueOfDistributedTokensUsd": 1179675000,
+      "peakValueSource": {"label":"CoinGecko — ZK market record (all-time high $0.3210)","url":"https://www.coingecko.com/en/coins/zksync","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Transacted on ZKsync Era or ZKsync Lite before the 24 March 2024 snapshot and met the activity threshold.",
+        "Or contributed to the ecosystem through development, advocacy or education (contributor track)."
+      ],
+      "antiSybilRules": [
+        "Usage-based allocations were capped at 100,000 ZK per address."
+      ],
+      "distributionMechanism": "One-time claim via claim.zknation.io, gas-free through native account abstraction; usage-based allocations were capped at 100,000 ZK per address and carried no vesting.",
+      "productBeforeToken": "ZKsync Era mainnet had been live since March 2023, and ZKsync Lite before it, for over a year before the token.",
+      "whyItSucceeded": [
+        {
+          "factor": "Share of supply",
+          "detail": "17.5% of supply in a single one-time airdrop was among the largest community shares of the 2024 launches."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Contested criteria",
+          "detail": "The points criteria and contributor selection drew community criticism at launch, as widely reported at the time."
+        }
+      ],
+      "postAirdropOutcome": "ZK opened for claims on 17 June 2024; 45% of the airdrop was claimed within two hours, per CoinDesk's launch-day report.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "Publishing the eligible count (695,232) and the claim deadline up front made this drop auditable in a way most 2024 launches were not."
+      ],
+      "sources": [
+        {"label":"ZK Nation — Introducing the ZK token","url":"https://www.zknation.io/blog/zk-token","kind":"official"},
+        {"label":"The Block — ZKsync to airdrop 3.6B ZK tokens next week","url":"https://www.theblock.co/news/business/2024-06-11-zksync-airdrop-zk-tokens-299404","kind":"press"}
+      ]
+    },
+
+    {
+      "id": "berachain",
+      "slug": "berachain",
+      "featured": false,
+      "project": "Berachain",
+      "tokenName": "Berachain",
+      "tokenSymbol": "BERA",
+      "chain": "Berachain",
+      "airdropDate": "2025-02-06",
+      "snapshotDate": null,
+      "claimStart": "2025-02-06",
+      "claimEnd": null,
+      "totalSupply": 500000000,
+      "tokensAllocated": 79000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "Berachain's docs put the airdrop at 79M BERA (15.8% of the 500M genesis supply); the foundation's airdrop-overview post states 15.75%, and its category table sums to 78.98M BERA.",
+      "percentSupplyDistributed": 15.8,
+      "eligibleWallets": {
+        "value": null,
+        "definition": "Category-based eligibility across testnet users, NFT holders, Boyco depositors and community programmes.",
+        "source": {"label":"Berachain — Berachain airdrop overview","url":"https://blog.berachain.com/blog/berachain-airdrop-overview","kind":"official"},
+        "note": "No total eligible-wallet count was published; allocations were disclosed by category."
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [
+        { "band": "Bong Bears NFT ecosystem", "detail": "34.5M BERA", "source": {"label":"Berachain — Berachain airdrop overview","url":"https://blog.berachain.com/blog/berachain-airdrop-overview","kind":"official"} },
+        { "band": "RFA / RFC programmes", "detail": "11.73M BERA", "source": {"label":"Berachain — Berachain airdrop overview","url":"https://blog.berachain.com/blog/berachain-airdrop-overview","kind":"official"} },
+        { "band": "Boyco depositors", "detail": "10M BERA", "source": {"label":"Berachain — Berachain airdrop overview","url":"https://blog.berachain.com/blog/berachain-airdrop-overview","kind":"official"} },
+        { "band": "Binance HODLer airdrop", "detail": "10M BERA", "source": {"label":"Berachain — Berachain airdrop overview","url":"https://blog.berachain.com/blog/berachain-airdrop-overview","kind":"official"} },
+        { "band": "Testnet users", "detail": "8.25M BERA", "source": {"label":"Berachain — Berachain airdrop overview","url":"https://blog.berachain.com/blog/berachain-airdrop-overview","kind":"official"} }
+      ],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": 14.83,
+      "peakValueOfDistributedTokensUsd": 1171570000,
+      "peakValueSource": {"label":"CoinGecko — BERA market record (all-time high $14.83)","url":"https://www.coingecko.com/en/coins/berachain","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Held Bong Bears NFTs or rebases and bridged to Berachain.",
+        "Participated in the Artio or bArtio testnets.",
+        "Deposited through the Boyco pre-launch liquidity programme."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "Category-based claims and distributions at the February 2025 genesis, checked through the Berachain airdrop checker; some categories (such as Boyco) were paid when their programmes ended.",
+      "productBeforeToken": "Berachain ran the Artio and bArtio public testnets and the Boyco pre-launch liquidity programme before mainnet.",
+      "whyItSucceeded": [
+        {
+          "factor": "Category transparency",
+          "detail": "Allocations were published per category before claims opened, so each community could see its share."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Two official figures",
+          "detail": "The docs (79M / 15.8%) and the airdrop-overview post (15.75%, summing to 78.98M) do not quite agree."
+        }
+      ],
+      "postAirdropOutcome": "BERA began trading at the 6 February 2025 mainnet launch; the all-time high in this record printed the same day.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "Publishing a category table invites arithmetic checks — Berachain's own two official totals differ by about 20,000 BERA."
+      ],
+      "sources": [
+        {"label":"Berachain — Berachain airdrop overview","url":"https://blog.berachain.com/blog/berachain-airdrop-overview","kind":"official"},
+        {"label":"CoinGecko — Berachain market record","url":"https://www.coingecko.com/en/coins/berachain","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "ethena",
+      "slug": "ethena",
+      "featured": false,
+      "project": "Ethena",
+      "tokenName": "Ethena",
+      "tokenSymbol": "ENA",
+      "chain": "Ethereum",
+      "airdropDate": "2024-04-02",
+      "snapshotDate": null,
+      "claimStart": "2024-04-02",
+      "claimEnd": "2024-05-02",
+      "totalSupply": 15000000000,
+      "tokensAllocated": 750000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "750M ENA (5% of the 15B supply) was allocated to Shard Campaign participants. The claim window ran 30 days from launch, per Ethena's announcement as reported at the time.",
+      "percentSupplyDistributed": 5,
+      "eligibleWallets": {
+        "value": 90000,
+        "qualifier": "at-least",
+        "definition": "Shard Campaign participants; Ethena put eligible users at over 90,000.",
+        "source": {"label":"CoinDesk — Ethena, a $1.3B yield-earning protocol, to debut governance token","url":"https://www.coindesk.com/markets/2024/03/27/ethena-a-13b-yield-earning-protocol-to-debut-governance-token-next-week","kind":"press"}
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": 1.52,
+      "peakValueOfDistributedTokensUsd": 1140000000,
+      "peakValueSource": {"label":"CoinGecko — ENA market record (all-time high $1.52)","url":"https://www.coingecko.com/en/coins/ethena","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Earned shards in the Shard Campaign by holding, locking or staking USDe and related positions.",
+        "Did not fully exit USDe before the campaign ended on 1 April 2024."
+      ],
+      "antiSybilRules": [
+        "A full exit from USDe before the campaign end forfeited the wallet's shards."
+      ],
+      "distributionMechanism": "Claimed at claim.ethena.fi pro-rata to shards earned in the six-week Shard Campaign; the top 2,000 wallets received half liquid and half vesting over six months.",
+      "productBeforeToken": "Ethena's synthetic dollar USDe had been live since 19 February 2024 and held roughly $1.3B of supply when the token was announced.",
+      "whyItSucceeded": [
+        {
+          "factor": "Short, closed campaign",
+          "detail": "A six-week campaign with a hard end date limited the farming window compared with open-ended points programmes."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Vesting split by size",
+          "detail": "The largest 2,000 wallets had half their allocation vesting, so the headline 750M was not all liquid at claim."
+        }
+      ],
+      "postAirdropOutcome": "ENA began trading on 2 April 2024 at about $0.64, per CoinDesk's launch report.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "Tying eligibility to a balance that must be held to a fixed end date makes the snapshot self-enforcing: leaving early forfeits the allocation."
+      ],
+      "sources": [
+        {"label":"CoinDesk — Ethena to debut governance token next week","url":"https://www.coindesk.com/markets/2024/03/27/ethena-a-13b-yield-earning-protocol-to-debut-governance-token-next-week","kind":"press"},
+        {"label":"CoinDesk — Ethena Labs' ENA token goes live, starts trading at 64 cents","url":"https://www.coindesk.com/markets/2024/04/02/ethena-labs-ena-token-goes-live-start-trading-at-64-cents","kind":"press"}
+      ]
+    },
+
+    {
+      "id": "looksrare",
+      "slug": "looksrare",
+      "featured": false,
+      "project": "LooksRare",
+      "tokenName": "LooksRare",
+      "tokenSymbol": "LOOKS",
+      "chain": "Ethereum",
+      "airdropDate": "2022-01-10",
+      "snapshotDate": null,
+      "claimStart": "2022-01-10",
+      "claimEnd": null,
+      "totalSupply": 1000000000,
+      "tokensAllocated": 120000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "120M LOOKS (12% of the 1B supply) was allocated to historical OpenSea traders, tiered from 125 to 10,000 LOOKS per wallet by volume.",
+      "percentSupplyDistributed": 12,
+      "eligibleWallets": {
+        "value": 185223,
+        "qualifier": "approximate",
+        "definition": "OpenSea users who traded at least 3 ETH of volume between 16 June and 16 December 2021, per Dune Analytics figures reported at launch.",
+        "source": {"label":"Decrypt — OpenSea challenger LooksRare tops $110M of NFT trading on day one","url":"https://decrypt.co/90197/opensea-challenger-looksrare-110m-ethereum-nft-trading-day-one","kind":"press"}
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 712335336,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Traded at least 3 ETH in total volume on OpenSea between 16 June and 16 December 2021.",
+        "Listed an NFT for sale on LooksRare before claiming."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "Claimed on LooksRare's site, tiered by historical OpenSea volume; claimants first had to list an NFT for sale on LooksRare.",
+      "productBeforeToken": "None: the LooksRare marketplace and the LOOKS token launched on the same day, 10 January 2022.",
+      "whyItSucceeded": [
+        {
+          "factor": "Competitor-user targeting",
+          "detail": "Eligibility was computed from a rival marketplace's public trading history, so the eligible set was active NFT traders from day one."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Wash-trading incentives",
+          "detail": "Rewarding marketplace volume — on OpenSea historically and on LooksRare afterwards — invited volume manufactured for rewards, a criticism that followed the platform from launch."
+        }
+      ],
+      "postAirdropOutcome": "LooksRare topped $235M of Ethereum NFT trading volume on its first full day, per Decrypt's launch coverage.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "An airdrop can be aimed at a competitor's users when their history is public on-chain — the eligibility list is the targeting."
+      ],
+      "sources": [
+        {"label":"Decrypt — OpenSea challenger LooksRare tops $110M of NFT trading on day one","url":"https://decrypt.co/90197/opensea-challenger-looksrare-110m-ethereum-nft-trading-day-one","kind":"press"},
+        {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "1inch",
+      "slug": "1inch",
+      "featured": false,
+      "project": "1inch Network",
+      "tokenName": "1inch",
+      "tokenSymbol": "1INCH",
+      "chain": "Ethereum",
+      "airdropDate": "2020-12-25",
+      "snapshotDate": null,
+      "claimStart": "2020-12-25",
+      "claimEnd": null,
+      "totalSupply": 1500000000,
+      "tokensAllocated": 90000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "90M 1INCH (6% of the 1.5B supply) was distributed in the first, Christmas Day 2020 distribution to aggregator traders and liquidity providers.",
+      "percentSupplyDistributed": 6,
+      "eligibleWallets": {
+        "value": 55200,
+        "qualifier": "approximate",
+        "definition": "Wallets eligible for the first distribution. Contemporary counts differ: Dune Analytics figures reported at launch put eligibility at over 55,200 wallets, while Our Network's post-distribution research counted about 58,000 recipient wallets; the two counts measure eligibility and receipt at different times.",
+        "source": {"label":"1inch — The 1INCH token: pioneering DeFi governance and utility","url":"https://1inch.com/blog/post/1inch-token-pioneering-defi-governance-and-utility","kind":"official"}
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 670872722,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Interacted before 24 December 2020 and met at least one of: a trade before 15 September 2020, four trades in total, or $20 in total volume.",
+        "Or provided liquidity in the first two Mooniswap / 1inch liquidity-mining stages."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "Retroactive claim by 1inch aggregator traders and Mooniswap / 1inch Liquidity Protocol liquidity providers from the first two liquidity-mining stages.",
+      "productBeforeToken": "The 1inch aggregator had been live since May 2019 and Mooniswap since August 2020.",
+      "whyItSucceeded": [
+        {
+          "factor": "Christmas-day surprise",
+          "detail": "The token and the claim went live on 25 December 2020 with no prior farming window announced."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Eligible count reported inconsistently",
+          "detail": "Contemporary counts of the eligible set range from about 55,200 (Dune) to about 58,000 recipients (Our Network), and partial-claim snapshots are lower still."
+        }
+      ],
+      "postAirdropOutcome": "1INCH traded from Christmas Day 2020; one wallet famously claimed over $20M of the drop, per Cointelegraph's launch coverage.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "Eligibility, claiming and receipt are three different counts even in the same week — 1inch's first drop was reported at all three, inconsistently."
+      ],
+      "sources": [
+        {"label":"1inch — The 1INCH token: pioneering DeFi governance and utility","url":"https://1inch.com/blog/post/1inch-token-pioneering-defi-governance-and-utility","kind":"official"},
+        {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "optimism",
+      "slug": "optimism",
+      "featured": false,
+      "project": "Optimism",
+      "tokenName": "Optimism",
+      "tokenSymbol": "OP",
+      "chain": "Optimism",
+      "airdropDate": "2022-05-31",
+      "snapshotDate": "2022-03-25",
+      "claimStart": "2022-05-31",
+      "claimEnd": null,
+      "totalSupply": 4294967296,
+      "tokensAllocated": 214748365,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "214,748,365 OP (5.0% of the 4,294,967,296 initial supply) was allocated to Airdrop #1 across six criteria sets.",
+      "percentSupplyDistributed": 5,
+      "eligibleWallets": {
+        "value": 248699,
+        "qualifier": "exact",
+        "definition": "Addresses eligible under the six published Airdrop #1 criteria sets, per Optimism's documentation. A later filtering pass excluded about 17,000 addresses and recovered 14M OP for redistribution.",
+        "source": {"label":"Optimism — OP Drop #2 (Airdrop #1 documented in project docs)","url":"https://optimism.io/blog/op-drop-2","kind":"official"}
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 666493792,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Used Optimism before the 25 March 2022 snapshot (base or repeat-user sets).",
+        "Or qualified through an ecosystem set: DAO voters, multisig signers, Gitcoin donors, or users priced out of Ethereum."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "Claimed through the Optimism airdrop app; allocations were cumulative across six criteria sets, with overlap bonuses on top.",
+      "productBeforeToken": "Optimism's Ethereum L2 had been live and in public use well before the OP token and the 25 March 2022 snapshot.",
+      "whyItSucceeded": [
+        {
+          "factor": "Published criteria table",
+          "detail": "Six named criteria sets with per-set amounts let any address recompute its own entitlement."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Launch-day filtering dispute",
+          "detail": "About 17,000 addresses were excluded in a later pass and 14M OP recovered, so the eligible count depends on when it was read."
+        }
+      ],
+      "postAirdropOutcome": "OP began trading on 31 May 2022; some users claimed ahead of the official announcement after the claim contract was found, per launch coverage.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "A published criteria table is auditable, but the eligible count is still a moving number when filtering continues after launch."
+      ],
+      "sources": [
+        {"label":"Optimism — OP Drop #2","url":"https://optimism.io/blog/op-drop-2","kind":"official"},
+        {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "eigenlayer",
+      "slug": "eigenlayer",
+      "featured": false,
+      "project": "EigenLayer",
+      "tokenName": "Eigen",
+      "tokenSymbol": "EIGEN",
+      "chain": "Ethereum",
+      "airdropDate": "2024-05-10",
+      "snapshotDate": "2024-03-15",
+      "claimStart": "2024-05-10",
+      "claimEnd": "2024-09-07",
+      "totalSupply": 1673646668,
+      "tokensAllocated": 113000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "Season 1's claimable share rose from the 5% first announced to 6.05% at the Phase 1 opening and 6.75% (about 113M EIGEN) when Phase 2 completed the season. EIGEN's supply is inflationary by design; the total here is the initial supply.",
+      "percentSupplyDistributed": 6.75,
+      "eligibleWallets": {
+        "value": null,
+        "definition": "Restakers of ETH and liquid staking tokens, directly or through liquid restaking protocols, at the 15 March 2024 snapshot.",
+        "source": {"label":"Eigen Foundation — EIGEN launch announcement","url":"https://blog.eigenfoundation.org/announcement/","kind":"official"},
+        "note": "No total eligible-wallet count was published."
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": 5.65,
+      "peakValueOfDistributedTokensUsd": 638450000,
+      "peakValueSource": {"label":"CoinGecko — EIGEN market record (all-time high $5.65)","url":"https://www.coingecko.com/en/coins/eigencloud","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Restaked ETH or LSTs directly on EigenLayer before the snapshot (Phase 1).",
+        "Or held liquid restaking positions, including complex DeFi positions (Phase 2)."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "Claimed via the Eigen Foundation claims site against the 15 March 2024 snapshot, allocated by restaked amount and duration with a 10 EIGEN minimum; tokens were initially non-transferable.",
+      "productBeforeToken": "EigenLayer's restaking protocol had been live on Ethereum mainnet since June 2023, about eleven months before the token.",
+      "whyItSucceeded": [
+        {
+          "factor": "Duration-weighted allocation",
+          "detail": "Allocations scaled with amount × time restaked, so a qualifying position had to be held, not just touched."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Moving allocation",
+          "detail": "The Season 1 share changed twice after the first announcement (5% → 6.05% → 6.75%), so early reporting of the drop's size is stale."
+        }
+      ],
+      "postAirdropOutcome": "EIGEN claims opened on 10 May 2024 with tokens initially non-transferable; transferability came later in 2024.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "An allocation announced in phases is a moving target: EigenLayer's Season 1 grew by a third between announcement and completion."
+      ],
+      "sources": [
+        {"label":"Eigen Foundation — EIGEN launch announcement","url":"https://blog.eigenfoundation.org/announcement/","kind":"official"},
+        {"label":"The Block — EigenLayer opens Phase 2 of Season 1 claims","url":"https://www.theblock.co/news/markets/2024-06-20-eigenlayer-airdrop-300949","kind":"press"}
+      ]
+    },
+
+    {
+      "id": "layerzero",
+      "slug": "layerzero",
+      "featured": false,
+      "project": "LayerZero",
+      "tokenName": "LayerZero",
+      "tokenSymbol": "ZRO",
+      "chain": "Multi-chain",
+      "airdropDate": "2024-06-20",
+      "snapshotDate": "2024-05-01",
+      "claimStart": "2024-06-20",
+      "claimEnd": "2024-09-20",
+      "totalSupply": 1000000000,
+      "tokensAllocated": 85000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "85M ZRO (8.5% of the 1B supply) was allocated to eligible users at the token generation event.",
+      "percentSupplyDistributed": 8.5,
+      "eligibleWallets": {
+        "value": 1280000,
+        "qualifier": "approximate",
+        "definition": "Wallets eligible after sybil filtering, per LayerZero Labs' CEO at launch — out of more than 6 million unique wallets that had interacted with the protocol.",
+        "source": {"label":"The Block — LayerZero Foundation to begin ZRO token airdrop claims today","url":"https://www.theblock.co/news/ecosystems/2024-06-20-layerzero-foundation-to-begin-zro-token-airdrop-claims-today-300951","kind":"press"}
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": 7.47,
+      "peakValueOfDistributedTokensUsd": 634950000,
+      "peakValueSource": {"label":"CoinGecko — ZRO market record (all-time high $7.47)","url":"https://www.coingecko.com/en/coins/layerzero","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Transacted via LayerZero before the 1 May 2024 snapshot and passed sybil filtering.",
+        "Or belonged to one of the 211 protocols with an approved RFP allocation."
+      ],
+      "antiSybilRules": [
+        "Self-reporting plus third-party screening cut more than 6M interacting wallets to about 1.28M eligible, as reported at launch."
+      ],
+      "distributionMechanism": "Claimed on any of seven networks (Ethereum, Arbitrum, Optimism, Base, Polygon, BNB Chain, Avalanche) against a required proof of donation of $0.10 per ZRO to Protocol Guild.",
+      "productBeforeToken": "LayerZero's omnichain messaging protocol had been live for years and used by more than 6 million unique wallets before the token.",
+      "whyItSucceeded": [
+        {
+          "factor": "Donation-gated claim",
+          "detail": "The $0.10-per-token donation made claiming cost something and funded Protocol Guild, filtering out low-conviction claims."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Contested sybil list",
+          "detail": "The filtering process and its appeals were publicly disputed by users who believed they were wrongly excluded."
+        }
+      ],
+      "postAirdropOutcome": "ZRO claims opened on 20 June 2024; the token's all-time high in this record came in December 2024.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "Attaching a small cost to claiming changes who claims: LayerZero's donation gate made the claim itself a signal."
+      ],
+      "sources": [
+        {"label":"The Block — LayerZero Foundation to begin ZRO token airdrop claims today","url":"https://www.theblock.co/news/ecosystems/2024-06-20-layerzero-foundation-to-begin-zro-token-airdrop-claims-today-300951","kind":"press"},
+        {"label":"CoinGecko — LayerZero market record","url":"https://www.coingecko.com/en/coins/layerzero","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "blast",
+      "slug": "blast",
+      "featured": false,
+      "project": "Blast",
+      "tokenName": "Blast",
+      "tokenSymbol": "BLAST",
+      "chain": "Blast",
+      "airdropDate": "2024-06-26",
+      "snapshotDate": null,
+      "claimStart": "2024-06-26",
+      "claimEnd": null,
+      "totalSupply": 100000000000,
+      "tokensAllocated": 17000000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "17B BLAST (17% of the 100B supply) was allocated to Phase 1: 7B to Blast Points holders, 7B to Blast Gold holders and 3B via the Blur Foundation for the Blur community.",
+      "percentSupplyDistributed": 17,
+      "eligibleWallets": {
+        "value": null,
+        "definition": "Holders of Blast Points and Blast Gold earned during Phase 1.",
+        "source": {"label":"Blast — Q2 2024 report (Phase 1 token allocation)","url":"https://assets.blast.io/en/q2-2024.pdf","kind":"official"},
+        "note": "No total eligible-wallet count was published; the official report notes the top 0.1% of wallets (about 1,000) had part of their allocation vested."
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [
+        { "band": "Blast Points holders", "detail": "7B BLAST (7%)", "source": {"label":"Blast — Q2 2024 report (Phase 1 token allocation)","url":"https://assets.blast.io/en/q2-2024.pdf","kind":"official"} },
+        { "band": "Blast Gold holders", "detail": "7B BLAST (7%)", "source": {"label":"Blast — Q2 2024 report (Phase 1 token allocation)","url":"https://assets.blast.io/en/q2-2024.pdf","kind":"official"} },
+        { "band": "Blur Foundation (Blur community)", "detail": "3B BLAST (3%)", "source": {"label":"Blast — Q2 2024 report (Phase 1 token allocation)","url":"https://assets.blast.io/en/q2-2024.pdf","kind":"official"} }
+      ],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": 0.02918,
+      "peakValueOfDistributedTokensUsd": 496060000,
+      "peakValueSource": {"label":"CoinGecko — BLAST market record (all-time high $0.02918)","url":"https://www.coingecko.com/en/coins/blast","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Held ETH, WETH or USDB on Blast and accrued Phase 1 Points.",
+        "Or earned Blast Gold through participating dapps."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "Phase 1 allocations converted from Blast Points (earned by bridging and holding ETH, WETH or USDB on Blast) and Blast Gold (distributed by Blast dapps), claimable at the token generation event.",
+      "productBeforeToken": "The Blast L2 mainnet launched in February 2024 with native yield on bridged assets, about four months before the token.",
+      "whyItSucceeded": [
+        {
+          "factor": "Yield-bearing eligibility",
+          "detail": "The qualifying balances earned native yield while held, so waiting for the drop was not a dead cost."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "No published eligible count",
+          "detail": "Neither the eligible-wallet total nor a claim deadline for Phase 1 was published in the sources for this entry."
+        }
+      ],
+      "postAirdropOutcome": "BLAST began trading on 26 June 2024, the day the Phase 1 claim opened.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "Points and Gold split the same drop into two different behaviours — holding capital and using applications — measured separately."
+      ],
+      "sources": [
+        {"label":"Blast — Q2 2024 report (Phase 1 token allocation)","url":"https://assets.blast.io/en/q2-2024.pdf","kind":"official"},
+        {"label":"CoinGecko — Blast market record","url":"https://www.coingecko.com/en/coins/blast","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "blur",
+      "slug": "blur",
+      "featured": false,
+      "project": "Blur (Season 1)",
+      "tokenName": "Blur",
+      "tokenSymbol": "BLUR",
+      "chain": "Ethereum",
+      "airdropDate": "2023-02-14",
+      "snapshotDate": null,
+      "claimStart": "2023-02-14",
+      "claimEnd": null,
+      "totalSupply": 3000000000,
+      "tokensAllocated": 360000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "360M BLUR (12% of the 3B supply) was distributed through Season 1 Care Packages across three activity rounds.",
+      "percentSupplyDistributed": 12,
+      "eligibleWallets": {
+        "value": null,
+        "definition": "NFT traders who earned Care Packages across the three Season 1 rounds (trading, listing, bidding).",
+        "source": {"label":"CoinDesk — NFT marketplace Blur releases native token for community ownership","url":"https://www.coindesk.com/web3/2023/02/14/nft-marketplace-blur-releases-native-token-for-community-ownership","kind":"press"},
+        "note": "No eligible-wallet count was published; Blur reported 146,823 users had traded on the marketplace by launch, which is a usage figure, not an eligibility count."
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 446197003,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Traded Ethereum NFTs and listed on Blur in the pre-launch rounds.",
+        "Listed NFTs on Blur (round 2) or placed bids (round 3) to earn Care Packages."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "Users accumulated off-chain Care Packages across three Season 1 rounds, opened on 14 February 2023 to reveal claimable BLUR; packages had 60 days to be claimed.",
+      "productBeforeToken": "Blur's zero-fee NFT marketplace for professional traders launched publicly in October 2022, about four months before the token.",
+      "whyItSucceeded": [
+        {
+          "factor": "Gamified accrual",
+          "detail": "Care Packages turned marketplace activity into a visible, collectible claim over three rounds."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Eligibility window described inconsistently",
+          "detail": "Season 1's first round was described at announcement as covering six months of NFT trading and on launch day as three months."
+        }
+      ],
+      "postAirdropOutcome": "BLUR began trading on 14 February 2023 as Care Packages were opened.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "Splitting one drop into activity rounds (trade, list, bid) prices each behaviour separately instead of paying for volume alone."
+      ],
+      "sources": [
+        {"label":"CoinDesk — NFT marketplace Blur releases native token for community ownership","url":"https://www.coindesk.com/web3/2023/02/14/nft-marketplace-blur-releases-native-token-for-community-ownership","kind":"press"},
+        {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "blur-season-2",
+      "slug": "blur-season-2",
+      "featured": false,
+      "project": "Blur (Season 2)",
+      "tokenName": "Blur",
+      "tokenSymbol": "BLUR",
+      "chain": "Ethereum",
+      "airdropDate": "2023-11-20",
+      "snapshotDate": null,
+      "claimStart": "2023-11-20",
+      "claimEnd": null,
+      "totalSupply": 3000000000,
+      "tokensAllocated": 300000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "300M BLUR was the announced Season 2 reward pool. On-chain reporting at claim time put the amount being claimed nearer 307.6M BLUR, which was never reconciled with the announced pool.",
+      "percentSupplyDistributed": 10,
+      "eligibleWallets": {
+        "value": null,
+        "definition": "Marketplace users who accrued Season 2 points through listing, bidding and Blend lending.",
+        "source": {"label":"Decrypt — Someone got $8.4M in Blur in the marketplace's latest airdrop","url":"https://decrypt.co/206893/someone-got-8-4-million-blur-nft-marketplace-latest-airdrop","kind":"press"},
+        "note": "No eligible-wallet count was published; about 38,000 addresses had claimed within days, per CoinTelegraph citing Dune — a claim count, not eligibility."
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 371830836,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Listed or bid on NFTs on Blur during Season 2.",
+        "Used Blend for lending or borrowing, with loyalty to Blur factored in."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "End-of-season claim of BLUR earned from Season 2 points accrued through marketplace activity over most of 2023.",
+      "productBeforeToken": "The Blur marketplace had operated since October 2022 and the BLUR token since February 2023; Season 2 was a rewards season, not a token launch.",
+      "whyItSucceeded": [
+        {
+          "factor": "Season structure",
+          "detail": "A second season kept marketplace incentives running after the launch drop instead of ending them at the token."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Pool vs claimed mismatch",
+          "detail": "The announced 300M pool and the roughly 307.6M reportedly claimed were never publicly reconciled."
+        }
+      ],
+      "postAirdropOutcome": "Season 2 claims opened on 20 November 2023; BLUR rose about 30% around the airdrop and a Binance listing, per Decrypt.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "A rewards season is a different instrument from a launch airdrop: Season 2 paid for ongoing behaviour, not past usage."
+      ],
+      "sources": [
+        {"label":"Decrypt — Someone got $8.4M in Blur in the marketplace's latest airdrop","url":"https://decrypt.co/206893/someone-got-8-4-million-blur-nft-marketplace-latest-airdrop","kind":"press"},
+        {"label":"Decrypt — Blur up 30% following Season 2 airdrop, Binance listing","url":"https://decrypt.co/207334/blur-up-30-following-season-2-airdrop-binance-listing","kind":"press"}
+      ]
+    },
+
+    {
+      "id": "aptos",
+      "slug": "aptos",
+      "featured": false,
+      "project": "Aptos",
+      "tokenName": "Aptos",
+      "tokenSymbol": "APT",
+      "chain": "Aptos",
+      "airdropDate": "2022-10-19",
+      "snapshotDate": null,
+      "claimStart": "2022-10-19",
+      "claimEnd": null,
+      "totalSupply": 1000000000,
+      "tokensAllocated": 20076150,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "20,076,150 APT (about 2% of the 1B initial supply) was distributed to early network participants, per the Aptos Foundation announcement.",
+      "percentSupplyDistributed": 2.01,
+      "eligibleWallets": {
+        "value": 110235,
+        "qualifier": "exact",
+        "definition": "Participants who completed an application for an Aptos Incentivized Testnet and/or minted an APTOS:ZERO testnet NFT (original minters only).",
+        "source": {"label":"Cointelegraph — Aptos Foundation airdrops 20M tokens to its early testnet users","url":"https://cointelegraph.com/news/aptos-foundation-airdrops-20m-tokens-to-its-early-testnet-users","kind":"press"}
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 431977140,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Completed an application for an Aptos Incentivized Testnet.",
+        "Or minted an APTOS:ZERO testnet NFT as its original minter."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "Direct retroactive airdrop claimed through the Aptos Community page, with eligibility notified by email from the Aptos Foundation.",
+      "productBeforeToken": "There was no live mainnet product before the token: Aptos ran incentivized testnets through 2022 and mainnet launched the same week as the airdrop.",
+      "whyItSucceeded": [
+        {
+          "factor": "Testnet-based eligibility",
+          "detail": "With no mainnet history to measure, eligibility came from incentivized testnet participation and a commemorative NFT mint."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Surprise timing",
+          "detail": "The distribution followed the announcement by a day, and the launch's organisation was widely criticised at the time."
+        }
+      ],
+      "postAirdropOutcome": "APT was distributed on 19 October 2022, days after mainnet launch, and listed on major exchanges the same week.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "When there is no mainnet history, a testnet record is the only eligibility signal — Aptos's entire eligible set came from testnet actions."
+      ],
+      "sources": [
+        {"label":"Cointelegraph — Aptos Foundation airdrops 20M tokens to its early testnet users","url":"https://cointelegraph.com/news/aptos-foundation-airdrops-20m-tokens-to-its-early-testnet-users","kind":"press"},
+        {"label":"ForkLog — Aptos team launches APT token airdrop","url":"https://forklog.com/en/aptos-team-launches-apt-token-airdrop/","kind":"press"}
+      ]
+    },
+
+    {
+      "id": "loot",
+      "slug": "loot",
+      "featured": false,
+      "project": "Loot / Adventure Gold",
+      "tokenName": "Adventure Gold",
+      "tokenSymbol": "AGLD",
+      "chain": "Ethereum",
+      "airdropDate": "2021-09-02",
+      "snapshotDate": null,
+      "claimStart": "2021-09-02",
+      "claimEnd": null,
+      "totalSupply": 80000000,
+      "tokensAllocated": 80000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "The entire initial 80M AGLD supply was claimable by Loot holders at 10,000 AGLD per NFT across 8,000 NFTs; not all of it was necessarily claimed. The contract's supply was not hard-capped and later changed, so 80M is the launch figure. AGLD was created independently by Will Papper; it was not issued by the Loot project's creator.",
+      "percentSupplyDistributed": 100,
+      "eligibleWallets": {
+        "value": null,
+        "definition": "Holders of a Loot (for Adventurers) NFT at claim time; 8,000 NFTs were entitled.",
+        "source": {"label":"Adventure Gold — AGLD whitepaper","url":"https://adventuregold.org/whitepaper/agld_whitepaper.pdf","kind":"official"},
+        "note": "Eligibility attached to the NFT, not the wallet, so an eligible-wallet count was never published."
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 387786055,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Held a Loot (for Adventurers) NFT at claim time."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "Claim contract: any holder of a Loot NFT could claim 10,000 AGLD per bag, paying only gas.",
+      "productBeforeToken": "The Loot NFT collection — 8,000 text-based adventurer-gear bags, free to mint for gas — was released in late August 2021, days before AGLD. There was no game or other product.",
+      "whyItSucceeded": [
+        {
+          "factor": "Community-created token",
+          "detail": "AGLD was built by a community member for the Loot ecosystem rather than issued by the NFT project's creator — the drop bootstrapped a currency for a world that had no developer roadmap."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "No issuer behind the token",
+          "detail": "Because AGLD was independent of the Loot creator, its claim on the ecosystem was social rather than official."
+        }
+      ],
+      "postAirdropOutcome": "AGLD traded immediately on decentralised exchanges, and the claim attached to each Loot NFT was briefly worth tens of thousands of dollars at the initial frenzy.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "Eligibility can attach to an asset rather than an account: 8,000 NFTs, not wallets, defined this eligible set."
+      ],
+      "sources": [
+        {"label":"Adventure Gold — AGLD whitepaper","url":"https://adventuregold.org/whitepaper/agld_whitepaper.pdf","kind":"official"},
+        {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "jito",
+      "slug": "jito",
+      "featured": false,
+      "project": "Jito",
+      "tokenName": "Jito",
+      "tokenSymbol": "JTO",
+      "chain": "Solana",
+      "airdropDate": "2023-12-07",
+      "snapshotDate": "2023-11-25",
+      "claimStart": "2023-12-07",
+      "claimEnd": "2025-06-07",
+      "totalSupply": 1000000000,
+      "tokensAllocated": 100000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "100M JTO (10% of the 1B supply) was allocated retrospectively: 80M to JitoSOL users, 15M to Jito-Solana validators and 5M to Jito MEV searchers.",
+      "percentSupplyDistributed": 10,
+      "eligibleWallets": {
+        "value": 9852,
+        "qualifier": "exact",
+        "definition": "JitoSOL users holding at least 100 Jito Points at the 25 November 2023 snapshot, after sybil screening — the user category only. Validators and MEV searchers were separate categories; no single combined eligible count was published.",
+        "source": {"label":"ChainCatcher — Jito airdrop: 9,852 JitoSOL user addresses eligible","url":"https://www.chaincatcher.com/en/article/2107694","kind":"press"}
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [
+        { "band": "JitoSOL users", "detail": "80M JTO", "source": {"label":"Jito — The Jito governance token (JTO) documentation","url":"https://www.jito.network/docs/governance/the-jito-governance-token-jto/","kind":"official"} },
+        { "band": "Jito-Solana validators", "detail": "15M JTO", "source": {"label":"Jito — The Jito governance token (JTO) documentation","url":"https://www.jito.network/docs/governance/the-jito-governance-token-jto/","kind":"official"} },
+        { "band": "Jito MEV searchers", "detail": "5M JTO", "source": {"label":"Jito — The Jito governance token (JTO) documentation","url":"https://www.jito.network/docs/governance/the-jito-governance-token-jto/","kind":"official"} }
+      ],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 311634115,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Held at least 100 Jito Points as a JitoSOL user at the snapshot.",
+        "Or ran the Jito-Solana validator client, or searched MEV via Jito, before the snapshot. Core contributors were excluded."
+      ],
+      "antiSybilRules": [
+        "JitoSOL user eligibility was screened for sybils before the points tally was finalised."
+      ],
+      "distributionMechanism": "Retrospective tiered claim based on Jito Points and network role, from a 25 November 2023 snapshot covering activity from January 2023; the claim window ran 18 months, with unclaimed tokens then moving to the DAO treasury.",
+      "productBeforeToken": "Jito's liquid staking token JitoSOL and its MEV-enabled validator client were live on Solana well before the December 2023 token.",
+      "whyItSucceeded": [
+        {
+          "factor": "Role-based tranches",
+          "detail": "Users, validators and searchers were paid in separate tranches sized to their role in the network."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "No combined eligible count",
+          "detail": "Only the user category's count (9,852) was published, so the full eligible set across all three roles is not public."
+        }
+      ],
+      "postAirdropOutcome": "JTO claims opened on 7 December 2023, the token generation date.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "A points programme with a published minimum (100 points) and a snapshot date makes eligibility checkable by the users themselves."
+      ],
+      "sources": [
+        {"label":"Jito — The Jito governance token (JTO) documentation","url":"https://www.jito.network/docs/governance/the-jito-governance-token-jto/","kind":"official"},
+        {"label":"ChainCatcher — Jito airdrop details","url":"https://www.chaincatcher.com/en/article/2107694","kind":"press"}
+      ]
+    },
+
+    {
+      "id": "gitcoin",
+      "slug": "gitcoin",
+      "featured": false,
+      "project": "Gitcoin",
+      "tokenName": "Gitcoin",
+      "tokenSymbol": "GTC",
+      "chain": "Ethereum",
+      "airdropDate": "2021-05-25",
+      "snapshotDate": null,
+      "claimStart": "2021-05-25",
+      "claimEnd": null,
+      "totalSupply": 100000000,
+      "tokensAllocated": 15000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "15M GTC (15% of the 100M supply) was allocated to the retroactive airdrop, fully liquid at claim.",
+      "percentSupplyDistributed": 15,
+      "eligibleWallets": {
+        "value": null,
+        "definition": "Past Gitcoin users — grant contributors, bounty hunters and grant creators — weighted by value flow generated on the platform.",
+        "source": {"label":"Bankless — Alpha Alert: Claim Gitcoin Token (GTC)","url":"https://www.bankless.com/-alpha-alert-claim-gitcoin-token","kind":"press"},
+        "note": "No eligible-wallet count was published in the launch materials."
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 283807338,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Generated value flow on Gitcoin, e.g. donated to a grant or completed a bounty.",
+        "Completed on-platform actions such as opening a bounty or a grant; allocation weighted by past usage."
+      ],
+      "antiSybilRules": [],
+      "distributionMechanism": "Fully liquid retroactive claim through the Quadratic Lands flow, which required claimants to delegate their GTC voting power as part of claiming.",
+      "productBeforeToken": "Gitcoin's open-source funding platform — bounties, hackathons and quadratic-funding grants — had operated since 2017, about four years before the token.",
+      "whyItSucceeded": [
+        {
+          "factor": "Delegation built into the claim",
+          "detail": "Claiming required delegating voting power, so the drop assembled an active governance set rather than passive holders."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "No published eligible count",
+          "detail": "Neither the eligible set nor a claimed total was published, so the drop's breadth cannot be measured."
+        }
+      ],
+      "postAirdropOutcome": "GTC claims opened on 25 May 2021 with the Gitcoin DAO launch; tokens were liquid from claim.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "A claim flow can do governance work: Gitcoin's delegation step turned recipients into a delegated voting base at the moment of distribution."
+      ],
+      "sources": [
+        {"label":"Bankless — Alpha Alert: Claim Gitcoin Token (GTC)","url":"https://www.bankless.com/-alpha-alert-claim-gitcoin-token","kind":"press"},
+        {"label":"CoinMarketCap — Gitcoin (GTC) tokenomics","url":"https://coinmarketcap.com/currencies/gitcoin/","kind":"research"}
+      ]
+    },
+
+    {
+      "id": "paraswap",
+      "slug": "paraswap",
+      "featured": false,
+      "project": "ParaSwap",
+      "tokenName": "ParaSwap",
+      "tokenSymbol": "PSP",
+      "chain": "Ethereum",
+      "airdropDate": "2021-11-15",
+      "snapshotDate": "2021-10-08",
+      "claimStart": "2021-11-15",
+      "claimEnd": null,
+      "totalSupply": 2000000000,
+      "tokensAllocated": 150000000,
+      "tokensActuallyDistributed": null,
+      "tokensDistributedBasis": "allocated",
+      "tokensDistributedNote": "150M PSP (7.5% of the 2B supply) was allocated to active users in a retroactive, tiered distribution.",
+      "percentSupplyDistributed": 7.5,
+      "eligibleWallets": {
+        "value": 20000,
+        "qualifier": "approximate",
+        "definition": "Active wallets that survived anti-sybil filtering, from more than 1.3 million addresses that had interacted with ParaSwap (founder figures reported by The Block). The token launched on Ethereum; eligibility drew on activity across ParaSwap's supported chains.",
+        "source": {"label":"The Block — DEX aggregator ParaSwap launches its own token with retroactive airdrop","url":"https://www.theblock.co/news/defi/2021-11-15-dex-aggregator-paraswap-launches-its-own-token-to-airdrop-150-million-psp-124312","kind":"press"}
+      },
+      "initialClaimants": { "value": null, "definition": null, "asOf": null, "source": null },
+      "finalRecipientAddresses": { "value": null, "definition": null, "asOf": null, "source": null },
+      "averageAllocation": null,
+      "medianAllocation": null,
+      "largestAllocation": null,
+      "allocationShape": [],
+      "tokenPriceAtDistribution": null,
+      "tokenPriceAtDistributionBasis": null,
+      "tokenPriceAtDistributionSource": null,
+      "valueAtDistributionUsd": null,
+      "valueAtDistributionQualifier": null,
+      "valueAtDistributionBasis": null,
+      "valueAtDistributionSource": null,
+      "peakTokenPrice": null,
+      "peakValueOfDistributedTokensUsd": 232604859,
+      "peakValueSource": {"label":"CoinGecko research — 50 Biggest Crypto Airdrops, valued at token all-time high","url":"https://www.coingecko.com/research/publications/biggest-crypto-airdrops","kind":"research"},
+      "rankingComparable": false,
+      "rankingExclusionReason": "This entry is documented from its leaderboard record and primary sources; no distribution-day valuation has been reconstructed for it, so it is excluded from the strict ranking rather than ranked on its peak value.",
+      "eligibilityCriteria": [
+        "Used ParaSwap repeatedly in the six months before the snapshot (at least six transactions in that window).",
+        "Held a minimum native-token balance and showed broader on-chain activity beyond ParaSwap alone.",
+        "Passed anti-farming filters that excluded wrapped-asset churn and bot-like behaviour."
+      ],
+      "antiSybilRules": [
+        "Filtering cut more than 1.3 million interacting addresses down to roughly 20,000 eligible wallets."
+      ],
+      "distributionMechanism": "Retroactive tiered claim from an 8 October 2021 snapshot, after aggressive behavioural filtering; residents of the US and China were excluded.",
+      "productBeforeToken": "ParaSwap's DEX aggregator had been live since September 2019, about two years before the token.",
+      "whyItSucceeded": [
+        {
+          "factor": "Filtering as the headline",
+          "detail": "ParaSwap published how many addresses it removed, making the sybil pass itself part of the distribution's credibility."
+        }
+      ],
+      "weaknesses": [
+        {
+          "factor": "Exclusion opacity",
+          "detail": "Most historical users received nothing, and the per-wallet reasons for exclusion were not published."
+        }
+      ],
+      "postAirdropOutcome": "PSP claims opened on 15 November 2021 alongside the token launch.",
+      "priceAfter": [],
+      "priceAfterNote": "Dated 30-day and 90-day price marks are not published here because no primary source for them was verified.",
+      "lessons": [
+        "Publishing the size of the filtered-out set (1.3M → ~20K) is itself information: it tells later users how much farming the snapshot attracted."
+      ],
+      "sources": [
+        {"label":"The Block — DEX aggregator ParaSwap launches its own token with retroactive airdrop","url":"https://www.theblock.co/news/defi/2021-11-15-dex-aggregator-paraswap-launches-its-own-token-to-airdrop-150-million-psp-124312","kind":"press"},
+        {"label":"Decrypt — DeFi project ParaSwap launches airdrop of native cryptocurrency to early adopters","url":"https://decrypt.co/86078/defi-project-paraswap-launches-airdrop-native-cryptocurrency-early-adopters","kind":"press"}
       ]
     }
   ]
