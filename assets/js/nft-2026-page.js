@@ -13,6 +13,7 @@ import { nftMetrics } from './nft-config.js';
 import { rankBoard, rankCard } from './ranking-board.js';
 import { fmtUsd, fmtClock, el } from './utils.js';
 import { brandedSourceLink } from './source-brands.js';
+import { chainIcon } from './chain-icons.js';
 import { getLocale, localeTag, t } from './i18n.js';
 import { startAutoRefresh } from './autorefresh.js';
 
@@ -77,7 +78,7 @@ function card(sourceItem, live) {
   return el('article', { class: `nft-card${item.status === 'context' ? ' is-context' : ''}` },
     el('div', { class: 'nft-card-head' }, collectionLogo(item, live),
       el('div', {}, el('strong', {}, item.name),
-        el('small', {}, `${item.chain} · ${ui.launched} ${fmtResearchDate(item.launch, localeTag())}`))),
+        el('small', {}, chainIcon(item.chain), ` ${item.chain} · ${ui.launched} ${fmtResearchDate(item.launch, localeTag())}`))),
     el('p', {}, item.narrative),
     /* The 2026 cohort keeps its own year-specific inclusion rule; it only
        borrows the shared normalised metric model so volume is read from the
@@ -157,7 +158,7 @@ function renderRanking(snapshot) {
     rank: String(index + 1),
     logo: collectionLogo(item, null),
     title: item.name,
-    subtitle: `${item.chain} · ${ui.launched} ${fmtResearchDate(item.launch, localeTag())}`,
+    subtitle: el('span', {}, chainIcon(item.chain), ` ${item.chain} · ${ui.launched} ${fmtResearchDate(item.launch, localeTag())}`),
     href: `/nft-2026/${item.slug}/`,
     metrics: [
       { label: ui.mint, value: item.mint },

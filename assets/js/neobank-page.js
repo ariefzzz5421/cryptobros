@@ -11,6 +11,8 @@
 import { el, fmtClock, fmtNum } from './utils.js';
 import { rankBoard, rankCard } from './ranking-board.js';
 import { renderPaymentsChart } from './payments-chart.js';
+import { chainIcon } from './chain-icons.js';
+import { chainLabel } from './chain-brands.js';
 
 const $ = (id) => document.getElementById(id);
 const state = { data: null, cardRanking: 'oct' };
@@ -47,7 +49,9 @@ function fmtMom(pct) {
   return `${pct > 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}% MoM`;
 }
 
-/* Styled letter mark — no program logos are hotlinked or reused. */
+/* Styled letter mark — the fallback every project mark below degrades to,
+   and still the mark for concept cards (Issuers, Currencies, …) that are
+   not a single project. */
 function letterMark(name, size = 40) {
   const words = name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean);
   const initials = words.length > 1
@@ -57,6 +61,23 @@ function letterMark(name, size = 40) {
     class: `neobank-logo is-fallback${size <= 28 ? ' is-small' : ''}`,
     'aria-label': `${name} mark`,
   }, el('span', { class: 'neobank-logo-fallback', 'aria-hidden': 'true' }, initials.toUpperCase()));
+}
+
+/* Official project mark: the icon resolved into the data file (the
+   project's own site asset first, its DeFiLlama icon second — each
+   HEAD-verified when the snapshot was built). An entry without a
+   verified icon, or an image that fails at runtime, shows the letter
+   mark instead. */
+function projectMark(entry, size = 40) {
+  const mark = letterMark(entry.name, size);
+  if (!entry.icon) return mark;
+  mark.classList.remove('is-fallback');
+  const image = el('img', {
+    src: entry.icon, alt: '', loading: 'lazy', decoding: 'async',
+  });
+  image.addEventListener('error', () => mark.classList.add('is-fallback'), { once: true });
+  mark.prepend(image);
+  return mark;
 }
 
 /* --- KPI band ------------------------------------------------------------ */
@@ -117,7 +138,7 @@ function renderCardRanking() {
   const body = el('tbody');
   rows.forEach((program, index) => body.append(el('tr', {},
     el('td', { class: 'muted num' }, String(index + 1)),
-    el('td', {}, el('span', { class: 'neobank-name-cell' }, letterMark(program.name, 28), el('strong', {}, program.name))),
+    el('td', {}, el('span', { class: 'neobank-name-cell' }, projectMark(program, 28), el('strong', {}, program.name))),
     el('td', { class: 'r num' }, fmtUsdExact(program.octUsd)),
     el('td', { class: 'r num' }, program.octUsd > 0 ? fmtPct(cardShare(program)) : '—'),
     el('td', { class: 'r num' }, fmtUsdExact(program.allTimeUsd)),
@@ -126,7 +147,7 @@ function renderCardRanking() {
 
   const cards = rows.map((program, index) => rankCard({
     rank: String(index + 1),
-    logo: letterMark(program.name, 42),
+    logo: projectMark(program, 42),
     title: program.name,
     subtitle: 'Stablecoin card program',
     metrics: [
@@ -170,7 +191,7 @@ function renderRampRanking() {
   const body = el('tbody');
   rows.forEach((provider, index) => body.append(el('tr', {},
     el('td', { class: 'muted num' }, String(index + 1)),
-    el('td', {}, el('span', { class: 'neobank-name-cell' }, letterMark(provider.name, 28), el('strong', {}, provider.name))),
+    el('td', {}, el('span', { class: 'neobank-name-cell' }, projectMark(provider, 28), el('strong', {}, provider.name))),
     el('td', { class: 'r num' }, provider.octUsd != null ? fmtUsdExact(provider.octUsd) : '—'),
     el('td', { class: 'r num' }, provider.sharePct != null ? fmtPct(provider.sharePct, 0) : '—'),
     el('td', { class: 'r num' }, fmtUsdExact(provider.allTimeUsd)),
@@ -179,7 +200,7 @@ function renderRampRanking() {
 
   const cards = rows.map((provider, index) => rankCard({
     rank: String(index + 1),
-    logo: letterMark(provider.name, 42),
+    logo: projectMark(provider, 42),
     title: provider.name,
     subtitle: 'On/off-ramp provider',
     metrics: [
@@ -211,7 +232,7 @@ function renderChains() {
   )));
   const body = el('tbody');
   rows.forEach((chain) => body.append(el('tr', {},
-    el('td', {}, el('span', { class: 'neobank-name-cell' }, letterMark(chain.name, 28), el('strong', {}, chain.name))),
+    el('td', {}, el('span', { class: 'neobank-name-cell' }, chainIcon(chain.name, { size: 20 }), el('strong', {}, chainLabel(chain.name)))),
     el('td', { class: 'r num' }, fmtUsdExact(chain.cardUsd)),
     el('td', { class: 'r num' }, chain.rampUsd != null ? fmtUsdExact(chain.rampUsd) : '—'),
     el('td', { class: 'r num' }, chain.commerceUsd != null ? fmtUsdExact(chain.commerceUsd) : '—'),
@@ -244,7 +265,11 @@ function renderGrid() {
         ),
       ),
       el('p', { class: 'research-summary' }, 'Issuers settle card spend for the programs above; one program can run with more than one issuer, so issuer figures overlap.'),
-      statRows(issuers.map((issuer) => [issuer.name, fmtUsdExact(issuer.octUsd)])),
+      el('dl', { class: 'airdrop-card-stats' },
+        ...issuers.map((issuer) => el('div', {},
+          el('dt', {}, el('span', { class: 'neobank-name-cell' }, projectMark(issuer, 28), issuer.name)),
+          el('dd', { class: 'num' }, fmtUsdExact(issuer.octUsd)),
+        ))),
     ),
     el('article', { class: 'airdrop-card research-card' },
       el('div', { class: 'airdrop-card-head has-logo' },

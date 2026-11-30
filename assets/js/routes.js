@@ -38,6 +38,13 @@ export const ROUTE_COLUMNS = [
         icon: 'M3 12h4l3 7 4-14 3 7h4',
       },
       {
+        href: '/projects/',
+        label: 'Projects',
+        labelId: 'Proyek',
+        /* stacked layers — protocols ranked as one board */
+        icon: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 18l9 5 9-5',
+      },
+      {
         href: '/launchpads/',
         label: 'Launchpads',
         labelId: 'Launchpad',

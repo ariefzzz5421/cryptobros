@@ -19,6 +19,7 @@ import { fmtEth, fmtEthCompact, fmtResearchDate, fetchNftFloors } from './nft-da
 import { rankBoard, rankCard } from './ranking-board.js';
 import { fmtClock, el } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
+import { chainIcon } from './chain-icons.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -75,7 +76,7 @@ function card(item, live) {
       collectionLogo(item, live),
       el('div', {},
         el('a', { class: 'nft-card-title', href: `/nft/${item.slug}/` }, item.name),
-        el('small', {}, `${item.chain} · launched ${fmtResearchDate(item.launch)} · mint ${item.mint}`),
+        el('small', {}, chainIcon(item.chain), ` ${item.chain} · launched ${fmtResearchDate(item.launch)} · mint ${item.mint}`),
       ),
     ),
 
@@ -171,7 +172,7 @@ function renderRanking(rows) {
     rank: String(index + 1),
     logo: collectionLogo(item, null),
     title: item.name,
-    subtitle: `${item.chain} · launched ${fmtResearchDate(item.launch)}`,
+    subtitle: el('span', {}, chainIcon(item.chain), ` ${item.chain} · launched ${fmtResearchDate(item.launch)}`),
     href: `/nft/${item.slug}/`,
     metrics: [
       { label: 'Mint', value: item.mint },

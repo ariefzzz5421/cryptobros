@@ -7,6 +7,7 @@
 import { t } from './i18n.js';
 import { ROUTES } from './routes.js';
 import { attachFullscreenToggle } from './globe-map.js';
+import { canonicalChain } from './chain-brands.js';
 
 const STYLE_ID = 'crypto-bros-ui-upgrades';
 const GLOBE_STYLE_ID = 'crypto-bros-dashboard-globe';
@@ -15,17 +16,12 @@ const GLOBE_STYLE_ID = 'crypto-bros-dashboard-globe';
    costs no request. */
 const RESEARCH_ICON_SVG = `<svg class="research-enter-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5H19.5V10.5"/><path d="M19.5 4.5 11.25 12.75"/><path d="M18 14.25v3.9A2.85 2.85 0 0 1 15.15 21H5.85A2.85 2.85 0 0 1 3 18.15V8.85A2.85 2.85 0 0 1 5.85 6h3.9"/></svg>`;
 
-const CHAIN_LOGOS = {
-  Arbitrum: { src: '/assets/img/chains/arbitrum.png', alt: 'Arbitrum logo' },
-  MegaETH: { src: '/assets/img/chains/megaeth.png', alt: 'MegaETH logo' },
-  'X Layer': { src: '/assets/img/chains/xlayer.png', alt: 'X Layer logo' },
-};
-
 const SEARCH_SEED = [
   { title: 'Dashboard', href: '/', type: 'Live market', keywords: 'crypto volume heatmap trading hours memecoin' },
   { title: 'Maps', href: '/maps/', type: 'Live market', keywords: '3d globe jurisdiction exchange volume' },
   { title: 'Globe', href: '/globe/', type: 'Live market', keywords: 'interactive globe playground 3d earth jurisdiction volume' },
   { title: 'Sentiment', href: '/sentiment/', type: 'Live market', keywords: 'platform volume revenue chains protocol' },
+  { title: 'Projects', href: '/projects/', type: 'Live market', keywords: 'project revenue earnings holders fees defillama top 10 protocols' },
   { title: 'Launchpads', href: '/launchpads/', type: 'Live market', keywords: 'launchpad fees tokens' },
   { title: 'Memecoin cases', href: '/cases/', type: 'Research', keywords: 'case study token dossier lore' },
   { title: 'Airdrops', href: '/airdrops/', type: 'Research', keywords: 'airdrop distribution wallets allocation' },
@@ -129,8 +125,11 @@ function patchChainTable() {
     const name = nameNode?.textContent?.trim();
     if (!name) return;
 
-    const meta = CHAIN_LOGOS[name];
-    if (meta) {
+    /* Every chain resolves through the one registry (chain-brands.js):
+       any chain the registry knows gets its official mark, not a
+       hardcoded shortlist. */
+    const chain = canonicalChain(name);
+    if (chain.logo) {
       let image = cell.querySelector('img.chain-logo');
       if (!image) {
         image = document.createElement('img');
@@ -140,8 +139,8 @@ function patchChainTable() {
         image.loading = 'lazy';
         cell.prepend(image);
       }
-      if (!image.src.endsWith(meta.src)) image.src = meta.src;
-      image.alt = meta.alt;
+      if (!image.src.endsWith(chain.logo)) image.src = chain.logo;
+      image.alt = `${chain.name} logo`;
       image.dataset.localChainMark = 'true';
     }
 
@@ -172,7 +171,7 @@ function observeChainTable() {
 }
 
 function installLogoFallbacks() {
-  const targets = 'img.row-logo, img.case-card-logo, img.platform-logo, img.coin-logo, img.token-logo';
+  const targets = 'img.row-logo, img.case-card-logo, img.platform-logo, img.coin-logo, img.token-logo, img.chain-ico';
   const makeFallback = (image) => {
     if (image.dataset.logoFallbackApplied === 'true') return;
     image.dataset.logoFallbackApplied = 'true';

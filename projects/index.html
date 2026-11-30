@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Top 10 by Revenue — Crypto Bros</title>
+<meta name="description" content="The top 10 crypto projects by revenue over the last 30 days, with holders revenue and fees, snapshotted from DeFiLlama.">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
+<link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
+</head>
+<body>
+<a class="skip" href="#projectBoardPanel">Skip to the project ranking</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44" decoding="async"><div><h1>Crypto Bros</h1><p class="brand-sub">Project revenue research</p></div></a>
+    <nav class="primary-nav"></nav>
+    <div class="head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle class="theme-glyph-sun" cx="12" cy="12" r="4"></circle><path class="theme-glyph-rays" d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path><path class="theme-glyph-moon" d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path></svg></button></div>
+  </div>
+  <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Loading project revenue…</span></div>
+</header>
+
+<main class="wrap">
+  <section class="route-hero cases-hero">
+    <div>
+      <p class="eyebrow">Project revenue · DeFiLlama data</p>
+      <h2>Projects</h2>
+      <p>The top 10 projects by revenue over the last 30 days — what each protocol actually kept, what it passed to token holders, and the fees that produced it.</p>
+      <p class="hero-meta">Snapshot · <strong id="asOfLabel">30 Nov 2026</strong></p>
+    </div>
+    <div class="hero-kpis">
+      <article><span>Top 10 revenue · 30d</span><strong class="num" id="kpiCombined">—</strong><small>combined, all ten projects</small></article>
+      <article><span>Top project</span><strong id="kpiTop">—</strong><small id="kpiTopSub">—</small></article>
+      <article><span>Holders revenue · 30d</span><strong class="num" id="kpiHolders">—</strong><small>distributed to token holders</small></article>
+    </div>
+  </section>
+
+  <section class="panel" id="projectBoardPanel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Ranking</p>
+        <h2 id="projectBoardTitle">Top 10 by revenue · 30 days</h2>
+        <p class="panel-sub">DeFiLlama publishes no earnings series, so the second column is holders revenue — the share of revenue distributed to token holders — labelled as itself, never as earnings.</p>
+      </div>
+    </div>
+    <div class="rank-board-host" id="projectBoard"><div class="panel-loading"><span class="spinner"></span> Loading projects…</div></div>
+  </section>
+
+</main>
+
+<footer class="site-foot wrap"><p><span class="source-label">Source</span> <a href="https://defillama.com/revenue" target="_blank" rel="noopener noreferrer">DeFiLlama Revenue</a> · <a href="https://defillama.com/fees" target="_blank" rel="noopener noreferrer">DeFiLlama Fees</a> · <span id="updatedAt">—</span></p></footer>
+<script type="module" src="/assets/js/theme.js"></script>
+<script type="module" src="/assets/js/projects-page.js"></script>
+</body>
+</html>

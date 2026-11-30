@@ -58,6 +58,7 @@ const ROUTES = [
   '/',
   '/maps/',
   '/globe/',
+  '/projects/',
   '/sentiment/',
   '/launchpads/',
   '/cases/',

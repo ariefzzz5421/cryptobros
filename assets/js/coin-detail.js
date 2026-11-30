@@ -9,6 +9,7 @@ import {
 } from './token-registry.js';
 import { renderTokenLore } from './token-lore.js';
 import { localeTag } from './i18n.js';
+import { chainBadge } from './chain-brands.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -173,7 +174,7 @@ function renderIdentity() {
   renderTokenLore($('tokenLore'), token);
 
   $('tokenIdentity').replaceChildren(
-    fact('Chain', displayChain(token.chain), token.contract === 'native' ? 'native asset' : ''),
+    fact('Chain', chainBadge(token.chain), token.contract === 'native' ? 'native asset' : ''),
     contractFact(token.contract),
     token.explorer
       ? el('a', { class: 'identity-explorer-link', href: token.explorer, target: '_blank', rel: 'noreferrer' },

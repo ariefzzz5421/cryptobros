@@ -87,6 +87,7 @@ function buildColumns(nav, current) {
       const label = document.createElement('strong');
       const routeKey = ({
         '/': 'route.dashboard', '/maps/': 'route.maps', '/globe/': 'route.globe', '/sentiment/': 'route.sentiment',
+        '/projects/': 'route.projects',
         '/launchpads/': 'route.launchpads', '/cases/': 'route.cases', '/airdrops/': 'route.airdrops',
         '/neobank/': 'route.neobank', '/2026-memecoins/': 'route.breakouts',
         '/nft/': 'route.nft', '/nft-2026/': 'route.nft2026',

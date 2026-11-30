@@ -14,6 +14,7 @@ import {
   fmtBigUsd, fmtWallets, fmtTokens, fmtAirdropDate,
 } from './airdrop-config.js';
 import { airdropLogoUrl, airdropInitials, ALL_TIME_AIRDROP_TOP_30 } from './airdrop-leaderboard.js';
+import { chainIcon, chainChip } from './chain-icons.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -254,7 +255,10 @@ function renderHero(item) {
   document.title = `${item.project} (${item.tokenSymbol}) — Airdrop Case Study`;
   $('docTitle').textContent = item.project;
   $('docSym').textContent = item.tokenSymbol;
-  $('docKicker').textContent = `Airdrop case study · ${item.chain}`;
+  $('docKicker').replaceChildren(
+    chainIcon(item.chain),
+    document.createTextNode(` Airdrop case study · ${item.chain}`),
+  );
   $('docStandfirst').textContent = item.productBeforeToken;
   $('docMeta').replaceChildren(
     el('span', {}, 'Airdrop date ', el('strong', {}, fmtAirdropDate(item.airdropDate))),
@@ -262,6 +266,7 @@ function renderHero(item) {
     el('span', {}, 'Tokens distributed ', el('strong', {}, fmtTokens(item.tokensActuallyDistributed ?? item.tokensAllocated))),
     el('span', {}, 'Initial claimants ', el('strong', {},
       fmtWallets(item.initialClaimants?.value, item.initialClaimants?.qualifier))),
+    el('span', {}, 'Chain ', chainChip(item.chain)),
   );
   if (!item.rankingComparable && item.rankingExclusionReason) {
     $('rankingFlag').replaceChildren(el('p', { class: 'note warn' },

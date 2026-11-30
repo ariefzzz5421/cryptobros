@@ -5013,6 +5013,36 @@ a.rank-card-title::after {
    the cell that holds them. */
 .chain-badge-set { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
 
+/* chain-icons.js — the icon that rides beside a chain name wherever the name
+   is data rather than prose: table cells, card meta lines, kickers. */
+.chain-ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  border-radius: 50%;
+  vertical-align: -3px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.chain-ico-fallback {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  vertical-align: -3px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.chain-chip { display: inline-flex; align-items: center; gap: 6px; min-width: 0; vertical-align: middle; }
+.chain-chip-name { min-width: 0; overflow-wrap: anywhere; }
+.chain-chip-set { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+
 .rank-card-details .chain-badge-logo,
 .data-table .chain-badge-logo { width: 16px; height: 16px; }
 .doc-meta .chain-badge-logo { width: 20px; height: 20px; }

@@ -8,6 +8,7 @@
 
 import { el, fmtClock } from './utils.js';
 import { t } from './i18n.js';
+import { chainChip } from './chain-icons.js';
 import { rankBoard, rankCard } from './ranking-board.js';
 import {
   loadAirdrops, RANKINGS, rankByDistributionValue, recipientCount, recipientCountLabel,
@@ -303,6 +304,7 @@ function renderGrid() {
       el('span', { class: 'airdrop-project-copy' },
         el('a', { class: 'airdrop-card-title', href: `/airdrops/${item.slug}/` }, item.project),
         el('small', { class: 'airdrop-card-sym num' }, item.tokenSymbol),
+        el('small', { class: 'airdrop-card-chain' }, chainChip(item.chain, { size: 16 })),
       ),
     ),
     el('p', { class: 'research-summary' }, item.productBeforeToken),

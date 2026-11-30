@@ -10,6 +10,7 @@ import { renderFloorChart } from './nft-chart.js';
 import { brandedSourceLink } from './source-brands.js';
 import { fmtNum, el } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
+import { chainIcon } from './chain-icons.js';
 
 const $ = (id) => document.getElementById(id);
 const item = NFT_BY_SLUG[document.body.dataset.nft];
@@ -42,8 +43,10 @@ function renderMeta() {
 }
 
 function renderArticle() {
-  $('docKicker').textContent =
-    `NFT case study · ${item.chain} · launched ${fmtResearchDate(item.launch)}`;
+  $('docKicker').replaceChildren(
+    chainIcon(item.chain),
+    document.createTextNode(` NFT case study · ${item.chain} · launched ${fmtResearchDate(item.launch)}`),
+  );
   $('docTitle').replaceChildren(item.name, el('span', { class: 'doc-sym' }, item.short));
   $('docStandfirst').textContent = item.standfirst;
 
@@ -77,7 +80,7 @@ function renderArticle() {
       el('strong', {}, item.launchNote),
     ),
     el('div', { class: 'identity-item' },
-      el('span', {}, `${item.chain} contract`),
+      el('span', {}, chainIcon(item.chain), ` ${item.chain} contract`),
       el('a', { href: item.explorer, target: '_blank', rel: 'noreferrer' }, item.contract),
     ),
     el('div', { class: 'identity-item' },

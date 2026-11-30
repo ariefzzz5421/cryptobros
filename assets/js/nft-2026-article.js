@@ -16,6 +16,7 @@ import { brandedSourceLink } from './source-brands.js';
 import { fmtNum, el } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { getLocale, localeTag } from './i18n.js';
+import { chainIcon } from './chain-icons.js';
 
 const $ = (id) => document.getElementById(id);
 const sourceItem = NFT_BY_SLUG[document.body.dataset.nft];
@@ -71,8 +72,10 @@ function renderMeta() {
 function renderArticle() {
   const text = ui();
   item = localizeNft2026(sourceItem, getLocale());
-  $('docKicker').textContent =
-    `${text.caseStudy} · ${item.chain} · ${fmtResearchDate(item.launch, localeTag())}`;
+  $('docKicker').replaceChildren(
+    chainIcon(item.chain),
+    document.createTextNode(` ${text.caseStudy} · ${item.chain} · ${fmtResearchDate(item.launch, localeTag())}`),
+  );
   $('docTitle').replaceChildren(item.name, el('span', { class: 'doc-sym' }, item.short));
   $('docStandfirst').textContent = item.standfirst;
 

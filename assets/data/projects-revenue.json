@@ -1,0 +1,155 @@
+{
+  "$comment": "Top 10 crypto projects by revenue, snapshotted from DeFiLlama's public fees API (api.llama.fi/overview/fees) on 2026-11-30. revenue30d = dataType dailyRevenue, total30d. DeFiLlama's public API has no earnings series (dataType dailyEarnings returns HTTP 500), so the second money column is holdersRevenue30d = dataType dailyHoldersRevenue, total30d \u2014 the share of revenue distributed to token holders \u2014 labelled 'Holders revenue' on the page, never 'earnings'. A project that distributes nothing to holders has holdersRevenue30d null and renders as an em dash. fees30d = dataType dailyFees, total30d. Refresh = re-capture this file.",
+  "asOf": "2026-11-30",
+  "source": {
+    "name": "DeFiLlama",
+    "label": "DeFiLlama \u2014 Fees & Revenue",
+    "url": "https://defillama.com/revenue",
+    "api": "https://api.llama.fi/overview/fees"
+  },
+  "earningsNote": "DeFiLlama publishes no 'earnings' series in its public API; the second column is holders revenue (revenue distributed to token holders), labelled as such.",
+  "projects": [
+    {
+      "rank": 1,
+      "name": "Tether",
+      "slug": "tether",
+      "category": "Stablecoin Issuer",
+      "chains": [
+        "Off Chain"
+      ],
+      "revenue30d": 490057268,
+      "holdersRevenue30d": null,
+      "fees30d": 490057268,
+      "icon": "https://icons.llamao.fi/icons/protocols/tether",
+      "defillamaUrl": "https://defillama.com/protocol/tether"
+    },
+    {
+      "rank": 2,
+      "name": "Circle USDC",
+      "slug": "circle-usdc",
+      "category": "Stablecoin Issuer",
+      "chains": [
+        "Ethereum",
+        "Off Chain"
+      ],
+      "revenue30d": 202471241,
+      "holdersRevenue30d": null,
+      "fees30d": 202471241,
+      "icon": "https://icons.llamao.fi/icons/protocols/circle-usdc",
+      "defillamaUrl": "https://defillama.com/protocol/circle-usdc"
+    },
+    {
+      "rank": 3,
+      "name": "Hyperliquid Perps",
+      "slug": "hyperliquid-perps",
+      "category": "Derivatives",
+      "chains": [
+        "Hyperliquid L1"
+      ],
+      "revenue30d": 71410529,
+      "holdersRevenue30d": 71410529,
+      "fees30d": 93149345,
+      "icon": "https://icons.llamao.fi/icons/protocols/hyperliquid",
+      "defillamaUrl": "https://defillama.com/protocol/hyperliquid-perps"
+    },
+    {
+      "rank": 4,
+      "name": "pump.fun",
+      "slug": "pump.fun",
+      "category": "Launchpad",
+      "chains": [
+        "Solana"
+      ],
+      "revenue30d": 26710344,
+      "holdersRevenue30d": 16259363,
+      "fees30d": 37484084,
+      "icon": "https://icons.llamao.fi/icons/protocols/pump.fun",
+      "defillamaUrl": "https://defillama.com/protocol/pump.fun"
+    },
+    {
+      "rank": 5,
+      "name": "Tron",
+      "slug": "tron",
+      "category": "Chain",
+      "chains": [
+        "Tron"
+      ],
+      "revenue30d": 22087453,
+      "holdersRevenue30d": 22087453,
+      "fees30d": 22087453,
+      "icon": "https://icons.llamao.fi/icons/chains/rsz_tron.jpg",
+      "defillamaUrl": "https://defillama.com/chain/Tron"
+    },
+    {
+      "rank": 6,
+      "name": "Polymarket International",
+      "slug": "polymarket-international",
+      "category": "Prediction Market",
+      "chains": [
+        "Polygon"
+      ],
+      "revenue30d": 20531754,
+      "holdersRevenue30d": null,
+      "fees30d": 36032465,
+      "icon": "https://icons.llamao.fi/icons/protocols/polymarket-international",
+      "defillamaUrl": "https://defillama.com/protocol/polymarket-international"
+    },
+    {
+      "rank": 7,
+      "name": "Sky Lending",
+      "slug": "sky-lending",
+      "category": "CDP",
+      "chains": [
+        "Ethereum"
+      ],
+      "revenue30d": 14167519,
+      "holdersRevenue30d": 11026402,
+      "fees30d": 26901566,
+      "icon": "https://icons.llamao.fi/icons/protocols/sky-lending",
+      "defillamaUrl": "https://defillama.com/protocol/sky-lending"
+    },
+    {
+      "rank": 8,
+      "name": "Grayscale",
+      "slug": "grayscale",
+      "category": "RWA",
+      "chains": [
+        "Off Chain"
+      ],
+      "revenue30d": 14150944,
+      "holdersRevenue30d": null,
+      "fees30d": 14150944,
+      "icon": "https://icons.llamao.fi/icons/protocols/grayscale",
+      "defillamaUrl": "https://defillama.com/protocol/grayscale"
+    },
+    {
+      "rank": 9,
+      "name": "Papertrade",
+      "slug": "papertrade",
+      "category": "Derivatives",
+      "chains": [
+        "Off Chain"
+      ],
+      "revenue30d": 10091564,
+      "holdersRevenue30d": 9366568,
+      "fees30d": 10091564,
+      "icon": null,
+      "defillamaUrl": "https://defillama.com/protocol/papertrade"
+    },
+    {
+      "rank": 10,
+      "name": "World Liberty Financial",
+      "slug": "world-liberty-financial",
+      "category": "Lending",
+      "chains": [
+        "Off Chain",
+        "Aster"
+      ],
+      "revenue30d": 8920198,
+      "holdersRevenue30d": 8691434,
+      "fees30d": 8920198,
+      "icon": "https://icons.llamao.fi/icons/protocols/world-liberty-financial",
+      "defillamaUrl": "https://defillama.com/protocol/world-liberty-financial"
+    }
+  ]
+}
