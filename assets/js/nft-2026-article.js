@@ -7,13 +7,13 @@
 
 import {
   NFT_2026_BY_SLUG as NFT_BY_SLUG,
-  THRESHOLD_2026_ETH as FLOOR_THRESHOLD_ETH,
   localizeNft2026,
 } from './nft-2026-config.js';
-import { fetchNftFloors, fmtEth, fmtResearchDate } from './nft-data.js';
+import { fetchNftFloors, fmtEth, fmtEthCompact, fmtResearchDate } from './nft-data.js';
+import { nftMetrics } from './nft-config.js';
 import { renderFloorChart } from './nft-chart.js';
 import { brandedSourceLink } from './source-brands.js';
-import { fmtUsd, fmtPct, fmtNum, fmtClock, el } from './utils.js';
+import { fmtNum, el } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { getLocale, localeTag } from './i18n.js';
 
@@ -24,28 +24,19 @@ let live = null;
 
 const ui = () => getLocale() === 'id' ? {
   launch: 'Peluncuran', mint: 'Harga mint', supply: 'Supply', peak: 'Floor puncak', live: 'Floor langsung',
-  unavailable: 'Tidak tersedia', thresholdAbove: `Di atas batas riset ${FLOOR_THRESHOLD_ETH} ETH`,
-  thresholdBelow: `Di bawah batas riset ${FLOOR_THRESHOLD_ETH} ETH hari ini`,
-  context: 'Studi konteks · tidak dihitung sebagai kualifikasi', creator: 'Kreator / penerbit',
+  totalVolume: 'Volume total',
+  unavailable: 'Tidak tersedia', creator: 'Kreator / penerbit',
   detail: 'Detail peluncuran', market: 'Marketplace', peakNote: 'Catatan floor puncak',
   caseStudy: 'Studi kasus NFT', collection: 'OpenSea', official: 'Situs', social: 'X',
   marketNote: 'pasar dan floor langsung', siteNote: 'sumber proyek', socialNote: 'akun publik',
-  cap: 'kapitalisasi koleksi', ready: 'Artikel dan floor langsung siap',
 } : {
   launch: 'Launch', mint: 'Mint price', supply: 'Supply', peak: 'Peak floor', live: 'Live floor',
-  unavailable: 'Unavailable', thresholdAbove: `Above the ${FLOOR_THRESHOLD_ETH} ETH research threshold`,
-  thresholdBelow: `Below the ${FLOOR_THRESHOLD_ETH} ETH research threshold today`,
-  context: 'Context case · not counted as a qualifier', creator: 'Creator / issuer',
+  totalVolume: 'Total volume',
+  unavailable: 'Unavailable', creator: 'Creator / issuer',
   detail: 'Launch detail', market: 'Marketplace', peakNote: 'Peak floor note',
   caseStudy: 'NFT case study', collection: 'OpenSea', official: 'Site', social: 'X',
   marketNote: 'market and live floor', siteNote: 'project source', socialNote: 'public account',
-  cap: 'collection cap', ready: 'Article and live floor ready',
 };
-
-function setStatus(text, kind = 'busy') {
-  $('statusText').textContent = text;
-  $('statusDot').className = `dot ${kind}`;
-}
 
 function metaCard(label, value, emphasis = false) {
   return el('div', { class: emphasis ? 'is-emphasis' : null },
@@ -69,36 +60,12 @@ function renderMeta() {
       : []),
     metaCard(text.supply, fmtNum(item.supply)),
     metaCard(text.peak, item.peakFloor?.label || text.unavailable),
+    /* Total volume is the OpenSea stats snapshot recorded on the entry (live
+       provider value when it answers); the entry's status label stays
+       backend data and is not rendered as a status line on this page. */
+    metaCard(text.totalVolume, fmtEthCompact(nftMetrics(item, live).lifetimeVolumeEth) || '—'),
     metaCard(text.live, floorText, true),
   );
-
-  const snapshot = $('liveSnapshot');
-  if (Number.isFinite(floor)) {
-    snapshot.replaceChildren(...[
-      el('span', { class: `nft-flag${floor >= FLOOR_THRESHOLD_ETH ? ' is-live' : ''}` },
-        item.status === 'context' ? text.context
-          : floor >= FLOOR_THRESHOLD_ETH ? text.thresholdAbove : text.thresholdBelow),
-      el('span', { class: 'nft-flag' },
-        `${floorText}${Number.isFinite(live.floorUsd) ? ` · ${fmtUsd(live.floorUsd, 0)}` : ''}`),
-      Number.isFinite(live.floorChange24h)
-        ? el('span', { class: `nft-flag ${live.floorChange24h >= 0 ? 'up' : 'down'}` },
-          `${fmtPct(live.floorChange24h, 1)} / 24h`)
-        : null,
-      Number.isFinite(live.marketCapUsd)
-        ? el('span', { class: 'nft-flag' }, `${fmtUsd(live.marketCapUsd)} ${text.cap}`)
-        : null,
-      /* Collections refresh in slices, so a value a few minutes old is normal
-         and not worth flagging. Say so only once it is genuinely lagging. */
-      live.stale && live.ageMs > 10 * 60_000
-        ? el('span', { class: 'nft-flag' },
-          `floor read ${Math.round(live.ageMs / 60_000)}m ago`)
-        : null,
-    ].filter(Boolean));
-  } else {
-    snapshot.replaceChildren(
-      el('span', { class: `nft-flag${item.status === 'confirmed' ? ' is-live' : ''}` }, item.statusLabel),
-    );
-  }
 }
 
 function renderArticle() {
@@ -177,22 +144,16 @@ async function refresh({ force = false } = {}) {
   if (live?.image) $('docLogo').src = live.image;
   renderMeta();
   renderChart();
-  $('updatedAt').textContent = fmtClock(snapshot.fetchedAt);
-  setStatus(live ? ui().ready : (getLocale() === 'id' ? 'Floor langsung tidak tersedia · catatan bersumber ditampilkan' : 'Live floor unavailable · sourced record shown'), live ? 'ok' : 'busy');
 }
 
 function init() {
-  if (!sourceItem) {
-    setStatus('Unknown collection', 'err');
-    return;
-  }
+  if (!sourceItem) return;
   renderArticle();
   renderMeta();
   renderChart();
 
   refresh().catch((error) => {
     console.warn('NFT floors:', error.message);
-    setStatus('Live floor unavailable · sourced record shown', 'err');
   });
 
   startAutoRefresh([{ every: 60_000, run: () => refresh({ force: true }) }]);

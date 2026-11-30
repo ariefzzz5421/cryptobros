@@ -6,6 +6,34 @@ const { pathToFileURL } = require('url');
 
 const root = path.resolve(__dirname, '..');
 
+/* Official preview gallery, baked from the entry's previews[] (verified
+   OpenSea CDN imagery) with the small official links under it. Entries with
+   no reachable official imagery render no gallery at all — the Sources panel
+   still carries their links. */
+const gallery = (item) => {
+  const previews = Array.isArray(item.previews) ? item.previews : [];
+  if (!previews.length) return '';
+  const links = [
+    { label: 'OpenSea', url: item.marketplace },
+    item.official && item.official !== item.marketplace
+      ? { label: 'Official site', url: item.official }
+      : null,
+  ].filter(Boolean);
+  const figures = previews.map((preview, index) => `      <figure class="doc-gallery-item"><img src="${preview.src}" alt="${item.name} — official preview ${index + 1}" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>`).join('\n');
+  const linkRow = links.length
+    ? `\n    <p class="doc-gallery-links">${links.map((link) => `<a href="${link.url}" target="_blank" rel="noreferrer">${link.label}</a>`).join('')}</p>`
+    : '';
+  return `
+  <section class="panel doc-section doc-gallery-panel">
+    <p class="eyebrow">Preview</p>
+    <h2>From the collection</h2>
+    <div class="doc-gallery">
+${figures}
+    </div>${linkRow}
+  </section>
+`;
+};
+
 const template = (item) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +56,6 @@ const template = (item) => `<!DOCTYPE html>
     <nav class="primary-nav"></nav>
     <div class="head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span><span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span></button></div>
   </div>
-  <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Loading live floor…</span></div>
 </header>
 
 <main class="wrap case-doc" id="article">
@@ -40,9 +67,8 @@ const template = (item) => `<!DOCTYPE html>
     <h2 class="doc-title" id="docTitle">${item.name}</h2>
     <p class="doc-standfirst" id="docStandfirst">Loading summary…</p>
     <div class="doc-meta" id="docMeta"></div>
-    <div class="doc-flags" id="liveSnapshot" aria-live="polite"></div>
   </header>
-
+${gallery(item)}
   <section class="panel doc-section">
     <p class="eyebrow">Thesis</p>
     <h2>What this collection actually priced</h2>
@@ -103,7 +129,6 @@ const template = (item) => `<!DOCTYPE html>
 
 </main>
 
-<footer class="site-foot wrap"><p>Live floors: CoinGecko NFT API · sourced research is linked per claim · <span id="updatedAt">—</span></p></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/nft-article.js"></script>
 </body>

@@ -20,7 +20,6 @@
     <nav class="primary-nav"></nav>
     <div class="head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span><span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span></button></div>
   </div>
-  <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Loading live floor…</span></div>
 </header>
 
 <main class="wrap case-doc" id="article">
@@ -32,8 +31,19 @@
     <h2 class="doc-title" id="docTitle">Mancers</h2>
     <p class="doc-standfirst" id="docStandfirst">Loading summary…</p>
     <div class="doc-meta" id="docMeta"></div>
-    <div class="doc-flags" id="liveSnapshot" aria-live="polite"></div>
   </header>
+
+  <section class="panel doc-section doc-gallery-panel">
+    <p class="eyebrow">Preview</p>
+    <h2>From the collection</h2>
+    <div class="doc-gallery">
+      <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/admin-uploads/dfa93675baa1a2b437f0ec1e645669/bddfa93675baa1a2b437f0ec1e645669.jpeg?w=800" alt="Mancers — official preview 1" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
+      <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/hyperevm/0x64550c0f6bf961628ee395ec9d2348f03a2a92f4/68f2a98b02417d991013d94cc7d0b2/9268f2a98b02417d991013d94cc7d0b2.png?w=800" alt="Mancers — official preview 2" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
+      <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/hyperevm/0x64550c0f6bf961628ee395ec9d2348f03a2a92f4/2ac448ac9e58479aa1f6eac267bc80/882ac448ac9e58479aa1f6eac267bc80.png?w=800" alt="Mancers — official preview 3" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
+      <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/hyperevm/0x64550c0f6bf961628ee395ec9d2348f03a2a92f4/b110bd0ebb209f5ae5302845092646/16b110bd0ebb209f5ae5302845092646.png?w=800" alt="Mancers — official preview 4" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
+    </div>
+    <p class="doc-gallery-links"><a href="https://opensea.io/collection/mancers-hyperevm" target="_blank" rel="noreferrer">OpenSea</a><a href="https://mancers.xyz/" target="_blank" rel="noreferrer">Official site</a></p>
+  </section>
 
   <section class="panel doc-section">
     <p class="eyebrow">Thesis</p>
@@ -95,7 +105,6 @@
 
 </main>
 
-<footer class="site-foot wrap"><p>Live floors: CoinGecko NFT API · sourced research is linked per claim · <span id="updatedAt">—</span></p></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/nft-2026-article.js"></script>
 </body>

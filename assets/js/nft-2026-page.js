@@ -8,7 +8,7 @@ import {
   RESEARCH_CUTOFF_2026,
   localizeNft2026,
 } from './nft-2026-config.js';
-import { fetchNftFloors, fmtEth, fmtResearchDate } from './nft-data.js';
+import { fetchNftFloors, fmtEth, fmtEthCompact, fmtResearchDate } from './nft-data.js';
 import { nftMetrics } from './nft-config.js';
 import { rankBoard, rankCard } from './ranking-board.js';
 import { fmtUsd, fmtClock, el } from './utils.js';
@@ -26,7 +26,7 @@ const copy = () => getLocale() === 'id' ? {
   context: 'Studi konteks penting', screened: 'Sudah diperiksa', below: 'di bawah batas',
   partial: 'Sebagian floor langsung tersedia · riset tetap bersumber', ready: 'Floor langsung siap',
   collection: 'Koleksi', launch: 'Peluncuran', broke: 'Tembus 0,1 ETH', peak: 'Floor puncak',
-  status: 'Status', rankLabel: 'Koleksi NFT 2026 diurutkan dari floor puncak terdokumentasi',
+  volume: 'Volume total', rankLabel: 'Koleksi NFT 2026 diurutkan dari floor puncak terdokumentasi',
 } : {
   live: 'Live floor', documented: 'Documented', mint: 'Mint', unavailable: 'Unavailable',
   lifetime: 'Lifetime volume', day: '24h volume',
@@ -34,7 +34,7 @@ const copy = () => getLocale() === 'id' ? {
   context: 'Important context cases', screened: 'Screened', below: 'below threshold',
   partial: 'Live floors partially available · research remains sourced', ready: 'Live floors ready',
   collection: 'Collection', launch: 'Launch', broke: 'Broke 0.1 ETH', peak: 'Peak floor',
-  status: 'Status', rankLabel: '2026 NFT collections ranked by documented peak floor',
+  volume: 'Total volume', rankLabel: '2026 NFT collections ranked by documented peak floor',
 };
 
 function setStatus(text, kind = 'busy') {
@@ -124,10 +124,11 @@ function renderRanking(snapshot) {
   if (!host) return;
   const ui = copy();
   const rows = CONFIRMED_NFT_2026
-    .map((sourceItem) => ({
-      item: localizeNft2026(sourceItem, getLocale()),
-      live: snapshot?.collections?.[sourceItem.slug] || null,
-    }))
+    .map((sourceItem) => {
+      const item = localizeNft2026(sourceItem, getLocale());
+      const live = snapshot?.collections?.[sourceItem.slug] || null;
+      return { item, live, metrics: nftMetrics(item, live) };
+    })
     .sort((a, b) => (b.item.peakFloor?.eth ?? 0) - (a.item.peakFloor?.eth ?? 0));
 
   const table = el('table', { class: 'data-table nft-table' });
@@ -138,21 +139,21 @@ function renderRanking(snapshot) {
     el('th', { scope: 'col' }, ui.mint),
     el('th', { scope: 'col' }, ui.broke),
     el('th', { class: 'r', scope: 'col' }, ui.peak),
-    el('th', { scope: 'col' }, ui.status),
+    el('th', { class: 'r', scope: 'col' }, ui.volume),
   )));
   const body = el('tbody');
-  rows.forEach(({ item, live }, index) => body.append(el('tr', {},
+  rows.forEach(({ item, live, metrics }, index) => body.append(el('tr', {},
     el('td', { class: 'muted num' }, String(index + 1)),
     el('td', {}, nameCell(item, live)),
     el('td', { class: 'num' }, fmtResearchDate(item.launch, localeTag())),
     el('td', {}, item.mint),
     el('td', { class: 'num' }, item.thresholdBreak ? fmtResearchDate(item.thresholdBreak.d, localeTag()) : '—'),
     el('td', { class: 'r num' }, item.peakFloor?.label || ui.unavailable),
-    el('td', {}, item.statusLabel),
+    el('td', { class: 'r num' }, fmtEthCompact(metrics.lifetimeVolumeEth) || '—'),
   )));
   table.append(body);
 
-  const cards = rows.map(({ item }, index) => rankCard({
+  const cards = rows.map(({ item, metrics }, index) => rankCard({
     rank: String(index + 1),
     logo: collectionLogo(item, null),
     title: item.name,
@@ -162,7 +163,7 @@ function renderRanking(snapshot) {
       { label: ui.mint, value: item.mint },
       { label: ui.broke, value: item.thresholdBreak ? fmtResearchDate(item.thresholdBreak.d, localeTag()) : '—' },
       { label: ui.peak, value: item.peakFloor?.label || ui.unavailable, note: item.peakFloor?.at ? fmtResearchDate(item.peakFloor.at, localeTag()) : null },
-      { label: ui.status, value: item.statusLabel },
+      { label: ui.volume, value: fmtEthCompact(metrics.lifetimeVolumeEth) || '—' },
     ],
   }));
 

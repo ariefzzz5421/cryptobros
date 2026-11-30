@@ -3408,6 +3408,57 @@ body[data-nav-open] { overflow: hidden; }
   gap: var(--space-2xs);
 }
 
+/* Official preview gallery on NFT detail pages: a scroll-snap rail on small
+   screens, a grid once there is room. Frames are square and cropped, so
+   banners and item art share one rhythm; a frame whose CDN image fails is
+   hidden by the img onerror handler baked into the page. */
+.doc-gallery {
+  display: flex;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-2xs);
+}
+.doc-gallery-item {
+  flex: 0 0 auto;
+  width: min(232px, 66vw);
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-sm);
+  background: var(--plane);
+}
+.doc-gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.doc-gallery-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.doc-gallery-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.doc-gallery-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 900px) {
+  .doc-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    overflow-x: visible;
+  }
+  .doc-gallery-item { width: auto; }
+}
+
 .doc-section { display: grid; gap: var(--space-3); }
 .doc-section > h2 {
   margin: 0;

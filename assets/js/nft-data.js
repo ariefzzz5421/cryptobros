@@ -33,6 +33,17 @@ export async function fetchNftFloors({ force = false, slugs = [] } = {}) {
 export const fmtEth = (value, digits = 2, locale = localeTag()) =>
   (Number.isFinite(value) ? `${value.toLocaleString(locale, { maximumFractionDigits: digits })} ETH` : 'Unavailable');
 
+/* Compact form for board cells and meta cards: 1,385,088.6 ETH reads as
+   1.39M ETH, 3,952.3 ETH as 3.95K ETH. Non-finite input renders the caller's
+   placeholder instead — this never invents a figure. */
+export const fmtEthCompact = (value, locale = localeTag()) => {
+  if (!Number.isFinite(value)) return null;
+  const compact = new Intl.NumberFormat(locale, {
+    notation: 'compact', maximumFractionDigits: 2,
+  }).format(value);
+  return `${compact} ETH`;
+};
+
 export const fmtMonth = (value, locale = localeTag()) => {
   const [year, month] = String(value).split('-');
   if (!month) return year;

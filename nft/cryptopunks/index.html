@@ -20,7 +20,6 @@
     <nav class="primary-nav"></nav>
     <div class="head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span><span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span></button></div>
   </div>
-  <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Loading live floor…</span></div>
 </header>
 
 <main class="wrap case-doc" id="article">
@@ -32,8 +31,19 @@
     <h2 class="doc-title" id="docTitle">CryptoPunks</h2>
     <p class="doc-standfirst" id="docStandfirst">Loading summary…</p>
     <div class="doc-meta" id="docMeta"></div>
-    <div class="doc-flags" id="liveSnapshot" aria-live="polite"></div>
   </header>
+
+  <section class="panel doc-section doc-gallery-panel">
+    <p class="eyebrow">Preview</p>
+    <h2>From the collection</h2>
+    <div class="doc-gallery">
+      <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/ethereum/41f13fa2cbb64d908a9add3243345bbc/cfa3fd0989cd1eebc2da6547cbd97b/90cfa3fd0989cd1eebc2da6547cbd97b.png?w=800" alt="CryptoPunks — official preview 1" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
+      <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/ethereum/41f13fa2cbb64d908a9add3243345bbc/1194e761a0b66a30a8e6e233b402ae/a91194e761a0b66a30a8e6e233b402ae.png?w=800" alt="CryptoPunks — official preview 2" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
+      <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/ethereum/41f13fa2cbb64d908a9add3243345bbc/3e5bc4e125dfb8d2f9e964c37c98f1/f03e5bc4e125dfb8d2f9e964c37c98f1.png?w=800" alt="CryptoPunks — official preview 3" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
+      <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/ethereum/0xb47e3cd837ddf8e4c57f05d70ab865de6e193bbb/9e3f41ab1ee6bdba7c5c594b00c4e8/679e3f41ab1ee6bdba7c5c594b00c4e8.png?w=800" alt="CryptoPunks — official preview 4" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
+    </div>
+    <p class="doc-gallery-links"><a href="https://opensea.io/collection/cryptopunks" target="_blank" rel="noreferrer">OpenSea</a><a href="https://www.cryptopunks.app/" target="_blank" rel="noreferrer">Official site</a></p>
+  </section>
 
   <section class="panel doc-section">
     <p class="eyebrow">Thesis</p>
@@ -95,7 +105,6 @@
 
 </main>
 
-<footer class="site-foot wrap"><p>Live floors: CoinGecko NFT API · sourced research is linked per claim · <span id="updatedAt">—</span></p></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/nft-article.js"></script>
 </body>

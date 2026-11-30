@@ -20,7 +20,6 @@
     <nav class="primary-nav"></nav>
     <div class="head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span><span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span></button></div>
   </div>
-  <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Loading live floor…</span></div>
 </header>
 
 <main class="wrap case-doc" id="article">
@@ -32,8 +31,17 @@
     <h2 class="doc-title" id="docTitle">Cash Cats</h2>
     <p class="doc-standfirst" id="docStandfirst">Loading summary…</p>
     <div class="doc-meta" id="docMeta"></div>
-    <div class="doc-flags" id="liveSnapshot" aria-live="polite"></div>
   </header>
+
+  <section class="panel doc-section doc-gallery-panel">
+    <p class="eyebrow">Preview</p>
+    <h2>From the collection</h2>
+    <div class="doc-gallery">
+      <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/collection/cashcatss/image_type_hero_desktop/e33ddf0239f84fef623f7a8179b746/7ee33ddf0239f84fef623f7a8179b746.png?w=800" alt="Cash Cats — official preview 1" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
+      <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/collection/cashcatss/image_type_logo/85d404f808ab106f13790b69054c3f/a185d404f808ab106f13790b69054c3f.png?w=800" alt="Cash Cats — official preview 2" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
+    </div>
+    <p class="doc-gallery-links"><a href="https://opensea.io/collection/cashcatss" target="_blank" rel="noreferrer">OpenSea</a></p>
+  </section>
 
   <section class="panel doc-section">
     <p class="eyebrow">Thesis</p>
@@ -95,7 +103,6 @@
 
 </main>
 
-<footer class="site-foot wrap"><p>Live floors: CoinGecko NFT API · sourced research is linked per claim · <span id="updatedAt">—</span></p></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/nft-2026-article.js"></script>
 </body>

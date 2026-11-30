@@ -15,7 +15,7 @@ import {
   NFT_CASES, NFT_UPDATES, HISTORICAL_RULE, RESEARCH_CUTOFF,
   nftMetrics, qualificationLabel,
 } from './nft-config.js';
-import { fmtEth, fmtResearchDate, fetchNftFloors } from './nft-data.js';
+import { fmtEth, fmtEthCompact, fmtResearchDate, fetchNftFloors } from './nft-data.js';
 import { rankBoard, rankCard } from './ranking-board.js';
 import { fmtClock, el } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
@@ -122,12 +122,6 @@ function card(item, live) {
   );
 }
 
-function shortStatus(metrics) {
-  if (metrics.qualifiesHistoricalRule === 'qualified') return 'Qualified';
-  if (metrics.qualifiesHistoricalRule === 'excluded') return 'Below the rule';
-  return metrics.peakMeets ? 'Peak confirmed · volume pending' : 'Peak not sourced';
-}
-
 function nameCell(item, live) {
   return el('span', { class: 'nft-name-cell' },
     el('img', {
@@ -158,7 +152,7 @@ function renderRanking(rows) {
     el('th', { scope: 'col' }, 'Mint'),
     el('th', { scope: 'col' }, 'Broke 1 ETH'),
     el('th', { class: 'r', scope: 'col' }, 'Peak floor'),
-    el('th', { scope: 'col' }, 'Status'),
+    el('th', { class: 'r', scope: 'col' }, 'Total volume'),
   )));
   const body = el('tbody');
   rows.forEach(({ item, live, metrics }, index) => body.append(el('tr', {},
@@ -169,7 +163,7 @@ function renderRanking(rows) {
     el('td', { class: 'num' }, fmtResearchDate(item.thresholdBreak.d)),
     el('td', { class: 'r num' }, Number.isFinite(metrics.documentedPeakFloorEth)
       ? fmtEth(metrics.documentedPeakFloorEth, 1) : 'Not sourced'),
-    el('td', {}, shortStatus(metrics)),
+    el('td', { class: 'r num' }, fmtEthCompact(metrics.lifetimeVolumeEth) || '—'),
   )));
   table.append(body);
 
@@ -188,7 +182,7 @@ function renderRanking(rows) {
           ? fmtEth(metrics.documentedPeakFloorEth, 1) : 'Not sourced',
         note: item.peakFloor?.at ? fmtResearchDate(item.peakFloor.at) : null,
       },
-      { label: 'Status', value: shortStatus(metrics) },
+      { label: 'Total volume', value: fmtEthCompact(metrics.lifetimeVolumeEth) || '—' },
     ],
   }));
 
@@ -219,13 +213,13 @@ function renderGrid(snapshot) {
     ? `${qualified.length} / ${rows.length}`
     : `0 / ${rows.length}`;
   $('kpiQualifiedSub').textContent = pending.length
-    ? `${pending.length} pending a lifetime-volume source`
+    ? `${pending.length} pending a published lifetime volume`
     : 'both conditions confirmed';
 
   $('kpiVolume').textContent = withVolume.length ? fmtEth(combinedVolume, 0) : 'Unavailable';
   $('kpiVolumeSub').textContent = withVolume.length
     ? `across ${withVolume.length} of ${rows.length} collections`
-    : 'lifetime volume requires the OpenSea provider';
+    : 'lifetime volume is not published for this set';
 
   $('kpiPeak').textContent = peaks.length ? fmtEth(Math.max(...peaks), 1) : 'Unavailable';
   $('kpiAbove').textContent = withFloor.length
@@ -254,7 +248,7 @@ function renderProviderState(snapshot) {
     host.textContent = 'Lifetime volume, 24h volume and current floor come from the OpenSea V2 collection stats endpoint.';
     return;
   }
-  host.textContent = `Lifetime volume is unavailable: ${openSea?.reason || 'OpenSea API key not configured'}. Sourced research and CoinGecko floors are shown; no volume figure is estimated in its place.`;
+  host.textContent = 'Lifetime volume is the OpenSea collection-stats snapshot of 30 Nov 2026 recorded with each collection; current floor and 24h volume need the live provider, which is not configured. No volume figure is estimated in its place.';
 }
 
 async function refresh({ force = false } = {}) {

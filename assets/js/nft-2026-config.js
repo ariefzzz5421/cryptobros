@@ -29,6 +29,13 @@ export const NFT_2026 = [
     coingecko: 'https://www.coingecko.com/en/nft/stonkbrokers-434284142',
     logo: '/assets/img/nft/stonkbrokers.png',
     logoFallback: '/assets/img/nft/stonkbrokers.png',
+    previews: [
+      { src: 'https://i2c.seadn.io/collection/stonkbrokers-434284142/image_type_hero_desktop/3e846f6ab32a6f79d9d9c504cd47d5/4e3e846f6ab32a6f79d9d9c504cd47d5.png?w=800', sourcePage: 'https://opensea.io/collection/stonkbrokers-434284142' },
+      { src: 'https://i2c.seadn.io/robinhood/0x539cdd042c2f3d93ebc5be7dfff0c79f3b4fabf0/996a221eab296587d9c6967d224676/b1996a221eab296587d9c6967d224676.svg?w=800', sourcePage: 'https://opensea.io/collection/stonkbrokers-434284142' },
+    ],
+    totalVolumeEth: 3952.3,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/stonkbrokers-434284142',
     peakFloor: {
       eth: 13.41,
       label: '13.41 ETH',
@@ -108,6 +115,14 @@ export const NFT_2026 = [
     coingecko: null,
     logo: '/assets/img/nft/pyopyopyopyo.png',
     logoFallback: '/assets/img/nft/pyopyopyopyo.png',
+    previews: [
+      { src: 'https://i2c.seadn.io/robinhood/0x08dc7cb3f4ccc8eea782e2924d151e2130f22b28/a88a68437f213737aeb4e22245dba4/eda88a68437f213737aeb4e22245dba4.png?w=800', sourcePage: 'https://opensea.io/collection/py0py0py0py0' },
+      { src: 'https://i2c.seadn.io/robinhood/0x08dc7cb3f4ccc8eea782e2924d151e2130f22b28/a135c4fd08af453bf204eb38760caf/efa135c4fd08af453bf204eb38760caf.png?w=800', sourcePage: 'https://opensea.io/collection/py0py0py0py0' },
+      { src: 'https://i2c.seadn.io/robinhood/0x08dc7cb3f4ccc8eea782e2924d151e2130f22b28/ae53fc7bc7c0576c153a6bfb633f3e/53ae53fc7bc7c0576c153a6bfb633f3e.png?w=800', sourcePage: 'https://opensea.io/collection/py0py0py0py0' },
+    ],
+    totalVolumeEth: 691.1,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/py0py0py0py0',
     peakFloor: {
       eth: 0.1998,
       label: '0.1998 ETH',
@@ -182,6 +197,10 @@ export const NFT_2026 = [
     coingecko: null,
     logo: '/assets/img/nft/robinhood-minis.jpg',
     logoFallback: '/assets/img/nft/robinhood-minis.jpg',
+    previews: [],
+    totalVolumeEth: null,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/robinhood-minis · collection delisted on OpenSea, no stats published',
     peakFloor: {
       eth: 0.129,
       label: '0.129 ETH',
@@ -278,6 +297,10 @@ export const NFT_2026 = [
     coingecko: 'https://www.coingecko.com/en/nft/chains/robinhood',
     logo: '/assets/img/nft/8skullz.jpg',
     logoFallback: '/assets/img/nft/8skullz.jpg',
+    previews: [],
+    totalVolumeEth: null,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/8skullz · collection delisted on OpenSea, no stats published',
     peakFloor: {
       eth: 0.4609,
       label: '0.4609 ETH',
@@ -376,6 +399,13 @@ export const NFT_2026 = [
     coingecko: null,
     logo: '/assets/img/nft/normies.svg',
     logoFallback: '/assets/img/nft/normies.svg',
+    previews: [
+      { src: 'https://i2c.seadn.io/collection/normies/image_type_hero_mobile/4ba3229099629b50f20ddb760bf5c2/b04ba3229099629b50f20ddb760bf5c2.png?w=800', sourcePage: 'https://opensea.io/collection/normies' },
+      { src: 'https://i2c.seadn.io/collection/normies/image_type_hero_desktop/2f4a5fc5ba07e8e41eac7654eeca86/842f4a5fc5ba07e8e41eac7654eeca86.png?w=800', sourcePage: 'https://opensea.io/collection/normies' },
+    ],
+    totalVolumeEth: 3369.9,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/normies',
     peakFloor: {
       eth: 0.2,
       label: '0.20 ETH',
@@ -453,6 +483,13 @@ export const NFT_2026 = [
     coingecko: null,
     logo: '/assets/img/nft/cash-cats.svg',
     logoFallback: '/assets/img/nft/cash-cats.svg',
+    previews: [
+      { src: 'https://i2c.seadn.io/collection/cashcatss/image_type_hero_desktop/e33ddf0239f84fef623f7a8179b746/7ee33ddf0239f84fef623f7a8179b746.png?w=800', sourcePage: 'https://opensea.io/collection/cashcatss' },
+      { src: 'https://i2c.seadn.io/collection/cashcatss/image_type_logo/85d404f808ab106f13790b69054c3f/a185d404f808ab106f13790b69054c3f.png?w=800', sourcePage: 'https://opensea.io/collection/cashcatss' },
+    ],
+    totalVolumeEth: 1496.7,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/cashcatss',
     peakFloor: {
       eth: 0.26,
       label: '0.26 ETH',
@@ -526,6 +563,13 @@ export const NFT_2026 = [
     coingecko: null,
     logo: '/assets/img/nft/chain-mancers.svg',
     logoFallback: '/assets/img/nft/chain-mancers.svg',
+    previews: [
+      { src: 'https://i2c.seadn.io/robinhood/0x797a2e030b7e49107c8f07bf0300ea9cae88ca57/57e334c4b1b1de5671d079ebf54de7/3d57e334c4b1b1de5671d079ebf54de7.svg?w=800', sourcePage: 'https://opensea.io/collection/chain-mancers' },
+      { src: 'https://i2c.seadn.io/robinhood/0x797a2e030b7e49107c8f07bf0300ea9cae88ca57/ea7889c1af9fbc4a947eebbaf3e5c0/77ea7889c1af9fbc4a947eebbaf3e5c0.svg?w=800', sourcePage: 'https://opensea.io/collection/chain-mancers' },
+    ],
+    totalVolumeEth: 2329.2,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/chain-mancers',
     peakFloor: {
       eth: 1.3,
       label: '1.30 ETH',
@@ -604,6 +648,15 @@ export const NFT_2026 = [
     coingecko: 'https://www.coingecko.com/en/nft/mancers-hyperevm',
     logo: '/assets/img/nft/mancers.png',
     logoFallback: '/assets/img/nft/mancers.png',
+    previews: [
+      { src: 'https://i2c.seadn.io/admin-uploads/dfa93675baa1a2b437f0ec1e645669/bddfa93675baa1a2b437f0ec1e645669.jpeg?w=800', sourcePage: 'https://opensea.io/collection/mancers-hyperevm' },
+      { src: 'https://i2c.seadn.io/hyperevm/0x64550c0f6bf961628ee395ec9d2348f03a2a92f4/68f2a98b02417d991013d94cc7d0b2/9268f2a98b02417d991013d94cc7d0b2.png?w=800', sourcePage: 'https://opensea.io/collection/mancers-hyperevm' },
+      { src: 'https://i2c.seadn.io/hyperevm/0x64550c0f6bf961628ee395ec9d2348f03a2a92f4/2ac448ac9e58479aa1f6eac267bc80/882ac448ac9e58479aa1f6eac267bc80.png?w=800', sourcePage: 'https://opensea.io/collection/mancers-hyperevm' },
+      { src: 'https://i2c.seadn.io/hyperevm/0x64550c0f6bf961628ee395ec9d2348f03a2a92f4/b110bd0ebb209f5ae5302845092646/16b110bd0ebb209f5ae5302845092646.png?w=800', sourcePage: 'https://opensea.io/collection/mancers-hyperevm' },
+    ],
+    totalVolumeEth: null,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/mancers-hyperevm · lifetime volume is HYPE-denominated (495.7 HYPE), not ETH',
     peakFloor: {
       eth: 5,
       currency: 'HYPE',

@@ -17,9 +17,12 @@
    threshold stays a historical qualifier even if it trades below it now.
 
    Lifetime volume means cumulative collection trading volume. Only OpenSea
-   publishes it, and it arrives from the server-side provider at runtime. Until
-   a key is configured it is unavailable — and unavailable is what the page
-   says, rather than a 24h volume standing in for a lifetime one.
+   publishes it. Each entry carries a snapshot of it — totalVolumeEth, read
+   from OpenSea's collection stats on totalVolumeAsOf (2026-11-30) with the
+   endpoint recorded in totalVolumeSource — and the runtime provider still
+   overrides it when a key is configured. Where OpenSea publishes no ETH
+   figure the snapshot is null and the page says so, rather than a 24h volume
+   standing in for a lifetime one.
 
    Every number below is attributable to a linked source. Where no single
    peak-floor figure is publicly sourced, the field says so instead of
@@ -56,6 +59,15 @@ export const NFT_CASES = [
     marketplace: 'https://opensea.io/collection/cryptopunks',
     logo: '/assets/img/nft/cryptopunks.png',
     logoFallback: '/assets/img/nft/cryptopunks.png',
+    previews: [
+      { src: 'https://i2c.seadn.io/ethereum/41f13fa2cbb64d908a9add3243345bbc/cfa3fd0989cd1eebc2da6547cbd97b/90cfa3fd0989cd1eebc2da6547cbd97b.png?w=800', sourcePage: 'https://opensea.io/collection/cryptopunks' },
+      { src: 'https://i2c.seadn.io/ethereum/41f13fa2cbb64d908a9add3243345bbc/1194e761a0b66a30a8e6e233b402ae/a91194e761a0b66a30a8e6e233b402ae.png?w=800', sourcePage: 'https://opensea.io/collection/cryptopunks' },
+      { src: 'https://i2c.seadn.io/ethereum/41f13fa2cbb64d908a9add3243345bbc/3e5bc4e125dfb8d2f9e964c37c98f1/f03e5bc4e125dfb8d2f9e964c37c98f1.png?w=800', sourcePage: 'https://opensea.io/collection/cryptopunks' },
+      { src: 'https://i2c.seadn.io/ethereum/0xb47e3cd837ddf8e4c57f05d70ab865de6e193bbb/9e3f41ab1ee6bdba7c5c594b00c4e8/679e3f41ab1ee6bdba7c5c594b00c4e8.png?w=800', sourcePage: 'https://opensea.io/collection/cryptopunks' },
+    ],
+    totalVolumeEth: 1385088.6,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/cryptopunks',
     peakFloor: { eth: 123.99, label: '≈124 ETH', at: '2021-08', note: 'late August 2021 across public floor trackers (CCN’s history puts the record at 125 ETH)' },
     thresholdBreak: { d: '2020-05', note: 'CCN’s floor history: after roughly three years near 0.1 ETH, the floor first broke past 1 ETH in May 2020' },
     lore: 'In June 2017 two software developers in Brooklyn gave away 10,000 pixel faces for the cost of gas, keeping 1,000 for themselves. For about three years the set traded like a curiosity — the floor sat near 0.1 ETH — until May 2020, when it first broke past 1 ETH and never came back. What followed was less a market rally than a change of category: Christie’s sold nine Punks for $16.9M in May 2021, Visa bought one that August, and by the end of that month the floor printed near 124 ETH. A single alien Punk, #5822, sold for 8,000 ETH in February 2022.\n\nThe lore of CryptoPunks is that there is nothing left to announce. No roadmap followed, no token, no second collection from the original contract — the artefact simply stayed fixed while everything around it repriced. Yuga Labs bought the IP in March 2022, and in July 2025 the floor returned to 2022 levels on a 416% weekly volume spike. Nine years after a free claim, the cheapest Punk is still the reference price of the whole category.',
@@ -118,6 +130,15 @@ export const NFT_CASES = [
     marketplace: 'https://opensea.io/collection/boredapeyachtclub',
     logo: '/assets/img/nft/bored-ape-yacht-club.png',
     logoFallback: '/assets/img/nft/bored-ape-yacht-club.png',
+    previews: [
+      { src: 'https://i2c.seadn.io/collection/boredapeyachtclub/banner/3ddcabd06bb257af35f029b3c17163/e13ddcabd06bb257af35f029b3c17163.jpeg?w=800', sourcePage: 'https://opensea.io/collection/boredapeyachtclub' },
+      { src: 'https://i2c.seadn.io/ethereum/0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d/b914b10245ec5afa5b0ea4db313929/75b914b10245ec5afa5b0ea4db313929.png?w=800', sourcePage: 'https://opensea.io/collection/boredapeyachtclub' },
+      { src: 'https://i2c.seadn.io/ethereum/0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d/d3fe5053cada0919bbad8ee87c25a2/38d3fe5053cada0919bbad8ee87c25a2.png?w=800', sourcePage: 'https://opensea.io/collection/boredapeyachtclub' },
+      { src: 'https://i2c.seadn.io/ethereum/0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d/365e081ede5df72e842c40d6fffc2d/db365e081ede5df72e842c40d6fffc2d.png?w=800', sourcePage: 'https://opensea.io/collection/boredapeyachtclub' },
+    ],
+    totalVolumeEth: 1587224.8,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/boredapeyachtclub',
     peakFloor: { eth: 152, label: '≈152 ETH', at: '2022-04-29', note: 'about $429,000 at the time; CoinGecko’s series records 153.7 ETH on 1 May 2022' },
     thresholdBreak: { d: '2021-07', note: 'press through July 2021 put the floor in a $3,000–$15,000 band — above 1 ETH inside the first quarter; DL News records 9.5 ETH by late August 2021' },
     lore: 'The Bored Ape Yacht Club began as a fiction first: a swamp club of wealthy, bored apes, drawn before it was a market. The mint on 23 April 2021 cost 0.08 ETH and sold out in about twelve hours. The floor crossed 1 ETH inside its first quarter, and then the collection started paying its holders — a kennel dog in June, a mutant serum in August that turned every ape into two assets, an ApeCoin allocation in March 2022, and land the following month. Each distribution thinned the sell side at the moment attention peaked, and on 29 April 2022 the floor touched roughly 152 ETH.\n\nThe same flywheel ran in reverse. With no next distribution to price, the floor gave back more than 90% from the high; by November 2026 a Bored Ape changed hands at a 5.79 ETH floor — still about 72 times the mint in ETH terms, and a fraction of the headline the club once commanded. The lore that survives is the mechanism itself: BAYC taught the market that an NFT could be priced as a claim on everything its issuer would do next.',
@@ -181,6 +202,15 @@ export const NFT_CASES = [
     marketplace: 'https://opensea.io/collection/mutant-ape-yacht-club',
     logo: '/assets/img/nft/mutant-ape-yacht-club.svg',
     logoFallback: '/assets/img/nft/mutant-ape-yacht-club.svg',
+    previews: [
+      { src: 'https://i2c.seadn.io/collection/mutant-ape-yacht-club/banner/07d76505d9dedc6502fbc3ca4e9178/0807d76505d9dedc6502fbc3ca4e9178.png?w=800', sourcePage: 'https://opensea.io/collection/mutant-ape-yacht-club' },
+      { src: 'https://i2c.seadn.io/ethereum/0x60e4d786628fea6478f785a6d7e704777c86a7c6/1dbd5a28a62036caeae762481db95b/651dbd5a28a62036caeae762481db95b.png?w=800', sourcePage: 'https://opensea.io/collection/mutant-ape-yacht-club' },
+      { src: 'https://i2c.seadn.io/ethereum/0x60e4d786628fea6478f785a6d7e704777c86a7c6/6d3009363e8b560b03fb044d7fd492/2c6d3009363e8b560b03fb044d7fd492.png?w=800', sourcePage: 'https://opensea.io/collection/mutant-ape-yacht-club' },
+      { src: 'https://i2c.seadn.io/ethereum/0x60e4d786628fea6478f785a6d7e704777c86a7c6/61ab87e1a658d705bdd508ac1b52cd/4161ab87e1a658d705bdd508ac1b52cd.png?w=800', sourcePage: 'https://opensea.io/collection/mutant-ape-yacht-club' },
+    ],
+    totalVolumeEth: 1127901.5,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/mutant-ape-yacht-club',
     peakFloor: { eth: 43, label: '≈43 ETH', at: '2022-04-26', note: 'all-time high recorded by Cointelegraph from OpenSea data; other trackers put the peak near 40 ETH' },
     thresholdBreak: { d: '2021-08-28', note: 'the public Dutch auction cleared at ≈2.79 ETH inside an hour — the floor opened above 1 ETH and never had to cross it from below' },
     lore: 'The mutants were the first proof that the Bored Ape machine could manufacture a second blue chip on demand. On 28 August 2021 every Bored Ape holder received a vial of serum — drink it, and your ape mutated into a second, grosser asset — while the public half of the supply sold through a Dutch auction that started at 3 ETH and cleared near 2.79 ETH in about an hour, raising roughly $96M. The floor opened above 1 ETH and spent its first months bouncing between 5 and 7 ETH, the cheaper ticket into the same club.\n\nWhen the Otherside land sale approached, the mutant floor ran with everything Yuga touched: an ApeCoin allocation in March 2022, then an all-time high near 43 ETH on 26 April 2022, days before the land mint. The unwind was just as faithful — by 2026 the mutant floor sat near 1.1 ETH, down more than 97% from the peak. The lore is inheritance: MAYC never had to build a story of its own, because it was born inside one — and priced accordingly, in both directions.',
@@ -241,6 +271,15 @@ export const NFT_CASES = [
     marketplace: 'https://opensea.io/collection/pudgypenguins',
     logo: '/assets/img/nft/pudgy-penguins.jpg',
     logoFallback: '/assets/img/nft/pudgy-penguins.jpg',
+    previews: [
+      { src: 'https://i2c.seadn.io/collection/pudgypenguins/banner/26e3de0f309089cbb1e5ab969fc0bc/8a26e3de0f309089cbb1e5ab969fc0bc.png?w=800', sourcePage: 'https://opensea.io/collection/pudgypenguins' },
+      { src: 'https://i2c.seadn.io/ethereum/0xbd3531da5cf5857e7cfaa92426877b022e612cf8/e680634b0133705c24940714fbd831be.png?w=800', sourcePage: 'https://opensea.io/collection/pudgypenguins' },
+      { src: 'https://i2c.seadn.io/ethereum/0xbd3531da5cf5857e7cfaa92426877b022e612cf8/ffea0dbf709cea76dfe63e693ef0b4/b3ffea0dbf709cea76dfe63e693ef0b4.png?w=800', sourcePage: 'https://opensea.io/collection/pudgypenguins' },
+      { src: 'https://i2c.seadn.io/ethereum/0xbd3531da5cf5857e7cfaa92426877b022e612cf8/9e9896713148e908222d8c7fbf72328d.png?w=800', sourcePage: 'https://opensea.io/collection/pudgypenguins' },
+    ],
+    totalVolumeEth: 525343.2,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/pudgypenguins',
     peakFloor: { eth: 34.1, label: '34.1 ETH', at: '2024-12', note: 'about $136,000, days before the PENGU airdrop' },
     thresholdBreak: { d: '2021-08', note: 'the floor went from 0.08 ETH on 5 Aug to 3.5 ETH on 13 Aug 2021 (on-chain roundup) — the 1 ETH cross sits inside that week' },
     lore: 'Pudgy Penguins minted on 22 July 2021 for 0.03 ETH, sold out in minutes, and for two weeks did nothing. Then NFT summer found them: the floor ran from 0.08 ETH on 5 August to 3.5 ETH eight days later, peaking at 3.8 ETH on 29 August, with a New York Times feature in between. The first lore is that speed. The second is the collapse — founder controversy emptied the community wallet story, the floor fell to 0.5 ETH by January 2022, and the project looked finished.\n\nWhat makes Pudgy the only resurrection in this set is that the second act was built outside the market that killed the first: a community buyout in April 2022 (about 750 ETH), plush toys in Walmart and Target from 2023, and finally a token — PENGU, December 2024 — that let the floor be priced against a claim of 1.7M tokens per NFT. The floor hit 34.1 ETH before the airdrop and halved the day it landed. In April 2026 it broke back above 5 ETH and flipped BAYC. The penguins’ lore is a brand that outlived its own market twice.',
@@ -306,6 +345,15 @@ export const NFT_CASES = [
     marketplace: 'https://opensea.io/collection/azuki',
     logo: '/assets/img/nft/azuki.webp',
     logoFallback: '/assets/img/nft/azuki.webp',
+    previews: [
+      { src: 'https://i2c.seadn.io/collection/azuki/banner/b000858106506fccba695f90c3a7fc/2fb000858106506fccba695f90c3a7fc.jpeg?w=800', sourcePage: 'https://opensea.io/collection/azuki' },
+      { src: 'https://i2c.seadn.io/ethereum/0xed5af388653567af2f388e6224dc7c4b3241c544/7d5073e28f517eb739627921ac3924/bc7d5073e28f517eb739627921ac3924.png?w=800', sourcePage: 'https://opensea.io/collection/azuki' },
+      { src: 'https://i2c.seadn.io/ethereum/0xed5af388653567af2f388e6224dc7c4b3241c544/fab7fe58fa01c2b927d8117a4d8605/46fab7fe58fa01c2b927d8117a4d8605.png?w=800', sourcePage: 'https://opensea.io/collection/azuki' },
+      { src: 'https://i2c.seadn.io/ethereum/0xed5af388653567af2f388e6224dc7c4b3241c544/2cee394837c2c7653e655ea85bfd05/aa2cee394837c2c7653e655ea85bfd05.png?w=800', sourcePage: 'https://opensea.io/collection/azuki' },
+    ],
+    totalVolumeEth: 832157.9,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/azuki',
     peakFloor: { eth: 29, label: '≈29 ETH', at: '2022-05', note: 'public floor history; an earlier 25 ETH print is dated April 7, 2022' },
     thresholdBreak: { d: '2022-01-12', note: 'minted at exactly 1 ETH and the floor never traded below the mint — the break is the mint itself' },
     lore: 'Azuki’s lore starts with an auction that failed in the most bullish way possible. On 12 January 2022 Chiru Labs opened a Dutch auction designed to step down from 1 ETH toward 0.15 ETH; instead, 8,700 pieces cleared at the full opening price in minutes. The mechanism never found a lower price because there wasn’t one — demand had been misjudged by the sellers themselves. Secondary volume passed $300M within weeks and the floor ran into double digits, printing about 25 ETH on 7 April and peaking near 29 ETH in May.\n\nThen the cycle ended on top of it. Terra collapsed days after the peak, the floor bottomed at 5.8 ETH that August, and a founder-history disclosure the same spring had already shown how quickly the story could turn. What survived is the art direction: Azuki’s anime line became the reference other collections copied, and the collection closed 2022 near 13.5 ETH — the last great launch of the first NFT boom, frozen at the top of it.',
@@ -365,6 +413,15 @@ export const NFT_CASES = [
     marketplace: 'https://opensea.io/collection/proof-moonbirds',
     logo: '/assets/img/nft/moonbirds.webp',
     logoFallback: '/assets/img/nft/moonbirds.webp',
+    previews: [
+      { src: 'https://i2c.seadn.io/ethereum/02f4daa0c2a8426ab05f54e625779067/d3006fb5a1f09d1619a024762f5aee/f0d3006fb5a1f09d1619a024762f5aee.png?w=800', sourcePage: 'https://opensea.io/collection/moonbirds' },
+      { src: 'https://i2c.seadn.io/ethereum/0x23581767a106ae21c074b2276d25e5c3e136a68b/14dd6cdc4f80de25581f61494260b2/a414dd6cdc4f80de25581f61494260b2.png?w=800', sourcePage: 'https://opensea.io/collection/moonbirds' },
+      { src: 'https://i2c.seadn.io/ethereum/0x23581767a106ae21c074b2276d25e5c3e136a68b/dd90ed0ddc7754cdb614faed2ce879/fcdd90ed0ddc7754cdb614faed2ce879.png?w=800', sourcePage: 'https://opensea.io/collection/moonbirds' },
+      { src: 'https://i2c.seadn.io/ethereum/0x23581767a106ae21c074b2276d25e5c3e136a68b/909a5b0ed48ed70c0152065610cd47/da909a5b0ed48ed70c0152065610cd47.png?w=800', sourcePage: 'https://opensea.io/collection/moonbirds' },
+    ],
+    totalVolumeEth: 381521.6,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/moonbirds',
     peakFloor: { eth: 38.5, label: '38.5 ETH', at: '2022-04', note: 'reached within 48 hours of the mint' },
     thresholdBreak: { d: '2022-04-16', note: 'a 2.5 ETH allowlist mint — above the line from its first trade, and at 38.5 ETH within 48 hours' },
     lore: 'Moonbirds is the story of a door most people couldn’t walk through. The mint on 16 April 2022 was restricted to PROOF Collective members and their invitees at 2.5 ETH, which meant the entire public demand for the most anticipated drop of the season had to be met on the secondary market from the first block. It was: more than 66,000 ETH — about $191M — changed hands in under 48 hours, and the floor reached 38.5 ETH almost immediately. Nesting, which locked birds away for future benefits, drained the sell side further.\n\nThe lore has a second half that the launch concealed: there was no second act. No airdrop sequence followed at comparable scale, the broader market broke within weeks, and the launch premium drained away over the following months. Moonbirds remains the cleanest specimen in this set of launch mechanics as destiny — a closed list, a high price, and peak-cycle liquidity can manufacture a 15x in two days, and none of it obliges the market to stay.',
@@ -421,6 +478,15 @@ export const NFT_CASES = [
     marketplace: 'https://opensea.io/collection/fidenza-by-tyler-hobbs',
     logo: '/assets/img/nft/fidenza.png',
     logoFallback: '/assets/img/nft/fidenza.png',
+    previews: [
+      { src: 'https://i2c.seadn.io/collection/fidenza-by-tyler-hobbs/banner/2c459a8ae055f06e76a22d8b1c468c/ef2c459a8ae055f06e76a22d8b1c468c.jpeg?w=800', sourcePage: 'https://opensea.io/collection/fidenza-by-tyler-hobbs' },
+      { src: 'https://i2c.seadn.io/ethereum/0xa7d8d9ef8d8ce8992df33d8b8cf4aebabd5bd270/e19a9b3e9a67e49c44b31ba1b7e516/5fe19a9b3e9a67e49c44b31ba1b7e516.png?w=800', sourcePage: 'https://opensea.io/collection/fidenza-by-tyler-hobbs' },
+      { src: 'https://i2c.seadn.io/ethereum/0xa7d8d9ef8d8ce8992df33d8b8cf4aebabd5bd270/5ecfdd4d3fdd71aeca9dc38c160273/b05ecfdd4d3fdd71aeca9dc38c160273.png?w=800', sourcePage: 'https://opensea.io/collection/fidenza-by-tyler-hobbs' },
+      { src: 'https://i2c.seadn.io/ethereum/0xa7d8d9ef8d8ce8992df33d8b8cf4aebabd5bd270/7c86eefb7cd280afb95fc04fd38c33/597c86eefb7cd280afb95fc04fd38c33.png?w=800', sourcePage: 'https://opensea.io/collection/fidenza-by-tyler-hobbs' },
+    ],
+    totalVolumeEth: 69729.5,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/fidenza-by-tyler-hobbs',
     peakFloor: { eth: 92.5, label: '≈92.5 ETH', at: '2021', note: 'CoinGecko all-time-high floor; NFT Price Floor showed the floor near 90 ETH on 30 Nov 2021 (Bitwise fund memorandum)' },
     thresholdBreak: { d: '2021-07', note: 'secondary sales were already multiples of 1 ETH by mid-July 2021 — Fidenza #284 resold at 7.5 ETH on 13 July (Decrypt); the first floor print above 1 ETH is not separately published' },
     lore: 'Fidenza began as an algorithm looking for a wall. Tyler Hobbs wrote a flow-field program that bends ribbons of colour around invisible currents, and in June 2021 Art Blocks released 999 outputs at 0.17 ETH — about $400. One of them, #313, changed hands the day it was minted for 0.58 ETH. Two months later it sold for 1,000 ETH. On 23 August 2021, 45 Fidenzas traded at an average of 210 ETH each, and by the end of November the floor itself sat near 90 ETH, on its way to a CoinGecko-recorded high around 92.5 ETH.\n\nThe lore is authorship. Every other collection in this set is a membership or a brand; Fidenza is a named artist’s canonical series, supply 999, bought by collectors who hold rather than flip. That is why its floor has moved in steps around individual sales — Christie’s and Sotheby’s lots among them — instead of breathing with the market, and why a 2021 mint at $400 still trades in the tens of ETH while PFP floors from the same season sit in single digits.',
@@ -482,6 +548,15 @@ export const NFT_CASES = [
     marketplace: 'https://opensea.io/collection/doodles-official',
     logo: '/assets/img/nft/doodles.jpg',
     logoFallback: '/assets/img/nft/doodles.jpg',
+    previews: [
+      { src: 'https://i2c.seadn.io/collection/doodles-official/banner/655fc54f4f95819d23d65dbb346edb/99655fc54f4f95819d23d65dbb346edb.jpeg?w=800', sourcePage: 'https://opensea.io/collection/doodles-official' },
+      { src: 'https://i2c.seadn.io/ethereum/0x8a90cab2b38dba80c64b7734e58ee1db38b8992e/ff1f044f24ddaa1eda3f38b602ff61/b4ff1f044f24ddaa1eda3f38b602ff61.png?w=800', sourcePage: 'https://opensea.io/collection/doodles-official' },
+      { src: 'https://i2c.seadn.io/ethereum/0x8a90cab2b38dba80c64b7734e58ee1db38b8992e/890ab468e493506ba6b152ae9dc5794c.png?w=800', sourcePage: 'https://opensea.io/collection/doodles-official' },
+      { src: 'https://i2c.seadn.io/ethereum/0x8a90cab2b38dba80c64b7734e58ee1db38b8992e/5c5a6f8ad3a4dc723f7a87cd1e6121cd.png?w=800', sourcePage: 'https://opensea.io/collection/doodles-official' },
+    ],
+    totalVolumeEth: 354635.7,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/doodles-official',
     peakFloor: { eth: 21, label: '≈21 ETH', at: '2022-05', note: 'floor peaked above 21 ETH — an entry price of about $68,000 — in spring 2022' },
     thresholdBreak: { d: '2021-10', note: 'the floor surpassed 1.5 ETH within the first 10 days of trading (DappRadar, 3 Nov 2021), then consolidated near 0.9 ETH before the winter run' },
     lore: 'Doodles arrived late to the 2021 PFP season with the one advantage the season’s other collections couldn’t copy: the drawings were unmistakably professional. Burnt Toast — illustrator Scott Martin — and two Dapper Labs veterans minted 10,000 pastel characters on 17 October 2021 at 0.123 ETH, and the floor surpassed 1.5 ETH within ten days before settling near 0.9 ETH. The real run came with the winter market: the floor stood at 10.5 ETH by mid-January 2022, Doodle #6914 sold for 296 ETH, and by May the floor peaked above 21 ETH — an entry price near $68,000.\n\nThe second half of the lore is a pivot. In June 2022 the project raised capital, installed Pharrell Williams as chief brand officer, and steered toward entertainment and a second collection off Ethereum; by March 2023 its leadership was saying it was “no longer an NFT project.” The floor never returned to its 2022 range. Doodles remains the set’s clearest case that craft can carry a collection to the top of a cycle — and that the top of the cycle is exactly when the story gets rewritten.',
@@ -541,6 +616,15 @@ export const NFT_CASES = [
     marketplace: 'https://opensea.io/collection/clonex',
     logo: '/assets/img/nft/clonex.png',
     logoFallback: '/assets/img/nft/clonex.png',
+    previews: [
+      { src: 'https://i2c.seadn.io/ethereum/75db99053ab444cfa0d8fb55d1f60547/d546f6ace12273a83affe00f47a9f3/21d546f6ace12273a83affe00f47a9f3.png?w=800', sourcePage: 'https://opensea.io/collection/clonex' },
+      { src: 'https://i2c.seadn.io/ethereum/0x49cf6f5d44e70224e2e23fdcdd2c053f30ada28b/6eceaf6411f13d5a556b61f5e67ff6/0e6eceaf6411f13d5a556b61f5e67ff6.png?w=800', sourcePage: 'https://opensea.io/collection/clonex' },
+      { src: 'https://i2c.seadn.io/ethereum/0x49cf6f5d44e70224e2e23fdcdd2c053f30ada28b/16092f27e366d2a5780c99edb83fbe/4e16092f27e366d2a5780c99edb83fbe.png?w=800', sourcePage: 'https://opensea.io/collection/clonex' },
+      { src: 'https://i2c.seadn.io/ethereum/0x49cf6f5d44e70224e2e23fdcdd2c053f30ada28b/a0243a570af0578a8d01448d7c9036/4ca0243a570af0578a8d01448d7c9036.png?w=800', sourcePage: 'https://opensea.io/collection/clonex' },
+    ],
+    totalVolumeEth: 422508.3,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/clonex',
     peakFloor: { eth: 19, label: '≈19 ETH', at: '2022-05', note: 'about $63,000 — the all-time-high floor recorded by NFT Price Floor; January 2022 prints cluster near 15.5 ETH' },
     thresholdBreak: { d: '2021-11', note: 'entered at a 3 ETH mint — above the line from its first sale' },
     lore: 'CLONE X was two audiences colliding. RTFKT had spent two years selling digital sneakers to streetwear culture; Takashi Murakami was one of the most recognisable living artists on earth. Their 20,000 avatars launched in late November 2021 at a 3 ETH entry — expensive for the season — and sold out anyway, above the 1 ETH line from the first trade. On 13 December 2021 Nike acquired RTFKT outright, and the collection acquired something no crypto-native project had: a public company standing behind it. The floor ran to roughly 19 ETH, about $63,000, by May 2022, and creator royalties reached the tens of millions.\n\nThe lore’s turn is that corporate backing is also corporate exposure. In December 2024 Nike wound RTFKT down, and the floor that had once printed $63,000 fell under $1,000 — average sale prices dropped more than 44% on the announcement alone. CLONE X remains the only collection in this set whose rise and fall were both authored by the same acquirer.',
@@ -600,6 +684,15 @@ export const NFT_CASES = [
     marketplace: 'https://opensea.io/collection/milady',
     logo: '/assets/img/nft/milady-maker.webp',
     logoFallback: '/assets/img/nft/milady-maker.webp',
+    previews: [
+      { src: 'https://i2c.seadn.io/collection/milady/banner/f84f198f2e438965673947ebd9a784/70f84f198f2e438965673947ebd9a784.png?w=800', sourcePage: 'https://opensea.io/collection/milady' },
+      { src: 'https://i2c.seadn.io/ethereum/0x5af0d9827e0c53e4799bb226655a1de152a425a5/ce55476474012e194f10a148da3509/d3ce55476474012e194f10a148da3509.png?w=800', sourcePage: 'https://opensea.io/collection/milady' },
+      { src: 'https://i2c.seadn.io/ethereum/0x5af0d9827e0c53e4799bb226655a1de152a425a5/fa500e7a4e2da6dcb1fab77ce369cb/d0fa500e7a4e2da6dcb1fab77ce369cb.png?w=800', sourcePage: 'https://opensea.io/collection/milady' },
+      { src: 'https://i2c.seadn.io/ethereum/0x5af0d9827e0c53e4799bb226655a1de152a425a5/de742300d30c51a9d77f09938c3960/51de742300d30c51a9d77f09938c3960.png?w=800', sourcePage: 'https://opensea.io/collection/milady' },
+    ],
+    totalVolumeEth: 180234.4,
+    totalVolumeAsOf: '2026-11-30',
+    totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/milady',
     peakFloor: { eth: 7.35, label: '7.35 ETH', at: '2024-12-01', note: 'record floor in November 2026 market retrospectives; the May 2023 Musk spike printed ≈7.3 ETH intraday before it' },
     thresholdBreak: { d: '2023-05', note: 'recorded at the first fully documented level above the line: the floor stood at 3.75 ETH immediately before Elon Musk’s 10 May 2023 post. 2022 coverage records single sales near $6,000 and a >50% drawdown that May, but no public source dates the first sustained 1 ETH floor print' },
     lore: 'Milady Maker minted slowly on purpose, or at least behaved that way: a tiered mint from 25 August 2021 that took eight months to sell out, building a dense, weird subculture — the Remilia Collective’s neochibi portraits, scored for aesthetic coherence (“drip”) rather than trait rarity — before it built a price. The floor was 0.2 ETH at the end of 2021. In May 2022 a cancellation campaign against founder Charlotte Fang knocked more than half off the floor; the community’s response — debunking, commemorating a “cancelversary” — became part of the mythology, and the market value recovered past its pre-controversy level.\n\nThen the lore became measurable in single posts. On 10 May 2023 Elon Musk tweeted a Milady meme and the floor jumped from 3.75 ETH to above 7 ETH within hours. In January 2025 Vitalik Buterin bought Milady #9286 for 5.82 ETH and wore it as his profile picture; on New Year’s Day 2026 he did it again and the floor jumped from 0.68 to about 1.07 ETH overnight. The record floor, 7.35 ETH, was set quietly in between, on 1 December 2024. By November 2026 the floor sat near 0.69 ETH — a collection whose price is a seismograph for attention, still swinging on single accounts.',
@@ -731,7 +824,12 @@ export const NFT_UPDATES = [
 export function nftMetrics(item, live = null) {
   const currentFloorEth = Number.isFinite(live?.floorNative) ? live.floorNative : null;
   const documentedPeakFloorEth = Number.isFinite(item.peakFloor?.eth) ? item.peakFloor.eth : null;
-  const lifetimeVolumeEth = Number.isFinite(live?.lifetimeVolumeEth) ? live.lifetimeVolumeEth : null;
+  /* The live provider wins when it answers; otherwise the OpenSea stats
+     snapshot baked into the entry (totalVolumeEth, as of totalVolumeAsOf)
+     is the lifetime volume of record. */
+  const lifetimeVolumeEth = Number.isFinite(live?.lifetimeVolumeEth)
+    ? live.lifetimeVolumeEth
+    : Number.isFinite(item.totalVolumeEth) ? item.totalVolumeEth : null;
   const volume24hEth = Number.isFinite(live?.volume24hEth)
     ? live.volume24hEth
     : Number.isFinite(live?.volume24hNative) ? live.volume24hNative : null;
@@ -752,7 +850,7 @@ export function nftMetrics(item, live = null) {
     documentedPeakFloorEth,
     lifetimeVolumeEth,
     volume24hEth,
-    volumeSource: live?.volumeSource || null,
+    volumeSource: live?.volumeSource || item.totalVolumeSource || null,
     volumeCurrency: live?.volumeCurrency || null,
     peakMeets,
     volumeMeets,
@@ -771,7 +869,7 @@ export function qualificationLabel(metrics) {
       : `Below the ${HISTORICAL_RULE.lifetimeVolumeEth} ETH lifetime-volume condition`;
   }
   if (metrics.peakMeets === true) {
-    return 'Peak floor confirmed · lifetime volume pending an OpenSea source';
+    return 'Peak floor confirmed · lifetime volume not published by OpenSea';
   }
   return 'Peak floor not sourced to a single figure · qualification pending';
 }
