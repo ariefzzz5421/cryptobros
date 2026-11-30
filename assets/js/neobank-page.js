@@ -15,7 +15,7 @@ import { chainIcon } from './chain-icons.js';
 import { chainLabel } from './chain-brands.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { data: null, cardRanking: 'oct' };
+const state = { data: null, monthly: null, cardRanking: 'oct' };
 
 function setStatus(text, kind = 'busy') {
   $('statusText').textContent = text;
@@ -99,7 +99,7 @@ function renderKpis() {
 /* --- trend chart ---------------------------------------------------------- */
 
 function renderTrend() {
-  renderPaymentsChart($('paymentsTrend'), state.data.monthly, state.data.totals);
+  renderPaymentsChart($('paymentsTrend'), state.monthly);
 }
 
 /* --- card program ranking -------------------------------------------------- */
@@ -333,6 +333,12 @@ async function init() {
     const data = await response.json();
     if (!Array.isArray(data?.cardPrograms) || !data?.totals) throw new Error('Payments payload malformed');
     state.data = data;
+    /* The monthly snapshot lives in its own file so the guarded October
+       dataset in neobanks.json stays untouched; its fetch is non-fatal —
+       a failure only empties the trend panel, never the page. */
+    state.monthly = await fetch('/assets/data/payments-monthly.json', { headers: { accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null);
     renderKpis();
     renderTrend();
     renderCardControls();

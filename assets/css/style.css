@@ -5392,6 +5392,56 @@ a.rank-card-title::after {
 .history-marker.is-published { fill: var(--seq-hi); stroke: var(--plane); }
 .history-marker.is-derived { fill: var(--plane); stroke: var(--seq-hi); stroke-dasharray: 3 2; }
 
+/* --- payments trend: monthly stacked bars, month select, legend, readout --- */
+.month-select {
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--plane);
+  cursor: pointer;
+}
+.month-select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.chart-shadcn .pay-bar-outline {
+  fill: none;
+  stroke: var(--axis);
+  stroke-width: 1;
+  pointer-events: none;
+}
+.chart-shadcn .pay-bar-outline.is-selected { stroke: var(--ink); stroke-width: 1.5; }
+.pay-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--border-2);
+  background: var(--surface);
+}
+.pay-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 4px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.pay-legend-dot { flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.chart-hover-card .chart-tip-total {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.chart-selection .sel-mom { font-variant-numeric: tabular-nums; }
+.chart-selection .sel-mom.up { color: var(--up); }
+.chart-selection .sel-mom.down { color: var(--down); }
+.chart-selection .sel-note { color: var(--muted); }
+
 /* --- halving chart: projected + now markers, era guides --- */
 .history-marker.is-next { fill: var(--plane); stroke: var(--warn); }
 .history-marker.is-now { fill: var(--warn); stroke: var(--plane); }

@@ -15,7 +15,15 @@
 /* Canonical display name -> official mark. Local brand assets win; chains
    without a local asset use the official chain icon DeFiLlama serves from
    its icons CDN (icons.llamao.fi/icons/chains/rsz_<slug>), each one
-   HEAD-verified as a live image on 2026-11-30. */
+   HEAD-verified as a live image on 2026-11-30.
+   Six chains the payments table names needed better sources on 2026-11-30:
+   the llamao Optimism file serves the wrong artwork entirely (a red
+   sparkle, not the OP mark) and its Stellar/Gnosis files are 28px
+   thumbnails, so Optimism, Stellar, Polygon and Gnosis use the chains'
+   official marks from the TrustWallet asset registry (served via the
+   jsDelivr GitHub CDN, byte-identical to the registry files), while Arc
+   and Plasma keep their llamao files, whose artwork was visually verified
+   as the real marks. */
 const LLAMA_CHAIN = 'https://icons.llamao.fi/icons/chains/';
 const CHAINS = {
   Ethereum: { logo: '/assets/img/chains/ethereum.png' },
@@ -31,12 +39,12 @@ const CHAINS = {
   Dogecoin: { logo: '/assets/img/coins/doge.png' },
   Starknet: { logo: `${LLAMA_CHAIN}rsz_starknet.png` },
   Celestia: { logo: `${LLAMA_CHAIN}rsz_celestia.png` },
-  Polygon: { logo: `${LLAMA_CHAIN}rsz_polygon.jpg` },
+  Polygon: { logo: 'https://cdn.jsdelivr.net/gh/trustwallet/assets@master/blockchains/polygon/info/logo.png' },
   Avalanche: { logo: `${LLAMA_CHAIN}rsz_avalanche.jpg` },
   Tron: { logo: `${LLAMA_CHAIN}rsz_tron.jpg` },
-  Optimism: { logo: `${LLAMA_CHAIN}rsz_optimism.jpg` },
-  Stellar: { logo: `${LLAMA_CHAIN}rsz_stellar.jpg` },
-  Gnosis: { logo: `${LLAMA_CHAIN}rsz_gnosis.jpg` },
+  Optimism: { logo: 'https://cdn.jsdelivr.net/gh/trustwallet/assets@master/blockchains/optimism/info/logo.png' },
+  Stellar: { logo: 'https://cdn.jsdelivr.net/gh/trustwallet/assets@master/blockchains/stellar/info/logo.png' },
+  Gnosis: { logo: 'https://cdn.jsdelivr.net/gh/trustwallet/assets@master/blockchains/xdai/info/logo.png' },
   Arc: { logo: `${LLAMA_CHAIN}rsz_arc.jpg` },
   Plasma: { logo: `${LLAMA_CHAIN}rsz_plasma.jpg` },
   Aster: { logo: `${LLAMA_CHAIN}rsz_aster.jpg` },

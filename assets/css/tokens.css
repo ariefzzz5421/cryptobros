@@ -16,6 +16,23 @@
   --chart-3: oklch(50% 0.15 258);
   --chart-4: oklch(78% 0.09 195);
   --chart-5: oklch(58% 0.06 255);
+  /* Payments stacked-bar segment palette: one flat colour per program /
+     provider, stable across months (brand colours, lifted where a brand
+     colour would vanish on the dark plane). */
+  --seg-redotpay: #f4653a;
+  --seg-etherfi: #a366ff;
+  --seg-kast: #3d7ab8;
+  --seg-plasma: #34c47c;
+  --seg-wirex: #d4d7dc;
+  --seg-karta: #f6ad2d;
+  --seg-kolo: #818cf8;
+  --seg-bridge: #4d84f5;
+  --seg-tazapay: #22a7c9;
+  --seg-due: #10b981;
+  --seg-monerium: #d98a2b;
+  --seg-moonpay: #9a6bff;
+  --seg-p2p: #ec5b9d;
+  --seg-other: #767e87;
   --color-focus: oklch(78% 0.15 252);
   --font-display: "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
@@ -53,6 +70,20 @@
   --chart-3: oklch(42% 0.15 258);
   --chart-4: oklch(60% 0.1 195);
   --chart-5: oklch(48% 0.06 255);
+  --seg-redotpay: #ee4a1d;
+  --seg-etherfi: #8a38f5;
+  --seg-kast: #1f4e79;
+  --seg-plasma: #22b573;
+  --seg-wirex: #191b1e;
+  --seg-karta: #f59e0b;
+  --seg-kolo: #6366f1;
+  --seg-bridge: #1d4ed8;
+  --seg-tazapay: #0e7490;
+  --seg-due: #059669;
+  --seg-monerium: #b45309;
+  --seg-moonpay: #7c3aed;
+  --seg-p2p: #db2777;
+  --seg-other: #9aa3ab;
   --color-paper: oklch(92.5% 0.012 255);
   --color-paper-2: oklch(98% 0.004 255);
   --color-paper-3: oklch(95% 0.008 255);
