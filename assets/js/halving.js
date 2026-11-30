@@ -8,6 +8,7 @@
  * labelled "estimate" everywhere it appears. */
 
 import { PALETTE } from './utils.js';
+import { t } from './i18n.js';
 
 const ESTIMATE = {
   asOfMs: Date.parse('2026-11-29T00:00:00.000Z'),
@@ -215,6 +216,20 @@ function initSupplyChart() {
     view: null,
   };
 
+  /* Legend: the Now marker and the 21M cap line are explained here, in
+     normal document flow, instead of as text inside the plot — the old
+     in-plot labels were what collided in the top-left corner on phones. */
+  const legendItem = (swatchClass, label) => el('span', { class: 'halving-legend-item' },
+    el('span', { class: `halving-legend-swatch ${swatchClass}`, 'aria-hidden': 'true' }),
+    el('span', {}, label),
+  );
+  const legend = el('div', { class: 'halving-legend' },
+    legendItem('is-issued', t('halving.legendIssued')),
+    legendItem('is-projection', t('halving.legendProjection')),
+    legendItem('is-now', t('halving.legendNow')),
+    legendItem('is-cap', t('halving.legendCap')),
+  );
+
   const readout = el('div', { class: 'halving-readout', 'aria-live': 'polite' });
   const svg = svgEl('svg', {
     class: 'history-chart halving-chart',
@@ -223,7 +238,43 @@ function initSupplyChart() {
     'aria-label': 'Cumulative bitcoin issued, 2009 to 2140. Use the left and right arrow keys to step between halvings.',
   });
   const tooltip = el('div', { class: 'chart-hover-card', hidden: true });
-  host.append(el('div', { class: 'history-chart-wrap chart-shadcn' }, svg, tooltip), readout);
+
+  /* Halving-period timeline: one segment per era for the first six eras,
+     widths proportional to the era's length in years, then a compressed
+     tail segment for the long run to 2140 (symbolic, not to scale).
+     Segment i covers the era that ENDS at halving #(i+1), so tapping it
+     selects that halving in the chart and the readout. */
+  const eras = el('div', { class: 'halving-eras', role: 'group', 'aria-label': t('halving.erasLabel') });
+  const eraButtons = [];
+  for (let era = 0; era < 6; era++) {
+    const startMs = dateForBlock(era * ERA_BLOCKS);
+    const endMs = dateForBlock((era + 1) * ERA_BLOCKS);
+    const years = (endMs - startMs) / (365.25 * 86_400_000);
+    const yearsLabel = `${new Date(startMs).getUTCFullYear()}–${String(new Date(endMs).getUTCFullYear()).slice(2)}`;
+    const button = el('button', {
+      class: 'halving-era', type: 'button', 'aria-pressed': 'false',
+      'aria-label': `${yearsLabel} · ${fmtReward(subsidyAtEra(era))} BTC`,
+    },
+      el('span', { class: 'he-years' }, yearsLabel),
+      el('span', { class: 'he-reward' }, `${fmtReward(subsidyAtEra(era))} BTC`),
+    );
+    button.style.flexGrow = years.toFixed(2);
+    button.addEventListener('click', () => select(era));
+    eraButtons.push(button);
+    eras.append(button);
+  }
+  const erasTail = el('div', { class: 'halving-era is-tail', 'aria-hidden': 'true' },
+    el('span', { class: 'he-years' }, '… → 2140'),
+  );
+  erasTail.style.flexGrow = '2.4';
+  eras.append(erasTail);
+
+  host.append(
+    legend,
+    el('div', { class: 'history-chart-wrap chart-shadcn' }, svg, tooltip),
+    eras,
+    readout,
+  );
 
   const xFor = (ms, view) => view.left + ((ms - WINDOW_START_MS) / (WINDOW_END_MS - WINDOW_START_MS)) * view.plotW;
   const yFor = (btc, view) => view.top + view.plotH - (btc / (CAP_BTC * 1.05)) * view.plotH;
@@ -254,15 +305,48 @@ function initSupplyChart() {
     );
   }
 
+  function syncEras() {
+    eraButtons.forEach((button, era) => {
+      const active = state.selected === era;
+      button.classList.toggle('is-selected', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    erasTail.classList.toggle('is-selected', state.selected > 5);
+  }
+
+  /* The selected halving's callout: the ONLY text label inside the plot.
+     It is clamped to the plot's inner box (4px inset on every side),
+     while the axis labels all live outside the plot — the y labels end
+     8px left of the plot edge, the year labels sit below it — so the
+     callout cannot overlap any of them, at any width. */
+  function renderCallout(point, view) {
+    const { halving } = point;
+    const line1 = halving.yearLabel;
+    const line2 = halving.price ? halving.price.short : `${fmtReward(halving.rewardAfter)} BTC`;
+    const boxW = Math.ceil(Math.max(line1.length * 6.9, line2.length * 6.1)) + 20;
+    const boxH = 36;
+    let x = point.x - boxW / 2;
+    x = Math.max(view.left + 4, Math.min(view.left + view.plotW - boxW - 4, x));
+    let y = point.y - 12 - boxH;
+    if (y < view.top + 4) y = point.y + 12;
+    if (y + boxH > view.top + view.plotH - 4) y = view.top + view.plotH - boxH - 4;
+    const cx = x + boxW / 2;
+    svg.append(
+      svgEl('rect', { class: 'halving-callout-box', x, y, width: boxW, height: boxH, rx: 6 }),
+      svgEl('text', { class: 'halving-callout-year', x: cx, y: y + 15, 'text-anchor': 'middle' }, line1),
+      svgEl('text', { class: 'halving-callout-sub', x: cx, y: y + 29, 'text-anchor': 'middle' }, line2),
+    );
+  }
+
   function render() {
     const width = Math.max(300, host.clientWidth || 720);
-    const height = width < 560 ? 300 : 360;
+    const height = width < 560 ? 340 : 400;
     state.width = width;
     state.height = height;
     const view = {
-      left: width < 560 ? 42 : 50,
-      right: 14,
-      top: 30,
+      left: width < 560 ? 46 : 54,
+      right: 16,
+      top: 14,
       bottom: 30,
     };
     view.plotW = width - view.left - view.right;
@@ -276,9 +360,18 @@ function initSupplyChart() {
     const nowX = xFor(nowMs, view);
     const nowY = yFor(supplyAtBlock(nowState.height), view);
 
-    /* The current era, banded behind everything else. */
+    /* Alternating era bands across the whole schedule, with the current
+       era's band accented over the top of its stripe. */
+    for (let era = 0; era < SUBSIDISED_ERAS; era++) {
+      const x1 = xFor(dateForBlock(era * ERA_BLOCKS), view);
+      const x2 = xFor(dateForBlock((era + 1) * ERA_BLOCKS), view);
+      svg.append(svgEl('rect', {
+        class: `halving-era-band ${era % 2 ? 'is-b' : 'is-a'}`,
+        x: x1, y: view.top, width: Math.max(0, x2 - x1), height: view.plotH,
+      }));
+    }
     svg.append(svgEl('rect', {
-      class: 'halving-era-band',
+      class: 'halving-era-band is-current',
       x: xFor(ERA_START_MS[4], view),
       y: view.top,
       width: Math.max(0, xFor(HALVINGS[4].dateMs, view) - xFor(ERA_START_MS[4], view)),
@@ -293,18 +386,15 @@ function initSupplyChart() {
         svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, tick === 0 ? '0' : `${tick / 1_000_000}M`),
       );
     }
-    /* The 21M cap: dashed, labelled in the empty top-left of the plot. */
+    /* The 21M cap: dashed line only; the legend above the chart names it. */
     const capY = yFor(CAP_BTC, view);
     svg.append(
       svgEl('line', { class: 'halving-cap-line', x1: view.left, x2: width - view.right, y1: capY, y2: capY }),
-      svgEl('text', { class: 'chart-axis-label', x: view.left + 2, y: capY - 6 }, '21M cap'),
     );
 
-    /* X grid: decade ticks on wide plots, 20-year ticks on narrow ones.
-       131 years across a 360px phone leaves ≈2.3px per year, so a decade
-       step would put labels ~23px apart and collide; the 20-year step
-       keeps ~46px between label centres. The 2140 end tick is added only
-       when it clears the previous label. */
+    /* X grid: decade ticks on wide plots, 20-year ticks on narrow ones,
+       so year labels keep ≥46px between centres at 360px. The 2140 end
+       tick is added only when it clears the previous label. */
     const yearsSpan = (WINDOW_END_MS - WINDOW_START_MS) / (365.25 * 86_400_000);
     const tickStep = view.plotW / yearsSpan >= 3.4 ? 10 : 20;
     const tickYears = [];
@@ -318,28 +408,23 @@ function initSupplyChart() {
       );
     }
 
-    /* The curve in two pieces at the Now dot: issued supply solid, the
-       rest of the schedule a dashed projection. */
+    /* Soft area fill under the whole schedule, then the curve in two
+       pieces at the Now dot: issued supply solid, the rest dashed. */
+    const area = `${supplyPath(view, 0, FINAL_BLOCK)}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
     svg.append(
+      svgEl('path', { class: 'halving-area', d: area }),
       svgEl('path', { class: 'history-line', d: supplyPath(view, 0, nowState.height) }),
       svgEl('path', { class: 'history-line is-projection', d: supplyPath(view, nowState.height, FINAL_BLOCK) }),
     );
 
-    /* Now stage: a vertical line at today's date, its label above the
-       plot, and the dot where the curve currently stands. */
+    /* Now stage: line + dot, unlabelled in the plot (legend covers it). */
     svg.append(
       svgEl('line', { class: 'halving-now-line', x1: nowX, x2: nowX, y1: view.top, y2: view.top + view.plotH }),
-      svgEl('text', { class: 'halving-now-label', x: nowX, y: view.top - 10, 'text-anchor': 'middle' }, 'Now'),
       svgEl('circle', { class: 'history-marker is-now', cx: nowX, cy: nowY, r: 3.5 }),
     );
 
-    /* Halving points: #1–#6 (and whichever halving is selected) carry
-       labels; every later halving is a small tick on the curve. Labels
-       are placed as boxes — year line, plus the price line for #1–#4 —
-       trying above, below, then pushed further out on either side, so
-       the six labels crowded into 2009–2032 never overlap even at
-       360px: their markers sit at very different heights on the steep
-       part of the curve, and the box test is two-dimensional. */
+    /* Halving points: dots for #1–#6, small ticks beyond, the selected
+       one enlarged — and only the selected one carries a callout. */
     const points = HALVINGS.map((halving) => ({
       halving,
       x: xFor(halving.dateMs, view),
@@ -362,60 +447,7 @@ function initSupplyChart() {
         cx: point.x, cy: point.y, r: isSelected ? 6 : 4.5,
       }));
     }
-
-    const placedBoxes = [];
-    const labeled = points.filter((point) => point.halving.n <= 6 || point === selectedPoint);
-    labeled.forEach((point, index) => {
-      const { halving } = point;
-      const hasPrice = Boolean(halving.price);
-      const boxW = Math.max(
-        halving.yearLabel.length * 6.4,
-        hasPrice ? halving.price.short.length * 6.4 : 0,
-      ) + 10;
-      const boxH = hasPrice ? 27 : 14;
-      const clampCx = (value) => Math.max(
-        view.left + boxW / 2,
-        Math.min(width - view.right - boxW / 2, value),
-      );
-      const collides = (box) => box.y < 0 || placedBoxes.some((other) => (
-        box.x < other.x + other.w + 2 && box.x + box.w > other.x - 2
-        && box.y < other.y + other.h + 2 && box.y + box.h > other.y - 2
-      ));
-      /* Candidate spots, most natural first: preferred side hugging the
-         marker, the other side, then the same spots slid sideways along
-         the curve, then pushed further out. At 360px the six markers
-         crowd into ~45px of x, so the sideways slides are what separate
-         the #4/#5 labels from their neighbours. */
-      const sides = index % 2 === 0 ? [-1, 1] : [1, -1];
-      const shifts = [0, boxW * 0.6, -boxW * 0.6];
-      const candidates = [];
-      for (const gap of [10, 26]) {
-        for (const side of sides) {
-          for (const shift of shifts) {
-            const cx = clampCx(point.x + shift);
-            candidates.push({
-              cx,
-              x: cx - boxW / 2,
-              y: side < 0 ? point.y - gap - boxH : point.y + gap,
-              w: boxW,
-              h: boxH,
-            });
-          }
-        }
-      }
-      const box = candidates.find((candidate) => !collides(candidate)) || candidates[0];
-      const cx = box.cx;
-      placedBoxes.push(box);
-      const yearAttrs = {
-        class: 'history-marker-label', x: cx, 'text-anchor': 'middle',
-      };
-      svg.append(svgEl('text', { ...yearAttrs, y: box.y + 11 }, halving.yearLabel));
-      if (hasPrice) {
-        svg.append(svgEl('text', {
-          class: 'halving-price-label', x: cx, y: box.y + 24, 'text-anchor': 'middle',
-        }, halving.price.short));
-      }
-    });
+    if (selectedPoint) renderCallout(selectedPoint, view);
 
     /* Hover guide for the halving nearest the pointer. */
     if (state.hover) {
@@ -430,6 +462,7 @@ function initSupplyChart() {
       class: 'history-overlay', x: view.left, y: view.top, width: view.plotW, height: view.plotH, fill: 'transparent',
     }));
     renderReadout();
+    syncEras();
   }
 
   const nearestHalving = (clientX) => {
@@ -503,3 +536,55 @@ function initSupplyChart() {
 }
 
 initSupplyChart();
+
+/* --- countdown strip ------------------------------------------------------
+ *
+ * The live countdown inside the Supply Schedule panel: four tabular units
+ * ticking once a second toward the next halving. Its target is the chart's
+ * own dateForBlock(targetBlock) on the shared ESTIMATE basis — one source
+ * of truth, so the strip, the chart's #5 marker and the readout always
+ * name the same estimated date. */
+
+function initStripCountdown() {
+  const daysEl = document.getElementById('hcDays');
+  if (!daysEl) return;
+  const units = [
+    ['hcDays', 'hcDaysLabel', 'halving.days'],
+    ['hcHours', 'hcHoursLabel', 'halving.hours'],
+    ['hcMinutes', 'hcMinutesLabel', 'halving.minutes'],
+    ['hcSeconds', 'hcSecondsLabel', 'halving.seconds'],
+  ].map(([valueId, labelId, key]) => ({
+    value: document.getElementById(valueId),
+    label: document.getElementById(labelId),
+    key,
+  }));
+  for (const unit of units) {
+    if (unit.label) unit.label.textContent = t(unit.key);
+  }
+
+  const targetMs = dateForBlock(ESTIMATE.targetBlock);
+  const meta = document.getElementById('hcMeta');
+  if (meta) {
+    meta.textContent = t('halving.countdownMeta')
+      .replace('{block}', ESTIMATE.targetBlock.toLocaleString('en-US'))
+      .replace('{date}', `≈ ${fmtDateLong(targetMs)}`);
+  }
+
+  const tick = () => {
+    const totalSeconds = Math.max(0, Math.floor((targetMs - Date.now()) / 1000));
+    const values = [
+      Math.floor(totalSeconds / 86_400),
+      Math.floor((totalSeconds % 86_400) / 3600),
+      Math.floor((totalSeconds % 3600) / 60),
+      totalSeconds % 60,
+    ];
+    units.forEach((unit, index) => {
+      if (unit.value) unit.value.textContent = index === 0 ? String(values[0]) : pad2(values[index]);
+    });
+  };
+  tick();
+  const timer = setInterval(tick, 1000);
+  window.addEventListener('pagehide', () => clearInterval(timer), { once: true });
+}
+
+initStripCountdown();

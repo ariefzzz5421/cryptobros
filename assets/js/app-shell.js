@@ -1,11 +1,12 @@
 /* Shared route shell.
-   Navigation lives in a drawer opened by the three-line button that sits in the
-   header beside the theme toggle. Every page keeps an empty
-   <nav class="primary-nav">; the shell fills it from routes.js so a new route
-   appears site-wide at once. */
+   Navigation lives in a drawer opened by the three-line button that sits in
+   the header. Every page keeps an empty <nav class="primary-nav">; the shell
+   fills it from routes.js so a new route appears site-wide at once. The
+   drawer's last section is Settings: the theme toggle and the language
+   rows, which used to sit in the header, live here now. */
 
 import { ROUTE_COLUMNS, activeRoute } from './routes.js';
-import { t } from './i18n.js';
+import { t, mountLanguageSettings } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -104,6 +105,62 @@ function buildColumns(nav, current) {
   nav.replaceChildren(columns);
 }
 
+/* The sun/moon glyph the theme toggle carries — the same artwork theme.js
+   paints into the static pages' toggles; the sidebar toggle is built after
+   theme.js has run its pass, so it brings its own copy. */
+const THEME_GLYPH = `<svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true">
+  <circle class="theme-glyph-sun" cx="12" cy="12" r="4"></circle>
+  <path class="theme-glyph-rays" d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+  <path class="theme-glyph-moon" d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path>
+</svg>`;
+
+/* Settings section at the foot of the drawer: a theme row (the toggle is a
+   plain [data-theme-toggle] button, so theme.js's delegated click handler,
+   icon pass and aria-label sync all keep working on it) and the language
+   rows mounted by i18n.js. Rebuilt on localechange like the columns. */
+function buildSettings(nav) {
+  nav.querySelector('.nav-settings')?.remove();
+  const section = document.createElement('section');
+  section.className = 'nav-settings';
+
+  const heading = document.createElement('h2');
+  heading.className = 'nav-column-title';
+  heading.textContent = t('settings.title');
+  section.append(heading);
+
+  const themeRow = document.createElement('div');
+  themeRow.className = 'nav-setting-row';
+  const themeLabel = document.createElement('span');
+  themeLabel.className = 'nav-setting-label';
+  themeLabel.textContent = t('settings.theme');
+  const toggle = document.createElement('button');
+  toggle.className = 'theme-toggle';
+  toggle.type = 'button';
+  toggle.dataset.themeToggle = '';
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  const toggleLabel = t(next === 'light' ? 'theme.light' : 'theme.dark');
+  toggle.setAttribute('aria-label', toggleLabel);
+  toggle.setAttribute('title', toggleLabel);
+  toggle.innerHTML = THEME_GLYPH;
+  themeRow.append(themeLabel, toggle);
+  section.append(themeRow);
+
+  const languageRow = document.createElement('div');
+  languageRow.className = 'nav-setting-row';
+  const languageLabel = document.createElement('span');
+  languageLabel.className = 'nav-setting-label';
+  languageLabel.textContent = t('language.label');
+  languageRow.append(languageLabel);
+  section.append(languageRow);
+
+  const options = document.createElement('div');
+  options.className = 'nav-language-options';
+  section.append(options);
+  mountLanguageSettings(options);
+
+  nav.append(section);
+}
+
 /* The readiness line used to sit under the brand, where it cost about 30px of
    a phone's first screen on every route. It belongs with provenance, so the
    shell moves the page's existing .status-bar into the footer instead of each
@@ -158,6 +215,7 @@ export function initAppShell() {
   nav.id ||= 'primaryNavigation';
   nav.setAttribute('aria-label', t('nav.primary'));
   buildColumns(nav, activeRoute());
+  buildSettings(nav);
   const brand = document.querySelector('.brand');
   const brandTitle = brand?.querySelector('h1');
   const brandMark = brand?.querySelector('.brand-mark');
@@ -174,8 +232,8 @@ export function initAppShell() {
 
   document.querySelectorAll('.nav-toggle').forEach((old) => old.remove());
   const toggle = document.querySelector('.nav-launcher') || buildLauncher(nav.id);
-  /* Sits inside the header next to the theme toggle, falling back to the body
-     on any page that somehow lacks the actions group. */
+  /* Sits inside the header's actions group, falling back to the body on any
+     page that somehow lacks one. */
   if (!toggle.isConnected) (document.querySelector('.head-actions') || document.body).append(toggle);
 
   let backdrop = document.querySelector('.nav-backdrop');
@@ -213,6 +271,7 @@ export function initAppShell() {
   });
   window.addEventListener('localechange', () => {
     buildColumns(nav, activeRoute());
+    buildSettings(nav);
     nav.setAttribute('aria-label', t('nav.primary'));
     backdrop.setAttribute('aria-label', t('nav.dismiss'));
     toggle.setAttribute('aria-label', document.body.hasAttribute('data-nav-open') ? t('nav.close') : t('nav.open'));

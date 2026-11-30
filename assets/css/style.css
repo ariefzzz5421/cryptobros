@@ -538,6 +538,24 @@ h1, h2, h3 {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------------- Coming soon placeholder ---------------- */
+
+.coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  margin-top: clamp(24px, 6vh, 64px);
+  padding: clamp(40px, 8vh, 72px) 24px;
+}
+.coming-soon-mark { width: 72px; height: 72px; }
+.coming-soon h2 { margin: 6px 0 0; font-size: clamp(28px, 5vw, 40px); }
+.coming-soon p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+/* Anchored panels clear the sticky header when jumped to. */
+.panel[id] { scroll-margin-top: calc(var(--head-h, 58px) + 12px); }
+
 /* ---------------- BTC halving page ---------------- */
 
 .halving-count {
@@ -618,8 +636,8 @@ h1, h2, h3 {
 .halving-readout {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px 24px;
-  margin-top: 12px;
+  gap: 16px 24px;
+  margin-top: 16px;
 }
 .halving-readout > div { min-width: 0; }
 .halving-readout span {
@@ -631,13 +649,17 @@ h1, h2, h3 {
 }
 .halving-readout strong {
   display: block;
-  margin-top: 3px;
+  margin-top: 4px;
   font-size: 15px;
   font-weight: 650;
   overflow-wrap: anywhere;
 }
 @media (max-width: 720px) {
-  .halving-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .halving-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+}
+@media (max-width: 30rem) {
+  .halving-readout { gap: 14px 16px; }
+  .halving-readout strong { font-size: 14px; }
 }
 .history-marker.is-selected { fill: var(--warn); stroke: var(--plane); stroke-width: 2; }
 .halving-cap-line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; opacity: .8; }
@@ -723,22 +745,151 @@ h1, h2, h3 {
   .price-marker-chip { transition: none; }
 }
 
-/* Halving timeline staging: the current era band, the Now line, the minor
-   halving ticks past #6, and the compact price line under a year label. */
-.halving-era-band { fill: var(--accent-14); opacity: .45; }
+/* Halving chart staging: alternating era bands across the whole schedule
+   (the current era accented), the Now line, the minor halving ticks past
+   #6, the soft area fill, and the selected halving's callout — the only
+   text inside the plot, clamped clear of every axis label. */
+.halving-era-band.is-a { fill: var(--ink-05); }
+.halving-era-band.is-b { fill: transparent; }
+.halving-era-band.is-current { fill: var(--accent-14); opacity: .45; }
+.halving-area { fill: var(--chart-1); opacity: .08; }
 .halving-now-line { stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 4; opacity: .85; }
-.halving-now-label {
-  fill: var(--warn);
+.halving-tick { fill: var(--seq-mid); opacity: .6; }
+.halving-callout-box { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+.halving-callout-year {
+  fill: var(--ink);
   font-family: var(--font);
   font-size: 11px;
   font-weight: 650;
 }
-.halving-tick { fill: var(--seq-mid); opacity: .6; }
-.halving-price-label {
+.halving-callout-sub {
   fill: var(--ink-2);
   font-family: var(--font-outlier);
   font-size: 10px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chart legend: names the curve, the projection, the Now marker and the
+   cap line in document flow, so the plot itself carries no prose. */
+.halving-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 12px;
+}
+.halving-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.halving-legend-swatch { display: inline-block; width: 22px; height: 0; flex: none; }
+.halving-legend-swatch.is-issued { border-top: 2px solid var(--chart-1); }
+.halving-legend-swatch.is-projection { border-top: 2px dashed var(--chart-1); opacity: .55; }
+.halving-legend-swatch.is-cap { border-top: 1px dashed var(--muted); }
+.halving-legend-swatch.is-now {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--chart-1);
+  border: 2px solid var(--plane);
+  outline: 1px solid var(--warn);
+}
+
+/* Halving-period timeline under the chart: era segments sized by era
+   length, the tail compressed and symbolic. */
+.halving-eras {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+.halving-era {
+  flex-basis: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.halving-era:hover { border-color: var(--accent-45); }
+.halving-era.is-selected {
+  border-color: var(--accent-45);
+  background: var(--accent-14);
+  color: var(--ink);
+}
+.halving-era.is-tail {
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+}
+.halving-era.is-tail.is-selected { border-color: var(--accent-45); color: var(--ink); }
+.he-years {
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.he-reward {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.halving-era.is-selected .he-reward { color: var(--ink-2); }
+@media (max-width: 720px) {
+  .he-reward { display: none; }
+  .he-years { font-size: 11px; }
+  .halving-era { padding: 7px 2px; }
+}
+
+/* Live countdown strip inside the supply panel: four tabular units. */
+.halving-countdown {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.hc-units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.hc-unit { min-width: 0; text-align: center; }
+.hc-unit strong {
+  display: block;
+  font-size: clamp(26px, 6vw, 40px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.hc-unit span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.hc-meta {
+  margin: 10px 0 0;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* v4 §2: source attribution is a small label plus links, never a paragraph. */
@@ -835,26 +986,6 @@ h1, h2, h3 {
 
 .head-actions { display: flex; align-items: center; gap: 12px; }
 
-.language-switcher { position: relative; display: inline-flex; }
-.language-toggle {
-  display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
-  color: var(--ink-2); border: 1px solid var(--border); border-radius: 8px;
-  background: var(--surface); cursor: pointer;
-  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
-}
-.language-toggle:hover, .language-toggle[aria-expanded="true"] {
-  color: var(--ink); border-color: var(--accent-45); background: var(--surface-hover);
-}
-.language-toggle:focus-visible, .language-option:focus-visible {
-  outline: 2px solid var(--seq-hi); outline-offset: 2px;
-}
-.language-menu {
-  position: absolute; z-index: 1000; top: calc(100% + 8px); right: 0;
-  display: grid; gap: 3px; width: max-content; min-width: 190px; padding: 6px;
-  border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
-  box-shadow: 0 16px 40px var(--shadow-heavy);
-}
-.language-menu[hidden] { display: none; }
 .language-option {
   display: flex; align-items: center; width: 100%; min-height: 40px; padding: 8px 12px;
   border: 0; border-radius: 8px; color: var(--ink-2); background: transparent;
@@ -3381,6 +3512,30 @@ body[data-nav-open] { overflow: hidden; }
   text-transform: uppercase;
 }
 
+/* Settings section at the foot of the drawer: theme row + language rows,
+   the controls that used to sit in the header. */
+.nav-settings {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-2);
+}
+.nav-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+}
+.nav-setting-label { color: var(--ink-2); font-size: 14px; font-weight: 600; }
+.nav-settings .theme-toggle { flex: none; }
+.nav-language-options {
+  display: grid;
+  gap: 3px;
+  padding: 0 var(--space-1);
+}
+.nav-language-options .language-option { border-radius: var(--radius-sm); }
+
 .primary-nav a {
   text-decoration: none;
   display: grid;
@@ -3459,7 +3614,7 @@ body[data-nav-open] { overflow: hidden; }
   .brand h1 { font-size: 14px; white-space: nowrap; }
   .brand-mark { width: 40px; height: 40px; }
   .head-actions { gap: var(--space-2); }
-  .theme-toggle, .language-toggle, .nav-launcher { width: 40px; height: 40px; }
+  .theme-toggle, .nav-launcher { width: 40px; height: 40px; }
   .primary-nav {
     right: 8px;
     width: calc(100vw - 20px);
@@ -5268,7 +5423,7 @@ a.rank-card-title::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .language-toggle, .language-option { transition: none; }
+  .language-option { transition: none; }
 }
 
 @media (max-width: 520px) {
@@ -5689,7 +5844,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .brand-mark { width: 32px; height: 32px; border-radius: 8px; padding: 3px; }
   .brand h1 { font-size: 14px; }
   .head-actions { gap: 5px; }
-  .theme-toggle, .language-toggle, .nav-launcher { width: 36px; height: 36px; }
+  .theme-toggle, .nav-launcher { width: 36px; height: 36px; }
 }
 
 /* ============================================================

@@ -23,7 +23,6 @@
         <span class="clock-wib" id="clockWib">--:-- WIB</span>
         <span class="clock-utc" id="clockUtc">--:-- UTC</span>
       </div>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle class="theme-glyph-sun" cx="12" cy="12" r="4"></circle><path class="theme-glyph-rays" d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path><path class="theme-glyph-moon" d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path></svg></button>
     </div>
   </div>
   <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Next halving · block 1,050,000 · date is an estimate</span></div>
@@ -106,6 +105,15 @@
         <p class="eyebrow">Supply schedule</p>
         <h2 id="supplyChartTitle">Issuance toward the 21M cap</h2>
       </div>
+    </div>
+    <div class="halving-countdown" id="halvingCountdownStrip">
+      <div class="hc-units">
+        <div class="hc-unit"><strong class="num" id="hcDays">—</strong><span id="hcDaysLabel">Days</span></div>
+        <div class="hc-unit"><strong class="num" id="hcHours">—</strong><span id="hcHoursLabel">Hours</span></div>
+        <div class="hc-unit"><strong class="num" id="hcMinutes">—</strong><span id="hcMinutesLabel">Minutes</span></div>
+        <div class="hc-unit"><strong class="num" id="hcSeconds">—</strong><span id="hcSecondsLabel">Seconds</span></div>
+      </div>
+      <p class="hc-meta" id="hcMeta">Block 1,050,000 · estimated —</p>
     </div>
     <div id="supplyChart"><div class="panel-loading"><span class="spinner"></span> Computing schedule…</div></div>
   </section>

@@ -21,6 +21,12 @@ const COPY = {
     'brand.nft2026Sub': '2026 NFT breakout research',
     'theme.light': 'Switch to light theme', 'theme.dark': 'Switch to dark theme',
     'language.label': 'Language', 'language.choose': 'Choose language', 'language.current': 'Current language: {language}',
+    'settings.title': 'Settings', 'settings.theme': 'Theme',
+    'placeholder.comingSoon': 'Coming Soon', 'placeholder.comingSoonSub': 'This section is being rebuilt.',
+    'halving.days': 'Days', 'halving.hours': 'Hours', 'halving.minutes': 'Minutes', 'halving.seconds': 'Seconds',
+    'halving.countdownMeta': 'Block {block} · estimated {date}',
+    'halving.legendIssued': 'Issued', 'halving.legendProjection': 'Projection', 'halving.legendNow': 'Now', 'halving.legendCap': '21M cap',
+    'halving.erasLabel': 'Halving periods',
     'route.market': 'Markets', 'route.research': 'Research', 'route.dashboard': 'Dashboard',
     'route.maps': 'Maps', 'route.globe': 'Globe', 'globe.open': 'Open the interactive globe', 'route.heatmap': 'Memecoin heatmap', 'heatmap.open': 'Open the memecoin heatmap', 'route.sentiment': 'Sentiment', 'route.projects': 'Projects', 'route.launchpads': 'Launchpads',
     'projects.revenue30d': 'Revenue · 30d',
@@ -461,6 +467,12 @@ const COPY = {
     'brand.nft2026Sub': 'Riset breakout NFT 2026',
     'theme.light': 'Ganti ke tema terang', 'theme.dark': 'Ganti ke tema gelap',
     'language.label': 'Bahasa', 'language.choose': 'Pilih bahasa', 'language.current': 'Bahasa saat ini: {language}',
+    'settings.title': 'Pengaturan', 'settings.theme': 'Tema',
+    'placeholder.comingSoon': 'Segera Hadir', 'placeholder.comingSoonSub': 'Bagian ini sedang dibangun ulang.',
+    'halving.days': 'Hari', 'halving.hours': 'Jam', 'halving.minutes': 'Menit', 'halving.seconds': 'Detik',
+    'halving.countdownMeta': 'Blok {block} · perkiraan {date}',
+    'halving.legendIssued': 'Sudah diterbitkan', 'halving.legendProjection': 'Proyeksi', 'halving.legendNow': 'Sekarang', 'halving.legendCap': 'Batas 21M',
+    'halving.erasLabel': 'Periode halving',
     'route.market': 'Pasar', 'route.research': 'Riset', 'route.dashboard': 'Dasbor',
     'route.maps': 'Peta', 'route.globe': 'Globe', 'globe.open': 'Buka globe interaktif', 'route.heatmap': 'Heatmap memecoin', 'heatmap.open': 'Buka heatmap memecoin', 'route.sentiment': 'Sentimen', 'route.projects': 'Proyek', 'route.launchpads': 'Launchpad',
     'projects.revenue30d': 'Pendapatan · 30 hari',
@@ -901,6 +913,12 @@ const COPY = {
     'brand.nft2026Sub': '2026 年 NFT 突破研究',
     'theme.light': '切换到浅色主题', 'theme.dark': '切换到深色主题',
     'language.label': '语言', 'language.choose': '选择语言', 'language.current': '当前语言：{language}',
+    'settings.title': '设置', 'settings.theme': '主题',
+    'placeholder.comingSoon': '即将推出', 'placeholder.comingSoonSub': '本板块正在重建中。',
+    'halving.days': '天', 'halving.hours': '小时', 'halving.minutes': '分钟', 'halving.seconds': '秒',
+    'halving.countdownMeta': '区块 {block} · 预计 {date}',
+    'halving.legendIssued': '已发行', 'halving.legendProjection': '预测', 'halving.legendNow': '现在', 'halving.legendCap': '2100万上限',
+    'halving.erasLabel': '减半期',
     'route.market': '市场', 'route.research': '研究', 'route.dashboard': '仪表盘',
     'route.maps': '地图', 'route.globe': '地球仪', 'globe.open': '打开交互式地球仪', 'route.heatmap': '迷因币热力图', 'heatmap.open': '打开迷因币热力图', 'route.sentiment': '情绪', 'route.projects': '项目', 'route.launchpads': '发射平台',
     'projects.revenue30d': '收入 · 30天',
@@ -1341,6 +1359,12 @@ const COPY = {
     'brand.nft2026Sub': '2026 年 NFT ブレイクアウト調査',
     'theme.light': 'ライトテーマに切り替え', 'theme.dark': 'ダークテーマに切り替え',
     'language.label': '言語', 'language.choose': '言語を選択', 'language.current': '現在の言語: {language}',
+    'settings.title': '設定', 'settings.theme': 'テーマ',
+    'placeholder.comingSoon': '近日公開', 'placeholder.comingSoonSub': 'このセクションは再構築中です。',
+    'halving.days': '日', 'halving.hours': '時間', 'halving.minutes': '分', 'halving.seconds': '秒',
+    'halving.countdownMeta': 'ブロック {block} · 推定 {date}',
+    'halving.legendIssued': '発行済み', 'halving.legendProjection': '予測', 'halving.legendNow': '現在', 'halving.legendCap': '21M 上限',
+    'halving.erasLabel': '半減期',
     'route.market': 'マーケット', 'route.research': 'リサーチ', 'route.dashboard': 'ダッシュボード',
     'route.maps': 'マップ', 'route.globe': 'グローブ', 'globe.open': 'インタラクティブ地球儀を開く', 'route.heatmap': 'ミームコインヒートマップ', 'heatmap.open': 'ミームコインヒートマップを開く', 'route.sentiment': 'センチメント', 'route.projects': 'プロジェクト', 'route.launchpads': 'ローンチパッド',
     'projects.revenue30d': '収益 · 30日',
@@ -1844,88 +1868,52 @@ export function applyTranslations(root = document) {
     option.setAttribute('aria-checked', String(active));
     option.classList.toggle('is-active', active);
   });
-  const button = document.querySelector('[data-language-toggle]');
-  if (button) {
-    button.setAttribute('aria-label', `${t('language.label')}: ${LANGUAGE_NAMES[locale]}`);
-    button.setAttribute('title', `${t('language.label')}: ${LANGUAGE_NAMES[locale]}`);
-  }
 }
 
-function languageIcon() {
-  return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>';
-}
-
-function mountLanguageMenu() {
-  const actions = document.querySelector('.head-actions');
-  if (!actions || actions.querySelector('[data-language-toggle]')) return;
-  const wrap = document.createElement('div');
-  wrap.className = 'language-switcher';
-  const button = document.createElement('button');
-  button.className = 'language-toggle';
-  button.type = 'button';
-  button.dataset.languageToggle = '';
-  button.setAttribute('aria-haspopup', 'menu');
-  button.setAttribute('aria-expanded', 'false');
-  button.innerHTML = languageIcon();
-  const menu = document.createElement('div');
-  menu.className = 'language-menu';
-  menu.id = 'languageMenu';
-  menu.setAttribute('role', 'menu');
-  menu.hidden = true;
+/* The language control lives in the sidebar's settings section (built by
+   app-shell.js), not in the header. This mounts the four locale rows —
+   flag + native name, the active one checked — into the container the
+   shell provides, with the same radio-menu semantics, persistence and
+   keyboard handling the old header menu had. */
+export function mountLanguageSettings(container) {
+  if (!container) return;
+  container.replaceChildren();
+  container.setAttribute('role', 'menu');
+  container.setAttribute('aria-label', t('language.choose'));
   for (const code of SUPPORTED_LOCALES) {
     const option = document.createElement('button');
     option.className = 'language-option';
     option.type = 'button';
     option.dataset.languageOption = code;
     option.setAttribute('role', 'menuitemradio');
-    option.setAttribute('aria-checked', 'false');
+    option.setAttribute('aria-checked', String(code === locale));
+    option.classList.toggle('is-active', code === locale);
     const flag = localeFlagImage(code);
     if (flag) option.append(flag);
     const label = document.createElement('span');
     label.className = 'language-option-label';
     label.textContent = LANGUAGE_NAMES[code];
     option.append(label);
-    menu.append(option);
+    container.append(option);
   }
-  button.setAttribute('aria-controls', menu.id);
-  wrap.append(button, menu);
-  const theme = actions.querySelector('[data-theme-toggle]');
-  if (theme) theme.after(wrap);
-  else actions.prepend(wrap);
-
-  const close = (restoreFocus = false) => {
-    menu.hidden = true;
-    button.setAttribute('aria-expanded', 'false');
-    if (restoreFocus) button.focus({ preventScroll: true });
-  };
-  button.addEventListener('click', () => {
-    const open = menu.hidden;
-    menu.hidden = !open;
-    button.setAttribute('aria-expanded', String(open));
-    if (open) menu.querySelector(`[data-language-option="${locale}"]`)?.focus({ preventScroll: true });
-  });
-  menu.addEventListener('click', (event) => {
+  container.addEventListener('click', (event) => {
     const option = event.target.closest('[data-language-option]');
     if (!option) return;
     setLocale(option.dataset.languageOption);
-    close(true);
   });
-  menu.addEventListener('keydown', (event) => {
-    const options = [...menu.querySelectorAll('[data-language-option]')];
+  container.addEventListener('keydown', (event) => {
+    const options = [...container.querySelectorAll('[data-language-option]')];
     const current = Math.max(0, options.indexOf(document.activeElement));
-    if (event.key === 'Escape') { event.preventDefault(); close(true); }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      document.querySelector('.nav-launcher')?.focus({ preventScroll: true });
+    }
     if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
       event.preventDefault();
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1
         : (current + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
       options[next]?.focus();
     }
-  });
-  document.addEventListener('pointerdown', (event) => {
-    if (!wrap.contains(event.target)) close();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !menu.hidden) close(true);
   });
 }
 
@@ -1939,7 +1927,6 @@ export function setLocale(next) {
 }
 
 export function initI18n() {
-  mountLanguageMenu();
   applyTranslations(document);
   if (!observer && 'MutationObserver' in window) {
     observer = new MutationObserver((records) => {
