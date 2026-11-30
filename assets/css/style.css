@@ -3190,6 +3190,15 @@ body { padding-inline-start: 0; }
   object-fit: contain;
   border-radius: 8px;
   box-shadow: 0 0 0 1px var(--border), 0 10px 24px -16px var(--accent);
+  /* The shield's bottom tip is the palest stop of its steel gradient —
+     on the light header it matched the background and the mark read as
+     cut off at the base band. The mark now sits on a deep-ink tile (its
+     own inner colour, constant across themes) with breathing room, so
+     the complete shield renders in both themes; the old drop-shadow
+     filter only smeared the tip further and is gone. */
+  background: linear-gradient(160deg, #1a2230, #0b0f16);
+  padding: 4px;
+  filter: none;
 }
 .brand-sub { display: none; }
 
@@ -3583,16 +3592,22 @@ body[data-nav-open] { overflow: hidden; }
 .doc-gallery-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-2);
   margin: 0;
-  font-size: 12.5px;
-  font-weight: 600;
 }
-.doc-gallery-links a {
-  color: var(--accent);
+.doc-gallery-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
   text-decoration: none;
 }
-.doc-gallery-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.doc-gallery-link:hover { color: var(--accent); border-color: var(--accent); }
+.doc-gallery-link img, .doc-gallery-link svg { display: block; }
 @media (min-width: 900px) {
   .doc-gallery {
     display: grid;
@@ -4048,7 +4063,6 @@ body {
 
 /* Article pages use the same font family, with an editorial rhythm instead of
    introducing an ornamental route-specific typeface. */
-.case-doc { counter-reset: research-section; }
 .case-doc .doc-masthead { position: relative; }
 .case-doc .doc-title {
   max-width: 18ch;
@@ -4060,13 +4074,6 @@ body {
   min-width: 0;
 }
 .case-doc .doc-standfirst { font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.7; }
-.case-doc .doc-section { counter-increment: research-section; }
-.case-doc .doc-section > .eyebrow::before {
-  content: "0" counter(research-section) " / ";
-  color: var(--seq-mid);
-  font-family: var(--font-outlier);
-  letter-spacing: .02em;
-}
 .case-doc .doc-section > h2 {
   max-width: 26ch;
   font-size: clamp(1.45rem, 3vw, 2.35rem);
@@ -4684,7 +4691,6 @@ a.rank-card-title::after {
   margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
-  counter-reset: flow;
 }
 .flow-stage {
   position: relative;
@@ -4747,7 +4753,6 @@ a.rank-card-title::after {
 .price-after dd { margin: 3px 0 0; font-size: 18px; font-weight: 600; }
 
 .airdrop-masthead { text-align: left; }
-.airdrop-table { min-width: 62rem; }
 
 /* ============================================================
    NFT history cards — four rule-relevant numbers, always visible
@@ -5646,7 +5651,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 36rem) {
   .head-inner { gap: 6px; }
   .brand { gap: 6px; }
-  .brand-mark { width: 32px; height: 32px; border-radius: 8px; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 8px; padding: 3px; }
   .brand h1 { font-size: 14px; }
   .head-actions { gap: 5px; }
   .theme-toggle, .language-toggle, .nav-launcher { width: 36px; height: 36px; }
@@ -5872,4 +5877,158 @@ html.page-leaving main {
 @media (max-width: 46rem) {
   .meme-stat-row { grid-template-columns: minmax(0, 1fr); }
   .meme-stat-row article { padding: var(--space-4); }
+}
+
+/* ============================================================
+   Round 16 — standard footer bar, tidy case sources, allocation donut
+   ============================================================ */
+
+/* --- standard footer: brand left, live WIB date/time right ------------- */
+.foot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex: 1 1 100%;
+  align-self: stretch;
+  min-width: 0;
+}
+.foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.foot-mark {
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  border-radius: 7px;
+  object-fit: contain;
+  /* same deep-ink tile as the header mark, so the shield's pale tip
+     stays visible in both themes */
+  background: linear-gradient(160deg, #1a2230, #0b0f16);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.foot-clock {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* --- airdrop case sources: one neat row per source ---------------------- */
+#caseSources { grid-template-columns: minmax(0, 1fr); }
+.case-source-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--plane);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 150ms ease;
+}
+.case-source-row:hover,
+.case-source-row:focus-visible { border-color: var(--accent); }
+.case-source-row .source-logo-wrap { flex: none; margin-top: 1px; }
+.case-source-copy { display: grid; gap: 2px; min-width: 0; }
+.case-source-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.case-source-head strong { font-size: 13px; font-weight: 650; }
+.source-kind-chip {
+  padding: 1px 7px;
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.source-kind-chip.is-official { border-color: var(--accent); color: var(--accent); }
+.case-source-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* --- airdrop case allocation donut -------------------------------------- */
+.alloc-block {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-2);
+}
+.alloc-layout {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  margin-top: var(--space-3);
+}
+.alloc-donut { display: block; width: 168px; height: 168px; }
+.alloc-slice { cursor: pointer; transition: opacity 160ms ease; }
+.alloc-slice:focus-visible { outline: none; stroke-width: 20; }
+.alloc-center-pct {
+  fill: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  font-weight: 700;
+}
+.alloc-center-label {
+  fill: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  letter-spacing: .08em;
+}
+.alloc-side { min-width: 0; }
+.alloc-readout { min-width: 0; }
+.alloc-readout-label { margin: 0; color: var(--ink); font-size: 14px; font-weight: 650; overflow-wrap: break-word; }
+.alloc-readout-value { margin: 2px 0 0; color: var(--ink); font-size: 26px; font-weight: 700; line-height: 1.15; }
+.alloc-readout-amount { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+.alloc-legend { display: grid; gap: 4px; margin-top: var(--space-3); }
+.alloc-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+.alloc-legend-row:hover { color: var(--ink); }
+.alloc-legend-row.is-active { border-color: var(--border); background: var(--surface); color: var(--ink); }
+.alloc-dot { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.alloc-legend-label { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+.alloc-legend-pct { flex: none; font-weight: 600; }
+
+@media (max-width: 36rem) {
+  .alloc-layout { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .alloc-side { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alloc-slice, .case-source-row, .alloc-legend-row { transition: none; }
 }

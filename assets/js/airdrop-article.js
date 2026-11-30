@@ -7,8 +7,9 @@
    exists to prevent: an on-chain recipient count is not an eligibility count.
 */
 
-import { el, fmtClock } from './utils.js';
-import { brandedSourceLink } from './source-brands.js';
+import { el } from './utils.js';
+import { t, localeTag } from './i18n.js';
+import { sourceBrand, sourceLogo } from './source-brands.js';
 import {
   loadAirdrops, findCase, walletFunnel, recipientCount, recipientCountLabel,
   fmtBigUsd, fmtWallets, fmtTokens, fmtAirdropDate,
@@ -18,11 +19,16 @@ import { chainIcon, chainChip } from './chain-icons.js';
 
 const $ = (id) => document.getElementById(id);
 
-function setStatus(text, kind = 'busy') {
-  const dot = $('statusDot');
-  const label = $('statusText');
-  if (label) label.textContent = text;
-  if (dot) dot.className = `dot ${kind}`;
+const KIND_LABEL_KEYS = {
+  official: 'case.kindOfficial',
+  research: 'case.kindResearch',
+  press: 'case.kindPress',
+  derived: 'case.kindDerived',
+};
+
+function kindLabel(kind) {
+  if (kind === 'on-chain') return t('case.onChainEstimate');
+  return KIND_LABEL_KEYS[kind] ? t(KIND_LABEL_KEYS[kind]) : kind;
 }
 
 function sourceTag(source) {
@@ -33,7 +39,7 @@ function sourceTag(source) {
     target: '_blank',
     rel: 'noreferrer',
     title: source.label,
-  }, source.kind === 'on-chain' ? 'on-chain estimate' : source.kind);
+  }, kindLabel(source.kind));
 }
 
 function statCard({ label, value, sub, source, tone }) {
@@ -74,43 +80,43 @@ function renderTokenomics(item) {
   const withUnit = (text) => [text, el('span', { class: 'unit' }, ` ${item.tokenSymbol}`)];
 
   if (Number.isFinite(item.totalSupply)) {
-    row('Total supply', withUnit(fmtTokens(item.totalSupply)));
+    row(t('case.totalSupply'), withUnit(fmtTokens(item.totalSupply)));
   }
   if (Number.isFinite(item.maxSupply)) {
-    row('Max supply', withUnit(fmtTokens(item.maxSupply)), item.maxSupplyNote || null);
+    row(t('case.maxSupply'), withUnit(fmtTokens(item.maxSupply)), item.maxSupplyNote || null);
   } else if (item.maxSupplyNote) {
     rows.push(el('div', {},
-      el('dt', {}, 'Max supply'),
-      el('dd', {}, 'No fixed cap'),
+      el('dt', {}, t('case.maxSupply')),
+      el('dd', {}, t('case.noFixedCap')),
       el('p', { class: 'tokenomics-note' }, item.maxSupplyNote),
     ));
   }
   const allocation = item.tokensAllocated ?? item.tokensActuallyDistributed;
   if (Number.isFinite(allocation)) {
     row(
-      item.tokensAllocated != null ? 'Allocated to the airdrop' : 'Tokens distributed',
+      item.tokensAllocated != null ? t('case.allocatedToAirdrop') : t('airdrop.tokensDistributed'),
       withUnit(fmtTokens(allocation)),
     );
   }
   if (Number.isFinite(item.percentSupplyDistributed)) {
-    row('Share of supply', `${item.percentSupplyDistributed}%`, 'of total supply, as distributed');
+    row(t('airdrop.shareOfSupply'), `${item.percentSupplyDistributed}%`, t('case.ofTotalSupplyDistributed'));
   }
   if (Number.isFinite(item.valueAtDistributionUsd)) {
-    row('Value at distribution',
+    row(t('airdrop.distributionValue'),
       fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier),
       null, item.valueAtDistributionSource || null);
   }
   const recipients = recipientCount(item);
   if (Number.isFinite(recipients)) {
-    row('Recipients', fmtWallets(recipients), recipientCountLabel(item));
+    row(t('case.recipients'), fmtWallets(recipients), recipientCountLabel(item));
   }
   if (item.claimStart) {
-    row('Claim window',
-      `${fmtAirdropDate(item.claimStart)} → ${item.claimEnd ? fmtAirdropDate(item.claimEnd) : 'no fixed end'}`);
+    row(t('airdrop.claimWindow'),
+      `${fmtAirdropDate(item.claimStart)} → ${item.claimEnd ? fmtAirdropDate(item.claimEnd) : t('case.noFixedEnd')}`);
   }
   if (item.airdropVesting?.text) {
     rows.push(el('div', {},
-      el('dt', {}, 'Airdrop vesting'),
+      el('dt', {}, t('case.airdropVesting')),
       el('p', { class: 'tokenomics-note' }, item.airdropVesting.text),
       item.airdropVesting.source
         ? el('p', { class: 'evidence-source' }, sourceTag(item.airdropVesting.source))
@@ -119,49 +125,204 @@ function renderTokenomics(item) {
   }
 
   const panel = $('tokenomicsPanel');
+  if (!panel) return;
   if (!rows.length) {
     $('tokenomicsSection')?.remove();
     return;
   }
   panel.replaceChildren(...rows);
+  renderAllocation(item);
+}
+
+/* Allocation donut: the token's published supply breakdown, with this
+   case's airdrop as one slice. The buckets come from the case's sourced
+   `allocation` data; a case whose full breakdown the research could not
+   source falls back to exactly two slices — the verified airdrop share
+   and the arithmetic remainder — so the chart never invents a bucket.
+   A published breakdown that names only part of the supply gets the
+   same remainder slice appended for what it does not name. */
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function svgEl(tag, attrs = {}, ...kids) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value == null || value === false) continue;
+    if (key.startsWith('on') && typeof value === 'function') node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value === true ? '' : value);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return node;
+}
+
+const ALLOC_PALETTE = ['--chart-3', '--chart-2', '--chart-4', '--chart-5',
+  '--seg-bridge', '--seg-due', '--seg-karta', '--seg-p2p'];
+
+function fmtPct(pct) {
+  return `${pct.toLocaleString(localeTag(), { maximumFractionDigits: 3 })}%`;
+}
+
+function allocationSlices(item) {
+  if (Array.isArray(item.allocation) && item.allocation.length) {
+    const slices = item.allocation
+      .filter((slice) => Number.isFinite(slice.pct) && slice.pct > 0)
+      .map((slice) => ({ label: slice.label, pct: slice.pct, airdrop: Boolean(slice.airdrop) }));
+    if (!slices.length) return null;
+    const named = slices.reduce((sum, slice) => sum + slice.pct, 0);
+    if (named < 99.5) slices.push({ label: t('case.allocationOther'), pct: 100 - named, remainder: true });
+    return slices;
+  }
+  if (!Number.isFinite(item.percentSupplyDistributed)) return null;
+  const pct = item.percentSupplyDistributed;
+  const slices = [{ label: t('case.allocationAirdrop'), pct, airdrop: true }];
+  if (pct < 100) slices.push({ label: t('case.allocationOther'), pct: 100 - pct, remainder: true });
+  return slices;
+}
+
+function renderAllocation(item) {
+  const section = $('tokenomicsSection');
+  if (!section) return;
+  section.querySelector('.alloc-block')?.remove();
+  const slices = allocationSlices(item);
+  if (!slices) return;
+
+  const total = slices.reduce((sum, slice) => sum + slice.pct, 0);
+  let paletteIndex = 0;
+  for (const slice of slices) {
+    slice.color = slice.airdrop
+      ? 'var(--chart-1)'
+      : slice.remainder
+        ? 'var(--seg-other)'
+        : `var(${ALLOC_PALETTE[paletteIndex++ % ALLOC_PALETTE.length]})`;
+  }
+
+  const RADIUS = 52;
+  const CIRC = 2 * Math.PI * RADIUS;
+  let cursor = 0;
+  const arcs = slices.map((slice, index) => {
+    const share = slice.pct / total;
+    const length = share * CIRC;
+    const gap = length > 4 ? 1.4 : 0;
+    const arc = svgEl('circle', {
+      class: 'alloc-slice',
+      cx: 60, cy: 60, r: RADIUS,
+      fill: 'none',
+      'stroke-width': 17,
+      'stroke-dasharray': `${Math.max(length - gap, 0.1)} ${CIRC - Math.max(length - gap, 0.1)}`,
+      'stroke-dashoffset': -cursor,
+      transform: 'rotate(-90 60 60)',
+      tabindex: 0,
+      role: 'button',
+      'aria-label': `${slice.label} · ${fmtPct(slice.pct)}`,
+    });
+    arc.style.stroke = slice.color;
+    cursor += length;
+    arc.addEventListener('pointerenter', () => activate(index));
+    arc.addEventListener('click', () => activate(index));
+    arc.addEventListener('focus', () => activate(index));
+    return arc;
+  });
+
+  const centerPct = svgEl('text', { class: 'alloc-center-pct num', x: 60, y: 58, 'text-anchor': 'middle' });
+  const centerLabel = svgEl('text', { class: 'alloc-center-label', x: 60, y: 74, 'text-anchor': 'middle' });
+  const svg = svgEl('svg', {
+    class: 'alloc-donut', viewBox: '0 0 120 120', role: 'img',
+    'aria-label': t('case.allocationBreakdown'),
+  }, ...arcs, centerPct, centerLabel);
+
+  const readoutLabel = el('p', { class: 'alloc-readout-label' });
+  const readoutValue = el('p', { class: 'alloc-readout-value num' });
+  const readoutAmount = el('p', { class: 'alloc-readout-amount num' });
+  const readout = el('div', { class: 'alloc-readout', 'aria-live': 'polite' },
+    readoutLabel, readoutValue, readoutAmount);
+
+  const legendRows = slices.map((slice, index) => {
+    const row = el('button', {
+      type: 'button', class: 'alloc-legend-row',
+      'aria-label': `${slice.label} · ${fmtPct(slice.pct)}`,
+    },
+      el('span', { class: 'alloc-dot', 'aria-hidden': 'true' }),
+      el('span', { class: 'alloc-legend-label' }, slice.label),
+      el('span', { class: 'alloc-legend-pct num' }, fmtPct(slice.pct)),
+    );
+    row.querySelector('.alloc-dot').style.background = slice.color;
+    row.addEventListener('pointerenter', () => activate(index));
+    row.addEventListener('click', () => activate(index));
+    row.addEventListener('focus', () => activate(index));
+    return row;
+  });
+
+  function activate(index) {
+    const slice = slices[index];
+    arcs.forEach((arc, i) => {
+      arc.style.opacity = i === index ? '1' : '0.32';
+      arc.classList.toggle('is-active', i === index);
+    });
+    legendRows.forEach((row, i) => row.classList.toggle('is-active', i === index));
+    centerPct.textContent = fmtPct(slice.pct);
+    centerLabel.textContent = item.tokenSymbol;
+    readoutLabel.textContent = slice.label;
+    readoutValue.textContent = fmtPct(slice.pct);
+    readoutAmount.textContent = Number.isFinite(item.totalSupply)
+      ? `${fmtTokens((slice.pct / 100) * item.totalSupply)} ${item.tokenSymbol}`
+      : '';
+  }
+
+  /* data-no-i18n: every string in this block is either rendered from the
+     dictionary by renderAll (re-run on localechange) or is data content
+     (published bucket names). Without it, the reverse-phrase translator
+     would rewrite the fallback slice's "Airdrop" label into the route
+     label "Airdrops", whose id value claimed the phrase first. */
+  const block = el('div', { class: 'alloc-block', 'data-no-i18n': true },
+    el('h3', { class: 'doc-subhead' }, t('case.allocationBreakdown')),
+    el('div', { class: 'alloc-layout' },
+      svg,
+      el('div', { class: 'alloc-side' }, readout, el('div', { class: 'alloc-legend' }, ...legendRows)),
+    ),
+    item.allocationSource ? el('p', { class: 'evidence-source' }, sourceTag(item.allocationSource)) : null,
+  );
+  section.append(block);
+  activate(Math.max(0, slices.findIndex((slice) => slice.airdrop)));
 }
 
 function renderTopCards(item) {
   const criteria = item.eligibilityCriteria?.length
-    ? `${item.eligibilityCriteria.length} published criteria`
-    : 'Not published';
+    ? t('case.publishedCriteria').replace('{count}', String(item.eligibilityCriteria.length))
+    : t('case.notPublished');
   const funnel = walletFunnel(item);
   const claimants = funnel.find((stage) => stage.id === 'claimants');
   const recipients = funnel.find((stage) => stage.id === 'recipients');
 
   $('evidenceCards').replaceChildren(
     statCard({
-      label: 'Eligibility criteria',
+      label: t('case.eligibilityCriteria'),
       value: criteria,
-      sub: item.eligibilityCriteria?.[0] || 'No eligibility rules were published for this distribution.',
+      sub: item.eligibilityCriteria?.[0] || t('case.noEligibility'),
     }),
     statCard({
-      label: 'Claimants',
+      label: t('case.claimants'),
       value: fmtWallets(claimants.value, claimants.qualifier),
-      sub: claimants.value == null ? claimants.fallback : `${claimants.definition}${claimants.asOf ? ` As of ${fmtAirdropDate(claimants.asOf)}.` : ''}`,
+      sub: claimants.value == null ? claimants.fallback : `${claimants.definition}${claimants.asOf ? ` ${t('case.asOf').replace('{date}', fmtAirdropDate(claimants.asOf))}` : ''}`,
       source: claimants.source,
     }),
     statCard({
-      label: 'Tokens distributed',
+      label: t('airdrop.tokensDistributed'),
       value: fmtTokens(item.tokensActuallyDistributed ?? item.tokensAllocated),
       sub: item.tokensDistributedNote || null,
       tone: 'accent',
     }),
     statCard({
-      label: 'Recipient addresses',
+      label: t('case.recipientAddresses'),
       value: fmtWallets(recipients.value, recipients.qualifier),
       sub: recipients.value == null ? recipients.fallback : recipients.definition,
       source: recipients.source,
     }),
     statCard({
-      label: 'Supply allocation',
-      value: Number.isFinite(item.percentSupplyDistributed) ? `${item.percentSupplyDistributed}%` : 'Unavailable',
-      sub: Number.isFinite(item.totalSupply) ? `of ${fmtTokens(item.totalSupply)} total supply` : null,
+      label: t('case.supplyAllocation'),
+      value: Number.isFinite(item.percentSupplyDistributed) ? `${item.percentSupplyDistributed}%` : t('common.unavailable'),
+      sub: Number.isFinite(item.totalSupply) ? t('case.ofTotalSupply').replace('{supply}', fmtTokens(item.totalSupply)) : null,
     }),
   );
 }
@@ -173,10 +334,10 @@ function renderFlow(item) {
   const funnel = walletFunnel(item);
   const stages = [
     {
-      label: 'Qualifying population',
+      label: t('case.qualifyingPopulation'),
       value: item.eligibilityCriteria?.length
         ? item.eligibilityCriteria.slice(0, 2).join(' · ')
-        : 'Eligibility rules not published',
+        : t('case.eligibilityNotPublished'),
       kind: 'text',
     },
     {
@@ -216,29 +377,30 @@ function renderFlow(item) {
 /* The two valuations, side by side and named differently, so the page can be
    read at a glance without confusing them. */
 function renderValuations(item) {
+  const distributed = fmtTokens(item.tokensActuallyDistributed ?? item.tokensAllocated);
   $('valuationBoard').replaceChildren(
     el('article', { class: 'valuation is-primary' },
-      el('p', { class: 'eyebrow' }, 'Ranking metric'),
-      el('h3', {}, 'Value at distribution'),
+      el('p', { class: 'eyebrow' }, t('case.rankingMetric')),
+      el('h3', {}, t('airdrop.distributionValue')),
       el('p', { class: 'valuation-value num' }, fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier)),
       el('p', { class: 'valuation-formula num' },
-        `${fmtTokens(item.tokensActuallyDistributed ?? item.tokensAllocated)} tokens × `,
+        `${distributed} ${t('case.tokensWord')} × `,
         Number.isFinite(item.tokenPriceAtDistribution)
-          ? `$${item.tokenPriceAtDistribution} at distribution`
-          : 'distribution-day price unavailable'),
+          ? `$${item.tokenPriceAtDistribution} ${t('case.atDistribution')}`
+          : t('case.distributionPriceUnavailable')),
       item.tokenPriceNote ? el('p', { class: 'valuation-note' }, item.tokenPriceNote) : null,
       item.valueAtDistributionSource ? el('p', { class: 'evidence-source' },
-        `Basis: ${item.valueAtDistributionBasis} · `, sourceTag(item.valueAtDistributionSource)) : null,
+        t('case.basis').replace('{basis}', item.valueAtDistributionBasis), ' ', sourceTag(item.valueAtDistributionSource)) : null,
     ),
     el('article', { class: 'valuation is-secondary' },
-      el('p', { class: 'eyebrow' }, 'Separate measurement'),
-      el('h3', {}, 'Peak value of distributed allocation'),
+      el('p', { class: 'eyebrow' }, t('case.separateMeasurement')),
+      el('h3', {}, t('label.peakAllocation')),
       el('p', { class: 'valuation-value num' }, fmtBigUsd(item.peakValueOfDistributedTokensUsd)),
       el('p', { class: 'valuation-formula num' },
-        `the same ${fmtTokens(item.tokensActuallyDistributed ?? item.tokensAllocated)} tokens × `,
-        Number.isFinite(item.peakTokenPrice) ? `$${item.peakTokenPrice} all-time high` : 'the token’s all-time high'),
-      el('p', { class: 'valuation-note' },
-        'This is what the distributed allocation would have been worth at the token’s peak. It is not the value distributed at launch, and no recipient received it.'),
+        Number.isFinite(item.peakTokenPrice)
+          ? t('case.formulaPeak').replace('{tokens}', distributed).replace('{price}', `$${item.peakTokenPrice}`)
+          : t('case.formulaPeakNoPrice').replace('{tokens}', distributed)),
+      el('p', { class: 'valuation-note' }, t('case.peakCardNote')),
       item.peakValueSource ? el('p', { class: 'evidence-source' }, sourceTag(item.peakValueSource)) : null,
     ),
   );
@@ -272,12 +434,49 @@ function renderAfter(item) {
   $('afterBoard').replaceChildren(...rows);
 }
 
+const KIND_CHIP_KEYS = {
+  official: 'case.kindOfficial',
+  'on-chain': 'case.kindOnChain',
+  research: 'case.kindResearch',
+  press: 'case.kindPress',
+  derived: 'case.kindDerived',
+};
+
+/* Source labels are stored as "Publisher — Title". The panel renders the
+   two parts separately — publisher bold, title in full (wrapped, never
+   chopped mid-word) and the kind as a chip — instead of one truncated
+   line. A label with no publisher prefix falls back to the brand the
+   URL itself identifies. */
+function splitSourceLabel(source) {
+  const label = String(source.label || '').trim();
+  const cut = label.indexOf(' — ');
+  if (cut > 0) return { publisher: label.slice(0, cut), title: label.slice(cut + 3) };
+  let host = '';
+  try { host = new URL(source.url).hostname.replace(/^www\./, ''); } catch { /* no parseable url */ }
+  return { publisher: sourceBrand(source.url).name || host || 'Source', title: label };
+}
+
 function renderSources(item) {
-  $('caseSources').replaceChildren(...item.sources.map((source) => brandedSourceLink({
-    label: `${source.label} · ${source.kind}`,
-    url: source.url,
-    className: 'lore-source-chip',
-  })));
+  $('caseSources').replaceChildren(...item.sources.map((source) => {
+    const { publisher, title } = splitSourceLabel(source);
+    const chipKey = KIND_CHIP_KEYS[source.kind];
+    return el('a', {
+      class: 'case-source-row', href: source.url, target: '_blank', rel: 'noreferrer',
+      /* citation text is content: the phrase translator must not rewrite
+         a publication's name or title; the kind chip is re-rendered from
+         the dictionary by renderAll on localechange */
+      'data-no-i18n': true,
+    },
+      sourceLogo(source.url),
+      el('span', { class: 'case-source-copy' },
+        el('span', { class: 'case-source-head' },
+          el('strong', {}, publisher),
+          chipKey ? el('span', { class: `source-kind-chip is-${source.kind}` }, t(chipKey)) : null,
+        ),
+        el('span', { class: 'case-source-title' }, title),
+      ),
+    );
+  }));
 }
 
 /* The official site is the project's own domain, taken from the case's
@@ -321,38 +520,61 @@ function renderOfficialLink(item) {
   const source = officialSource(item);
   if (!host) return;
   if (!source) {
-    host.replaceChildren(el('p', { class: 'doc-note' },
-      'No official project page is recorded for this distribution.'));
+    host.replaceChildren();
     return;
   }
   host.replaceChildren(el('a', {
     class: 'official-link', href: source.url, target: '_blank', rel: 'noreferrer',
-  }, `Official · ${source.label}`));
+  }, `${t('case.officialLink')} · ${source.label}`));
 }
 
 function renderHero(item) {
   renderProjectLogo(item);
   renderOfficialLink(item);
-  document.title = `${item.project} (${item.tokenSymbol}) — Airdrop Case Study`;
+  document.title = `${item.project} (${item.tokenSymbol}) — ${t('case.titleSuffix')}`;
   $('docTitle').textContent = item.project;
   $('docSym').textContent = item.tokenSymbol;
   $('docKicker').replaceChildren(
     chainIcon(item.chain),
-    document.createTextNode(` Airdrop case study · ${item.chain}`),
+    document.createTextNode(` ${t('case.kicker')} · ${item.chain}`),
   );
   $('docStandfirst').textContent = item.productBeforeToken;
   $('docMeta').replaceChildren(
-    el('span', {}, 'Airdrop date ', el('strong', {}, fmtAirdropDate(item.airdropDate))),
-    el('span', {}, 'Distribution value ', el('strong', {}, fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier))),
-    el('span', {}, 'Tokens distributed ', el('strong', {}, fmtTokens(item.tokensActuallyDistributed ?? item.tokensAllocated))),
-    el('span', {}, 'Initial claimants ', el('strong', {},
-      fmtWallets(item.initialClaimants?.value, item.initialClaimants?.qualifier))),
-    el('span', {}, 'Chain ', chainChip(item.chain)),
+    el('span', {}, `${t('airdrop.date')} `, el('strong', {}, fmtAirdropDate(item.airdropDate))),
+    el('span', {}, `${t('case.distributionValueLabel')} `, el('strong', {}, fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier))),
+    el('span', {}, `${t('airdrop.tokensDistributed')} `, el('strong', {}, fmtTokens(item.tokensActuallyDistributed ?? item.tokensAllocated))),
+    el('span', {}, `${t('common.chain')} `, chainChip(item.chain)),
   );
   if (!item.rankingComparable && item.rankingExclusionReason) {
     $('rankingFlag').replaceChildren(el('p', { class: 'note warn' },
-      `Excluded from the value-at-distribution ranking. ${item.rankingExclusionReason}`));
+      `${t('case.excludedPrefix')} ${item.rankingExclusionReason}`));
   }
+}
+
+/* Every renderer runs from the one loaded case, so a locale switch
+   re-runs the same set — no string on the page is left in the old
+   language. Sections a renderer removed (no lore, no tokenomics)
+   stay removed: their hosts are gone and the renderers no-op. */
+let currentItem = null;
+
+function renderAll(item) {
+  renderHero(item);
+  renderLore(item);
+  renderTopCards(item);
+  renderFlow(item);
+  renderValuations(item);
+  renderTokenomics(item);
+  factorList('whyList', item.whyItSucceeded, t('case.noSuccessFactors'));
+  factorList('weaknessList', item.weaknesses, t('case.noWeaknesses'));
+  $('mechanism').textContent = item.distributionMechanism;
+  $('antiSybil').replaceChildren(
+    ...(item.antiSybilRules?.length
+      ? item.antiSybilRules.map((rule) => el('li', {}, rule))
+      : [el('li', { class: 'muted' }, item.antiSybilNote || t('case.noAntiSybil'))]),
+  );
+  renderAfter(item);
+  $('lessonList').replaceChildren(...item.lessons.map((lesson) => el('li', {}, lesson)));
+  renderSources(item);
 }
 
 async function init() {
@@ -361,30 +583,16 @@ async function init() {
     const data = await loadAirdrops();
     const item = findCase(data, slug);
     if (!item) throw new Error(`No airdrop case for “${slug}”`);
-    renderHero(item);
-    renderLore(item);
-    renderTopCards(item);
-    renderFlow(item);
-    renderValuations(item);
-    renderTokenomics(item);
-    factorList('whyList', item.whyItSucceeded, 'No success factors are documented for this distribution.');
-    factorList('weaknessList', item.weaknesses, 'No weaknesses are documented for this distribution.');
-    $('mechanism').textContent = item.distributionMechanism;
-    $('antiSybil').replaceChildren(
-      ...(item.antiSybilRules?.length
-        ? item.antiSybilRules.map((rule) => el('li', {}, rule))
-        : [el('li', { class: 'muted' }, item.antiSybilNote || 'No anti-sybil rules were published.')]),
-    );
-    renderAfter(item);
-    $('lessonList').replaceChildren(...item.lessons.map((lesson) => el('li', {}, lesson)));
-    renderSources(item);
-    $('updatedAt').textContent = fmtClock(Date.now());
-    setStatus('Case research ready · every figure sourced', 'ok');
+    currentItem = item;
+    renderAll(item);
   } catch (error) {
     console.error(error);
-    setStatus(`Case research unavailable: ${error.message}`, 'err');
   }
 }
+
+window.addEventListener('localechange', () => {
+  if (currentItem) renderAll(currentItem);
+});
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();

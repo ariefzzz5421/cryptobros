@@ -9,6 +9,7 @@
    2026 trend points, flagged derived wherever they appear. */
 
 import { el, fmtClock, fmtNum } from './utils.js';
+import { t, localeTag } from './i18n.js';
 import { rankBoard, rankCard } from './ranking-board.js';
 import { renderPaymentsChart } from './payments-chart.js';
 import { chainIcon } from './chain-icons.js';
@@ -16,6 +17,17 @@ import { chainLabel } from './chain-brands.js';
 
 const $ = (id) => document.getElementById(id);
 const state = { data: null, monthly: null, cardRanking: 'oct' };
+
+/* The page's dataset is the October 2026 snapshot; its month labels
+   are formatted per locale instead of stored as English strings. */
+const SNAPSHOT_MONTH = '2026-10';
+const TRACKING_START = '2023-03';
+const monthFmt = (options) => new Intl.DateTimeFormat(localeTag(), { timeZone: 'UTC', ...options });
+const monthLong = () => monthFmt({ month: 'long', year: 'numeric' }).format(new Date(`${SNAPSHOT_MONTH}-01T00:00:00Z`));
+const monthShortYear = () => monthFmt({ month: 'short', year: 'numeric' }).format(new Date(`${SNAPSHOT_MONTH}-01T00:00:00Z`));
+const monthName = () => monthFmt({ month: 'long' }).format(new Date(`${SNAPSHOT_MONTH}-01T00:00:00Z`));
+const monthShortName = () => monthFmt({ month: 'short' }).format(new Date(`${SNAPSHOT_MONTH}-01T00:00:00Z`));
+const trackingStartLabel = () => monthFmt({ month: 'long', year: 'numeric' }).format(new Date(`${TRACKING_START}-01T00:00:00Z`));
 
 function setStatus(text, kind = 'busy') {
   $('statusText').textContent = text;
@@ -59,7 +71,7 @@ function letterMark(name, size = 40) {
     : (words[0] || name).slice(0, 2);
   return el('span', {
     class: `neobank-logo is-fallback${size <= 28 ? ' is-small' : ''}`,
-    'aria-label': `${name} mark`,
+    'aria-label': t('pay.markAlt').replace('{name}', name),
   }, el('span', { class: 'neobank-logo-fallback', 'aria-hidden': 'true' }, initials.toUpperCase()));
 }
 
@@ -84,11 +96,11 @@ function projectMark(entry, size = 40) {
    researched per entry and stored in the data file with its source.
    Entries without a verifiable date carry founded: null and show no
    line — a founding date is never inferred from tracked volume. The
-   card's other labels are plain English strings, so this line matches
-   them rather than going through the locale files. */
+   stored label is a date; the "Founded" word itself is UI chrome and
+   comes from the dictionary. */
 function foundedLine(entry) {
   if (!entry.founded?.label) return null;
-  return el('p', { class: 'rank-card-founded' }, `Founded · ${entry.founded.label}`);
+  return el('p', { class: 'rank-card-founded' }, `${t('pay.founded')} · ${entry.founded.label}`);
 }
 
 /* --- KPI band ------------------------------------------------------------ */
@@ -96,13 +108,13 @@ function foundedLine(entry) {
 function renderKpis() {
   const { totals } = state.data;
   $('kpiCards').textContent = fmtUsdExact(totals.cards.octUsd);
-  $('kpiCardsSub').textContent = `${fmtMom(totals.cards.momPct)} · ${totals.cards.programs} programs · ${fmtUsdExact(totals.cards.allTimeUsd)} all-time`;
+  $('kpiCardsSub').textContent = `${fmtMom(totals.cards.momPct)} · ${totals.cards.programs} ${t('pay.programs')} · ${fmtUsdExact(totals.cards.allTimeUsd)} ${t('pay.allTime')}`;
   $('kpiRamps').textContent = fmtUsdExact(totals.ramps.octUsd);
-  $('kpiRampsSub').textContent = `${fmtMom(totals.ramps.momPct)} · ${fmtUsdExact(totals.ramps.allTimeUsd)} all-time`;
+  $('kpiRampsSub').textContent = `${fmtMom(totals.ramps.momPct)} · ${fmtUsdExact(totals.ramps.allTimeUsd)} ${t('pay.allTime')}`;
   $('kpiCommerce').textContent = fmtUsdExact(totals.commerce.octUsd);
-  $('kpiCommerceSub').textContent = `${fmtMom(totals.commerce.momPct)} · ${fmtUsdExact(totals.commerce.allTimeUsd)} all-time`;
+  $('kpiCommerceSub').textContent = `${fmtMom(totals.commerce.momPct)} · ${fmtUsdExact(totals.commerce.allTimeUsd)} ${t('pay.allTime')}`;
   $('kpiAgentic').textContent = fmtNum(totals.agentic.octCount);
-  $('kpiAgenticSub').textContent = `${fmtMom(totals.agentic.momPct)} · worth ${fmtUsdExact(totals.agentic.octValueUsd)} · ${fmtNum(totals.agentic.allTimeCount)} all-time`;
+  $('kpiAgenticSub').textContent = `${fmtMom(totals.agentic.momPct)} · ${t('pay.worth')} ${fmtUsdExact(totals.agentic.octValueUsd)} · ${fmtNum(totals.agentic.allTimeCount)} ${t('pay.allTime')}`;
   $('asOfLabel').textContent = state.data.asOf;
   $('updatedAt').textContent = fmtClock(Date.now());
 }
@@ -117,13 +129,15 @@ function renderTrend() {
 
 const CARD_RANKINGS = [
   {
-    id: 'oct', label: 'October 2026',
-    note: 'Ranked by stablecoin card spend in October 2026, the latest full month.',
+    id: 'oct',
+    label: () => monthLong(),
+    note: () => t('pay.cardRankingNoteOct').replace('{month}', monthLong()),
     sort: (a, b) => b.octUsd - a.octUsd,
   },
   {
-    id: 'allTime', label: 'All-time',
-    note: 'Ranked by all-time tracked card spend since Paymentscan began tracking in March 2023.',
+    id: 'allTime',
+    label: () => t('pay.allTimeLabel'),
+    note: () => t('pay.cardRankingNoteAllTime').replace('{month}', trackingStartLabel()),
     sort: (a, b) => b.allTimeUsd - a.allTimeUsd,
   },
 ];
@@ -135,16 +149,19 @@ function cardShare(program) {
 function renderCardRanking() {
   const definition = CARD_RANKINGS.find((entry) => entry.id === state.cardRanking) || CARD_RANKINGS[0];
   const rows = [...state.data.cardPrograms].sort(definition.sort);
-  $('cardRankingTitle').textContent = `Card programs by ${definition.id === 'oct' ? 'October spend' : 'all-time volume'}`;
-  $('cardRankingNote').textContent = definition.note;
+  $('cardRankingTitle').textContent = t('pay.cardProgramsBy').replace('{metric}',
+    definition.id === 'oct'
+      ? t('pay.octoberSpend').replace('{month}', monthName())
+      : t('pay.allTimeVolume'));
+  $('cardRankingNote').textContent = definition.note();
 
   const table = el('table', { class: 'data-table neobank-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, 'Program'),
-    el('th', { class: 'r', scope: 'col' }, 'Oct 2026 spend'),
-    el('th', { class: 'r', scope: 'col' }, 'Share of Oct'),
-    el('th', { class: 'r', scope: 'col' }, 'All-time volume'),
+    el('th', { scope: 'col' }, t('pay.colProgram')),
+    el('th', { class: 'r', scope: 'col' }, t('pay.colOctSpend').replace('{month}', monthShortYear())),
+    el('th', { class: 'r', scope: 'col' }, t('pay.colShareOf').replace('{month}', monthShortName())),
+    el('th', { class: 'r', scope: 'col' }, t('pay.colAllTimeVolume')),
   )));
   const body = el('tbody');
   rows.forEach((program, index) => body.append(el('tr', {},
@@ -160,16 +177,22 @@ function renderCardRanking() {
     rank: String(index + 1),
     logo: projectMark(program, 42),
     title: program.name,
-    subtitle: 'Stablecoin card program',
+    subtitle: t('pay.cardProgramSub'),
     metrics: [
-      { label: 'Oct 2026', value: fmtUsdExact(program.octUsd), note: program.octUsd > 0 ? `${fmtPct(cardShare(program))} of tracked spend` : 'no tracked spend in October' },
-      { label: 'All-time', value: fmtUsdExact(program.allTimeUsd) },
+      {
+        label: monthShortYear(),
+        value: fmtUsdExact(program.octUsd),
+        note: program.octUsd > 0
+          ? t('pay.ofTrackedSpend').replace('{pct}', fmtPct(cardShare(program)))
+          : t('pay.noTrackedSpend').replace('{month}', monthName()),
+      },
+      { label: t('pay.allTimeLabel'), value: fmtUsdExact(program.allTimeUsd) },
     ],
     footer: foundedLine(program),
   }));
 
   $('cardRanking').replaceChildren(rankBoard({
-    table, cards, label: 'Card programs ranked by stablecoin card spend',
+    table, cards, label: t('pay.cardsBoardAria'),
   }));
 }
 
@@ -179,7 +202,7 @@ function renderCardControls() {
     type: 'button',
     'aria-pressed': String(entry.id === state.cardRanking),
     onclick: () => { state.cardRanking = entry.id; renderCardControls(); renderCardRanking(); },
-  }, entry.label)));
+  }, entry.label())));
 }
 
 /* --- ramp provider ranking ------------------------------------------------- */
@@ -195,10 +218,10 @@ function renderRampRanking() {
   const table = el('table', { class: 'data-table neobank-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, 'Provider'),
-    el('th', { class: 'r', scope: 'col' }, 'Oct 2026 volume'),
-    el('th', { class: 'r', scope: 'col' }, 'Share of Oct'),
-    el('th', { class: 'r', scope: 'col' }, 'All-time volume'),
+    el('th', { scope: 'col' }, t('pay.colProvider')),
+    el('th', { class: 'r', scope: 'col' }, t('pay.colOctVolume').replace('{month}', monthShortYear())),
+    el('th', { class: 'r', scope: 'col' }, t('pay.colShareOf').replace('{month}', monthShortName())),
+    el('th', { class: 'r', scope: 'col' }, t('pay.colAllTimeVolume')),
   )));
   const body = el('tbody');
   rows.forEach((provider, index) => body.append(el('tr', {},
@@ -214,20 +237,22 @@ function renderRampRanking() {
     rank: String(index + 1),
     logo: projectMark(provider, 42),
     title: provider.name,
-    subtitle: 'On/off-ramp provider',
+    subtitle: t('pay.rampProviderSub'),
     metrics: [
       {
-        label: 'Oct 2026',
-        value: provider.octUsd != null ? fmtUsdExact(provider.octUsd) : 'Not published',
-        note: provider.sharePct != null ? `${fmtPct(provider.sharePct, 0)} of tracked volume` : 'no per-provider October split published',
+        label: monthShortYear(),
+        value: provider.octUsd != null ? fmtUsdExact(provider.octUsd) : t('case.notPublished'),
+        note: provider.sharePct != null
+          ? t('pay.ofTrackedVolume').replace('{pct}', fmtPct(provider.sharePct, 0))
+          : t('pay.noProviderSplit').replace('{month}', monthName()),
       },
-      { label: 'All-time', value: fmtUsdExact(provider.allTimeUsd) },
+      { label: t('pay.allTimeLabel'), value: fmtUsdExact(provider.allTimeUsd) },
     ],
     footer: foundedLine(provider),
   }));
 
   $('rampRanking').replaceChildren(rankBoard({
-    table, cards, label: 'Ramp providers ranked by volume',
+    table, cards, label: t('pay.rampsBoardAria'),
   }));
 }
 
@@ -237,11 +262,11 @@ function renderChains() {
   const rows = [...state.data.chains].sort((a, b) => b.cardUsd - a.cardUsd);
   const table = el('table', { class: 'data-table neobank-table' });
   table.append(el('thead', {}, el('tr', {},
-    el('th', { scope: 'col' }, 'Chain'),
-    el('th', { class: 'r', scope: 'col' }, 'Card spend'),
-    el('th', { class: 'r', scope: 'col' }, 'Ramp volume'),
-    el('th', { class: 'r', scope: 'col' }, 'Commerce'),
-    el('th', { class: 'r', scope: 'col' }, 'Agentic payments'),
+    el('th', { scope: 'col' }, t('common.chain')),
+    el('th', { class: 'r', scope: 'col' }, t('pay.cardSpend')),
+    el('th', { class: 'r', scope: 'col' }, t('pay.rampVolume')),
+    el('th', { class: 'r', scope: 'col' }, t('pay.colCommerce')),
+    el('th', { class: 'r', scope: 'col' }, t('pay.colAgentic')),
   )));
   const body = el('tbody');
   rows.forEach((chain) => body.append(el('tr', {},
@@ -273,11 +298,11 @@ function renderGrid() {
       el('div', { class: 'airdrop-card-head has-logo' },
         letterMark('Issuers'),
         el('span', { class: 'airdrop-project-copy' },
-          el('strong', { class: 'airdrop-card-title' }, 'Card issuers'),
-          el('small', {}, 'October 2026 settlement'),
+          el('strong', { class: 'airdrop-card-title' }, t('pay.issuersTitle')),
+          el('small', {}, t('pay.smallSettlement').replace('{month}', monthLong())),
         ),
       ),
-      el('p', { class: 'research-summary' }, 'Issuers settle card spend for the programs above; one program can run with more than one issuer, so issuer figures overlap.'),
+      el('p', { class: 'research-summary' }, t('pay.issuersSummary')),
       el('dl', { class: 'airdrop-card-stats' },
         ...issuers.map((issuer) => el('div', {},
           el('dt', {}, el('span', { class: 'neobank-name-cell' }, projectMark(issuer, 28), issuer.name)),
@@ -288,39 +313,43 @@ function renderGrid() {
       el('div', { class: 'airdrop-card-head has-logo' },
         letterMark('Currencies'),
         el('span', { class: 'airdrop-project-copy' },
-          el('strong', { class: 'airdrop-card-title' }, 'Settlement currencies'),
-          el('small', {}, 'October 2026 card spend'),
+          el('strong', { class: 'airdrop-card-title' }, t('pay.currenciesTitle')),
+          el('small', {}, t('pay.smallCardSpend').replace('{month}', monthLong())),
         ),
       ),
-      el('p', { class: 'research-summary' }, 'USDC settled half of the card spend that settled in stablecoins onchain in October.'),
+      el('p', { class: 'research-summary' }, t('pay.currenciesSummary')),
       statRows(currencies.map((currency) => [currency.symbol, fmtUsdExact(currency.octUsd)])),
     ),
     el('article', { class: 'airdrop-card research-card' },
       el('div', { class: 'airdrop-card-head has-logo' },
         letterMark('Commerce'),
         el('span', { class: 'airdrop-project-copy' },
-          el('strong', { class: 'airdrop-card-title' }, 'Crypto commerce'),
-          el('small', {}, 'October 2026 payments'),
+          el('strong', { class: 'airdrop-card-title' }, t('pay.commerceTitle')),
+          el('small', {}, t('pay.smallPayments').replace('{month}', monthLong())),
         ),
       ),
-      el('p', { class: 'research-summary' }, `${totals.commerce.leaders.join(' and ')} took the most commerce volume in October; Paymentscan does not publish a per-provider split.`),
+      el('p', { class: 'research-summary' }, t('pay.commerceSummary')
+        .replace('{leaders}', totals.commerce.leaders.join(` ${t('pay.and')} `))
+        .replace('{month}', monthName())),
       statRows([
-        ['October 2026', fmtUsdExact(totals.commerce.octUsd)],
-        ['All-time', fmtUsdExact(totals.commerce.allTimeUsd)],
+        [monthLong(), fmtUsdExact(totals.commerce.octUsd)],
+        [t('pay.allTimeLabel'), fmtUsdExact(totals.commerce.allTimeUsd)],
       ]),
     ),
     el('article', { class: 'airdrop-card research-card' },
       el('div', { class: 'airdrop-card-head has-logo' },
         letterMark('Agentic'),
         el('span', { class: 'airdrop-project-copy' },
-          el('strong', { class: 'airdrop-card-title' }, 'Agentic payments'),
-          el('small', {}, 'October 2026 settlements'),
+          el('strong', { class: 'airdrop-card-title' }, t('pay.colAgentic')),
+          el('small', {}, t('pay.smallSettlements').replace('{month}', monthLong())),
         ),
       ),
-      el('p', { class: 'research-summary' }, `Machine-initiated payments via x402 and MPP — most are cents each. ${topAgenticChain.name} settled the most in October.`),
+      el('p', { class: 'research-summary' }, t('pay.agenticSummary')
+        .replace('{chain}', topAgenticChain.name)
+        .replace('{month}', monthName())),
       statRows([
-        ['Payments', fmtNum(totals.agentic.octCount)],
-        ['Total value', fmtUsdExact(totals.agentic.octValueUsd)],
+        [t('pay.statPayments'), fmtNum(totals.agentic.octCount)],
+        [t('pay.statTotalValue'), fmtUsdExact(totals.agentic.octValueUsd)],
       ]),
     ),
   ];
@@ -360,13 +389,28 @@ async function init() {
     renderChains();
     renderGrid();
     renderMethod();
-    setStatus('Stablecoin payments ready · October 2026 · Source: Paymentscan', 'ok');
+    setStatus(t('pay.statusReady').replace('{month}', monthLong()), 'ok');
   } catch (error) {
     console.error(error);
-    setStatus(`Stablecoin payments unavailable: ${error.message}`, 'err');
+    setStatus(`${t('pay.statusUnavailable')}: ${error.message}`, 'err');
     $('cardRanking').replaceChildren(el('p', { class: 'error' }, error.message));
   }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
+
+/* The trend chart re-renders itself on localechange (its own listener
+   redraws from its closure state); everything else on the page is
+   re-rendered here from the loaded snapshot. */
+window.addEventListener('localechange', () => {
+  if (!state.data) return;
+  renderKpis();
+  renderCardControls();
+  renderCardRanking();
+  renderRampRanking();
+  renderChains();
+  renderGrid();
+  renderMethod();
+  setStatus(t('pay.statusReady').replace('{month}', monthLong()), 'ok');
+});

@@ -13,12 +13,12 @@
    the only computed figure, and the coverage line says so). */
 
 import { fmtUsd, el } from './utils.js';
+import { t, localeTag } from './i18n.js';
 import {
   ALL_TIME_AIRDROP_TOP_30, AIRDROP_RESEARCH_CUTOFF, airdropLogoUrl,
 } from './airdrop-leaderboard.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /* One flat colour per top token, stable across years. */
 const SEGMENT_COLORS = {
@@ -136,25 +136,35 @@ function buildSeries() {
 }
 
 function cutoffLabel() {
-  const [year, month, day] = AIRDROP_RESEARCH_CUTOFF.split('-').map(Number);
-  return `${day} ${MONTHS[month - 1]} ${year}`;
+  return new Intl.DateTimeFormat(localeTag(), {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(`${AIRDROP_RESEARCH_CUTOFF}T00:00:00Z`));
 }
+
+/* Segment names are state keys (and tickers); only the residual
+   bucket's name is UI text, translated at display points. */
+const segLabel = (segment) => (segment.name === 'Other' ? t('airdrop.other') : segment.name);
 
 export function renderAirdropChart(holder) {
   const data = buildSeries();
   const state = { selected: data.years.at(-1), hover: null, isolated: null };
 
-  const select = el('select', { class: 'month-select', 'aria-label': 'Year' });
-  const controls = el('div', { class: 'interactive-chart-controls' },
-    el('span', { class: 'chart-controls-note' }, 'Peak value of distributed allocation, by year'), select);
+  const select = el('select', { class: 'month-select', 'aria-label': t('label.year') });
+  const note = el('span', { class: 'chart-controls-note' }, t('airdrop.peakByYearNote'));
+  const controls = el('div', { class: 'interactive-chart-controls' }, note, select);
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
-  const legend = el('div', { class: 'pay-legend', 'aria-label': 'Tokens — select a token to isolate it' });
+  const legend = el('div', { class: 'pay-legend', 'aria-label': t('airdrop.tokensIsolateAria') });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
   const coverage = el('p', { class: 'chart-coverage' });
   holder.replaceChildren(controls, stage, legend, live, coverage);
   select.addEventListener('change', () => { state.selected = Number(select.value); draw(); });
 
   function draw() {
+    /* Chrome that is built once still follows the locale: refresh its
+       text on every draw (draw also runs on localechange). */
+    select.setAttribute('aria-label', t('label.year'));
+    note.textContent = t('airdrop.peakByYearNote');
+    legend.setAttribute('aria-label', t('airdrop.tokensIsolateAria'));
     const count = data.years.length;
     if (!data.years.includes(state.selected)) state.selected = data.years.at(-1);
     const selectedIndex = data.years.indexOf(state.selected);
@@ -176,7 +186,7 @@ export function renderAirdropChart(holder) {
       class: `pay-legend-chip pay-legend-all${!isolatedSegment ? ' is-active' : ''}`,
       'aria-pressed': String(!isolatedSegment),
       onclick: () => { state.isolated = null; state.hover = null; draw(); },
-    }, 'All');
+    }, t('common.all'));
     legend.replaceChildren(allChip, ...data.segments.map((segment, index) => {
       const active = isolatedSegment?.name === segment.name;
       const dot = () => el('i', {
@@ -201,13 +211,13 @@ export function renderAirdropChart(holder) {
         type: 'button',
         class: `pay-legend-chip${active ? ' is-active' : ''}`,
         'aria-pressed': String(active),
-        'aria-label': active ? 'Show all tokens again' : `Show ${segment.name} only`,
+        'aria-label': active ? t('chart.showAllAgain') : t('chart.showOnly').replace('{name}', segLabel(segment)),
         onclick: () => {
           state.isolated = active ? null : segment.name;
           state.hover = null;
           draw();
         },
-      }, mark, segment.name);
+      }, mark, segLabel(segment));
       if (active) chip.style.setProperty('--seg-active', segmentColor(segment.name, index));
       return chip;
     }));
@@ -217,17 +227,17 @@ export function renderAirdropChart(holder) {
     const prevTotal = selectedIndex > 0 ? data.totals[selectedIndex - 1] : null;
     const yoy = (value, prev) => (prev ? ((value / prev) - 1) * 100 : null);
     const yoySpan = (pct, prevYear) => el('span', { class: `sel-mom num ${pct >= 0 ? 'up' : 'down'}` },
-      `${pct >= 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}% vs ${prevYear} · computed from the board`);
+      `${pct >= 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}% vs ${prevYear} · ${t('chart.computedFromBoard')}`);
     const readout = [el('strong', {}, String(state.selected))];
     if (isolatedSegment) {
       const value = isolatedSegment.values[selectedIndex];
       const prev = selectedIndex > 0 ? isolatedSegment.values[selectedIndex - 1] : null;
-      readout.push(el('span', { class: 'num' }, `${isolatedSegment.name} ${fmtUsd(value, 2)}`));
-      readout.push(el('span', { class: 'num' }, `${fmtShare(value, total)} of the year`));
+      readout.push(el('span', { class: 'num' }, `${segLabel(isolatedSegment)} ${fmtUsd(value, 2)}`));
+      readout.push(el('span', { class: 'num' }, t('airdrop.ofYear').replace('{share}', fmtShare(value, total))));
       const pct = yoy(value, prev);
       if (pct != null && Number.isFinite(pct)) readout.push(yoySpan(pct, data.years[selectedIndex - 1]));
     } else {
-      readout.push(el('span', { class: 'num' }, `Peak value ${fmtUsd(total, 2)}`));
+      readout.push(el('span', { class: 'num' }, `${t('airdrop.peakValue')} ${fmtUsd(total, 2)}`));
       const pct = yoy(total, prevTotal);
       if (pct != null && Number.isFinite(pct)) readout.push(yoySpan(pct, data.years[selectedIndex - 1]));
       /* Top contributor = the year's largest single board entry, never
@@ -236,12 +246,12 @@ export function renderAirdropChart(holder) {
       const top = data.topEntries[selectedIndex];
       if (top) {
         readout.push(el('span', { class: 'num' },
-          `Top token: ${top.project} (${top.symbol}) ${fmtUsd(top.valueUsd, 1)} · ${fmtShare(top.valueUsd, total)}`));
+          `${t('airdrop.topToken')}: ${top.project} (${top.symbol}) ${fmtUsd(top.valueUsd, 1)} · ${fmtShare(top.valueUsd, total)}`));
       }
     }
     live.replaceChildren(...readout);
 
-    coverage.textContent = `Peak value (allocation × all-time high) by distribution year · Top 30 board · Snapshot ${cutoffLabel()}`;
+    coverage.textContent = t('airdrop.coverage').replace('{date}', cutoffLabel());
 
     /* --- bars --- */
     stage.replaceChildren();
@@ -263,8 +273,8 @@ export function renderAirdropChart(holder) {
       role: 'img',
       tabindex: '0',
       'aria-label': isolatedSegment
-        ? `${isolatedSegment.name} peak airdrop value by distribution year, ${data.years[0]} to ${data.years.at(-1)}. Use the year dropdown or the left and right arrow keys to inspect a year.`
-        : `Airdrop peak value by distribution year, ${data.years[0]} to ${data.years.at(-1)}, stacked by token. Use the year dropdown or the left and right arrow keys to inspect a year.`,
+        ? `${t('airdrop.chartAriaIsolated').replace('{name}', segLabel(isolatedSegment))} ${data.years[0]}–${data.years.at(-1)}.`
+        : `${t('airdrop.chartAria')} ${data.years[0]}–${data.years.at(-1)}.`,
     });
 
     for (let value = 0; value <= yMax; value += step) {
@@ -377,18 +387,18 @@ export function renderAirdropChart(holder) {
           el('strong', {}, String(data.years[index])),
           el('span', { class: 'chart-tip-row' },
             el('i', { class: 'chart-tip-dot', style: `background:${segmentColor(isolatedSegment.name, isolatedIndex)}` }),
-            el('span', { class: 'chart-tip-label' }, `${isolatedSegment.name} · ${fmtShare(value, yearTotal)}`),
+            el('span', { class: 'chart-tip-label' }, `${segLabel(isolatedSegment)} · ${fmtShare(value, yearTotal)}`),
             el('b', { class: 'chart-tip-value' }, fmtUsd(value, 1)),
           ),
           el('span', { class: 'chart-tip-row chart-tip-total' },
-            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, 'Total'),
+            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, t('common.total')),
             el('b', { class: 'chart-tip-value' }, fmtUsd(yearTotal, 2)),
           ),
         ];
         rows = 1;
       } else {
         const entries = data.segments
-          .map((segment, segIndex) => ({ name: segment.name, value: segment.values[index], color: segmentColor(segment.name, segIndex) }))
+          .map((segment, segIndex) => ({ name: segLabel(segment), value: segment.values[index], color: segmentColor(segment.name, segIndex) }))
           .filter((entry) => entry.value > 0)
           .sort((a, b) => b.value - a.value);
         body = [
@@ -399,7 +409,7 @@ export function renderAirdropChart(holder) {
             el('b', { class: 'chart-tip-value' }, fmtUsd(entry.value, 1)),
           )),
           el('span', { class: 'chart-tip-row chart-tip-total' },
-            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, 'Total'),
+            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, t('common.total')),
             el('b', { class: 'chart-tip-value' }, fmtUsd(yearTotal, 2)),
           ),
         ];
@@ -487,5 +497,6 @@ export function renderAirdropChart(holder) {
 
   draw();
   window.addEventListener('themechange', draw);
+  window.addEventListener('localechange', draw);
   window.addEventListener('resize', draw);
 }

@@ -75,28 +75,38 @@ export const RANKINGS = [
   {
     id: 'distribution',
     label: 'Value at distribution',
+    labelKey: 'airdrop.distributionValue',
     note: 'Tokens distributed × a sourced distribution-day price',
     rank: rankByDistributionValue,
   },
   {
     id: 'peak',
     label: 'Peak value',
+    labelKey: 'airdrop.peakValue',
     note: 'The same tokens at the token’s all-time high — not the value distributed',
     rank: rankByPeakValue,
   },
   {
     id: 'recipients',
     label: 'Recipient wallets',
+    labelKey: 'label.recipientWallets',
     note: 'Recipients where measured, otherwise the eligible set',
     rank: rankByRecipients,
   },
   {
     id: 'year',
     label: 'Year',
+    labelKey: 'label.year',
     note: 'Most recent distribution first',
     rank: rankByYear,
   },
 ];
+
+/* The ranking's label in the active locale. The English `label` stays
+   as the stable fallback and as the value the phrase walker matches. */
+export function rankingLabel(entry) {
+  return entry?.labelKey ? t(entry.labelKey, entry.label) : entry?.label || '';
+}
 
 /* --- Wallet-count discipline -------------------------------------------- */
 
@@ -106,33 +116,33 @@ export function walletFunnel(item) {
   return [
     {
       id: 'eligible',
-      label: 'Eligible wallets',
+      label: t('airdrop.eligibleWallets'),
       value: item.eligibleWallets?.value ?? null,
       qualifier: item.eligibleWallets?.qualifier ?? null,
       definition: item.eligibleWallets?.definition ?? null,
       note: item.eligibleWallets?.note ?? null,
       source: item.eligibleWallets?.source ?? null,
-      fallback: 'Exact eligible-wallet count not publicly disclosed.',
+      fallback: t('airdrop.fallbackEligible'),
     },
     {
       id: 'claimants',
-      label: 'Claimed in the initial window',
+      label: t('airdrop.claimedInitial'),
       value: item.initialClaimants?.value ?? null,
       qualifier: item.initialClaimants?.qualifier ?? null,
       definition: item.initialClaimants?.definition ?? null,
       asOf: item.initialClaimants?.asOf ?? null,
       source: item.initialClaimants?.source ?? null,
-      fallback: 'Initial claimant count not separately reported.',
+      fallback: t('airdrop.fallbackClaimants'),
     },
     {
       id: 'recipients',
-      label: 'Observed recipient addresses',
+      label: t('airdrop.observedRecipients'),
       value: item.finalRecipientAddresses?.value ?? null,
       qualifier: item.finalRecipientAddresses?.qualifier ?? null,
       definition: item.finalRecipientAddresses?.definition ?? null,
       asOf: item.finalRecipientAddresses?.asOf ?? null,
       source: item.finalRecipientAddresses?.source ?? null,
-      fallback: 'Final on-chain recipient count not published.',
+      fallback: t('airdrop.fallbackRecipients'),
     },
   ];
 }
@@ -146,11 +156,25 @@ export function recipientCount(item) {
     ?? null;
 }
 
+/* Which wallet population backs the headline count, as a stable id.
+   Callers that branch on the population use this, never the label —
+   the label is localized display text. */
+export function recipientStage(item) {
+  if (Number.isFinite(item.finalRecipientAddresses?.value)) return 'recipients';
+  if (Number.isFinite(item.initialClaimants?.value)) return 'claimants';
+  if (Number.isFinite(item.eligibleWallets?.value)) return 'eligible';
+  return 'none';
+}
+
+const STAGE_LABEL_KEYS = {
+  recipients: 'airdrop.stageRecipients',
+  claimants: 'airdrop.stageClaimants',
+  eligible: 'airdrop.stageEligible',
+  none: 'airdrop.stageNone',
+};
+
 export function recipientCountLabel(item) {
-  if (Number.isFinite(item.finalRecipientAddresses?.value)) return 'observed recipients';
-  if (Number.isFinite(item.initialClaimants?.value)) return 'initial claimants';
-  if (Number.isFinite(item.eligibleWallets?.value)) return 'eligible wallets';
-  return 'not disclosed';
+  return t(STAGE_LABEL_KEYS[recipientStage(item)]);
 }
 
 /* --- Formatting --------------------------------------------------------- */

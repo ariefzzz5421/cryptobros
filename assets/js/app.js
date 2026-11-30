@@ -20,16 +20,18 @@ import {
 } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { flagImage } from './country-flags.js';
-import { getLocale, localeTag } from './i18n.js';
+import { localeTag, t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const isId = () => getLocale() === 'id';
 const coverageLabel = (value) => {
-  if (!isId()) return value;
-  return String(value || '')
-    .replace(/^tracked top (\d+) basket$/i, 'keranjang $1 koin teratas')
-    .replace(/^tracked basket$/i, 'keranjang terpantau');
+  const text = String(value || '');
+  const top = /^tracked top (\d+) basket$/i.exec(text);
+  if (top) return t('home.coverageTopBasket').replace('{count}', top[1]);
+  if (/^tracked basket$/i.test(text)) return t('home.coverageTrackedBasket');
+  return text;
 };
+
+let detailRow = null;
 
 const state = {
   agg: null,
@@ -98,7 +100,7 @@ function renderMapSection() {
   renderSeqLegend($('mapLegend'), {
     min: 0,
     max: agg.rows[0]?.volUsd || 0,
-    label: '24h volume',
+    label: t('common.volume24h'),
     fmt: fmtUsdShort,
   });
 
@@ -133,7 +135,10 @@ function renderMapSection() {
         el('span', { style: { width: `${(g.volUsd / rmax) * 100}%`, background: seqColor(0.25 + 0.6 * perceptual(g.volUsd, rmax)) } }),
       ),
       el('div', { class: 'region-meta muted' },
-        `${fmtUsd(g.volUsd, 1)} · ${g.places} jurisdictions · ${fmtNum(g.count)} exchanges`),
+        t('home.regionMeta')
+          .replace('{volume}', fmtUsd(g.volUsd, 1))
+          .replace('{places}', String(g.places))
+          .replace('{exchanges}', fmtNum(g.count))),
     ));
   }
 
@@ -145,17 +150,19 @@ function renderJurisdictionTable(agg) {
   const holder = $('jurTable');
   holder.innerHTML = '';
   const table = el('table', { class: 'data-table' });
-  table.append(el('caption', {}, `${agg.rows.length} jurisdictions across ${fmtNum(agg.exchangeCount)} tracked exchanges`));
+  table.append(el('caption', {}, t('home.jurisdictionsAcross')
+    .replace('{count}', String(agg.rows.length))
+    .replace('{exchanges}', fmtNum(agg.exchangeCount))));
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, 'Jurisdiction'),
-    el('th', { scope: 'col' }, 'Region'),
-    el('th', { scope: 'col', class: 'r' }, '24h volume'),
-    el('th', { scope: 'col', class: 'r' }, 'Share'),
-    el('th', { scope: 'col', class: 'r' }, 'Exchanges'),
-    el('th', { scope: 'col', class: 'r' }, 'Average'),
-    el('th', { scope: 'col', class: 'r' }, 'Median'),
-    el('th', { scope: 'col' }, 'Largest exchange'),
+    el('th', { scope: 'col' }, t('table.jurisdiction')),
+    el('th', { scope: 'col' }, t('table.region')),
+    el('th', { scope: 'col', class: 'r' }, t('common.volume24h')),
+    el('th', { scope: 'col', class: 'r' }, t('table.share')),
+    el('th', { scope: 'col', class: 'r' }, t('table.exchanges')),
+    el('th', { scope: 'col', class: 'r' }, t('home.average')),
+    el('th', { scope: 'col', class: 'r' }, t('home.median')),
+    el('th', { scope: 'col' }, t('home.largestExchange')),
   )));
   const tb = el('tbody');
   agg.rows.forEach((r, i) => {
@@ -180,7 +187,7 @@ function renderJurisdictionTable(agg) {
   if (agg.unknownUsd > 0) {
     table.append(el('tfoot', {}, el('tr', {},
       el('td', {}, ''),
-      el('td', { colspan: '2' }, 'Unregistered / unknown'),
+      el('td', { colspan: '2' }, t('home.unregistered')),
       el('td', { class: 'r num' }, fmtUsd(agg.unknownUsd)),
       el('td', { class: 'r num' }, `${((agg.unknownUsd / agg.grandTotal) * 100).toFixed(2)}%`),
       el('td', { class: 'r num' }, fmtNum(agg.unknownCount)),
@@ -212,7 +219,8 @@ function syncRankSelection(name) {
 
 function renderDetail(row) {
   const card = $('detailCard');
-  if (!row) { card.hidden = true; card.innerHTML = ''; syncRankSelection(null); return; }
+  if (!row) { card.hidden = true; card.innerHTML = ''; detailRow = null; syncRankSelection(null); return; }
+  detailRow = row;
   const agg = state.agg;
   const rank = agg.rows.indexOf(row) + 1;
 
@@ -221,19 +229,19 @@ function renderDetail(row) {
     el('div', { class: 'detail-head' },
       flagImage(row.name),
       el('h3', {}, row.name),
-      el('span', { class: 'pill' }, `Rank #${rank}`),
+      el('span', { class: 'pill' }, t('map.rankPill').replace('{rank}', String(rank))),
       el('span', { class: 'pill ghost' }, row.region),
-      el('button', { class: 'btn sm ghost', type: 'button', onclick: () => map.reset() }, 'Close'),
+      el('button', { class: 'btn sm ghost', type: 'button', onclick: () => map.reset() }, t('common.close')),
     ),
     el('div', { class: 'detail-stats' },
-      stat('24h volume', fmtUsd(row.volUsd)),
-      stat('Mapped share', `${(row.share * 100).toFixed(2)}%`),
-      stat('Exchanges', fmtNum(row.count)),
-      stat('Average / exchange', fmtUsd(row.avgUsd)),
-      stat('Median / exchange', fmtUsd(row.medianUsd)),
-      stat('Time zone', row.tz != null ? `UTC${row.tz >= 0 ? '+' : '−'}${Math.abs(row.tz)}` : '—'),
+      stat(t('common.volume24h'), fmtUsd(row.volUsd)),
+      stat(t('map.mappedShare'), `${(row.share * 100).toFixed(2)}%`),
+      stat(t('table.exchanges'), fmtNum(row.count)),
+      stat(t('map.avgPerExchange'), fmtUsd(row.avgUsd)),
+      stat(t('map.medianPerExchange'), fmtUsd(row.medianUsd)),
+      stat(t('home.timeZone'), row.tz != null ? `UTC${row.tz >= 0 ? '+' : '−'}${Math.abs(row.tz)}` : '—'),
     ),
-    el('h4', {}, `Exchanges registered in ${row.name}`),
+    el('h4', {}, t('home.exchangesRegisteredIn').replace('{name}', row.name)),
     exchangeTable(row),
   );
   card.hidden = false;
@@ -251,11 +259,11 @@ function exchangeTable(row) {
   const btc = state.btcPrice || 0;
   const table = el('table', { class: 'data-table compact' });
   table.append(el('thead', {}, el('tr', {},
-    el('th', { scope: 'col' }, 'Exchange'),
-    el('th', { scope: 'col', class: 'r' }, '24h volume'),
-    el('th', { scope: 'col', class: 'r' }, 'Local share'),
-    el('th', { scope: 'col', class: 'r' }, 'Trust'),
-    el('th', { scope: 'col', class: 'r' }, 'Founded'),
+    el('th', { scope: 'col' }, t('table.exchange')),
+    el('th', { scope: 'col', class: 'r' }, t('common.volume24h')),
+    el('th', { scope: 'col', class: 'r' }, t('home.localShare')),
+    el('th', { scope: 'col', class: 'r' }, t('home.trust')),
+    el('th', { scope: 'col', class: 'r' }, t('pay.founded')),
   )));
   const tb = el('tbody');
   for (const ex of row.exchanges.slice(0, 15)) {
@@ -287,7 +295,7 @@ function exchangeTable(row) {
         href: ex.url,
         target: '_blank',
         rel: 'noreferrer',
-        title: `Open ${ex.name}`,
+        title: t('home.openExchange').replace('{name}', ex.name),
       }, ex.name)
       : el('strong', {}, ex.name);
     tb.append(el('tr', {},
@@ -336,13 +344,16 @@ async function loadHours({ force = false } = {}) {
   const basket = state.basket === 'meme' ? MEME_BASKET : MAJOR_BASKET;
   const tf = TIMEFRAMES.find((t) => t.key === state.timeframe) || TIMEFRAMES[2];
 
-  $('hourProfile').innerHTML = '<div class="chart-loading"><span class="spinner"></span> Loading 1-hour candles…</div>';
-  status(`Loading ${tf.label.toLowerCase()} of candles…`, 'busy');
+  $('hourProfile').innerHTML = `<div class="chart-loading"><span class="spinner"></span> ${t('home.loadingCandles')}</div>`;
+  status(t('home.loadingTfCandles').replace('{tf}', tf.label.toLowerCase()), 'busy');
 
   try {
     const { provider, series, failed, cached } = await fetchCandleSet(basket, tf.hours, {
       force,
-      onProgress: (done, total, label) => status(`${label} candles: ${done}/${total} coins…`, 'busy'),
+      onProgress: (done, total, label) => status(t('home.candlesProgress')
+        .replace('{label}', label)
+        .replace('{done}', String(done))
+        .replace('{total}', String(total)), 'busy'),
     });
 
     state.candleProvider = provider;
@@ -351,10 +362,10 @@ async function loadHours({ force = false } = {}) {
     state.analysis = analyzeHours(state.hourly, tf.hours);
 
     renderHourSection();
-    status('Data ready', 'ok',
-      `candles: ${provider}${cached ? ' (cache)' : ''}${failed.length ? ` · ${failed.length} coins skipped` : ''}`);
+    status(t('home.dataReady'), 'ok',
+      `${t('home.candlesSource').replace('{provider}', provider)}${cached ? ` ${t('home.fromCache')}` : ''}${failed.length ? ` · ${t('home.coinsSkipped').replace('{count}', String(failed.length))}` : ''}`);
     if (failed.length) {
-      toast(`Skipped: ${failed.map((f) => f.key).join(', ')} — unavailable on ${provider}.`, 'warn');
+      toast(t('home.skippedToast').replace('{coins}', failed.map((f) => f.key).join(', ')).replace('{provider}', provider), 'warn');
     }
   } catch (err) {
     /* Presentation rule (owner, round #10): a failed candle load renders
@@ -365,7 +376,7 @@ async function loadHours({ force = false } = {}) {
     $('hourProfile').innerHTML = '';
     $('hourMatrix').innerHTML = '';
     $('hourInsights').innerHTML = '';
-    status('Market data ready', 'ok');
+    status(t('home.marketDataReady'), 'ok');
   } finally {
     state.loadingHours = false;
   }
@@ -376,17 +387,18 @@ function renderHourSection() {
   if (!an) return;
 
   renderHourProfile($('hourProfile'), an, { tooltip: $('hourTip') });
+  fixHourProfileAria();
   renderHourMatrix($('hourMatrix'), an, { tooltip: $('hourTip') });
   renderCoverageNote(an);
 
   renderSeqLegend($('matrixLegend'), {
-    min: 0, max: an.matrixMax, label: 'Average volume', fmt: fmtUsdShort,
+    min: 0, max: an.matrixMax, label: t('home.avgVolume'), fmt: fmtUsdShort,
   });
 
   /* Legenda sesi */
   const ls = $('hourLegendSessions');
   ls.innerHTML = '';
-  ls.append(el('span', { class: 'legend-title' }, 'Market sessions'));
+  ls.append(el('span', { class: 'legend-title' }, t('home.marketSessions')));
   for (const s of an.sessions) {
     ls.append(el('span', { class: 'legend-item' },
       el('span', { class: 'legend-swatch', style: { background: s.color } }),
@@ -414,11 +426,16 @@ function renderCoverageNote(an) {
   const short = gotDays < wantDays * 0.95;
 
   const text = short
-    ? `Requested ${tf.label.toLowerCase()}, but ${Math.round(gotDays)} days are available. `
-      + `${state.candleProvider} limits 1-hour candle depth; all values below use the returned `
-      + `${Math.round(gotDays)} days (${an.hours} hourly observations).`
-    : `Analysis window: ${Math.round(gotDays)} days (${an.hours} 1-hour observations from ${state.candleProvider}), `
-      + `ending ${fmtClock(an.to)}.`;
+    ? t('home.coverageShort')
+      .replaceAll('{tf}', tf.label.toLowerCase())
+      .replaceAll('{days}', String(Math.round(gotDays)))
+      .replace('{provider}', state.candleProvider)
+      .replace('{hours}', String(an.hours))
+    : t('home.coverageWindow')
+      .replace('{days}', String(Math.round(gotDays)))
+      .replace('{hours}', String(an.hours))
+      .replace('{provider}', state.candleProvider)
+      .replace('{time}', fmtClock(an.to));
 
   holder.append(el('p', { class: `note coverage-note${short ? ' warn' : ''}` }, text));
 }
@@ -437,43 +454,52 @@ function renderHourInsights(an) {
 
   const cards = [
     {
-      tag: 'Peak hour',
+      tag: t('home.peakHour'),
       big: `${peakWibRange} WIB`,
       sub: `${peakUtcRange} UTC`,
-      body: `Average ${fmtUsd(an.peak.avg)} per hour — ${fmtPct(an.peak.vsAvg * 100, 0)} versus the daily average.`,
+      body: t('home.peakHourBody')
+        .replace('{avg}', fmtUsd(an.peak.avg))
+        .replace('{pct}', fmtPct(an.peak.vsAvg * 100, 0)),
       accent: true,
     },
     {
-      tag: 'Highest 3-hour block',
+      tag: t('home.bestBlock'),
       big: `${blockWib} WIB`,
       sub: `${blockUtc} UTC`,
-      body: `Average ${fmtUsd(an.bestBlock.avg)} per hour across three consecutive hours.`,
+      body: t('home.bestBlockBody').replace('{avg}', fmtUsd(an.bestBlock.avg)),
     },
     {
-      tag: 'Average volume',
+      tag: t('home.avgVolume'),
       big: `${fmtUsd(an.avgPerHour)}`,
-      sub: 'per hour',
-      body: `${fmtUsd(an.totalVol)} total across ${Math.round(an.days)} days — equivalent to ${fmtUsd(an.avgPerHour * 24)} per day.`,
+      sub: t('home.perHour'),
+      body: t('home.avgVolumeBody')
+        .replace('{total}', fmtUsd(an.totalVol))
+        .replace('{days}', String(Math.round(an.days)))
+        .replace('{perDay}', fmtUsd(an.avgPerHour * 24)),
     },
     {
-      tag: 'Lowest-volume hour',
+      tag: t('home.quietHour'),
       big: `${quietWib} WIB`,
       sub: `${hourRange(an.quiet.utc)} UTC`,
-      body: `${fmtUsd(an.quiet.avg)} per hour. Peak-to-quiet ratio: ${an.peakRatio.toFixed(1)}×.`,
+      body: t('home.quietBody')
+        .replace('{avg}', fmtUsd(an.quiet.avg))
+        .replace('{ratio}', an.peakRatio.toFixed(1)),
     },
     {
-      tag: 'Highest-volume session',
+      tag: t('home.topSession'),
       big: topSession.label.replace(' session', ''),
       sub: `${pad2(topSession.wibStart)}:00–${pad2(topSession.wibEnd)}:00 WIB`,
-      body: `${(topSession.share * 100).toFixed(0)}% of daily volume, averaging ${fmtUsd(topSession.avg)} per hour.`,
+      body: t('home.topSessionBody')
+        .replace('{share}', (topSession.share * 100).toFixed(0))
+        .replace('{avg}', fmtUsd(topSession.avg)),
     },
     {
-      tag: 'Highest-volume day',
+      tag: t('home.topDay'),
       big: DOW_ID[an.bestDay.dow],
-      sub: `${fmtUsd(an.bestDay.avg)} / hour`,
+      sub: `${fmtUsd(an.bestDay.avg)} ${t('home.perHourSuffix')}`,
       body: wkDelta >= 0
-        ? `Weekdays average ${fmtPct(wkDelta, 0)} versus weekends.`
-        : `Weekends average ${fmtPct(-wkDelta, 0)} versus weekdays.`,
+        ? t('home.weekdaysVs').replace('{pct}', fmtPct(wkDelta, 0))
+        : t('home.weekendsVs').replace('{pct}', fmtPct(-wkDelta, 0)),
     },
   ];
 
@@ -492,11 +518,11 @@ function renderSessionTable(an) {
   h.innerHTML = '';
   const t = el('table', { class: 'data-table compact' });
   t.append(el('thead', {}, el('tr', {},
-    el('th', { scope: 'col' }, 'Session'),
+    el('th', { scope: 'col' }, t('home.session')),
     el('th', { scope: 'col' }, 'WIB'),
     el('th', { scope: 'col' }, 'UTC'),
-    el('th', { scope: 'col', class: 'r' }, 'Average/hour'),
-    el('th', { scope: 'col', class: 'r' }, 'Share'),
+    el('th', { scope: 'col', class: 'r' }, t('home.avgPerHour')),
+    el('th', { scope: 'col', class: 'r' }, t('table.share')),
   )));
   const tb = el('tbody');
   for (const s of an.sessions) {
@@ -512,8 +538,7 @@ function renderSessionTable(an) {
   }
   t.append(tb);
   h.append(t,
-    el('p', { class: 'note' },
-      'Session windows overlap (Europe 14:00–23:00 WIB, US 20:00–04:00 WIB), so their shares can sum above 100%.'));
+    el('p', { class: 'note' }, t('home.sessionOverlapNote')));
 }
 
 function renderCoinHourTable(an) {
@@ -521,11 +546,11 @@ function renderCoinHourTable(an) {
   h.innerHTML = '';
   const t = el('table', { class: 'data-table compact' });
   t.append(el('thead', {}, el('tr', {},
-    el('th', { scope: 'col' }, 'Coin'),
-    el('th', { scope: 'col' }, 'Peak hour · WIB'),
+    el('th', { scope: 'col' }, t('home.coin')),
+    el('th', { scope: 'col' }, t('home.peakHourWib')),
     el('th', { scope: 'col' }, 'UTC'),
-    el('th', { scope: 'col', class: 'r' }, 'Average/hour'),
-    el('th', { scope: 'col', class: 'r' }, 'Total'),
+    el('th', { scope: 'col', class: 'r' }, t('home.avgPerHour')),
+    el('th', { scope: 'col', class: 'r' }, t('common.total')),
   )));
   const tb = el('tbody');
   for (const c of an.perCoin) {
@@ -541,8 +566,9 @@ function renderCoinHourTable(an) {
   h.append(t);
 
   if (state.candleFailed.length) {
-    h.append(el('p', { class: 'note' },
-      `Unavailable on ${state.candleProvider}: ${state.candleFailed.map((f) => f.key).join(', ')}.`));
+    h.append(el('p', { class: 'note' }, t('home.unavailableOn')
+      .replace('{provider}', state.candleProvider)
+      .replace('{coins}', state.candleFailed.map((f) => f.key).join(', '))));
   }
 }
 
@@ -550,15 +576,15 @@ function renderHourTable(an) {
   const h = $('hourTable');
   h.innerHTML = '';
   const t = el('table', { class: 'data-table compact' });
-  t.append(el('caption', {}, 'Average volume by hour, ordered by WIB'));
+  t.append(el('caption', {}, t('home.hourTableCaption')));
   t.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, 'WIB'),
     el('th', { scope: 'col' }, 'UTC'),
-    el('th', { scope: 'col', class: 'r' }, 'Average'),
-    el('th', { scope: 'col', class: 'r' }, 'Median'),
-    el('th', { scope: 'col', class: 'r' }, 'High'),
-    el('th', { scope: 'col', class: 'r' }, 'vs average'),
-    el('th', { scope: 'col', class: 'r' }, 'Share'),
+    el('th', { scope: 'col', class: 'r' }, t('home.average')),
+    el('th', { scope: 'col', class: 'r' }, t('home.median')),
+    el('th', { scope: 'col', class: 'r' }, t('home.high')),
+    el('th', { scope: 'col', class: 'r' }, t('home.vsAverage')),
+    el('th', { scope: 'col', class: 'r' }, t('table.share')),
   )));
   const tb = el('tbody');
   for (let wib = 0; wib < 24; wib++) {
@@ -580,8 +606,10 @@ function renderHourTable(an) {
 
 function updateHourKpi(an) {
   $('kpiPeakHour').textContent = `${hourRange(an.peak.wib)} WIB`;
-  $('kpiPeakSub').textContent =
-    `${hourRange(an.peak.utc)} UTC · ${fmtUsd(an.peak.avg)}/hour · ${fmtPct(an.peak.vsAvg * 100, 0)} vs average`;
+  $('kpiPeakSub').textContent = t('home.peakSub')
+    .replace('{utc}', hourRange(an.peak.utc))
+    .replace('{avg}', fmtUsd(an.peak.avg))
+    .replace('{pct}', fmtPct(an.peak.vsAvg * 100, 0));
 }
 
 /* ============================================================
@@ -599,9 +627,7 @@ function snapshotDate() {
 }
 
 function snapshotStamp() {
-  return isId()
-    ? `Snapshot ${snapshotDate()} · Sumber: ${MARKETCAP_SNAPSHOT.source}`
-    : `Snapshot ${snapshotDate()} · Source: ${MARKETCAP_SNAPSHOT.source}`;
+  return `${t('common.snapshot')} ${snapshotDate()} · ${t('common.source')}: ${MARKETCAP_SNAPSHOT.source}`;
 }
 
 /* The command deck leads with the global market, and the market API has
@@ -621,9 +647,9 @@ function renderGlobalDeck() {
 
   const set = (id, text) => { const node = $(id); if (node) node.textContent = text; };
   set('heroGlobalMarketCap', fmtUsd(total));
-  set('heroGlobalDominance', isId()
-    ? `Dominasi BTC ${fmtDom(btcDom)} · ETH ${fmtDom(ethDom)}`
-    : `BTC ${fmtDom(btcDom)} · ETH ${fmtDom(ethDom)} dominance`);
+  set('heroGlobalDominance', t('home.dominanceLine')
+    .replace('{btc}', fmtDom(btcDom))
+    .replace('{eth}', fmtDom(ethDom)));
   set('heroGlobalSource', snapshotStamp());
   set('commandBtcDominance', fmtDom(btcDom));
   set('commandEthDominance', fmtDom(ethDom));
@@ -691,7 +717,7 @@ function renderMemeMarketShare() {
   const rest = Number.isFinite(total) ? Math.max(total - covered, 0) : 0;
   const segments = [
     ...ranked.map((coin) => ({ label: coin.sym, value: coin.mcap })),
-    ...(rest > 0 ? [{ label: isId() ? 'Lainnya' : 'Rest', value: rest }] : []),
+    ...(rest > 0 ? [{ label: t('home.rest'), value: rest }] : []),
   ];
   const denominator = Number.isFinite(total) && total > 0 ? total : covered;
 
@@ -704,16 +730,18 @@ function renderMemeMarketShare() {
   $('commandMemeVolume').textContent = fmtUsd(market.volume24hUsd);
   $('commandMemeShare').textContent = Number.isFinite(market.shareOfCrypto)
     ? `${market.shareOfCrypto.toFixed(2)}%`
-    : 'Unavailable';
+    : t('common.unavailable');
   $('memeMarketCoverage').textContent = market.isCategoryTotal
-    ? 'CoinGecko category total · top holdings by market cap'
-    : `Partial · ${coverageLabel(market.coverage)}`;
+    ? t('home.categoryTotalNote')
+    : `${t('home.partialPrefix')} · ${coverageLabel(market.coverage)}`;
   $('heroMarketSource').textContent = market.isCategoryTotal
-    ? `CoinGecko category · ${fmtClock(market.updatedAt || Date.now())}`
-    : `${coverageLabel(market.coverage)} fallback · ${fmtClock(market.updatedAt || Date.now())}`;
+    ? t('home.categoryStamp').replace('{time}', fmtClock(market.updatedAt || Date.now()))
+    : t('home.coverageFallbackStamp')
+      .replace('{coverage}', coverageLabel(market.coverage))
+      .replace('{time}', fmtClock(market.updatedAt || Date.now()));
 
   holder.replaceChildren(
-    el('div', { class: 'market-share-bar', role: 'img', 'aria-label': isId() ? 'Pangsa kapitalisasi pasar memecoin per token' : 'Memecoin market-cap share by token' },
+    el('div', { class: 'market-share-bar', role: 'img', 'aria-label': t('home.shareBarAria') },
       ...segments.map((segment, index) => el('span', {
         class: `market-share-segment market-share-${Math.min(index + 1, 7)}`,
         style: `--share:${denominator > 0 ? (segment.value / denominator) * 100 : 0}%`,
@@ -735,7 +763,7 @@ function renderMemeInsights(coins) {
   if (!g) return;
   g.innerHTML = '';
   const field = CHANGE_FIELDS[state.changeField];
-  const fieldLabel = isId() ? ({ '1 hour': '1 jam', '24 hours': '24 jam', '7 days': '7 hari' }[field.label] || field.label) : field.label;
+  const fieldLabel = t(field.labelKey, field.label);
   const top = coins.slice(0, 40);
   const totalVol = top.reduce((s, c) => s + c.vol, 0);
   const totalMcap = top.reduce((s, c) => s + (c.mcap || 0), 0);
@@ -746,12 +774,20 @@ function renderMemeInsights(coins) {
   const top3Share = totalVol > 0 ? top.slice(0, 3).reduce((s, c) => s + c.vol, 0) / totalVol : 0;
 
   const cards = [
-    { tag: isId() ? 'Volume memecoin · 24 jam' : 'Memecoin volume · 24h', big: fmtUsd(totalVol), sub: isId() ? `${top.length} koin teratas` : `top ${top.length} coins`,
-      body: isId() ? `Rasio volume terhadap kapitalisasi 24 jam: ${(turnover * 100).toFixed(1)}% dari ${fmtUsd(totalMcap)}.` : `24h volume-to-market-cap ratio: ${(turnover * 100).toFixed(1)}% of ${fmtUsd(totalMcap)}.` },
-    { tag: isId() ? 'Volume terbesar' : 'Largest volume', big: leader.sym, sub: fmtUsd(leader.vol),
-      body: isId() ? `${leader.name}: ${((leader.vol / totalVol) * 100).toFixed(1)}% dari volume keranjang. Tiga teratas: ${(top3Share * 100).toFixed(0)}%.` : `${leader.name}: ${((leader.vol / totalVol) * 100).toFixed(1)}% of basket volume. Top three: ${(top3Share * 100).toFixed(0)}%.` },
-    { tag: isId() ? 'Koin naik' : 'Coins up', big: `${gainers}/${withCh.length}`, sub: `${isId() ? 'selama' : 'over'} ${fieldLabel}`,
-      body: isId() ? `${gainers} dari ${withCh.length} koin mencatat perubahan positif selama ${fieldLabel}.` : `${gainers} of ${withCh.length} coins recorded a positive ${field.label} change.` },
+    { tag: t('home.memeVolTag'), big: fmtUsd(totalVol), sub: t('home.topCoins').replace('{count}', String(top.length)),
+      body: t('home.memeVolBody')
+        .replace('{pct}', (turnover * 100).toFixed(1))
+        .replace('{total}', fmtUsd(totalMcap)) },
+    { tag: t('home.largestVolTag'), big: leader.sym, sub: fmtUsd(leader.vol),
+      body: t('home.largestVolBody')
+        .replace('{name}', leader.name)
+        .replace('{pct}', ((leader.vol / totalVol) * 100).toFixed(1))
+        .replace('{top3}', (top3Share * 100).toFixed(0)) },
+    { tag: t('home.coinsUpTag'), big: `${gainers}/${withCh.length}`, sub: t('home.overField').replace('{field}', fieldLabel),
+      body: t('home.coinsUpBody')
+        .replaceAll('{gainers}', String(gainers))
+        .replace('{total}', String(withCh.length))
+        .replace('{field}', fieldLabel) },
   ];
 
   for (const c of cards) {
@@ -784,8 +820,7 @@ function initHoursWhenVisible() {
   const holder = $('hourProfile');
   const section = holder?.closest('.panel');
   if (!holder || !section) return;
-  holder.replaceChildren(el('p', { class: 'lazy-data-note' },
-    'Hourly candles load when this section approaches the viewport.'));
+  holder.replaceChildren(el('p', { class: 'lazy-data-note' }, t('home.lazyCandlesNote')));
 
   const activate = () => {
     if (state.hoursActivated) return;
@@ -812,13 +847,13 @@ function initHoursWhenVisible() {
    ============================================================ */
 
 async function boot({ force = false } = {}) {
-  status('Loading market data…', 'busy');
+  status(t('home.loadingMarketData'), 'busy');
 
   /* Peta bisa digambar segera setelah geometri siap */
   const geoP = fetchWorldTopo()
     .then((topo) => { map.setTopology(topo); })
     .catch((e) => {
-      $('mapLoading').innerHTML = `<span class="error">Map geometry could not load: ${escapeHtml(e.message)}</span>`;
+      $('mapLoading').innerHTML = `<span class="error">${t('home.mapGeometryError')}: ${escapeHtml(e.message)}</span>`;
       throw e;
     });
 
@@ -848,7 +883,7 @@ async function boot({ force = false } = {}) {
     renderMapSection();
   } catch (e) {
     console.error(e);
-    status(`Some market data could not load: ${e.message}`, 'err');
+    status(`${t('home.someMarketDataFailed')}: ${e.message}`, 'err');
   }
 
   await Promise.allSettled([coinsP, globalP, memeMarketP]);
@@ -856,11 +891,11 @@ async function boot({ force = false } = {}) {
     renderMemeSection();
     renderMemeMarketShare();
   }
-  else $('treemap').innerHTML = '<p class="error">Memecoin data is temporarily unavailable. The source may be rate limited.</p>';
+  else $('treemap').innerHTML = `<p class="error">${t('home.memecoinUnavailable')}</p>`;
 
   $('footUpdated').textContent = fmtClock(Date.now());
   state.overviewStamp = overviewStamp();
-  status('Market data ready', 'ok', `BTC ${fmtPrice(state.btcPrice)}`);
+  status(t('home.marketDataReady'), 'ok', `BTC ${fmtPrice(state.btcPrice)}`);
 }
 
 /* ============================================================
@@ -907,6 +942,7 @@ function wireControls() {
   observeWidth($('hourProfile'), () => {
     if (!state.analysis) return;
     renderHourProfile($('hourProfile'), state.analysis, { tooltip: $('hourTip') });
+    fixHourProfileAria();
     renderCoverageNote(state.analysis); // render ulang grafik menghapus catatan
   });
 
@@ -964,7 +1000,7 @@ function init() {
   setInterval(tickClock, 1000);
   boot().catch((e) => {
     console.error(e);
-    status(`Could not load: ${e.message}`, 'err');
+    status(`${t('home.couldNotLoad')}: ${e.message}`, 'err');
   });
 
   /* Pembaruan senyap di latar. Jarak tiap sumber dipisah agar batas rate
@@ -1006,6 +1042,13 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
 
+/* hours.js owns the profile SVG and its English aria-label; the label
+   is re-applied from the dictionary after every profile render so a
+   locale switch never leaves the English original behind. */
+function fixHourProfileAria() {
+  $('hourProfile')?.querySelector('svg')?.setAttribute('aria-label', t('home.hourProfileAria'));
+}
+
 window.addEventListener('localechange', () => {
   renderGlobalDeck();
   renderCapSection();
@@ -1013,4 +1056,10 @@ window.addEventListener('localechange', () => {
     renderMemeSection();
     renderMemeMarketShare();
   }
+  if (state.agg) {
+    renderMapSection();
+    const fresh = detailRow && state.agg.rows.find((r) => r.name === detailRow.name);
+    if (fresh) renderDetail(fresh);
+  }
+  if (state.analysis) renderHourSection();
 });

@@ -11,7 +11,7 @@ import { t } from './i18n.js';
 import { chainChip } from './chain-icons.js';
 import { tableScroll } from './ranking-board.js';
 import {
-  loadAirdrops, RANKINGS, recipientCount, recipientCountLabel,
+  loadAirdrops, RANKINGS, rankingLabel, recipientCount, recipientCountLabel, recipientStage,
   fmtBigUsd, fmtWallets, fmtTokens, fmtAirdropDate,
 } from './airdrop-config.js';
 import {
@@ -90,7 +90,7 @@ function top30Rows() {
 function renderTop30Controls() {
   const years = [...new Set(ALL_TIME_AIRDROP_TOP_30.map((item) => item.year))].sort((a, b) => b - a);
   const controls = [
-    { id: 'all', label: 'All years' },
+    { id: 'all', label: t('label.allYears') },
     ...years.map((year) => ({ id: String(year), label: String(year) })),
   ];
   $('top30Controls').replaceChildren(...controls.map((entry) => el('button', {
@@ -114,8 +114,8 @@ function caseOpenButton(item) {
   return el('a', {
     class: 'airdrop-open-btn',
     href: `/airdrops/${item.slug}/`,
-    'aria-label': `Open the ${item.project} airdrop case`,
-  }, 'Case', el('span', { class: 'airdrop-open-arrow', 'aria-hidden': 'true' }, '→'));
+    'aria-label': t('airdrop.openCaseAria').replace('{project}', item.project),
+  }, t('airdrop.case'), el('span', { class: 'airdrop-open-arrow', 'aria-hidden': 'true' }, '→'));
 }
 
 function renderTop30() {
@@ -123,9 +123,9 @@ function renderTop30() {
   const table = el('table', { class: 'data-table airdrop-top30-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, 'Project'),
-    el('th', { scope: 'col' }, 'Year'),
-    el('th', { class: 'r', scope: 'col' }, 'Peak value of allocation'),
+    el('th', { scope: 'col' }, t('common.project')),
+    el('th', { scope: 'col' }, t('label.year')),
+    el('th', { class: 'r', scope: 'col' }, t('airdrop.peakAllocationShort')),
     el('th', { class: 'r', scope: 'col' }, ''),
   )));
   const body = el('tbody');
@@ -133,7 +133,7 @@ function renderTop30() {
   rows.forEach((item) => {
     const projectCopy = el('span', { class: 'airdrop-project-copy' },
       projectNameNode(item),
-      el('small', {}, `$${item.symbol}${item.round ? ` · round ${item.round}` : ''}`),
+      el('small', {}, `$${item.symbol}${item.round ? ` · ${t('airdrop.roundLabel').replace('{n}', String(item.round))}` : ''}`),
     );
 
     body.append(el('tr', {},
@@ -156,7 +156,7 @@ function renderTop30() {
         projectLogo(item),
         el('span', { class: 'airdrop-project-copy' },
           projectNameNode(item),
-          el('small', {}, `$${item.symbol}${item.round ? ` · round ${item.round}` : ''}`),
+          el('small', {}, `$${item.symbol}${item.round ? ` · ${t('airdrop.roundLabel').replace('{n}', String(item.round))}` : ''}`),
         ),
       ),
       el('div', { class: 'airdrop-card-value' },
@@ -179,7 +179,7 @@ function rankingValue(item, rankingId) {
   if (rankingId === 'peak') {
     return {
       value: fmtBigUsd(item.peakValueOfDistributedTokensUsd),
-      label: 'Peak value of distributed allocation',
+      label: t('label.peakAllocation'),
     };
   }
   if (rankingId === 'recipients') {
@@ -189,30 +189,30 @@ function rankingValue(item, rankingId) {
     };
   }
   if (rankingId === 'year') {
-    return { value: fmtAirdropDate(item.airdropDate), label: 'Airdrop date' };
+    return { value: fmtAirdropDate(item.airdropDate), label: t('airdrop.date') };
   }
   return {
     value: fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier),
-    label: 'Value at distribution',
+    label: t('airdrop.distributionValue'),
   };
 }
 
 /* Column header for the metric the board is ranked on. It cannot come
    from rankingValue(): for the recipients ranking that helper's label
    is the per-case wallet basis, which lives in the Wallets column. */
-const METRIC_HEADERS = {
-  distribution: 'Value at distribution',
-  peak: 'Peak value of allocation',
-  recipients: 'Recipient wallets',
-  year: 'Airdrop date',
+const METRIC_HEADER_KEYS = {
+  distribution: 'airdrop.distributionValue',
+  peak: 'airdrop.peakAllocationShort',
+  recipients: 'label.recipientWallets',
+  year: 'airdrop.date',
 };
 
 function claimWindowLabel(item) {
   const start = item.claimStart ? fmtAirdropDate(item.claimStart) : null;
   const end = item.claimEnd ? fmtAirdropDate(item.claimEnd) : null;
   if (start && end) return `${start} – ${end}`;
-  if (start) return `From ${start}`;
-  if (end) return `Until ${end}`;
+  if (start) return t('airdrop.claimFrom').replace('{date}', start);
+  if (end) return t('airdrop.claimUntil').replace('{date}', end);
   return null;
 }
 
@@ -223,26 +223,26 @@ function previewFacts(item) {
   const facts = [];
   if (Number.isFinite(item.valueAtDistributionUsd)) {
     facts.push({
-      label: 'Value at distribution',
+      label: t('airdrop.distributionValue'),
       value: fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier),
     });
   }
   if (Number.isFinite(item.peakValueOfDistributedTokensUsd)) {
-    facts.push({ label: 'Peak value', value: fmtBigUsd(item.peakValueOfDistributedTokensUsd) });
+    facts.push({ label: t('airdrop.peakValue'), value: fmtBigUsd(item.peakValueOfDistributedTokensUsd) });
   }
   const distributed = item.tokensActuallyDistributed ?? item.tokensAllocated;
   if (Number.isFinite(distributed)) {
-    facts.push({ label: 'Tokens distributed', value: fmtTokens(distributed) });
+    facts.push({ label: t('airdrop.tokensDistributed'), value: fmtTokens(distributed) });
   }
   if (Number.isFinite(item.percentSupplyDistributed)) {
-    facts.push({ label: 'Share of supply', value: `${item.percentSupplyDistributed}%` });
+    facts.push({ label: t('airdrop.shareOfSupply'), value: `${item.percentSupplyDistributed}%` });
   }
   const wallets = recipientCount(item);
   if (Number.isFinite(wallets)) {
-    facts.push({ label: 'Wallets', value: fmtWallets(wallets), note: recipientCountLabel(item) });
+    facts.push({ label: t('airdrop.wallets'), value: fmtWallets(wallets), note: recipientCountLabel(item) });
   }
   const claimWindow = claimWindowLabel(item);
-  if (claimWindow) facts.push({ label: 'Claim window', value: claimWindow });
+  if (claimWindow) facts.push({ label: t('airdrop.claimWindow'), value: claimWindow });
   return facts;
 }
 
@@ -273,25 +273,32 @@ function previewRow(item) {
    (both live in the row's expand-preview) instead of scrolling
    sideways. Clicking a row opens the preview under it; only one
    preview is ever open, and re-sorting closes it. */
+const RANKING_TITLE_KEYS = {
+  distribution: 'airdrop.titleDistribution',
+  peak: 'airdrop.titlePeak',
+  recipients: 'airdrop.titleRecipients',
+  year: 'airdrop.titleYear',
+};
+
 function renderRanking() {
   const definition = RANKINGS.find((entry) => entry.id === state.ranking) || RANKINGS[0];
   const rows = definition.rank(state.data.cases);
   state.previewSlug = null;
-  $('rankingTitle').textContent = `Ranked by ${definition.label.toLowerCase()}`;
+  $('rankingTitle').textContent = t(RANKING_TITLE_KEYS[state.ranking], rankingLabel(definition));
 
   const excluded = state.data.cases.filter((item) => !item.rankingComparable);
   $('rankingExcluded').textContent = excluded.length
-    ? `Excluded from the strict ranking: ${excluded.map((item) => item.tokenSymbol).join(', ')} — a distribution-day valuation could not be reconstructed from a source. Each still has a full case article.`
+    ? t('airdrop.excludedNote').replace('{tokens}', excluded.map((item) => item.tokenSymbol).join(', '))
     : '';
 
   const table = el('table', { class: 'data-table airdrop-table airdrop-rank-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, 'Token'),
-    el('th', { class: 'r', scope: 'col' }, METRIC_HEADERS[state.ranking] || definition.label),
-    el('th', { class: 'r col-wallets', scope: 'col' }, 'Wallets'),
-    el('th', { class: 'col-date', scope: 'col' }, 'Date'),
-    el('th', { class: 'r', scope: 'col' }, el('span', { class: 'sr-only' }, 'Preview')),
+    el('th', { scope: 'col' }, t('common.token')),
+    el('th', { class: 'r', scope: 'col' }, t(METRIC_HEADER_KEYS[state.ranking], rankingLabel(definition))),
+    el('th', { class: 'r col-wallets', scope: 'col' }, t('airdrop.wallets')),
+    el('th', { class: 'col-date', scope: 'col' }, t('common.date')),
+    el('th', { class: 'r', scope: 'col' }, el('span', { class: 'sr-only' }, t('common.preview'))),
   )));
   const body = el('tbody');
 
@@ -308,16 +315,17 @@ function renderRanking() {
       type: 'button',
       class: 'airdrop-preview-toggle',
       'aria-expanded': 'false',
-      'aria-label': `Preview ${item.project}`,
+      'aria-label': t('airdrop.previewAria').replace('{project}', item.project),
     }, '▾');
     const row = el('tr', { class: 'clickable' },
       el('td', { class: 'rank-cell num' }, String(index + 1)),
+      /* Ticker only in the row: the full project name lives in the
+         expand-preview header and on the case page. A name like
+         "ApeCoin DAO / Yuga Labs" was the widest min-content in the
+         table and collided with the metric column on phones. */
       el('td', {}, el('span', { class: 'airdrop-project-cell' },
         projectLogo(item, { small: true }),
-        el('span', { class: 'airdrop-project-copy' },
-          el('a', { class: 'table-link', href: `/airdrops/${item.slug}/` }, item.project),
-          el('small', { class: 'muted' }, `$${item.tokenSymbol}`),
-        ),
+        el('a', { class: 'table-link airdrop-ticker-link', href: `/airdrops/${item.slug}/` }, `$${item.tokenSymbol}`),
       )),
       el('td', { class: 'r num airdrop-metric-cell' }, metric.value),
       el('td', { class: 'r col-wallets' },
@@ -345,7 +353,7 @@ function renderRanking() {
   table.append(body);
 
   $('airdropTable').replaceChildren(tableScroll(table,
-    `Airdrops ranked by ${definition.label.toLowerCase()}`));
+    t('airdrop.tableAria').replace('{metric}', rankingLabel(definition))));
 }
 
 function renderControls() {
@@ -359,7 +367,7 @@ function renderControls() {
         renderControls();
         renderRanking();
       },
-    }, entry.label);
+    }, rankingLabel(entry));
     return button;
   }));
 }
@@ -379,15 +387,15 @@ function renderGrid() {
     el('p', { class: 'research-summary' }, item.productBeforeToken),
     el('dl', { class: 'airdrop-card-stats' },
       el('div', {},
-        el('dt', {}, 'Value at distribution'),
+        el('dt', {}, t('airdrop.distributionValue')),
         el('dd', { class: 'num' }, fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier)),
       ),
       el('div', {},
-        el('dt', {}, recipientCountLabel(item) === 'not disclosed' ? 'Wallets' : recipientCountLabel(item)),
+        el('dt', {}, recipientStage(item) === 'none' ? t('airdrop.wallets') : recipientCountLabel(item)),
         el('dd', { class: 'num' }, fmtWallets(recipientCount(item))),
       ),
     ),
-    el('a', { class: 'case-card-cta', href: `/airdrops/${item.slug}/` }, 'Read case'),
+    el('a', { class: 'case-card-cta', href: `/airdrops/${item.slug}/` }, t('airdrop.readCase')),
   )));
 }
 
@@ -396,8 +404,8 @@ function renderMethod() {
   $('methodList').replaceChildren(
     el('li', {}, method.rankingRule),
     el('li', {}, method.secondaryRule),
-    el('li', {}, 'Eligible wallets, initial claimants and observed recipient addresses are stored and displayed as three separate measurements. A recipient count is never presented as an eligibility count.'),
-    el('li', {}, 'Every numeric claim carries a source, labelled official, on-chain, research, press or derived. A field the research could not source is shown as unavailable rather than estimated.'),
+    el('li', {}, t('airdrop.methodWallets')),
+    el('li', {}, t('airdrop.methodSources')),
   );
   $('methodWhy').textContent = method.whyNotTheUsualList;
 }
@@ -416,7 +424,7 @@ async function init() {
     setStatus(t('label.airdropResearchReady'), 'ok');
   } catch (error) {
     console.error(error);
-    setStatus(`Airdrop research unavailable: ${error.message}`, 'err');
+    setStatus(`${t('airdrop.researchUnavailable')}: ${error.message}`, 'err');
     $('airdropTable').replaceChildren(el('p', { class: 'error' }, error.message));
   }
 }
@@ -425,10 +433,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 
 window.addEventListener('localechange', () => {
-  if (!state.data) return;
   renderTop30Controls();
   renderTop30();
+  if (!state.data) return;
   renderControls();
   renderRanking();
   renderGrid();
+  renderMethod();
 });

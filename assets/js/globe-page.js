@@ -15,6 +15,7 @@ import { GlobeMap, attachFullscreenToggle } from './globe-map.js';
 import { renderSeqLegend } from './hours.js';
 import { fmtUsd, fmtUsdShort, fmtNum, fmtClock, el, seqColor } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
+import { t } from './i18n.js';
 import { flagImage } from './country-flags.js';
 
 const $ = (id) => document.getElementById(id);
@@ -29,10 +30,10 @@ function setStatus(text, kind = 'busy') {
 
 function renderSourceState() {
   const state = getExchangeSourceState();
-  const source = state.source || 'exchange source';
+  const source = state.source || t('map.exchangeSource');
   const text = state.preserved
-    ? `3D globe ready · retained broader cached coverage (${state.coverage.countries} jurisdictions)`
-    : `3D globe ready · ${source}`;
+    ? `${t('map.globeReady')} · ${t('map.retainedCoverage').replace('{count}', String(state.coverage.countries))}`
+    : `${t('map.globeReady')} · ${source}`;
   setStatus(text, 'ok');
   $('updatedAt').textContent = fmtClock(state.fetchedAt || Date.now());
 }
@@ -44,7 +45,7 @@ function renderMapData(exchanges, btc) {
   renderSeqLegend($('mapLegend'), {
     min: 0,
     max: aggregate.rows[0]?.volUsd || 0,
-    label: '24h reported volume',
+    label: t('map.reportedVolume'),
     fmt: fmtUsdShort,
   });
   renderRankings();
@@ -82,7 +83,7 @@ function renderDetail(row) {
     el('div', { class: 'detail-head' },
       flagImage(row.name),
       el('h3', {}, row.name),
-      el('span', { class: 'pill' }, `Rank #${rank}`),
+      el('span', { class: 'pill' }, t('map.rankPill').replace('{rank}', String(rank))),
       el('span', { class: 'pill ghost' }, row.region),
       el('button', {
         class: 'btn sm ghost', type: 'button', onclick: () => {
@@ -90,13 +91,13 @@ function renderDetail(row) {
           map.render();
           renderDetail(null);
         },
-      }, 'Close'),
+      }, t('common.close')),
     ),
     el('div', { class: 'detail-stats' },
-      stat('24h volume', fmtUsd(row.volUsd)),
-      stat('Mapped share', `${(row.share * 100).toFixed(2)}%`),
-      stat('Exchanges', fmtNum(row.count)),
-      stat('Average / exchange', fmtUsd(row.avgUsd)),
+      stat(t('common.volume24h'), fmtUsd(row.volUsd)),
+      stat(t('map.mappedShare'), `${(row.share * 100).toFixed(2)}%`),
+      stat(t('table.exchanges'), fmtNum(row.count)),
+      stat(t('map.avgPerExchange'), fmtUsd(row.avgUsd)),
     ),
     exchangeTable(row),
   );
@@ -115,9 +116,9 @@ function stat(label, value) {
 function exchangeTable(row) {
   const table = el('table', { class: 'data-table compact' });
   table.append(el('thead', {}, el('tr', {},
-    el('th', {}, 'Exchange'),
-    el('th', { class: 'r' }, '24h volume'),
-    el('th', { class: 'r' }, 'Trust score'),
+    el('th', {}, t('table.exchange')),
+    el('th', { class: 'r' }, t('common.volume24h')),
+    el('th', { class: 'r' }, t('table.trustScore')),
   )));
   const body = el('tbody');
   for (const exchange of row.exchanges.slice(0, 10)) {
@@ -165,15 +166,17 @@ function renderRankings() {
   const top = aggregate.rows.find((row) => row.lat != null && row.lon != null) || aggregate.rows[0];
   $('topLocation').textContent = top?.name || '—';
   $('topVolume').textContent = top ? fmtUsd(top.volUsd) : '—';
-  $('topShare').textContent = top ? `${(top.share * 100).toFixed(1)}% of mapped volume` : '—';
-  $('mapCoverage').textContent = `${fmtNum(aggregate.exchangeCount)} exchanges · ${aggregate.rows.length} jurisdictions`;
+  $('topShare').textContent = top ? t('map.ofMappedVolume').replace('{share}', `${(top.share * 100).toFixed(1)}%`) : '—';
+  $('mapCoverage').textContent = t('map.coverageLine')
+    .replace('{exchanges}', fmtNum(aggregate.exchangeCount))
+    .replace('{jurisdictions}', String(aggregate.rows.length));
 
   const list = $('rankList');
   list.replaceChildren();
   aggregate.rows.slice(0, 15).forEach((row, index) => {
     const item = el('li', {
       class: `rank-item${map?.selectedName === row.name ? ' is-selected' : ''}`,
-      tabindex: '0', role: 'button', 'aria-label': `Focus ${row.name} on globe`,
+      tabindex: '0', role: 'button', 'aria-label': t('map.focusOnGlobe').replace('{name}', row.name),
     },
       el('span', { class: 'rank-n' }, String(index + 1)),
       flagImage(row.name) || el('span', { class: 'rank-dot', style: { background: index === 0 ? 'var(--warn)' : seqColor(0.55) } }),
@@ -197,11 +200,11 @@ function renderTable() {
   const table = el('table', { class: 'data-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', {}, '#'),
-    el('th', {}, 'Jurisdiction'),
-    el('th', {}, 'Region'),
-    el('th', { class: 'r' }, '24h volume'),
-    el('th', { class: 'r' }, 'Share'),
-    el('th', { class: 'r' }, 'Exchanges'),
+    el('th', {}, t('table.jurisdiction')),
+    el('th', {}, t('table.region')),
+    el('th', { class: 'r' }, t('common.volume24h')),
+    el('th', { class: 'r' }, t('table.share')),
+    el('th', { class: 'r' }, t('table.exchanges')),
   )));
   const body = el('tbody');
   aggregate.rows.forEach((row, index) => {
@@ -228,7 +231,7 @@ function renderTable() {
 }
 
 async function load({ force = false } = {}) {
-  setStatus('Loading 3D globe and exchange volume…', 'busy');
+  setStatus(t('map.statusLoading'), 'busy');
   $('mapLoading').hidden = false;
 
   const topology = await fetchWorldTopo();
@@ -245,7 +248,7 @@ async function load({ force = false } = {}) {
     ]);
   } catch (err) {
     console.error(err);
-    setStatus(`Volume data unavailable (${err.message})`, 'err');
+    setStatus(`${t('map.volumeUnavailable')} (${err.message})`, 'err');
     return;
   }
   renderMapData(exchanges, btc);
@@ -269,8 +272,8 @@ function init() {
 
   load().catch((error) => {
     console.error(error);
-    $('mapLoading').innerHTML = `<span class="error">Globe could not load: ${error.message}</span>`;
-    setStatus('Some globe data could not load', 'err');
+    $('mapLoading').innerHTML = `<span class="error">${t('map.globeLoadError')}: ${error.message}</span>`;
+    setStatus(t('map.someDataFailed'), 'err');
   });
 
   /* The browser checks the same-origin backend every ten seconds. The globe
@@ -291,3 +294,12 @@ function init() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
+
+window.addEventListener('localechange', () => {
+  if (!aggregate) return;
+  renderRankings();
+  renderTable();
+  renderSourceState();
+  const selected = aggregate.rows.find((row) => row.name === map?.selectedName);
+  if (selected) renderDetail(selected);
+});

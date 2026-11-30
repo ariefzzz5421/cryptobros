@@ -44,6 +44,37 @@
       "tokensDistributedBasis": "claimed",
       "tokensDistributedNote": "23.7M ARKM claimed as of the launch-day report. A later report put claims nearer 27.9M by the end of the claim period; the launch-day figure is used here because it is the total the 47,000+ claimant count belongs to.",
       "percentSupplyDistributed": 2.37,
+      "allocation": [
+        {
+          "label": "Ecosystem Incentives & Grants",
+          "pct": 37.3
+        },
+        {
+          "label": "Core Contributors",
+          "pct": 20
+        },
+        {
+          "label": "Investors",
+          "pct": 17.5
+        },
+        {
+          "label": "Foundation Treasury",
+          "pct": 17.2
+        },
+        {
+          "label": "Binance Launchpad",
+          "pct": 5
+        },
+        {
+          "label": "Advisors",
+          "pct": 3
+        }
+      ],
+      "allocationSource": {
+        "label": "HTX — What Is Arkham (ARKM)? Use Cases, Mechanism & Risks",
+        "url": "https://www.htx.com/tokens/ARKM/",
+        "kind": "research"
+      },
       "eligibleWallets": {
         "value": null,
         "definition": "Members of the Arkham Private Beta waitlist and participants in the Arkham Bounty Program. Per-user allocation scaled with activity on the Arkham platform.",
@@ -226,6 +257,38 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "150M APE is the holder allocation reported at distribution. A separate claimed-token total for the 90-day claim window is not sourced here.",
       "percentSupplyDistributed": 15,
+      "allocation": [
+        {
+          "label": "Airdrop to BAYC/MAYC NFT holders (within Ecosystem Fund)",
+          "pct": 15,
+          "airdrop": true
+        },
+        {
+          "label": "DAO Treasury and Resources (within Ecosystem Fund)",
+          "pct": 47
+        },
+        {
+          "label": "Yuga Labs",
+          "pct": 15
+        },
+        {
+          "label": "Jane Goodall Legacy Foundation (charity)",
+          "pct": 1
+        },
+        {
+          "label": "Launch Contributors",
+          "pct": 14
+        },
+        {
+          "label": "BAYC Founders",
+          "pct": 8
+        }
+      ],
+      "allocationSource": {
+        "label": "ApeCoin — ApeCoin (APE) - Official Token Information",
+        "url": "https://www.apecoin.com/",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 15201,
         "qualifier": "approximate",
@@ -421,6 +484,47 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "50.02% of the 88.888B supply was allocated to community buckets: 25.9% (23.02B PENGU) to the Pudgy community and 24.12% (21.44B PENGU) to other communities. Claims were announced for 88 days to 15 March 2025; later reporting said the window was cut short in late January 2025 and unclaimed PENGU burned, though that rests on secondary sourcing. A final claimed-token total is not sourced here.",
       "percentSupplyDistributed": 50.02,
+      "allocation": [
+        {
+          "label": "Pudgy Penguins Community",
+          "pct": 25.9,
+          "airdrop": true
+        },
+        {
+          "label": "Other Communities",
+          "pct": 24.12,
+          "airdrop": true
+        },
+        {
+          "label": "Current & Future Team",
+          "pct": 17.8
+        },
+        {
+          "label": "Liquidity",
+          "pct": 12.35
+        },
+        {
+          "label": "Company (Igloo Inc.)",
+          "pct": 11.48
+        },
+        {
+          "label": "Proliferation",
+          "pct": 4
+        },
+        {
+          "label": "Public Goods",
+          "pct": 4
+        },
+        {
+          "label": "FTT Holders",
+          "pct": 0.35
+        }
+      ],
+      "allocationSource": {
+        "label": "Bitcoin.com — Pudgy Penguins Price Today | PENGU to USD Live Price & Chart",
+        "url": "https://www.bitcoin.com/price/pudgy-penguins/",
+        "kind": "press"
+      },
       "eligibleWallets": {
         "value": 7000000,
         "qualifier": "approximate",
@@ -585,6 +689,38 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "1.162B ARB was allocated to individual wallets. 87% of eligible addresses claimed; a claimed-token total is not separately sourced, so the distribution value below is built on the allocation.",
       "percentSupplyDistributed": 11.62,
+      "allocation": [
+        {
+          "label": "ArbitrumDAO Treasury",
+          "pct": 35.28
+        },
+        {
+          "label": "Team and Contributors + Advisors",
+          "pct": 26.94
+        },
+        {
+          "label": "Investors",
+          "pct": 17.53
+        },
+        {
+          "label": "Users of the Arbitrum platform (airdrop)",
+          "pct": 11.62,
+          "airdrop": true
+        },
+        {
+          "label": "Arbitrum Foundation",
+          "pct": 7.5
+        },
+        {
+          "label": "DAOs building apps on Arbitrum (airdrop)",
+          "pct": 1.13
+        }
+      ],
+      "allocationSource": {
+        "label": "Arbitrum Foundation — $ARB airdrop eligibility and distribution specifications",
+        "url": "https://docs.arbitrum.foundation/airdrop-eligibility-distribution",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 625143,
         "qualifier": "exact",
@@ -784,6 +920,38 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "Tokens were sent to eligible wallets at genesis rather than claimed, so the allocation and the distribution are the same number.",
       "percentSupplyDistributed": 31,
+      "allocation": [
+        {
+          "label": "Future emissions and community rewards",
+          "pct": 38.888
+        },
+        {
+          "label": "Genesis distribution",
+          "pct": 31,
+          "airdrop": true
+        },
+        {
+          "label": "Current and future core contributors",
+          "pct": 23.8
+        },
+        {
+          "label": "Hyper Foundation budget",
+          "pct": 6
+        },
+        {
+          "label": "Community grants",
+          "pct": 0.3
+        },
+        {
+          "label": "HIP-2: Hyperliquidity",
+          "pct": 0.012
+        }
+      ],
+      "allocationSource": {
+        "label": "The Block — Hyperliquid plans to launch HYPE token in Nov. 29 'genesis event'",
+        "url": "https://www.theblock.co/news/ecosystems/2024-11-28-hyperliquid-plans-to-launch-hype-token-in-nov-29-genesis-event-328631",
+        "kind": "press"
+      },
       "eligibleWallets": {
         "value": null,
         "definition": "Wallets that traded on Hyperliquid's testnet or mainnet and accrued points across the pre-launch points seasons.",
@@ -951,6 +1119,50 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "75M DYDX was set aside for the retroactive distribution. Per the dYdX Foundation's Epoch 0 review, 50.3M DYDX was claimed by 30,290 users and 24.69M DYDX was returned to the community treasury unclaimed.",
       "percentSupplyDistributed": 7.5,
+      "allocation": [
+        {
+          "label": "Trading Rewards",
+          "pct": 25
+        },
+        {
+          "label": "Retroactive Mining — past users",
+          "pct": 7.5,
+          "airdrop": true
+        },
+        {
+          "label": "Liquidity Provider Rewards",
+          "pct": 7.5
+        },
+        {
+          "label": "Community Treasury",
+          "pct": 5
+        },
+        {
+          "label": "Liquidity Staking Pool (USDC stakers)",
+          "pct": 2.5
+        },
+        {
+          "label": "Safety Staking Pool (DYDX stakers)",
+          "pct": 2.5
+        },
+        {
+          "label": "Past investors of dYdX Trading",
+          "pct": 27.73
+        },
+        {
+          "label": "Founders, employees, advisors and consultants",
+          "pct": 15.27
+        },
+        {
+          "label": "Future employees and consultants",
+          "pct": 7
+        }
+      ],
+      "allocationSource": {
+        "label": "dYdX Foundation — Introducing DYDX",
+        "url": "https://www.dydx.foundation/blog/introducing-dydx-token",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 64306,
         "qualifier": "exact",
@@ -1143,6 +1355,26 @@
       "tokensDistributedBasis": "claimed",
       "tokensDistributedNote": "19.6M ENS of the 25M allocation was claimed during the window. The unclaimed remainder returned to the DAO treasury.",
       "percentSupplyDistributed": 19.6,
+      "allocation": [
+        {
+          "label": "DAO Community Treasury",
+          "pct": 50
+        },
+        {
+          "label": "Airdrop to .eth registrants",
+          "pct": 25,
+          "airdrop": true
+        },
+        {
+          "label": "Contributors",
+          "pct": 25
+        }
+      ],
+      "allocationSource": {
+        "label": "ENS DAO — $ENS Token",
+        "url": "https://basics.ensdao.org/ens-token",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 137689,
         "qualifier": "exact",
@@ -1291,6 +1523,38 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "150M UNI was immediately claimable. 90.8% of eligible wallets claimed within the first month; a final claimed-token total is not sourced here.",
       "percentSupplyDistributed": 15,
+      "allocation": [
+        {
+          "label": "Retrospective airdrop to historical users, LPs and SOCKS holders",
+          "pct": 15,
+          "airdrop": true
+        },
+        {
+          "label": "Community Treasury",
+          "pct": 43
+        },
+        {
+          "label": "Liquidity Mining (initial programme)",
+          "pct": 2
+        },
+        {
+          "label": "Team members and future employees",
+          "pct": 21.266
+        },
+        {
+          "label": "Investors",
+          "pct": 18.044
+        },
+        {
+          "label": "Advisors",
+          "pct": 0.69
+        }
+      ],
+      "allocationSource": {
+        "label": "Uniswap — Introducing UNI",
+        "url": "https://blog.uniswap.org/uni",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 251534,
         "qualifier": "approximate",
@@ -1487,6 +1751,34 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "1B JUP was allocated to the first Jupuary distribution. A claimed-token total is not sourced here.",
       "percentSupplyDistributed": 10,
+      "allocation": [
+        {
+          "label": "Community airdrops (4 rounds)",
+          "pct": 40,
+          "airdrop": true
+        },
+        {
+          "label": "Contributors and grants",
+          "pct": 10
+        },
+        {
+          "label": "Current team",
+          "pct": 20
+        },
+        {
+          "label": "Strategic reserve",
+          "pct": 20
+        },
+        {
+          "label": "Liquidity provision",
+          "pct": 10
+        }
+      ],
+      "allocationSource": {
+        "label": "OKX Learn — Jupiter (JUP) explained: the DEX aggregator that's simplifying trading",
+        "url": "https://www.okx.com/learn/what-is-jupiter",
+        "kind": "research"
+      },
       "eligibleWallets": {
         "value": 955000,
         "qualifier": "approximate",
@@ -1661,6 +1953,42 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "60M TIA was set aside for the Genesis Drop. A claimed-token total is not sourced here.",
       "percentSupplyDistributed": 6,
+      "allocation": [
+        {
+          "label": "Genesis Drop",
+          "pct": 6,
+          "airdrop": true
+        },
+        {
+          "label": "Incentivized Testnet",
+          "pct": 1.41
+        },
+        {
+          "label": "Future initiatives",
+          "pct": 12.59
+        },
+        {
+          "label": "R&D & Ecosystem",
+          "pct": 26.79
+        },
+        {
+          "label": "Early Backers: Series A&B",
+          "pct": 19.67
+        },
+        {
+          "label": "Early Backers: Seed",
+          "pct": 15.9
+        },
+        {
+          "label": "Initial Core Contributors",
+          "pct": 17.64
+        }
+      ],
+      "allocationSource": {
+        "label": "Celestia Documentation — Staking, governance, & supply",
+        "url": "https://pr-2536.celestia-docs.pages.dev/learn/TIA/staking-governance-supply/",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 584232,
         "qualifier": "approximate",
@@ -1840,6 +2168,50 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "726 million STRK was made available in the first Provisions round, out of 900M earmarked for the Provisions programme; the Foundation's announcement rounded the figure to 'more than 700 million'.",
       "percentSupplyDistributed": 7.26,
+      "allocation": [
+        {
+          "label": "Early Contributors",
+          "pct": 20.04
+        },
+        {
+          "label": "Investors",
+          "pct": 18.17
+        },
+        {
+          "label": "StarkWare",
+          "pct": 10.76
+        },
+        {
+          "label": "Grants including Development Partners",
+          "pct": 12.93
+        },
+        {
+          "label": "Community Provisions",
+          "pct": 9,
+          "airdrop": true
+        },
+        {
+          "label": "Community Rebates",
+          "pct": 9
+        },
+        {
+          "label": "Foundation Strategic Reserves",
+          "pct": 10
+        },
+        {
+          "label": "Foundation Treasury",
+          "pct": 8.1
+        },
+        {
+          "label": "Donations",
+          "pct": 2
+        }
+      ],
+      "allocationSource": {
+        "label": "Starknet Documentation — STRK",
+        "url": "https://docs.starknet.io/learn/protocol/strk",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 1300000,
         "qualifier": "approximate",
@@ -2004,6 +2376,38 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "The initial announcement set aside 617.3M W for the community and launch distribution. Wormhole's final eligibility deep-dive raised the total airdrop supply to 678,823,000 W — roughly 549M W to on-chain users and roughly 129M W to community groups — which is the figure used here.",
       "percentSupplyDistributed": 6.78,
+      "allocation": [
+        {
+          "label": "Guardian Nodes",
+          "pct": 5.1
+        },
+        {
+          "label": "Community & Launch",
+          "pct": 17,
+          "airdrop": true
+        },
+        {
+          "label": "Core Contributors",
+          "pct": 12
+        },
+        {
+          "label": "Ecosystem & Incubation",
+          "pct": 31
+        },
+        {
+          "label": "Strategic Network Participants",
+          "pct": 11.6
+        },
+        {
+          "label": "Foundation Treasury",
+          "pct": 23.3
+        }
+      ],
+      "allocationSource": {
+        "label": "Wormhole — From eligibility to sybil detection: a deep-dive into Wormhole's multichain airdrop",
+        "url": "https://wormhole.com/blog/from-eligibility-to-sybil-detection-a-deep-dive-into-wormholes-multichain",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 400000,
         "qualifier": "approximate",
@@ -2131,6 +2535,38 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "The Messari genesis allocation table reproduced in launch coverage puts the community airdrop at 0.80% of the 469,213,710 ICP genesis supply. Some contemporary press summaries put the airdrop share at 1.25%; the genesis table figure is used here.",
       "percentSupplyDistributed": 0.8,
+      "allocation": [
+        {
+          "label": "Foundation Endowment, Team and Partnership Tokens",
+          "pct": 52.93
+        },
+        {
+          "label": "Seed Fundraise Contributors",
+          "pct": 24.72
+        },
+        {
+          "label": "Early Contributors",
+          "pct": 9.5
+        },
+        {
+          "label": "Strategic Fundraise Contributors",
+          "pct": 6.85
+        },
+        {
+          "label": "Presale Fundraise Contributors",
+          "pct": 4.75
+        },
+        {
+          "label": "Community Airdrop",
+          "pct": 1.25,
+          "airdrop": true
+        }
+      ],
+      "allocationSource": {
+        "label": "Findas — Internet Computer (ICP) Tokenomics: Supply, Rewards & Utility",
+        "url": "https://www.findas.org/tokenomics-review/the-tokenomics-of-internet-computer-icp",
+        "kind": "research"
+      },
       "eligibleWallets": {
         "value": 50000,
         "qualifier": "at-least",
@@ -2244,6 +2680,34 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "100M IP (10%) was the Initial Incentives allocation. Reporting on the official split puts roughly half as claimable directly by users and half distributed through ecosystem projects, so the directly claimed share is nearer 50M IP.",
       "percentSupplyDistributed": 10,
+      "allocation": [
+        {
+          "label": "Ecosystem & Community",
+          "pct": 38.4
+        },
+        {
+          "label": "Initial Incentives",
+          "pct": 10,
+          "airdrop": true
+        },
+        {
+          "label": "Foundation",
+          "pct": 10
+        },
+        {
+          "label": "Early Backers",
+          "pct": 21.6
+        },
+        {
+          "label": "Core Contributors",
+          "pct": 20
+        }
+      ],
+      "allocationSource": {
+        "label": "Story Foundation — $IP Token White Paper",
+        "url": "https://storage.googleapis.com/exponential-science-project1.appspot.com/IP_TOKEN_Whitepaper_1759766382328.pdf",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": null,
         "definition": "Odyssey testnet participants, badge and NFT holders, creators and contributors; claims were gated by a Gitcoin Passport score.",
@@ -2366,6 +2830,53 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "50% of the 100T launch supply was sent directly to Solana community wallets between 25 December 2022 and early January 2023, split across NFT holders (20%), OpenBook traders (15%), collectors and artists (10%) and developers (5%) per the BONK paper. Later burns reduced the maximum supply below the launch figure.",
       "percentSupplyDistributed": 50,
+      "allocation": [
+        {
+          "label": "40 Solana NFT Collections",
+          "pct": 20,
+          "airdrop": true
+        },
+        {
+          "label": "Early OpenBook Traders",
+          "pct": 15,
+          "airdrop": true
+        },
+        {
+          "label": "Solana Artists and Collectors",
+          "pct": 10,
+          "airdrop": true
+        },
+        {
+          "label": "Solana Developers",
+          "pct": 5,
+          "airdrop": true
+        },
+        {
+          "label": "Early Contributors",
+          "pct": 20
+        },
+        {
+          "label": "BonkDAO",
+          "pct": 15
+        },
+        {
+          "label": "Initial Liquidity",
+          "pct": 5
+        },
+        {
+          "label": "Marketing",
+          "pct": 5
+        },
+        {
+          "label": "Team Development",
+          "pct": 5
+        }
+      ],
+      "allocationSource": {
+        "label": "Solana Compass — Bonk on Solana: Project Review, Programs, Token, Metrics",
+        "url": "https://solanacompass.com/projects/bonk",
+        "kind": "research"
+      },
       "eligibleWallets": {
         "value": null,
         "definition": "Wallets across the four community tranches: Solana NFT holders, early OpenBook traders, Solana collectors and artists, and Solana developers.",
@@ -2478,6 +2989,34 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "3.675B ZK (17.5% of the 21B supply) was allocated in a one-time airdrop: 89% to users and 11% to contributors, per the ZK Nation announcement.",
       "percentSupplyDistributed": 17.5,
+      "allocation": [
+        {
+          "label": "Token Assembly",
+          "pct": 29.27
+        },
+        {
+          "label": "Ecosystem Initiatives",
+          "pct": 19.9
+        },
+        {
+          "label": "Airdrop",
+          "pct": 17.5,
+          "airdrop": true
+        },
+        {
+          "label": "Investors",
+          "pct": 19.78
+        },
+        {
+          "label": "Team",
+          "pct": 13.55
+        }
+      ],
+      "allocationSource": {
+        "label": "Blockworks Intel — ZKsync Disclosures (citing docs.zknation.io ZK token docs)",
+        "url": "https://app.blockworks.com/projects/zksync/disclosures",
+        "kind": "research"
+      },
       "eligibleWallets": {
         "value": 695232,
         "qualifier": "exact",
@@ -2618,6 +3157,34 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "Berachain's docs put the airdrop at 79M BERA (15.8% of the 500M genesis supply); the foundation's airdrop-overview post states 15.75%, and its category table sums to 78.98M BERA.",
       "percentSupplyDistributed": 15.8,
+      "allocation": [
+        {
+          "label": "Initial Core Contributors",
+          "pct": 16.8
+        },
+        {
+          "label": "Investors",
+          "pct": 34.3
+        },
+        {
+          "label": "Airdrop",
+          "pct": 15.8,
+          "airdrop": true
+        },
+        {
+          "label": "Future Community Initiatives",
+          "pct": 13.1
+        },
+        {
+          "label": "Ecosystem & R&D",
+          "pct": 20
+        }
+      ],
+      "allocationSource": {
+        "label": "Berachain — BERA Token",
+        "url": "https://docs.berachain.com/general/tokens/bera",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": null,
         "definition": "Category-based eligibility across testnet users, NFT holders, Boyco depositors and community programmes.",
@@ -2784,6 +3351,34 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "750M ENA (5% of the 15B supply) was allocated to Shard Campaign participants. The claim window ran 30 days from launch, per Ethena's announcement as reported at the time.",
       "percentSupplyDistributed": 5,
+      "allocation": [
+        {
+          "label": "Core Contributors",
+          "pct": 30
+        },
+        {
+          "label": "Investors",
+          "pct": 25
+        },
+        {
+          "label": "Foundation",
+          "pct": 15
+        },
+        {
+          "label": "Ecosystem Development (excl. Season 1 airdrop)",
+          "pct": 25
+        },
+        {
+          "label": "Season 1 Airdrop (Shard Campaign)",
+          "pct": 5,
+          "airdrop": true
+        }
+      ],
+      "allocationSource": {
+        "label": "Findas — Ethena (ENA) Tokenomics: Supply, Incentives, Utility",
+        "url": "https://www.findas.org/tokenomics-review/the-tokenomics-of-ethena-ena",
+        "kind": "research"
+      },
       "eligibleWallets": {
         "value": 90000,
         "qualifier": "at-least",
@@ -2925,6 +3520,42 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "120M LOOKS (12% of the 1B supply) was allocated to historical OpenSea traders, tiered from 125 to 10,000 LOOKS per wallet by volume.",
       "percentSupplyDistributed": 12,
+      "allocation": [
+        {
+          "label": "Volume Rewards",
+          "pct": 44.1
+        },
+        {
+          "label": "Staking Rewards",
+          "pct": 18.9
+        },
+        {
+          "label": "Airdrop",
+          "pct": 12,
+          "airdrop": true
+        },
+        {
+          "label": "Founding Team",
+          "pct": 10
+        },
+        {
+          "label": "Treasury",
+          "pct": 10
+        },
+        {
+          "label": "Strategic Sale",
+          "pct": 3.3
+        },
+        {
+          "label": "Liquidity Management",
+          "pct": 1.7
+        }
+      ],
+      "allocationSource": {
+        "label": "Tokenomist — LooksRare (LOOKS) | Tokenomics & Vesting Schedule",
+        "url": "https://tokenomist.ai/looksrare",
+        "kind": "research"
+      },
       "eligibleWallets": {
         "value": 185223,
         "qualifier": "approximate",
@@ -3032,6 +3663,29 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "90M 1INCH (6% of the 1.5B supply) was distributed in the first, Christmas Day 2020 distribution to aggregator traders and liquidity providers.",
       "percentSupplyDistributed": 6,
+      "allocation": [
+        {
+          "label": "Community Incentives",
+          "pct": 30
+        },
+        {
+          "label": "Backers",
+          "pct": 33
+        },
+        {
+          "label": "Core Contributors and Team",
+          "pct": 22.5
+        },
+        {
+          "label": "Network Growth Fund",
+          "pct": 14.5
+        }
+      ],
+      "allocationSource": {
+        "label": "1inch — What is the 1INCH token? Governance, staking and DAO explained",
+        "url": "https://1inch.com/blog/post/1inch-token-pioneering-defi-governance-and-utility",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 55200,
         "qualifier": "approximate",
@@ -3144,6 +3798,34 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "214,748,365 OP (5.0% of the 4,294,967,296 initial supply) was allocated to Airdrop #1 across six criteria sets.",
       "percentSupplyDistributed": 5,
+      "allocation": [
+        {
+          "label": "Ecosystem Fund",
+          "pct": 25
+        },
+        {
+          "label": "Retroactive Public Goods Funding (RetroPGF)",
+          "pct": 20
+        },
+        {
+          "label": "User Airdrops",
+          "pct": 19,
+          "airdrop": true
+        },
+        {
+          "label": "Core Contributors",
+          "pct": 19
+        },
+        {
+          "label": "Sugar Xaddies (Investors)",
+          "pct": 17
+        }
+      ],
+      "allocationSource": {
+        "label": "Optimism Foundation — Clarification on OP Token Supply",
+        "url": "https://gov.optimism.io/t/clarification-on-op-token-supply/5589",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 248699,
         "qualifier": "exact",
@@ -3261,6 +3943,34 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "Season 1's claimable share rose from the 5% first announced to 6.05% at the Phase 1 opening and 6.75% (about 113M EIGEN) when Phase 2 completed the season. EIGEN's supply is inflationary by design; the total here is the initial supply.",
       "percentSupplyDistributed": 6.75,
+      "allocation": [
+        {
+          "label": "Stakedrops",
+          "pct": 15,
+          "airdrop": true
+        },
+        {
+          "label": "Future community initiatives",
+          "pct": 15
+        },
+        {
+          "label": "R&D and ecosystem development",
+          "pct": 15
+        },
+        {
+          "label": "Investors",
+          "pct": 29.5
+        },
+        {
+          "label": "Early Contributors",
+          "pct": 25.5
+        }
+      ],
+      "allocationSource": {
+        "label": "Eigen Foundation — Introducing the Eigen Foundation, EIGEN token and Season 1 stakedrop",
+        "url": "https://blog.eigenfoundation.org/announcement/",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": null,
         "definition": "Restakers of ETH and liquid staking tokens, directly or through liquid restaking protocols, at the 15 March 2024 snapshot.",
@@ -3390,6 +4100,38 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "85M ZRO (8.5% of the 1B supply) was allocated to eligible users at the token generation event.",
       "percentSupplyDistributed": 8.5,
+      "allocation": [
+        {
+          "label": "Community — Retroactive Initiatives",
+          "pct": 8.5,
+          "airdrop": true
+        },
+        {
+          "label": "Community — Future Initiatives",
+          "pct": 15.3
+        },
+        {
+          "label": "Community — Ecosystem and Growth",
+          "pct": 14.5
+        },
+        {
+          "label": "Strategic Partners",
+          "pct": 32.2
+        },
+        {
+          "label": "Core Contributors",
+          "pct": 25.5
+        },
+        {
+          "label": "Tokens Repurchased",
+          "pct": 4
+        }
+      ],
+      "allocationSource": {
+        "label": "1inch — ZRO Swap on Ethereum (summarising the LayerZero Foundation launch breakdown)",
+        "url": "https://1inch.com/tokens/ethereum/zro",
+        "kind": "research"
+      },
       "eligibleWallets": {
         "value": 1280000,
         "qualifier": "approximate",
@@ -3504,6 +4246,44 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "17B BLAST (17% of the 100B supply) was allocated to Phase 1: 7B to Blast Points holders, 7B to Blast Gold holders and 3B via the Blur Foundation for the Blur community.",
       "percentSupplyDistributed": 17,
+      "allocation": [
+        {
+          "label": "Community (future phases)",
+          "pct": 33
+        },
+        {
+          "label": "Phase 1 Airdrop — Blast Points",
+          "pct": 7,
+          "airdrop": true
+        },
+        {
+          "label": "Phase 1 Airdrop — Blast Gold",
+          "pct": 7,
+          "airdrop": true
+        },
+        {
+          "label": "Phase 1 Airdrop — Blur Foundation",
+          "pct": 3,
+          "airdrop": true
+        },
+        {
+          "label": "Core Contributors",
+          "pct": 25.5
+        },
+        {
+          "label": "Investors",
+          "pct": 16.5
+        },
+        {
+          "label": "Blast Foundation",
+          "pct": 8
+        }
+      ],
+      "allocationSource": {
+        "label": "CoinTelegraph — Blast airdrop to launch June 26, distributing 17% of supply to early users",
+        "url": "https://cointelegraph.com/news/blast-airdrop-june-26-distributing-17-percent-early-users",
+        "kind": "press"
+      },
       "eligibleWallets": {
         "value": null,
         "definition": "Holders of Blast Points and Blast Gold earned during Phase 1.",
@@ -3660,6 +4440,34 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "360M BLUR (12% of the 3B supply) was distributed through Season 1 Care Packages across three activity rounds.",
       "percentSupplyDistributed": 12,
+      "allocation": [
+        {
+          "label": "Airdrop to eligible users (Season 1 / initial claim)",
+          "pct": 12,
+          "airdrop": true
+        },
+        {
+          "label": "Community Treasury",
+          "pct": 39
+        },
+        {
+          "label": "Past and future core contributors",
+          "pct": 29
+        },
+        {
+          "label": "Investors",
+          "pct": 19
+        },
+        {
+          "label": "Advisors",
+          "pct": 1
+        }
+      ],
+      "allocationSource": {
+        "label": "Gate Learn — What Is Blur? NFT Marketplace Explained (citing Blur Foundation documentation)",
+        "url": "https://www.gate.com/learn/articles/what-is-blur/3809",
+        "kind": "press"
+      },
       "eligibleWallets": {
         "value": null,
         "definition": "NFT traders who earned Care Packages across the three Season 1 rounds (trading, listing, bidding).",
@@ -3777,6 +4585,38 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "300M BLUR was the announced Season 2 reward pool. On-chain reporting at claim time put the amount being claimed nearer 307.6M BLUR, which was never reconciled with the announced pool.",
       "percentSupplyDistributed": 10,
+      "allocation": [
+        {
+          "label": "Airdrop to eligible users (Season 1 / initial claim)",
+          "pct": 12
+        },
+        {
+          "label": "Season 2 incentive budget (within Community Treasury)",
+          "pct": 10,
+          "airdrop": true
+        },
+        {
+          "label": "Community Treasury (remainder)",
+          "pct": 29
+        },
+        {
+          "label": "Past and future core contributors",
+          "pct": 29
+        },
+        {
+          "label": "Investors",
+          "pct": 19
+        },
+        {
+          "label": "Advisors",
+          "pct": 1
+        }
+      ],
+      "allocationSource": {
+        "label": "Gate Learn — What Is Blur? NFT Marketplace Explained (citing Blur Foundation documentation)",
+        "url": "https://www.gate.com/learn/articles/what-is-blur/3809",
+        "kind": "press"
+      },
       "eligibleWallets": {
         "value": null,
         "definition": "Marketplace users who accrued Season 2 points through listing, bidding and Blend lending.",
@@ -3908,6 +4748,29 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "20,076,150 APT (about 2% of the 1B initial supply) was distributed to early network participants, per the Aptos Foundation announcement.",
       "percentSupplyDistributed": 2.01,
+      "allocation": [
+        {
+          "label": "Community",
+          "pct": 51.02
+        },
+        {
+          "label": "Core Contributors",
+          "pct": 19
+        },
+        {
+          "label": "Foundation",
+          "pct": 16.5
+        },
+        {
+          "label": "Investors",
+          "pct": 13.48
+        }
+      ],
+      "allocationSource": {
+        "label": "Aptos Foundation — Aptos Tokenomics Overview",
+        "url": "https://aptosnetwork.com/currents/aptos-tokenomics-overview",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 110235,
         "qualifier": "exact",
@@ -4025,6 +4888,18 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "The entire initial 80M AGLD supply was claimable by Loot holders at 10,000 AGLD per NFT across 8,000 NFTs; not all of it was necessarily claimed. The contract's supply was not hard-capped and later changed, so 80M is the launch figure. AGLD was created independently by Will Papper; it was not issued by the Loot project's creator.",
       "percentSupplyDistributed": 100,
+      "allocation": [
+        {
+          "label": "Loot Holder Airdrop",
+          "pct": 100,
+          "airdrop": true
+        }
+      ],
+      "allocationSource": {
+        "label": "CoinDesk — Loot Holders Get $51K AGLD Airdrop Because NFTs",
+        "url": "https://www.coindesk.com/tech/2021/09/03/loot-holders-get-51k-agld-airdrop-because-nfts",
+        "kind": "press"
+      },
       "eligibleWallets": {
         "value": null,
         "definition": "Holders of a Loot (for Adventurers) NFT at claim time; 8,000 NFTs were entitled.",
@@ -4141,6 +5016,34 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "100M JTO (10% of the 1B supply) was allocated retrospectively: 80M to JitoSOL users, 15M to Jito-Solana validators and 5M to Jito MEV searchers.",
       "percentSupplyDistributed": 10,
+      "allocation": [
+        {
+          "label": "Community Growth (DAO-controlled, ex-airdrop)",
+          "pct": 24.3
+        },
+        {
+          "label": "Retrospective Airdrop",
+          "pct": 10,
+          "airdrop": true
+        },
+        {
+          "label": "Ecosystem Development",
+          "pct": 25
+        },
+        {
+          "label": "Core Contributors",
+          "pct": 24.5
+        },
+        {
+          "label": "Investors",
+          "pct": 16.2
+        }
+      ],
+      "allocationSource": {
+        "label": "Jito Network — The Jito Governance Token (JTO)",
+        "url": "https://www.jito.network/docs/governance/the-jito-governance-token-jto/",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": 9852,
         "qualifier": "exact",
@@ -4295,6 +5198,26 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "15M GTC (15% of the 100M supply) was allocated to the retroactive airdrop, fully liquid at claim.",
       "percentSupplyDistributed": 15,
+      "allocation": [
+        {
+          "label": "Retroactive Airdrop",
+          "pct": 15,
+          "airdrop": true
+        },
+        {
+          "label": "Gitcoin DAO",
+          "pct": 50
+        },
+        {
+          "label": "Existing Stakeholders",
+          "pct": 35
+        }
+      ],
+      "allocationSource": {
+        "label": "Gitcoin — Introducing GTC, Gitcoin's Governance Token",
+        "url": "https://gitcoin.co/blog/introducing-gtc-gitcoins-governance-token/",
+        "kind": "official"
+      },
       "eligibleWallets": {
         "value": null,
         "definition": "Past Gitcoin users — grant contributors, bounty hunters and grant creators — weighted by value flow generated on the platform.",
@@ -4409,6 +5332,42 @@
       "tokensDistributedBasis": "allocated",
       "tokensDistributedNote": "150M PSP (7.5% of the 2B supply) was allocated to active users in a retroactive, tiered distribution.",
       "percentSupplyDistributed": 7.5,
+      "allocation": [
+        {
+          "label": "Ecosystem (excluding initial airdrop)",
+          "pct": 43.5
+        },
+        {
+          "label": "Initial Airdrop to Existing Active Users",
+          "pct": 7.5,
+          "airdrop": true
+        },
+        {
+          "label": "Core Team",
+          "pct": 17.6
+        },
+        {
+          "label": "Seed Investors",
+          "pct": 14
+        },
+        {
+          "label": "Reserves",
+          "pct": 10
+        },
+        {
+          "label": "Future Team",
+          "pct": 5
+        },
+        {
+          "label": "Pre-seed Investors and Advisors",
+          "pct": 2.4
+        }
+      ],
+      "allocationSource": {
+        "label": "The Block — DEX aggregator ParaSwap launches its own token with retroactive airdrop",
+        "url": "https://www.theblock.co/news/defi/2021-11-15-dex-aggregator-paraswap-launches-its-own-token-to-airdrop-150-million-psp-124312",
+        "kind": "press"
+      },
       "eligibleWallets": {
         "value": 20000,
         "qualifier": "approximate",

@@ -34,7 +34,6 @@
   </header>
 
   <section class="panel doc-section doc-gallery-panel">
-    <p class="eyebrow">Preview</p>
     <h2>From the collection</h2>
     <div class="doc-gallery">
       <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/collection/fidenza-by-tyler-hobbs/banner/2c459a8ae055f06e76a22d8b1c468c/ef2c459a8ae055f06e76a22d8b1c468c.jpeg?w=800" alt="Fidenza — official preview 1" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
@@ -42,58 +41,50 @@
       <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/ethereum/0xa7d8d9ef8d8ce8992df33d8b8cf4aebabd5bd270/5ecfdd4d3fdd71aeca9dc38c160273/b05ecfdd4d3fdd71aeca9dc38c160273.png?w=800" alt="Fidenza — official preview 3" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
       <figure class="doc-gallery-item"><img src="https://i2c.seadn.io/ethereum/0xa7d8d9ef8d8ce8992df33d8b8cf4aebabd5bd270/7c86eefb7cd280afb95fc04fd38c33/597c86eefb7cd280afb95fc04fd38c33.png?w=800" alt="Fidenza — official preview 4" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>
     </div>
-    <p class="doc-gallery-links"><a href="https://opensea.io/collection/fidenza-by-tyler-hobbs" target="_blank" rel="noreferrer">OpenSea</a><a href="https://www.tylerxhobbs.com/fidenza" target="_blank" rel="noreferrer">Official site</a></p>
+    <p class="doc-gallery-links"><a class="doc-gallery-link" href="https://opensea.io/collection/fidenza-by-tyler-hobbs" target="_blank" rel="noreferrer" aria-label="OpenSea"><img src="/assets/img/sources/opensea.svg" alt="" width="20" height="20" loading="lazy" decoding="async"></a><a class="doc-gallery-link" href="https://www.tylerxhobbs.com/fidenza" target="_blank" rel="noreferrer" aria-label="Official site"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a></p>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Thesis</p>
     <h2>What this collection actually priced</h2>
     <div class="doc-callouts">
-      <div class="doc-callout"><h3>Thesis</h3><p id="docThesis"></p></div>
+      <div class="doc-callout"><p id="docThesis"></p></div>
       <div class="doc-callout"><h3>Narrative</h3><p id="docNarrative"></p></div>
     </div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Why it pumped</p>
     <h2>The move, and what was behind it</h2>
     <div class="doc-prose" id="docWhy"></div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Lore</p>
     <h2>The story of the collection</h2>
     <div class="doc-prose" id="docLore"></div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Reasons and factors</p>
     <h2>What carried the floor</h2>
     <ul class="doc-factors" id="docFactors"></ul>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Why it counts as a success</p>
     <h2>The case for calling this one a winner</h2>
     <p class="doc-lead" id="docSuccessClaim"></p>
     <ul class="doc-markers" id="docSuccessMarkers"></ul>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Floor history</p>
     <h2>Sourced floor milestones</h2>
     <div id="floorChart"></div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Triggers</p>
     <h2>What triggered each move</h2>
     <ol class="doc-triggers" id="docTriggers"></ol>
     <p class="doc-note">Triggers are publicly dated events that correlate with a floor move. Correlation is not proof that a single event caused the repricing.</p>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Identity</p>
     <h2>Creator and contract</h2>
     <div class="identity-grid" id="docIdentity"></div>
   </section>
@@ -105,6 +96,7 @@
 
 </main>
 
+<footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/nft-article.js"></script>
 </body>

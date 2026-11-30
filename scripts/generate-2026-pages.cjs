@@ -335,30 +335,26 @@ function template(item) {
   <section class="token-lore-section" id="tokenLore" aria-label="Token lore"></section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Thesis</p>
     <h2>What this token actually priced</h2>
     <div class="doc-callouts">
-      <div class="doc-callout"><h3>Thesis</h3><p>${escapeHtml(item.thesis)}</p></div>
+      <div class="doc-callout"><p>${escapeHtml(item.thesis)}</p></div>
       <div class="doc-callout"><h3>Narrative</h3><p>${escapeHtml(item.narrative)}</p></div>
     </div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Why it pumped</p>
     <h2>The move, and what was behind it</h2>
     <div class="doc-prose">${article}</div>
     <div class="doc-callout"><h3>Why it crossed $100M</h3><p>${escapeHtml(item.reason)}</p></div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Why it counts as a success</p>
     <h2>The case for calling this one a winner</h2>
     <p class="doc-lead">${escapeHtml(item.success.claim)}</p>
     <ul class="doc-markers">${markers}</ul>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Reasons and factors</p>
     <h2>What carried the market cap</h2>
     <ul class="doc-factors">${factors}</ul>
   </section>
@@ -368,14 +364,12 @@ function template(item) {
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Triggers</p>
     <h2>What triggered each move</h2>
     <ol class="doc-triggers">${triggers}</ol>
     <p class="doc-note">Triggers are publicly dated events correlated with the market-cap move — not proof of a single cause.</p>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Identity</p>
     <h2>Creator and contract</h2>
     <div class="identity-grid">
       <div class="identity-item"><span>Creator / issuer</span><strong>${escapeHtml(item.creator)}</strong></div>
@@ -389,7 +383,7 @@ function template(item) {
   </section>
 
 </main>
-<footer class="site-foot wrap"><p>Research cutoff: 11 Aug 2026 · live snapshots: CoinGecko · <span id="updatedAt">—</span></p></footer>
+<footer class="site-foot wrap"><p>Research cutoff: 11 Aug 2026 · live snapshots: CoinGecko · <span id="updatedAt">—</span></p><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/memecoin-2026-detail.js"></script>
 </body>

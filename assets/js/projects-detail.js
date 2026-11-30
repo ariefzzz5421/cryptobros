@@ -10,7 +10,7 @@
    a floating hover card with dot + label + value rows. */
 
 import { el, fmtUsd } from './utils.js';
-import { localeTag } from './i18n.js';
+import { t, localeTag } from './i18n.js';
 import { chainChips } from './chain-icons.js';
 
 const $ = (id) => document.getElementById(id);
@@ -39,23 +39,21 @@ function fmtUsdExact(value) {
   return `$${trim(value, 0)}`;
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function fmtAsOf(iso) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
-  if (!match) return iso || '—';
-  return `${Number(match[3])} ${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return iso || '—';
+  return new Intl.DateTimeFormat(localeTag(), {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`));
 }
 const fmtDay = (ts) => new Intl.DateTimeFormat(localeTag(), {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(ts * 1000));
-const fmtDayShort = (ts) => {
-  const d = new Date(ts * 1000);
-  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
-};
-const fmtMonthShort = (ts) => {
-  const d = new Date(ts * 1000);
-  return `${MONTHS[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}`;
-};
+const fmtDayShort = (ts) => new Intl.DateTimeFormat(localeTag(), {
+  day: 'numeric', month: 'short', timeZone: 'UTC',
+}).format(new Date(ts * 1000));
+const fmtMonthShort = (ts) => new Intl.DateTimeFormat(localeTag(), {
+  month: 'short', year: '2-digit', timeZone: 'UTC',
+}).format(new Date(ts * 1000));
 
 /* Nice-number axis anchored at zero, generic over the daily-revenue
    range (thousands to tens of millions) — the payments scale is
@@ -97,24 +95,25 @@ function setStatus(text, kind = 'busy') {
 const RANGES = [
   ['90d', '90D', 90],
   ['1y', '1Y', 365],
-  ['all', 'All', Infinity],
+  ['all', null, Infinity],
 ];
+const rangeLabel = (key, label) => (key === 'all' ? t('common.all') : label);
 
 function renderChart(holder, series) {
   const revenue = series?.revenue || [];
   const feesByTs = new Map((series?.fees || []).map(([ts, v]) => [ts, v]));
   if (!revenue.length) {
-    holder.replaceChildren(el('p', { class: 'doc-note' }, 'No daily revenue series was captured for this project.'));
+    holder.replaceChildren(el('p', { class: 'doc-note' }, t('projects.noSeries')));
     return;
   }
   const state = { range: '1y', hover: null, selectedTs: revenue.at(-1)[0] };
 
-  const rangeGroup = el('div', { class: 'chart-toggle-group range-toggle', role: 'tablist', 'aria-label': 'Chart range' });
+  const rangeGroup = el('div', { class: 'chart-toggle-group range-toggle', role: 'tablist', 'aria-label': t('projects.chartRangeAria') });
   const rangeButtons = RANGES.map(([key, label]) => {
     const button = el('button', {
       class: `chart-toggle${key === state.range ? ' is-active' : ''}`,
       type: 'button', role: 'tab', 'aria-selected': String(key === state.range), 'data-range': key,
-    }, label);
+    }, rangeLabel(key, label));
     button.addEventListener('click', () => {
       if (state.range === key) return;
       state.range = key;
@@ -144,6 +143,10 @@ function renderChart(holder, series) {
   };
 
   function draw() {
+    rangeGroup.setAttribute('aria-label', t('projects.chartRangeAria'));
+    rangeButtons.forEach((button) => {
+      if (button.dataset.range === 'all') button.textContent = t('common.all');
+    });
     const rows = rowsForRange();
     const count = rows.length;
     const found = rows.findIndex(([ts]) => ts === state.selectedTs);
@@ -155,9 +158,12 @@ function renderChart(holder, series) {
     const [focusTs, focusValue] = rows[focusIndex] || rows.at(-1);
     live.replaceChildren(
       el('strong', {}, fmtDay(focusTs)),
-      el('span', { class: 'num' }, `Revenue ${fmtUsd(focusValue, 2)}`),
+      el('span', { class: 'num' }, `${t('table.revenue')} ${fmtUsd(focusValue, 2)}`),
     );
-    coverage.textContent = `Daily revenue · ${fmtDay(revenue[0][0])} – ${fmtDay(revenue.at(-1)[0])} · ${revenue.length} days captured`;
+    coverage.textContent = t('projects.dailyRevenueCoverage')
+      .replace('{from}', fmtDay(revenue[0][0]))
+      .replace('{to}', fmtDay(revenue.at(-1)[0]))
+      .replace('{days}', String(revenue.length));
 
     stage.replaceChildren();
     const width = Math.max(stage.clientWidth || 720, 300);
@@ -177,7 +183,9 @@ function renderChart(holder, series) {
       viewBox: `0 0 ${width} ${height}`,
       role: 'img',
       tabindex: '0',
-      'aria-label': `Daily revenue, ${fmtDay(firstTs)} to ${fmtDay(lastTs)}. Use the range buttons or the left and right arrow keys to inspect a day.`,
+      'aria-label': t('projects.chartAria')
+        .replace('{from}', fmtDay(firstTs))
+        .replace('{to}', fmtDay(lastTs)),
     });
 
     for (let value = 0; value <= yMax; value += step) {
@@ -226,7 +234,7 @@ function renderChart(holder, series) {
       dot.setAttribute('visibility', show ? 'visible' : 'hidden');
       live.replaceChildren(
         el('strong', {}, fmtDay(ts)),
-        el('span', { class: 'num' }, `Revenue ${fmtUsd(v, 2)}`),
+        el('span', { class: 'num' }, `${t('table.revenue')} ${fmtUsd(v, 2)}`),
       );
     };
 
@@ -239,13 +247,13 @@ function renderChart(holder, series) {
         el('strong', {}, fmtDay(ts)),
         el('span', { class: 'chart-tip-row' },
           el('i', { class: 'chart-tip-dot' }),
-          el('span', { class: 'chart-tip-label' }, 'Revenue'),
+          el('span', { class: 'chart-tip-label' }, t('table.revenue')),
           el('b', { class: 'chart-tip-value' }, fmtUsd(v, 2)),
         ),
         fees != null
           ? el('span', { class: 'chart-tip-row' },
             el('i', { class: 'chart-tip-dot is-2' }),
-            el('span', { class: 'chart-tip-label' }, 'Fees'),
+            el('span', { class: 'chart-tip-label' }, t('projects.tooltipFees')),
             el('b', { class: 'chart-tip-value' }, fmtUsd(fees, 2)),
           )
           : null,
@@ -313,12 +321,56 @@ function renderChart(holder, series) {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(draw, 160);
   });
+  window.addEventListener('localechange', draw);
 }
 
 /* 'Off Chain' is a bookkeeping bucket, not a chain — same rule as the
    index board. */
 function projectChains(project) {
   return (project.chains || []).filter((chain) => chain !== 'Off Chain');
+}
+
+/* The loaded payload is cached so a locale switch re-renders the
+   page chrome from the same numbers (the chart additionally redraws
+   itself through its own localechange listener). */
+const pageState = { project: null, series: null, snapshot: null };
+
+function renderPage() {
+  const { project, series, snapshot } = pageState;
+  if (!project) return;
+  const onchain = projectChains(project);
+  $('docMeta').replaceChildren(
+    el('span', {}, project.category),
+    onchain.length ? chainChips(onchain, { size: 16 }) : el('span', { class: 'muted' }, t('projects.offChain')),
+  );
+
+  $('kpiRevenue').textContent = fmtUsdExact(project.revenue30d);
+  $('kpiFees').textContent = project.fees30d != null ? fmtUsdExact(project.fees30d) : '—';
+  $('kpiChains').textContent = onchain.length ? String(onchain.length) : '0';
+  $('kpiChainsNote').textContent = onchain.length ? t('projects.chainsWithRevenue') : t('projects.chainsNoRevenue');
+
+  const revenue = series?.revenue || [];
+  /* Change is computed inside the series itself (its own last 30 days
+     against its own prior 30) so the windows always match. A series
+     shorter than 60 days has no complete prior window — the KPI says
+     so instead of comparing against a partial one. */
+  if (revenue.length >= 60) {
+    const sum = (rows) => rows.reduce((total, [, v]) => total + v, 0);
+    const last30 = sum(revenue.slice(-30));
+    const prior30 = sum(revenue.slice(-60, -30));
+    const change = prior30 > 0 ? ((last30 / prior30) - 1) * 100 : null;
+    if (change != null) {
+      const kpi = $('kpiChange');
+      kpi.textContent = `${change >= 0 ? '+' : '−'}${Math.abs(change).toFixed(1)}%`;
+      kpi.classList.add(change >= 0 ? 'up' : 'down');
+    }
+  } else if (revenue.length) {
+    $('kpiChangeNote').textContent = t('projects.daysCaptured').replace('{days}', String(revenue.length));
+  }
+
+  renderChart($('revChart'), series);
+  $('updatedAt').textContent = t('projects.snapshotLine').replace('{date}', fmtAsOf(snapshot.asOf));
+  setStatus(t('projects.statusDetail').replace('{name}', project.name), 'ok');
 }
 
 async function init() {
@@ -333,47 +385,35 @@ async function init() {
     const history = historyRes.ok ? await historyRes.json() : null;
     const project = (snapshot.projects || []).find((entry) => entry.slug === slug);
     if (!project) throw new Error(`Unknown project ${slug}`);
-
-    const onchain = projectChains(project);
-    $('docMeta').replaceChildren(
-      el('span', {}, project.category),
-      onchain.length ? chainChips(onchain, { size: 16 }) : el('span', { class: 'muted' }, 'Off-chain'),
-    );
-
-    $('kpiRevenue').textContent = fmtUsdExact(project.revenue30d);
-    $('kpiFees').textContent = project.fees30d != null ? fmtUsdExact(project.fees30d) : '—';
-    $('kpiChains').textContent = onchain.length ? String(onchain.length) : '0';
-    $('kpiChainsNote').textContent = onchain.length ? 'with recorded revenue' : 'no on-chain revenue recorded';
-
-    const series = history?.series?.[slug] || null;
-    const revenue = series?.revenue || [];
-    /* Change is computed inside the series itself (its own last 30 days
-       against its own prior 30) so the windows always match. A series
-       shorter than 60 days has no complete prior window — the KPI says
-       so instead of comparing against a partial one. */
-    if (revenue.length >= 60) {
-      const sum = (rows) => rows.reduce((total, [, v]) => total + v, 0);
-      const last30 = sum(revenue.slice(-30));
-      const prior30 = sum(revenue.slice(-60, -30));
-      const change = prior30 > 0 ? ((last30 / prior30) - 1) * 100 : null;
-      if (change != null) {
-        const kpi = $('kpiChange');
-        kpi.textContent = `${change >= 0 ? '+' : '−'}${Math.abs(change).toFixed(1)}%`;
-        kpi.classList.add(change >= 0 ? 'up' : 'down');
-      }
-    } else if (revenue.length) {
-      $('kpiChangeNote').textContent = `only ${revenue.length} days of history captured`;
-    }
-
-    renderChart($('revChart'), series);
-    $('updatedAt').textContent = `Snapshot ${fmtAsOf(snapshot.asOf)}`;
-    setStatus(`${project.name} · Revenue · 30 days`, 'ok');
+    pageState.project = project;
+    pageState.series = history?.series?.[slug] || null;
+    pageState.snapshot = snapshot;
+    renderPage();
   } catch (error) {
     console.error(error);
-    setStatus(`Project unavailable: ${error.message}`, 'err');
+    setStatus(`${t('projects.statusUnavailable')}: ${error.message}`, 'err');
     $('revChart').replaceChildren(el('p', { class: 'error' }, error.message));
   }
 }
+
+window.addEventListener('localechange', () => {
+  if (!pageState.project) return;
+  /* The KPI/meta chrome re-renders; the chart is left to its own
+     localechange listener so its range selection survives. */
+  const { project, snapshot } = pageState;
+  const onchain = projectChains(project);
+  $('docMeta').replaceChildren(
+    el('span', {}, project.category),
+    onchain.length ? chainChips(onchain, { size: 16 }) : el('span', { class: 'muted' }, t('projects.offChain')),
+  );
+  $('kpiChainsNote').textContent = onchain.length ? t('projects.chainsWithRevenue') : t('projects.chainsNoRevenue');
+  const revenue = pageState.series?.revenue || [];
+  if (revenue.length && revenue.length < 60) {
+    $('kpiChangeNote').textContent = t('projects.daysCaptured').replace('{days}', String(revenue.length));
+  }
+  $('updatedAt').textContent = t('projects.snapshotLine').replace('{date}', fmtAsOf(snapshot.asOf));
+  setStatus(t('projects.statusDetail').replace('{name}', project.name), 'ok');
+});
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();

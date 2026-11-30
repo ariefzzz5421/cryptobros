@@ -5,7 +5,7 @@
    card links to the project's own dashboard at /projects/<slug>/. */
 
 import { el } from './utils.js';
-import { t } from './i18n.js';
+import { t, localeTag } from './i18n.js';
 import { rankBoard, rankCard } from './ranking-board.js';
 import { chainChips } from './chain-icons.js';
 
@@ -36,11 +36,11 @@ function fmtPct(value, digits = 1) {
   return `${value.toFixed(digits)}%`;
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function fmtAsOf(iso) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
-  if (!match) return iso || '—';
-  return `${Number(match[3])} ${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return iso || '—';
+  return new Intl.DateTimeFormat(localeTag(), {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`));
 }
 
 /* Official project icon from the snapshot (DeFiLlama's icon for the
@@ -53,7 +53,7 @@ function projectMark(project, size = 40) {
     : (words[0] || project.name).slice(0, 2);
   const mark = el('span', {
     class: `neobank-logo${project.icon ? '' : ' is-fallback'}${size <= 28 ? ' is-small' : ''}`,
-    'aria-label': `${project.name} mark`,
+    'aria-label': t('pay.markAlt').replace('{name}', project.name),
   }, el('span', { class: 'neobank-logo-fallback', 'aria-hidden': 'true' }, initials.toUpperCase()));
   if (project.icon) {
     const image = el('img', {
@@ -69,7 +69,7 @@ function projectMark(project, size = 40) {
    gets a chip. A project with no on-chain entry reads as off-chain. */
 function projectChains(project) {
   const onchain = (project.chains || []).filter((chain) => chain !== 'Off Chain');
-  if (!onchain.length) return el('span', { class: 'muted' }, 'Off-chain');
+  if (!onchain.length) return el('span', { class: 'muted' }, t('projects.offChain'));
   return chainChips(onchain, { size: 16 });
 }
 
@@ -83,7 +83,7 @@ function renderKpis() {
   $('kpiTopSub').textContent = `${fmtUsdExact(top.revenue30d)} · ${fmtPct((top.revenue30d / combined) * 100)} ${t('projects.ofCombined', 'of combined top-10 revenue')}`;
   $('kpiFees').textContent = fmtUsdExact(fees);
   $('asOfLabel').textContent = fmtAsOf(state.data.asOf);
-  $('updatedAt').textContent = `Snapshot ${fmtAsOf(state.data.asOf)}`;
+  $('updatedAt').textContent = t('projects.snapshotLine').replace('{date}', fmtAsOf(state.data.asOf));
 }
 
 function renderBoard() {
@@ -147,7 +147,7 @@ function renderBoard() {
   }));
 
   $('projectBoard').replaceChildren(rankBoard({
-    table, cards, label: 'Projects ranked by revenue over the last 30 days',
+    table, cards, label: t('projects.boardAria'),
   }));
 }
 
@@ -163,10 +163,17 @@ async function init() {
     setStatus(t('projects.statusReady', 'Top 10 by revenue · 30 days'), 'ok');
   } catch (error) {
     console.error(error);
-    setStatus(`Project revenue unavailable: ${error.message}`, 'err');
+    setStatus(`${t('projects.revenueUnavailable')}: ${error.message}`, 'err');
     $('projectBoard').replaceChildren(el('p', { class: 'error' }, error.message));
   }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
+
+window.addEventListener('localechange', () => {
+  if (!state.data) return;
+  renderKpis();
+  renderBoard();
+  setStatus(t('projects.statusReady', 'Top 10 by revenue · 30 days'), 'ok');
+});

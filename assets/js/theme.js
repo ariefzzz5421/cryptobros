@@ -5,6 +5,7 @@ import { initAppShell } from './app-shell.js';
 import { hydrateSourceLinks } from './source-brands.js';
 import { initI18n, t } from './i18n.js';
 import { initUiUpgrades } from './ui-upgrades.js';
+import { initFootClock } from './foot-clock.js';
 
 const STORAGE_KEY = 'heatmap-volume-theme';
 const root = document.documentElement;
@@ -83,6 +84,7 @@ function initSharedUi() {
   hydrateSourceLinks();
   initMotion();
   initUiUpgrades();
+  initFootClock();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSharedUi);

@@ -12,18 +12,15 @@ import {
 } from './utils.js';
 import { positionTip } from './hours.js';
 import { escapeHtml } from './worldmap.js';
-import { getLocale } from './i18n.js';
+import { t } from './i18n.js';
 
 export const CHANGE_FIELDS = {
-  '1h': { key: 'ch1h', label: '1 hour', cap: 8 },
-  '24h': { key: 'ch24h', label: '24 hours', cap: 20 },
-  '7d': { key: 'ch7d', label: '7 days', cap: 40 },
+  '1h': { key: 'ch1h', label: '1 hour', labelKey: 'home.field1h', cap: 8 },
+  '24h': { key: 'ch24h', label: '24 hours', labelKey: 'home.field24h', cap: 20 },
+  '7d': { key: 'ch7d', label: '7 days', labelKey: 'home.field7d', cap: 40 },
 };
 
-const isId = () => getLocale() === 'id';
-const periodLabel = (field) => isId()
-  ? ({ '1 hour': '1 jam', '24 hours': '24 jam', '7 days': '7 hari' }[field.label] || field.label)
-  : field.label;
+const periodLabel = (field) => t(field.labelKey, field.label);
 
 export function renderTreemap(container, coins, {
   tooltip, changeField = '24h', limit = 40, onSelect,
@@ -40,7 +37,7 @@ export function renderTreemap(container, coins, {
     .map((c) => ({ value: c.vol, coin: c }));
 
   if (!items.length) {
-    container.append(el('p', { class: 'note' }, isId() ? 'Data volume memecoin tidak tersedia.' : 'Memecoin volume data is unavailable.'));
+    container.append(el('p', { class: 'note' }, t('home.memeVolumeUnavailable')));
     return;
   }
 
@@ -64,9 +61,11 @@ export function renderTreemap(container, coins, {
       },
       tabindex: '0',
       role: 'listitem',
-      'aria-label': isId()
-        ? `${c.name}, volume ${fmtUsd(c.vol)}, perubahan ${periodLabel(field)} ${fmtPct(pct)}`
-        : `${c.name}, volume ${fmtUsd(c.vol)}, ${field.label} change ${fmtPct(pct)}`,
+      'aria-label': t('home.tileAria')
+        .replace('{name}', c.name)
+        .replace('{vol}', fmtUsd(c.vol))
+        .replace('{field}', periodLabel(field))
+        .replace('{pct}', fmtPct(pct)),
     });
 
     const big = t.w > 78 && t.h > 52;
@@ -116,14 +115,14 @@ export function renderTreemap(container, coins, {
           <span class="tip-rank">${escapeHtml(c.sym)}</span>
         </div>
         <dl class="tip-grid">
-          <dt>${isId() ? 'Harga' : 'Price'}</dt><dd class="num">${fmtPrice(c.price)}</dd>
-          <dt>${isId() ? 'Volume 24 jam' : '24h volume'}</dt><dd class="num">${fmtUsd(c.vol)}</dd>
-          <dt>${isId() ? 'Pangsa keranjang' : 'Basket share'}</dt><dd class="num">${(share * 100).toFixed(2)}%</dd>
-          <dt>${isId() ? 'Kapitalisasi pasar' : 'Market cap'}</dt><dd class="num">${fmtUsd(c.mcap)}</dd>
-          <dt>Vol / Kap</dt><dd class="num">${c.mcap ? (c.vol / c.mcap).toFixed(3) : '—'}</dd>
-          <dt>${isId() ? 'Perubahan 1 jam' : '1h change'}</dt><dd class="num ${sign(c.ch1h)}">${fmtPct(c.ch1h)}</dd>
-          <dt>${isId() ? 'Perubahan 24 jam' : '24h change'}</dt><dd class="num ${sign(c.ch24h)}">${fmtPct(c.ch24h)}</dd>
-          <dt>${isId() ? 'Perubahan 7 hari' : '7d change'}</dt><dd class="num ${sign(c.ch7d)}">${fmtPct(c.ch7d)}</dd>
+          <dt>${t('home.price')}</dt><dd class="num">${fmtPrice(c.price)}</dd>
+          <dt>${t('common.volume24h')}</dt><dd class="num">${fmtUsd(c.vol)}</dd>
+          <dt>${t('home.basketShare')}</dt><dd class="num">${(share * 100).toFixed(2)}%</dd>
+          <dt>${t('common.marketCap')}</dt><dd class="num">${fmtUsd(c.mcap)}</dd>
+          <dt>${t('home.volCap')}</dt><dd class="num">${c.mcap ? (c.vol / c.mcap).toFixed(3) : '—'}</dd>
+          <dt>${t('home.change1h')}</dt><dd class="num ${sign(c.ch1h)}">${fmtPct(c.ch1h)}</dd>
+          <dt>${t('home.change24h')}</dt><dd class="num ${sign(c.ch24h)}">${fmtPct(c.ch24h)}</dd>
+          <dt>${t('home.change7d')}</dt><dd class="num ${sign(c.ch7d)}">${fmtPct(c.ch7d)}</dd>
         </dl>`;
       tooltip.hidden = false;
       positionTip(tooltip, container, evt);
@@ -160,11 +159,11 @@ export function renderDivLegend(container, changeField = '24h') {
   for (const c of PALETTE.divUp) bar.append(el('span', { style: { background: c } }));
 
   container.append(
-    el('span', { class: 'legend-title' }, isId() ? `Perubahan ${periodLabel(field)}` : `${field.label} change`),
+    el('span', { class: 'legend-title' }, t('home.changeLegend').replace('{field}', periodLabel(field))),
     el('span', { class: 'legend-end' }, `≤ −${field.cap}%`),
     bar,
     el('span', { class: 'legend-end' }, `≥ +${field.cap}%`),
-    el('span', { class: 'legend-note' }, isId() ? 'biru = naik · merah = turun' : 'blue = up · red = down'),
+    el('span', { class: 'legend-note' }, t('home.legendUpDown')),
   );
 }
 
@@ -176,14 +175,14 @@ export function renderCoinTable(container, coins, limit = 40, { onSelect, hrefFo
   const total = rows.reduce((s, c) => s + c.vol, 0);
 
   const table = el('table', { class: 'data-table' });
-  table.append(el('caption', {}, isId() ? `${rows.length} memecoin teratas berdasarkan volume 24 jam` : `Top ${rows.length} memecoins by 24h volume`));
+  table.append(el('caption', {}, t('home.topMemecoins').replace('{count}', String(rows.length))));
   const thead = el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, isId() ? 'Koin' : 'Coin'),
-    el('th', { scope: 'col', class: 'r' }, isId() ? 'Harga' : 'Price'),
-    el('th', { scope: 'col', class: 'r' }, isId() ? 'Volume 24 jam' : '24h volume'),
-    el('th', { scope: 'col', class: 'r' }, isId() ? 'Pangsa' : 'Share'),
-    el('th', { scope: 'col', class: 'r' }, isId() ? 'Kapitalisasi pasar' : 'Market cap'),
+    el('th', { scope: 'col' }, t('home.coin')),
+    el('th', { scope: 'col', class: 'r' }, t('home.price')),
+    el('th', { scope: 'col', class: 'r' }, t('common.volume24h')),
+    el('th', { scope: 'col', class: 'r' }, t('table.share')),
+    el('th', { scope: 'col', class: 'r' }, t('common.marketCap')),
     el('th', { scope: 'col', class: 'r' }, '1h'),
     el('th', { scope: 'col', class: 'r' }, '24h'),
     el('th', { scope: 'col', class: 'r' }, '7d'),

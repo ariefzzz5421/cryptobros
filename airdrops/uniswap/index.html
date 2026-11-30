@@ -20,7 +20,6 @@
     <nav class="primary-nav"></nav>
     <div class="head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle class="theme-glyph-sun" cx="12" cy="12" r="4"></circle><path class="theme-glyph-rays" d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path><path class="theme-glyph-moon" d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path></svg></button></div>
   </div>
-  <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Loading case research…</span></div>
 </header>
 
 <main class="wrap case-doc" id="article">
@@ -37,38 +36,32 @@
   </header>
 
   <section class="panel doc-section" id="loreSection">
-    <p class="eyebrow">Lore</p>
     <h2>The story of the drop</h2>
     <div class="doc-prose" id="docLore"></div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Evidence board</p>
     <h2>What was actually measured</h2>
     <p class="panel-sub">Eligible wallets, claimants and recipient addresses are three different populations. Where a figure was never published it says so — the count below it is not substituted in.</p>
     <div class="evidence-grid" id="evidenceCards"></div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Distribution</p>
     <h2>Airdrop distribution flow</h2>
     <ol class="distribution-flow" id="distributionFlow"></ol>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Valuation</p>
     <h2>Two measurements, never mixed</h2>
     <div class="valuation-board" id="valuationBoard"></div>
   </section>
 
   <section class="panel doc-section" id="tokenomicsSection">
-    <p class="eyebrow">Tokenomics</p>
     <h2>Tokenomics &amp; distribution</h2>
     <dl class="tokenomics-grid" id="tokenomicsPanel"></dl>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Mechanism</p>
     <h2>How the distribution worked</h2>
     <p class="doc-lead" id="mechanism"></p>
     <h3 class="doc-subhead">Anti-sybil rules</h3>
@@ -76,37 +69,33 @@
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Why this airdrop worked</p>
     <h2>What carried the distribution</h2>
     <ul class="doc-factors" id="whyList"></ul>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Weaknesses</p>
     <h2>What did not hold up</h2>
     <ul class="doc-factors" id="weaknessList"></ul>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Afterwards</p>
     <h2>What happened after</h2>
     <div id="afterBoard"></div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Lessons</p>
     <h2>What can we learn?</h2>
     <ol class="doc-triggers lesson-list" id="lessonList"></ol>
   </section>
 
   <section class="panel source-panel">
-    <div><h2>Sources</h2><p class="panel-sub">Every source used for this case, labelled official, on-chain, research or press. An on-chain figure is an estimate from observed transfers, not a project disclosure.</p></div>
+    <div><h2>Sources</h2></div>
     <div class="source-links" id="caseSources"></div>
   </section>
 
 </main>
 
-<footer class="site-foot wrap"><p>Sources linked per claim · <span id="updatedAt">—</span></p></footer>
+<footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/airdrop-article.js"></script>
 </body>

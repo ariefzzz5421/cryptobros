@@ -119,7 +119,11 @@ export function initSiteStatus() {
 
   const slot = document.createElement('div');
   slot.className = 'site-foot-status';
-  foot.append(slot);
+  /* The standard foot bar (brand + WIB clock) stays the footer's last row;
+     the relocated status line takes the slot just above it. */
+  const footBar = foot.querySelector('.foot-bar');
+  if (footBar) foot.insertBefore(slot, footBar);
+  else foot.append(slot);
 
   bar.classList.remove('wrap');
   slot.append(bar);

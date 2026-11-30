@@ -1,4 +1,5 @@
 import { fmtClock, fmtUsd, el } from './utils.js';
+import { t, localeTag } from './i18n.js';
 import { tokenDetailHref } from './token-registry.js';
 import { brandedSourceLink, sourceLogo } from './source-brands.js';
 import { rankBoard, rankCard } from './ranking-board.js';
@@ -19,26 +20,30 @@ function comparisonView(launchpad, project) {
   if (!platformSymbol) {
     return el('div', { class: 'launchpad-ratio is-unavailable' },
       el('strong', {}, 'N/A'),
-      el('small', {}, 'No verified native token'),
+      el('small', {}, t('lp.noNativeToken')),
     );
   }
   if (!comparison) {
     return el('div', { class: 'launchpad-ratio is-unavailable' },
       el('strong', {}, 'N/A'),
-      el('small', {}, 'Market cap comparison unavailable'),
+      el('small', {}, t('lp.comparisonUnavailable')),
     );
   }
   if (comparison.direction === 'platform-larger') {
     const multiple = comparison.platformToProjectMultiple;
     return el('div', { class: 'launchpad-ratio' },
       el('strong', { class: 'num' }, `1 : ${multiple.toFixed(2)}`),
-      el('small', {}, `Project : ${platformSymbol} · ${platformSymbol} is ${multiple.toFixed(2)}× larger`),
+      el('small', {}, t('lp.projectIsLarger')
+        .replaceAll('{sym}', platformSymbol)
+        .replace('{x}', multiple.toFixed(2))),
     );
   }
   const multiple = comparison.projectToPlatformMultiple;
   return el('div', { class: 'launchpad-ratio' },
     el('strong', { class: 'num' }, `${multiple.toFixed(2)} : 1`),
-    el('small', {}, `Project : ${platformSymbol} · project is ${multiple.toFixed(2)}× larger`),
+    el('small', {}, t('lp.projectTokenIsLarger')
+      .replaceAll('{sym}', platformSymbol)
+      .replace('{x}', multiple.toFixed(2))),
   );
 }
 
@@ -61,7 +66,7 @@ function glyph(name) {
 
 /* Icon-only copy button: swaps to a check with a brief "Copied" note. */
 function copyButton(value, label) {
-  const note = el('span', { class: 'copy-note', 'aria-hidden': 'true' }, 'Copied');
+  const note = el('span', { class: 'copy-note', 'aria-hidden': 'true' }, t('lp.copied'));
   const button = el('button', {
     class: 'copy-btn', type: 'button', 'aria-label': label, title: label,
   }, glyph('copy'), glyph('check'));
@@ -131,11 +136,11 @@ function tokenRow(launchpad, project, index) {
     el('td', { class: 'r num' }, fmtUsd(project.vol)),
     el('td', {}, el('span', { class: 'contract-with-copy' },
       el('code', { class: 'contract-cell', title: project.contract }, project.contract),
-      copyButton(project.contract, 'Copy contract address'))),
+      copyButton(project.contract, t('lp.copyContract')))),
     el('td', {}, chainBadge(project.chain)),
     el('td', {}, el('a', {
       class: 'provenance-badge', href: project.launchpadSource, target: '_blank', rel: 'noreferrer',
-    }, 'Verified')),
+    }, t('lp.verified'))),
     el('td', {}, comparisonView(launchpad, project)),
     el('td', { class: 'r' }, project.dexScreenerUrl
       ? brandedSourceLink({ label: 'DEX Screener', url: project.dexScreenerUrl, className: 'source-icon-link' })
@@ -167,34 +172,34 @@ function tokenCard(launchpad, project, index) {
     subtitle: `${project.sym} · ${chainLabel(project.chain)}`,
     href: detailUrl,
     metrics: [
-      { label: 'Market cap', value: fmtUsd(project.mcap), note: project.marketSource || null },
-      { label: '24h volume', value: fmtUsd(project.vol) },
+      { label: t('common.marketCap'), value: fmtUsd(project.mcap), note: project.marketSource || null },
+      { label: t('common.volume24h'), value: fmtUsd(project.vol) },
       {
-        label: platformSymbol ? `Project : ${platformSymbol}` : 'Project : platform',
+        label: platformSymbol ? t('lp.projectLabel').replace('{sym}', platformSymbol) : t('lp.projectPlatform'),
         value: ratio,
       },
     ],
-    detailsLabel: 'Contract and provenance',
+    detailsLabel: t('lp.contractProvenance'),
     details: [
-      iconRow(chainIcon(project.chain, { size: 16 }), 'Chain',
+      iconRow(chainIcon(project.chain, { size: 16 }), t('common.chain'),
         el('span', {}, chainLabel(project.chain))),
-      iconRow(glyph('contract'), 'Contract',
-        addressBlock(project.contract, 'Copy contract address')),
+      iconRow(glyph('contract'), t('label.contract'),
+        addressBlock(project.contract, t('lp.copyContract'))),
       ...(tokenCreator(project.contract)
-        ? [iconRow(glyph('creator'), 'Creator',
-          addressBlock(tokenCreator(project.contract), 'Copy creator address'))]
+        ? [iconRow(glyph('creator'), t('lore.creator'),
+          addressBlock(tokenCreator(project.contract), t('lp.copyCreator')))]
         : []),
-      iconRow(glyph('shield'), 'Provenance',
+      iconRow(glyph('shield'), t('lp.provenance'),
         el('a', {
           class: 'provenance-badge', href: project.launchpadSource, target: '_blank', rel: 'noreferrer',
-        }, 'Verified launch source')),
-      iconRow(glyph('chart'), 'Chart',
+        }, t('lp.verifiedLaunchSource'))),
+      iconRow(glyph('chart'), t('lp.chart'),
         project.dexScreenerUrl
           ? el('a', {
             class: 'source-icon-link is-small', href: project.dexScreenerUrl,
-            target: '_blank', rel: 'noreferrer', 'aria-label': 'DEX Screener chart',
+            target: '_blank', rel: 'noreferrer', 'aria-label': t('lp.dexChart'),
           }, sourceLogo(project.dexScreenerUrl))
-          : el('span', { class: 'muted' }, 'Unavailable')),
+          : el('span', { class: 'muted' }, t('common.unavailable'))),
     ],
   });
 }
@@ -202,25 +207,25 @@ function tokenCard(launchpad, project, index) {
 function projectsTable(launchpad) {
   if (!launchpad.projects.length) {
     return el('p', { class: 'empty-state' },
-      launchpad.warning || 'No launched projects meet the exact-contract provenance rule yet.');
+      launchpad.warning || t('lp.noProjects'));
   }
   const table = el('table', { class: 'data-table launchpad-token-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, 'Token'),
-    el('th', { class: 'r', scope: 'col' }, 'Market cap'),
-    el('th', { class: 'r', scope: 'col' }, '24h volume'),
-    el('th', { scope: 'col' }, 'Contract'),
-    el('th', { scope: 'col' }, 'Chain'),
-    el('th', { scope: 'col' }, 'Provenance'),
-    el('th', { scope: 'col' }, 'Project : platform'),
-    el('th', { class: 'r', scope: 'col' }, 'Chart'),
+    el('th', { scope: 'col' }, t('common.token')),
+    el('th', { class: 'r', scope: 'col' }, t('common.marketCap')),
+    el('th', { class: 'r', scope: 'col' }, t('common.volume24h')),
+    el('th', { scope: 'col' }, t('label.contract')),
+    el('th', { scope: 'col' }, t('common.chain')),
+    el('th', { scope: 'col' }, t('lp.provenance')),
+    el('th', { scope: 'col' }, t('lp.projectPlatform')),
+    el('th', { class: 'r', scope: 'col' }, t('lp.chart')),
   )));
   table.append(el('tbody', {}, ...launchpad.projects.map((project, index) => tokenRow(launchpad, project, index))));
   return rankBoard({
     table,
     cards: launchpad.projects.map((project, index) => tokenCard(launchpad, project, index)),
-    label: `Tokens launched on ${launchpad.name}`,
+    label: t('lp.tokensLaunchedOn').replace('{name}', launchpad.name),
   });
 }
 
@@ -236,14 +241,14 @@ function launchpadCard(launchpad, fetchedAt) {
   const native = launchpad.nativeToken;
   const isRanked = Number.isFinite(launchpad.rank);
   const metricNote = launchpad.metricsStale
-    ? `fallback snapshot · ${fmtClock(launchpad.metricsAsOf)}`
-    : isRanked ? 'ranking metric' : 'not separately indexed';
+    ? t('lp.fallbackSnapshot').replace('{time}', fmtClock(launchpad.metricsAsOf))
+    : isRanked ? t('lp.rankingMetric') : t('lp.notIndexed');
   return el('article', { class: 'panel launchpad-analytics-card', id: `launchpad-${launchpad.id}` },
     el('header', { class: 'launchpad-card-header' },
       el('span', { class: `launchpad-rank num${isRanked ? '' : ' is-unranked'}` },
-        isRanked ? String(launchpad.rank).padStart(2, '0') : 'TRACKED'),
+        isRanked ? String(launchpad.rank).padStart(2, '0') : t('lp.tracked')),
       el('img', {
-        class: 'platform-logo', src: launchpad.logo, alt: `${launchpad.name} logo`,
+        class: 'platform-logo', src: launchpad.logo, alt: t('lp.logoAlt').replace('{name}', launchpad.name),
         width: '54', height: '54', loading: 'lazy', decoding: 'async',
         onerror: (event) => { event.currentTarget.src = '/assets/img/brand/crypto-bros-hex.svg'; },
       }),
@@ -251,22 +256,22 @@ function launchpadCard(launchpad, fetchedAt) {
         el('h2', {}, el('span', {}, launchpad.name), chainIcon(launchpadIconChain(launchpad), { size: 22 })),
       ),
       el('time', { class: 'launchpad-asof', datetime: new Date(fetchedAt).toISOString() },
-        `As of ${fmtClock(fetchedAt)}`),
+        t('lp.asOf').replace('{time}', fmtClock(fetchedAt))),
     ),
     el('div', { class: 'launchpad-metric-grid' },
-      metric('30d fees', fmtUsd(launchpad.metrics.fees30d), metricNote),
-      metric('30d revenue', fmtUsd(launchpad.metrics.revenue30d), launchpad.metricsStale
-        ? 'DeFiLlama fallback' : Number.isFinite(launchpad.metrics.revenue30d) ? '' : 'not separately indexed'),
-      metric('Platform token', native ? native.symbol : 'None verified', native
-        ? `${native.relationship} · ${fmtUsd(native.marketCap)}` : 'ratio disabled'),
-      metric('Verified launches', String(launchpad.verifiedLaunchedTokens), 'current category coverage'),
-      metric('Top launched token', launchpad.topLaunchedToken?.sym || 'Unavailable',
+      metric(t('lp.fees30dShort'), fmtUsd(launchpad.metrics.fees30d), metricNote),
+      metric(t('lp.revenue30dShort'), fmtUsd(launchpad.metrics.revenue30d), launchpad.metricsStale
+        ? t('lp.defillamaFallback') : Number.isFinite(launchpad.metrics.revenue30d) ? '' : t('lp.notIndexed')),
+      metric(t('lp.platformToken'), native ? native.symbol : t('lp.noneVerified'), native
+        ? `${native.relationship} · ${fmtUsd(native.marketCap)}` : t('lp.ratioDisabled')),
+      metric(t('lp.verifiedLaunches'), String(launchpad.verifiedLaunchedTokens), t('lp.categoryCoverage')),
+      metric(t('lp.topLaunchedToken'), launchpad.topLaunchedToken?.sym || t('common.unavailable'),
         Number.isFinite(launchpad.topLaunchedToken?.mcap)
-          ? fmtUsd(launchpad.topLaunchedToken.mcap) : launchpad.topLaunchedToken ? 'market cap unavailable' : ''),
+          ? fmtUsd(launchpad.topLaunchedToken.mcap) : launchpad.topLaunchedToken ? t('lp.mcapUnavailable') : ''),
     ),
     el('div', { class: 'launchpad-table-head' },
-      el('div', {}, el('p', { class: 'eyebrow' }, 'Contract-verified ranking'), el('h3', {}, 'Top tokens launched here')),
-      el('span', { class: 'coverage-count' }, `${launchpad.projects.length} shown · max 10`),
+      el('div', {}, el('p', { class: 'eyebrow' }, t('lp.contractVerifiedRanking')), el('h3', {}, t('route.launchpadCases'))),
+      el('span', { class: 'coverage-count' }, t('lp.shownMax').replace('{count}', String(launchpad.projects.length))),
     ),
     projectsTable(launchpad),
     el('footer', { class: 'launchpad-card-footer' },
@@ -296,11 +301,11 @@ function volumeBoard(data) {
   const table = el('table', { class: 'data-table launchpad-volume-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, 'Launchpad'),
-    el('th', { scope: 'col' }, 'Chain'),
-    el('th', { class: 'r', scope: 'col' }, 'Volume · 30d'),
-    el('th', { class: 'r', scope: 'col' }, 'Fees · 30d'),
-    el('th', { class: 'r', scope: 'col' }, 'Revenue · 30d'),
+    el('th', { scope: 'col' }, t('lp.launchpad')),
+    el('th', { scope: 'col' }, t('common.chain')),
+    el('th', { class: 'r', scope: 'col' }, t('lp.volume30d')),
+    el('th', { class: 'r', scope: 'col' }, t('projects.fees30d')),
+    el('th', { class: 'r', scope: 'col' }, t('projects.revenue30d')),
   )));
   table.append(el('tbody', {}, ...ranked.map(({ launchpad, volume, rank }) => el('tr', {},
     el('td', { class: 'muted num' }, rank),
@@ -313,7 +318,7 @@ function volumeBoard(data) {
       el('span', {}, el('strong', {}, launchpad.name)),
     )),
     el('td', {}, launchpad.chain === 'Multi-chain'
-      ? el('span', {}, 'Multi-chain')
+      ? el('span', {}, t('lp.multiChain'))
       : el('span', { class: 'chain-cell' },
         chainIcon(launchpad.chain, { size: 18 }), el('span', {}, chainLabel(launchpad.chain)))),
     el('td', { class: 'r num' }, volume ? fmtUsd(volume.volume30dUsd) : el('span', { class: 'muted' }, '—')),
@@ -329,55 +334,64 @@ function volumeBoard(data) {
       onerror: (event) => { event.currentTarget.src = '/assets/img/brand/crypto-bros-hex.svg'; },
     }),
     title: launchpad.name,
-    subtitle: launchpad.chain === 'Multi-chain' ? 'Multi-chain' : chainLabel(launchpad.chain),
+    subtitle: launchpad.chain === 'Multi-chain' ? t('lp.multiChain') : chainLabel(launchpad.chain),
     href: `#launchpad-${launchpad.id}`,
     metrics: [
-      { label: 'Volume · 30d', value: volume ? fmtUsd(volume.volume30dUsd) : '—' },
-      { label: 'Fees · 30d', value: fmtUsd(launchpad.metrics.fees30d) },
-      { label: 'Revenue · 30d', value: fmtUsd(launchpad.metrics.revenue30d) },
+      { label: t('lp.volume30d'), value: volume ? fmtUsd(volume.volume30dUsd) : '—' },
+      { label: t('projects.fees30d'), value: fmtUsd(launchpad.metrics.fees30d) },
+      { label: t('projects.revenue30d'), value: fmtUsd(launchpad.metrics.revenue30d) },
     ],
   }));
 
-  return rankBoard({ table, cards, label: 'Launchpads ranked by 30-day trading volume' });
+  return rankBoard({ table, cards, label: t('lp.boardVolumeAria') });
 }
 
+/* The last payload is kept so a locale switch re-renders the whole
+   page from the same data — no refetch, no string left behind. */
+let lastData = null;
+
 function render(data) {
+  lastData = data;
   $('launchpadVolumeTable').replaceChildren(volumeBoard(data));
   const asOf = new Date(`${LAUNCHPAD_VOLUME_AS_OF}T00:00:00Z`)
-    .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    .toLocaleDateString(localeTag(), { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   $('launchpadVolumeSource').replaceChildren(
     brandedSourceLink({ label: 'DeFiLlama', url: 'https://defillama.com', className: 'lore-source-chip' }),
-    el('span', { class: 'muted' }, `DEX volume · trailing 30 days · snapshot ${asOf} · "—" = no launchpad-specific volume series`),
+    el('span', { class: 'muted' }, t('lp.volumeSourceNote').replace('{date}', asOf)),
   );
   const verifiedCount = data.launchpads.reduce((sum, launchpad) => sum + launchpad.projects.length, 0);
   const leader = data.launchpads[0];
-  $('launchpadLeader').textContent = leader?.name || 'Unavailable';
-  $('launchpadLeaderFees').textContent = leader ? `${fmtUsd(leader.metrics.fees30d)} · 30d` : 'No fee coverage';
+  $('launchpadLeader').textContent = leader?.name || t('common.unavailable');
+  $('launchpadLeaderFees').textContent = leader ? `${fmtUsd(leader.metrics.fees30d)} · 30d` : t('lp.noFeeCoverage');
   $('launchpadCount').textContent = String(data.launchpads.length);
-  $('candidateCount').textContent = `${data.candidateCount} candidates monitored`;
+  $('candidateCount').textContent = t('lp.candidatesMonitored').replace('{count}', String(data.candidateCount));
   $('verifiedProjectCount').textContent = String(verifiedCount);
   $('launchpadMethod').textContent = data.methodology;
   $('updatedAt').textContent = fmtClock(data.fetchedAt);
   $('launchpadRanking').replaceChildren(...data.launchpads.map((launchpad) => launchpadCard(launchpad, data.fetchedAt)));
-  setStatus(data.partial ? 'Launchpad ranking ready · source coverage partial' : 'Launchpad ranking ready', data.partial ? 'busy' : 'ok');
+  setStatus(data.partial ? t('lp.statusReadyPartial') : t('lp.statusReady'), data.partial ? 'busy' : 'ok');
 }
 
 async function load() {
-  setStatus('Loading 30-day fees and verified projects…', 'busy');
+  setStatus(t('lp.statusLoading'), 'busy');
   const response = await fetch('/api/market/?resource=launchpads', { headers: { accept: 'application/json' } });
   if (!response.ok) throw new Error(`Backend HTTP ${response.status}`);
   const payload = await response.json();
-  if (!payload?.ok) throw new Error(payload?.error || 'Launchpad analytics unavailable');
+  if (!payload?.ok) throw new Error(payload?.error || t('lp.statusUnavailable'));
   render(payload);
 }
 
 function init() {
   load().catch((error) => {
     console.error(error);
-    setStatus('Launchpad analytics unavailable', 'err');
+    setStatus(t('lp.statusUnavailable'), 'err');
     $('launchpadRanking').replaceChildren(el('p', { class: 'error' }, error.message));
   });
 }
+
+window.addEventListener('localechange', () => {
+  if (lastData) render(lastData);
+});
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();

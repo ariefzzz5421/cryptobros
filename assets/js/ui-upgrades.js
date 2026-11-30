@@ -65,28 +65,28 @@ function enhanceDashboardGlobe() {
     row.append(title);
     const pill = document.createElement('span');
     pill.className = 'map-mode-pill';
-    pill.textContent = '3D interactive';
+    pill.textContent = t('home.hud3d');
     row.append(pill);
   }
 
   if (!holder.querySelector('.globe-hud')) {
     const hud = document.createElement('div');
     hud.className = 'globe-hud';
-    hud.innerHTML = '<span>Jurisdiction field</span><span>3D live globe</span>';
+    hud.innerHTML = `<span>${t('home.hudJurisdictionField')}</span><span>${t('home.hudLiveGlobe')}</span>`;
     canvas.before(hud);
   }
 
   if (!holder.querySelector('.top-marker-legend')) {
     const legend = document.createElement('div');
     legend.className = 'top-marker-legend';
-    legend.innerHTML = '<span>#1</span> largest volume';
+    legend.innerHTML = `<span>#1</span> ${t('home.hudLargestVolume')}`;
     holder.append(legend);
   }
 
   if (!holder.querySelector('.globe-instruction')) {
     const instruction = document.createElement('div');
     instruction.className = 'globe-instruction';
-    instruction.textContent = 'DRAG ROTATE · WHEEL / PINCH ZOOM · CLICK GLOBE TO OPEN THE FULL PLAYGROUND';
+    instruction.textContent = t('home.hudInstruction');
     holder.append(instruction);
   }
 
@@ -109,7 +109,7 @@ function enhanceDashboardGlobe() {
   }
 
   const loading = holder.querySelector('#mapLoading');
-  if (loading) loading.innerHTML = '<span class="spinner"></span> Loading globe geometry…';
+  if (loading) loading.innerHTML = `<span class="spinner"></span> ${t('home.loadingGlobeGeometry')}`;
 }
 
 function patchChainTable() {
@@ -508,6 +508,15 @@ export function initUiUpgrades() {
   window.addEventListener('localechange', () => {
     const chipLabel = document.querySelector('.globe-open-chip-label');
     if (chipLabel) chipLabel.textContent = t('globe.open', 'Open the interactive globe');
+    const modePill = document.querySelector('.map-mode-pill');
+    if (modePill) modePill.textContent = t('home.hud3d');
+    const hudSpans = document.querySelectorAll('.globe-hud span');
+    if (hudSpans[0]) hudSpans[0].textContent = t('home.hudJurisdictionField');
+    if (hudSpans[1]) hudSpans[1].textContent = t('home.hudLiveGlobe');
+    const markerLegend = document.querySelector('.top-marker-legend');
+    if (markerLegend) markerLegend.innerHTML = `<span>#1</span> ${t('home.hudLargestVolume')}`;
+    const instruction = document.querySelector('.globe-instruction');
+    if (instruction) instruction.textContent = t('home.hudInstruction');
     const trigger = document.querySelector('.site-search-trigger');
     const input = document.querySelector('.site-search-input');
     const results = document.querySelector('.site-search-results');

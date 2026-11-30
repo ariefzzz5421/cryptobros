@@ -14,18 +14,19 @@ const gallery = (item) => {
   const previews = Array.isArray(item.previews) ? item.previews : [];
   if (!previews.length) return '';
   const links = [
-    { label: 'OpenSea', url: item.marketplace },
+    { kind: 'opensea', label: 'OpenSea', url: item.marketplace },
     item.official && item.official !== item.marketplace
-      ? { label: 'Official site', url: item.official }
+      ? { kind: 'site', label: 'Official site', url: item.official }
       : null,
   ].filter(Boolean);
   const figures = previews.map((preview, index) => `      <figure class="doc-gallery-item"><img src="${preview.src}" alt="${item.name} — official preview ${index + 1}" loading="lazy" decoding="async" onerror="this.closest('.doc-gallery-item').hidden = true"></figure>`).join('\n');
   const linkRow = links.length
-    ? `\n    <p class="doc-gallery-links">${links.map((link) => `<a href="${link.url}" target="_blank" rel="noreferrer">${link.label}</a>`).join('')}</p>`
+    ? `\n    <p class="doc-gallery-links">${links.map((link) => (link.kind === 'opensea'
+      ? `<a class="doc-gallery-link" href="${link.url}" target="_blank" rel="noreferrer" aria-label="OpenSea"><img src="/assets/img/sources/opensea.svg" alt="" width="20" height="20" loading="lazy" decoding="async"></a>`
+      : `<a class="doc-gallery-link" href="${link.url}" target="_blank" rel="noreferrer" aria-label="Official site"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>`)).join('')}</p>`
     : '';
   return `
   <section class="panel doc-section doc-gallery-panel">
-    <p class="eyebrow">Preview</p>
     <h2>From the collection</h2>
     <div class="doc-gallery">
 ${figures}
@@ -70,54 +71,46 @@ const template = (item) => `<!DOCTYPE html>
   </header>
 ${gallery(item)}
   <section class="panel doc-section">
-    <p class="eyebrow">Thesis</p>
     <h2>What this collection actually priced</h2>
     <div class="doc-callouts">
-      <div class="doc-callout"><h3>Thesis</h3><p id="docThesis"></p></div>
+      <div class="doc-callout"><p id="docThesis"></p></div>
       <div class="doc-callout"><h3>Narrative</h3><p id="docNarrative"></p></div>
     </div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Why it pumped</p>
     <h2>The move, and what was behind it</h2>
     <div class="doc-prose" id="docWhy"></div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Lore</p>
     <h2>The story of the collection</h2>
     <div class="doc-prose" id="docLore"></div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Reasons and factors</p>
     <h2>What carried the floor</h2>
     <ul class="doc-factors" id="docFactors"></ul>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Why it counts as a success</p>
     <h2>What success means in this case</h2>
     <p class="doc-lead" id="docSuccessClaim"></p>
     <ul class="doc-markers" id="docSuccessMarkers"></ul>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Floor history</p>
     <h2>Sourced floor milestones</h2>
     <div id="floorChart"></div>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Triggers</p>
     <h2>What triggered each move</h2>
     <ol class="doc-triggers" id="docTriggers"></ol>
     <p class="doc-note">Triggers are publicly dated events that correlate with a floor move. Correlation is not proof that a single event caused the repricing.</p>
   </section>
 
   <section class="panel doc-section">
-    <p class="eyebrow">Identity</p>
     <h2>Creator and contract</h2>
     <div class="identity-grid" id="docIdentity"></div>
   </section>
@@ -129,6 +122,7 @@ ${gallery(item)}
 
 </main>
 
+<footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/nft-2026-article.js"></script>
 </body>

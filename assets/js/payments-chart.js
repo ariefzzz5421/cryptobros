@@ -23,10 +23,9 @@
    rendered plot width so they can never collide. */
 
 import { fmtUsd, el } from './utils.js';
+import { t, localeTag } from './i18n.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /* One flat colour per program / provider, stable across months. */
 const SEGMENT_COLORS = {
@@ -57,14 +56,16 @@ const svgNode = (tag, attrs = {}) => {
   return node;
 };
 
-const monthLabel = (month) => {
-  const [year, mon] = month.split('-').map(Number);
-  return `${MONTHS_LONG[mon - 1]} ${year}`;
-};
-const monthShort = (month) => {
-  const [year, mon] = month.split('-').map(Number);
-  return `${MONTHS[mon - 1]} ${String(year).slice(2)}`;
-};
+const monthDate = (month) => new Date(`${month}-01T00:00:00Z`);
+const monthLabel = (month) => new Intl.DateTimeFormat(localeTag(), {
+  month: 'long', year: 'numeric', timeZone: 'UTC',
+}).format(monthDate(month));
+const monthShort = (month) => new Intl.DateTimeFormat(localeTag(), {
+  month: 'short', year: '2-digit', timeZone: 'UTC',
+}).format(monthDate(month));
+const monthDayLabel = (iso) => new Intl.DateTimeFormat(localeTag(), {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(`${iso}T00:00:00Z`));
 
 /* Axis ticks come from a nice-number scale anchored at zero, and the
    formatter gives every step a distinct label — the old auto-ranged line
@@ -106,31 +107,35 @@ function labelIndices(count, plotWidth, band) {
 
 const SERIES = {
   cards: {
-    label: 'Card spend',
-    topLabel: 'Top program',
-    unit: 'program',
-    coverage: (asOf) => `Monthly card spend by program, published by Paymentscan (spend excludes top-ups) · Snapshot ${asOf} · November 2026 is the current month, shown to date.`,
+    labelKey: 'pay.cardSpend',
+    topLabelKey: 'pay.topProgram',
+    unitKey: 'pay.unitProgram',
+    coverageKey: 'pay.cardsCoverage',
   },
   ramps: {
-    label: 'Ramp volume',
-    topLabel: 'Top provider',
-    unit: 'provider',
-    coverage: (asOf) => `Monthly ramp volume by provider, published by Paymentscan · Snapshot ${asOf} · November 2026 is the current month, shown to date.`,
+    labelKey: 'pay.rampVolume',
+    topLabelKey: 'pay.topProvider',
+    unitKey: 'pay.unitProvider',
+    coverageKey: 'pay.rampsCoverage',
   },
 };
+const seriesLabel = (series) => t(series.labelKey);
+const seriesCoverage = (series, snapshot) => t(series.coverageKey)
+  .replace('{date}', monthDayLabel(snapshot.asOf))
+  .replace('{month}', monthLabel(snapshot.currentMonth));
 
 export function renderPaymentsChart(holder, snapshot) {
   if (!snapshot?.cards || !snapshot?.ramps) {
-    holder.replaceChildren(el('p', { class: 'chart-coverage' }, 'Monthly trend unavailable — the snapshot could not be loaded.'));
+    holder.replaceChildren(el('p', { class: 'chart-coverage' }, t('pay.trendUnavailable')));
     return;
   }
   const state = { metric: 'cards', selected: snapshot.currentMonth, hover: null, isolated: null };
 
-  const toggles = el('div', { class: 'chart-toggle-group', role: 'tablist', 'aria-label': 'Trend metric' });
-  const select = el('select', { class: 'month-select', 'aria-label': 'Month' });
+  const toggles = el('div', { class: 'chart-toggle-group', role: 'tablist', 'aria-label': t('pay.trendMetricAria') });
+  const select = el('select', { class: 'month-select', 'aria-label': t('chart.monthAria') });
   const controls = el('div', { class: 'interactive-chart-controls' }, toggles, select);
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
-  const legend = el('div', { class: 'pay-legend', 'aria-label': 'Series — select a series to isolate it' });
+  const legend = el('div', { class: 'pay-legend', 'aria-label': t('pay.seriesIsolateAria') });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
   const coverage = el('p', { class: 'chart-coverage' });
   holder.replaceChildren(controls, stage, legend, live, coverage);
@@ -150,7 +155,7 @@ export function renderPaymentsChart(holder, snapshot) {
         if (state.isolated && !names.includes(state.isolated)) state.isolated = null;
         draw();
       },
-    }, series.label));
+    }, seriesLabel(series)));
   });
   select.addEventListener('change', () => { state.selected = select.value; draw(); });
 
@@ -170,6 +175,14 @@ export function renderPaymentsChart(holder, snapshot) {
 
   function draw() {
     const series = SERIES[state.metric];
+    /* Chrome built once still follows the locale (draw also runs on
+       localechange). */
+    toggles.setAttribute('aria-label', t('pay.trendMetricAria'));
+    toggles.querySelectorAll('button').forEach((button) => {
+      button.textContent = seriesLabel(SERIES[button.dataset.metric]);
+    });
+    select.setAttribute('aria-label', t('chart.monthAria'));
+    legend.setAttribute('aria-label', t('pay.seriesIsolateAria'));
     const data = windowed(state.metric);
     const count = data.months.length;
     if (!data.months.includes(state.selected)) state.selected = data.months.at(-1);
@@ -199,14 +212,14 @@ export function renderPaymentsChart(holder, snapshot) {
       class: `pay-legend-chip pay-legend-all${!isolatedSegment ? ' is-active' : ''}`,
       'aria-pressed': String(!isolatedSegment),
       onclick: () => { state.isolated = null; state.hover = null; draw(); },
-    }, 'All');
+    }, t('common.all'));
     legend.replaceChildren(allChip, ...data.segments.map((segment, index) => {
       const active = isolatedSegment?.name === segment.name;
       const chip = el('button', {
         type: 'button',
         class: `pay-legend-chip${active ? ' is-active' : ''}`,
         'aria-pressed': String(active),
-        'aria-label': active ? `Show all ${series.unit}s again` : `Show ${segment.name} only`,
+        'aria-label': active ? t('chart.showAllAgain') : t('chart.showOnly').replace('{name}', segment.name),
         onclick: () => {
           state.isolated = active ? null : segment.name;
           state.hover = null;
@@ -228,23 +241,25 @@ export function renderPaymentsChart(holder, snapshot) {
       const prev = selectedIndex > 0 ? isolatedSegment.values[selectedIndex - 1] : null;
       const momPct = prev ? ((value / prev) - 1) * 100 : null;
       readout.push(el('span', { class: 'num' }, `${isolatedSegment.name} ${fmtUsd(value, 2)}`));
-      readout.push(el('span', { class: 'num' }, `${fmtShare(value, total)} of ${series.label.toLowerCase()}`));
+      readout.push(el('span', { class: 'num' }, t('pay.ofSeries')
+        .replace('{share}', fmtShare(value, total))
+        .replace('{series}', seriesLabel(series).toLowerCase())));
       if (state.selected === snapshot.currentMonth) {
-        readout.push(el('span', { class: 'sel-note' }, 'current month · to date at capture'));
+        readout.push(el('span', { class: 'sel-note' }, t('pay.currentMonthToDate')));
       }
       if (momPct != null && Number.isFinite(momPct)) {
         readout.push(el('span', { class: `sel-mom num ${momPct >= 0 ? 'up' : 'down'}` },
-          `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% MoM · computed from the series`));
+          `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% MoM · ${t('chart.computedFromSeries')}`));
       }
     } else {
       const momPct = prevTotal ? ((total / prevTotal) - 1) * 100 : null;
-      readout.push(el('span', { class: 'num' }, `${series.label} ${fmtUsd(total, 2)}`));
+      readout.push(el('span', { class: 'num' }, `${seriesLabel(series)} ${fmtUsd(total, 2)}`));
       if (state.selected === snapshot.currentMonth) {
-        readout.push(el('span', { class: 'sel-note' }, 'current month · to date at capture'));
+        readout.push(el('span', { class: 'sel-note' }, t('pay.currentMonthToDate')));
       }
       if (momPct != null) {
         readout.push(el('span', { class: `sel-mom num ${momPct >= 0 ? 'up' : 'down'}` },
-          `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% MoM · computed from the series`));
+          `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% MoM · ${t('chart.computedFromSeries')}`));
       }
       const ranked = data.segments
         .map((segment) => ({ name: segment.name, value: segment.values[selectedIndex] }))
@@ -252,13 +267,12 @@ export function renderPaymentsChart(holder, snapshot) {
         .sort((a, b) => b.value - a.value);
       const top = ranked[0];
       if (top) {
-        readout.push(el('span', { class: 'num' }, `${series.topLabel}: ${top.name} ${fmtUsd(top.value, 1)} · ${fmtShare(top.value, total)}`));
+        readout.push(el('span', { class: 'num' }, `${t(series.topLabelKey)}: ${top.name} ${fmtUsd(top.value, 1)} · ${fmtShare(top.value, total)}`));
       }
     }
     live.replaceChildren(...readout);
 
-    const [aY, aM, aD] = snapshot.asOf.split('-').map(Number);
-    coverage.textContent = series.coverage(`${aD} ${MONTHS[aM - 1]} ${aY}`);
+    coverage.textContent = seriesCoverage(series, snapshot);
 
     /* --- bars --- */
     stage.replaceChildren();
@@ -280,8 +294,16 @@ export function renderPaymentsChart(holder, snapshot) {
       role: 'img',
       tabindex: '0',
       'aria-label': isolatedSegment
-        ? `${isolatedSegment.name} ${series.label.toLowerCase()} by month, ${monthLabel(data.months[0])} to ${monthLabel(data.months.at(-1))}. Use the month dropdown or the left and right arrow keys to inspect a month.`
-        : `${series.label} by month, ${monthLabel(data.months[0])} to ${monthLabel(data.months.at(-1))}, stacked by ${series.unit}. Use the month dropdown or the left and right arrow keys to inspect a month.`,
+        ? t('pay.chartAriaIsolated')
+          .replace('{name}', isolatedSegment.name)
+          .replace('{series}', seriesLabel(series).toLowerCase())
+          .replace('{from}', monthLabel(data.months[0]))
+          .replace('{to}', monthLabel(data.months.at(-1)))
+        : t('pay.chartAriaStacked')
+          .replace('{series}', seriesLabel(series))
+          .replace('{from}', monthLabel(data.months[0]))
+          .replace('{to}', monthLabel(data.months.at(-1)))
+          .replace('{unit}', t(series.unitKey)),
     });
 
     for (let value = 0; value <= yMax; value += step) {
@@ -398,7 +420,7 @@ export function renderPaymentsChart(holder, snapshot) {
             el('b', { class: 'chart-tip-value' }, fmtUsd(value, 1)),
           ),
           el('span', { class: 'chart-tip-row chart-tip-total' },
-            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, 'Total'),
+            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, t('common.total')),
             el('b', { class: 'chart-tip-value' }, fmtUsd(monthTotal, 2)),
           ),
         ];
@@ -416,7 +438,7 @@ export function renderPaymentsChart(holder, snapshot) {
             el('b', { class: 'chart-tip-value' }, fmtUsd(entry.value, 1)),
           )),
           el('span', { class: 'chart-tip-row chart-tip-total' },
-            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, 'Total'),
+            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, t('common.total')),
             el('b', { class: 'chart-tip-value' }, fmtUsd(monthTotal, 2)),
           ),
         ];
@@ -476,5 +498,6 @@ export function renderPaymentsChart(holder, snapshot) {
 
   draw();
   window.addEventListener('themechange', draw);
+  window.addEventListener('localechange', draw);
   window.addEventListener('resize', draw);
 }
