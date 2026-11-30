@@ -5452,6 +5452,16 @@ a.rank-card-title::after {
 }
 .pay-legend-all.is-active { background: var(--ink-04); }
 .pay-legend-dot { flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.pay-legend-icon { flex: none; width: 16px; height: 16px; border-radius: 4px; object-fit: contain; }
+/* The selected bar's exact total, drawn on the chart itself. */
+.chart-bar-value {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  pointer-events: none;
+}
 .chart-hover-card .chart-tip-total {
   margin-top: 6px;
   padding-top: 6px;

@@ -9,7 +9,7 @@
 import { el, fmtClock } from './utils.js';
 import { t } from './i18n.js';
 import { chainChip } from './chain-icons.js';
-import { rankBoard, rankCard } from './ranking-board.js';
+import { tableScroll } from './ranking-board.js';
 import {
   loadAirdrops, RANKINGS, recipientCount, recipientCountLabel,
   fmtBigUsd, fmtWallets, fmtTokens, fmtAirdropDate,
@@ -22,7 +22,7 @@ import {
 import { renderAirdropChart } from './airdrop-chart.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { data: null, ranking: 'distribution', top30Year: 'all' };
+const state = { data: null, ranking: 'distribution', top30Year: 'all', previewSlug: null };
 
 function setStatus(text, kind = 'busy') {
   $('statusText').textContent = text;
@@ -197,79 +197,155 @@ function rankingValue(item, rankingId) {
   };
 }
 
+/* Column header for the metric the board is ranked on. It cannot come
+   from rankingValue(): for the recipients ranking that helper's label
+   is the per-case wallet basis, which lives in the Wallets column. */
+const METRIC_HEADERS = {
+  distribution: 'Value at distribution',
+  peak: 'Peak value of allocation',
+  recipients: 'Recipient wallets',
+  year: 'Airdrop date',
+};
+
+function claimWindowLabel(item) {
+  const start = item.claimStart ? fmtAirdropDate(item.claimStart) : null;
+  const end = item.claimEnd ? fmtAirdropDate(item.claimEnd) : null;
+  if (start && end) return `${start} – ${end}`;
+  if (start) return `From ${start}`;
+  if (end) return `Until ${end}`;
+  return null;
+}
+
+/* The expand-preview facts: both valuations, the distributed supply,
+   wallets and the claim window. A field the research could not source
+   is omitted from the preview, never filled in. */
+function previewFacts(item) {
+  const facts = [];
+  if (Number.isFinite(item.valueAtDistributionUsd)) {
+    facts.push({
+      label: 'Value at distribution',
+      value: fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier),
+    });
+  }
+  if (Number.isFinite(item.peakValueOfDistributedTokensUsd)) {
+    facts.push({ label: 'Peak value', value: fmtBigUsd(item.peakValueOfDistributedTokensUsd) });
+  }
+  const distributed = item.tokensActuallyDistributed ?? item.tokensAllocated;
+  if (Number.isFinite(distributed)) {
+    facts.push({ label: 'Tokens distributed', value: fmtTokens(distributed) });
+  }
+  if (Number.isFinite(item.percentSupplyDistributed)) {
+    facts.push({ label: 'Share of supply', value: `${item.percentSupplyDistributed}%` });
+  }
+  const wallets = recipientCount(item);
+  if (Number.isFinite(wallets)) {
+    facts.push({ label: 'Wallets', value: fmtWallets(wallets), note: recipientCountLabel(item) });
+  }
+  const claimWindow = claimWindowLabel(item);
+  if (claimWindow) facts.push({ label: 'Claim window', value: claimWindow });
+  return facts;
+}
+
+function previewRow(item) {
+  /* The narrow layout hides the Wallets and Date columns, so the
+     preview cell spans only the columns still on screen there. */
+  const colspan = window.matchMedia('(max-width: 40rem)').matches ? '4' : '6';
+  const head = el('div', { class: 'airdrop-preview-head' },
+    projectLogo(item),
+    el('span', { class: 'airdrop-project-copy' },
+      el('strong', {}, item.project),
+      el('small', {}, `$${item.tokenSymbol}`),
+    ),
+    caseOpenButton(item),
+  );
+  const grid = el('dl', { class: 'airdrop-preview-grid' },
+    ...previewFacts(item).map((fact) => el('div', { class: 'airdrop-preview-fact' },
+      el('dt', {}, fact.label),
+      el('dd', { class: 'num' }, fact.value, fact.note ? el('small', {}, fact.note) : null),
+    )),
+  );
+  return el('tr', { class: 'airdrop-preview-row' },
+    el('td', { colspan }, el('div', { class: 'airdrop-preview' }, head, grid)));
+}
+
+/* One simple table at every width: rank, token, the active metric,
+   wallets and date. On a phone the wallets and date columns fold away
+   (both live in the row's expand-preview) instead of scrolling
+   sideways. Clicking a row opens the preview under it; only one
+   preview is ever open, and re-sorting closes it. */
 function renderRanking() {
   const definition = RANKINGS.find((entry) => entry.id === state.ranking) || RANKINGS[0];
   const rows = definition.rank(state.data.cases);
+  state.previewSlug = null;
   $('rankingTitle').textContent = `Ranked by ${definition.label.toLowerCase()}`;
-  $('rankingNote').textContent = definition.note;
 
   const excluded = state.data.cases.filter((item) => !item.rankingComparable);
   $('rankingExcluded').textContent = excluded.length
     ? `Excluded from the strict ranking: ${excluded.map((item) => item.tokenSymbol).join(', ')} — a distribution-day valuation could not be reconstructed from a source. Each still has a full case article.`
     : '';
 
-  const table = el('table', { class: 'data-table airdrop-table' });
+  const table = el('table', { class: 'data-table airdrop-table airdrop-rank-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, 'Project'),
-    el('th', { scope: 'col' }, 'Date'),
-    el('th', { class: 'r', scope: 'col' }, 'Value at distribution'),
-    el('th', { class: 'r', scope: 'col' }, 'Peak value of allocation'),
-    el('th', { class: 'r', scope: 'col' }, 'Tokens distributed'),
-    el('th', { class: 'r', scope: 'col' }, 'Wallets'),
-    el('th', { scope: 'col' }, 'Wallet basis'),
-    el('th', { class: 'r', scope: 'col' }, ''),
+    el('th', { scope: 'col' }, 'Token'),
+    el('th', { class: 'r', scope: 'col' }, METRIC_HEADERS[state.ranking] || definition.label),
+    el('th', { class: 'r col-wallets', scope: 'col' }, 'Wallets'),
+    el('th', { class: 'col-date', scope: 'col' }, 'Date'),
+    el('th', { class: 'r', scope: 'col' }, el('span', { class: 'sr-only' }, 'Preview')),
   )));
   const body = el('tbody');
-  rows.forEach((item, index) => body.append(el('tr', {},
-    el('td', { class: 'muted num' }, String(index + 1)),
-    el('td', {}, el('span', { class: 'airdrop-project-cell' },
-      projectLogo(item, { small: true }),
-      el('span', { class: 'airdrop-project-copy' },
-        el('a', { class: 'table-link', href: `/airdrops/${item.slug}/` }, item.project),
-        el('small', { class: 'muted' }, item.tokenSymbol),
+
+  const closePreview = () => {
+    body.querySelector('.airdrop-preview-row')?.remove();
+    body.querySelectorAll('.airdrop-preview-toggle').forEach((button) =>
+      button.setAttribute('aria-expanded', 'false'));
+    state.previewSlug = null;
+  };
+
+  rows.forEach((item, index) => {
+    const metric = rankingValue(item, state.ranking);
+    const toggle = el('button', {
+      type: 'button',
+      class: 'airdrop-preview-toggle',
+      'aria-expanded': 'false',
+      'aria-label': `Preview ${item.project}`,
+    }, '▾');
+    const row = el('tr', { class: 'clickable' },
+      el('td', { class: 'rank-cell num' }, String(index + 1)),
+      el('td', {}, el('span', { class: 'airdrop-project-cell' },
+        projectLogo(item, { small: true }),
+        el('span', { class: 'airdrop-project-copy' },
+          el('a', { class: 'table-link', href: `/airdrops/${item.slug}/` }, item.project),
+          el('small', { class: 'muted' }, `$${item.tokenSymbol}`),
+        ),
+      )),
+      el('td', { class: 'r num airdrop-metric-cell' }, metric.value),
+      el('td', { class: 'r col-wallets' },
+        el('span', { class: 'num' }, fmtWallets(recipientCount(item))),
+        el('small', { class: 'airdrop-wallet-basis' }, recipientCountLabel(item)),
       ),
-    )),
-    el('td', { class: 'num' }, fmtAirdropDate(item.airdropDate)),
-    el('td', { class: 'r num' }, fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier)),
-    el('td', { class: 'r num muted' }, fmtBigUsd(item.peakValueOfDistributedTokensUsd)),
-    el('td', { class: 'r num' }, fmtTokens(item.tokensActuallyDistributed ?? item.tokensAllocated)),
-    el('td', { class: 'r num' }, fmtWallets(recipientCount(item))),
-    el('td', { class: 'muted' }, recipientCountLabel(item)),
-    el('td', { class: 'r' }, el('a', { class: 'table-link', href: `/airdrops/${item.slug}/` }, 'Case')),
-  )));
+      el('td', { class: 'num col-date' }, fmtAirdropDate(item.airdropDate)),
+      el('td', { class: 'r' }, toggle),
+    );
+    const onToggle = () => {
+      const wasOpen = state.previewSlug === item.slug;
+      closePreview();
+      if (wasOpen) return;
+      state.previewSlug = item.slug;
+      toggle.setAttribute('aria-expanded', 'true');
+      row.after(previewRow(item));
+    };
+    toggle.addEventListener('click', onToggle);
+    row.addEventListener('click', (event) => {
+      if (event.target.closest('a, button')) return;
+      onToggle();
+    });
+    body.append(row);
+  });
   table.append(body);
 
-  const cards = rows.map((item, index) => {
-    const primary = rankingValue(item, state.ranking);
-    return rankCard({
-      rank: String(index + 1),
-      title: item.project,
-      subtitle: `${item.tokenSymbol} · ${fmtAirdropDate(item.airdropDate)}`,
-      href: `/airdrops/${item.slug}/`,
-      metrics: [
-        { label: primary.label, value: primary.value },
-        {
-          label: 'Wallets',
-          value: fmtWallets(recipientCount(item)),
-          note: recipientCountLabel(item),
-        },
-      ],
-      detailsLabel: 'Both valuations and supply',
-      details: [
-        { label: 'Value at distribution', value: fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier) },
-        { label: 'Peak value of distributed allocation', value: fmtBigUsd(item.peakValueOfDistributedTokensUsd) },
-        { label: 'Tokens distributed', value: fmtTokens(item.tokensActuallyDistributed ?? item.tokensAllocated) },
-        { label: 'Share of supply', value: Number.isFinite(item.percentSupplyDistributed) ? `${item.percentSupplyDistributed}%` : 'Unavailable' },
-      ],
-    });
-  });
-
-  $('airdropTable').replaceChildren(rankBoard({
-    table,
-    cards,
-    label: `Airdrops ranked by ${definition.label.toLowerCase()}`,
-  }));
+  $('airdropTable').replaceChildren(tableScroll(table,
+    `Airdrops ranked by ${definition.label.toLowerCase()}`));
 }
 
 function renderControls() {

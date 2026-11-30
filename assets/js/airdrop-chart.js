@@ -13,7 +13,9 @@
    the only computed figure, and the coverage line says so). */
 
 import { fmtUsd, el } from './utils.js';
-import { ALL_TIME_AIRDROP_TOP_30, AIRDROP_RESEARCH_CUTOFF } from './airdrop-leaderboard.js';
+import {
+  ALL_TIME_AIRDROP_TOP_30, AIRDROP_RESEARCH_CUTOFF, airdropLogoUrl,
+} from './airdrop-leaderboard.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -60,9 +62,18 @@ const fmtShare = (part, total) => (total > 0 ? `${((part / total) * 100).toFixed
 
 /* X labels keep the payments chart's spacing guard: the step is derived
    from the rendered plot width so adjacent labels always sit at least
-   MIN_LABEL_GAP px apart, and the last year is always labelled. */
+   MIN_LABEL_GAP px apart, and the last year is always labelled. This
+   chart is the exception the owner asked for: with only a handful of
+   bars the labels are 4-digit years (~29px wide), so every year is
+   labelled as long as the bar pitch stays above LABEL_ALL_MIN_PITCH —
+   below that the standard guard takes over again. */
 const MIN_LABEL_GAP = 52;
+const LABEL_ALL_MAX_COUNT = 8;
+const LABEL_ALL_MIN_PITCH = 34;
 function labelIndices(count, plotWidth, band) {
+  if (count <= LABEL_ALL_MAX_COUNT && band >= LABEL_ALL_MIN_PITCH) {
+    return Array.from({ length: count }, (_, index) => index);
+  }
   const maxLabels = Math.max(2, Math.floor(plotWidth / MIN_LABEL_GAP));
   const step = Math.max(1, Math.ceil(count / maxLabels));
   const indices = [];
@@ -89,10 +100,19 @@ function buildSeries() {
   const yearIndex = new Map(years.map((year, index) => [year, index]));
 
   const totals = years.map(() => 0);
+  const topEntries = years.map(() => null);
   const bySymbol = new Map();
   rows.forEach((row) => {
     const index = yearIndex.get(row.year);
     totals[index] += row.valueUsd;
+    /* The largest single board entry of the year — the readout's top
+       contributor. Tracked per row, not per segment: a year whose
+       events all sit in "Other" still has a real biggest token. */
+    if (!topEntries[index] || row.valueUsd > topEntries[index].valueUsd) {
+      topEntries[index] = {
+        project: row.project, symbol: row.symbol, valueUsd: row.valueUsd,
+      };
+    }
     if (!bySymbol.has(row.symbol)) {
       bySymbol.set(row.symbol, { project: row.project, total: 0, values: years.map(() => 0) });
     }
@@ -110,6 +130,7 @@ function buildSeries() {
   return {
     years,
     totals,
+    topEntries,
     segments: [...named, { name: 'Other', project: 'All other tokens', values: otherValues }],
   };
 }
@@ -158,6 +179,24 @@ export function renderAirdropChart(holder) {
     }, 'All');
     legend.replaceChildren(allChip, ...data.segments.map((segment, index) => {
       const active = isolatedSegment?.name === segment.name;
+      const dot = () => el('i', {
+        class: 'pay-legend-dot', style: `background:${segmentColor(segment.name, index)}`,
+      });
+      /* Named tokens carry their official icon (the board's own logo
+         machinery); "Other" keeps the colour dot. A failed icon falls
+         back to the dot — never a broken image. */
+      let mark = dot();
+      if (segment.name !== 'Other') {
+        const src = airdropLogoUrl({ symbol: segment.name, project: segment.project });
+        if (src) {
+          const icon = el('img', {
+            class: 'pay-legend-icon', src, alt: '', width: '16', height: '16',
+            loading: 'lazy', decoding: 'async',
+          });
+          icon.addEventListener('error', () => icon.replaceWith(dot()));
+          mark = icon;
+        }
+      }
       const chip = el('button', {
         type: 'button',
         class: `pay-legend-chip${active ? ' is-active' : ''}`,
@@ -168,9 +207,7 @@ export function renderAirdropChart(holder) {
           state.hover = null;
           draw();
         },
-      },
-      el('i', { class: 'pay-legend-dot', style: `background:${segmentColor(segment.name, index)}` }),
-      segment.name);
+      }, mark, segment.name);
       if (active) chip.style.setProperty('--seg-active', segmentColor(segment.name, index));
       return chip;
     }));
@@ -193,14 +230,13 @@ export function renderAirdropChart(holder) {
       readout.push(el('span', { class: 'num' }, `Peak value ${fmtUsd(total, 2)}`));
       const pct = yoy(total, prevTotal);
       if (pct != null && Number.isFinite(pct)) readout.push(yoySpan(pct, data.years[selectedIndex - 1]));
-      const ranked = data.segments
-        .map((segment) => ({ ...segment, value: segment.values[selectedIndex] }))
-        .filter((entry) => entry.value > 0)
-        .sort((a, b) => b.value - a.value);
-      const top = ranked[0];
+      /* Top contributor = the year's largest single board entry, never
+         the "Other" bucket: a year can have every event inside Other
+         and still have one real biggest token. */
+      const top = data.topEntries[selectedIndex];
       if (top) {
         readout.push(el('span', { class: 'num' },
-          `Top token: ${top.project} (${top.name}) ${fmtUsd(top.value, 1)} · ${fmtShare(top.value, total)}`));
+          `Top token: ${top.project} (${top.symbol}) ${fmtUsd(top.valueUsd, 1)} · ${fmtShare(top.valueUsd, total)}`));
       }
     }
     live.replaceChildren(...readout);
@@ -385,14 +421,40 @@ export function renderAirdropChart(holder) {
       tip.style.top = `${Math.max(6, topPos)}px`;
     };
 
+    /* The selected year's exact total rides directly on its bar, so a
+       tap answers "how much?" without reading the readout below. The
+       label is centre-anchored on the bar and clamped into the plot on
+       both sides, like the tooltip. */
+    const selectedValue = valueAt(selectedIndex);
+    if (selectedValue > 0) {
+      const labelText = fmtUsd(selectedValue, 2);
+      const halfWidth = labelText.length * 4.4;
+      const labelX = Math.min(
+        Math.max(centerX(selectedIndex), pad.left + halfWidth),
+        width - pad.right - halfWidth,
+      );
+      const valueLabel = svgNode('text', {
+        x: labelX, y: Math.max(y(selectedValue) - 8, 13),
+        class: 'chart-bar-value', 'pointer-events': 'none',
+      });
+      valueLabel.textContent = labelText;
+      root.append(valueLabel);
+    }
+
     const overlay = svgNode('rect', {
       x: pad.left, y: pad.top, width: plotWidth, height: plotHeight,
       fill: 'transparent', class: 'history-overlay',
     });
-    overlay.addEventListener('pointermove', (event) => {
+    /* The bar index comes from the event's own coordinates — never
+       from hover state — so a plain tap (which may fire no
+       pointermove at all on touch) still selects its year. */
+    const indexFromEvent = (event) => {
       const box = root.getBoundingClientRect();
       const pointerX = ((event.clientX - box.left) / box.width) * width;
-      const index = Math.min(count - 1, Math.max(0, Math.floor((pointerX - pad.left) / band)));
+      return Math.min(count - 1, Math.max(0, Math.floor((pointerX - pad.left) / band)));
+    };
+    overlay.addEventListener('pointermove', (event) => {
+      const index = indexFromEvent(event);
       state.hover = index;
       placeFocus();
       showTip(index, event.clientX, event.clientY);
@@ -402,8 +464,10 @@ export function renderAirdropChart(holder) {
       tip.hidden = true;
       placeFocus();
     });
-    overlay.addEventListener('click', () => {
-      if (state.hover != null) { state.selected = data.years[state.hover]; draw(); }
+    overlay.addEventListener('click', (event) => {
+      state.selected = data.years[indexFromEvent(event)];
+      state.hover = null;
+      draw();
     });
     root.addEventListener('keydown', (event) => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
