@@ -109,15 +109,7 @@
         <p class="panel-sub">Area = 24h volume. Color = price change.</p>
       </div>
       <div class="panel-tools">
-        <div class="seg" role="group" aria-label="Change period">
-          <button class="seg-btn" data-change="1h" type="button">1h</button>
-          <button class="seg-btn is-on" data-change="24h" type="button">24h</button>
-          <button class="seg-btn" data-change="7d" type="button">7d</button>
-        </div>
-        <div class="seg" role="group" aria-label="View">
-          <button class="seg-btn is-on" data-view="map" type="button">Tiles</button>
-          <button class="seg-btn" data-view="table" type="button">Table</button>
-        </div>
+        <a class="command-link" href="/heatmap/">Open the memecoin heatmap</a>
       </div>
     </div>
     <div class="meme-stat-row" aria-label="Live memecoin market summary">
@@ -137,11 +129,6 @@
       </div>
       <div class="meme-market-share" id="memeMarketShare" aria-live="polite"></div>
     </div>
-    <div class="legend" id="memeLegend"></div>
-    <div class="treemap-holder" id="treemap"></div>
-    <div class="table-scroll" id="memeTable" hidden></div>
-    <div class="tooltip" id="memeTip" hidden></div>
-    <div class="insight-grid" id="memeInsights"></div>
   </section>
 
 
@@ -189,31 +176,9 @@
         <p class="panel-sub">Average quote volume from 1-hour candles, shown in WIB.</p>
       </div>
       <div class="panel-tools">
-        <div class="seg" role="group" aria-label="Coin basket">
-          <button class="seg-btn is-on" data-basket="meme" type="button">Memecoin</button>
-          <button class="seg-btn" data-basket="major" type="button">Major</button>
-        </div>
-        <div class="seg" role="group" aria-label="Time range" id="tfGroup"></div>
+        <a class="command-link" href="/hours/">Open trading hours</a>
       </div>
     </div>
-    <div class="insight-grid" id="hourInsights"></div>
-    <div class="chart-block">
-      <div class="chart-head"><h3>Average hourly volume profile</h3><div class="legend" id="hourLegendSessions"></div></div>
-      <div class="chart-holder" id="hourProfile"></div>
-    </div>
-    <div class="chart-block">
-      <div class="chart-head"><h3>Day × hour matrix <span class="muted">(WIB)</span></h3><div class="legend" id="matrixLegend"></div></div>
-      <div class="chart-holder" id="hourMatrix"></div>
-    </div>
-    <div class="split">
-      <div class="side-block"><h3>Market-session contribution</h3><div class="table-scroll" id="sessionTable"></div></div>
-      <div class="side-block"><h3>Peak hour by coin</h3><div class="table-scroll" id="coinHourTable"></div></div>
-    </div>
-    <details class="disclosure">
-      <summary>Average volume by hour · 24 rows</summary>
-      <div class="table-scroll" id="hourTable"></div>
-    </details>
-    <div class="tooltip" id="hourTip" hidden></div>
   </section>
 
 </main>

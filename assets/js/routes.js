@@ -31,6 +31,20 @@ export const ROUTE_COLUMNS = [
         icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z',
       },
       {
+        href: '/heatmap/',
+        label: 'Memecoin heatmap',
+        labelId: 'Heatmap memecoin',
+        /* tile grid — the heatmap's own shape */
+        icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+      },
+      {
+        href: '/hours/',
+        label: 'Trading hours',
+        labelId: 'Jam trading',
+        /* clock — activity by hour of day */
+        icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2',
+      },
+      {
         href: '/sentiment/',
         label: 'Sentiment',
         labelId: 'Sentimen',

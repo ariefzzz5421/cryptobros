@@ -20,6 +20,8 @@ const SEARCH_SEED = [
   { title: 'Dashboard', href: '/', type: 'Live market', keywords: 'crypto volume heatmap trading hours memecoin' },
   { title: 'Maps', href: '/maps/', type: 'Live market', keywords: '3d globe jurisdiction exchange volume' },
   { title: 'Globe', href: '/globe/', type: 'Live market', keywords: 'interactive globe playground 3d earth jurisdiction volume' },
+  { title: 'Memecoin heatmap', href: '/heatmap/', type: 'Live market', keywords: 'memecoin heatmap volume tiles price change treemap' },
+  { title: 'Trading hours', href: '/hours/', type: 'Live market', keywords: 'trading hours active hours hourly volume wib utc sessions peak hour candles' },
   { title: 'Sentiment', href: '/sentiment/', type: 'Live market', keywords: 'platform volume revenue chains protocol' },
   { title: 'Projects', href: '/projects/', type: 'Live market', keywords: 'project revenue fees defillama top 10 protocols' },
   { title: 'Launchpads', href: '/launchpads/', type: 'Live market', keywords: 'launchpad fees tokens' },

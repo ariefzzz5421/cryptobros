@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memecoin Heatmap — Volume Tiles by Price Change — Crypto Bros</title>
+<meta name="description" content="The memecoin volume heatmap at full size: tile area is 24-hour volume, colour is price change across 1-hour, 24-hour, and 7-day windows.">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
+<link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
+</head>
+<body>
+<a class="skip" href="#heatmap">Skip to the memecoin heatmap</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand brand-link" href="/">
+      <img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44" decoding="async">
+      <div><h1>Crypto Bros</h1><p class="brand-sub">Memecoin volume, tiled</p></div>
+    </a>
+    <nav class="primary-nav"></nav>
+    <div class="head-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle class="theme-glyph-sun" cx="12" cy="12" r="4"></circle><path class="theme-glyph-rays" d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path><path class="theme-glyph-moon" d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path></svg></button>
+    </div>
+  </div>
+  <div class="status-bar wrap" id="statusBar">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">Preparing memecoin data…</span>
+    <span class="status-sep">·</span>
+    <span id="statusSource" class="muted"></span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel" id="heatmap">
+    <div class="panel-head">
+      <div>
+        <h2>Memecoin volume heatmap</h2>
+        <p class="panel-sub">Area = 24h volume. Color = price change.</p>
+      </div>
+      <div class="panel-tools">
+        <div class="seg" role="group" aria-label="Change period">
+          <button class="seg-btn" data-change="1h" type="button">1h</button>
+          <button class="seg-btn is-on" data-change="24h" type="button">24h</button>
+          <button class="seg-btn" data-change="7d" type="button">7d</button>
+        </div>
+        <div class="seg" role="group" aria-label="View">
+          <button class="seg-btn is-on" data-view="map" type="button">Tiles</button>
+          <button class="seg-btn" data-view="table" type="button">Table</button>
+        </div>
+      </div>
+    </div>
+    <div class="legend" id="memeLegend"></div>
+    <div class="treemap-holder is-generous" id="treemap"></div>
+    <div class="table-scroll" id="memeTable" hidden></div>
+    <div class="tooltip" id="memeTip" hidden></div>
+    <div class="insight-grid" id="memeInsights"></div>
+  </section>
+</main>
+<footer class="site-foot wrap"><p>Source state and fallback are shown in the live status · <span id="updatedAt">—</span></p><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
+<script type="module" src="/assets/js/theme.js"></script>
+<script type="module" src="/assets/js/heatmap-page.js"></script>
+</body>
+</html>

@@ -44,8 +44,8 @@ export function renderTreemap(container, coins, {
   const totalVol = items.reduce((s, i) => s + i.value, 0);
   const tiles = squarify(items, 0, 0, w, h);
 
-  for (const t of tiles) {
-    const c = t.coin;
+  for (const tile of tiles) {
+    const c = tile.coin;
     const image = /^https?:\/\//i.test(c.image || '') ? c.image : '';
     const pct = c[field.key];
     const bg = divColor(pct, field.cap);
@@ -55,8 +55,8 @@ export function renderTreemap(container, coins, {
     const node = el('div', {
       class: 'tile',
       style: {
-        left: `${t.x}px`, top: `${t.y}px`,
-        width: `${Math.max(0, t.w - 2)}px`, height: `${Math.max(0, t.h - 2)}px`,
+        left: `${tile.x}px`, top: `${tile.y}px`,
+        width: `${Math.max(0, tile.w - 2)}px`, height: `${Math.max(0, tile.h - 2)}px`,
         background: bg, color: fg,
       },
       tabindex: '0',
@@ -68,8 +68,8 @@ export function renderTreemap(container, coins, {
         .replace('{pct}', fmtPct(pct)),
     });
 
-    const big = t.w > 78 && t.h > 52;
-    const mid = t.w > 52 && t.h > 34;
+    const big = tile.w > 78 && tile.h > 52;
+    const mid = tile.w > 52 && tile.h > 34;
 
     if (big) {
       node.append(...[
@@ -80,7 +80,7 @@ export function renderTreemap(container, coins, {
           width: '30',
           height: '30',
           loading: 'lazy',
-          onerror: (event) => { event.currentTarget.hidden = true; },
+          onerror: (event) => { event.currentTargetile.hidden = true; },
         }) : null,
         el('span', { class: 'tile-sym' }, c.sym),
         el('span', { class: 'tile-pct' }, fmtPct(pct, 1)),
@@ -88,19 +88,19 @@ export function renderTreemap(container, coins, {
       ].filter(Boolean));
     } else if (mid) {
       node.append(...[
-        image && t.w > 66 && t.h > 42 ? el('img', {
+        image && tile.w > 66 && tile.h > 42 ? el('img', {
           class: 'tile-logo sm',
           src: image,
           alt: '',
           width: '18',
           height: '18',
           loading: 'lazy',
-          onerror: (event) => { event.currentTarget.hidden = true; },
+          onerror: (event) => { event.currentTargetile.hidden = true; },
         }) : null,
         el('span', { class: 'tile-sym sm' }, c.sym),
         el('span', { class: 'tile-pct sm' }, fmtPct(pct, 0)),
       ].filter(Boolean));
-    } else if (t.w > 26 && t.h > 16) {
+    } else if (tile.w > 26 && tile.h > 16) {
       node.append(el('span', { class: 'tile-sym xs' }, c.sym));
     }
 

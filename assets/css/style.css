@@ -1211,6 +1211,10 @@ h1, h2, h3 {
   border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
 }
 
+/* Halaman /heatmap/: heatmap adalah seluruh pengalaman di sana,
+   jadi ubinnya mendapat panggung yang lebih lega daripada teaser. */
+.treemap-holder.is-generous { height: clamp(460px, 66vh, 680px); }
+
 .tile {
   position: absolute; border-radius: 6px; overflow: hidden;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
