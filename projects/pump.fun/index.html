@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pump.fun — Project Revenue Dashboard — Crypto Bros</title>
+<meta name="description" content="pump.fun revenue dashboard: revenue and fees over the last 30 days, the change against the prior 30 days, and the daily revenue chart.">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
+<link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
+</head>
+<body data-project="pump.fun">
+<a class="skip" href="#projectMain">Skip to the project dashboard</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44" decoding="async"><div><h1>Crypto Bros</h1><p class="brand-sub">Project revenue research</p></div></a>
+    <nav class="primary-nav"></nav>
+    <div class="head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle class="theme-glyph-sun" cx="12" cy="12" r="4"></circle><path class="theme-glyph-rays" d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path><path class="theme-glyph-moon" d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path></svg></button></div>
+  </div>
+  <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Loading project…</span></div>
+</header>
+
+<main class="wrap" id="projectMain">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span>/</span><span>pump.fun</span></nav>
+
+  <section class="panel">
+    <div class="project-masthead">
+      <span class="neobank-logo is-large" aria-hidden="true"><img src="https://icons.llamao.fi/icons/protocols/pump.fun" alt="" loading="lazy" decoding="async" onerror="this.closest('.neobank-logo').classList.add('is-fallback')"><span class="neobank-logo-fallback">PU</span></span>
+      <div class="project-masthead-copy">
+        <p class="doc-kicker">Project revenue · #4 of 10</p>
+        <h2 class="doc-title">pump.fun</h2>
+        <div class="doc-meta" id="docMeta"></div>
+      </div>
+    </div>
+    <div class="hero-kpis project-kpis">
+      <article><span>Revenue · 30d</span><strong class="num" id="kpiRevenue">—</strong><small>kept by the protocol</small></article>
+      <article><span>Fees · 30d</span><strong class="num" id="kpiFees">—</strong><small>gross, before the revenue split</small></article>
+      <article><span>Revenue change</span><strong class="num" id="kpiChange">—</strong><small id="kpiChangeNote">vs prior 30 days, from the daily series</small></article>
+      <article><span>Chains</span><strong class="num" id="kpiChains">—</strong><small id="kpiChainsNote">with recorded revenue</small></article>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Revenue</p>
+        <h2>Daily revenue</h2>
+      </div>
+    </div>
+    <div id="revChart"><div class="panel-loading"><span class="spinner"></span> Loading daily revenue…</div></div>
+  </section>
+
+</main>
+
+<footer class="site-foot wrap"><p class="source-line"><span class="source-label">Source</span><span class="source-chips"><a class="source-chip" href="https://defillama.com/protocol/pump.fun" target="_blank" rel="noopener noreferrer"><img class="source-ico" src="/assets/img/sources/defillama.ico" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="this.remove()">DeFiLlama</a></span><span class="source-updated" id="updatedAt">—</span></p></footer>
+<script type="module" src="/assets/js/theme.js"></script>
+<script type="module" src="/assets/js/projects-detail.js"></script>
+</body>
+</html>

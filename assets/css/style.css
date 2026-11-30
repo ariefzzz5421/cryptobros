@@ -721,6 +721,33 @@ h1, h2, h3 {
   margin-right: 6px;
 }
 
+/* Source chips: one compact pill per source — official brand mark + name,
+   linking out. A mark that fails to load removes itself (inline onerror),
+   leaving the name alone; a source with no mark is a text-only chip. */
+.source-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.source-line .source-label { margin-right: 0; }
+.source-chips { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 3px 9px 3px 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.source-chip:hover { color: var(--ink); border-color: var(--border-strong, var(--ink-2)); }
+.source-chip .source-ico { flex: none; width: 16px; height: 16px; border-radius: 4px; }
+/* Monochrome-dark marks (OKX) sit on a light tile so they read in both themes. */
+.source-chip .source-ico.is-tile { background: #fff; padding: 1.5px; }
+.source-updated { color: var(--muted); font-variant-numeric: tabular-nums; }
+
 .clock, .market-tape-price, .market-tape-change, td, th {
   font-variant-numeric: tabular-nums;
 }
@@ -4592,6 +4619,8 @@ a.rank-card-title::after {
   background: var(--plane);
 }
 .neobank-logo.is-small { width: 28px; height: 28px; flex-basis: 28px; border-radius: 8px; }
+.neobank-logo.is-large { width: 64px; height: 64px; flex-basis: 64px; border-radius: 16px; }
+.neobank-logo.is-large .neobank-logo-fallback { font-size: 17px; }
 .neobank-logo img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
 .neobank-logo-fallback { display: none; color: var(--muted); font-size: 10px; font-weight: 750; }
 .neobank-logo.is-fallback .neobank-logo-fallback { display: block; }
@@ -5312,6 +5341,32 @@ a.rank-card-title::after {
 }
 .pay-bar-marker { fill: var(--ink); opacity: .3; }
 .pay-bar-marker.is-selected { fill: var(--seq-hi); opacity: 1; }
+
+/* --- projects board + detail dashboards --- */
+/* Revenue cell: the figure over a slim bar proportional to the leader. */
+.rev-cell { display: inline-grid; gap: 4px; justify-items: end; min-width: 7.5rem; }
+.rev-bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.rev-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--chart-1); }
+.projects-table tbody tr.clickable { cursor: pointer; }
+
+/* Detail dashboard masthead: the project's own mark beside its name. */
+.project-masthead { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.project-masthead-copy { min-width: 0; }
+.project-masthead-copy .doc-title { margin: 0; }
+.project-kpis { margin-top: var(--space-4); }
+.project-kpis .up { color: var(--up); }
+.project-kpis .down { color: var(--down); }
+
+/* Daily revenue area chart (shadcn language via .chart-shadcn). */
+.chart-shadcn .history-area { fill: var(--chart-1); opacity: .16; stroke: none; }
+.chart-shadcn .history-hover-dot { fill: var(--chart-1); stroke: var(--plane); stroke-width: 2; }
 /* The payments controls stay on one row (toggle left, month select
    right) wherever they fit, instead of stacking like the generic
    chart controls do below 720px. */

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — Top 10 by Revenue — Crypto Bros</title>
-<meta name="description" content="The top 10 crypto projects by revenue over the last 30 days, with holders revenue and fees, snapshotted from DeFiLlama.">
+<meta name="description" content="The top 10 crypto projects by revenue over the last 30 days, with the fees that produced them.">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,15 +26,15 @@
 <main class="wrap">
   <section class="route-hero cases-hero">
     <div>
-      <p class="eyebrow">Project revenue · DeFiLlama data</p>
+      <p class="eyebrow">Project revenue · 30 days</p>
       <h2>Projects</h2>
-      <p>The top 10 projects by revenue over the last 30 days — what each protocol actually kept, what it passed to token holders, and the fees that produced it.</p>
+      <p>The top 10 projects by revenue over the last 30 days — what each protocol kept, and the fees that produced it.</p>
       <p class="hero-meta">Snapshot · <strong id="asOfLabel">30 Nov 2026</strong></p>
     </div>
     <div class="hero-kpis">
       <article><span>Top 10 revenue · 30d</span><strong class="num" id="kpiCombined">—</strong><small>combined, all ten projects</small></article>
       <article><span>Top project</span><strong id="kpiTop">—</strong><small id="kpiTopSub">—</small></article>
-      <article><span>Holders revenue · 30d</span><strong class="num" id="kpiHolders">—</strong><small>distributed to token holders</small></article>
+      <article><span>Top 10 fees · 30d</span><strong class="num" id="kpiFees">—</strong><small>gross, before the revenue split</small></article>
     </div>
   </section>
 
@@ -43,7 +43,6 @@
       <div>
         <p class="eyebrow">Ranking</p>
         <h2 id="projectBoardTitle">Top 10 by revenue · 30 days</h2>
-        <p class="panel-sub">DeFiLlama publishes no earnings series, so the second column is holders revenue — the share of revenue distributed to token holders — labelled as itself, never as earnings.</p>
       </div>
     </div>
     <div class="rank-board-host" id="projectBoard"><div class="panel-loading"><span class="spinner"></span> Loading projects…</div></div>
@@ -51,7 +50,7 @@
 
 </main>
 
-<footer class="site-foot wrap"><p><span class="source-label">Source</span> <a href="https://defillama.com/revenue" target="_blank" rel="noopener noreferrer">DeFiLlama Revenue</a> · <a href="https://defillama.com/fees" target="_blank" rel="noopener noreferrer">DeFiLlama Fees</a> · <span id="updatedAt">—</span></p></footer>
+<footer class="site-foot wrap"><p class="source-line"><span class="source-label">Source</span><span class="source-chips"><a class="source-chip" href="https://defillama.com/revenue" target="_blank" rel="noopener noreferrer"><img class="source-ico" src="/assets/img/sources/defillama.ico" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="this.remove()">DeFiLlama</a></span><span class="source-updated" id="updatedAt">—</span></p></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/projects-page.js"></script>
 </body>

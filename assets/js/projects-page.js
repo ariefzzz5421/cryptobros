@@ -1,13 +1,8 @@
 /* Projects index — the top 10 crypto projects by revenue, snapshotted
    from DeFiLlama's public fees API on the date stored in the data file.
-
-   Two money columns are kept apart and never substituted for one another:
-   revenue (dataType dailyRevenue) is what a protocol kept; holders
-   revenue (dataType dailyHoldersRevenue) is the share of it distributed
-   to token holders. DeFiLlama's public API publishes no earnings series
-   (dailyEarnings returns HTTP 500), so the second column is labelled
-   "Holders revenue" — never "earnings". A project that distributes
-   nothing to holders has holdersRevenue30d null and renders as "—". */
+   Revenue (dataType dailyRevenue) is what a protocol kept; fees
+   (dataType dailyFees) are the gross that produced it. Every row and
+   card links to the project's own dashboard at /projects/<slug>/. */
 
 import { el } from './utils.js';
 import { t } from './i18n.js';
@@ -81,42 +76,57 @@ function projectChains(project) {
 function renderKpis() {
   const projects = state.data.projects;
   const combined = projects.reduce((sum, project) => sum + (project.revenue30d || 0), 0);
-  const holders = projects.reduce((sum, project) => sum + (project.holdersRevenue30d || 0), 0);
+  const fees = projects.reduce((sum, project) => sum + (project.fees30d || 0), 0);
   const top = projects[0];
   $('kpiCombined').textContent = fmtUsdExact(combined);
   $('kpiTop').textContent = top.name;
   $('kpiTopSub').textContent = `${fmtUsdExact(top.revenue30d)} · ${fmtPct((top.revenue30d / combined) * 100)} ${t('projects.ofCombined', 'of combined top-10 revenue')}`;
-  $('kpiHolders').textContent = fmtUsdExact(holders);
+  $('kpiFees').textContent = fmtUsdExact(fees);
   $('asOfLabel').textContent = fmtAsOf(state.data.asOf);
   $('updatedAt').textContent = `Snapshot ${fmtAsOf(state.data.asOf)}`;
 }
 
 function renderBoard() {
   const projects = state.data.projects;
-  const table = el('table', { class: 'data-table neobank-table' });
+  const combined = projects.reduce((sum, project) => sum + (project.revenue30d || 0), 0);
+  const leader = Math.max(...projects.map((project) => project.revenue30d || 0));
+  const detailHref = (project) => `/projects/${project.slug}/`;
+
+  const table = el('table', { class: 'data-table neobank-table projects-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
     el('th', { scope: 'col' }, t('projects.project', 'Project')),
     el('th', { scope: 'col' }, t('projects.chains', 'Chains')),
     el('th', { class: 'r', scope: 'col' }, t('projects.revenue30d', 'Revenue · 30d')),
-    el('th', { class: 'r', scope: 'col' }, t('projects.holdersRevenue30d', 'Holders revenue · 30d')),
     el('th', { class: 'r', scope: 'col' }, t('projects.fees30d', 'Fees · 30d')),
   )));
   const body = el('tbody');
-  projects.forEach((project) => body.append(el('tr', {},
-    el('td', { class: 'muted num' }, String(project.rank)),
-    el('td', {}, el('span', { class: 'neobank-name-cell' },
-      projectMark(project, 28),
-      el('span', {},
-        el('a', { class: 'nft-name-link', href: project.defillamaUrl, target: '_blank', rel: 'noreferrer' }, project.name),
-        el('small', { class: 'muted project-cat' }, ` · ${project.category}`),
+  projects.forEach((project) => {
+    const row = el('tr', { class: 'clickable' },
+      el('td', { class: 'muted num' }, String(project.rank)),
+      el('td', {}, el('span', { class: 'neobank-name-cell' },
+        projectMark(project, 28),
+        el('span', {},
+          el('a', { class: 'nft-name-link', href: detailHref(project) }, project.name),
+          el('small', { class: 'muted project-cat' }, ` · ${project.category}`),
+        ),
+      )),
+      el('td', {}, projectChains(project)),
+      el('td', { class: 'r num' },
+        el('span', { class: 'rev-cell' },
+          el('span', {}, fmtUsdExact(project.revenue30d)),
+          el('span', { class: 'rev-bar', 'aria-hidden': 'true' },
+            el('span', { style: `width:${leader ? ((project.revenue30d || 0) / leader) * 100 : 0}%` })),
+        ),
       ),
-    )),
-    el('td', {}, projectChains(project)),
-    el('td', { class: 'r num' }, fmtUsdExact(project.revenue30d)),
-    el('td', { class: 'r num' }, project.holdersRevenue30d != null ? fmtUsdExact(project.holdersRevenue30d) : '—'),
-    el('td', { class: 'r num' }, project.fees30d != null ? fmtUsdExact(project.fees30d) : '—'),
-  )));
+      el('td', { class: 'r num' }, project.fees30d != null ? fmtUsdExact(project.fees30d) : '—'),
+    );
+    row.addEventListener('click', (event) => {
+      if (event.target.closest('a')) return;
+      window.location.href = detailHref(project);
+    });
+    body.append(row);
+  });
   table.append(body);
 
   const cards = projects.map((project) => rankCard({
@@ -124,12 +134,12 @@ function renderBoard() {
     logo: projectMark(project, 42),
     title: project.name,
     subtitle: project.category,
+    href: detailHref(project),
     metrics: [
-      { label: t('projects.revenue30d', 'Revenue · 30d'), value: fmtUsdExact(project.revenue30d) },
       {
-        label: t('projects.holdersRevenue30d', 'Holders revenue · 30d'),
-        value: project.holdersRevenue30d != null ? fmtUsdExact(project.holdersRevenue30d) : '—',
-        note: project.holdersRevenue30d != null ? 'to token holders' : 'nothing distributed to holders',
+        label: t('projects.revenue30d', 'Revenue · 30d'),
+        value: fmtUsdExact(project.revenue30d),
+        note: `${fmtPct((project.revenue30d / combined) * 100)} ${t('projects.ofCombined', 'of combined top-10 revenue')}`,
       },
       { label: t('projects.fees30d', 'Fees · 30d'), value: project.fees30d != null ? fmtUsdExact(project.fees30d) : '—' },
     ],
@@ -150,7 +160,7 @@ async function init() {
     state.data = data;
     renderKpis();
     renderBoard();
-    setStatus(t('projects.statusReady', 'Top 10 by revenue · Source: DeFiLlama'), 'ok');
+    setStatus(t('projects.statusReady', 'Top 10 by revenue · 30 days'), 'ok');
   } catch (error) {
     console.error(error);
     setStatus(`Project revenue unavailable: ${error.message}`, 'err');

@@ -357,13 +357,15 @@ async function loadHours({ force = false } = {}) {
       toast(`Skipped: ${failed.map((f) => f.key).join(', ')} — unavailable on ${provider}.`, 'warn');
     }
   } catch (err) {
+    /* Presentation rule (owner, round #10): a failed candle load renders
+       no error line anywhere — the section simply stays empty. The error
+       still goes to the console, and the status bar returns to the page's
+       resting state instead of reporting the failure. */
     console.error(err);
     $('hourProfile').innerHTML = '';
-    $('hourProfile').append(el('p', { class: 'error' },
-      `Could not load candle data: ${err.message}. Binance, OKX, or Kraken may be blocked by the network or ISP.`));
     $('hourMatrix').innerHTML = '';
     $('hourInsights').innerHTML = '';
-    status('Candle data could not load', 'err');
+    status('Market data ready', 'ok');
   } finally {
     state.loadingHours = false;
   }

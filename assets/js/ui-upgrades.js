@@ -21,7 +21,7 @@ const SEARCH_SEED = [
   { title: 'Maps', href: '/maps/', type: 'Live market', keywords: '3d globe jurisdiction exchange volume' },
   { title: 'Globe', href: '/globe/', type: 'Live market', keywords: 'interactive globe playground 3d earth jurisdiction volume' },
   { title: 'Sentiment', href: '/sentiment/', type: 'Live market', keywords: 'platform volume revenue chains protocol' },
-  { title: 'Projects', href: '/projects/', type: 'Live market', keywords: 'project revenue earnings holders fees defillama top 10 protocols' },
+  { title: 'Projects', href: '/projects/', type: 'Live market', keywords: 'project revenue fees defillama top 10 protocols' },
   { title: 'Launchpads', href: '/launchpads/', type: 'Live market', keywords: 'launchpad fees tokens' },
   { title: 'Memecoin cases', href: '/cases/', type: 'Research', keywords: 'case study token dossier lore' },
   { title: 'Airdrops', href: '/airdrops/', type: 'Research', keywords: 'airdrop distribution wallets allocation' },
