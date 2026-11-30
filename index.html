@@ -56,7 +56,7 @@
   <section class="command-deck" aria-labelledby="commandDeckTitle">
     <div class="command-hero">
       <div class="command-copy">
-        <p class="eyebrow">Memecoin market · live snapshot</p>
+        <p class="eyebrow">Global market · Snapshot</p>
         <h2 id="commandDeckTitle">Know the move.<br>Read the history.</h2>
         <p>Market direction, liquidity, and token research in one focused view.</p>
         <div class="command-links">
@@ -64,27 +64,19 @@
           <a class="command-link" href="/cases/">Read token research</a>
         </div>
       </div>
-      <article class="command-primary-metric" aria-label="Memecoin market capitalization">
-        <span>Memecoin market cap</span>
-        <strong class="num" id="heroMemeMarketCap">—</strong>
-        <small class="num" id="heroMemeMarketChange">Loading…</small>
-        <p id="heroMarketSource">Waiting for a verified source</p>
+      <article class="command-primary-metric" aria-label="Global crypto market capitalization">
+        <span>Global market cap</span>
+        <strong class="num" id="heroGlobalMarketCap">—</strong>
+        <small class="num" id="heroGlobalDominance">—</small>
+        <p id="heroGlobalSource">Snapshot · CoinGecko</p>
       </article>
     </div>
 
-    <div class="command-metric-rail" aria-label="Live market summary">
-      <article><span>Meme volume · 24h</span><strong class="num" id="commandMemeVolume">—</strong></article>
-      <article><span>Crypto market share</span><strong class="num" id="commandMemeShare">—</strong></article>
-      <article><span>Global market cap</span><strong class="num" id="commandGlobalMarketCap">—</strong></article>
+    <div class="command-metric-rail" aria-label="Global market summary">
       <article><span>BTC dominance</span><strong class="num" id="commandBtcDominance">—</strong></article>
-    </div>
-
-    <div class="command-composition" aria-labelledby="compositionTitle">
-      <div>
-        <h3 id="compositionTitle">Market composition</h3>
-        <p id="memeMarketCoverage">Loading source coverage…</p>
-      </div>
-      <div class="meme-market-share" id="memeMarketShare" aria-live="polite"></div>
+      <article><span>ETH dominance</span><strong class="num" id="commandEthDominance">—</strong></article>
+      <article><span>Top 10 share</span><strong class="num" id="commandTopTenShare">—</strong></article>
+      <article><span>Stablecoin share</span><strong class="num" id="commandStableShare">—</strong></article>
     </div>
 
     <div class="command-movers" id="movers">
@@ -121,6 +113,8 @@
         <p class="panel-sub">Area = market capitalization. Color = 24h price change. <span id="capSnapshotStamp">Snapshot · CoinGecko</span></p>
       </div>
     </div>
+    <h3 class="cap-top10-title">Top 10 by market cap</h3>
+    <ol class="cap-top10" id="capTop10" aria-label="Top 10 cryptocurrencies by market cap"></ol>
     <div class="legend" id="capLegend"></div>
     <div class="treemap-holder" id="capTreemap"></div>
     <div class="tooltip" id="capTip" hidden></div>
@@ -143,6 +137,23 @@
           <button class="seg-btn" data-view="table" type="button">Table</button>
         </div>
       </div>
+    </div>
+    <div class="meme-stat-row" aria-label="Live memecoin market summary">
+      <article>
+        <span>Memecoin market cap</span>
+        <strong class="num" id="heroMemeMarketCap">—</strong>
+        <small class="num" id="heroMemeMarketChange">Loading…</small>
+      </article>
+      <article><span>Meme volume · 24h</span><strong class="num" id="commandMemeVolume">—</strong></article>
+      <article><span>Crypto market share</span><strong class="num" id="commandMemeShare">—</strong></article>
+    </div>
+    <p class="meme-stat-source" id="heroMarketSource">Waiting for a verified source</p>
+    <div class="command-composition meme-composition" aria-labelledby="compositionTitle">
+      <div>
+        <h3 id="compositionTitle">Market composition</h3>
+        <p id="memeMarketCoverage">Loading source coverage…</p>
+      </div>
+      <div class="meme-market-share" id="memeMarketShare" aria-live="polite"></div>
     </div>
     <div class="legend" id="memeLegend"></div>
     <div class="treemap-holder" id="treemap"></div>

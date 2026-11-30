@@ -5432,3 +5432,231 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .head-actions { gap: 5px; }
   .theme-toggle, .language-toggle, .nav-launcher { width: 36px; height: 36px; }
 }
+
+/* ============================================================
+   Page transitions — cross-document View Transitions, with a
+   CSS/JS fade fallback for browsers without them
+   ------------------------------------------------------------
+   Supporting browsers (Chrome/Edge, Safari 26+) animate every
+   navigation from the opt-in below: the page content cross-fades
+   with a slight settle while the header — identical on every
+   route — is named so it stays anchored instead of fading with
+   the root. The market tape exists only on the homepage, so it
+   intentionally rides the root transition rather than a name
+   no other page could match.
+
+   Browsers without View Transitions get the fallback pair from
+   page-transitions.js: a <=160ms fade-out on eligible link
+   clicks, and the keyframe enter fade below. The enter fade is
+   gated to exactly those browsers (@supports not) so the two
+   mechanisms never stack, and being a plain CSS animation it
+   always completes on its own — no script runs it or ends it.
+   ============================================================ */
+
+@view-transition { navigation: auto; }
+
+.site-head { view-transition-name: site-head; }
+
+::view-transition-old(root) { animation: page-vt-out 140ms var(--ease-out) both; }
+::view-transition-new(root) { animation: page-vt-in 200ms var(--ease-out) both; }
+::view-transition-group(site-head),
+::view-transition-old(site-head),
+::view-transition-new(site-head) { animation: none; }
+
+@keyframes page-vt-out {
+  to { opacity: 0; }
+}
+
+@keyframes page-vt-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html.page-leaving main {
+  opacity: 0;
+  transition: opacity 150ms var(--ease-out);
+}
+
+@supports not (view-transition-name: none) {
+  main { animation: page-enter 180ms var(--ease-out) both; }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+
+  main { animation: none; }
+  html.page-leaving main { opacity: 1; transition: none; }
+}
+
+/* ============================================================
+   Homepage · Top 10 by market cap (inside #marketcap, above the
+   dominance treemap; rendered from marketcap-snapshot.js)
+   ============================================================ */
+
+.cap-top10-title {
+  margin: 0 0 var(--space-3);
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.cap-top10 {
+  list-style: none;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--plane);
+}
+
+.cap-top10-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(120px, 200px) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--border-2);
+}
+
+.cap-top10-row:last-child { border-bottom: 0; }
+
+.cap-top10-rank { color: var(--muted); font-size: 12px; }
+
+.cap-top10-coin {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.cap-top10-logo,
+.cap-top10-fallback {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 1px solid var(--border-2);
+  border-radius: 50%;
+  background: var(--surface-image);
+}
+
+.cap-top10-fallback {
+  display: inline-grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cap-top10-fallback[hidden] { display: none; }
+
+.cap-top10-name { display: grid; min-width: 0; line-height: 1.2; }
+.cap-top10-name strong {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cap-top10-name small { color: var(--muted); font-size: 10px; letter-spacing: .06em; }
+
+.cap-top10-share {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.cap-top10-bar {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border-2);
+}
+
+.cap-top10-bar > span {
+  display: block;
+  min-width: 2px;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--seq-mid);
+}
+
+.cap-top10-share .num { min-width: 52px; font-size: 12px; text-align: right; }
+
+.cap-top10-mcap { font-size: 13px; white-space: nowrap; }
+
+@media (max-width: 46rem) {
+  .cap-top10-row { grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: var(--space-2); padding: var(--space-2) var(--space-3); }
+  .cap-top10-bar { display: none; }
+  .cap-top10-share .num { min-width: 0; }
+}
+
+/* ============================================================
+   Homepage · live memecoin stat row inside #meme (the command
+   deck's former meme KPIs, rendered by renderMemeMarketShare)
+   ============================================================ */
+
+.meme-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: var(--space-3);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--border);
+}
+
+.meme-stat-row article {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--plane);
+}
+
+.meme-stat-row span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.meme-stat-row strong {
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.meme-stat-row small { color: var(--ink-2); font-size: 13px; }
+.meme-stat-row small.up { color: var(--up); }
+.meme-stat-row small.down { color: var(--down); }
+
+.meme-stat-source {
+  margin: 0 0 var(--space-4);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.meme-composition {
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 46rem) {
+  .meme-stat-row { grid-template-columns: minmax(0, 1fr); }
+  .meme-stat-row article { padding: var(--space-4); }
+}

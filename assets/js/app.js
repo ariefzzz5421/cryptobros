@@ -12,7 +12,7 @@ import { WorldMap, escapeHtml } from './worldmap.js';
 import { renderHourProfile, renderHourMatrix, renderSeqLegend } from './hours.js';
 import { renderTreemap, renderDivLegend, renderCoinTable, CHANGE_FIELDS } from './treemap.js';
 import { MARKETCAP_SNAPSHOT } from './marketcap-snapshot.js';
-import { renderMarketCapTreemap } from './marketcap-treemap.js';
+import { renderMarketCapTreemap, renderMarketCapTop10, dominanceOf, fmtDom } from './marketcap-treemap.js';
 import { tokenDetailHref } from './token-registry.js';
 import {
   fmtUsd, fmtUsdShort, fmtPct, fmtNum, fmtPrice, fmtClock,
@@ -591,18 +591,51 @@ function updateHourKpi(an) {
    bisa gagal di sini, sehingga panel tidak pernah kosong.
    ============================================================ */
 
+function snapshotDate() {
+  return new Intl.DateTimeFormat(localeTag(), {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(MARKETCAP_SNAPSHOT.fetchedAt));
+}
+
+function snapshotStamp() {
+  return isId()
+    ? `Snapshot ${snapshotDate()} · Sumber: ${MARKETCAP_SNAPSHOT.source}`
+    : `Snapshot ${snapshotDate()} · Source: ${MARKETCAP_SNAPSHOT.source}`;
+}
+
+/* The command deck leads with the global market, and the market API has
+   no market-cap resource — so, exactly like the dominance panel below
+   it, the deck renders the dated CoinGecko snapshot and labels it as
+   one. Dominance and shares are computed from the snapshot at render
+   time, never stored as second copies of its numbers. */
+function renderGlobalDeck() {
+  const snap = MARKETCAP_SNAPSHOT;
+  const total = snap.totalMcapUsd;
+  if (!Number.isFinite(total) || total <= 0) return;
+  const bySym = (sym) => snap.coins.find((coin) => coin.sym === sym);
+  const shareOf = (coins) => coins.reduce((sum, coin) => sum + (coin?.mcap || 0), 0) / total * 100;
+  const ranked = [...snap.coins].sort((a, b) => b.mcap - a.mcap);
+  const btcDom = dominanceOf(bySym('BTC'), total);
+  const ethDom = dominanceOf(bySym('ETH'), total);
+
+  const set = (id, text) => { const node = $(id); if (node) node.textContent = text; };
+  set('heroGlobalMarketCap', fmtUsd(total));
+  set('heroGlobalDominance', isId()
+    ? `Dominasi BTC ${fmtDom(btcDom)} · ETH ${fmtDom(ethDom)}`
+    : `BTC ${fmtDom(btcDom)} · ETH ${fmtDom(ethDom)} dominance`);
+  set('heroGlobalSource', snapshotStamp());
+  set('commandBtcDominance', fmtDom(btcDom));
+  set('commandEthDominance', fmtDom(ethDom));
+  set('commandTopTenShare', fmtDom(shareOf(ranked.slice(0, 10))));
+  set('commandStableShare', fmtDom(shareOf(['USDT', 'USDC'].map(bySym))));
+}
+
 function renderCapSection() {
   const holder = $('capTreemap');
   if (!holder) return;
   const stamp = $('capSnapshotStamp');
-  if (stamp) {
-    const date = new Intl.DateTimeFormat(localeTag(), {
-      day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-    }).format(new Date(MARKETCAP_SNAPSHOT.fetchedAt));
-    stamp.textContent = isId()
-      ? `Snapshot ${date} · Sumber: ${MARKETCAP_SNAPSHOT.source}`
-      : `Snapshot ${date} · Source: ${MARKETCAP_SNAPSHOT.source}`;
-  }
+  if (stamp) stamp.textContent = snapshotStamp();
+  renderMarketCapTop10($('capTop10'), MARKETCAP_SNAPSHOT);
   renderDivLegend($('capLegend'), '24h');
   renderMarketCapTreemap(holder, MARKETCAP_SNAPSHOT.coins, {
     tooltip: $('capTip'),
@@ -801,16 +834,11 @@ function renderMemeInsights(coins) {
 }
 
 /* ============================================================
-   KPI atas
+   KPI atas — the deck's global figures come from the dated
+   snapshot (renderGlobalDeck, beside the dominance panel); the
+   live global fetch still runs, but only as the change-detection
+   stamp below, since the deck no longer presents it as a quote.
    ============================================================ */
-
-function updateTopKpi() {
-  const { global: g } = state;
-  if (g) {
-    $('commandGlobalMarketCap').textContent = fmtUsd(g.mcapUsd);
-    $('commandBtcDominance').textContent = `${g.btcDom.toFixed(1)}%`;
-  }
-}
 
 function overviewStamp() {
   return [
@@ -893,7 +921,6 @@ async function boot({ force = false } = {}) {
   }
 
   await Promise.allSettled([coinsP, globalP, memeMarketP]);
-  updateTopKpi();
   if (state.coins.length) {
     renderMemeSection();
     renderMemeMarketShare();
@@ -1010,6 +1037,7 @@ function init() {
   });
   buildTimeframeButtons();
   wireControls();
+  renderGlobalDeck();
   renderCapSection();
   initHoursWhenVisible();
   tickClock();
@@ -1042,7 +1070,6 @@ function init() {
         state.btcPrice = btc;
         state.exchangeStamp = exchanges[0]?.volBtc || 0;
         state.agg = aggregateJurisdictions(exchanges, btc);
-        updateTopKpi();
         renderMemeSection();
         renderMemeMarketShare();
         renderMapSection();
@@ -1060,7 +1087,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 
 window.addEventListener('localechange', () => {
-  updateTopKpi();
+  renderGlobalDeck();
   renderCapSection();
   if (state.coins.length) {
     renderMemeSection();

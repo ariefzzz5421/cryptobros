@@ -1,5 +1,6 @@
 import { refreshPalette } from './utils.js';
 import { initMotion } from './motion.js';
+import { initPageTransitions } from './page-transitions.js';
 import { initAppShell } from './app-shell.js';
 import { hydrateSourceLinks } from './source-brands.js';
 import { initI18n, t } from './i18n.js';
@@ -59,6 +60,10 @@ function applyTheme(theme, persist = false) {
 }
 
 applyTheme(savedTheme() || (media.matches ? 'light' : 'dark'));
+
+/* Registered at module scope, before any page script runs, so the click
+   interception and the bfcache guard are live from the first paint. */
+initPageTransitions();
 
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-theme-toggle]');

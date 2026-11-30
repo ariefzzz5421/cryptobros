@@ -28,7 +28,65 @@ export function dominanceOf(coin, totalMcapUsd) {
   return (coin.mcap / totalMcapUsd) * 100;
 }
 
-const fmtDom = (dom) => (Number.isFinite(dom) ? `${dom.toFixed(2)}%` : '—');
+export const fmtDom = (dom) => (Number.isFinite(dom) ? `${dom.toFixed(2)}%` : '—');
+
+/* Ranked Top 10 list rendered from the same dated snapshot as the
+   treemap below it: rank, coin, market cap, and share of the total
+   market with a thin share bar. Icons follow the treemap's pattern —
+   the CoinGecko CDN artwork from the snapshot itself, with a letter
+   monogram behind it that takes over if the artwork fails. */
+export function renderMarketCapTop10(container, snapshot, { limit = 10 } = {}) {
+  if (!container) return;
+  const total = snapshot?.totalMcapUsd;
+  const coins = (snapshot?.coins || [])
+    .filter((c) => Number.isFinite(c.mcap) && c.mcap > 0)
+    .slice()
+    .sort((a, b) => b.mcap - a.mcap)
+    .slice(0, limit);
+
+  const rows = coins.map((coin, index) => {
+    const dom = dominanceOf(coin, total);
+    const image = /^https?:\/\//i.test(coin.image || '') ? coin.image : '';
+    const fallback = el('span', { class: 'cap-top10-fallback', 'aria-hidden': 'true' },
+      (coin.sym || '?').slice(0, 1).toUpperCase());
+    fallback.hidden = Boolean(image);
+    const logo = image
+      ? el('img', {
+        class: 'cap-top10-logo',
+        src: image,
+        alt: '',
+        width: '26',
+        height: '26',
+        loading: 'lazy',
+        decoding: 'async',
+        onerror: (event) => {
+          event.currentTarget.hidden = true;
+          fallback.hidden = false;
+        },
+      })
+      : null;
+
+    return el('li', { class: 'cap-top10-row' },
+      el('span', { class: 'cap-top10-rank num' }, String(index + 1)),
+      el('span', { class: 'cap-top10-coin' },
+        ...[logo, fallback].filter(Boolean),
+        el('span', { class: 'cap-top10-name' },
+          el('strong', {}, coin.name),
+          el('small', {}, coin.sym),
+        ),
+      ),
+      el('span', { class: 'cap-top10-share' },
+        el('span', { class: 'cap-top10-bar', 'aria-hidden': 'true' },
+          el('span', { style: { width: `${Number.isFinite(dom) ? dom : 0}%` } }),
+        ),
+        el('span', { class: 'num' }, fmtDom(dom)),
+      ),
+      el('strong', { class: 'cap-top10-mcap num' }, fmtUsd(coin.mcap)),
+    );
+  });
+
+  container.replaceChildren(...rows);
+}
 
 export function renderMarketCapTreemap(container, coins, {
   tooltip, totalMcapUsd, limit = 16,
