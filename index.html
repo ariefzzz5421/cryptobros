@@ -31,8 +31,7 @@
         <span class="clock-utc" id="clockUtc">--:-- UTC</span>
       </div>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+        <svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle class="theme-glyph-sun" cx="12" cy="12" r="4"></circle><path class="theme-glyph-rays" d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path><path class="theme-glyph-moon" d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path></svg>
       </button>
     </div>
   </div>
@@ -118,7 +117,6 @@
   <section class="panel" id="marketcap">
     <div class="panel-head">
       <div>
-        <p class="eyebrow">Market overview</p>
         <h2>Dominance by market cap</h2>
         <p class="panel-sub">Area = market capitalization. Color = 24h price change. <span id="capSnapshotStamp">Snapshot · CoinGecko</span></p>
       </div>
@@ -163,7 +161,6 @@
       <summary>Full jurisdiction table</summary>
       <div class="table-scroll" id="jurTable"></div>
     </details>
-    <p class="caveat"><strong>Data boundary:</strong> this map uses an exchange's legal-jurisdiction metadata, not trader location. Exchanges without a country field are excluded from jurisdiction totals. Active trading hours below come from real hourly candles.</p>
   </section>
 
   <section class="panel" id="hours">

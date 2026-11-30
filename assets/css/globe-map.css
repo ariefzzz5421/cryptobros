@@ -59,8 +59,8 @@
 .globe-hud {
   position: absolute;
   z-index: 4;
-  top: 14px;
-  left: 14px;
+  top: 16px;
+  left: 16px;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -71,9 +71,9 @@
   min-height: 28px;
   display: inline-flex;
   align-items: center;
-  padding: 5px 9px;
+  padding: 5px 8px;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 8px;
   background: color-mix(in srgb, var(--overlay-legend) 92%, transparent);
   color: var(--muted);
   font-size: 10px;
@@ -91,10 +91,10 @@
 .globe-instruction {
   position: absolute;
   z-index: 4;
-  right: 14px;
-  bottom: 14px;
+  right: 16px;
+  bottom: 16px;
   max-width: 210px;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: color-mix(in srgb, var(--overlay-legend) 92%, transparent);
@@ -107,16 +107,16 @@
 
 .globe-holder .map-legend {
   z-index: 5;
-  left: 14px;
-  bottom: 14px;
+  left: 16px;
+  bottom: 16px;
   max-width: min(420px, calc(100% - 260px));
   backdrop-filter: blur(12px);
 }
 
 .globe-holder .top-marker-legend {
   z-index: 5;
-  top: 14px;
-  right: 14px;
+  top: 16px;
+  right: 16px;
   bottom: auto;
   backdrop-filter: blur(12px);
 }
@@ -136,8 +136,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .globe-ranking-head span {
@@ -168,7 +168,7 @@
   align-items: center;
   gap: 6px;
   min-height: 28px;
-  padding: 4px 9px;
+  padding: 4px 8px;
   border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 9%, var(--plane));
@@ -184,7 +184,6 @@
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
 }
 
 @media (max-width: 980px) {
@@ -204,7 +203,7 @@
     height: 420px;
   }
   .globe-hud span:last-child { display: none; }
-  .globe-holder .top-marker-legend { top: 50px; left: 14px; right: auto; }
+  .globe-holder .top-marker-legend { top: 50px; left: 16px; right: auto; }
   .globe-holder .map-legend { bottom: 12px; }
 }
 
@@ -225,15 +224,15 @@
 .globe-fullscreen-btn {
   position: absolute;
   z-index: 6;
-  right: 14px;
-  bottom: 14px;
+  right: 16px;
+  bottom: 16px;
   width: 38px;
   height: 38px;
   display: grid;
   place-items: center;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 8px;
   background: color-mix(in srgb, var(--overlay-legend) 92%, transparent);
   color: var(--ink-2);
   cursor: pointer;
@@ -271,10 +270,10 @@ html.globe-fullview-lock { overflow: hidden; }
 
 @media (max-width: 980px) {
   .globe-holder { height: auto; }
-  .globe-holder .map-legend { bottom: 14px; }
+  .globe-holder .map-legend { bottom: 16px; }
 }
 
 @media (max-width: 680px) {
   .globe-holder { height: auto; padding-bottom: 108px; }
-  .globe-holder .map-legend { bottom: 14px; }
+  .globe-holder .map-legend { bottom: 16px; }
 }

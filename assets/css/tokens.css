@@ -38,12 +38,6 @@
   --z-sticky: 200;
   --z-backdrop: 220;
   --z-navigation: 240;
-  /* v4 polish layer: gradients and glow shared by the whole site */
-  --grad-accent: linear-gradient(120deg, oklch(62% 0.17 253), oklch(70% 0.13 205) 55%, oklch(76% 0.12 165));
-  --grad-text: linear-gradient(100deg, oklch(98% 0.004 255) 25%, oklch(80% 0.09 250) 58%, oklch(70% 0.14 205));
-  --grad-num: linear-gradient(100deg, oklch(88% 0.06 250), oklch(62% 0.17 253));
-  --glow-accent: oklch(62% 0.17 253 / 0.32);
-  --sheen: oklch(100% 0 0 / 0.045);
 }
 
 :root[data-theme="light"] {
@@ -55,8 +49,4 @@
   --color-muted: oklch(49% 0.016 255);
   --color-rule: oklch(20% 0.018 255 / 0.16);
   --color-rule-2: oklch(20% 0.018 255 / 0.09);
-  --grad-text: linear-gradient(100deg, oklch(20% 0.018 255) 25%, oklch(42% 0.15 253) 58%, oklch(45% 0.12 200));
-  --grad-num: linear-gradient(100deg, oklch(38% 0.13 253), oklch(52% 0.16 253));
-  --glow-accent: oklch(55% 0.16 253 / 0.25);
-  --sheen: oklch(100% 0 0 / 0.5);
 }

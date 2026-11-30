@@ -310,7 +310,7 @@ function template(item) {
   <div class="wrap head-inner">
     <a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44" decoding="async"><div><h1>Crypto Bros</h1><p class="brand-sub">Sourced market intelligence</p></div></a>
     <nav class="primary-nav"></nav>
-    <div class="head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span><span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span></button></div>
+    <div class="head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle class="theme-glyph-sun" cx="12" cy="12" r="4"></circle><path class="theme-glyph-rays" d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path><path class="theme-glyph-moon" d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path></svg></button></div>
   </div>
   <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Article ready · loading live market data</span></div>
 </header>
@@ -338,7 +338,7 @@ function template(item) {
     <p class="eyebrow">Thesis</p>
     <h2>What this token actually priced</h2>
     <div class="doc-callouts">
-      <div class="doc-callout is-accent"><h3>Thesis</h3><p>${escapeHtml(item.thesis)}</p></div>
+      <div class="doc-callout"><h3>Thesis</h3><p>${escapeHtml(item.thesis)}</p></div>
       <div class="doc-callout"><h3>Narrative</h3><p>${escapeHtml(item.narrative)}</p></div>
     </div>
   </section>

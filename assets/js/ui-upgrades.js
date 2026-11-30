@@ -1,8 +1,8 @@
 /* UI upgrades shared by every Crypto Bros route.
-   Uiverse references:
-   - switch: Bodyhc / light-lion-39 (MIT)
+   Uiverse reference:
    - site search input: OnlyCodeChannel / ugly-penguin-43 (MIT)
-   Markup and motion are adapted to the site's existing accessible shell. */
+   Markup and motion are adapted to the site's existing accessible shell.
+   The theme toggle is the plain token-based icon button from theme.js. */
 
 import { t } from './i18n.js';
 import { ROUTES } from './routes.js';
@@ -13,7 +13,7 @@ const GLOBE_STYLE_ID = 'crypto-bros-dashboard-globe';
 /* A compact open-in-place glyph rather than the previous oversized arrow: it
    is inlined instead of loaded through <img> so it inherits currentColor and
    costs no request. */
-const RESEARCH_ICON_SVG = `<svg class="research-enter-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5H19.5V10.5"/><path d="M19.5 4.5 11.25 12.75"/><path d="M18 14.25v3.9A2.85 2.85 0 0 1 15.15 21H5.85A2.85 2.85 0 0 1 3 18.15V8.85A2.85 2.85 0 0 1 5.85 6h3.9"/></svg>`;
+const RESEARCH_ICON_SVG = `<svg class="research-enter-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5H19.5V10.5"/><path d="M19.5 4.5 11.25 12.75"/><path d="M18 14.25v3.9A2.85 2.85 0 0 1 15.15 21H5.85A2.85 2.85 0 0 1 3 18.15V8.85A2.85 2.85 0 0 1 5.85 6h3.9"/></svg>`;
 
 const CHAIN_LOGOS = {
   Arbitrum: { src: '/assets/img/chains/arbitrum.png', alt: 'Arbitrum logo' },
@@ -45,24 +45,6 @@ function ensureStylesheet(id, href) {
   link.rel = 'stylesheet';
   link.href = href;
   document.head.append(link);
-}
-
-function decorateThemeToggle() {
-  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-    if (button.dataset.uiverseTheme === 'ready') return;
-    button.dataset.uiverseTheme = 'ready';
-    button.classList.add('theme-toggle-uiverse');
-    button.innerHTML = `
-      <span class="theme-switch-track" aria-hidden="true">
-        <span class="theme-switch-icon theme-switch-sun">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>
-        </span>
-        <span class="theme-switch-icon theme-switch-moon">
-          <svg viewBox="0 0 24 24"><path d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path></svg>
-        </span>
-        <span class="theme-switch-thumb"></span>
-      </span>`;
-  });
 }
 
 function enhanceDashboardGlobe() {
@@ -207,7 +189,7 @@ function searchRouteIconPath(entry) {
   return match?.icon || '';
 }
 
-const routeIconSvgMarkup = (path) => `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+const routeIconSvgMarkup = (path) => `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 
 function createSearchResultIcon(entry) {
   const wrap = document.createElement('span');
@@ -321,7 +303,7 @@ function createSearchResult(entry) {
   const arrow = document.createElement('span');
   arrow.className = 'site-search-result-arrow';
   arrow.setAttribute('aria-hidden', 'true');
-  arrow.textContent = '↗';
+  arrow.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5H19.5V10.5"/><path d="M19.5 4.5 11.25 12.75"/><path d="M18 14.25v3.9A2.85 2.85 0 0 1 15.15 21H5.85A2.85 2.85 0 0 1 3 18.15V8.85A2.85 2.85 0 0 1 5.85 6h3.9"/></svg>';
   link.append(createSearchResultIcon(entry), copy, arrow);
   return link;
 }
@@ -501,7 +483,6 @@ function observeResearchCards() {
 export function initUiUpgrades() {
   ensureStylesheet(STYLE_ID, '/assets/css/ui-upgrades.css');
   installLogoFallbacks();
-  decorateThemeToggle();
   enhanceDashboardGlobe();
   observeChainTable();
   installSiteSearch();
