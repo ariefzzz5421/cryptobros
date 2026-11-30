@@ -80,6 +80,17 @@ function projectMark(entry, size = 40) {
   return mark;
 }
 
+/* Verified founding / launch fact for a program or provider card,
+   researched per entry and stored in the data file with its source.
+   Entries without a verifiable date carry founded: null and show no
+   line — a founding date is never inferred from tracked volume. The
+   card's other labels are plain English strings, so this line matches
+   them rather than going through the locale files. */
+function foundedLine(entry) {
+  if (!entry.founded?.label) return null;
+  return el('p', { class: 'rank-card-founded' }, `Founded · ${entry.founded.label}`);
+}
+
 /* --- KPI band ------------------------------------------------------------ */
 
 function renderKpis() {
@@ -154,6 +165,7 @@ function renderCardRanking() {
       { label: 'Oct 2026', value: fmtUsdExact(program.octUsd), note: program.octUsd > 0 ? `${fmtPct(cardShare(program))} of tracked spend` : 'no tracked spend in October' },
       { label: 'All-time', value: fmtUsdExact(program.allTimeUsd) },
     ],
+    footer: foundedLine(program),
   }));
 
   $('cardRanking').replaceChildren(rankBoard({
@@ -211,6 +223,7 @@ function renderRampRanking() {
       },
       { label: 'All-time', value: fmtUsdExact(provider.allTimeUsd) },
     ],
+    footer: foundedLine(provider),
   }));
 
   $('rampRanking').replaceChildren(rankBoard({

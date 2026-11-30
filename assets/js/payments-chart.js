@@ -14,7 +14,13 @@
    Ramp note: Paymentscan restated the ramp series on 2026-11-30 —
    October 2026 is $3.17B in this series, superseding the $2.186B figure
    published on 2026-11-29. The whole page (October totals, provider
-   ranking and this chart) now follows the restated series. */
+   ranking and this chart) now follows the restated series.
+
+   Round 8: the legend chips are buttons. Clicking one isolates that
+   segment — the chart draws its monthly bars alone, on its own scale,
+   and the readout follows it; clicking it again (or the "All" chip)
+   returns to the stacked view. X-axis labels are stepped from the
+   rendered plot width so they can never collide. */
 
 import { fmtUsd, el } from './utils.js';
 
@@ -78,15 +84,37 @@ function fmtTick(value) {
 }
 const fmtShare = (part, total) => (total > 0 ? `${((part / total) * 100).toFixed(1)}%` : '—');
 
+/* X labels: the step is derived from the rendered plot width so adjacent
+   labels always sit at least MIN_LABEL_GAP px apart — the fixed
+   every-3rd-month step collided at phone widths. The last month is
+   always labelled; if it would crowd the previous label, the previous
+   one is dropped instead. A final pass asserts the spacing in code and
+   skips any label that would violate it. */
+const MIN_LABEL_GAP = 52;
+function labelIndices(count, plotWidth, band) {
+  const maxLabels = Math.max(2, Math.floor(plotWidth / MIN_LABEL_GAP));
+  const step = Math.max(1, Math.ceil(count / maxLabels));
+  const indices = [];
+  for (let i = 0; i < count; i += step) indices.push(i);
+  if (indices.at(-1) !== count - 1) {
+    if (indices.length > 1 && (count - 1 - indices.at(-1)) * band < MIN_LABEL_GAP) indices.pop();
+    indices.push(count - 1);
+  }
+  return indices.filter((index, position) =>
+    position === 0 || (index - indices[position - 1]) * band >= MIN_LABEL_GAP || index === count - 1);
+}
+
 const SERIES = {
   cards: {
     label: 'Card spend',
     topLabel: 'Top program',
+    unit: 'program',
     coverage: (asOf) => `Monthly card spend by program, published by Paymentscan (spend excludes top-ups) · Snapshot ${asOf} · November 2026 is the current month, shown to date.`,
   },
   ramps: {
     label: 'Ramp volume',
     topLabel: 'Top provider',
+    unit: 'provider',
     coverage: (asOf) => `Monthly ramp volume by provider, published by Paymentscan · Snapshot ${asOf} · November 2026 is the current month, shown to date.`,
   },
 };
@@ -96,14 +124,13 @@ export function renderPaymentsChart(holder, snapshot) {
     holder.replaceChildren(el('p', { class: 'chart-coverage' }, 'Monthly trend unavailable — the snapshot could not be loaded.'));
     return;
   }
-  const state = { metric: 'cards', selected: snapshot.currentMonth, hover: null };
+  const state = { metric: 'cards', selected: snapshot.currentMonth, hover: null, isolated: null };
 
   const toggles = el('div', { class: 'chart-toggle-group', role: 'tablist', 'aria-label': 'Trend metric' });
   const select = el('select', { class: 'month-select', 'aria-label': 'Month' });
-  const chip = el('span', { class: 'payments-delta num' });
-  const controls = el('div', { class: 'interactive-chart-controls' }, toggles, select, chip);
+  const controls = el('div', { class: 'interactive-chart-controls' }, toggles, select);
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
-  const legend = el('div', { class: 'pay-legend', 'aria-label': 'Series' });
+  const legend = el('div', { class: 'pay-legend', 'aria-label': 'Series — select a series to isolate it' });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
   const coverage = el('p', { class: 'chart-coverage' });
   holder.replaceChildren(controls, stage, legend, live, coverage);
@@ -114,7 +141,15 @@ export function renderPaymentsChart(holder, snapshot) {
       class: 'chart-toggle',
       role: 'tab',
       'data-metric': key,
-      onclick: () => { state.metric = key; state.hover = null; draw(); },
+      onclick: () => {
+        state.metric = key;
+        state.hover = null;
+        /* Isolation is per-metric: a segment isolated in one view does
+           not carry into the other unless it exists there too. */
+        const names = snapshot[key].segments.map((segment) => segment.name);
+        if (state.isolated && !names.includes(state.isolated)) state.isolated = null;
+        draw();
+      },
     }, series.label));
   });
   select.addEventListener('change', () => { state.selected = select.value; draw(); });
@@ -139,6 +174,15 @@ export function renderPaymentsChart(holder, snapshot) {
     const count = data.months.length;
     if (!data.months.includes(state.selected)) state.selected = data.months.at(-1);
     const selectedIndex = data.months.indexOf(state.selected);
+    const isolatedSegment = state.isolated
+      ? data.segments.find((segment) => segment.name === state.isolated) || null
+      : null;
+    if (state.isolated && !isolatedSegment) state.isolated = null;
+    const isolatedIndex = isolatedSegment ? data.segments.indexOf(isolatedSegment) : -1;
+    /* The values the bars and the y-scale are built from: month totals
+       stacked, or the isolated segment's own values. */
+    const barValues = isolatedSegment ? isolatedSegment.values : data.totals;
+    const valueAt = (index) => barValues[index];
 
     toggles.querySelectorAll('button').forEach((button) => {
       const active = button.dataset.metric === state.metric;
@@ -149,52 +193,81 @@ export function renderPaymentsChart(holder, snapshot) {
       el('option', { value: month }, monthLabel(month))));
     select.value = state.selected;
 
+    /* --- legend: "All" plus one toggle chip per segment --- */
+    const allChip = el('button', {
+      type: 'button',
+      class: `pay-legend-chip pay-legend-all${!isolatedSegment ? ' is-active' : ''}`,
+      'aria-pressed': String(!isolatedSegment),
+      onclick: () => { state.isolated = null; state.hover = null; draw(); },
+    }, 'All');
+    legend.replaceChildren(allChip, ...data.segments.map((segment, index) => {
+      const active = isolatedSegment?.name === segment.name;
+      const chip = el('button', {
+        type: 'button',
+        class: `pay-legend-chip${active ? ' is-active' : ''}`,
+        'aria-pressed': String(active),
+        'aria-label': active ? `Show all ${series.unit}s again` : `Show ${segment.name} only`,
+        onclick: () => {
+          state.isolated = active ? null : segment.name;
+          state.hover = null;
+          draw();
+        },
+      },
+      el('i', { class: 'pay-legend-dot', style: `background:${segmentColor(segment.name, index)}` }),
+      segment.name);
+      if (active) chip.style.setProperty('--seg-active', segmentColor(segment.name, index));
+      return chip;
+    }));
+
+    /* --- readout for the selected month --- */
     const total = data.totals[selectedIndex];
-    const prev = selectedIndex > 0 ? data.totals[selectedIndex - 1] : null;
-    const momPct = prev ? ((total / prev) - 1) * 100 : null;
-    chip.textContent = momPct == null
-      ? monthLabel(state.selected)
-      : `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% MoM · ${monthShort(state.selected)}`;
-    chip.classList.toggle('up', momPct > 0);
-    chip.classList.toggle('down', momPct < 0);
-    const [aY, aM, aD] = snapshot.asOf.split('-').map(Number);
-    coverage.textContent = series.coverage(`${aD} ${MONTHS[aM - 1]} ${aY}`);
-
-    legend.replaceChildren(...data.segments.map((segment, index) =>
-      el('span', { class: 'pay-legend-chip' },
-        el('i', { class: 'pay-legend-dot', style: `background:${segmentColor(segment.name, index)}` }),
-        segment.name)));
-
-    /* readout for the selected month */
-    const ranked = data.segments
-      .map((segment) => ({ name: segment.name, value: segment.values[selectedIndex] }))
-      .filter((entry) => entry.value > 0)
-      .sort((a, b) => b.value - a.value);
-    const top = ranked[0];
-    const readout = [
-      el('strong', {}, monthLabel(state.selected)),
-      el('span', { class: 'num' }, `${series.label} ${fmtUsd(total, 2)}`),
-    ];
-    if (state.selected === snapshot.currentMonth) {
-      readout.push(el('span', { class: 'sel-note' }, 'current month · to date at capture'));
-    }
-    if (momPct != null) {
-      readout.push(el('span', { class: `sel-mom num ${momPct >= 0 ? 'up' : 'down'}` },
-        `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% MoM · computed from the series`));
-    }
-    if (top) {
-      readout.push(el('span', { class: 'num' }, `${series.topLabel}: ${top.name} ${fmtUsd(top.value, 1)} · ${fmtShare(top.value, total)}`));
+    const prevTotal = selectedIndex > 0 ? data.totals[selectedIndex - 1] : null;
+    const readout = [el('strong', {}, monthLabel(state.selected))];
+    if (isolatedSegment) {
+      const value = isolatedSegment.values[selectedIndex];
+      const prev = selectedIndex > 0 ? isolatedSegment.values[selectedIndex - 1] : null;
+      const momPct = prev ? ((value / prev) - 1) * 100 : null;
+      readout.push(el('span', { class: 'num' }, `${isolatedSegment.name} ${fmtUsd(value, 2)}`));
+      readout.push(el('span', { class: 'num' }, `${fmtShare(value, total)} of ${series.label.toLowerCase()}`));
+      if (state.selected === snapshot.currentMonth) {
+        readout.push(el('span', { class: 'sel-note' }, 'current month · to date at capture'));
+      }
+      if (momPct != null && Number.isFinite(momPct)) {
+        readout.push(el('span', { class: `sel-mom num ${momPct >= 0 ? 'up' : 'down'}` },
+          `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% MoM · computed from the series`));
+      }
+    } else {
+      const momPct = prevTotal ? ((total / prevTotal) - 1) * 100 : null;
+      readout.push(el('span', { class: 'num' }, `${series.label} ${fmtUsd(total, 2)}`));
+      if (state.selected === snapshot.currentMonth) {
+        readout.push(el('span', { class: 'sel-note' }, 'current month · to date at capture'));
+      }
+      if (momPct != null) {
+        readout.push(el('span', { class: `sel-mom num ${momPct >= 0 ? 'up' : 'down'}` },
+          `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% MoM · computed from the series`));
+      }
+      const ranked = data.segments
+        .map((segment) => ({ name: segment.name, value: segment.values[selectedIndex] }))
+        .filter((entry) => entry.value > 0)
+        .sort((a, b) => b.value - a.value);
+      const top = ranked[0];
+      if (top) {
+        readout.push(el('span', { class: 'num' }, `${series.topLabel}: ${top.name} ${fmtUsd(top.value, 1)} · ${fmtShare(top.value, total)}`));
+      }
     }
     live.replaceChildren(...readout);
+
+    const [aY, aM, aD] = snapshot.asOf.split('-').map(Number);
+    coverage.textContent = series.coverage(`${aD} ${MONTHS[aM - 1]} ${aY}`);
 
     /* --- bars --- */
     stage.replaceChildren();
     const width = Math.max(stage.clientWidth || 720, 300);
     const height = width < 560 ? 300 : 340;
-    const pad = { top: 14, right: 10, bottom: 34, left: width < 560 ? 52 : 64 };
+    const pad = { top: 16, right: 12, bottom: 34, left: width < 560 ? 52 : 64 };
     const plotWidth = width - pad.left - pad.right;
     const plotHeight = height - pad.top - pad.bottom;
-    const max = Math.max(...data.totals);
+    const max = Math.max(...barValues);
     const { step, top: yMax } = niceScale(max);
     const y = (value) => pad.top + (1 - value / yMax) * plotHeight;
     const band = plotWidth / count;
@@ -206,7 +279,9 @@ export function renderPaymentsChart(holder, snapshot) {
       viewBox: `0 0 ${width} ${height}`,
       role: 'img',
       tabindex: '0',
-      'aria-label': `${series.label} by month, ${monthLabel(data.months[0])} to ${monthLabel(data.months.at(-1))}, stacked by ${state.metric === 'cards' ? 'program' : 'provider'}. Use the month dropdown or the left and right arrow keys to inspect a month.`,
+      'aria-label': isolatedSegment
+        ? `${isolatedSegment.name} ${series.label.toLowerCase()} by month, ${monthLabel(data.months[0])} to ${monthLabel(data.months.at(-1))}. Use the month dropdown or the left and right arrow keys to inspect a month.`
+        : `${series.label} by month, ${monthLabel(data.months[0])} to ${monthLabel(data.months.at(-1))}, stacked by ${series.unit}. Use the month dropdown or the left and right arrow keys to inspect a month.`,
     });
 
     for (let value = 0; value <= yMax; value += step) {
@@ -217,96 +292,149 @@ export function renderPaymentsChart(holder, snapshot) {
       root.append(label);
     }
 
-    /* stack order: the residual "Other" segment is the base; the named
-       segments follow in legend order (largest first) above it. */
-    const stackOrder = [
-      ...data.segments.filter((segment) => segment.name === 'Other'),
-      ...data.segments.filter((segment) => segment.name !== 'Other'),
-    ];
     const defs = svgNode('defs');
     root.append(defs);
-
-    data.months.forEach((month, index) => {
+    const barClipPath = (index, topValue) => {
       const x = barX(index);
-      const yTop = y(data.totals[index]);
+      const yTop = y(topValue);
       const yBase = y(0);
-      const clipId = `pay-bar-clip-${state.metric}-${index}`;
+      const clipId = `pay-bar-clip-${state.metric}-${state.isolated ? 'iso' : 'all'}-${index}`;
       const clip = svgNode('clipPath', { id: clipId });
       const r = Math.min(3, barWidth / 2);
       clip.append(svgNode('path', {
         d: `M ${x} ${yBase} L ${x} ${yTop + r} Q ${x} ${yTop} ${x + r} ${yTop} L ${x + barWidth - r} ${yTop} Q ${x + barWidth} ${yTop} ${x + barWidth} ${yTop + r} L ${x + barWidth} ${yBase} Z`,
       }));
       defs.append(clip);
-      const group = svgNode('g', { 'clip-path': `url(#${clipId})` });
-      let cumulative = 0;
-      stackOrder.forEach((segment) => {
-        const value = segment.values[index];
-        if (value <= 0) return;
-        const segIndex = data.segments.indexOf(segment);
-        group.append(svgNode('rect', {
-          x, y: y(cumulative + value), width: barWidth, height: Math.max(y(cumulative) - y(cumulative + value), 0.5),
-          fill: segmentColor(segment.name, segIndex),
-        }));
-        cumulative += value;
-      });
-      root.append(group);
-    });
+      return clipId;
+    };
 
+    if (isolatedSegment) {
+      data.months.forEach((month, index) => {
+        const value = isolatedSegment.values[index];
+        if (value <= 0) return;
+        const group = svgNode('g', { 'clip-path': `url(#${barClipPath(index, value)})` });
+        group.append(svgNode('rect', {
+          x: barX(index), y: y(value), width: barWidth, height: Math.max(y(0) - y(value), 0.5),
+          fill: segmentColor(isolatedSegment.name, isolatedIndex),
+        }));
+        root.append(group);
+      });
+    } else {
+      /* stack order: the residual "Other" segment is the base; the named
+         segments follow in legend order (largest first) above it. */
+      const stackOrder = [
+        ...data.segments.filter((segment) => segment.name === 'Other'),
+        ...data.segments.filter((segment) => segment.name !== 'Other'),
+      ];
+      data.months.forEach((month, index) => {
+        const group = svgNode('g', { 'clip-path': `url(#${barClipPath(index, data.totals[index])})` });
+        let cumulative = 0;
+        stackOrder.forEach((segment) => {
+          const value = segment.values[index];
+          if (value <= 0) return;
+          const segIndex = data.segments.indexOf(segment);
+          group.append(svgNode('rect', {
+            x: barX(index), y: y(cumulative + value), width: barWidth, height: Math.max(y(cumulative) - y(cumulative + value), 0.5),
+            fill: segmentColor(segment.name, segIndex),
+          }));
+          cumulative += value;
+        });
+        root.append(group);
+      });
+    }
+
+    /* Focus: a soft marker under the focused bar plus, for the selected
+       month, a light accent outline — no heavy border. */
     const focusIndex = () => (state.hover != null ? state.hover : selectedIndex);
+    const marker = svgNode('rect', { class: 'pay-bar-marker', 'pointer-events': 'none' });
     const outline = svgNode('rect', { class: 'pay-bar-outline', 'pointer-events': 'none' });
     const crosshair = svgNode('line', { y1: pad.top, y2: pad.top + plotHeight, class: 'history-crosshair', visibility: 'hidden' });
-    root.append(crosshair, outline);
+    root.append(crosshair, marker, outline);
     const placeFocus = () => {
       const index = focusIndex();
-      outline.setAttribute('x', barX(index) - 1.5);
-      outline.setAttribute('y', y(data.totals[index]) - 1.5);
-      outline.setAttribute('width', barWidth + 3);
-      outline.setAttribute('height', y(0) - y(data.totals[index]) + 1.5);
-      outline.classList.toggle('is-selected', state.hover == null || state.hover === selectedIndex);
+      marker.setAttribute('x', barX(index) - 3);
+      marker.setAttribute('y', pad.top + plotHeight + 4);
+      marker.setAttribute('width', barWidth + 6);
+      marker.setAttribute('height', 3);
+      marker.classList.toggle('is-selected', index === selectedIndex);
+      const showOutline = index === selectedIndex && valueAt(index) > 0;
+      outline.setAttribute('visibility', showOutline ? 'visible' : 'hidden');
+      if (showOutline) {
+        outline.setAttribute('x', barX(index) - 1);
+        outline.setAttribute('y', y(valueAt(index)) - 1);
+        outline.setAttribute('width', barWidth + 2);
+        outline.setAttribute('height', y(0) - y(valueAt(index)) + 1);
+      }
       crosshair.setAttribute('x1', centerX(index));
       crosshair.setAttribute('x2', centerX(index));
       crosshair.setAttribute('visibility', state.hover != null ? 'visible' : 'hidden');
     };
 
-    data.months.forEach((month, index) => {
-      if (index % 3 !== 0 && index !== count - 1) return;
+    labelIndices(count, plotWidth, band).forEach((index) => {
+      const isFirst = index === 0;
+      const isLast = index === count - 1;
       const label = svgNode('text', {
-        x: centerX(index), y: pad.top + plotHeight + 20,
-        'text-anchor': index === 0 ? 'start' : index === count - 1 ? 'end' : 'middle',
+        x: isFirst ? pad.left : isLast ? width - pad.right : centerX(index),
+        y: pad.top + plotHeight + 22,
+        'text-anchor': isFirst ? 'start' : isLast ? 'end' : 'middle',
         class: 'chart-axis-label',
       });
-      if (index === 0) label.setAttribute('x', pad.left);
-      if (index === count - 1) label.setAttribute('x', width - pad.right);
-      label.textContent = monthShort(month);
+      label.textContent = monthShort(data.months[index]);
       root.append(label);
     });
 
     const tip = el('div', { class: 'chart-hover-card', hidden: true });
     const showTip = (index, clientX, clientY) => {
       const monthTotal = data.totals[index];
-      const rows = data.segments
-        .map((segment, segIndex) => ({ name: segment.name, value: segment.values[index], color: segmentColor(segment.name, segIndex) }))
-        .filter((entry) => entry.value > 0)
-        .sort((a, b) => b.value - a.value);
-      tip.replaceChildren(
-        el('strong', {}, monthLabel(data.months[index])),
-        ...rows.map((entry) => el('span', { class: 'chart-tip-row' },
-          el('i', { class: 'chart-tip-dot', style: `background:${entry.color}` }),
-          el('span', { class: 'chart-tip-label' }, `${entry.name} · ${fmtShare(entry.value, monthTotal)}`),
-          el('b', { class: 'chart-tip-value' }, fmtUsd(entry.value, 1)),
-        )),
-        el('span', { class: 'chart-tip-row chart-tip-total' },
-          el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, 'Total'),
-          el('b', { class: 'chart-tip-value' }, fmtUsd(monthTotal, 2)),
-        ),
-      );
+      let rows;
+      let body;
+      if (isolatedSegment) {
+        const value = isolatedSegment.values[index];
+        body = [
+          el('strong', {}, monthLabel(data.months[index])),
+          el('span', { class: 'chart-tip-row' },
+            el('i', { class: 'chart-tip-dot', style: `background:${segmentColor(isolatedSegment.name, isolatedIndex)}` }),
+            el('span', { class: 'chart-tip-label' }, `${isolatedSegment.name} · ${fmtShare(value, monthTotal)}`),
+            el('b', { class: 'chart-tip-value' }, fmtUsd(value, 1)),
+          ),
+          el('span', { class: 'chart-tip-row chart-tip-total' },
+            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, 'Total'),
+            el('b', { class: 'chart-tip-value' }, fmtUsd(monthTotal, 2)),
+          ),
+        ];
+        rows = 1;
+      } else {
+        const entries = data.segments
+          .map((segment, segIndex) => ({ name: segment.name, value: segment.values[index], color: segmentColor(segment.name, segIndex) }))
+          .filter((entry) => entry.value > 0)
+          .sort((a, b) => b.value - a.value);
+        body = [
+          el('strong', {}, monthLabel(data.months[index])),
+          ...entries.map((entry) => el('span', { class: 'chart-tip-row' },
+            el('i', { class: 'chart-tip-dot', style: `background:${entry.color}` }),
+            el('span', { class: 'chart-tip-label' }, `${entry.name} · ${fmtShare(entry.value, monthTotal)}`),
+            el('b', { class: 'chart-tip-value' }, fmtUsd(entry.value, 1)),
+          )),
+          el('span', { class: 'chart-tip-row chart-tip-total' },
+            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, 'Total'),
+            el('b', { class: 'chart-tip-value' }, fmtUsd(monthTotal, 2)),
+          ),
+        ];
+        rows = entries.length;
+      }
+      tip.replaceChildren(...body);
       tip.hidden = false;
+      /* Clamp inside the stage on both axes: the card never paints
+         outside the panel. */
       const box = stage.getBoundingClientRect();
+      const tipWidth = Math.min(232, box.width - 12);
+      const tipHeight = 56 + rows * 20;
       let left = clientX - box.left + 14;
+      if (left + tipWidth > box.width - 6) left = clientX - box.left - tipWidth - 10;
+      left = Math.min(Math.max(6, left), Math.max(6, box.width - tipWidth - 6));
       let topPos = clientY - box.top + 14;
-      if (left + 216 > box.width) left = clientX - box.left - 220;
-      if (topPos + 40 + rows.length * 20 > box.height) topPos = box.height - (56 + rows.length * 20);
-      tip.style.left = `${Math.max(6, left)}px`;
+      if (topPos + tipHeight > box.height - 6) topPos = box.height - tipHeight - 6;
+      tip.style.left = `${left}px`;
       tip.style.top = `${Math.max(6, topPos)}px`;
     };
 
