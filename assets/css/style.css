@@ -692,6 +692,12 @@ h1, h2, h3 {
 }
 .language-option:hover, .language-option.is-active { color: var(--ink); background: var(--surface-hover); }
 .language-option.is-active::after { content: "✓"; margin-left: auto; color: var(--seq-hi); }
+.language-option { gap: 10px; }
+.language-flag {
+  width: 20px; height: 14px; flex: none; object-fit: cover;
+  border-radius: 3px; box-shadow: 0 0 0 1px var(--border-2);
+}
+.language-option-label { min-width: 0; }
 
 .theme-toggle {
   display: inline-grid;
@@ -1055,6 +1061,8 @@ h1, h2, h3 {
 .tile-pct { font-size: 13px; font-variant-numeric: tabular-nums; line-height: 1.25; }
 .tile-pct.sm { font-size: 10px; }
 .tile-vol { font-size: 10px; opacity: .78; font-variant-numeric: tabular-nums; }
+.tile-dom { font-size: 10px; font-weight: 600; opacity: .92; font-variant-numeric: tabular-nums; }
+.tile-dom.sm { font-size: 9px; }
 
 /* ---------------- Tooltip ---------------- */
 
@@ -5332,4 +5340,37 @@ body {
     transform: none;
     box-shadow: none;
   }
+}
+
+/* ============================================================
+   Header fit — the brand must never be clipped on small phones
+   ------------------------------------------------------------
+   Root cause: the header row's min-content width outgrew small
+   viewports. The brand wordmark is `white-space: nowrap` at 16px and
+   its wrapper had no `min-width: 0`, so the brand could not shrink;
+   beside it, `.head-actions` (also no `min-width: 0`) packs four
+   fixed-width controls — search 40px, the uiverse theme pill 54px
+   (its two-class selector in ui-upgrades.css outranks the 40px rule
+   earlier in this file), language 40px, nav launcher 40px — plus
+   gaps, ≈198px. Brand ≈150px + gap + actions ≈198px ≈ 356px of
+   min-content inside the 336px a 360px viewport offers the `.wrap`,
+   so the row was laid out wider than the sticky header and the
+   page's `overflow-x: clip` guard cut the excess at the left edge —
+   the logo and the "C" of "Crypto Bros" went off-screen.
+   The fix lets the brand text truncate instead of forcing width,
+   lets the actions row shrink, and trims the small-screen control
+   sizes so the whole row fits with room to spare at 360px.
+   ============================================================ */
+
+.brand { min-width: 0; }
+.brand > div { min-width: 0; }
+.brand h1 { overflow: hidden; text-overflow: ellipsis; }
+.head-actions { min-width: 0; }
+
+@media (max-width: 33.99rem) {
+  .head-inner { gap: 6px; }
+  .brand { gap: 6px; }
+  .brand h1 { font-size: 15px; }
+  .head-actions { gap: 6px; }
+  .theme-toggle, .language-toggle, .nav-launcher { width: 38px; height: 38px; }
 }

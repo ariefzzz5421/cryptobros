@@ -115,11 +115,23 @@
     </div>
   </section>
 
+  <section class="panel" id="marketcap">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Market overview</p>
+        <h2>Dominance by market cap</h2>
+        <p class="panel-sub">Area = market capitalization. Color = 24h price change. <span id="capSnapshotStamp">Snapshot · CoinGecko</span></p>
+      </div>
+    </div>
+    <div class="legend" id="capLegend"></div>
+    <div class="treemap-holder" id="capTreemap"></div>
+    <div class="tooltip" id="capTip" hidden></div>
+  </section>
+
   <section class="panel" id="map">
     <div class="panel-head">
       <div>
         <h2>Global crypto volume map</h2>
-        <p class="panel-sub">Reported 24h exchange volume grouped by legal jurisdiction.</p>
       </div>
       <div class="panel-tools">
         <button class="btn sm" id="btnZoomIn" type="button" aria-label="Zoom in">+</button>

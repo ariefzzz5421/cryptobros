@@ -1,6 +1,8 @@
 /* Lightweight UI-only localization. Research copy, project names and provider
    payloads are intentionally left in their sourced/original language. */
 
+import { localeFlagImage } from './country-flags.js';
+
 export const SUPPORTED_LOCALES = ['en', 'id', 'zh-CN', 'ja'];
 const STORAGE_KEY = 'crypto-bros-language';
 const COPY = {
@@ -538,7 +540,12 @@ function mountLanguageMenu() {
     option.dataset.languageOption = code;
     option.setAttribute('role', 'menuitemradio');
     option.setAttribute('aria-checked', 'false');
-    option.textContent = LANGUAGE_NAMES[code];
+    const flag = localeFlagImage(code);
+    if (flag) option.append(flag);
+    const label = document.createElement('span');
+    label.className = 'language-option-label';
+    label.textContent = LANGUAGE_NAMES[code];
+    option.append(label);
     menu.append(option);
   }
   button.setAttribute('aria-controls', menu.id);

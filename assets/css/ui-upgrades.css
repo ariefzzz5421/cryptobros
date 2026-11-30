@@ -77,9 +77,18 @@
 }
 .site-search-results { display: grid; gap: 5px; max-height: min(420px, 62vh); margin-top: 9px; overflow: auto; }
 .site-search-result {
-  min-width: 0; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px;
+  min-width: 0; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 10px;
   padding: 10px 11px; color: inherit; border: 1px solid transparent; border-radius: 12px; text-decoration: none;
   transition: background-color 130ms ease, border-color 130ms ease, transform 130ms ease;
+}
+.site-search-result-icon {
+  width: 20px; height: 20px; flex: none; display: grid; place-items: center;
+  border-radius: 6px; overflow: hidden; color: var(--muted);
+}
+.site-search-result-icon img { width: 20px; height: 20px; display: block; object-fit: contain; border-radius: 6px; }
+.site-search-result-icon.is-route {
+  background: color-mix(in srgb, var(--seq-mid) 10%, var(--surface-raised));
+  border: 1px solid var(--border);
 }
 .site-search-result:hover, .site-search-result:focus-visible {
   background: color-mix(in srgb, var(--seq-mid) 8%, var(--surface-raised));
@@ -227,4 +236,13 @@ tr:hover .detail-enter-link {
 @media (pointer: coarse) {
   .detail-enter-link::after { content: ''; position: absolute; inset: -6px; }
   .detail-enter-link { position: relative; }
+}
+
+/* Small phones: the switch pill narrows so the header row fits (see the
+   "Header fit" note at the end of style.css). Track inner width becomes
+   48 - 6 padding - 2 border = 40px; the 24px thumb travels 16px. */
+@media (max-width: 34rem) {
+  .theme-toggle.theme-toggle-uiverse { width: 48px; min-width: 48px; }
+  :root[data-theme="dark"] .theme-switch-thumb { transform: translateX(16px); }
+  .site-search-trigger { width: 38px; height: 38px; }
 }

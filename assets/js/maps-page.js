@@ -5,7 +5,7 @@ import {
   getExchangeSourceState,
 } from './datasource.js';
 import { aggregateJurisdictions } from './analytics.js';
-import { GlobeMap } from './globe-map.js';
+import { GlobeMap, attachFullscreenToggle } from './globe-map.js';
 import { renderSeqLegend } from './hours.js';
 import { fmtUsd, fmtUsdShort, fmtNum, fmtClock, el, seqColor } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
@@ -233,6 +233,7 @@ function init() {
     viewLabel: $('globeViewLabel'),
     onSelect: renderDetail,
   });
+  attachFullscreenToggle(document.querySelector('.globe-holder'), document.querySelector('.map-route-panel'));
   $('btnZoomIn').addEventListener('click', () => map.zoom(1.18));
   $('btnZoomOut').addEventListener('click', () => map.zoom(1 / 1.18));
   $('btnMapReset').addEventListener('click', () => map.reset());

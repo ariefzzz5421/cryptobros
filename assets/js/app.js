@@ -11,6 +11,8 @@ import { aggregateJurisdictions, mergeHourly, analyzeHours } from './analytics.j
 import { WorldMap, escapeHtml } from './worldmap.js';
 import { renderHourProfile, renderHourMatrix, renderSeqLegend } from './hours.js';
 import { renderTreemap, renderDivLegend, renderCoinTable, CHANGE_FIELDS } from './treemap.js';
+import { MARKETCAP_SNAPSHOT } from './marketcap-snapshot.js';
+import { renderMarketCapTreemap } from './marketcap-treemap.js';
 import { tokenDetailHref } from './token-registry.js';
 import {
   fmtUsd, fmtUsdShort, fmtPct, fmtNum, fmtPrice, fmtClock,
@@ -18,7 +20,7 @@ import {
 } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { flagImage } from './country-flags.js';
-import { getLocale } from './i18n.js';
+import { getLocale, localeTag } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const isId = () => getLocale() === 'id';
@@ -561,6 +563,34 @@ function updateHourKpi(an) {
 }
 
 /* ============================================================
+   Bagian 2b — Dominasi kapitalisasi pasar (snapshot)
+   API pasar tidak menyediakan resource koin teratas berdasarkan
+   kapitalisasi, jadi panel ini dirender dari snapshot bertanggal di
+   marketcap-snapshot.js dan dilabeli apa adanya; tidak ada fetch yang
+   bisa gagal di sini, sehingga panel tidak pernah kosong.
+   ============================================================ */
+
+function renderCapSection() {
+  const holder = $('capTreemap');
+  if (!holder) return;
+  const stamp = $('capSnapshotStamp');
+  if (stamp) {
+    const date = new Intl.DateTimeFormat(localeTag(), {
+      day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+    }).format(new Date(MARKETCAP_SNAPSHOT.fetchedAt));
+    stamp.textContent = isId()
+      ? `Snapshot ${date} · Sumber: ${MARKETCAP_SNAPSHOT.source}`
+      : `Snapshot ${date} · Source: ${MARKETCAP_SNAPSHOT.source}`;
+  }
+  renderDivLegend($('capLegend'), '24h');
+  renderMarketCapTreemap(holder, MARKETCAP_SNAPSHOT.coins, {
+    tooltip: $('capTip'),
+    totalMcapUsd: MARKETCAP_SNAPSHOT.totalMcapUsd,
+    limit: 16,
+  });
+}
+
+/* ============================================================
    Bagian 3 — Memecoin
    ============================================================ */
 
@@ -920,6 +950,8 @@ function wireControls() {
       });
     }
   });
+
+  observeWidth($('capTreemap'), () => renderCapSection());
 }
 
 /**
@@ -954,6 +986,7 @@ function init() {
   });
   buildTimeframeButtons();
   wireControls();
+  renderCapSection();
   initHoursWhenVisible();
   tickClock();
   setInterval(tickClock, 1000);
@@ -1004,6 +1037,7 @@ else init();
 
 window.addEventListener('localechange', () => {
   updateTopKpi();
+  renderCapSection();
   if (state.coins.length) {
     renderMemeSection();
     renderMemeMarketShare();

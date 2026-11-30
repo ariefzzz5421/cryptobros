@@ -11,6 +11,7 @@ import { decodeTopology } from './geo.js';
 import {
   PALETTE, seqColor, perceptual, fmtUsd, fmtNum, setupCanvas, debounce, el,
 } from './utils.js';
+import { countryFlag } from './country-flags.js';
 
 const DEG = Math.PI / 180;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -34,6 +35,7 @@ export class GlobeMap {
     this.selectedName = null;
     this.hoverName = null;
     this.markers = [];
+    this._flagImages = new Map();
     this.ready = false;
     this.drag = null;
     this.moved = false;
@@ -435,6 +437,23 @@ export class GlobeMap {
     this.markers = markers;
   }
 
+  /* Flag artwork for a label chip, from the same local flag set the
+     Jurisdiction Ranking list uses (country-flags.js). Returns the image
+     once loaded; the animation loop redraws every frame, so a flag pops
+     into its chip as soon as it arrives — no extra wiring needed. */
+  _flagImage(name) {
+    if (this._flagImages.has(name)) return this._flagImages.get(name);
+    const src = countryFlag(name);
+    if (!src) {
+      this._flagImages.set(name, null);
+      return null;
+    }
+    const img = new Image();
+    img.src = src;
+    this._flagImages.set(name, img);
+    return img.complete && img.naturalWidth ? img : null;
+  }
+
   _drawLabels(ctx) {
     const candidates = this.markers
       .filter((marker) => marker.t > .24 || marker.row.name === this.hoverName || marker.row.name === this.selectedName)
@@ -446,12 +465,16 @@ export class GlobeMap {
     for (const marker of candidates) {
       const text = marker.row.name;
       const width = ctx.measureText(text).width;
+      const flag = this._flagImage(text);
+      const flagW = flag ? 15 : 0;
+      const flagGap = flag ? 4 : 0;
       const x = marker.x + marker.radius + 8;
       const y = marker.tipY;
       ctx.fillStyle = PALETTE.map.labelBg;
-      ctx.fillRect(x - 5, y - 10, width + 10, 20);
+      ctx.fillRect(x - 5, y - 10, width + 10 + flagW + flagGap, 20);
+      if (flag) ctx.drawImage(flag, x, y - 5, flagW, 10);
       ctx.fillStyle = PALETTE.ink;
-      ctx.fillText(text, x, y);
+      ctx.fillText(text, x + flagW + flagGap, y);
     }
     ctx.restore();
   }
@@ -484,4 +507,41 @@ export class GlobeMap {
     const lat = Math.round(this.centerLat);
     this.viewLabel.textContent = `${Math.abs(lat)}°${lat >= 0 ? 'N' : 'S'} · ${Math.abs(lon)}°${lon >= 0 ? 'E' : 'W'} · ${this.zoomLevel.toFixed(1)}×`;
   }
+}
+
+/* Fullscreen toggle for a globe panel: a glass chip at the holder's
+   bottom-right corner. Fullscreen targets the whole panel so the ranking
+   context travels with the globe; the map's ResizeObserver on the canvas
+   picks up the new size and redraws, so no resize hook is needed here.
+   Icons are lucide maximize-2 / minimize-2, swapped on fullscreenchange
+   (which also covers the native ESC exit). */
+const FULLSCREEN_MAXIMIZE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>';
+const FULLSCREEN_MINIMIZE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M10 14l-7 7"/></svg>';
+
+export function attachFullscreenToggle(holder, panel) {
+  if (!holder || !panel) return null;
+  /* A page may ship the button as static markup (the /maps panel does);
+     adopt it instead of adding a second one. */
+  let button = holder.querySelector('.globe-fullscreen-btn');
+  if (button?.dataset.fullscreenWired) return button;
+  if (!button) {
+    button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'globe-fullscreen-btn';
+  }
+  button.dataset.fullscreenWired = 'true';
+  const sync = () => {
+    const active = document.fullscreenElement === panel;
+    button.innerHTML = active ? FULLSCREEN_MINIMIZE : FULLSCREEN_MAXIMIZE;
+    button.setAttribute('aria-label', active ? 'Exit fullscreen' : 'View globe fullscreen');
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+  };
+  button.addEventListener('click', () => {
+    if (document.fullscreenElement === panel) document.exitFullscreen?.();
+    else panel.requestFullscreen?.().catch(() => {});
+  });
+  document.addEventListener('fullscreenchange', sync);
+  sync();
+  holder.append(button);
+  return button;
 }

@@ -211,3 +211,54 @@
 @media (prefers-reduced-motion: reduce) {
   .map-side .rank-item { transition: none; }
 }
+
+/* Bottom spacing + fullscreen ------------------------------------------
+   The volume-scale legend used to float over the globe's lower limb.
+   The holder now reserves a band below the canvas (padding-bottom) and
+   the legend sits inside that band, so the two can never overlap; the
+   instruction chip lifts above the band, clear of the fullscreen chip.
+   The media queries above pin the holder to the canvas height, so
+   height:auto here lets the band add to it instead of eating into it. */
+.globe-holder { padding-bottom: 96px; }
+.globe-instruction { bottom: 62px; }
+
+.globe-fullscreen-btn {
+  position: absolute;
+  z-index: 6;
+  right: 14px;
+  bottom: 14px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--overlay-legend) 92%, transparent);
+  color: var(--ink-2);
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.globe-fullscreen-btn:hover { color: var(--ink); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.globe-fullscreen-btn:active { transform: scale(.94); }
+.globe-fullscreen-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.map-route-panel:fullscreen {
+  overflow-y: auto;
+  background: var(--surface);
+}
+.map-route-panel:fullscreen .globe-holder #mapCanvas {
+  height: calc(100dvh - 280px);
+  min-height: 420px;
+}
+
+@media (max-width: 980px) {
+  .globe-holder { height: auto; }
+  .globe-holder .map-legend { bottom: 14px; }
+}
+
+@media (max-width: 680px) {
+  .globe-holder { height: auto; padding-bottom: 108px; }
+  .globe-holder .map-legend { bottom: 14px; }
+}

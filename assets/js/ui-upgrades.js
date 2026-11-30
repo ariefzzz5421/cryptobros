@@ -5,6 +5,8 @@
    Markup and motion are adapted to the site's existing accessible shell. */
 
 import { t } from './i18n.js';
+import { ROUTES } from './routes.js';
+import { attachFullscreenToggle } from './globe-map.js';
 
 const STYLE_ID = 'crypto-bros-ui-upgrades';
 const GLOBE_STYLE_ID = 'crypto-bros-dashboard-globe';
@@ -74,6 +76,7 @@ function enhanceDashboardGlobe() {
   ensureStylesheet(GLOBE_STYLE_ID, '/assets/css/globe-map.css');
   panel.classList.add('map-route-panel', 'is-globe', 'dashboard-globe-panel');
   holder.classList.add('globe-holder');
+  attachFullscreenToggle(holder, panel);
 
   const title = panel.querySelector('.panel-head h2');
   if (title && !title.closest('.globe-ranking-head')) {
@@ -86,9 +89,6 @@ function enhanceDashboardGlobe() {
     pill.textContent = '3D interactive';
     row.append(pill);
   }
-
-  const subtitle = panel.querySelector('.panel-sub');
-  if (subtitle) subtitle.textContent = 'Reported 24h exchange volume grouped by legal jurisdiction · drag to rotate, scroll or pinch to zoom.';
 
   if (!holder.querySelector('.globe-hud')) {
     const hud = document.createElement('div');
@@ -196,6 +196,43 @@ function cleanSearchLabel(value = '') {
   return String(value).replace(/\s+/g, ' ').trim();
 }
 
+/* Search rows carry the same icon language as the nav: page results use the
+   route's own stroke icon from routes.js, token results use the token logo
+   image their research card already shows. */
+function searchRouteIconPath(entry) {
+  const match = ROUTES
+    .filter((route) => entry.href === route.href || (route.href !== '/' && entry.href.startsWith(route.href)))
+    .sort((a, b) => b.href.length - a.href.length)[0]
+    || ROUTES.find((route) => route.href === '/');
+  return match?.icon || '';
+}
+
+const routeIconSvgMarkup = (path) => `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+
+function createSearchResultIcon(entry) {
+  const wrap = document.createElement('span');
+  wrap.className = 'site-search-result-icon';
+  wrap.setAttribute('aria-hidden', 'true');
+  const useRouteIcon = () => {
+    wrap.classList.add('is-route');
+    wrap.innerHTML = routeIconSvgMarkup(searchRouteIconPath(entry));
+  };
+  if (entry.iconImg) {
+    const img = document.createElement('img');
+    img.src = entry.iconImg;
+    img.alt = '';
+    img.width = 20;
+    img.height = 20;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', useRouteIcon, { once: true });
+    wrap.append(img);
+  } else {
+    useRouteIcon();
+  }
+  return wrap;
+}
+
 function collectSiteSearchEntries() {
   const entries = new Map();
   const add = (entry) => {
@@ -209,10 +246,13 @@ function collectSiteSearchEntries() {
       href: key || '/',
       type: cleanSearchLabel(entry.type || 'Page'),
       keywords: cleanSearchLabel(entry.keywords || ''),
+      iconImg: entry.iconImg || '',
     };
     if (!next.title || next.title.length > 120) return;
     const previous = entries.get(key);
-    if (!previous || next.title.length < previous.title.length) entries.set(key, next);
+    if (!previous) entries.set(key, next);
+    else if (next.title.length < previous.title.length) entries.set(key, { ...next, iconImg: next.iconImg || previous.iconImg });
+    else if (!previous.iconImg && next.iconImg) entries.set(key, { ...previous, iconImg: next.iconImg });
   };
 
   SEARCH_SEED.forEach(add);
@@ -236,6 +276,7 @@ function collectSiteSearchEntries() {
       href: `${url.pathname}${url.search}`,
       type: card ? 'Research' : 'Page',
       keywords: `${section} ${card?.textContent || ''}`.slice(0, 500),
+      iconImg: card?.querySelector('img')?.getAttribute('src') || '',
     });
   });
 
@@ -281,7 +322,7 @@ function createSearchResult(entry) {
   arrow.className = 'site-search-result-arrow';
   arrow.setAttribute('aria-hidden', 'true');
   arrow.textContent = '↗';
-  link.append(copy, arrow);
+  link.append(createSearchResultIcon(entry), copy, arrow);
   return link;
 }
 
