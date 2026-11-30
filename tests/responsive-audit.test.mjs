@@ -57,6 +57,7 @@ function resolveChromium() {
 const ROUTES = [
   '/',
   '/maps/',
+  '/globe/',
   '/sentiment/',
   '/launchpads/',
   '/cases/',

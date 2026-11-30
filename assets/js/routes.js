@@ -24,6 +24,13 @@ export const ROUTE_COLUMNS = [
         icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
       },
       {
+        href: '/globe/',
+        label: 'Globe',
+        labelId: 'Globe',
+        /* lucide globe — sphere with its ellipse meridian */
+        icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z',
+      },
+      {
         href: '/sentiment/',
         label: 'Sentiment',
         labelId: 'Sentimen',

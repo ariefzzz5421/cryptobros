@@ -24,6 +24,7 @@ const CHAIN_LOGOS = {
 const SEARCH_SEED = [
   { title: 'Dashboard', href: '/', type: 'Live market', keywords: 'crypto volume heatmap trading hours memecoin' },
   { title: 'Maps', href: '/maps/', type: 'Live market', keywords: '3d globe jurisdiction exchange volume' },
+  { title: 'Globe', href: '/globe/', type: 'Live market', keywords: 'interactive globe playground 3d earth jurisdiction volume' },
   { title: 'Sentiment', href: '/sentiment/', type: 'Live market', keywords: 'platform volume revenue chains protocol' },
   { title: 'Launchpads', href: '/launchpads/', type: 'Live market', keywords: 'launchpad fees tokens' },
   { title: 'Memecoin cases', href: '/cases/', type: 'Research', keywords: 'case study token dossier lore' },
@@ -89,8 +90,26 @@ function enhanceDashboardGlobe() {
   if (!holder.querySelector('.globe-instruction')) {
     const instruction = document.createElement('div');
     instruction.className = 'globe-instruction';
-    instruction.textContent = 'DRAG ROTATE · WHEEL / PINCH ZOOM · CLICK SIGNAL FOR EXCHANGE DETAIL';
+    instruction.textContent = 'DRAG ROTATE · WHEEL / PINCH ZOOM · CLICK GLOBE TO OPEN THE FULL PLAYGROUND';
     holder.append(instruction);
+  }
+
+  /* The door affordance: the homepage globe is a teaser, and this chip is
+     its visible way through to /globe/. The canvas itself navigates on a
+     plain click too (app.js passes onTap to the globe); the chip is the
+     part a visitor can see and aim at. */
+  if (!holder.querySelector('.globe-open-chip')) {
+    const chip = document.createElement('a');
+    chip.className = 'globe-open-chip';
+    chip.href = '/globe/';
+    const label = document.createElement('span');
+    label.className = 'globe-open-chip-label';
+    label.textContent = t('globe.open', 'Open the interactive globe');
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>';
+    chip.append(label, arrow);
+    holder.append(chip);
   }
 
   const loading = holder.querySelector('#mapLoading');
@@ -488,6 +507,8 @@ export function initUiUpgrades() {
   installSiteSearch();
   observeResearchCards();
   window.addEventListener('localechange', () => {
+    const chipLabel = document.querySelector('.globe-open-chip-label');
+    if (chipLabel) chipLabel.textContent = t('globe.open', 'Open the interactive globe');
     const trigger = document.querySelector('.site-search-trigger');
     const input = document.querySelector('.site-search-input');
     const results = document.querySelector('.site-search-results');

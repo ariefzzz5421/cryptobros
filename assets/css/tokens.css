@@ -9,6 +9,13 @@
   --color-rule-2: oklch(100% 0 0 / 0.06);
   --color-accent: oklch(62% 0.17 253);
   --color-accent-ink: oklch(100% 0.004 255);
+  /* Chart series palette (shadcn/ui Charts convention): five steps in the
+     site's own blue family, --chart-1 is the primary series colour. */
+  --chart-1: oklch(62% 0.17 253);
+  --chart-2: oklch(72% 0.12 215);
+  --chart-3: oklch(50% 0.15 258);
+  --chart-4: oklch(78% 0.09 195);
+  --chart-5: oklch(58% 0.06 255);
   --color-focus: oklch(78% 0.15 252);
   --font-display: "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
@@ -41,6 +48,11 @@
 }
 
 :root[data-theme="light"] {
+  --chart-1: oklch(55% 0.17 253);
+  --chart-2: oklch(58% 0.12 215);
+  --chart-3: oklch(42% 0.15 258);
+  --chart-4: oklch(60% 0.1 195);
+  --chart-5: oklch(48% 0.06 255);
   --color-paper: oklch(92.5% 0.012 255);
   --color-paper-2: oklch(98% 0.004 255);
   --color-paper-3: oklch(95% 0.008 255);

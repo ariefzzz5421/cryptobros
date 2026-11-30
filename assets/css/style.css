@@ -642,6 +642,74 @@ h1, h2, h3 {
 .history-marker.is-selected { fill: var(--warn); stroke: var(--plane); stroke-width: 2; }
 .halving-cap-line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; opacity: .8; }
 
+/* shadcn/ui Charts language, shared by the SVG charts that opt in with a
+   .chart-shadcn wrapper (halving supply chart, payments trend): series
+   colours come from the --chart-* tokens, the grid is a hairline dashed
+   line in the border colour, axis ticks are 12px muted tabular, the
+   crosshair is a dashed vertical, and the hover readout is a floating
+   surface card whose rows are dot + label + tabular value. */
+.chart-shadcn .chart-grid-line { stroke: var(--border); stroke-dasharray: 4 4; }
+.chart-shadcn .chart-axis-label { font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart-shadcn .history-line { stroke: var(--chart-1); }
+.chart-shadcn .history-line.is-projection { stroke-dasharray: 6 5; opacity: .55; }
+.chart-shadcn .history-crosshair { stroke: var(--axis); stroke-dasharray: 4 4; }
+.chart-shadcn .history-marker { fill: var(--chart-1); stroke: var(--plane); }
+.chart-shadcn .history-marker.is-selected { fill: var(--warn); stroke: var(--plane); stroke-width: 2; }
+.chart-shadcn .history-marker.is-published { fill: var(--chart-1); stroke: var(--plane); }
+.chart-shadcn .history-marker.is-derived { fill: var(--plane); stroke: var(--chart-1); }
+.chart-shadcn .history-hover-dot { fill: var(--chart-1); stroke: var(--plane); }
+.chart-shadcn .chart-hover-card {
+  min-width: 184px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px var(--shadow-medium);
+}
+.chart-shadcn .chart-hover-card strong { font-size: 12px; }
+.chart-hover-card .chart-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.chart-tip-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--chart-1);
+}
+.chart-tip-dot.is-2 { background: var(--chart-2); }
+.chart-tip-dot.is-3 { background: var(--chart-3); }
+.chart-hover-card .chart-tip-label { color: var(--muted); font-size: 11px; }
+.chart-hover-card .chart-tip-value {
+  margin-left: auto;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Halving timeline staging: the current era band, the Now line, the minor
+   halving ticks past #6, and the compact price line under a year label. */
+.halving-era-band { fill: var(--accent-14); opacity: .45; }
+.halving-now-line { stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 4; opacity: .85; }
+.halving-now-label {
+  fill: var(--warn);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 650;
+}
+.halving-tick { fill: var(--seq-mid); opacity: .6; }
+.halving-price-label {
+  fill: var(--ink-2);
+  font-family: var(--font-outlier);
+  font-size: 10px;
+  font-weight: 600;
+}
+
 /* v4 §2: source attribution is a small label plus links, never a paragraph. */
 .source-label {
   font-family: var(--font-outlier);

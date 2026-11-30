@@ -277,3 +277,65 @@ html.globe-fullview-lock { overflow: hidden; }
   .globe-holder { height: auto; padding-bottom: 108px; }
   .globe-holder .map-legend { bottom: 16px; }
 }
+
+/* Homepage door chip ----------------------------------------------------
+   The dashboard globe is a teaser for /globe/; the chip is its visible
+   way through. It floats centred just above the legend band so it never
+   competes with the legend (left), the fullscreen chip (right) or the
+   instruction note. */
+.dashboard-globe-panel .globe-open-chip {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 108px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--overlay-legend) 92%, transparent);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.dashboard-globe-panel .globe-open-chip:hover {
+  border-color: color-mix(in srgb, var(--seq-mid) 55%, var(--border));
+  background: color-mix(in srgb, var(--overlay-legend) 82%, var(--seq-mid));
+}
+.dashboard-globe-panel .globe-open-chip:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (max-width: 680px) {
+  .dashboard-globe-panel .globe-open-chip { bottom: 120px; }
+}
+
+/* /globe/ stage ----------------------------------------------------------
+   On its own page the globe is the experience, so the canvas runs taller
+   than the /maps staging. The :fullscreen / .is-fullview rules above keep
+   their higher specificity and still win inside full view. */
+.globe-stage-panel .globe-holder #mapCanvas {
+  height: clamp(680px, 84vh, 980px);
+  min-height: 680px;
+}
+@media (max-width: 980px) {
+  .globe-stage-panel .globe-holder,
+  .globe-stage-panel .globe-holder #mapCanvas {
+    min-height: 560px;
+    height: 560px;
+  }
+}
+@media (max-width: 680px) {
+  .globe-stage-panel .globe-holder,
+  .globe-stage-panel .globe-holder #mapCanvas {
+    min-height: 480px;
+    height: 480px;
+  }
+}

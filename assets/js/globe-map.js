@@ -22,6 +22,7 @@ export class GlobeMap {
     this.canvas = canvas;
     this.tooltip = opts.tooltip || null;
     this.onSelect = opts.onSelect || (() => {});
+    this.onTap = opts.onTap || null;
     this.viewLabel = opts.viewLabel || null;
     this.countries = [];
     this.data = null;
@@ -51,6 +52,26 @@ export class GlobeMap {
 
   setTopology(topo) {
     this.countries = decodeTopology(topo, 'countries').filter((feature) => feature.name !== 'Antarctica');
+    /* Per-country centre + angular span, so a frame can skip countries
+       that sit entirely on the far side of the sphere without projecting
+       every ring point first. */
+    for (const country of this.countries) {
+      let largest = country.rings[0];
+      for (const ring of country.rings) if (ring.length > (largest?.length || 0)) largest = ring;
+      let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+      for (const [lon, lat] of largest || []) {
+        if (lon < minLon) minLon = lon;
+        if (lon > maxLon) maxLon = lon;
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+      }
+      country.cx = (minLon + maxLon) / 2;
+      country.cy = (minLat + maxLat) / 2;
+      country.spanRad = Math.min(
+        Math.PI,
+        Math.hypot((maxLon - minLon) / 2, (maxLat - minLat) / 2) * DEG * 1.15,
+      );
+    }
     this.ready = true;
     this.resize();
   }
@@ -137,6 +158,11 @@ export class GlobeMap {
     this.w = w;
     this.h = h;
     this.dpr = dpr;
+    /* The accent lives in tokens.css (--color-accent); canvas cannot read
+       CSS variables per draw, so it is cached here — resize() also runs on
+       theme changes, which keeps the cached value honest. */
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim();
+    if (accent) this.accentColor = accent;
     this.render();
   }
 
@@ -146,6 +172,7 @@ export class GlobeMap {
 
   _bind() {
     const canvas = this.canvas;
+    if (this.onTap) canvas.style.cursor = 'pointer';
 
     canvas.addEventListener('pointerdown', (event) => {
       canvas.setPointerCapture?.(event.pointerId);
@@ -175,14 +202,14 @@ export class GlobeMap {
         this.render();
       }
       this._tooltip(marker, event);
-      canvas.style.cursor = marker ? 'pointer' : 'grab';
+      canvas.style.cursor = this.onTap || marker ? 'pointer' : 'grab';
     });
 
     const release = (event) => {
       if (!this.drag) return;
       this.drag = null;
       canvas.releasePointerCapture?.(event.pointerId);
-      canvas.style.cursor = 'grab';
+      canvas.style.cursor = this.onTap ? 'pointer' : 'grab';
     };
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);
@@ -196,9 +223,15 @@ export class GlobeMap {
 
     canvas.addEventListener('click', (event) => {
       if (this.moved) return;
+      this._interacted();
+      /* Door mode (the homepage teaser): any plain tap — marker or open
+         ocean — is handed to the page instead of selecting in place. */
+      if (this.onTap) {
+        this.onTap();
+        return;
+      }
       const point = this._pos(event);
       const hit = this._hitTest(point.x, point.y);
-      this._interacted();
       if (!hit) {
         if (this.selectedName) {
           this.selectedName = null;
@@ -340,8 +373,9 @@ export class GlobeMap {
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.clip();
     this._drawOcean(ctx, cx, cy, r);
-    this._drawGraticule(ctx);
     this._drawCountries(ctx);
+    this._drawShading(ctx, cx, cy, r);
+    this._drawGraticule(ctx);
     ctx.restore();
 
     this._drawAtmosphere(ctx, cx, cy, r);
@@ -363,11 +397,28 @@ export class GlobeMap {
   }
 
   _drawOcean(ctx, cx, cy, r) {
+    /* Deep-sea gradient lit from the same top-left light as the land
+       shading, so the sphere reads as one body: bright water near the
+       light, dark water at the limb. Neutral land (#1a1f27 family) stays
+       legible against every stop. */
     const ocean = ctx.createRadialGradient(cx - r * .34, cy - r * .38, r * .04, cx, cy, r);
-    ocean.addColorStop(0, seqColor(.32));
-    ocean.addColorStop(.38, PALETTE.map.land);
-    ocean.addColorStop(1, PALETTE.plane);
+    ocean.addColorStop(0, seqColor(.38));
+    ocean.addColorStop(.42, seqColor(.17));
+    ocean.addColorStop(1, seqColor(.05));
     ctx.fillStyle = ocean;
+    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+
+  /* One light pass over ocean and land together: a soft highlight near
+     the light source and a darkened limb. This is what makes the filled
+     countries sit on a sphere instead of on a flat disc. */
+  _drawShading(ctx, cx, cy, r) {
+    const shade = ctx.createRadialGradient(cx - r * .34, cy - r * .38, r * .06, cx, cy, r * 1.02);
+    shade.addColorStop(0, 'rgba(255, 255, 255, 0.13)');
+    shade.addColorStop(.38, 'rgba(255, 255, 255, 0.03)');
+    shade.addColorStop(.72, 'rgba(2, 8, 20, 0.10)');
+    shade.addColorStop(1, 'rgba(2, 8, 20, 0.42)');
+    ctx.fillStyle = shade;
     ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
   }
 
@@ -424,17 +475,72 @@ export class GlobeMap {
     ctx.stroke();
   }
 
+  /* One Path2D per country per frame, built from the ring runs that face
+     the viewer. A run closes straight across the limb; Natural Earth
+     points sit close enough together near the horizon that the chord is
+     visually indistinguishable from the limb arc, and the disc clip
+     trims any overshoot. evenodd keeps enclaves (Lesotho) honest. */
+  _countryPath(country) {
+    const path = new Path2D();
+    let any = false;
+    for (const ring of country.rings) {
+      let run = null;
+      const flush = () => {
+        if (run && run.length > 1) {
+          path.moveTo(run[0].x, run[0].y);
+          for (let i = 1; i < run.length; i += 1) path.lineTo(run[i].x, run[i].y);
+          path.closePath();
+          any = true;
+        }
+        run = null;
+      };
+      for (const [lon, lat] of ring) {
+        const point = this._project(lon, lat);
+        if (point.z > .005) {
+          if (!run) run = [];
+          run.push(point);
+        } else {
+          flush();
+        }
+      }
+      flush();
+    }
+    return any ? path : null;
+  }
+
   _drawCountries(ctx) {
     for (const country of this.countries) {
+      /* Far-side skip: the country's nearest possible point is still
+         beyond the limb, so none of its rings can show. */
+      if (country.cx != null) {
+        const centre = this._project(country.cx, country.cy);
+        if (Math.acos(Math.max(-1, Math.min(1, centre.z))) - (country.spanRad || 0) > Math.PI / 2 + .02) continue;
+      }
+      const path = this._countryPath(country);
+      if (!path) continue;
       const row = this.fillByGeo?.get(country.name);
-      const t = row ? perceptual(row.volUsd, this.maxVol) : 0;
-      ctx.strokeStyle = row
-        ? seqColor(.42 + .5 * t)
-        : PALETTE.map.stroke;
-      ctx.lineWidth = row ? 1.05 : .68;
-      for (const ring of country.rings) {
-        const points = ring.map(([lon, lat]) => this._project(lon, lat));
-        this._strokeVisible(points, ctx);
+      const selected = row && row.name === this.selectedName;
+      const hovered = row && row.name === this.hoverName;
+      if (row) {
+        const t = perceptual(row.volUsd, this.maxVol);
+        /* Full-strength sequential fill: even the smallest jurisdiction
+           lands mid-scale, so every tracked country is recognisable at a
+           glance; the largest approach the scale's bright end. */
+        ctx.fillStyle = selected
+          ? seqColor(.97)
+          : seqColor((hovered ? .48 : .38) + .6 * t);
+        ctx.fill(path, 'evenodd');
+        ctx.strokeStyle = selected
+          ? (this.accentColor || seqColor(.62))
+          : seqColor(.22 + .55 * t);
+        ctx.lineWidth = selected ? 1.7 : .8;
+        ctx.stroke(path);
+      } else {
+        ctx.fillStyle = PALETTE.map.land;
+        ctx.fill(path, 'evenodd');
+        ctx.strokeStyle = PALETTE.map.stroke;
+        ctx.lineWidth = .68;
+        ctx.stroke(path);
       }
     }
   }

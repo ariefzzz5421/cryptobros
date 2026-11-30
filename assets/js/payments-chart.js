@@ -41,7 +41,7 @@ export function renderPaymentsChart(holder, monthly, totals) {
   const toggles = el('div', { class: 'chart-toggle-group', role: 'tablist', 'aria-label': 'Trend metric' });
   const chip = el('span', { class: 'payments-delta num' });
   const controls = el('div', { class: 'interactive-chart-controls' }, toggles, chip);
-  const stage = el('div', { class: 'interactive-chart-stage' });
+  const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
   const coverage = el('p', { class: 'chart-coverage' });
   holder.replaceChildren(controls, stage, live, coverage);
@@ -152,7 +152,11 @@ export function renderPaymentsChart(holder, monthly, totals) {
       );
       tip.replaceChildren(
         el('strong', {}, monthLabel(row.month)),
-        el('span', { class: 'num' }, fmtUsd(row.usd)),
+        el('span', { class: 'chart-tip-row' },
+          el('i', { class: 'chart-tip-dot' }),
+          el('span', { class: 'chart-tip-label' }, SERIES[state.metric].label),
+          el('b', { class: 'chart-tip-value' }, fmtUsd(row.usd)),
+        ),
         el('small', {}, row.derived ? 'Derived from the published MoM change' : 'Published by Paymentscan'),
       );
       tip.hidden = clientX == null;
