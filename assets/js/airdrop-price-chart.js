@@ -6,16 +6,16 @@
    was distributed (plus a subtler one at the claim deadline where the
    research verified one).
 
-   Data comes from public APIs at runtime, in the same spirit as the
-   site's candle chain. CoinGecko is primary, but its public API now
-   rejects history beyond 365 days (error 10012: "Public API users are
-   limited to querying historical data within the past 365 days"), so a
-   365-day window is requested there and the full history — the range
-   the airdrop marker usually sits in — falls back to Binance daily
-   klines, then OKX, then Kraken. The first source whose series reaches
-   the airdrop date wins; if none does, the longest series is used and
-   the marker clamps to its first traded day. If every source fails the
-   panel removes itself silently — no error copy is ever rendered. */
+   Data is a build-time snapshot, not a runtime fetch: round #17's
+   live chain (CoinGecko → Binance → OKX → Kraken from the visitor's
+   browser) stalled or failed on real devices and left the panel
+   empty, so each token's full daily history was researched (true
+   first-traded day first), captured from the public APIs, and baked
+   into assets/data/airdrop-price-history.json — the same snapshot
+   pattern as the projects pages. This module reads only that
+   same-origin file: zero third-party requests, no live refresh, and
+   the airdrop marker clamps to the first traded day for the few
+   tokens whose launch predates every reachable series. */
 
 import { el } from './utils.js';
 import { t, localeTag } from './i18n.js';
@@ -78,102 +78,42 @@ function labelIndices(count, maxLabels = 6) {
   return indices;
 }
 
-/* --- Sources ------------------------------------------------------------
-   Every fetcher resolves to [[tsSeconds, close], ...] ascending by day,
-   or null when the source cannot serve this token. */
+/* --- Snapshot data --------------------------------------------------------
+   The baked file is the cache: one same-origin JSON holding every
+   case's [[yyyymmdd, close], ...] series plus the per-token source
+   name and the capture date. It is fetched at most once per page and
+   memoised in module scope; nothing is ever requested from a
+   third-party API at runtime. */
 
-function dailyCloses(pairs) {
-  const byDay = new Map();
-  for (const [ts, price] of pairs) {
-    if (!Number.isFinite(ts) || !Number.isFinite(price) || price <= 0) continue;
-    byDay.set(Math.floor(ts / DAY) * DAY, price);
+const HISTORY_URL = '/assets/data/airdrop-price-history.json';
+let historyPromise = null;
+
+function loadHistory() {
+  if (!historyPromise) {
+    historyPromise = fetch(HISTORY_URL, { headers: { accept: 'application/json' } })
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
   }
-  return [...byDay.entries()].sort((a, b) => a[0] - b[0]);
+  return historyPromise;
 }
 
-async function fromCoinGecko(item) {
-  if (!item.coingeckoId) return null;
-  const url = `https://api.coingecko.com/api/v3/coins/${item.coingeckoId}/market_chart?vs_currency=usd&days=365&interval=daily`;
-  const response = await fetch(url, { headers: { accept: 'application/json' } });
-  if (!response.ok) return null;
-  const data = await response.json();
-  const rows = dailyCloses((data?.prices || []).map(([ms, price]) => [Math.floor(ms / 1000), price]));
-  return rows.length ? { source: 'CoinGecko', rows } : null;
-}
+const dayToTs = (yyyymmdd) => {
+  const year = Math.floor(yyyymmdd / 10000);
+  const month = Math.floor((yyyymmdd % 10000) / 100);
+  const day = yyyymmdd % 100;
+  return Date.UTC(year, month - 1, day) / 1000;
+};
 
-async function fromBinance(item) {
-  const symbol = `${String(item.tokenSymbol || '').toUpperCase()}USDT`;
-  const start = Math.max(0, (dayTs(item.airdropDate) - 7 * DAY) * 1000);
-  const pairs = [];
-  let cursor = start;
-  for (let page = 0; page < 5; page += 1) {
-    const url = `https://data-api.binance.vision/api/v3/klines?symbol=${symbol}&interval=1d&limit=1000&startTime=${cursor}`;
-    const response = await fetch(url, { headers: { accept: 'application/json' } });
-    if (!response.ok) return pairs.length ? { source: 'Binance', rows: dailyCloses(pairs) } : null;
-    const klines = await response.json();
-    if (!Array.isArray(klines) || !klines.length) break;
-    for (const kline of klines) pairs.push([Math.floor(kline[0] / 1000), Number.parseFloat(kline[4])]);
-    if (klines.length < 1000) break;
-    cursor = klines.at(-1)[0] + 1;
-  }
-  const rows = dailyCloses(pairs);
-  return rows.length ? { source: 'Binance', rows } : null;
-}
-
-async function fromOkx(item) {
-  const instId = `${String(item.tokenSymbol || '').toUpperCase()}-USDT`;
-  const pairs = [];
-  let after;
-  for (let page = 0; page < 5; page += 1) {
-    const url = `https://www.okx.com/api/v5/market/history-candles?instId=${instId}&bar=1D&limit=100${after ? `&after=${after}` : ''}`;
-    const response = await fetch(url, { headers: { accept: 'application/json' } });
-    if (!response.ok) break;
-    const data = await response.json();
-    const rows = data?.data || [];
-    if (!rows.length) break;
-    for (const row of rows) pairs.push([Math.floor(Number(row[0]) / 1000), Number.parseFloat(row[4])]);
-    after = rows.at(-1)[0];
-    if (rows.length < 100) break;
-  }
-  const rows = dailyCloses(pairs);
-  return rows.length ? { source: 'OKX', rows } : null;
-}
-
-async function fromKraken(item) {
-  const pair = `${String(item.tokenSymbol || '').toUpperCase()}USD`;
-  const response = await fetch(`https://api.kraken.com/0/public/OHLC?pair=${pair}&interval=1440`, { headers: { accept: 'application/json' } });
-  if (!response.ok) return null;
-  const data = await response.json();
-  if (data?.error?.length) return null;
-  const series = Object.values(data?.result || {}).find((value) => Array.isArray(value));
-  if (!series?.length) return null;
-  const rows = dailyCloses(series.map((row) => [Number(row[0]), Number.parseFloat(row[4])]));
-  return rows.length ? { source: 'Kraken', rows } : null;
-}
-
-const FETCHERS = [fromCoinGecko, fromBinance, fromOkx, fromKraken];
-const seriesCache = new Map();
-
-/* The first source whose series reaches back to the airdrop day wins.
-   If none reaches it, the longest history fetched is used and the
-   marker clamps to its first day. */
-function loadSeries(item) {
-  const key = `${item.coingeckoId || ''}:${item.tokenSymbol}`;
-  if (seriesCache.has(key)) return seriesCache.get(key);
-  const promise = (async () => {
-    const airdropTs = dayTs(item.airdropDate);
-    let longest = null;
-    for (const fetcher of FETCHERS) {
-      let candidate = null;
-      try { candidate = await fetcher(item); } catch { candidate = null; }
-      if (!candidate) continue;
-      if (!longest || candidate.rows[0][0] < longest.rows[0][0]) longest = candidate;
-      if (candidate.rows[0][0] <= airdropTs) return candidate;
-    }
-    return longest;
-  })();
-  seriesCache.set(key, promise);
-  return promise;
+async function loadSeries(item) {
+  const data = await loadHistory();
+  const raw = data?.series?.[item.slug];
+  if (!Array.isArray(raw) || !raw.length) return null;
+  const rows = raw
+    .map(([day, close]) => [dayToTs(day), close])
+    .filter(([ts, close]) => Number.isFinite(ts) && Number.isFinite(close) && close > 0)
+    .sort((a, b) => a[0] - b[0]);
+  if (!rows.length) return null;
+  return { source: data.source?.[item.slug] || '', rows, asOf: data.asOf || null };
 }
 
 /* --- Chart -------------------------------------------------------------- */
@@ -269,10 +209,11 @@ function renderChart(holder, section, item, series) {
         : fmtDay(focusTs)),
       el('span', { class: 'num' }, `${t('case.priceLabel')} ${fmtPrice(focusValue)}`),
     );
-    coverage.textContent = t('case.priceCoverage')
+    coverage.textContent = t('case.priceSnapshot')
+      .replace('{date}', series.asOf ? fmtDay(dayTs(series.asOf)) : '')
+      .replace('{source}', series.source)
       .replace('{from}', fmtDay(rows[0][0]))
-      .replace('{to}', fmtDay(rows.at(-1)[0]))
-      .replace('{source}', series.source);
+      .replace('{to}', fmtDay(rows.at(-1)[0]));
 
     stage.replaceChildren();
     const width = Math.max(stage.clientWidth || 720, 300);
@@ -467,8 +408,9 @@ function renderChart(holder, section, item, series) {
 }
 
 /* Mounts once per page. The holder reserves its height up front so the
-   late-arriving chart never pushes the sections below it around; on
-   total fetch failure the whole section is removed without a word. */
+   chart never pushes the sections below it around. The data is baked
+   into the site, so the only way this fails is a case with no series
+   in the snapshot — that case's section is removed without a word. */
 const mounted = new WeakSet();
 
 export function mountPriceChart(item) {

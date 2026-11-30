@@ -545,8 +545,7 @@ function init() {
 
   /* Pembaruan senyap di latar. Jarak tiap sumber dipisah agar batas rate
      CoinGecko gratis tidak tertabrak. Analisa jam tidak lagi tinggal di
-     halaman ini — ia punya rute /hours/ dengan cache 30 menit sendiri,
-     jadi tidak ada lagi refresh kline berkala dari beranda. */
+     halaman ini, jadi tidak ada refresh kline berkala dari beranda. */
   startAutoRefresh([
     {
       every: 10 * 1000,

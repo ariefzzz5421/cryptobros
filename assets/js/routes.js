@@ -38,13 +38,6 @@ export const ROUTE_COLUMNS = [
         icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
       },
       {
-        href: '/hours/',
-        label: 'Trading hours',
-        labelId: 'Jam trading',
-        /* clock — activity by hour of day */
-        icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2',
-      },
-      {
         href: '/sentiment/',
         label: 'Sentiment',
         labelId: 'Sentimen',
