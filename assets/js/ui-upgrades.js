@@ -18,7 +18,6 @@ const RESEARCH_ICON_SVG = `<svg class="research-enter-icon" viewBox="0 0 24 24" 
 
 const SEARCH_SEED = [
   { title: 'Dashboard', href: '/', type: 'Live market', keywords: 'crypto volume heatmap trading hours memecoin' },
-  { title: 'Maps', href: '/maps/', type: 'Live market', keywords: '3d globe jurisdiction exchange volume' },
   { title: 'Globe', href: '/globe/', type: 'Live market', keywords: 'interactive globe playground 3d earth jurisdiction volume' },
   { title: 'Memecoin heatmap', href: '/heatmap/', type: 'Live market', keywords: 'memecoin heatmap volume tiles price change treemap' },
   { title: 'Sentiment', href: '/sentiment/', type: 'Live market', keywords: 'platform volume revenue chains protocol' },

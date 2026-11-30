@@ -21,14 +21,15 @@ const COPY = {
     'brand.nft2026Sub': '2026 NFT breakout research',
     'theme.light': 'Switch to light theme', 'theme.dark': 'Switch to dark theme',
     'language.label': 'Language', 'language.choose': 'Choose language', 'language.current': 'Current language: {language}',
+    'language.switchPrompt': 'Switch language to {name}?', 'language.switchConfirm': 'Switch', 'language.cancel': 'Cancel',
     'settings.title': 'Settings', 'settings.theme': 'Theme',
     'placeholder.comingSoon': 'Coming Soon', 'placeholder.comingSoonSub': 'This section is being rebuilt.',
     'halving.days': 'Days', 'halving.hours': 'Hours', 'halving.minutes': 'Minutes', 'halving.seconds': 'Seconds',
     'halving.countdownMeta': 'Block {block} · estimated {date}',
     'halving.legendIssued': 'Issued', 'halving.legendProjection': 'Projection', 'halving.legendNow': 'Now', 'halving.legendCap': '21M cap',
-    'halving.erasLabel': 'Halving periods',
+    'halving.erasLabel': 'Halving periods', 'halving.periodAria': 'Halving period',
     'route.market': 'Markets', 'route.research': 'Research', 'route.dashboard': 'Dashboard',
-    'route.maps': 'Maps', 'route.globe': 'Globe', 'globe.open': 'Open the interactive globe', 'route.heatmap': 'Memecoin heatmap', 'heatmap.open': 'Open the memecoin heatmap', 'route.sentiment': 'Sentiment', 'route.projects': 'Projects', 'route.launchpads': 'Launchpads',
+    'route.globe': 'Globe', 'globe.open': 'Open the interactive globe', 'route.heatmap': 'Memecoin heatmap', 'heatmap.open': 'Open the memecoin heatmap', 'route.sentiment': 'Sentiment', 'route.projects': 'Projects', 'route.launchpads': 'Launchpads',
     'projects.revenue30d': 'Revenue · 30d',
     'projects.fees30d': 'Fees · 30d', 'projects.combined': 'Top 10 combined', 'projects.topProject': 'Top project',
     'projects.ofCombined': 'of combined top-10 revenue', 'projects.project': 'Project', 'projects.chains': 'Chains',
@@ -152,8 +153,8 @@ const COPY = {
     'pay.cardSpend': 'Card spend', 'pay.rampVolume': 'Ramp volume',
     'pay.topProgram': 'Top program', 'pay.topProvider': 'Top provider',
     'pay.unitProgram': 'program', 'pay.unitProvider': 'provider',
-    'pay.cardsCoverage': 'Monthly card spend by program, published by Paymentscan (spend excludes top-ups) · Snapshot {date} · {month} is the current month, shown to date.',
-    'pay.rampsCoverage': 'Monthly ramp volume by provider, published by Paymentscan · Snapshot {date} · {month} is the current month, shown to date.',
+    'pay.cardsCoverage': 'Snapshot {date} · Source: Paymentscan · {month} to date',
+    'pay.rampsCoverage': 'Snapshot {date} · Source: Paymentscan · {month} to date',
     'pay.trendUnavailable': 'Monthly trend unavailable — the snapshot could not be loaded.',
     'pay.trendMetricAria': 'Trend metric',
     'pay.seriesIsolateAria': 'Series — select a series to isolate it',
@@ -467,14 +468,15 @@ const COPY = {
     'brand.nft2026Sub': 'Riset breakout NFT 2026',
     'theme.light': 'Ganti ke tema terang', 'theme.dark': 'Ganti ke tema gelap',
     'language.label': 'Bahasa', 'language.choose': 'Pilih bahasa', 'language.current': 'Bahasa saat ini: {language}',
+    'language.switchPrompt': 'Ganti bahasa ke {name}?', 'language.switchConfirm': 'Ganti', 'language.cancel': 'Batal',
     'settings.title': 'Pengaturan', 'settings.theme': 'Tema',
     'placeholder.comingSoon': 'Segera Hadir', 'placeholder.comingSoonSub': 'Bagian ini sedang dibangun ulang.',
     'halving.days': 'Hari', 'halving.hours': 'Jam', 'halving.minutes': 'Menit', 'halving.seconds': 'Detik',
     'halving.countdownMeta': 'Blok {block} · perkiraan {date}',
     'halving.legendIssued': 'Sudah diterbitkan', 'halving.legendProjection': 'Proyeksi', 'halving.legendNow': 'Sekarang', 'halving.legendCap': 'Batas 21M',
-    'halving.erasLabel': 'Periode halving',
+    'halving.erasLabel': 'Periode halving', 'halving.periodAria': 'Periode halving',
     'route.market': 'Pasar', 'route.research': 'Riset', 'route.dashboard': 'Dasbor',
-    'route.maps': 'Peta', 'route.globe': 'Globe', 'globe.open': 'Buka globe interaktif', 'route.heatmap': 'Heatmap memecoin', 'heatmap.open': 'Buka heatmap memecoin', 'route.sentiment': 'Sentimen', 'route.projects': 'Proyek', 'route.launchpads': 'Launchpad',
+    'route.globe': 'Globe', 'globe.open': 'Buka globe interaktif', 'route.heatmap': 'Heatmap memecoin', 'heatmap.open': 'Buka heatmap memecoin', 'route.sentiment': 'Sentimen', 'route.projects': 'Proyek', 'route.launchpads': 'Launchpad',
     'projects.revenue30d': 'Pendapatan · 30 hari',
     'projects.fees30d': 'Biaya · 30 hari', 'projects.combined': 'Gabungan 10 besar', 'projects.topProject': 'Proyek teratas',
     'projects.ofCombined': 'dari gabungan pendapatan 10 besar', 'projects.project': 'Proyek', 'projects.chains': 'Jaringan',
@@ -598,8 +600,8 @@ const COPY = {
     'pay.cardSpend': 'Pengeluaran kartu', 'pay.rampVolume': 'Volume ramp',
     'pay.topProgram': 'Program teratas', 'pay.topProvider': 'Penyedia teratas',
     'pay.unitProgram': 'program', 'pay.unitProvider': 'penyedia',
-    'pay.cardsCoverage': 'Pengeluaran kartu bulanan per program, diterbitkan oleh Paymentscan (pengeluaran tidak termasuk top-up) · Snapshot {date} · {month} adalah bulan berjalan, ditampilkan sampai tanggal pengambilan.',
-    'pay.rampsCoverage': 'Volume ramp bulanan per penyedia, diterbitkan oleh Paymentscan · Snapshot {date} · {month} adalah bulan berjalan, ditampilkan sampai tanggal pengambilan.',
+    'pay.cardsCoverage': 'Snapshot {date} · Sumber: Paymentscan · {month} sampai saat ini',
+    'pay.rampsCoverage': 'Snapshot {date} · Sumber: Paymentscan · {month} sampai saat ini',
     'pay.trendUnavailable': 'Tren bulanan tidak tersedia — snapshot tidak dapat dimuat.',
     'pay.trendMetricAria': 'Metrik tren',
     'pay.seriesIsolateAria': 'Seri — pilih seri untuk mengisolasinya',
@@ -913,14 +915,15 @@ const COPY = {
     'brand.nft2026Sub': '2026 年 NFT 突破研究',
     'theme.light': '切换到浅色主题', 'theme.dark': '切换到深色主题',
     'language.label': '语言', 'language.choose': '选择语言', 'language.current': '当前语言：{language}',
+    'language.switchPrompt': '将语言切换为{name}？', 'language.switchConfirm': '切换', 'language.cancel': '取消',
     'settings.title': '设置', 'settings.theme': '主题',
     'placeholder.comingSoon': '即将推出', 'placeholder.comingSoonSub': '本板块正在重建中。',
     'halving.days': '天', 'halving.hours': '小时', 'halving.minutes': '分钟', 'halving.seconds': '秒',
     'halving.countdownMeta': '区块 {block} · 预计 {date}',
     'halving.legendIssued': '已发行', 'halving.legendProjection': '预测', 'halving.legendNow': '现在', 'halving.legendCap': '2100万上限',
-    'halving.erasLabel': '减半期',
+    'halving.erasLabel': '减半期', 'halving.periodAria': '减半期',
     'route.market': '市场', 'route.research': '研究', 'route.dashboard': '仪表盘',
-    'route.maps': '地图', 'route.globe': '地球仪', 'globe.open': '打开交互式地球仪', 'route.heatmap': '迷因币热力图', 'heatmap.open': '打开迷因币热力图', 'route.sentiment': '情绪', 'route.projects': '项目', 'route.launchpads': '发射平台',
+    'route.globe': '地球仪', 'globe.open': '打开交互式地球仪', 'route.heatmap': '迷因币热力图', 'heatmap.open': '打开迷因币热力图', 'route.sentiment': '情绪', 'route.projects': '项目', 'route.launchpads': '发射平台',
     'projects.revenue30d': '收入 · 30天',
     'projects.fees30d': '手续费 · 30天', 'projects.combined': '前十合计', 'projects.topProject': '榜首项目',
     'projects.ofCombined': '占前十总收入', 'projects.project': '项目', 'projects.chains': '链',
@@ -1044,8 +1047,8 @@ const COPY = {
     'pay.cardSpend': '卡消费', 'pay.rampVolume': '出入金量',
     'pay.topProgram': '榜首计划', 'pay.topProvider': '榜首提供商',
     'pay.unitProgram': '计划', 'pay.unitProvider': '提供商',
-    'pay.cardsCoverage': '按计划统计的月度卡消费，由Paymentscan发布（消费不含充值）· 快照 {date} · {month}为当月，显示截至目前的数据。',
-    'pay.rampsCoverage': '按提供商统计的月度出入金量，由Paymentscan发布 · 快照 {date} · {month}为当月，显示截至目前的数据。',
+    'pay.cardsCoverage': '快照 {date} · 来源：Paymentscan · {month} 为本月至今',
+    'pay.rampsCoverage': '快照 {date} · 来源：Paymentscan · {month} 为本月至今',
     'pay.trendUnavailable': '月度趋势不可用 — 快照无法加载。',
     'pay.trendMetricAria': '趋势指标',
     'pay.seriesIsolateAria': '系列 — 选择一个系列以单独查看',
@@ -1359,14 +1362,15 @@ const COPY = {
     'brand.nft2026Sub': '2026 年 NFT ブレイクアウト調査',
     'theme.light': 'ライトテーマに切り替え', 'theme.dark': 'ダークテーマに切り替え',
     'language.label': '言語', 'language.choose': '言語を選択', 'language.current': '現在の言語: {language}',
+    'language.switchPrompt': '言語を{name}に切り替えますか？', 'language.switchConfirm': '切り替える', 'language.cancel': 'キャンセル',
     'settings.title': '設定', 'settings.theme': 'テーマ',
     'placeholder.comingSoon': '近日公開', 'placeholder.comingSoonSub': 'このセクションは再構築中です。',
     'halving.days': '日', 'halving.hours': '時間', 'halving.minutes': '分', 'halving.seconds': '秒',
     'halving.countdownMeta': 'ブロック {block} · 推定 {date}',
     'halving.legendIssued': '発行済み', 'halving.legendProjection': '予測', 'halving.legendNow': '現在', 'halving.legendCap': '21M 上限',
-    'halving.erasLabel': '半減期',
+    'halving.erasLabel': '半減期', 'halving.periodAria': '半減期',
     'route.market': 'マーケット', 'route.research': 'リサーチ', 'route.dashboard': 'ダッシュボード',
-    'route.maps': 'マップ', 'route.globe': 'グローブ', 'globe.open': 'インタラクティブ地球儀を開く', 'route.heatmap': 'ミームコインヒートマップ', 'heatmap.open': 'ミームコインヒートマップを開く', 'route.sentiment': 'センチメント', 'route.projects': 'プロジェクト', 'route.launchpads': 'ローンチパッド',
+    'route.globe': 'グローブ', 'globe.open': 'インタラクティブ地球儀を開く', 'route.heatmap': 'ミームコインヒートマップ', 'heatmap.open': 'ミームコインヒートマップを開く', 'route.sentiment': 'センチメント', 'route.projects': 'プロジェクト', 'route.launchpads': 'ローンチパッド',
     'projects.revenue30d': '収益 · 30日',
     'projects.fees30d': '手数料 · 30日', 'projects.combined': 'トップ10合計', 'projects.topProject': 'トッププロジェクト',
     'projects.ofCombined': 'トップ10合計収益比', 'projects.project': 'プロジェクト', 'projects.chains': 'チェーン',
@@ -1490,8 +1494,8 @@ const COPY = {
     'pay.cardSpend': 'カード支出', 'pay.rampVolume': 'ランプ取引量',
     'pay.topProgram': 'トッププログラム', 'pay.topProvider': 'トッププロバイダー',
     'pay.unitProgram': 'プログラム', 'pay.unitProvider': 'プロバイダー',
-    'pay.cardsCoverage': 'プログラム別の月次カード支出。Paymentscanが公開（支出はトップアップを除く）· スナップショット {date} · {month}は当月で、取得時点までの表示です。',
-    'pay.rampsCoverage': 'プロバイダー別の月次ランプ取引量。Paymentscanが公開 · スナップショット {date} · {month}は当月で、取得時点までの表示です。',
+    'pay.cardsCoverage': 'スナップショット {date} · 出典：Paymentscan · {month} は月初来',
+    'pay.rampsCoverage': 'スナップショット {date} · 出典：Paymentscan · {month} は月初来',
     'pay.trendUnavailable': '月次トレンドは利用できません — スナップショットを読み込めませんでした。',
     'pay.trendMetricAria': 'トレンド指標',
     'pay.seriesIsolateAria': 'シリーズ — シリーズを選択して単独表示',
@@ -1870,6 +1874,88 @@ export function applyTranslations(root = document) {
   });
 }
 
+/* Language switching is confirmed, never instant: picking a different
+   language row opens this modal — target flag + native name and the
+   question, all rendered in the CURRENT language — and only the Switch
+   button runs setLocale. Cancel, an overlay click, or Escape closes it
+   with nothing changed. The dialog is a module singleton on <body>,
+   marked data-no-i18n so the reverse-phrase translator never rewrites
+   its strings, and every label is re-read from t() on each open. */
+let langConfirm = null;
+
+function buildLangConfirm() {
+  const overlay = document.createElement('div');
+  overlay.className = 'lang-confirm-overlay';
+  overlay.hidden = true;
+  overlay.dataset.noI18n = '';
+  const panel = document.createElement('div');
+  panel.className = 'lang-confirm';
+  panel.setAttribute('role', 'alertdialog');
+  panel.setAttribute('aria-modal', 'true');
+  const head = document.createElement('div');
+  head.className = 'lang-confirm-head';
+  const flagSlot = document.createElement('span');
+  flagSlot.className = 'lang-confirm-flag';
+  const name = document.createElement('span');
+  name.className = 'lang-confirm-name';
+  head.append(flagSlot, name);
+  const prompt = document.createElement('p');
+  prompt.className = 'lang-confirm-prompt';
+  const actions = document.createElement('div');
+  actions.className = 'lang-confirm-actions';
+  const cancel = document.createElement('button');
+  cancel.type = 'button';
+  cancel.className = 'btn ghost lang-confirm-cancel';
+  const confirm = document.createElement('button');
+  confirm.type = 'button';
+  confirm.className = 'btn lang-confirm-switch';
+  actions.append(cancel, confirm);
+  panel.append(head, prompt, actions);
+  overlay.append(panel);
+  document.body.append(overlay);
+
+  const state = { overlay, flagSlot, name, prompt, cancel, confirm, code: null, returnTo: null };
+  const close = () => {
+    overlay.hidden = true;
+    state.code = null;
+    if (state.returnTo?.isConnected) state.returnTo.focus({ preventScroll: true });
+    state.returnTo = null;
+  };
+  cancel.addEventListener('click', close);
+  confirm.addEventListener('click', () => {
+    const code = state.code;
+    close();
+    if (code) setLocale(code);
+  });
+  overlay.addEventListener('click', (event) => {
+    if (event.target === overlay) close();
+  });
+  overlay.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+    }
+  });
+  state.close = close;
+  return state;
+}
+
+function openLangConfirm(code, option) {
+  if (!langConfirm) langConfirm = buildLangConfirm();
+  const state = langConfirm;
+  state.code = code;
+  state.returnTo = option || null;
+  state.flagSlot.replaceChildren();
+  const flag = localeFlagImage(code);
+  if (flag) state.flagSlot.append(flag);
+  state.name.textContent = LANGUAGE_NAMES[code];
+  state.prompt.textContent = t('language.switchPrompt').replace('{name}', LANGUAGE_NAMES[code]);
+  state.cancel.textContent = t('language.cancel');
+  state.confirm.textContent = t('language.switchConfirm');
+  state.overlay.hidden = false;
+  state.cancel.focus({ preventScroll: true });
+}
+
 /* The language control lives in the sidebar's settings section (built by
    app-shell.js), not in the header. This mounts the four locale rows —
    flag + native name, the active one checked — into the container the
@@ -1899,7 +1985,9 @@ export function mountLanguageSettings(container) {
   container.addEventListener('click', (event) => {
     const option = event.target.closest('[data-language-option]');
     if (!option) return;
-    setLocale(option.dataset.languageOption);
+    const code = option.dataset.languageOption;
+    if (code === locale) return;
+    openLangConfirm(code, option);
   });
   container.addEventListener('keydown', (event) => {
     const options = [...container.querySelectorAll('[data-language-option]')];

@@ -14,6 +14,7 @@
 
 import { fmtUsd, el } from './utils.js';
 import { t, localeTag } from './i18n.js';
+import { selectBox } from './select-box.js';
 import {
   ALL_TIME_AIRDROP_TOP_30, AIRDROP_RESEARCH_CUTOFF, airdropLogoUrl,
 } from './airdrop-leaderboard.js';
@@ -151,7 +152,9 @@ export function renderAirdropChart(holder) {
 
   const select = el('select', { class: 'month-select', 'aria-label': t('label.year') });
   const note = el('span', { class: 'chart-controls-note' }, t('airdrop.peakByYearNote'));
-  const controls = el('div', { class: 'interactive-chart-controls' }, note, select);
+  /* v8 §7.1: the year picker wears the shared dropdown box + Calendar
+     glyph, identical to every other date control on the site. */
+  const controls = el('div', { class: 'interactive-chart-controls' }, note, selectBox(select, 'calendar'));
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
   const legend = el('div', { class: 'pay-legend', 'aria-label': t('airdrop.tokensIsolateAria') });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
@@ -261,7 +264,9 @@ export function renderAirdropChart(holder) {
     const plotWidth = width - pad.left - pad.right;
     const plotHeight = height - pad.top - pad.bottom;
     const max = Math.max(...barValues);
-    const { step, top: yMax } = niceScale(max);
+    /* v8 §5: the y domain keeps ≥18% headroom above the tallest bar —
+       the selected bar's value label rides above it and needs the room. */
+    const { step, top: yMax } = niceScale(max * 1.2);
     const y = (value) => pad.top + (1 - value / yMax) * plotHeight;
     const band = plotWidth / count;
     const barWidth = Math.min(band * 0.62, 72);

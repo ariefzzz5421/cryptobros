@@ -12,6 +12,7 @@
 import { el, fmtUsd } from './utils.js';
 import { t, localeTag } from './i18n.js';
 import { chainChips } from './chain-icons.js';
+import { selectBox } from './select-box.js';
 
 const $ = (id) => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
@@ -108,28 +109,19 @@ function renderChart(holder, series) {
   }
   const state = { range: '1y', hover: null, selectedTs: revenue.at(-1)[0] };
 
-  const rangeGroup = el('div', { class: 'chart-toggle-group range-toggle', role: 'tablist', 'aria-label': t('projects.chartRangeAria') });
-  const rangeButtons = RANGES.map(([key, label]) => {
-    const button = el('button', {
-      class: `chart-toggle${key === state.range ? ' is-active' : ''}`,
-      type: 'button', role: 'tab', 'aria-selected': String(key === state.range), 'data-range': key,
-    }, rangeLabel(key, label));
-    button.addEventListener('click', () => {
-      if (state.range === key) return;
-      state.range = key;
-      state.hover = null;
-      rangeButtons.forEach((b) => {
-        const on = b.dataset.range === key;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
-      draw();
-    });
-    return button;
+  /* v8 §7.1: the range is a compact dropdown box with a Clock glyph,
+     not a pill row — same ranges, same default, same slicing. */
+  const rangeSelect = el('select', { class: 'month-select', 'aria-label': t('projects.chartRangeAria') });
+  rangeSelect.append(...RANGES.map(([key, label]) => el('option', { value: key }, rangeLabel(key, label))));
+  rangeSelect.value = state.range;
+  rangeSelect.addEventListener('change', () => {
+    if (state.range === rangeSelect.value) return;
+    state.range = rangeSelect.value;
+    state.hover = null;
+    draw();
   });
-  rangeGroup.append(...rangeButtons);
 
-  const controls = el('div', { class: 'interactive-chart-controls' }, rangeGroup);
+  const controls = el('div', { class: 'interactive-chart-controls' }, selectBox(rangeSelect, 'clock'));
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
   const coverage = el('p', { class: 'chart-coverage' });
@@ -143,10 +135,10 @@ function renderChart(holder, series) {
   };
 
   function draw() {
-    rangeGroup.setAttribute('aria-label', t('projects.chartRangeAria'));
-    rangeButtons.forEach((button) => {
-      if (button.dataset.range === 'all') button.textContent = t('common.all');
-    });
+    rangeSelect.setAttribute('aria-label', t('projects.chartRangeAria'));
+    const allOption = rangeSelect.querySelector('option[value="all"]');
+    if (allOption) allOption.textContent = t('common.all');
+    rangeSelect.value = state.range;
     const rows = rowsForRange();
     const count = rows.length;
     const found = rows.findIndex(([ts]) => ts === state.selectedTs);
@@ -172,7 +164,8 @@ function renderChart(holder, series) {
     const plotWidth = width - pad.left - pad.right;
     const plotHeight = height - pad.top - pad.bottom;
     const max = Math.max(...rows.map(([, v]) => v));
-    const { step, top: yMax } = niceScale(max);
+    /* v8 §5: the y domain keeps ≥18% headroom above the highest point. */
+    const { step, top: yMax } = niceScale(max * 1.2);
     const firstTs = rows[0][0];
     const lastTs = rows.at(-1)[0];
     const span = Math.max(lastTs - firstTs, DAY);
@@ -275,7 +268,10 @@ function renderChart(holder, series) {
       x: pad.left, y: pad.top, width: plotWidth, height: plotHeight,
       fill: 'transparent', class: 'history-overlay',
     });
-    overlay.addEventListener('pointermove', (event) => {
+    /* The day index comes from the event's own coordinates — never
+       from hover state — so a plain tap (which may fire no
+       pointermove at all on touch) still selects its day. */
+    const indexFromEvent = (event) => {
       const box = root.getBoundingClientRect();
       const pointerTs = firstTs + (((event.clientX - box.left) / box.width) * width - pad.left) / plotWidth * span;
       let nearest = 0;
@@ -284,6 +280,10 @@ function renderChart(holder, series) {
         const dist = Math.abs(ts - pointerTs);
         if (dist < best) { best = dist; nearest = i; }
       });
+      return nearest;
+    };
+    overlay.addEventListener('pointermove', (event) => {
+      const nearest = indexFromEvent(event);
       state.hover = nearest;
       placeFocus(nearest, true);
       showTip(nearest, event.clientX, event.clientY);
@@ -293,11 +293,9 @@ function renderChart(holder, series) {
       tip.hidden = true;
       placeFocus(selectedIndex, false);
     });
-    overlay.addEventListener('click', () => {
-      if (state.hover != null) {
-        state.selectedTs = rows[state.hover][0];
-        draw();
-      }
+    overlay.addEventListener('click', (event) => {
+      state.selectedTs = rows[indexFromEvent(event)][0];
+      draw();
     });
     root.append(overlay);
     root.addEventListener('keydown', (event) => {

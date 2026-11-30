@@ -778,6 +778,16 @@ h1, h2, h3 {
   gap: 8px 20px;
   margin-bottom: 12px;
 }
+/* Legend left, period dropdown box right — one head row for the chart. */
+.halving-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.halving-chart-head .halving-legend { margin-bottom: 0; }
 .halving-legend-item {
   display: inline-flex;
   align-items: center;
@@ -1355,6 +1365,11 @@ h1, h2, h3 {
 .tile:hover, .tile:focus-visible {
   filter: brightness(1.16); outline: none;
   box-shadow: 0 0 0 2px var(--plane), 0 0 0 3px var(--ink); z-index: 3;
+}
+/* A market-cap tile pinned by click/tap keeps its outline after the
+   pointer leaves, so the readout below stays tied to a visible tile. */
+.tile.is-selected {
+  box-shadow: 0 0 0 2px var(--plane), 0 0 0 4px var(--ink); z-index: 3;
 }
 .tile-sym { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
 .tile-sym.sm { font-size: 11px; }
@@ -2567,7 +2582,6 @@ h1, h2, h3 {
   .breakout-sources { grid-column: 1; }
   .split { grid-template-columns: minmax(0, 1fr); }
   .interactive-chart-controls { align-items: flex-start; flex-direction: column; }
-  .range-toggle { max-width: 100%; overflow-x: auto; }
   .chart-toggle { white-space: nowrap; }
   .source-links { grid-template-columns: 1fr; }
 }
@@ -5524,6 +5538,82 @@ a.rank-card-title::after {
   cursor: pointer;
 }
 .month-select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+
+/* --- v8 §7.1: one compact dropdown box for every time/date control ---
+   A hairline box on the panel surface carrying a Calendar/Clock glyph
+   and a borderless native select, so the payments month picker, the
+   airdrop year picker, the heatmap period, the price-chart ranges and
+   the halving period all read as the same control at any width. */
+.select-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 4px 0 9px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--plane);
+}
+.select-box > svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.select-box > select {
+  min-height: 30px;
+  max-width: 100%;
+  padding: var(--space-1) var(--space-1) var(--space-1) 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.select-box > select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.select-box:focus-within { border-color: var(--color-focus); }
+
+/* --- language switch confirmation (sidebar settings) ---
+   The modal layer of the site's z scale: above the navigation drawer
+   the settings live in, below nothing else. */
+.lang-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: oklch(13% 0.008 255 / 0.45);
+}
+.lang-confirm-overlay[hidden] { display: none; }
+.lang-confirm {
+  width: min(340px, 100%);
+  padding: var(--space-5);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.35);
+}
+.lang-confirm-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.lang-confirm-head img { border-radius: 3px; flex: none; }
+.lang-confirm-name { font-weight: 700; font-size: 15px; }
+.lang-confirm-prompt { margin: 0 0 var(--space-4); color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }
+.lang-confirm-actions { display: flex; justify-content: flex-end; gap: var(--space-2); }
+.lang-confirm-actions .btn { min-height: 36px; }
 .chart-shadcn .pay-bar-outline {
   fill: none;
   stroke: var(--ink);

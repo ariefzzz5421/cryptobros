@@ -9,6 +9,7 @@
 
 import { PALETTE } from './utils.js';
 import { t } from './i18n.js';
+import { selectBox } from './select-box.js';
 
 const ESTIMATE = {
   asOfMs: Date.parse('2026-11-29T00:00:00.000Z'),
@@ -230,6 +231,18 @@ function initSupplyChart() {
     legendItem('is-cap', t('halving.legendCap')),
   );
 
+  /* v8 §7.1 / Pattern A: the period can also be locked from a compact
+     dropdown box with a Calendar glyph — all 33 halvings (#n · year ·
+     reward), synced both ways with chart clicks and the era timeline:
+     choosing here moves the chart + timeline + readout, and selecting
+     anywhere else updates this box in render(). */
+  const periodSelect = el('select', { class: 'month-select', 'aria-label': t('halving.periodAria') });
+  for (const halving of HALVINGS) {
+    periodSelect.append(el('option', { value: String(halving.n - 1) },
+      `#${halving.n} · ${halving.yearLabel} · ${fmtReward(halving.rewardAfter)} BTC`));
+  }
+  periodSelect.addEventListener('change', () => select(Number(periodSelect.value)));
+
   const readout = el('div', { class: 'halving-readout', 'aria-live': 'polite' });
   const svg = svgEl('svg', {
     class: 'history-chart halving-chart',
@@ -270,14 +283,15 @@ function initSupplyChart() {
   eras.append(erasTail);
 
   host.append(
-    legend,
+    el('div', { class: 'halving-chart-head' }, legend, selectBox(periodSelect, 'calendar')),
     el('div', { class: 'history-chart-wrap chart-shadcn' }, svg, tooltip),
     eras,
     readout,
   );
 
   const xFor = (ms, view) => view.left + ((ms - WINDOW_START_MS) / (WINDOW_END_MS - WINDOW_START_MS)) * view.plotW;
-  const yFor = (btc, view) => view.top + view.plotH - (btc / (CAP_BTC * 1.05)) * view.plotH;
+  /* v8 §5: the domain keeps ≥18% headroom above the 21M cap line. */
+  const yFor = (btc, view) => view.top + view.plotH - (btc / (CAP_BTC * 1.2)) * view.plotH;
   const supplyPath = (view, fromBlock, toBlock) => {
     let d = '';
     for (let block = fromBlock; block <= toBlock; block += 10_500) {
@@ -461,6 +475,7 @@ function initSupplyChart() {
     svg.append(svgEl('rect', {
       class: 'history-overlay', x: view.left, y: view.top, width: view.plotW, height: view.plotH, fill: 'transparent',
     }));
+    periodSelect.value = String(state.selected);
     renderReadout();
     syncEras();
   }

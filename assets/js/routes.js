@@ -17,13 +17,6 @@ export const ROUTE_COLUMNS = [
         icon: 'M4 19V11M9 19V5M14 19V14M19 19V8',
       },
       {
-        href: '/maps/',
-        label: 'Maps',
-        labelId: 'Peta',
-        /* globe with a meridian */
-        icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
-      },
-      {
         href: '/globe/',
         label: 'Globe',
         labelId: 'Globe',

@@ -89,7 +89,7 @@ export function renderMarketCapTop10(container, snapshot, { limit = 10 } = {}) {
 }
 
 export function renderMarketCapTreemap(container, coins, {
-  tooltip, totalMcapUsd, limit = 16,
+  tooltip, readout, totalMcapUsd, limit = 16,
 } = {}) {
   container.innerHTML = '';
   const w = Math.max(320, container.clientWidth || 800);
@@ -109,6 +109,20 @@ export function renderMarketCapTreemap(container, coins, {
 
   const tiles = squarify(items, 0, 0, w, h);
 
+  /* v8 §7.2: click/tap pins a tile's stats into the section readout —
+     hover alone leaves touch users with nothing. Clicking the pinned
+     tile again (or Enter/Space on it) restores the total line. */
+  let selectedSym = null;
+  const paintReadout = () => {
+    if (!readout) return;
+    const coin = selectedSym ? items.find((item) => item.coin.sym === selectedSym)?.coin : null;
+    if (!coin) {
+      readout.textContent = `${isId() ? 'Total kapitalisasi pasar' : 'Total market cap'} ${fmtUsd(totalMcapUsd)}`;
+      return;
+    }
+    readout.textContent = `${coin.name} · ${fmtUsd(coin.mcap)} · ${fmtDom(dominanceOf(coin, totalMcapUsd))} ${isId() ? 'dominasi' : 'dominance'} · ${fmtPct(coin.ch24h)} 24h`;
+  };
+
   for (const t of tiles) {
     const c = t.coin;
     const image = /^https?:\/\//i.test(c.image || '') ? c.image : '';
@@ -124,6 +138,7 @@ export function renderMarketCapTreemap(container, coins, {
         width: `${Math.max(0, t.w - 2)}px`, height: `${Math.max(0, t.h - 2)}px`,
         background: bg, color: fg,
       },
+      'data-sym': c.sym,
       tabindex: '0',
       role: 'listitem',
       'aria-label': isId()
@@ -195,7 +210,20 @@ export function renderMarketCapTreemap(container, coins, {
     node.addEventListener('focus', show);
     node.addEventListener('mouseleave', () => { if (tooltip) tooltip.hidden = true; });
     node.addEventListener('blur', () => { if (tooltip) tooltip.hidden = true; });
+    node.addEventListener('click', () => {
+      selectedSym = selectedSym === c.sym ? null : c.sym;
+      container.querySelectorAll('.tile').forEach((entry) => {
+        entry.classList.toggle('is-selected', entry.dataset.sym === selectedSym);
+      });
+      paintReadout();
+    });
+    node.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      node.click();
+    });
 
     container.append(node);
   }
+  paintReadout();
 }

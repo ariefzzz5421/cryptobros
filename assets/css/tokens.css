@@ -71,6 +71,7 @@
   --z-sticky: 200;
   --z-backdrop: 220;
   --z-navigation: 240;
+  --z-modal: 300;
 }
 
 :root[data-theme="light"] {

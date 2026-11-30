@@ -348,6 +348,7 @@ function renderCapSection() {
   renderDivLegend($('capLegend'), '24h');
   renderMarketCapTreemap(holder, MARKETCAP_SNAPSHOT.coins, {
     tooltip: $('capTip'),
+    readout: $('capReadout'),
     totalMcapUsd: MARKETCAP_SNAPSHOT.totalMcapUsd,
     limit: 16,
   });

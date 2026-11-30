@@ -24,6 +24,7 @@
 
 import { fmtUsd, el } from './utils.js';
 import { t, localeTag } from './i18n.js';
+import { selectBox } from './select-box.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -133,7 +134,9 @@ export function renderPaymentsChart(holder, snapshot) {
 
   const toggles = el('div', { class: 'chart-toggle-group', role: 'tablist', 'aria-label': t('pay.trendMetricAria') });
   const select = el('select', { class: 'month-select', 'aria-label': t('chart.monthAria') });
-  const controls = el('div', { class: 'interactive-chart-controls' }, toggles, select);
+  /* v8 §7.1: the month picker wears the shared dropdown box + Calendar
+     glyph, identical to every other date control on the site. */
+  const controls = el('div', { class: 'interactive-chart-controls' }, toggles, selectBox(select, 'calendar'));
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
   const legend = el('div', { class: 'pay-legend', 'aria-label': t('pay.seriesIsolateAria') });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
@@ -282,7 +285,8 @@ export function renderPaymentsChart(holder, snapshot) {
     const plotWidth = width - pad.left - pad.right;
     const plotHeight = height - pad.top - pad.bottom;
     const max = Math.max(...barValues);
-    const { step, top: yMax } = niceScale(max);
+    /* v8 §5: the y domain keeps ≥18% headroom above the tallest bar. */
+    const { step, top: yMax } = niceScale(max * 1.2);
     const y = (value) => pad.top + (1 - value / yMax) * plotHeight;
     const band = plotWidth / count;
     const barWidth = Math.min(band * 0.66, 30);
@@ -464,10 +468,16 @@ export function renderPaymentsChart(holder, snapshot) {
       x: pad.left, y: pad.top, width: plotWidth, height: plotHeight,
       fill: 'transparent', class: 'history-overlay',
     });
-    overlay.addEventListener('pointermove', (event) => {
+    /* The month index comes from the event's own coordinates — never
+       from hover state — so a plain tap (which may fire no pointermove
+       at all on touch) still selects its month. */
+    const indexFromPointer = (event) => {
       const box = root.getBoundingClientRect();
       const pointerX = ((event.clientX - box.left) / box.width) * width;
-      const index = Math.min(count - 1, Math.max(0, Math.floor((pointerX - pad.left) / band)));
+      return Math.min(count - 1, Math.max(0, Math.floor((pointerX - pad.left) / band)));
+    };
+    overlay.addEventListener('pointermove', (event) => {
+      const index = indexFromPointer(event);
       state.hover = index;
       placeFocus();
       showTip(index, event.clientX, event.clientY);
@@ -477,8 +487,9 @@ export function renderPaymentsChart(holder, snapshot) {
       tip.hidden = true;
       placeFocus();
     });
-    overlay.addEventListener('click', () => {
-      if (state.hover != null) { state.selected = data.months[state.hover]; draw(); }
+    overlay.addEventListener('click', (event) => {
+      state.selected = data.months[indexFromPointer(event)];
+      draw();
     });
     root.addEventListener('keydown', (event) => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;

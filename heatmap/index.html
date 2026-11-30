@@ -39,11 +39,14 @@
         <p class="panel-sub">Area = 24h volume. Color = price change.</p>
       </div>
       <div class="panel-tools">
-        <div class="seg" role="group" aria-label="Change period">
-          <button class="seg-btn" data-change="1h" type="button">1h</button>
-          <button class="seg-btn is-on" data-change="24h" type="button">24h</button>
-          <button class="seg-btn" data-change="7d" type="button">7d</button>
-        </div>
+        <label class="select-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <select id="changeSelect" aria-label="Change period">
+            <option value="1h">1h</option>
+            <option value="24h" selected>24h</option>
+            <option value="7d">7d</option>
+          </select>
+        </label>
         <div class="seg" role="group" aria-label="View">
           <button class="seg-btn is-on" data-view="map" type="button">Tiles</button>
           <button class="seg-btn" data-view="table" type="button">Table</button>

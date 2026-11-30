@@ -112,13 +112,17 @@ function observeWidth(node, fn) {
 }
 
 function wireControls() {
-  document.querySelectorAll('[data-change]').forEach((b) => {
-    b.addEventListener('click', () => {
-      state.changeField = b.dataset.change;
-      document.querySelectorAll('[data-change]').forEach((x) => x.classList.toggle('is-on', x === b));
+  /* v8 §7.1: the change period is a compact dropdown box, not a pill
+     row — the select carries the same three windows the seg buttons
+     did, and changing it re-renders with the new field. */
+  const changeSelect = $('changeSelect');
+  if (changeSelect) {
+    changeSelect.value = state.changeField;
+    changeSelect.addEventListener('change', () => {
+      state.changeField = changeSelect.value;
       renderHeatmap();
     });
-  });
+  }
 
   document.querySelectorAll('[data-view]').forEach((b) => {
     b.addEventListener('click', () => {

@@ -114,7 +114,7 @@
   .research-enter-cta::after { content: ''; position: absolute; inset: -5px; }
 }
 
-/* Dashboard globe: use the same 3D visual language as /maps/. */
+/* Dashboard globe: use the same 3D visual language as /globe/. */
 .dashboard-globe-panel .map-layout { align-items: stretch; }
 .dashboard-globe-panel .globe-holder { min-width: 0; }
 .dashboard-globe-panel .map-side { max-height: 820px; overflow: auto; }

@@ -87,7 +87,7 @@ function buildColumns(nav, current) {
       copy.className = 'nav-copy';
       const label = document.createElement('strong');
       const routeKey = ({
-        '/': 'route.dashboard', '/maps/': 'route.maps', '/globe/': 'route.globe', '/sentiment/': 'route.sentiment',
+        '/': 'route.dashboard', '/globe/': 'route.globe', '/sentiment/': 'route.sentiment',
         '/heatmap/': 'route.heatmap',
         '/projects/': 'route.projects',
         '/launchpads/': 'route.launchpads', '/cases/': 'route.cases', '/airdrops/': 'route.airdrops',
