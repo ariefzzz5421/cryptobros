@@ -2,9 +2,11 @@
 
    The distinctions these guard: an October 2026 figure is a published
    Paymentscan number or it is null — never estimated; a September 2026
-   trend point is derived from the published month-on-month change and is
-   flagged as such; card spend, ramp volume, commerce and agentic counts
-   are four different measurements and are never substituted. */
+   card trend point is derived from the published month-on-month change
+   and is flagged as such, while the ramp trend points are published
+   figures in the series Paymentscan restated on 30 November 2026; card
+   spend, ramp volume, commerce and agentic counts are four different
+   measurements and are never substituted. */
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,9 +24,9 @@ test('the totals carry the published October 2026 figures for all four categorie
   assert.equal(totals.cards.octUsd, 1_380_000_000);
   assert.equal(totals.cards.momPct, 11.3);
   assert.equal(totals.cards.allTimeUsd, 13_900_000_000);
-  assert.equal(totals.ramps.octUsd, 2_186_000_000);
-  assert.equal(totals.ramps.momPct, -5.7);
-  assert.equal(totals.ramps.allTimeUsd, 23_600_000_000);
+  assert.equal(totals.ramps.octUsd, 3_170_118_187);
+  assert.equal(totals.ramps.momPct, 9.4);
+  assert.equal(totals.ramps.allTimeUsd, 28_730_000_000);
   assert.equal(totals.commerce.octUsd, 5_670_000);
   assert.equal(totals.commerce.allTimeUsd, 350_000_000);
   assert.equal(totals.agentic.octCount, 4_806_674);
@@ -70,7 +72,8 @@ test('the listed October card spend stays below the published total', () => {
 test('ramp providers publish an October split only for the top three, with shares', () => {
   const withOct = rampProviders.filter((provider) => provider.octUsd != null);
   assert.deepEqual(withOct.map((provider) => provider.name), ['Bridge', 'Tazapay', 'Monerium']);
-  assert.deepEqual(withOct.map((provider) => provider.sharePct), [60, 30, 5]);
+  assert.deepEqual(withOct.map((provider) => provider.octUsd), [2_295_979_467, 648_389_990, 105_892_463]);
+  assert.deepEqual(withOct.map((provider) => provider.sharePct), [72, 20, 3]);
   for (const provider of rampProviders) {
     if (provider.octUsd == null) {
       assert.equal(provider.sharePct, null, `${provider.id}: a share without an October figure`);
@@ -109,9 +112,12 @@ test('the trend series ends at the published October totals and flags derived po
   const rampsOct = monthly.ramps.at(-1);
   assert.deepEqual([rampsOct.month, rampsOct.usd, rampsOct.derived], ['2026-10', totals.ramps.octUsd, false]);
   const rampsSep = monthly.ramps.at(-2);
-  assert.equal(rampsSep.derived, true, 'September ramp volume must be flagged derived');
-  assert.ok(Math.abs(rampsSep.usd * (1 + totals.ramps.momPct / 100) - totals.ramps.octUsd) < 10,
-    'September ramp point does not derive from the published −5.7%');
+  /* September 2026 ramp volume is a published figure in the series
+     Paymentscan restated on 30 November 2026 — not derived. The stored
+     MoM must match that series' September → October change (+9.4%). */
+  assert.deepEqual([rampsSep.month, rampsSep.usd, rampsSep.derived], ['2026-09', 2_898_348_574, false]);
+  assert.ok(Math.abs(((totals.ramps.octUsd / rampsSep.usd) - 1) * 100 - totals.ramps.momPct) < 0.05,
+    'the stored ramp MoM does not match the restated September → October series');
   const rampsYearAgo = monthly.ramps[0];
   assert.deepEqual([rampsYearAgo.month, rampsYearAgo.usd, rampsYearAgo.derived], ['2025-10', 983_000_000, false]);
 });

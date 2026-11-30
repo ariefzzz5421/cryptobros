@@ -13,9 +13,8 @@
 
    Ramp note: Paymentscan restated the ramp series on 2026-11-30 —
    October 2026 is $3.17B in this series, superseding the $2.186B figure
-   published on 2026-11-29 and still carried by the October totals and
-   ranking elsewhere on the page. The coverage line under the chart says
-   so while the ramp view is active. */
+   published on 2026-11-29. The whole page (October totals, provider
+   ranking and this chart) now follows the restated series. */
 
 import { fmtUsd, el } from './utils.js';
 
@@ -88,7 +87,7 @@ const SERIES = {
   ramps: {
     label: 'Ramp volume',
     topLabel: 'Top provider',
-    coverage: (asOf) => `Monthly ramp volume by provider, published by Paymentscan · Snapshot ${asOf} · Paymentscan restated this series on 30 Nov 2026 — October 2026 is $3.17B here; the October ranking above predates the restatement.`,
+    coverage: (asOf) => `Monthly ramp volume by provider, published by Paymentscan · Snapshot ${asOf} · November 2026 is the current month, shown to date.`,
   },
 };
 
