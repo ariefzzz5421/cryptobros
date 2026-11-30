@@ -4322,9 +4322,6 @@ img, svg, video, canvas, table { max-width: 100%; }
 
 /* --- 2. Launchpad card --------------------------------------------------- */
 
-/* Long chain/category copy is launchpad identity — it wraps, it is never
-   truncated. */
-.launchpad-card-title .eyebrow { white-space: normal; overflow-wrap: anywhere; }
 .launchpad-card-title { min-width: 0; }
 
 /* Metric values wrap onto a second line instead of being ellipsised away. */
@@ -5458,6 +5455,75 @@ a.rank-card-title::after {
 #cardRanking .rank-card-metrics dd small,
 #rampRanking .rank-card-metrics dd small { line-height: 1.5; padding-bottom: 2px; }
 .rank-card-founded { color: var(--muted); font-size: 11px; line-height: 1.4; }
+
+/* --- launchpads round 11: volume table, header chain mark, icon-led
+   token evidence rows, full-bleed card dividers -------------------------
+   The chain mark rides beside the launchpad name (the old chain/category
+   eyebrow is gone); token evidence is a row of small symbols — chain
+   mark, contract, creator, shield, chart logo — with copy buttons on the
+   addresses. Dividers mirror the payments treatment: the card list is
+   pulled to the panel edges and padded back, scoped to launchpad cards. */
+.launchpad-card-title h2 { display: flex; align-items: center; gap: 10px; }
+.launchpad-card-title h2 .chain-ico { width: 22px; height: 22px; border-radius: 6px; }
+.launchpad-card-title h2 .chain-ico-fallback { width: 22px; height: 22px; font-size: 10px; }
+
+.launchpad-volume-table { min-width: 680px; }
+.launchpad-volume-source { margin-top: 14px; }
+.launchpad-volume-source-items { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chain-cell { display: inline-flex; align-items: center; gap: 7px; }
+
+.detail-ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; color: var(--muted); }
+.detail-ico .chain-ico { width: 16px; height: 16px; border-radius: 4px; }
+.detail-ico .chain-ico-fallback { width: 16px; height: 16px; font-size: 8px; }
+.detail-glyph { display: inline-flex; }
+.detail-glyph svg { display: block; width: 16px; height: 16px; }
+.launchpad-analytics-card .rank-card-details { align-items: start; }
+.launchpad-analytics-card .rank-card-details dt { display: flex; padding-top: 3px; }
+.launchpad-analytics-card .rank-card-details a { min-height: 30px; }
+.source-icon-link.is-small { width: 32px; height: 32px; }
+
+.addr-copy { display: inline-flex; align-items: flex-start; gap: 8px; max-width: 100%; }
+.addr-code {
+  padding-top: 5px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.contract-with-copy { display: inline-flex; align-items: center; gap: 6px; }
+.copy-wrap { position: relative; flex: none; display: inline-flex; }
+.copy-btn {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; padding: 0;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--plane); color: var(--muted); cursor: pointer;
+}
+.copy-btn:hover { color: var(--ink); border-color: var(--ink-2); }
+.copy-btn:focus-visible { outline: 2px solid var(--seq-mid); outline-offset: 1px; }
+.copy-btn .detail-glyph svg { width: 14px; height: 14px; }
+.copy-btn .detail-glyph:last-of-type { display: none; }
+.copy-btn.is-copied { color: var(--good); border-color: var(--good); }
+.copy-btn.is-copied .detail-glyph:first-of-type { display: none; }
+.copy-btn.is-copied .detail-glyph:last-of-type { display: inline-flex; }
+.copy-note {
+  position: absolute; bottom: calc(100% + 4px); right: 0;
+  font-size: 10px; font-weight: 600; white-space: nowrap;
+  color: var(--good); opacity: 0; pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.copy-note.is-shown { opacity: 1; }
+
+.launchpad-analytics-card .rank-cards { margin-inline: -20px; }
+.launchpad-analytics-card .rank-card {
+  padding-inline: 20px;
+  border-bottom: 2px solid var(--border);
+}
+.launchpad-analytics-card .rank-card:last-child { border-bottom: 0; }
+@media (max-width: 720px) {
+  .launchpad-analytics-card .rank-cards { margin-inline: -15px; }
+  .launchpad-analytics-card .rank-card { padding-inline: 15px; }
+}
 
 /* --- halving chart: projected + now markers, era guides --- */
 .history-marker.is-next { fill: var(--plane); stroke: var(--warn); }
