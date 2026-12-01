@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script>try{var cbPt=+sessionStorage.getItem('cb-pt');sessionStorage.removeItem('cb-pt');if(cbPt&&Date.now()-cbPt<10000&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Memecoins Above $100M — Research Cases</title>
-<meta name="description" content="Current memecoins above $100 million market cap, a live percentage leaderboard, and sourced long-form case studies.">
+<title>Study Case Memecoin above $100M+ MCAP</title>
+<meta name="description" content="Every memecoin verified to have ever crossed $100M market cap: crossing dates, peak and current market caps, status, and sourced long-form case studies.">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
 </head>
 <body>
-<a class="skip" href="#universe">Skip to leaderboard</a>
+<a class="skip" href="#universe">Skip to study cases</a>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44"><div><h1>Crypto Bros</h1><p class="brand-sub">Memecoin market-cap research</p></div></a>
@@ -24,19 +24,19 @@
 </header>
 <main class="wrap">
   <section class="route-hero cases-hero">
-    <div><h2>Memecoins above $100M</h2><p>Current market data with contract-first detail pages, sourced lore, key market facts, and exact-pair DexScreener charts.</p></div>
+    <div><h2>Study Case Memecoin above $100M+ MCAP</h2></div>
     <div class="hero-kpis">
-      <article><span>Coins detected</span><strong id="kpiCount">—</strong><small>current market cap ≥ $100M</small></article>
-      <article><span>Total market cap</span><strong id="kpiTotal">—</strong><small id="kpiUpdated">Waiting for data</small></article>
+      <article><span id="kpiCasesLabel">Study cases</span><strong id="kpiCount">—</strong><small id="kpiCasesSub">Ever crossed $100M</small></article>
+      <article><span id="kpiPeakLabel">Combined peak market cap</span><strong id="kpiTotal">—</strong><small id="kpiUpdated">Waiting for data</small></article>
     </div>
   </section>
-  <p class="verified-line"><span class="dot"></span>For tokens that crossed $100M during 2026, use the separate evidence-led <a href="/2026-memecoins/">Breakouts route</a>. NFT collections that broke a <a href="/nft/">0.5 ETH floor</a> have their own route.</p>
   <section class="panel" id="universe">
     <div class="panel-head">
-      <div><h2>$100M+ leaderboard</h2><p class="panel-sub">Sort by current market cap or 24h percentage change. Wrapped duplicates remain visible and are labelled.</p></div>
-      <div class="seg" role="group" aria-label="Sort leaderboard"><button class="seg-btn is-on" data-sort="mcap" type="button">Market cap</button><button class="seg-btn" data-sort="change" type="button">% · 24h</button></div>
+      <div><h2 id="studyBoardTitle">Study cases</h2></div>
     </div>
-    <div class="rank-board-host" id="over100Table"><div class="panel-loading"><span class="spinner"></span> Loading markets…</div></div>
+    <div class="study-filters" id="studyFilters"></div>
+    <p class="study-count num" id="studyCount"></p>
+    <div id="studyBoard"><div class="panel-loading"><span class="spinner"></span> Loading study cases…</div></div>
   </section>
   <section class="panel">
     <div class="panel-head"><div><h2>Sourced case studies</h2><p class="panel-sub">Launch context, public catalysts, creator or issuer attribution, contracts, X accounts, and CoinGecko sources.</p></div></div>

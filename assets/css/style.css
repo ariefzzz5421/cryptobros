@@ -1904,6 +1904,82 @@ h1, h2, h3 {
 }
 .coin-cell small { color: var(--muted); }
 .market-leader-table td { height: 52px; }
+
+/* Study-case board (/cases/): baked ever-crossed-$100M table + filters. */
+.study-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+.study-search {
+  flex: 1 1 180px;
+  min-width: 160px;
+  min-height: 32px;
+  padding: 0 10px;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--plane);
+  font: inherit;
+  font-size: 13px;
+}
+.study-count { margin: 0 0 var(--space-2); color: var(--muted); font-size: 13px; }
+.study-table { min-width: 780px; }
+.study-table .study-date { white-space: nowrap; }
+.th-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+}
+.th-sort::after { font-size: 10px; color: var(--muted); }
+.th-sort[data-dir='desc']::after { content: '↓'; }
+.th-sort[data-dir='asc']::after { content: '↑'; }
+.coin-mark { position: relative; flex: none; width: 28px; height: 28px; }
+.coin-mono {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--ink-2);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+.coin-mark-img {
+  position: absolute;
+  inset: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-raised);
+}
+.study-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.study-status[data-status='still'] { color: var(--up); border-color: color-mix(in srgb, var(--up) 45%, transparent); }
+.study-status[data-status='dead'] { color: var(--down); border-color: color-mix(in srgb, var(--down) 40%, transparent); }
+.study-empty { padding: 28px 12px; color: var(--muted); text-align: center; }
 .research-card { min-height: 0; }
 .research-summary {
   margin: var(--space-3) 0;

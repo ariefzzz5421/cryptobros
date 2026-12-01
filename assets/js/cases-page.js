@@ -1,107 +1,261 @@
 import { CASES } from './cases-config.js';
-import { fmtUsd, fmtPrice, fmtPct, el } from './utils.js';
-import { startAutoRefresh } from './autorefresh.js';
-import { findToken, tokenDetailHref } from './token-registry.js';
-import { rankBoard, rankCard } from './ranking-board.js';
+import { fmtUsd, el } from './utils.js';
+import { findToken } from './token-registry.js';
+import { tableScroll } from './ranking-board.js';
+import { chainBadge, canonicalChain } from './chain-brands.js';
+import { selectBox } from './select-box.js';
+import { t, localeTag } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { overview: null, sort: 'mcap' };
+const state = {
+  data: null,
+  filters: { chain: 'all', era: 'all', status: 'all', q: '' },
+  sort: { key: 'peak', dir: -1 },
+};
 
-/* Pages no longer render a status bar (the readiness line lives in the
-   backend now); the machinery stays, it just no-ops without one. */
-function setStatus(text, kind = 'busy') {
-  const textEl = $('statusText');
-  const dotEl = $('statusDot');
-  if (!textEl || !dotEl) return;
-  textEl.textContent = text;
-  dotEl.className = `dot ${kind}`;
-}
+const fmtDate = (value) => new Intl.DateTimeFormat(localeTag(), {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value));
 
-async function market(resource) {
-  const response = await fetch(`/api/market/?resource=${resource}&t=${Math.floor(Date.now() / 10_000)}`);
+/* The study record dates the crossing itself when the research found one;
+   every other row is dated by its peak, which is the day it certainly
+   stood above $100M. */
+const crossedOf = (row) => row.crossedAt || row.peakDate;
+const eraOf = (row) => {
+  const year = Number(crossedOf(row).slice(0, 4));
+  return year <= 2021 ? 'pre2022' : String(year);
+};
+const STATUS_KEYS = { 'still ≥$100M': 'still', 'below now': 'below', dead: 'dead' };
+const statusOf = (row) => STATUS_KEYS[row.currentStatus] || 'below';
+const STATUS_LABELS = { still: 'cases.statusStill', below: 'cases.statusBelow', dead: 'cases.statusDead' };
+
+async function fetchStudy() {
+  const response = await fetch('/assets/data/memecoin-study.json', {
+    headers: { accept: 'application/json' },
+  });
   if (!response.ok) throw new Error(`Backend HTTP ${response.status}`);
-  const payload = await response.json();
-  if (!payload?.ok) throw new Error(payload?.error || 'Data is unavailable');
-  return payload;
+  return response.json();
 }
 
-function renderUniverse() {
-  const coins = [...(state.overview?.over100m || [])];
-  coins.sort(state.sort === 'change'
-    ? (a, b) => (b.ch24h ?? -Infinity) - (a.ch24h ?? -Infinity)
-    : (a, b) => (b.mcap || 0) - (a.mcap || 0));
+function renderKpis() {
+  if (!state.data) return;
+  $('kpiCasesLabel').textContent = t('cases.studyCases');
+  $('kpiCasesSub').textContent = t('cases.kpiCasesSub');
+  $('kpiPeakLabel').textContent = t('cases.kpiPeak');
+  $('studyBoardTitle').textContent = t('cases.studyCases');
+  $('kpiCount').textContent = String(state.data.cases.length);
+  $('kpiTotal').textContent = fmtUsd(
+    state.data.cases.reduce((sum, row) => sum + (row.peakMarketCapUsd || 0), 0),
+  );
+  $('kpiUpdated').textContent = fmtDate(state.data.asOf);
+}
 
-  $('kpiCount').textContent = String(coins.length);
-  $('kpiTotal').textContent = fmtUsd(coins.reduce((sum, coin) => sum + (coin.mcap || 0), 0));
-  $('kpiUpdated').textContent =
-    state.overview.source?.memecoins || 'Partial source';
+function buildSelect({ value, options, ariaLabel, icon, onChange }) {
+  const select = el('select', { class: 'month-select', 'aria-label': ariaLabel });
+  select.replaceChildren(...options.map((option) => el('option', { value: option.value }, option.label)));
+  select.value = value;
+  select.addEventListener('change', () => onChange(select.value));
+  return selectBox(select, icon);
+}
 
-  const table = el('table', { class: 'data-table market-leader-table' });
+function renderFilters() {
+  if (!state.data) return;
+  const rows = state.data.cases;
+
+  const chainCounts = new Map();
+  rows.forEach((row) => {
+    const name = canonicalChain(row.chain).name;
+    if (name) chainCounts.set(name, (chainCounts.get(name) || 0) + 1);
+  });
+  const chainOptions = [
+    { value: 'all', label: `${t('common.all')} · ${rows.length}` },
+    ...[...chainCounts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([name, count]) => ({ value: name, label: `${name} · ${count}` })),
+  ];
+
+  const eraCounts = new Map();
+  rows.forEach((row) => eraCounts.set(eraOf(row), (eraCounts.get(eraOf(row)) || 0) + 1));
+  const eraOptions = [
+    { value: 'all', label: t('common.all') },
+    ...['pre2022', '2022', '2023', '2024', '2025', '2026']
+      .filter((era) => eraCounts.has(era))
+      .map((era) => ({ value: era, label: era === 'pre2022' ? t('cases.eraPre2022') : era })),
+  ];
+
+  const statusOptions = [
+    { value: 'all', label: t('common.all') },
+    ...['still', 'below', 'dead'].map((status) => ({ value: status, label: t(STATUS_LABELS[status]) })),
+  ];
+
+  const search = el('input', {
+    class: 'study-search',
+    type: 'search',
+    placeholder: t('cases.searchPlaceholder'),
+    'aria-label': t('cases.searchPlaceholder'),
+    value: state.filters.q,
+  });
+  search.addEventListener('input', () => {
+    state.filters.q = search.value;
+    renderBoard();
+  });
+
+  $('studyFilters').replaceChildren(
+    buildSelect({
+      value: state.filters.chain,
+      options: chainOptions,
+      ariaLabel: t('label.chain'),
+      icon: 'clock',
+      onChange: (value) => { state.filters.chain = value; renderBoard(); },
+    }),
+    buildSelect({
+      value: state.filters.era,
+      options: eraOptions,
+      ariaLabel: t('cases.filterEra'),
+      icon: 'calendar',
+      onChange: (value) => { state.filters.era = value; renderBoard(); },
+    }),
+    buildSelect({
+      value: state.filters.status,
+      options: statusOptions,
+      ariaLabel: t('cases.filterStatus'),
+      icon: 'clock',
+      onChange: (value) => { state.filters.status = value; renderBoard(); },
+    }),
+    search,
+  );
+}
+
+function filteredRows() {
+  const { chain, era, status, q } = state.filters;
+  const needle = q.trim().toLowerCase();
+  return state.data.cases.filter((row) => {
+    if (chain !== 'all' && canonicalChain(row.chain).name !== chain) return false;
+    if (era !== 'all' && eraOf(row) !== era) return false;
+    if (status !== 'all' && statusOf(row) !== status) return false;
+    if (needle && !`${row.name} ${row.symbol}`.toLowerCase().includes(needle)) return false;
+    return true;
+  });
+}
+
+function sortedRows(rows) {
+  const { key, dir } = state.sort;
+  const valueOf = (row) => (key === 'peak'
+    ? row.peakMarketCapUsd
+    : key === 'current'
+      ? row.currentMarketCapUsd
+      : crossedOf(row));
+  return [...rows].sort((a, b) => {
+    const va = valueOf(a);
+    const vb = valueOf(b);
+    /* A null peak/current is "verified, value unknown" — it never outranks
+       a known value in either direction. */
+    if (va == null && vb == null) return 0;
+    if (va == null) return 1;
+    if (vb == null) return -1;
+    return (va < vb ? -1 : va > vb ? 1 : 0) * dir;
+  });
+}
+
+function sortHeader(label, key, numeric = false) {
+  const active = state.sort.key === key;
+  const button = el('button', {
+    class: 'th-sort',
+    type: 'button',
+    'data-dir': active ? (state.sort.dir === -1 ? 'desc' : 'asc') : '',
+  }, label);
+  button.addEventListener('click', () => {
+    if (state.sort.key === key) state.sort.dir *= -1;
+    else state.sort = { key, dir: -1 };
+    renderBoard();
+  });
+  return el('th', {
+    scope: 'col',
+    class: numeric ? 'r' : '',
+    ...(active ? { 'aria-sort': state.sort.dir === -1 ? 'descending' : 'ascending' } : {}),
+  }, button);
+}
+
+function coinMark(row) {
+  const initials = row.name.replace(/[^A-Za-z0-9 ]/g, '').split(' ')
+    .filter(Boolean).slice(0, 2).map((word) => word[0]).join('').toUpperCase() || '?';
+  return el('span', { class: 'coin-mark' },
+    el('span', { class: 'coin-mono', 'aria-hidden': 'true' }, initials),
+    row.image
+      ? el('img', {
+        class: 'coin-mark-img',
+        src: row.image,
+        alt: '',
+        width: '28',
+        height: '28',
+        loading: 'lazy',
+        decoding: 'async',
+        onerror: (event) => event.target.remove(),
+      })
+      : null,
+  );
+}
+
+function renderBoard() {
+  if (!state.data) return;
+  const rows = sortedRows(filteredRows());
+  $('studyCount').textContent = t('cases.countLine').replace('{count}', String(rows.length));
+
+  const table = el('table', { class: 'data-table study-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, 'Coin'),
-    el('th', { class: 'r', scope: 'col' }, 'Price'),
-    el('th', { class: 'r', scope: 'col' }, '24h'),
-    el('th', { class: 'r', scope: 'col' }, 'Market cap'),
-    el('th', { class: 'r', scope: 'col' }, '24h volume'),
-    el('th', { class: 'r', scope: 'col' }, ''),
+    el('th', { scope: 'col' }, t('cases.colCoin')),
+    el('th', { scope: 'col' }, t('label.chain')),
+    sortHeader(t('cases.colCrossed'), 'crossed'),
+    sortHeader(t('cases.peakMarketCap'), 'peak', true),
+    sortHeader(t('cases.currentMarketCap'), 'current', true),
+    el('th', { scope: 'col' }, t('cases.filterStatus')),
   )));
   const body = el('tbody');
-  const isWrapped = (coin) => /peg|wrapped/i.test(`${coin.id} ${coin.name}`);
-  coins.forEach((coin, index) => {
-    body.append(el('tr', { class: 'clickable', onclick: () => { location.href = tokenDetailHref(coin); } },
+  if (!rows.length) {
+    body.append(el('tr', {}, el('td', { class: 'study-empty', colspan: '7' }, t('cases.noMatch'))));
+  }
+  rows.forEach((row, index) => {
+    const detailPath = row.coingeckoId ? findToken({ id: row.coingeckoId })?.articlePath : null;
+    body.append(el('tr', detailPath
+      ? { class: 'clickable', onclick: () => { location.href = detailPath; } }
+      : {},
       el('td', { class: 'muted num' }, String(index + 1)),
       el('td', {},
         el('span', { class: 'coin-cell' },
-          el('img', { class: 'row-logo', src: coin.image, alt: '', width: '24', height: '24', loading: 'lazy', decoding: 'async' }),
+          coinMark(row),
           el('span', {},
-            el('strong', {}, coin.sym),
-            el('small', {}, coin.name),
+            el('strong', {}, detailPath
+              ? el('a', { class: 'table-link', href: detailPath }, row.name)
+              : row.name),
+            el('small', {}, `$${row.symbol}`),
           ),
-          isWrapped(coin) ? el('span', { class: 'pill ghost' }, 'wrapped') : null,
         ),
       ),
-      el('td', { class: 'r num' }, fmtPrice(coin.price)),
-      el('td', { class: `r num ${coin.ch24h >= 0 ? 'up' : 'down'}` }, fmtPct(coin.ch24h, 1)),
-      el('td', { class: 'r num' }, fmtUsd(coin.mcap)),
-      el('td', { class: 'r num' }, fmtUsd(coin.vol)),
-      el('td', { class: 'r' }, el('a', { class: 'table-link', href: tokenDetailHref(coin) }, 'Detail')),
+      el('td', {}, chainBadge(row.chain, { size: 16 })),
+      el('td', { class: 'study-date' }, fmtDate(crossedOf(row))),
+      el('td', { class: 'r num' }, fmtUsd(row.peakMarketCapUsd)),
+      el('td', { class: 'r num' }, fmtUsd(row.currentMarketCapUsd)),
+      el('td', {},
+        el('span', { class: 'study-status', 'data-status': statusOf(row) }, t(STATUS_LABELS[statusOf(row)])),
+      ),
     ));
   });
   table.append(body);
-
-  /* Market cap is the sort key and the reason the page exists, so on a phone
-     it is on the card itself rather than four columns to the right of it. */
-  const cards = coins.map((coin, index) => rankCard({
-    rank: String(index + 1),
-    logo: el('img', { class: 'row-logo', src: coin.image, alt: '', width: '30', height: '30', loading: 'lazy', decoding: 'async' }),
-    title: coin.sym,
-    subtitle: isWrapped(coin) ? `${coin.name} · wrapped` : coin.name,
-    href: tokenDetailHref(coin),
-    metrics: [
-      { label: 'Market cap', value: fmtUsd(coin.mcap) },
-      { label: '24h', value: fmtPct(coin.ch24h, 1), tone: coin.ch24h >= 0 ? 'up' : 'down' },
-    ],
-    detailsLabel: 'Price and volume',
-    details: [
-      { label: 'Price', value: fmtPrice(coin.price) },
-      { label: '24h volume', value: fmtUsd(coin.vol) },
-    ],
-  }));
-
-  $('over100Table').replaceChildren(rankBoard({
-    table,
-    cards,
-    label: 'Memecoins above $100M market cap',
-  }));
+  $('studyBoard').replaceChildren(tableScroll(table, t('cases.tableLabel')));
 }
 
+/* The curated dossiers keep their cards; their market figure now comes
+   from the same baked study snapshot as the board instead of a live call. */
 function renderCurated() {
-  const byId = new Map((state.overview?.memecoins || []).map((coin) => [coin.id, coin]));
+  const byId = new Map((state.data?.cases || []).map((row) => [row.coingeckoId, row]));
   const grid = $('caseGrid');
   grid.replaceChildren();
   CASES.forEach((item) => {
-    const live = byId.get(item.id);
+    const study = byId.get(item.id);
     const registryToken = findToken({ id: item.id });
     grid.append(el('a', { class: 'case-card research-card', href: registryToken?.articlePath || `/cases/${item.slug}/` },
       el('img', { class: 'case-card-logo', src: item.logo, alt: '', width: '52', height: '52' }),
@@ -118,8 +272,7 @@ function renderCurated() {
         ),
         el('p', { class: 'research-summary' }, item.thesis),
         el('div', { class: 'research-meta' },
-          el('span', {}, live ? fmtUsd(live.mcap) : 'Market cap —'),
-          el('span', { class: live?.ch24h >= 0 ? 'up' : 'down' }, live ? fmtPct(live.ch24h, 1) : '—'),
+          el('span', {}, study ? fmtUsd(study.currentMarketCapUsd) : '—'),
         ),
         el('span', { class: 'case-card-cta' }, 'Open dossier'),
       ),
@@ -127,30 +280,23 @@ function renderCurated() {
   });
 }
 
-/* The Platforms · 24h panel that used to render here moved to
-   /projects/ in round #24 (projects-page.js renders it from the same
-   sentiment payload); this page no longer fetches that resource. */
-
-async function refresh() {
-  state.overview = await market('overview');
-  renderUniverse();
+function render() {
+  renderKpis();
+  renderFilters();
+  renderBoard();
   renderCurated();
-  setStatus('Market data ready', 'ok');
 }
 
-function init() {
-  document.querySelectorAll('[data-sort]').forEach((button) => {
-    button.addEventListener('click', () => {
-      state.sort = button.dataset.sort;
-      document.querySelectorAll('[data-sort]').forEach((item) => item.classList.toggle('is-on', item === button));
-      renderUniverse();
-    });
-  });
-  refresh().catch((error) => {
+async function init() {
+  try {
+    state.data = await fetchStudy();
+    render();
+  } catch (error) {
     console.error(error);
-    setStatus(`Data unavailable: ${error.message}`, 'err');
-  });
-  startAutoRefresh([{ every: 10_000, run: refresh }]);
+    $('studyBoard').replaceChildren(el('p', { class: 'error' }, error.message));
+    renderCurated();
+  }
+  window.addEventListener('localechange', render);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

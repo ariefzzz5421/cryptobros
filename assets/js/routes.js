@@ -59,8 +59,8 @@ export const ROUTE_COLUMNS = [
     routes: [
       {
         href: '/cases/',
-        label: 'Memecoin cases',
-        labelId: 'Kasus memecoin',
+        label: 'Study Case Memecoin',
+        labelId: 'Studi Kasus Memecoin',
         /* article page with text lines */
         icon: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7',
       },
