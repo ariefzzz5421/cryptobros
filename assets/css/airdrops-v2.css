@@ -470,24 +470,55 @@
   .airdrop-rank-table .col-date { display: none; }
 }
 
-/* Round #45: card header geometry — the chain chip rides the right end
-   of the header row (before the corner open-case button), the identity
-   stack is just name + ticker flush against the logo tile. The corner
-   button is 38px wide at right:12px (right:8px under 680px) over a
-   20px card padding, so it reaches ~30px into the content box; the
-   head's 36px right padding keeps the chip clear of it at every width,
-   and the name truncates instead of colliding. */
-/* flex-wrap is the pressure valve for the widest pairing (Internet
-   Computer: a 17-char name beside a 17-char chain): the chip drops to
-   a right-aligned second line instead of truncating the name. Every
-   other case fits one line at 360px. */
-.airdrop-card-head.has-logo { padding-right: 36px; flex-wrap: wrap; row-gap: 6px; }
-/* Known chains render .chain-chip; chains without a mark (Blast,
-   Internet Computer, Multi-chain, Story) render the muted text
-   fallback — both ride the right end of the row. */
-.airdrop-card-head .chain-chip,
-.airdrop-card-head > .muted { margin-left: auto; flex: 0 0 auto; }
+/* Round #48: card header v2. The round-#45 right-end chain chip
+   overlapped the project name and the corner button on real phones:
+   a !important rule in style.css forces the head's padding-right to
+   0, so the chip rode to the card's content edge, straight under the
+   absolutely-positioned corner button. The chip is gone from the
+   header row — line 1 is the name alone, and line 2 is a meta row:
+   the $ ticker with the chain immediately to its right, the chain's
+   icon and name at the ticker's own 12px size (the shared .chain-ico
+   is pinned to 18px in style.css, so the meta row sizes it down
+   itself; chains without a mark keep the monogram at the same box).
+   The head takes its right clearance back with a stronger !important
+   than the one that zeroed it: the corner button's footprint is 38px
+   (30px visual at right:8px), so 46px keeps an 8px gap in the
+   tightest cascade; the title — and, on the single widest pairing,
+   the chain name — ellipsise only as a backstop, clipped inside
+   the head's box, never painted past it. */
+.airdrop-grid .airdrop-card-head.has-logo { padding-right: 46px !important; }
 .airdrop-card-head .airdrop-project-copy { min-width: 0; }
 .airdrop-card-head .airdrop-card-title {
+  display: block;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.airdrop-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.airdrop-card-meta .airdrop-card-sym { flex: none; }
+.airdrop-card-meta .chain-chip {
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.airdrop-card-meta .chain-chip-name {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.airdrop-card-meta .chain-ico,
+.airdrop-card-meta .chain-ico-fallback { width: 12px; height: 12px; }
+.airdrop-card-meta .chain-ico-fallback { font-size: 7px; }
+
+/* The corner open-case button, scoped to these cards: a 30px visual
+   box (the shared .research-enter-cta is 38px) with its icon centred,
+   and a ::after offset that holds the hit area at 38px on every
+   pointer type — the shared stylesheet only extends it on coarse
+   pointers — so it taps exactly as cleanly as the bigger box did. */
+.airdrop-grid .airdrop-card .research-enter-cta { width: 30px; height: 30px; }
+.airdrop-grid .airdrop-card .research-enter-cta::after {
+  content: ''; position: absolute; inset: -4px;
+}
+.airdrop-grid .airdrop-card .research-enter-icon { width: 16px; height: 16px; }

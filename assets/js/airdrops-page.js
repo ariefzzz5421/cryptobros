@@ -396,12 +396,16 @@ function renderGrid() {
       projectLogo(item),
       el('span', { class: 'airdrop-project-copy' },
         el('a', { class: 'airdrop-card-title', href: `/airdrops/${item.slug}/` }, item.shortName ?? item.project),
-        el('small', { class: 'airdrop-card-sym num' }, item.tokenSymbol),
+        /* Round #48: line 2 is a meta row — the ticker carries its $
+           and the chain rides immediately to its right on the same
+           line, icon and name at the ticker's own size. The round-#45
+           right-end chip overlapped the name and the corner button
+           on real phones, so the header row itself is name-only now. */
+        el('span', { class: 'airdrop-card-meta' },
+          el('small', { class: 'airdrop-card-sym num' }, `$${item.tokenSymbol}`),
+          chainChip(item.chain, { size: 12 }),
+        ),
       ),
-      /* Round #45: the chain rides the right end of the header row as a
-         compact chip, before the corner open-case button — it no longer
-         stacks as a third line under the ticker. */
-      chainChip(item.chain, { size: 16 }),
     ),
     el('p', { class: 'research-summary' }, item.productBeforeToken),
     el('dl', { class: 'airdrop-card-stats' },

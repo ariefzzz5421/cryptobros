@@ -258,8 +258,17 @@ function labelWidth(text) {
    and the stage clips it. Bar heights stay scaled against the GLOBAL
    max x 1.2 (>=18% headroom) at any zoom, so panning never rescales
    a bar. Each column carries the project's mark above its name
-   under the bar; icon + label are part of the column's hit area. */
-function cumulativeBarChart(rows, total) {
+   under the bar; icon + label are part of the column's hit area.
+
+   Round #48: on phone widths (panel under 560px — the same
+   container-width breakpoint round #47 set for the airdrop chart;
+   this chart had no phone threshold of its own) the meta under
+   each bar is the project mark alone. The name text is what
+   collided and staggered down into the donut panel on akk's phone,
+   and the selected project's name already rides the earnings
+   header above; the column button keeps the full name as its
+   aria-label/title instead. */
+function cumulativeBarChart(rows, total, phone = false) {
   const count = rows.length;
   const max = Math.max(...rows.map((project) => project.revenueAllTime));
   const header = el('div', { class: 'cum-head' });
@@ -306,13 +315,16 @@ function cumulativeBarChart(rows, total) {
       : { z0: clampedStart, z1: clampedStart + clampedSpan };
   };
 
-  const stage = el('div', { class: 'cum-stage pz-stage' });
+  const stage = el('div', { class: `cum-stage pz-stage${phone ? ' is-phone' : ''}` });
   const track = el('div', { class: 'cum-track' });
   rows.forEach((project, index) => {
     const nameEl = el('span', { class: 'lp-bar-name cum-bar-name' }, labels[index]);
     nameEls.push(nameEl);
     const column = el('button', {
       type: 'button', class: 'lp-bar-col cum-col',
+      /* Phone mode hides the painted name (see the .is-phone rules),
+         so the button carries the full project name itself. */
+      ...(phone ? { 'aria-label': project.name, title: project.name } : {}),
       onclick: () => { if (!suppressClick) select(index); },
     },
       el('span', { class: 'lp-bar' },
@@ -330,6 +342,9 @@ function cumulativeBarChart(rows, total) {
      labelWidth. LABEL_STEP is the name's line box (12px at 1.25). */
   const LABEL_STEP = 15;
   const layoutLabels = (width, span, z0) => {
+    /* Phone mode paints no names at all (the .is-phone CSS hides
+       them), so there is nothing to stagger. */
+    if (phone) return;
     const pitch = width / span;
     const rowsRight = [-Infinity, -Infinity];
     nameEls.forEach((nameEl, index) => {
@@ -582,8 +597,12 @@ function renderCumulative() {
     return;
   }
   const total = rows.reduce((sum, project) => sum + project.revenueAllTime, 0);
+  /* Phone mode below 560px of panel width (round #48; the resize
+     listener below rebuilds on any width change, so crossing the
+     breakpoint re-renders in the right mode). */
+  const phone = cumulativeWidth > 0 && cumulativeWidth < 560;
   host.replaceChildren(
-    cumulativeBarChart(rows, total),
+    cumulativeBarChart(rows, total, phone),
     cumulativeDonut(rows, total),
   );
   /* The chart was built detached, so its stage had no width for the

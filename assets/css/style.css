@@ -6528,6 +6528,18 @@ html.pt-enter main { animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) 
 #projectCumulative .cum-bar-icon .neobank-logo-fallback { font-size: 8px; }
 #projectCumulative .cum-bar-name { min-height: 0; white-space: nowrap; }
 
+/* Round #48: phone mode — the meta under each bar is the project
+   mark alone, centred in its column. The name text is what collided
+   and staggered down into the donut panel on akk's phone; the
+   selected project's name already rides the earnings header above,
+   and the column button keeps the full name as aria-label/title.
+   Icons are fixed-width, so no label layout runs in this mode. */
+#projectCumulative .cum-stage.is-phone .cum-bar-meta { height: 22px; }
+#projectCumulative .cum-stage.is-phone .cum-bar-icon .neobank-logo {
+  width: 22px; height: 22px; flex-basis: 22px;
+}
+#projectCumulative .cum-stage.is-phone .cum-bar-name { display: none; }
+
 @media (max-width: 36rem) {
   .alloc-layout { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .alloc-side { width: 100%; }
