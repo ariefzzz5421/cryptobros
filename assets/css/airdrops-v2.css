@@ -209,7 +209,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 12px;
   align-items: center;
-  padding: 16px;
+  padding: 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--plane);
@@ -227,21 +227,19 @@
 }
 
 .airdrop-top30-card .airdrop-card-project { grid-column: 2; }
+/* Round #26: the value block is a right-aligned stack — value, formula,
+   then the Case button under it — so the card is a single row and hugs
+   its content (the old .airdrop-card-meta footer row is gone). */
 .airdrop-top30-card .airdrop-card-value {
   grid-column: 3;
   grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
   text-align: right;
 }
-
-.airdrop-top30-card .airdrop-card-meta {
-  grid-column: 2 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 11px;
-}
+.airdrop-top30-card .airdrop-card-value .airdrop-formula { margin-top: 0; }
 
 .airdrop-card-year { font-weight: 650; }
 /* The year as a header-row value (round #24): pinned to the right end
@@ -320,12 +318,18 @@
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
   }
+  /* Mobile: the value block becomes a row — value + formula on the
+     left, the Case button level with them on the right. */
   .airdrop-top30-card .airdrop-card-value {
     grid-column: 2;
     grid-row: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
     text-align: left;
   }
-  .airdrop-top30-card .airdrop-card-meta { grid-column: 2; }
+  .airdrop-top30-card .airdrop-card-value .airdrop-formula { min-width: 0; }
+  .airdrop-top30-card .airdrop-card-value .airdrop-open-btn { margin-left: auto; flex: none; }
 }
 
 /* Case ranking table: one simple table at every width, the round-#8

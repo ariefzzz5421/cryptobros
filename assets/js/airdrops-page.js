@@ -165,15 +165,16 @@ function renderTop30() {
         ),
         /* Round #24: the year rides the header row, pinned to the
            card's top-right — it used to sit at the bottom-left under
-           the basis line. The footer row now holds only the Case
-           button. */
+           the basis line. */
         el('span', { class: 'airdrop-card-year num' }, String(item.year)),
       ),
       el('div', { class: 'airdrop-card-value' },
         el('span', { class: 'airdrop-value-main num' }, fmtBigUsd(item.valueUsd)),
         item.formula ? el('small', { class: 'airdrop-formula' }, item.formula) : null,
-      ),
-      el('div', { class: 'airdrop-card-meta' },
+        /* Round #26: the Case button rides the value block instead of
+           a footer row of its own — on desktop it stacks under the
+           value, on mobile it sits level with it (margin-left: auto),
+           so the card hugs its content with no void above the button. */
         caseOpenButton(item),
       ),
     )));

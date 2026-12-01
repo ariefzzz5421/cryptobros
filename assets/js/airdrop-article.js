@@ -17,6 +17,7 @@ import {
 } from './airdrop-config.js';
 import { airdropLogoUrl, airdropInitials, ALL_TIME_AIRDROP_TOP_30 } from './airdrop-leaderboard.js';
 import { chainIcon, chainChip } from './chain-icons.js';
+import { vcLogoUrl } from './vc-logos.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -315,8 +316,30 @@ function backerMonogram(name) {
 }
 
 function backerChip(name, isLead) {
+  const src = vcLogoUrl(name);
+  let tile;
+  if (src) {
+    /* The firm's official mark sits over its monogram: if the image
+       fails, the wrap flips to is-fallback and the monogram shows —
+       the same failure mode as the project logos (projectLogo). A
+       backer the registry has not verified keeps the monogram alone. */
+    tile = el('span', { class: 'backer-logo', 'aria-hidden': 'true' },
+      el('span', { class: 'backer-logo-fallback' }, backerMonogram(name)),
+    );
+    tile.prepend(el('img', {
+      src,
+      alt: '',
+      width: '20',
+      height: '20',
+      loading: 'lazy',
+      decoding: 'async',
+      onerror: () => tile.classList.add('is-fallback'),
+    }));
+  } else {
+    tile = el('span', { class: 'backer-mono', 'aria-hidden': 'true' }, backerMonogram(name));
+  }
   return el('span', { class: `backer-chip${isLead ? ' is-lead' : ''}` },
-    el('span', { class: 'backer-mono', 'aria-hidden': 'true' }, backerMonogram(name)),
+    tile,
     el('span', { class: 'backer-name' }, name),
     isLead ? el('span', { class: 'lead-tag' }, t('case.fundingLead')) : null,
   );

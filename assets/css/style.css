@@ -1913,7 +1913,12 @@ h1, h2, h3 {
   padding-top: var(--space-5);
   min-width: 0;
 }
-.detail-nav .breadcrumb { padding-top: 0; }
+/* The div qualifier outranks the article wrappers' breadcrumb rules
+   (.case-doc .breadcrumb, .event-article .breadcrumb — both set a
+   margin-top): inside the flex row the breadcrumb carries no outer
+   margin at all, so its centre aligns exactly with the back button's.
+   Standalone breadcrumbs outside .detail-nav keep their margins. */
+div.detail-nav .breadcrumb { margin: 0; padding-top: 0; }
 .back-btn {
   display: inline-flex;
   align-items: center;
@@ -6352,6 +6357,41 @@ html.page-leaving main {
   font-weight: 700;
   letter-spacing: .02em;
 }
+/* Official VC mark (vc-logos.js registry): a round tile on the plane
+   surface, the mark contained inside it, the monogram behind it —
+   hidden while the image loads, revealed if it fails (is-fallback),
+   exactly the project-logo failure mode. */
+.backer-logo {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--plane);
+}
+.backer-logo img {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  object-fit: contain;
+}
+.backer-logo-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--ink-035);
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.backer-logo img + .backer-logo-fallback { visibility: hidden; }
+.backer-logo.is-fallback img { display: none; }
+.backer-logo.is-fallback .backer-logo-fallback { visibility: visible; }
 .lead-tag {
   padding: 1px 5px;
   border-radius: 999px;
