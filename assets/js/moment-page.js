@@ -27,15 +27,18 @@ const svgEl = (tag, attrs = {}, ...children) => {
   return node;
 };
 
-const CATEGORIES = ['Collapse', 'Regulation', 'Macro', 'Milestone', 'Politics'];
+const CATEGORIES = ['Collapse', 'Regulation', 'Macro', 'Milestone', 'Upgrade', 'Politics'];
 /* Category colours are the site's chart tokens (tokens.css). The marker
    fills live in style.css classes; this map carries the same vars for the
-   HTML dots and chips. */
+   HTML dots and chips. Upgrade takes --seg-jup: the five chart tokens are
+   all in the blue family (195–258°), and the lime seg token (~84°) is the
+   globally defined hue furthest from that cluster. */
 const CATEGORY_VAR = {
   Collapse: 'var(--chart-5)',
   Regulation: 'var(--chart-2)',
   Macro: 'var(--chart-3)',
   Milestone: 'var(--chart-1)',
+  Upgrade: 'var(--seg-jup)',
   Politics: 'var(--chart-4)',
 };
 const CATEGORY_CLASS = {
@@ -43,6 +46,7 @@ const CATEGORY_CLASS = {
   Regulation: 'cat-regulation',
   Macro: 'cat-macro',
   Milestone: 'cat-milestone',
+  Upgrade: 'cat-upgrade',
   Politics: 'cat-politics',
 };
 const CATEGORY_KEY = {
@@ -50,6 +54,7 @@ const CATEGORY_KEY = {
   Regulation: 'moment.catRegulation',
   Macro: 'moment.catMacro',
   Milestone: 'moment.catMilestone',
+  Upgrade: 'moment.catUpgrade',
   Politics: 'moment.catPolitics',
 };
 
@@ -69,6 +74,23 @@ const fmtDate = (ms) => new Intl.DateTimeFormat(localeTag(), {
 }).format(new Date(ms));
 
 const selectedEvent = () => state.events.find((event) => event.id === state.selectedId) || null;
+
+/* Country flag for an event tied to one country: the data carries the
+   ISO code and the file lives on the same /assets/img/flags/<code>.svg
+   scheme country-flags.js uses. A missing file removes the img, so a
+   flag never leaves a broken-image box. */
+function flagImg(event, width, height) {
+  if (!event.country) return null;
+  return el('img', {
+    class: 'moment-flag',
+    src: `/assets/img/flags/${event.country}.svg`,
+    alt: '',
+    width,
+    height,
+    loading: 'lazy',
+    onerror: (error) => error.currentTarget.remove(),
+  });
+}
 
 /* The weekly close nearest a timestamp — markers and readouts quote the
    price the chart actually plots for that week. */
@@ -311,7 +333,10 @@ function renderReadout() {
       el('span', { class: 'moment-chip-dot', style: { background: CATEGORY_VAR[event.category] } }),
       t(CATEGORY_KEY[event.category], event.category),
     ),
-    el('h3', { class: 'moment-readout-title' }, event.title),
+    el('div', { class: 'moment-readout-head' },
+      flagImg(event, 20, 14),
+      el('h3', { class: 'moment-readout-title' }, event.title),
+    ),
     el('p', { class: 'moment-readout-date' },
       `${fmtDate(event.ms)} · ${t('moment.btcWeeklyClose')} `,
       el('strong', { class: 'num' }, fmtPrice(event.close)),
@@ -343,7 +368,7 @@ function renderTimeline() {
     el('span', { class: 'moment-row-date' }, fmtDate(event.ms)),
     el('span', { class: 'moment-row-dot', style: { background: CATEGORY_VAR[event.category] } }),
     el('span', { class: 'moment-row-main' },
-      el('span', { class: 'moment-row-title' }, event.title),
+      el('span', { class: 'moment-row-title' }, flagImg(event, 18, 13), event.title),
       el('span', { class: 'moment-row-summary' }, event.summary),
     ),
   )));

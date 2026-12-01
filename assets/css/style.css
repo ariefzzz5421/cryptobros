@@ -6511,7 +6511,9 @@ html.page-leaving main {
    a linear/log toggle and category chips over one inspectable SVG chart,
    a pinned readout for the selected event, and the timeline as rows.
    Category colours are the chart tokens: Collapse chart-5, Regulation
-   chart-2, Macro chart-3, Milestone chart-1, Politics chart-4. */
+   chart-2, Macro chart-3, Milestone chart-1, Politics chart-4. Upgrade
+   takes the lime --seg-jup — the chart tokens are all blue-family, and
+   seg-jup is the globally defined hue furthest from that cluster. */
 .moment-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -6567,12 +6569,14 @@ html.page-leaving main {
 .moment-marker.cat-macro { fill: var(--chart-3); }
 .moment-marker.cat-milestone { fill: var(--chart-1); }
 .moment-marker.cat-politics { fill: var(--chart-4); }
+.moment-marker.cat-upgrade { fill: var(--seg-jup); }
 .moment-marker-ring { fill: none; stroke-width: 1.5; opacity: .55; pointer-events: none; }
 .moment-marker-ring.cat-collapse { stroke: var(--chart-5); }
 .moment-marker-ring.cat-regulation { stroke: var(--chart-2); }
 .moment-marker-ring.cat-macro { stroke: var(--chart-3); }
 .moment-marker-ring.cat-milestone { stroke: var(--chart-1); }
 .moment-marker-ring.cat-politics { stroke: var(--chart-4); }
+.moment-marker-ring.cat-upgrade { stroke: var(--seg-jup); }
 .moment-marker-g { cursor: pointer; outline: none; }
 .moment-marker-g:focus-visible .moment-marker { stroke: var(--ink); stroke-width: 2.5; }
 .moment-hover-line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; pointer-events: none; }
@@ -6583,6 +6587,19 @@ html.page-leaving main {
   border-top: 1px solid var(--border-2);
 }
 .moment-readout:empty { display: none; }
+.moment-flag {
+  flex: none;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--border-2);
+}
+.moment-readout-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.moment-readout-head .moment-readout-title { margin: 0; }
 .moment-readout-title { margin: 10px 0 4px; font-size: 20px; }
 .moment-readout-date { color: var(--muted); font-size: 13px; }
 .moment-readout-date strong { color: var(--ink); }
@@ -6623,7 +6640,7 @@ html.page-leaving main {
 }
 .moment-row-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
 .moment-row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.moment-row-title { font-weight: 600; }
+.moment-row-title { display: flex; align-items: center; gap: 7px; font-weight: 600; }
 .moment-row-summary {
   display: -webkit-box;
   -webkit-line-clamp: 2;
