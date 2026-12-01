@@ -164,7 +164,7 @@ const LOCAL_LOGOS = new Map(Object.entries({
   UNI: '/assets/img/airdrops/uniswap.webp',
   APE: '/assets/img/airdrops/apecoin.webp',
   /* the stored arbitrum.webp decodes at 64x64 but is entirely transparent */
-  ARB: '/assets/img/airdrops/arbitrum.svg',
+  ARB: 'https://assets.coingecko.com/coins/images/16547/large/arb.jpg',
   ENS: '/assets/img/airdrops/ens.webp',
   HYPE: '/assets/img/airdrops/hyperliquid.webp',
   TIA: '/assets/img/airdrops/celestia.webp',

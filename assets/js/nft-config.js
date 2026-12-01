@@ -189,6 +189,7 @@ export const NFT_CASES = [
     id: 'mutant-ape-yacht-club',
     slug: 'mutant-ape-yacht-club',
     name: 'Mutant Ape Yacht Club',
+    shortName: 'Mutant Apes',
     short: 'MAYC',
     chain: 'Ethereum',
     supply: 20000,

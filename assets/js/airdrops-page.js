@@ -83,8 +83,14 @@ function projectLogo(item, { small = false } = {}) {
 
 function projectNameNode(item, { deepCase = false } = {}) {
   const href = item.slug ? `/airdrops/${item.slug}/` : null;
-  if (href) return el('a', { href, class: deepCase ? 'table-link' : '' }, item.project);
-  return el('strong', {}, item.project);
+  /* Round #45: boards show the case's short name when the full project
+     name runs long (data-side shortName); detail pages keep the full
+     name. Board rows carry no shortName of their own, so resolve it
+     through the matched case. */
+  const fullCase = item.slug ? state.data?.cases?.find((entry) => entry.slug === item.slug) : null;
+  const name = fullCase?.shortName ?? item.shortName ?? item.project;
+  if (href) return el('a', { href, class: deepCase ? 'table-link' : '' }, name);
+  return el('strong', {}, name);
 }
 
 function top30Rows() {
@@ -263,7 +269,7 @@ function previewRow(item) {
   const head = el('div', { class: 'airdrop-preview-head' },
     projectLogo(item),
     el('span', { class: 'airdrop-project-copy' },
-      el('strong', {}, item.project),
+      el('strong', {}, item.shortName ?? item.project),
       el('small', {}, `$${item.tokenSymbol}`),
     ),
     caseOpenButton(item),
@@ -389,10 +395,13 @@ function renderGrid() {
     el('div', { class: 'airdrop-card-head has-logo' },
       projectLogo(item),
       el('span', { class: 'airdrop-project-copy' },
-        el('a', { class: 'airdrop-card-title', href: `/airdrops/${item.slug}/` }, item.project),
+        el('a', { class: 'airdrop-card-title', href: `/airdrops/${item.slug}/` }, item.shortName ?? item.project),
         el('small', { class: 'airdrop-card-sym num' }, item.tokenSymbol),
-        el('small', { class: 'airdrop-card-chain' }, chainChip(item.chain, { size: 16 })),
       ),
+      /* Round #45: the chain rides the right end of the header row as a
+         compact chip, before the corner open-case button — it no longer
+         stacks as a third line under the ticker. */
+      chainChip(item.chain, { size: 16 }),
     ),
     el('p', { class: 'research-summary' }, item.productBeforeToken),
     el('dl', { class: 'airdrop-card-stats' },

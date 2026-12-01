@@ -469,3 +469,25 @@
   .airdrop-rank-table .col-wallets,
   .airdrop-rank-table .col-date { display: none; }
 }
+
+/* Round #45: card header geometry — the chain chip rides the right end
+   of the header row (before the corner open-case button), the identity
+   stack is just name + ticker flush against the logo tile. The corner
+   button is 38px wide at right:12px (right:8px under 680px) over a
+   20px card padding, so it reaches ~30px into the content box; the
+   head's 36px right padding keeps the chip clear of it at every width,
+   and the name truncates instead of colliding. */
+/* flex-wrap is the pressure valve for the widest pairing (Internet
+   Computer: a 17-char name beside a 17-char chain): the chip drops to
+   a right-aligned second line instead of truncating the name. Every
+   other case fits one line at 360px. */
+.airdrop-card-head.has-logo { padding-right: 36px; flex-wrap: wrap; row-gap: 6px; }
+/* Known chains render .chain-chip; chains without a mark (Blast,
+   Internet Computer, Multi-chain, Story) render the muted text
+   fallback — both ride the right end of the row. */
+.airdrop-card-head .chain-chip,
+.airdrop-card-head > .muted { margin-left: auto; flex: 0 0 auto; }
+.airdrop-card-head .airdrop-project-copy { min-width: 0; }
+.airdrop-card-head .airdrop-card-title {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}

@@ -107,10 +107,15 @@ function renderCurated() {
       el('img', { class: 'case-card-logo', src: item.logo, alt: '', width: '52', height: '52' }),
       el('div', { class: 'case-card-body' },
         el('div', { class: 'case-card-head' },
-          el('strong', {}, item.sym),
+          /* Round #45: symbol + name stack as one identity block at the
+             head's left (the name used to sit on its own line below the
+             head); the launch pill stays pinned to the right. */
+          el('span', { class: 'case-card-id' },
+            el('strong', {}, item.sym),
+            el('span', { class: 'case-card-name' }, item.name),
+          ),
           el('span', { class: 'case-card-year num' }, `Launch ${item.launch}`),
         ),
-        el('span', { class: 'case-card-name' }, item.name),
         el('p', { class: 'research-summary' }, item.thesis),
         el('div', { class: 'research-meta' },
           el('span', {}, live ? fmtUsd(live.mcap) : 'Market cap —'),

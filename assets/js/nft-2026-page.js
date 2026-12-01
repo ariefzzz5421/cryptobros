@@ -82,7 +82,7 @@ function card(sourceItem, live) {
     : ui.unavailable;
   return el('article', { class: `nft-card${item.status === 'context' ? ' is-context' : ''}` },
     el('div', { class: 'nft-card-head' }, collectionLogo(item, live),
-      el('div', {}, el('strong', {}, item.name),
+      el('div', {}, el('strong', {}, item.shortName ?? item.name),
         el('small', {}, chainIcon(item.chain), ` ${item.chain} · ${ui.launched} ${fmtResearchDate(item.launch, localeTag())}`))),
     el('p', {}, item.narrative),
     /* The 2026 cohort keeps its own year-specific inclusion rule; it only
@@ -119,7 +119,7 @@ function nameCell(item, live) {
         image.hidden = true;
       },
     }),
-    el('a', { class: 'nft-name-link', href: `/nft-2026/${item.slug}/` }, item.name),
+    el('a', { class: 'nft-name-link', href: `/nft-2026/${item.slug}/` }, item.shortName ?? item.name),
   );
 }
 
@@ -162,7 +162,7 @@ function renderRanking(snapshot) {
   const cards = rows.map(({ item, metrics }, index) => rankCard({
     rank: String(index + 1),
     logo: collectionLogo(item, null),
-    title: item.name,
+    title: item.shortName ?? item.name,
     subtitle: el('span', {}, chainIcon(item.chain), ` ${item.chain} · ${ui.launched} ${fmtResearchDate(item.launch, localeTag())}`),
     href: `/nft-2026/${item.slug}/`,
     metrics: [

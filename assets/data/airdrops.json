@@ -146,9 +146,13 @@
         "url": "https://blockworks.com/news/arkham-airdrop-choppy",
         "kind": "press"
       },
-      "peakTokenPrice": null,
-      "peakValueOfDistributedTokensUsd": null,
-      "peakValueSource": null,
+      "peakTokenPrice": 3.98,
+      "peakValueOfDistributedTokensUsd": 94326000,
+      "peakValueSource": {
+        "label": "CoinGecko — Arkham all-time high of $3.98 (9 March 2024); valued on the 23.7M ARKM actually distributed (claimed), not an allocated figure",
+        "url": "https://www.coingecko.com/en/coins/arkham",
+        "kind": "research"
+      },
       "rankingComparable": true,
       "eligibilityCriteria": [
         "On the Arkham Private Beta waitlist.",
@@ -900,7 +904,8 @@
         "sources": [
           "https://assets-cms.kraken.com/files/51n36hrp/facade/620855e1d1fc53f2f4032595c9d90ec68fde5916.pdf"
         ]
-      }
+      },
+      "shortName": "ApeCoin"
     },
     {
       "id": "pudgy-penguins",
@@ -1775,7 +1780,8 @@
         "sources": [
           "https://settervc.com/company/offchain-labs"
         ]
-      }
+      },
+      "shortName": "Arbitrum"
     },
     {
       "id": "hyperliquid",
@@ -3052,7 +3058,8 @@
           "https://support.ens.domains/en/articles/7900404-the-story-of-ens",
           "https://blog.Ethereum.org/2018/05/02/announcing-may-2018-cohort-ef-grants"
         ]
-      }
+      },
+      "shortName": "ENS"
     },
     {
       "id": "uniswap",
@@ -3626,9 +3633,13 @@
         "url": "https://x.com/JupiterExchange/status/1752704193125904550",
         "kind": "derived"
       },
-      "peakTokenPrice": null,
-      "peakValueOfDistributedTokensUsd": null,
-      "peakValueSource": null,
+      "peakTokenPrice": 2.0,
+      "peakValueOfDistributedTokensUsd": 2000000000,
+      "peakValueSource": {
+        "label": "CoinGecko — Jupiter all-time high of $2.00 (31 January 2024)",
+        "url": "https://www.coingecko.com/en/coins/jupiter-exchange-solana",
+        "kind": "research"
+      },
       "rankingComparable": true,
       "eligibilityCriteria": [
         "Swapped through the Jupiter aggregator before the 2 November 2023 snapshot.",
@@ -4060,9 +4071,13 @@
         "url": "https://www.coindesk.com/business/2023/10/31/celestia-mainnet-goes-live-as-580000-users-receive-airdrop",
         "kind": "derived"
       },
-      "peakTokenPrice": null,
-      "peakValueOfDistributedTokensUsd": null,
-      "peakValueSource": null,
+      "peakTokenPrice": 20.85,
+      "peakValueOfDistributedTokensUsd": 1251000000,
+      "peakValueSource": {
+        "label": "CoinGecko — Celestia all-time high of $20.85 (10 February 2024)",
+        "url": "https://www.coingecko.com/en/coins/celestia",
+        "kind": "research"
+      },
       "rankingComparable": true,
       "eligibilityCriteria": [
         "Contributed to eligible open-source repositories in the Ethereum and Cosmos ecosystems.",
@@ -4508,9 +4523,13 @@
         "url": "https://www.coingecko.com/en/coins/starknet",
         "kind": "derived"
       },
-      "peakTokenPrice": null,
-      "peakValueOfDistributedTokensUsd": null,
-      "peakValueSource": null,
+      "peakTokenPrice": 4.41,
+      "peakValueOfDistributedTokensUsd": 3201660000,
+      "peakValueSource": {
+        "label": "CoinGecko — Starknet all-time high of $4.41 (20 February 2024)",
+        "url": "https://www.coingecko.com/en/coins/starknet",
+        "kind": "research"
+      },
       "rankingComparable": false,
       "rankingExclusionReason": "A distribution-day valuation cannot be reconstructed from a source without risking the use of the all-time-high price, which this research treats as a different measurement.",
       "eligibilityCriteria": [
@@ -4939,10 +4958,15 @@
         }
       },
       "initialClaimants": {
-        "value": null,
-        "definition": null,
-        "asOf": null,
-        "source": null
+        "value": 140000,
+        "qualifier": "approximate",
+        "definition": "Wallets that had claimed W at the time of Decrypt's launch-week report in April 2024, per Flipside data — a claim count at that date, not the final recipient total.",
+        "asOf": "2024-04",
+        "source": {
+          "label": "Decrypt — Wormhole's token plunges after massive airdrop (Flipside data)",
+          "url": "https://decrypt.co/225796/wormholes-solana-token-plunges-50-after-massive-airdrop",
+          "kind": "press"
+        }
       },
       "finalRecipientAddresses": {
         "value": null,
@@ -4970,9 +4994,13 @@
         "url": "https://www.coingecko.com/en/coins/wormhole",
         "kind": "derived"
       },
-      "peakTokenPrice": null,
-      "peakValueOfDistributedTokensUsd": null,
-      "peakValueSource": null,
+      "peakTokenPrice": 1.66,
+      "peakValueOfDistributedTokensUsd": 1126846180,
+      "peakValueSource": {
+        "label": "CoinGecko — Wormhole all-time high of $1.66 (3 April 2024)",
+        "url": "https://www.coingecko.com/en/coins/wormhole",
+        "kind": "research"
+      },
       "rankingComparable": false,
       "rankingExclusionReason": "The only sourced distribution-day price — the $1.66 opening print reported by CoinDesk — is also the token's all-time high, so a distribution value and a peak value for this allocation would be the same number wearing two labels. The case is excluded rather than ranked on it.",
       "eligibilityCriteria": [
@@ -5992,7 +6020,7 @@
         },
         "text": "Airdropped BONK was fully liquid at distribution with no lockup; only the early contributor allocation followed a vesting schedule."
       },
-      "productBeforeToken": "None: BONK launched as a community memecoin on Christmas Day 2022, weeks after the FTX collapse; there was no pre-existing BONK application.",
+      "productBeforeToken": "BONK launched as a community memecoin on Christmas Day 2022, weeks after the FTX collapse; there was no pre-existing BONK application.",
       "lore": "BONK was created by 22 Solana contributors and launched on Christmas Day 2022, weeks after the FTX collapse left Solana activity and sentiment depressed. Half of the 100 trillion supply was sent directly to Solana NFT holders, OpenBook traders, artists and collectors, and developers, with no sale or venture funding. Trading and activity around BONK picked up sharply in early January 2023, and the token became Solana's main memecoin, with later community burns reducing supply from the original 100 trillion.",
       "whyItSucceeded": [
         {
@@ -7365,10 +7393,14 @@
         "source": null
       },
       "finalRecipientAddresses": {
-        "value": null,
-        "definition": null,
+        "value": 124665,
+        "definition": "Addresses that ultimately received LOOKS in the airdrop, per a Dune-compiled analysis of the distribution — a recipient count, not an eligibility count.",
         "asOf": null,
-        "source": null
+        "source": {
+          "label": "Kerman Kohli — LooksRare's user acquisition, Dune-compiled analysis",
+          "url": "https://kermankohli.substack.com/p/looksrares-16569user-acquisition",
+          "kind": "on-chain"
+        }
       },
       "averageAllocation": null,
       "medianAllocation": null,
@@ -7405,7 +7437,7 @@
       "antiSybilRules": [],
       "distributionMechanism": "Claimed on LooksRare's site, tiered by historical OpenSea volume; claimants first had to list an NFT for sale on LooksRare.",
       "airdropVesting": null,
-      "productBeforeToken": "None: the LooksRare marketplace and the LOOKS token launched on the same day, 10 January 2022.",
+      "productBeforeToken": "the LooksRare marketplace and the LOOKS token launched on the same day, 10 January 2022.",
       "lore": "LooksRare launched on 10 January 2022 as a vampire attack on OpenSea, airdropping LOOKS to OpenSea users who had traded at least 3 ETH between 16 June and 16 December 2021 and listing an NFT on the new marketplace to claim. It undercut OpenSea on fees and pledged 100% of its trading fees to LOOKS stakers. Within a day it recorded over $235 million in volume, but analysts quickly flagged apparent wash trading in royalty-free collections such as Meebits and Loot, where the same NFTs were sold back and forth between the same wallets to farm trading rewards.",
       "whyItSucceeded": [
         {
@@ -7891,7 +7923,7 @@
       "airdropDate": "2022-05-31",
       "snapshotDate": "2022-03-25",
       "claimStart": "2022-05-31",
-      "claimEnd": null,
+      "claimEnd": "2023-09-15",
       "totalSupply": 4294967296,
       "maxSupply": null,
       "maxSupplyNote": "OP has no fixed cap: it launched with an initial supply of 4,294,967,296 OP and a governance-set inflation rate of up to 2% per year (a governance proposal sought to set the first annual adjustment to 0%), so total supply can grow beyond the initial figure.",
@@ -8250,10 +8282,15 @@
         "note": "No total eligible-wallet count was published."
       },
       "initialClaimants": {
-        "value": null,
-        "definition": null,
-        "asOf": null,
-        "source": null
+        "value": 189469,
+        "qualifier": "exact",
+        "definition": "Addresses that had claimed EIGEN in the Season 1 Phase-1 stakedrop as of 16 June 2024, per Dune Analytics figures reported by CoinTeeth.",
+        "asOf": "2024-06-16",
+        "source": {
+          "label": "CoinTeeth — EigenLayer Phase-1 claimants (Dune Analytics)",
+          "url": "https://www.cointeeth.com/news-flash/543082",
+          "kind": "press"
+        }
       },
       "finalRecipientAddresses": {
         "value": null,
@@ -8902,7 +8939,7 @@
       "airdropDate": "2024-06-26",
       "snapshotDate": null,
       "claimStart": "2024-06-26",
-      "claimEnd": null,
+      "claimEnd": "2024-07-26",
       "totalSupply": 100000000000,
       "maxSupply": 100000000000,
       "maxSupplyNote": null,
@@ -8960,10 +8997,15 @@
         "note": "No total eligible-wallet count was published; the official report notes the top 0.1% of wallets (about 1,000) had part of their allocation vested."
       },
       "initialClaimants": {
-        "value": null,
-        "definition": null,
-        "asOf": null,
-        "source": null
+        "value": 300000,
+        "qualifier": "approximate",
+        "definition": "Addresses that had claimed BLAST in the first days after the 26 June 2024 launch — 'nearly 300,000 addresses' per Dune figures reported in Blockworks' Empire newsletter.",
+        "asOf": "2024-06-28",
+        "source": {
+          "label": "Blockworks — Empire newsletter: Blast airdrop claims (Dune data)",
+          "url": "https://blockworks.com/news/empire-newsletter-ethereum-l2-blast-airdrop",
+          "kind": "press"
+        }
       },
       "finalRecipientAddresses": {
         "value": null,
@@ -10423,7 +10465,8 @@
         "sources": [
           "https://www.kraken.com/in/learn/what-is-loot-nft"
         ]
-      }
+      },
+      "shortName": "Loot"
     },
     {
       "id": "jito",

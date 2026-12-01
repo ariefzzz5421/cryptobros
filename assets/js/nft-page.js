@@ -80,7 +80,7 @@ function card(item, live) {
     el('div', { class: 'nft-card-head' },
       collectionLogo(item, live),
       el('div', {},
-        el('a', { class: 'nft-card-title', href: `/nft/${item.slug}/` }, item.name),
+        el('a', { class: 'nft-card-title', href: `/nft/${item.slug}/` }, item.shortName ?? item.name),
         el('small', {}, chainIcon(item.chain), ` ${item.chain} · launched ${fmtResearchDate(item.launch)} · mint ${item.mint}`),
       ),
     ),
@@ -143,7 +143,7 @@ function nameCell(item, live) {
         image.hidden = true;
       },
     }),
-    el('a', { class: 'nft-name-link', href: `/nft/${item.slug}/` }, item.name),
+    el('a', { class: 'nft-name-link', href: `/nft/${item.slug}/` }, item.shortName ?? item.name),
   );
 }
 
@@ -176,7 +176,7 @@ function renderRanking(rows) {
   const cards = rows.map(({ item, metrics }, index) => rankCard({
     rank: String(index + 1),
     logo: collectionLogo(item, null),
-    title: item.name,
+    title: item.shortName ?? item.name,
     subtitle: el('span', {}, chainIcon(item.chain), ` ${item.chain} · launched ${fmtResearchDate(item.launch)}`),
     href: `/nft/${item.slug}/`,
     metrics: [

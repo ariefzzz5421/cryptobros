@@ -355,6 +355,10 @@ function cumulativeDonut(rows, total) {
       'aria-label': `${slice.project.name} · ${fmtPct(slice.share)}`,
     },
       el('span', { class: 'alloc-dot', 'aria-hidden': 'true' }),
+      /* Round #45: each legend row carries the project's official mark
+         (same projectMark source as the board), sized down by the
+         scoped rule in style.css. */
+      projectMark(slice.project, 28),
       el('span', { class: 'alloc-legend-label' }, slice.project.name),
       el('span', { class: 'alloc-legend-pct num' }, fmtPct(slice.share)),
     );
