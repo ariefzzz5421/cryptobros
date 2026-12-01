@@ -6,7 +6,7 @@
       day. The labels stay explicit so the two numbers are never confused.
 */
 
-import { el, fmtClock } from './utils.js';
+import { el } from './utils.js';
 import { t } from './i18n.js';
 import { chainChip } from './chain-icons.js';
 import { tableScroll } from './ranking-board.js';
@@ -430,7 +430,6 @@ async function init() {
     renderRanking();
     renderGrid();
     renderMethod();
-    $('updatedAt').textContent = fmtClock(Date.now());
     setStatus(t('label.airdropResearchReady'), 'ok');
   } catch (error) {
     console.error(error);

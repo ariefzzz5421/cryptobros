@@ -1,4 +1,4 @@
-import { fmtClock, fmtPrice, fmtUsd, el } from './utils.js';
+import { fmtPrice, fmtUsd, el } from './utils.js';
 import { chainBadge, chainLabel } from './chain-brands.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { findToken } from './token-registry.js';
@@ -99,7 +99,6 @@ function renderCard(event, index) {
 
 function render(data) {
   $('verifiedCount').textContent = String(data.events.length);
-  $('updatedAt').textContent = fmtClock(data.fetchedAt);
   $('researchState').textContent = data.warning
     ? `${data.warning}. Historical evidence remains available in each dossier.`
     : `${data.events.length} threshold events meet the stated public-source method.`;
@@ -124,7 +123,6 @@ function init() {
     every: 10_000,
     run: async () => {
       const data = await fetchRecords();
-      $('updatedAt').textContent = fmtClock(data.fetchedAt);
     },
   }]);
 }

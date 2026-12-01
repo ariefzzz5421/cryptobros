@@ -17,7 +17,7 @@ import {
 } from './nft-config.js';
 import { fmtEth, fmtEthCompact, fmtResearchDate, fetchNftFloors } from './nft-data.js';
 import { rankBoard, rankCard } from './ranking-board.js';
-import { fmtClock, el } from './utils.js';
+import { el } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { chainIcon } from './chain-icons.js';
 
@@ -261,7 +261,6 @@ async function refresh({ force = false } = {}) {
   const snapshot = await fetchNftFloors({ force });
   renderGrid(snapshot);
   renderProviderState(snapshot);
-  $('updatedAt').textContent = fmtClock(snapshot.fetchedAt);
   setStatus(
     snapshot.partial ? 'Live floors partially available · research remains sourced' : 'Live floors ready',
     snapshot.partial ? 'busy' : 'ok',

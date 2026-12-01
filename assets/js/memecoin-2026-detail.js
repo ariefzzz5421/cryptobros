@@ -1,4 +1,4 @@
-import { fmtClock, fmtPct, fmtPrice, fmtUsd, el } from './utils.js';
+import { fmtPct, fmtPrice, fmtUsd, el } from './utils.js';
 import { brandedSourceLink } from './source-brands.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { fetchDexLaunch, renderDexScreenerChart } from './dexscreener.js';
@@ -111,7 +111,6 @@ function renderCurrent(data) {
     ...source,
     className: 'source-button',
   })));
-  $('updatedAt').textContent = fmtClock(data.fetchedAt);
   setStatus(data.partial ? 'Article ready · live snapshot partial' : 'Article and live snapshot ready', data.partial ? 'busy' : 'ok');
 }
 

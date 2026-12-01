@@ -6559,8 +6559,13 @@ html.page-leaving main {
   margin-bottom: var(--space-2);
   color: var(--muted);
   font-size: 13px;
+  font-weight: 600;
 }
-.moment-chart-svg { width: 100%; height: auto; display: block; }
+/* Pan/zoom affordance: grab on the chart, grabbing while a drag is in
+   flight; touch-action pan-y leaves vertical page scroll alone. */
+.moment-chart-svg { width: 100%; height: auto; display: block; cursor: grab; touch-action: pan-y; }
+#momentChart.is-dragging .moment-chart-svg { cursor: grabbing; }
+#momentChart.is-dragging .moment-marker-g { cursor: grabbing; }
 .moment-area { fill: var(--chart-1); opacity: .12; stroke: none; }
 .moment-line { fill: none; stroke: var(--chart-1); stroke-width: 2; }
 .moment-marker { stroke: var(--plane); stroke-width: 2; cursor: pointer; }

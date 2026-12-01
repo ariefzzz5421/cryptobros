@@ -89,7 +89,7 @@ const template = (item) => `<!DOCTYPE html>
 
 </main>
 
-<footer class="site-foot wrap"><p>Live market data: CoinGecko · DEX pair: DexScreener · <span id="updatedAt">—</span></p><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
+<footer class="site-foot wrap"><p>Live market data: CoinGecko · DEX pair: DexScreener</p><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/cases-article.js"></script>
 </body>

@@ -11,7 +11,7 @@ import {
 import { fetchNftFloors, fmtEth, fmtEthCompact, fmtResearchDate } from './nft-data.js';
 import { nftMetrics } from './nft-config.js';
 import { rankBoard, rankCard } from './ranking-board.js';
-import { fmtUsd, fmtClock, el } from './utils.js';
+import { fmtUsd, el } from './utils.js';
 import { brandedSourceLink } from './source-brands.js';
 import { chainIcon } from './chain-icons.js';
 import { getLocale, localeTag, t } from './i18n.js';
@@ -203,7 +203,6 @@ function renderScreened() {
 async function refresh({ force = false } = {}) {
   const snapshot = await fetchNftFloors({ force, slugs: CONFIRMED_NFT_2026.map((item) => item.slug) });
   renderGrid(snapshot);
-  $('updatedAt').textContent = fmtClock(snapshot.fetchedAt);
   setStatus(snapshot.partial ? copy().partial : copy().ready, snapshot.partial ? 'busy' : 'ok');
 }
 

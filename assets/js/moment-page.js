@@ -64,6 +64,7 @@ const state = {
   range: 'all', // 'all' | '2017' | '2020' | '2023'
   scale: 'linear', // 'linear' | 'log'
   category: 'All',
+  zoom: null, // null | { t0, t1 } pan/zoom window in ms, inside the base window
   selectedId: null,
   geom: null, // geometry of the last chart render, for hover maths
   hoverLayer: null,
@@ -123,6 +124,41 @@ function visibleEvents(points) {
     && (state.category === 'All' || event.category === state.category));
 }
 
+/* Pan + zoom, the round-#22 model from the projects revenue chart and
+   the airdrop price charts: a horizontal drag pans the window, the
+   wheel and a two-pointer pinch zoom it around the pointer, and a
+   double-click restores the range's base window. state.zoom holds the
+   window in ms; null is the base window itself. Gesture state is
+   module-level, so a mid-drag re-render — which rebuilds the svg —
+   keeps the same drag going. */
+const WEEK_MS = 7 * 86_400_000;
+const MIN_ZOOM_SPAN = 26 * WEEK_MS;
+const pointers = new Map();
+let gesture = null;
+let suppressMarkerClick = false;
+let drawQueued = false;
+
+function baseWindowMs() {
+  const base = visiblePoints();
+  return { t0: base[0].t, t1: base[base.length - 1].t };
+}
+
+function setZoom(start, span) {
+  const base = baseWindowMs();
+  const fullSpan = base.t1 - base.t0;
+  const clampedSpan = Math.min(Math.max(span, Math.min(MIN_ZOOM_SPAN, fullSpan)), fullSpan);
+  const clampedStart = Math.min(Math.max(start, base.t0), base.t1 - clampedSpan);
+  state.zoom = clampedSpan >= fullSpan
+    ? null
+    : { t0: clampedStart, t1: clampedStart + clampedSpan };
+}
+
+const scheduleRender = () => {
+  if (drawQueued) return;
+  drawQueued = true;
+  requestAnimationFrame(() => { drawQueued = false; renderChart(); });
+};
+
 /* Linear gridlines: a 1/2/2.5/5 step ladder, at most ~6 lines. */
 function linearTicks(domainMax) {
   const mag = 10 ** Math.floor(Math.log10(domainMax / 4));
@@ -155,8 +191,8 @@ function logTicks(lo, hi) {
 function renderChart() {
   const host = $('momentChart');
   if (!host || !state.points) return;
-  const points = visiblePoints();
-  if (!points.length) return;
+  const basePoints = visiblePoints();
+  if (!basePoints.length) return;
 
   const width = Math.max(300, host.clientWidth || 720);
   const height = width < 560 ? 340 : 400;
@@ -169,11 +205,30 @@ function renderChart() {
   view.plotW = width - view.left - view.right;
   view.plotH = height - view.top - view.bottom;
 
-  const t0 = points[0].t;
-  const t1 = points[points.length - 1].t;
+  /* The effective window: the range's base window, or the pan/zoom
+     window clamped inside it (setZoom re-clamps, so a stored zoom can
+     never outlive its base). winPoints — strictly inside the window —
+     drive the y domain, the markers and the hover geometry; drawPoints
+     add the nearest close outside each edge so the curve spans the
+     full plot width, and the plot clip keeps those extra segments
+     from painting outside. */
+  const baseT0 = basePoints[0].t;
+  const baseT1 = basePoints[basePoints.length - 1].t;
+  if (state.zoom) setZoom(state.zoom.t0, state.zoom.t1 - state.zoom.t0);
+  const t0 = state.zoom ? state.zoom.t0 : baseT0;
+  const t1 = state.zoom ? state.zoom.t1 : baseT1;
+  const winPoints = basePoints.filter((point) => point.t >= t0 && point.t <= t1);
+  if (!winPoints.length) return;
+  const firstIdx = basePoints.indexOf(winPoints[0]);
+  const lastIdx = basePoints.indexOf(winPoints[winPoints.length - 1]);
+  const drawPoints = [
+    ...(firstIdx > 0 ? [basePoints[firstIdx - 1]] : []),
+    ...winPoints,
+    ...(lastIdx < basePoints.length - 1 ? [basePoints[lastIdx + 1]] : []),
+  ];
   const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
 
-  const values = points.map((point) => point.v);
+  const values = winPoints.map((point) => point.v);
   const maxV = Math.max(...values);
   const minV = Math.min(...values);
   let yFor;
@@ -190,7 +245,7 @@ function renderChart() {
     yFor = (v) => view.top + view.plotH - (v / domainMax) * view.plotH;
     yTicks = linearTicks(domainMax);
   }
-  state.geom = { points, xFor, yFor, view, width, height, t0, t1 };
+  state.geom = { points: winPoints, xFor, yFor, view, width, height, t0, t1 };
 
   const svg = svgEl('svg', {
     class: 'moment-chart-svg',
@@ -209,52 +264,90 @@ function renderChart() {
   }
 
   /* X grid: year ticks thinned to a minimum centre gap — 64px on wide
-     plots, 46px on narrow ones (the halving chart's mobile pass). */
+     plots, 46px on narrow ones (the halving chart's mobile pass). A
+     sub-year window (deep zoom) would leave that axis bare, so it
+     falls back to month ticks thinned by the same minimum gap. */
   const yearsSpan = (t1 - t0) / (365.25 * 86_400_000);
-  const pxPerYear = view.plotW / yearsSpan;
   const minGap = width < 560 ? 46 : 64;
-  const step = [1, 2, 5, 10, 20].find((candidate) => candidate * pxPerYear >= minGap) || 20;
-  const firstYear = new Date(t0).getUTCFullYear();
-  const lastYear = new Date(t1).getUTCFullYear();
-  const tickYears = [];
-  for (let year = Math.ceil(firstYear / step) * step; year <= lastYear; year += step) {
-    tickYears.push(year);
-  }
-  /* The final year joins only when it clears the previous label — the
-     halving chart's end-tick rule. */
-  if (tickYears.length && lastYear > tickYears[tickYears.length - 1]
-    && (lastYear - tickYears[tickYears.length - 1]) * pxPerYear >= minGap) {
-    tickYears.push(lastYear);
-  }
-  for (const year of tickYears) {
-    const x = xFor(Date.UTC(year, 0, 1));
-    if (x < view.left - 1 || x > view.left + view.plotW + 1) continue;
-    svg.append(
-      svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
-      svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' }, String(year)),
-    );
+  if (yearsSpan >= 1) {
+    const pxPerYear = view.plotW / yearsSpan;
+    const step = [1, 2, 5, 10, 20].find((candidate) => candidate * pxPerYear >= minGap) || 20;
+    const firstYear = new Date(t0).getUTCFullYear();
+    const lastYear = new Date(t1).getUTCFullYear();
+    const tickYears = [];
+    for (let year = Math.ceil(firstYear / step) * step; year <= lastYear; year += step) {
+      tickYears.push(year);
+    }
+    /* The final year joins only when it clears the previous label — the
+       halving chart's end-tick rule. */
+    if (tickYears.length && lastYear > tickYears[tickYears.length - 1]
+      && (lastYear - tickYears[tickYears.length - 1]) * pxPerYear >= minGap) {
+      tickYears.push(lastYear);
+    }
+    for (const year of tickYears) {
+      const x = xFor(Date.UTC(year, 0, 1));
+      if (x < view.left - 1 || x > view.left + view.plotW + 1) continue;
+      svg.append(
+        svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
+        svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' }, String(year)),
+      );
+    }
+  } else {
+    const monthFmt = new Intl.DateTimeFormat(localeTag(), { month: 'short', timeZone: 'UTC' });
+    const pxPerMonth = view.plotW / (yearsSpan * 12);
+    const monthStep = Math.max(1, Math.ceil(minGap / pxPerMonth));
+    const startDate = new Date(t0);
+    let cursor = Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth(), 1);
+    let monthCount = 0;
+    while (cursor <= t1) {
+      if (cursor >= t0) {
+        if (monthCount % monthStep === 0) {
+          const x = xFor(cursor);
+          const date = new Date(cursor);
+          svg.append(
+            svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
+            svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' },
+              date.getUTCMonth() === 0 ? String(date.getUTCFullYear()) : monthFmt.format(date)),
+          );
+        }
+        monthCount += 1;
+      }
+      const next = new Date(cursor);
+      next.setUTCMonth(next.getUTCMonth() + 1);
+      cursor = next.getTime();
+    }
   }
 
-  /* Area fill, then the price line itself. */
+  /* Area fill, then the price line itself, drawn from drawPoints so
+     the curve reaches both plot edges at any zoom. */
   let line = '';
-  points.forEach((point, index) => {
+  drawPoints.forEach((point, index) => {
     line += `${index ? 'L' : 'M'}${xFor(point.t).toFixed(1)} ${yFor(point.v).toFixed(1)}`;
   });
   const area = `${line}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
-  svg.append(
+
+  /* Everything inside the plot — area, line, hover layer, markers —
+     sits in one group clipped to the plot rect, so panning and
+     zooming never paint outside the plot area. */
+  svg.append(svgEl('defs', {},
+    svgEl('clipPath', { id: 'moment-plot-clip' },
+      svgEl('rect', { x: view.left, y: view.top, width: view.plotW, height: view.plotH }))));
+  const plot = svgEl('g', { 'clip-path': 'url(#moment-plot-clip)' });
+  plot.append(
     svgEl('path', { class: 'moment-area', d: area }),
     svgEl('path', { class: 'moment-line', d: line }),
   );
+  svg.append(plot);
 
   /* Hover layer sits above the line but below the markers, so a marker
      under the pointer still takes its own clicks. */
   state.hoverLayer = svgEl('g', { class: 'moment-hover-layer' });
-  svg.append(state.hoverLayer);
+  plot.append(state.hoverLayer);
 
   /* Event markers: one focusable group per event inside the range and
      the active category, seated on the nearest weekly close. */
   state.selectedXY = null;
-  for (const event of visibleEvents(points)) {
+  for (const event of visibleEvents(winPoints)) {
     const x = xFor(event.ms);
     const y = yFor(event.close);
     const isSelected = event.id === state.selectedId;
@@ -276,23 +369,90 @@ function renderChart() {
       class: `moment-marker ${CATEGORY_CLASS[event.category]}`,
       cx: x, cy: y, r: isSelected ? 8 : 5.5,
     }));
-    group.addEventListener('click', () => select(event.id));
+    group.addEventListener('click', () => {
+      /* A pan that started on this marker ends with a click on it too —
+         that click is the drag's tail, not a selection. */
+      if (suppressMarkerClick) return;
+      select(event.id);
+    });
     group.addEventListener('keydown', (keydownEvent) => {
       if (keydownEvent.key === 'Enter' || keydownEvent.key === ' ') {
         keydownEvent.preventDefault();
         select(event.id);
       }
     });
-    svg.append(group);
+    plot.append(group);
   }
 
+  /* Pan + zoom gestures, resolved from each event's own coordinates,
+     never from hover state. Pointer capture rides on the pressed
+     element itself, so a press on a marker still delivers its click
+     to that marker; a drag past the 4px threshold pans instead, and
+     the click it ends with is suppressed (see the marker handler).
+     The svg carries touch-action: pan-y, so vertical gestures keep
+     scrolling the page while horizontal ones pan. */
+  const svgX = (clientX) => {
+    const rect = svg.getBoundingClientRect();
+    return (clientX - rect.left) * (state.geom.width / rect.width);
+  };
+  const msAtClientX = (clientX) => {
+    const geom = state.geom;
+    return geom.t0 + ((svgX(clientX) - geom.view.left) / geom.view.plotW) * (geom.t1 - geom.t0);
+  };
+  svg.addEventListener('pointerdown', (event) => {
+    if (!state.geom) return;
+    try { event.target.setPointerCapture?.(event.pointerId); } catch { /* older engines */ }
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 1) {
+      gesture = {
+        moved: false,
+        winT0: state.geom.t0,
+        span: state.geom.t1 - state.geom.t0,
+        x0: event.clientX,
+      };
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      gesture = {
+        pinch: true,
+        moved: true,
+        dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+        span: state.geom.t1 - state.geom.t0,
+        midMs: msAtClientX((a.x + b.x) / 2),
+      };
+      host.classList.add('is-dragging');
+      state.hoverLayer?.replaceChildren();
+    }
+  });
   svg.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch') return;
     const geom = state.geom;
     if (!geom) return;
-    const rect = svg.getBoundingClientRect();
-    const px = (event.clientX - rect.left) * (geom.width / rect.width);
-    const ms = geom.t0 + ((px - geom.view.left) / geom.view.plotW) * (geom.t1 - geom.t0);
+    if (pointers.has(event.pointerId)) {
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    }
+    if (gesture?.pinch && pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const newSpan = gesture.span * (gesture.dist / dist);
+      const frac = Math.min(Math.max((svgX((a.x + b.x) / 2) - geom.view.left) / geom.view.plotW, 0), 1);
+      setZoom(gesture.midMs - frac * newSpan, newSpan);
+      scheduleRender();
+      return;
+    }
+    if (gesture && !gesture.pinch && pointers.size === 1) {
+      const dx = event.clientX - gesture.x0;
+      if (Math.abs(dx) > 4) gesture.moved = true;
+      if (gesture.moved) {
+        host.classList.add('is-dragging');
+        const rect = svg.getBoundingClientRect();
+        const dMs = -((dx / rect.width) * geom.width / geom.view.plotW) * gesture.span;
+        setZoom(gesture.winT0 + dMs, gesture.span);
+        state.hoverLayer?.replaceChildren();
+        scheduleRender();
+        return;
+      }
+    }
+    if (event.pointerType === 'touch') return;
+    const ms = msAtClientX(event.clientX);
     let best = null;
     for (const point of geom.points) {
       if (!best || Math.abs(point.t - ms) < Math.abs(best.t - ms)) best = point;
@@ -309,9 +469,52 @@ function renderChart() {
     );
     $('momentCursor').textContent = `${fmtDate(best.t)} · ${fmtPrice(best.v)}`;
   });
+  const endPointer = (event) => {
+    const finished = gesture;
+    pointers.delete(event.pointerId);
+    if (pointers.size === 1 && finished?.pinch) {
+      /* One finger lifted mid-pinch: the remaining finger keeps
+         panning, re-anchored where it is now. */
+      const [remaining] = [...pointers.values()];
+      gesture = {
+        moved: true,
+        winT0: state.geom.t0,
+        span: state.geom.t1 - state.geom.t0,
+        x0: remaining.x,
+      };
+      return;
+    }
+    if (pointers.size) return;
+    gesture = null;
+    host.classList.remove('is-dragging');
+    if (finished?.moved) {
+      suppressMarkerClick = true;
+      setTimeout(() => { suppressMarkerClick = false; }, 0);
+    }
+  };
+  svg.addEventListener('pointerup', endPointer);
+  svg.addEventListener('pointercancel', endPointer);
   svg.addEventListener('pointerleave', () => {
+    if (pointers.size) return;
     state.hoverLayer?.replaceChildren();
     syncCursor();
+  });
+  svg.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const geom = state.geom;
+    if (!geom) return;
+    const frac = Math.min(Math.max((svgX(event.clientX) - geom.view.left) / geom.view.plotW, 0), 1);
+    const span = geom.t1 - geom.t0;
+    const centreMs = geom.t0 + frac * span;
+    const newSpan = span * Math.exp(event.deltaY * 0.0015);
+    setZoom(centreMs - frac * newSpan, newSpan);
+    state.hoverLayer?.replaceChildren();
+    scheduleRender();
+  }, { passive: false });
+  svg.addEventListener('dblclick', () => {
+    if (!state.zoom) return;
+    state.zoom = null;
+    renderChart();
   });
 
   host.replaceChildren(svg);
@@ -343,7 +546,8 @@ function updateTip() {
       el('span', { class: 'moment-tip-title' }, event.title),
     ),
     el('div', { class: 'moment-tip-meta num' },
-      `${fmtDate(event.ms)} · `,
+      el('strong', {}, fmtDate(event.ms)),
+      ' · ',
       el('strong', {}, fmtPrice(event.close)),
     ),
   );
@@ -390,7 +594,8 @@ function renderReadout() {
       el('h3', { class: 'moment-readout-title' }, event.title),
     ),
     el('p', { class: 'moment-readout-date' },
-      `${fmtDate(event.ms)} · ${t('moment.btcWeeklyClose')} `,
+      el('strong', { class: 'num' }, fmtDate(event.ms)),
+      ` · ${t('moment.btcWeeklyClose')} `,
       el('strong', { class: 'num' }, fmtPrice(event.close)),
     ),
     el('p', { class: 'moment-readout-summary' }, event.summary),
@@ -436,6 +641,7 @@ function renderChips() {
       'aria-pressed': String(state.category === value),
       onclick: () => {
         state.category = value;
+        state.zoom = null;
         renderChips();
         renderChart();
         renderTimeline();
@@ -497,6 +703,7 @@ async function init() {
     slot.append(selectBox(rangeSelect, 'calendar'));
     rangeSelect.addEventListener('change', () => {
       state.range = rangeSelect.value;
+      state.zoom = null;
       renderChart();
     });
   }
@@ -506,6 +713,7 @@ async function init() {
       button.addEventListener('click', () => {
         if (state.scale === button.dataset.scale) return;
         state.scale = button.dataset.scale;
+        state.zoom = null;
         syncScaleToggle();
         renderChart();
       });

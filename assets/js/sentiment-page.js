@@ -1,5 +1,5 @@
 import { fetchPlatformPulse } from './sentiment-data.js';
-import { fmtUsd, fmtPct, fmtClock, el } from './utils.js';
+import { fmtUsd, fmtPct, el } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { brandedSourceLink } from './source-brands.js';
 
@@ -189,7 +189,6 @@ async function load({ force = false } = {}) {
   renderPlatforms(data);
   renderChains(data);
   renderCoverage(data);
-  $('updatedAt').textContent = fmtClock(data.fetchedAt);
   $('cacheState').textContent = data.cached ? 'backend cache' : 'fresh response';
   setStatus('Platform metrics ready', 'ok');
 }
@@ -209,7 +208,6 @@ function init() {
         renderPlatforms(data);
         renderChains(data);
         renderCoverage(data);
-        $('updatedAt').textContent = fmtClock(data.fetchedAt);
         $('cacheState').textContent = 'fresh response';
       },
     },

@@ -694,7 +694,6 @@ function renderPage() {
   }
 
   renderChart($('revChart'), series);
-  $('updatedAt').textContent = t('projects.snapshotLine').replace('{date}', fmtAsOf(snapshot.asOf));
   setStatus(t('projects.statusDetail').replace('{name}', project.name), 'ok');
 }
 
@@ -734,7 +733,6 @@ window.addEventListener('localechange', () => {
   if (revenue.length && revenue.length < 60) {
     $('kpiChangeNote').textContent = t('projects.daysCaptured').replace('{days}', String(revenue.length));
   }
-  $('updatedAt').textContent = t('projects.snapshotLine').replace('{date}', fmtAsOf(snapshot.asOf));
   setStatus(t('projects.statusDetail').replace('{name}', project.name), 'ok');
 });
 

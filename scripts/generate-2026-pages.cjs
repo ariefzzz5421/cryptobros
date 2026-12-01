@@ -381,7 +381,7 @@ function template(item) {
   </section>
 
 </main>
-<footer class="site-foot wrap"><p>Research cutoff: 11 Aug 2026 · live snapshots: CoinGecko · <span id="updatedAt">—</span></p><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
+<footer class="site-foot wrap"><p>Research cutoff: 11 Aug 2026 · live snapshots: CoinGecko</p><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/memecoin-2026-detail.js"></script>
 </body>

@@ -1,4 +1,4 @@
-import { fmtClock, fmtUsd, el } from './utils.js';
+import { fmtUsd, el } from './utils.js';
 import { t, localeTag } from './i18n.js';
 import { rankBoard, rankCard, tableScroll } from './ranking-board.js';
 import { chainLabel } from './chain-brands.js';
@@ -105,7 +105,7 @@ function launchpadRow(launchpad) {
   const cumulative = launchpadCumulative(launchpad.id);
   const isRanked = Number.isFinite(launchpad.rank);
   const metricNote = launchpad.metricsStale
-    ? t('lp.fallbackSnapshot').replace('{time}', fmtClock(launchpad.metricsAsOf))
+    ? t('lp.fallbackSnapshot')
     : isRanked ? t('lp.rankingMetric') : t('lp.notIndexed');
   const revenueNote = launchpad.metricsStale
     ? t('lp.defillamaFallback')
@@ -241,7 +241,6 @@ function render(data) {
   $('candidateCount').textContent = t('lp.candidatesMonitored').replace('{count}', String(data.candidateCount));
   $('verifiedProjectCount').textContent = String(verifiedCount);
   $('launchpadMethod').textContent = data.methodology;
-  $('updatedAt').textContent = fmtClock(data.fetchedAt);
   $('launchpadRanking').replaceChildren(launchpadTable(data));
   setStatus(data.partial ? t('lp.statusReadyPartial') : t('lp.statusReady'), data.partial ? 'busy' : 'ok');
 }

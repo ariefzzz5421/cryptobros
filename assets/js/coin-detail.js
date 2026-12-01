@@ -1,4 +1,4 @@
-import { fmtUsd, fmtPrice, fmtPct, fmtClock, el } from './utils.js';
+import { fmtUsd, fmtPrice, fmtPct, el } from './utils.js';
 import { CASES } from './cases-config.js';
 import { fetchDexLaunch, renderDexScreenerChart } from './dexscreener.js';
 import { brandedSourceLink } from './source-brands.js';
@@ -243,9 +243,6 @@ function renderMarket() {
     dexLaunchPayload,
   );
   $('sourceLinks').replaceChildren(...tokenSources().map((source) => brandedSourceLink(source)));
-  $('updatedAt').textContent = fmtClock(
-    tokenPayload?.fetchedAt || dexLaunchPayload?.fetchedAt || Date.now(),
-  );
 }
 
 function mergeIdentity(payload) {

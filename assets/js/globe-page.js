@@ -13,7 +13,7 @@ import {
 import { aggregateJurisdictions } from './analytics.js';
 import { GlobeMap, attachFullscreenToggle } from './globe-map.js';
 import { renderSeqLegend } from './hours.js';
-import { fmtUsd, fmtUsdShort, fmtNum, fmtClock, el, seqColor } from './utils.js';
+import { fmtUsd, fmtUsdShort, fmtNum, el, seqColor } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { t } from './i18n.js';
 import { flagImage } from './country-flags.js';
@@ -40,7 +40,6 @@ function renderSourceState() {
     ? `${t('map.globeReady')} · ${t('map.retainedCoverage').replace('{count}', String(state.coverage.countries))}`
     : `${t('map.globeReady')} · ${source}`;
   setStatus(text, 'ok');
-  $('updatedAt').textContent = fmtClock(state.fetchedAt || Date.now());
 }
 
 function renderMapData(exchanges, btc) {

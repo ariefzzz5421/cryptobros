@@ -8,7 +8,7 @@
    estimate; the only derived numbers on the page are the two September
    2026 trend points, flagged derived wherever they appear. */
 
-import { el, fmtClock, fmtNum } from './utils.js';
+import { el, fmtNum } from './utils.js';
 import { t, localeTag } from './i18n.js';
 import { rankBoard, rankCard } from './ranking-board.js';
 import { renderPaymentsChart } from './payments-chart.js';
@@ -121,7 +121,6 @@ function renderKpis() {
   $('kpiAgentic').textContent = fmtNum(totals.agentic.octCount);
   $('kpiAgenticSub').textContent = `${fmtMom(totals.agentic.momPct)} · ${t('pay.worth')} ${fmtUsdExact(totals.agentic.octValueUsd)} · ${fmtNum(totals.agentic.allTimeCount)} ${t('pay.allTime')}`;
   $('asOfLabel').textContent = state.data.asOf;
-  $('updatedAt').textContent = fmtClock(Date.now());
 }
 
 /* --- trend chart ---------------------------------------------------------- */

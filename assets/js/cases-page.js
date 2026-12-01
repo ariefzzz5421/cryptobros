@@ -1,5 +1,5 @@
 import { CASES } from './cases-config.js';
-import { fmtUsd, fmtPrice, fmtPct, fmtClock, el } from './utils.js';
+import { fmtUsd, fmtPrice, fmtPct, el } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { findToken, tokenDetailHref } from './token-registry.js';
 import { rankBoard, rankCard } from './ranking-board.js';
@@ -34,7 +34,7 @@ function renderUniverse() {
   $('kpiCount').textContent = String(coins.length);
   $('kpiTotal').textContent = fmtUsd(coins.reduce((sum, coin) => sum + (coin.mcap || 0), 0));
   $('kpiUpdated').textContent =
-    `${state.overview.source?.memecoins || 'Partial source'} · ${fmtClock(state.overview.fetchedAt)}`;
+    state.overview.source?.memecoins || 'Partial source';
 
   const table = el('table', { class: 'data-table market-leader-table' });
   table.append(el('thead', {}, el('tr', {},
@@ -130,7 +130,6 @@ async function refresh() {
   state.overview = await market('overview');
   renderUniverse();
   renderCurated();
-  $('updatedAt').textContent = fmtClock(state.overview.fetchedAt);
   setStatus('Market data ready', 'ok');
 }
 

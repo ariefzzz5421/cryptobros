@@ -91,7 +91,6 @@ function renderKpis() {
   $('kpiTopSub').textContent = `${fmtUsdExact(top.revenue30d)} · ${fmtPct((top.revenue30d / combined) * 100)} ${t('projects.ofCombined', 'of combined top-10 revenue')}`;
   $('kpiFees').textContent = fmtUsdExact(fees);
   $('asOfLabel').textContent = fmtAsOf(state.data.asOf);
-  $('updatedAt').textContent = t('projects.snapshotLine').replace('{date}', fmtAsOf(state.data.asOf));
 }
 
 /* The timeframe dropdown (v8 §7.1 compact Select, Calendar glyph):

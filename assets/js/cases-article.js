@@ -11,7 +11,7 @@ import { fetchCaseMarkets } from './cases-data.js';
 import { fmtDate, fmtDuration, DAY } from './cases-chart.js';
 import { fetchDexLaunch, renderDexScreenerChart } from './dexscreener.js';
 import { brandedSourceLink } from './source-brands.js';
-import { fmtUsd, fmtPrice, fmtPct, fmtClock, el } from './utils.js';
+import { fmtUsd, fmtPrice, fmtPct, el } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { findToken } from './token-registry.js';
 import { renderTokenLore } from './token-lore.js';
@@ -206,7 +206,6 @@ async function refreshMarkets({ force = false } = {}) {
   renderSummary();
   renderFacts();
   renderMeta();
-  $('updatedAt').textContent = fmtClock(Date.now());
 }
 
 async function load() {

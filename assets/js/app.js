@@ -13,7 +13,7 @@ import { renderDivLegend } from './treemap.js';
 import { MARKETCAP_SNAPSHOT } from './marketcap-snapshot.js';
 import { renderMarketCapTreemap, renderMarketCapTop10, dominanceOf, fmtDom } from './marketcap-treemap.js';
 import {
-  fmtUsd, fmtUsdShort, fmtPct, fmtNum, fmtPrice, fmtClock,
+  fmtUsd, fmtUsdShort, fmtPct, fmtNum, fmtPrice,
   pad2, el, debounce, seqColor, perceptual,
 } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
@@ -394,10 +394,9 @@ function renderMemeMarketShare() {
     ? t('home.categoryTotalNote')
     : `${t('home.partialPrefix')} · ${coverageLabel(market.coverage)}`;
   $('heroMarketSource').textContent = market.isCategoryTotal
-    ? t('home.categoryStamp').replace('{time}', fmtClock(market.updatedAt || Date.now()))
+    ? t('home.categoryStamp')
     : t('home.coverageFallbackStamp')
-      .replace('{coverage}', coverageLabel(market.coverage))
-      .replace('{time}', fmtClock(market.updatedAt || Date.now()));
+      .replace('{coverage}', coverageLabel(market.coverage));
 
   holder.replaceChildren(
     el('div', { class: 'market-share-bar', role: 'img', 'aria-label': t('home.shareBarAria') },
@@ -482,7 +481,6 @@ async function boot({ force = false } = {}) {
     renderMemeMarketShare();
   }
 
-  $('footUpdated').textContent = fmtClock(Date.now());
   state.overviewStamp = overviewStamp();
   status(t('home.marketDataReady'), 'ok', `BTC ${fmtPrice(state.btcPrice)}`);
 }
@@ -574,7 +572,6 @@ function init() {
         state.agg = aggregateJurisdictions(exchanges, btc);
         renderMemeMarketShare();
         renderMapSection();
-        $('footUpdated').textContent = fmtClock(Date.now());
       },
     },
   ]);

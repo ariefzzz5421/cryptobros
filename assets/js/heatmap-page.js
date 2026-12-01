@@ -10,7 +10,7 @@
 import { fetchMemecoins } from './datasource.js';
 import { renderTreemap, renderDivLegend, renderCoinTable, CHANGE_FIELDS } from './treemap.js';
 import { tokenDetailHref } from './token-registry.js';
-import { fmtUsd, fmtClock, el, debounce } from './utils.js';
+import { fmtUsd, el, debounce } from './utils.js';
 import { t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -163,8 +163,6 @@ async function boot() {
     $('treemap').innerHTML = `<p class="error">${t('home.memecoinUnavailable')}</p>`;
     status(t('home.marketDataReady'), 'ok');
   }
-  const updated = $('updatedAt');
-  if (updated) updated.textContent = fmtClock(Date.now());
 }
 
 function init() {
