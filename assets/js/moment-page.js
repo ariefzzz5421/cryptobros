@@ -253,10 +253,12 @@ function renderChart() {
 
   /* Event markers: one focusable group per event inside the range and
      the active category, seated on the nearest weekly close. */
+  state.selectedXY = null;
   for (const event of visibleEvents(points)) {
     const x = xFor(event.ms);
     const y = yFor(event.close);
     const isSelected = event.id === state.selectedId;
+    if (isSelected) state.selectedXY = { x, y };
     const group = svgEl('g', {
       class: 'moment-marker-g',
       role: 'button',
@@ -314,6 +316,7 @@ function renderChart() {
 
   host.replaceChildren(svg);
   syncCursor();
+  updateTip();
 }
 
 function syncCursor() {
@@ -321,6 +324,55 @@ function syncCursor() {
   if (!cursor) return;
   const event = selectedEvent();
   cursor.textContent = event ? `${fmtDate(event.ms)} · ${fmtPrice(event.close)}` : '';
+}
+
+/* The pinned preview box on the chart itself: the selected event's
+   title and its exact weekly close, floated at the marker with a
+   pointer triangle. Hidden whenever the selected marker falls outside
+   the current range/category view. */
+function updateTip() {
+  const tip = $('momentTip');
+  if (!tip) return;
+  const event = selectedEvent();
+  const xy = state.selectedXY;
+  const geom = state.geom;
+  if (!event || !xy || !geom) { tip.hidden = true; return; }
+  tip.replaceChildren(
+    el('span', { class: 'moment-tip-head' },
+      el('span', { class: 'moment-tip-dot', style: { background: CATEGORY_VAR[event.category] } }),
+      el('span', { class: 'moment-tip-title' }, event.title),
+    ),
+    el('div', { class: 'moment-tip-meta num' },
+      `${fmtDate(event.ms)} · `,
+      el('strong', {}, fmtPrice(event.close)),
+    ),
+  );
+  tip.hidden = false;
+  const xPct = (xy.x / geom.width) * 100;
+  const yPct = (xy.y / geom.height) * 100;
+  const below = yPct < 34;
+  tip.classList.toggle('is-below', below);
+  tip.style.left = `${xPct}%`;
+  tip.style.top = `${yPct}%`;
+  const shiftX = xPct < 20 ? '-14%' : xPct > 80 ? '-86%' : '-50%';
+  tip.style.transform = below
+    ? `translate(${shiftX}, 20px)`
+    : `translate(${shiftX}, calc(-100% - 20px))`;
+  /* Aim the triangle at the marker: measure where the box actually
+     landed and offset the arrow by the difference. */
+  const wrap = tip.parentElement;
+  if (wrap) {
+    const wrapRect = wrap.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+    if (wrapRect.width && tipRect.width) {
+      const markerPx = (xPct / 100) * wrapRect.width;
+      const arrowPx = Math.min(
+        Math.max(markerPx - (tipRect.left - wrapRect.left), 12),
+        tipRect.width - 12,
+      );
+      tip.style.setProperty('--tip-arrow-x', `${arrowPx}px`);
+    }
+  }
 }
 
 function renderReadout() {
@@ -368,7 +420,7 @@ function renderTimeline() {
     el('span', { class: 'moment-row-date' }, fmtDate(event.ms)),
     el('span', { class: 'moment-row-dot', style: { background: CATEGORY_VAR[event.category] } }),
     el('span', { class: 'moment-row-main' },
-      el('span', { class: 'moment-row-title' }, flagImg(event, 18, 13), event.title),
+      el('span', { class: 'moment-row-title' }, flagImg(event, 18, 13), el('span', { class: 'moment-row-title-text' }, event.title)),
       el('span', { class: 'moment-row-summary' }, event.summary),
     ),
   )));
