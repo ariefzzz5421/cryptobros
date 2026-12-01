@@ -57,11 +57,10 @@ const template = (item) => `<!DOCTYPE html>
     <nav class="primary-nav"></nav>
     <div class="head-actions"></div>
   </div>
-  <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Loading project…</span></div>
 </header>
 
 <main class="wrap" id="projectMain">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span>/</span><span>${escape(item.name)}</span></nav>
+  <div class="detail-nav"><a class="back-btn" href="/projects/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Back</span></a><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span>/</span><span>${escape(item.name)}</span></nav></div>
 
   <section class="panel">
     <div class="project-masthead">
@@ -69,7 +68,6 @@ const template = (item) => `<!DOCTYPE html>
       <div class="project-masthead-copy">
         <p class="doc-kicker">Project revenue · #${item.rank} of 10</p>
         <h2 class="doc-title">${escape(item.name)}</h2>
-        <div class="doc-meta" id="docMeta"></div>
       </div>
     </div>
     <div class="hero-kpis project-kpis">
@@ -83,7 +81,6 @@ const template = (item) => `<!DOCTYPE html>
   <section class="panel">
     <div class="panel-head">
       <div>
-        <p class="eyebrow">Revenue</p>
         <h2>Daily revenue</h2>
       </div>
     </div>

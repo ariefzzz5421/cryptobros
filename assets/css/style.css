@@ -1460,7 +1460,7 @@ h1, h2, h3 {
 
 /* ---------------- Footer & toast ---------------- */
 
-.site-foot { padding: 24px 20px 40px; font-size: 12px; color: var(--ink-2); border-top: 1px solid var(--border); margin-top: 8px; }
+.site-foot { padding: 24px 20px 40px; font-size: 12px; color: var(--ink-2); border-top: 1px solid var(--border); margin-top: var(--space-6); }
 .site-foot p { margin: 0 0 4px; }
 
 /* ---------------- Routed pages ---------------- */
@@ -1910,8 +1910,38 @@ h1, h2, h3 {
   padding-top: var(--space-5);
   color: var(--muted);
   font-size: 12px;
+  font-weight: 700;
 }
 .breadcrumb a { color: var(--ink-2); text-decoration: none; }
+/* Detail-page top row: a back button beside the (bold) breadcrumb — the
+   same treatment on every generated detail family. */
+.detail-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  min-width: 0;
+}
+.detail-nav .breadcrumb { padding-top: 0; }
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  min-height: 36px;
+  padding: 7px 12px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: background .14s, border-color .14s;
+}
+.back-btn:hover { background: var(--surface-hover); border-color: var(--ink-20); }
+.back-btn svg { width: 15px; height: 15px; flex: none; }
 .detail-dossier { max-width: 1160px; }
 .dynamic-token-hero { padding-block: var(--space-6); }
 .dossier-facts {
@@ -5642,12 +5672,27 @@ a.rank-card-title::after {
 .project-masthead { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
 .project-masthead-copy { min-width: 0; }
 .project-masthead-copy .doc-title { margin: 0; }
-.project-kpis { margin-top: var(--space-4); }
+.project-kpis { margin-top: var(--space-4); gap: var(--space-2); align-items: start; }
+/* Compact, content-sized stat cards: no forced min-height and no
+   bottom-anchored content, so no empty void under the sub-lines. These
+   rules sit after the shared .hero-kpis sizing on purpose — the home
+   hero keeps its tall cards, project dashboards do not. */
+.project-kpis article {
+  min-height: 0;
+  padding: var(--space-3);
+  justify-content: flex-start;
+}
+.project-kpis strong { margin-top: var(--space-1); }
+.project-kpis small { margin-top: 2px; }
 .project-kpis .up { color: var(--up); }
 .project-kpis .down { color: var(--down); }
 
 /* Daily revenue area chart (shadcn language via .chart-shadcn). */
 .chart-shadcn .history-area { fill: var(--chart-1); opacity: .16; stroke: none; }
+/* Pan/zoom variant (projects detail): horizontal drags pan the window,
+   vertical gestures still scroll the page. */
+.pz-stage .history-overlay { touch-action: pan-y; cursor: grab; }
+.pz-stage.is-dragging .history-overlay { cursor: grabbing; }
 .chart-shadcn .history-hover-dot { fill: var(--chart-1); stroke: var(--plane); stroke-width: 2; }
 /* The payments controls stay on one row (toggle left, month select
    right) wherever they fit, instead of stacking like the generic
@@ -6165,6 +6210,9 @@ html.page-leaving main {
 
 /* --- standard footer: brand left, live WIB date/time right ------------- */
 .foot-bar {
+  /* Breathing room above the standard bar: it never hugs the footer's own
+     provenance rows or the panel above the footer. */
+  margin-top: var(--space-5);
   display: flex;
   align-items: center;
   justify-content: space-between;

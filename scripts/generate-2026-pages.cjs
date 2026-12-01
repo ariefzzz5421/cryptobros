@@ -312,11 +312,10 @@ function template(item) {
     <nav class="primary-nav"></nav>
     <div class="head-actions"></div>
   </div>
-  <div class="status-bar wrap"><span class="dot busy" id="statusDot"></span><span id="statusText">Article ready · loading live market data</span></div>
 </header>
 
 <main class="wrap case-doc" id="article">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/2026-memecoins/">Breakouts</a><span>/</span><span>${item.symbol}</span></nav>
+  <div class="detail-nav"><a class="back-btn" href="/2026-memecoins/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Back</span></a><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/2026-memecoins/">Breakouts</a><span>/</span><span>${item.symbol}</span></nav></div>
 
   <header class="doc-masthead">
     <img class="doc-logo" id="eventLogo" src="${item.logo}" alt="${item.name} logo" width="104" height="104" decoding="async">

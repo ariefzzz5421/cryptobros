@@ -11,9 +11,14 @@ const slug = document.body.dataset.event;
 let eventRecord = null;
 let dexLaunchPayload = null;
 
+/* Detail pages no longer render a status bar (the readiness line lives
+   in the backend now); the machinery stays, it just no-ops without one. */
 function setStatus(text, kind = 'busy') {
-  $('statusText').textContent = text;
-  $('statusDot').className = `dot ${kind}`;
+  const textEl = $('statusText');
+  const dotEl = $('statusDot');
+  if (!textEl || !dotEl) return;
+  textEl.textContent = text;
+  dotEl.className = `dot ${kind}`;
 }
 
 const fmtDate = (value) => new Intl.DateTimeFormat(localeTag(), {

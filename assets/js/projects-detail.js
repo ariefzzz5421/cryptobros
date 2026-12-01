@@ -11,7 +11,6 @@
 
 import { el, fmtUsd } from './utils.js';
 import { t, localeTag } from './i18n.js';
-import { chainChips } from './chain-icons.js';
 import { selectBox } from './select-box.js';
 
 const $ = (id) => document.getElementById(id);
@@ -76,29 +75,74 @@ function fmtTick(value) {
   return `$${Math.round(value)}`;
 }
 
-/* X labels: at most ~6, always including the first and last day, chosen
-   on an even stride so they can never crowd (same rule as the payments
-   chart's labelIndices, restated for a date axis). */
-function labelIndices(count, maxLabels = 6) {
-  if (count <= maxLabels) return Array.from({ length: count }, (_, i) => i);
-  const step = Math.ceil((count - 1) / (maxLabels - 1));
-  const indices = [];
-  for (let i = 0; i < count; i += step) indices.push(i);
-  if (indices.at(-1) !== count - 1) indices.push(count - 1);
-  return indices;
+/* X ticks generated from the visible window, formatted by its span:
+   ≤120 days read as day + month ("12 Nov"), ≤~2 years as month + year
+   ("Nov 25"), longer spans as plain years ("2019"). The first and last
+   visible days are always candidates; every label is clamped inside
+   the plot and a collision pass drops any label whose box would touch
+   its neighbour, so no label ever overlaps or clips. Widths are
+   generous estimates for the 12px axis font. */
+const TICK_WIDTH = { day: 44, month: 50, year: 36 };
+function axisTicks(rows, x, plotLeft, plotRight) {
+  if (!rows.length) return [];
+  const firstTs = rows[0][0];
+  const lastTs = rows.at(-1)[0];
+  const spanDays = (lastTs - firstTs) / DAY;
+  const mode = spanDays <= 120 ? 'day' : spanDays <= 730 ? 'month' : 'year';
+  const format = mode === 'day'
+    ? fmtDayShort
+    : mode === 'month'
+      ? fmtMonthShort
+      : (ts) => String(new Date(ts * 1000).getUTCFullYear());
+  const half = TICK_WIDTH[mode] / 2;
+  const candidates = [firstTs];
+  if (mode === 'day') {
+    const stride = spanDays <= 45 ? 7 : spanDays <= 90 ? 14 : 21;
+    for (let ts = firstTs + stride * DAY; ts < lastTs; ts += stride * DAY) candidates.push(ts);
+  } else if (mode === 'month') {
+    const first = new Date(firstTs * 1000);
+    let ts = Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 1) / 1000;
+    while (ts < lastTs) {
+      candidates.push(ts);
+      const cursor = new Date(ts * 1000);
+      ts = Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, 1) / 1000;
+    }
+  } else {
+    const firstYear = new Date(firstTs * 1000).getUTCFullYear();
+    for (let year = firstYear; ; year += 1) {
+      const ts = Date.UTC(year, 0, 1) / 1000;
+      if (ts >= lastTs) break;
+      if (ts > firstTs) candidates.push(ts);
+    }
+  }
+  candidates.push(lastTs);
+  const kept = [];
+  for (const ts of candidates) {
+    const label = format(ts);
+    if (kept.length && kept.at(-1).label === label) continue;
+    const cx = Math.min(Math.max(x(ts), plotLeft + half), plotRight - half);
+    if (kept.length && cx - half < kept.at(-1).cx + kept.at(-1).half + 6) continue;
+    kept.push({ ts, label, cx, half });
+  }
+  return kept;
 }
 
+/* Detail pages no longer render a status bar (the readiness line lives
+   in the backend now); the machinery stays, it just no-ops without one. */
 function setStatus(text, kind = 'busy') {
-  $('statusText').textContent = text;
-  $('statusDot').className = `dot ${kind}`;
+  const textEl = $('statusText');
+  const dotEl = $('statusDot');
+  if (!textEl || !dotEl) return;
+  textEl.textContent = text;
+  dotEl.className = `dot ${kind}`;
 }
 
 const RANGES = [
   ['90d', '90D', 90],
   ['1y', '1Y', 365],
-  ['all', null, Infinity],
+  ['max', 'MAX', Infinity],
 ];
-const rangeLabel = (key, label) => (key === 'all' ? t('common.all') : label);
+const MIN_WINDOW = 7 * DAY;
 
 function renderChart(holder, series) {
   const revenue = series?.revenue || [];
@@ -107,39 +151,61 @@ function renderChart(holder, series) {
     holder.replaceChildren(el('p', { class: 'doc-note' }, t('projects.noSeries')));
     return;
   }
-  const state = { range: '1y', hover: null, selectedTs: revenue.at(-1)[0] };
+  const fullStart = revenue[0][0];
+  const fullEnd = revenue.at(-1)[0];
+  const fullSpan = Math.max(fullEnd - fullStart, DAY);
+
+  /* The timeframe Select sets the base window; pan/zoom then moves the
+     window freely until a timeframe is picked again or a double-click
+     restores the base window. */
+  const baseWindow = (rangeKey) => {
+    const days = RANGES.find(([key]) => key === rangeKey)[2];
+    if (!Number.isFinite(days) || days * DAY >= fullSpan) return { start: fullStart, end: fullEnd };
+    return { start: fullEnd - (days - 1) * DAY, end: fullEnd };
+  };
+  const state = {
+    range: '1y',
+    hover: null,
+    selectedTs: fullEnd,
+    win: baseWindow('1y'),
+  };
+  const setWindow = (start, span) => {
+    const clampedSpan = Math.min(Math.max(span, Math.min(MIN_WINDOW, fullSpan)), fullSpan);
+    const clampedStart = Math.min(Math.max(start, fullStart), fullEnd - clampedSpan);
+    state.win = { start: clampedStart, end: clampedStart + clampedSpan };
+  };
+  let drawQueued = false;
+  const scheduleDraw = () => {
+    if (drawQueued) return;
+    drawQueued = true;
+    requestAnimationFrame(() => { drawQueued = false; draw(); });
+  };
 
   /* v8 §7.1: the range is a compact dropdown box with a Clock glyph,
-     not a pill row — same ranges, same default, same slicing. */
+     not a pill row. MAX renders the protocol's entire baked series. */
   const rangeSelect = el('select', { class: 'month-select', 'aria-label': t('projects.chartRangeAria') });
-  rangeSelect.append(...RANGES.map(([key, label]) => el('option', { value: key }, rangeLabel(key, label))));
+  rangeSelect.append(...RANGES.map(([key, label]) => el('option', { value: key }, label)));
   rangeSelect.value = state.range;
   rangeSelect.addEventListener('change', () => {
     if (state.range === rangeSelect.value) return;
     state.range = rangeSelect.value;
+    state.win = baseWindow(state.range);
     state.hover = null;
     draw();
   });
 
   const controls = el('div', { class: 'interactive-chart-controls' }, selectBox(rangeSelect, 'clock'));
-  const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
+  const stage = el('div', { class: 'interactive-chart-stage chart-shadcn pz-stage' });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
   const coverage = el('p', { class: 'chart-coverage' });
   holder.replaceChildren(controls, stage, live, coverage);
 
-  const rowsForRange = () => {
-    const days = RANGES.find(([key]) => key === state.range)[2];
-    if (!Number.isFinite(days)) return revenue;
-    const lastTs = revenue.at(-1)[0];
-    return revenue.filter(([ts]) => ts >= lastTs - (days - 1) * DAY);
-  };
+  const rowsForWindow = () => revenue.filter(([ts]) => ts >= state.win.start && ts <= state.win.end);
 
   function draw() {
     rangeSelect.setAttribute('aria-label', t('projects.chartRangeAria'));
-    const allOption = rangeSelect.querySelector('option[value="all"]');
-    if (allOption) allOption.textContent = t('common.all');
     rangeSelect.value = state.range;
-    const rows = rowsForRange();
+    const rows = rowsForWindow();
     const count = rows.length;
     const found = rows.findIndex(([ts]) => ts === state.selectedTs);
     const selectedIndex = found >= 0 ? found : count - 1;
@@ -152,10 +218,12 @@ function renderChart(holder, series) {
       el('strong', {}, fmtDay(focusTs)),
       el('span', { class: 'num' }, `${t('table.revenue')} ${fmtUsd(focusValue, 2)}`),
     );
+    /* The coverage line always describes the VISIBLE window, so it
+       tracks pan/zoom as well as the timeframe Select. */
     coverage.textContent = t('projects.dailyRevenueCoverage')
-      .replace('{from}', fmtDay(revenue[0][0]))
-      .replace('{to}', fmtDay(revenue.at(-1)[0]))
-      .replace('{days}', String(revenue.length));
+      .replace('{from}', fmtDay(rows[0][0]))
+      .replace('{to}', fmtDay(rows.at(-1)[0]))
+      .replace('{days}', String(rows.length));
 
     stage.replaceChildren();
     const width = Math.max(stage.clientWidth || 720, 300);
@@ -168,8 +236,10 @@ function renderChart(holder, series) {
     const { step, top: yMax } = niceScale(max * 1.2);
     const firstTs = rows[0][0];
     const lastTs = rows.at(-1)[0];
-    const span = Math.max(lastTs - firstTs, DAY);
-    const x = (ts) => pad.left + ((ts - firstTs) / span) * plotWidth;
+    /* The x domain is the window itself, so panning slides the series
+       smoothly instead of jumping a day at a time. */
+    const span = Math.max(state.win.end - state.win.start, DAY);
+    const x = (ts) => pad.left + ((ts - state.win.start) / span) * plotWidth;
     const y = (value) => pad.top + (1 - value / yMax) * plotHeight;
 
     const root = svgNode('svg', {
@@ -197,19 +267,15 @@ function renderChart(holder, series) {
       'stroke-linejoin': 'round', 'stroke-linecap': 'round',
     }));
 
-    const longRange = (lastTs - firstTs) / DAY > 200;
-    labelIndices(count).forEach((index) => {
-      const ts = rows[index][0];
-      const isFirst = index === 0;
-      const isLast = index === count - 1;
-      const label = svgNode('text', {
-        x: isFirst ? pad.left : isLast ? width - pad.right : x(ts),
+    axisTicks(rows, x, pad.left, width - pad.right).forEach(({ label, cx }) => {
+      const text = svgNode('text', {
+        x: cx,
         y: pad.top + plotHeight + 22,
-        'text-anchor': isFirst ? 'start' : isLast ? 'end' : 'middle',
+        'text-anchor': 'middle',
         class: 'chart-axis-label',
       });
-      label.textContent = longRange ? fmtMonthShort(ts) : fmtDayShort(ts);
-      root.append(label);
+      text.textContent = label;
+      root.append(text);
     });
 
     const crosshair = svgNode('line', { y1: pad.top, y2: pad.top + plotHeight, class: 'history-crosshair', visibility: 'hidden' });
@@ -268,12 +334,18 @@ function renderChart(holder, series) {
       x: pad.left, y: pad.top, width: plotWidth, height: plotHeight,
       fill: 'transparent', class: 'history-overlay',
     });
-    /* The day index comes from the event's own coordinates — never
-       from hover state — so a plain tap (which may fire no
-       pointermove at all on touch) still selects its day. */
-    const indexFromEvent = (event) => {
+    /* Pointer x in SVG units, and the timestamp under a client x —
+       every gesture below is computed from the event's own coordinates,
+       never from hover state, so a plain tap (which may fire no
+       pointermove at all on touch) still lands on its day. */
+    const svgX = (clientX) => {
       const box = root.getBoundingClientRect();
-      const pointerTs = firstTs + (((event.clientX - box.left) / box.width) * width - pad.left) / plotWidth * span;
+      return ((clientX - box.left) / box.width) * width;
+    };
+    const tsAtClientX = (clientX) => state.win.start
+      + ((svgX(clientX) - pad.left) / plotWidth) * span;
+    const indexFromEvent = (event) => {
+      const pointerTs = tsAtClientX(event.clientX);
       let nearest = 0;
       let best = Infinity;
       rows.forEach(([ts], i) => {
@@ -282,19 +354,116 @@ function renderChart(holder, series) {
       });
       return nearest;
     };
+
+    /* Pan + zoom. A horizontal drag pans the window across the full
+       series, the wheel and a two-pointer pinch zoom it around the
+       pointer, and a double-click restores the timeframe's base
+       window. A press that never moves stays a click-to-select,
+       resolved on pointerup so a drag never also selects. The overlay
+       carries touch-action: pan-y (see .pz-stage), so vertical
+       gestures keep scrolling the page while horizontal ones pan. */
+    const pointers = new Map();
+    let gesture = null;
+    overlay.addEventListener('pointerdown', (event) => {
+      try { overlay.setPointerCapture(event.pointerId); } catch { /* older engines */ }
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 1) {
+        gesture = {
+          moved: false,
+          winStart: state.win.start,
+          span: state.win.end - state.win.start,
+          x0: event.clientX,
+        };
+      } else if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        gesture = {
+          pinch: true,
+          moved: true,
+          dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+          span: state.win.end - state.win.start,
+          midTs: tsAtClientX((a.x + b.x) / 2),
+        };
+        stage.classList.add('is-dragging');
+        state.hover = null;
+        tip.hidden = true;
+      }
+    });
     overlay.addEventListener('pointermove', (event) => {
+      if (pointers.has(event.pointerId)) {
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      }
+      if (gesture?.pinch && pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        const newSpan = gesture.span * (gesture.dist / dist);
+        const frac = Math.min(Math.max((svgX((a.x + b.x) / 2) - pad.left) / plotWidth, 0), 1);
+        setWindow(gesture.midTs - frac * newSpan, newSpan);
+        scheduleDraw();
+        return;
+      }
+      if (gesture && !gesture.pinch && pointers.size === 1) {
+        const dx = event.clientX - gesture.x0;
+        if (Math.abs(dx) > 4) gesture.moved = true;
+        if (gesture.moved) {
+          stage.classList.add('is-dragging');
+          const box = root.getBoundingClientRect();
+          const dTs = -((dx / box.width) * width / plotWidth) * gesture.span;
+          setWindow(gesture.winStart + dTs, gesture.span);
+          state.hover = null;
+          tip.hidden = true;
+          scheduleDraw();
+          return;
+        }
+      }
       const nearest = indexFromEvent(event);
       state.hover = nearest;
       placeFocus(nearest, true);
       showTip(nearest, event.clientX, event.clientY);
     });
+    const endPointer = (event) => {
+      const finished = gesture;
+      pointers.delete(event.pointerId);
+      if (pointers.size === 1 && finished?.pinch) {
+        /* One finger lifted mid-pinch: the remaining finger keeps
+           panning, re-anchored where it is now. */
+        const [remaining] = [...pointers.values()];
+        gesture = {
+          moved: true,
+          winStart: state.win.start,
+          span: state.win.end - state.win.start,
+          x0: remaining.x,
+        };
+        return;
+      }
+      if (pointers.size) return;
+      gesture = null;
+      stage.classList.remove('is-dragging');
+      if (finished && !finished.moved) {
+        state.selectedTs = rows[indexFromEvent(event)][0];
+        draw();
+      }
+    };
+    overlay.addEventListener('pointerup', endPointer);
+    overlay.addEventListener('pointercancel', endPointer);
     overlay.addEventListener('pointerleave', () => {
+      if (pointers.size) return;
       state.hover = null;
       tip.hidden = true;
       placeFocus(selectedIndex, false);
     });
-    overlay.addEventListener('click', (event) => {
-      state.selectedTs = rows[indexFromEvent(event)][0];
+    overlay.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      const frac = Math.min(Math.max((svgX(event.clientX) - pad.left) / plotWidth, 0), 1);
+      const centreTs = state.win.start + frac * span;
+      const newSpan = span * Math.exp(event.deltaY * 0.0015);
+      setWindow(centreTs - frac * newSpan, newSpan);
+      state.hover = null;
+      tip.hidden = true;
+      scheduleDraw();
+    }, { passive: false });
+    overlay.addEventListener('dblclick', () => {
+      state.win = baseWindow(state.range);
+      state.hover = null;
       draw();
     });
     root.append(overlay);
@@ -337,10 +506,6 @@ function renderPage() {
   const { project, series, snapshot } = pageState;
   if (!project) return;
   const onchain = projectChains(project);
-  $('docMeta').replaceChildren(
-    el('span', {}, project.category),
-    onchain.length ? chainChips(onchain, { size: 16 }) : el('span', { class: 'muted' }, t('projects.offChain')),
-  );
 
   $('kpiRevenue').textContent = fmtUsdExact(project.revenue30d);
   $('kpiFees').textContent = project.fees30d != null ? fmtUsdExact(project.fees30d) : '—';
@@ -400,10 +565,6 @@ window.addEventListener('localechange', () => {
      localechange listener so its range selection survives. */
   const { project, snapshot } = pageState;
   const onchain = projectChains(project);
-  $('docMeta').replaceChildren(
-    el('span', {}, project.category),
-    onchain.length ? chainChips(onchain, { size: 16 }) : el('span', { class: 'muted' }, t('projects.offChain')),
-  );
   $('kpiChainsNote').textContent = onchain.length ? t('projects.chainsWithRevenue') : t('projects.chainsNoRevenue');
   const revenue = pageState.series?.revenue || [];
   if (revenue.length && revenue.length < 60) {
