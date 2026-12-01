@@ -2801,7 +2801,14 @@
         "The duration multiplier meant a wallet registered shortly before the snapshot earned far less than a long-held name."
       ],
       "distributionMechanism": "Claim-based, open for roughly six months. Claimants had to delegate their voting power as part of the claim, and unclaimed ENS returned to the DAO treasury.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "official",
+          "label": "ENS — $ENS Token Allocation",
+          "url": "https://paragraph.com/@ens/ens-token-allocation-claiming-opens-nov-8"
+        },
+        "text": "Fully liquid at claim — no lockup or vesting applied to the airdropped tokens. The 4-year lock-up and vesting applied only to core contributors and launch advisors, and to the DAO treasury's unlock; neither applied to the 25% user airdrop."
+      },
       "productBeforeToken": "ENS had run as Ethereum's naming system for four years, with names in active use as wallet addresses and profile identities, before the token existed.",
       "lore": "ENS launched its governance token on 8 November 2021 by handing control of the naming protocol to a new DAO, with 25 million ENS reserved for addresses that had registered a .eth name before the 31 October 2021 snapshot. Claiming was itself a governance act: claimants had to vote on the four articles of the ENS constitution and delegate their voting power before receiving tokens.\n\nBy the time the window closed on 4 May 2022, 19.6 million ENS had been claimed by about 103,000 addresses, and the remaining 5.4 million unclaimed tokens were swept into the DAO treasury.",
       "whyItSucceeded": [
@@ -2875,6 +2882,11 @@
           "label": "Ethereum Foundation — Announcing May 2018 cohort of EF grants",
           "url": "https://blog.Ethereum.org/2018/05/02/announcing-may-2018-cohort-ef-grants",
           "kind": "funding"
+        },
+        {
+          "label": "ENS — $ENS Token Allocation",
+          "url": "https://paragraph.com/@ens/ens-token-allocation-claiming-opens-nov-8",
+          "kind": "official"
         }
       ],
       "coingeckoId": "ethereum-name-service",
@@ -2892,6 +2904,7 @@
           "tokensDistributedNote": "19.6M ENS dari alokasi 25M diklaim selama jendela tersebut. Sisa yang tidak diklaim kembali ke perbendaharaan DAO.",
           "maxSupplyNote": "100 million ENS dicetak saat peluncuran, tetapi ini bukan batas yang keras: sebagai pemilik kontrak token, ENS DAO dapat mencetak hingga 2% dari total pasokan saat ini sekali per tahun, sehingga pasokan dapat tumbuh melampaui 100 million.",
           "tokenPriceNote": "Tidak ada harga distribusi per token yang diterbitkan di sini: angka $500M adalah agregat yang dilaporkan CoinDesk untuk airdrop ini, dan laporannya mengaitkan angka tersebut dengan nilai pasar yang beredar pada saat itu, bukan dengan harga distribusi per token, sehingga menurunkan harga darinya akan salah menyatakan keduanya.",
+          "airdropVestingText": "Sepenuhnya likuid saat klaim — tidak ada lockup atau vesting yang berlaku untuk token airdrop. Lock-up dan vesting 4 tahun hanya berlaku untuk kontributor inti dan penasihat peluncuran, serta pembukaan kunci perbendaharaan DAO; keduanya tidak berlaku untuk airdrop pengguna sebesar 25%.",
           "whyItSucceeded": [
             {
               "factor": "Penggunaan produk sebelum token",
@@ -2951,6 +2964,7 @@
           "tokensDistributedNote": "25M 分配中的 19.6M ENS 在窗口内被领取。未领取的余量返回 DAO 金库。",
           "maxSupplyNote": "100 million ENS 在上线时铸造，但这不是硬性上限：作为代币合约的所有者，ENS DAO 每年可以铸造最多相当于当前总供应量 2% 的代币，因此供应量可以增长超过 100 million。",
           "tokenPriceNote": "此处没有公布每代币分发价格：$500M 这个数字是 CoinDesk 报告的这次空投的总价值，其报告将该数字与代币当时的流通市值联系起来，而不是与每代币分发价格联系起来，因此从中推导价格会同时误报两者。",
+          "airdropVestingText": "领取时完全流动——空投代币没有任何锁定期或归属安排。4 年的锁定期和归属仅适用于核心贡献者和启动顾问，以及 DAO 金库的解锁；两者均不适用于 25% 的用户空投。",
           "whyItSucceeded": [
             {
               "factor": "代币之前已有产品使用",
@@ -3010,6 +3024,7 @@
           "tokensDistributedNote": "25Mの配分のうち19.6M ENSが期間中に請求された。未請求分はDAOトレジャリーに戻された。",
           "maxSupplyNote": "ローンチ時に100 million ENSが発行されたが、これは厳密な上限ではない。トークンコントラクトの所有者であるENS DAOは、現在の総供給量の最大2%までを年1回発行できるため、供給量は100 millionを超えて増える可能性がある。",
           "tokenPriceNote": "ここではトークン当たりの配布価格は公表しない。$500Mという数値はCoinDeskが報告したこの配布の総額であり、その報道はこの数値を当時のトークンの流通時価総額に結び付けているもので、トークン当たりの配布価格に結び付けたものではないため、そこから価格を導くと両方を誤って表すことになる。",
+          "airdropVestingText": "クレーム時に完全に流動——エアドロップされたトークンにロックアップやベスティングは適用されませんでした。4 年間のロックアップとベスティングはコアコントリビューターとローンチアドバイザー、および DAO トレジャリーのロック解除にのみ適用され、25% のユーザーエアドロップにはどちらも適用されませんでした。",
           "whyItSucceeded": [
             {
               "factor": "トークン以前のプロダクト利用",
@@ -5017,7 +5032,14 @@
         "A published anti-sybil pass narrowed a much larger set of bridge-using addresses down to roughly 400,000 wallets."
       ],
       "distributionMechanism": "Claim-based. No claim deadline is published in the sources for this case.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "research",
+          "label": "CryptoCompare — Wormhole tokenomics report",
+          "url": "https://resources.cryptocompare.com/asset-management/13553/1712653996204.pdf"
+        },
+        "text": "Mostly liquid at TGE, with one vested exception: on-chain users claimed liquid W at TGE, but Mad Lads NFT holders received only 20% at TGE — 3,200 of their 16,000 W — with the remaining 12,800 W vesting daily over 12 months."
+      },
       "productBeforeToken": "Wormhole had operated as a cross-chain messaging and bridging protocol for three years, including recovery from a major 2022 exploit, before W existed.",
       "lore": "Wormhole, the cross-chain messaging protocol connecting 30 blockchains, launched its W governance token on 3 April 2024 with an airdrop based on a 6 February 2024 snapshot of users of Wormhole-connected applications, plus community groups including Discord members, Pyth stakers and several NFT communities. Wormhole's own eligibility deep-dive revised the distribution to 678,823,000 W across about 400,000 wallets after sybil detection grouped related addresses into wallet clusters.\n\nW opened at $1.66, giving the token a market capitalisation of about $2.98 billion. The launch was also targeted by scam accounts impersonating the project, and spoof tokens were launched to exploit the drop, as documented by Cointelegraph.",
       "whyItSucceeded": [
@@ -5078,6 +5100,16 @@
           "label": "The Block — Wormhole closes $225M funding round at $2.5B valuation",
           "url": "https://www.theblock.co/news/business/2023-11-29-cross-chain-protocol-wormhole-closes-225-million-funding-round-at-2-5-billion-valuation-265184",
           "kind": "funding"
+        },
+        {
+          "label": "CryptoCompare — Wormhole tokenomics report",
+          "url": "https://resources.cryptocompare.com/asset-management/13553/1712653996204.pdf",
+          "kind": "research"
+        },
+        {
+          "label": "Decrypt — Wormhole explains Solana and Ethereum airdrop",
+          "url": "https://decrypt.co/221257/wormhole-explains-solana-ethereum-airdrop",
+          "kind": "press"
         }
       ],
       "coingeckoId": "wormhole",
@@ -5094,6 +5126,7 @@
           "eligibleDefinition": "Dompet yang memenuhi syarat untuk distribusi W setelah penyaringan anti-Sybil (pengklasteran dengan bantuan Allium), menurut pendalaman kelayakan Wormhole: '400,000+' dompet yang memenuhi syarat.",
           "tokensDistributedNote": "Pengumuman awal menyisihkan 617.3M W untuk distribusi komunitas dan peluncuran. Pendalaman kelayakan akhir Wormhole menaikkan total pasokan airdrop menjadi 678,823,000 W — kira-kira 549M W untuk pengguna on-chain dan kira-kira 129M W untuk kelompok komunitas — yang merupakan angka yang digunakan di sini.",
           "tokenPriceNote": "CoinDesk melaporkan W dibuka pada $1.66 di DEX OpenBook. Cetakan pembukaan itu juga merupakan titik tertinggi sepanjang masa token tersebut, sehingga nilai hari distribusi yang dihitung darinya akan identik dengan nilai puncak — dua pengukuran yang oleh riset ini dipisahkan tidak dapat dipisahkan untuk airdrop ini, dan keduanya tidak diterbitkan. Angka yang paling sering dilekatkan pada airdrop ini — $3 billion — adalah valuasi peluncuran token, bukan nilai alokasi yang didistribusikan.",
+          "airdropVestingText": "Sebagian besar likuid saat TGE, dengan satu pengecualian yang menjalani vesting: pengguna on-chain mengklaim W yang likuid saat TGE, tetapi pemegang NFT Mad Lads hanya menerima 20% saat TGE — 3,200 dari 16,000 W mereka — dan sisa 12,800 W menjalani vesting harian selama 12 bulan.",
           "whyItSucceeded": [
             {
               "factor": "Penyaringan anti-Sybil",
@@ -5140,6 +5173,7 @@
           "eligibleDefinition": "在反女巫过滤后有资格获得 W 分发的钱包（Allium 协助的聚类），依据 Wormhole 的资格深度分析：“400,000+”个合格钱包。",
           "tokensDistributedNote": "最初的公告留出了 617.3M W 用于社区和上线分发。Wormhole 的最终资格深度分析将空投总供应量提高到 678,823,000 W——约 549M W 给链上用户，约 129M W 给社区群体——这是此处使用的数字。",
           "tokenPriceNote": "CoinDesk 报道 W 在 OpenBook DEX 上开盘价为 $1.66。那个开盘成交价也是该代币的历史最高点，因此从中计算出的分发日价值将与峰值价值相同——本研究刻意分开的两种测量无法为这次空投区分开来，两者都不公布。最常与这次空投联系在一起的数字——$3 billion——是该代币的上线估值，而不是分发分配的价值。",
+          "airdropVestingText": "在 TGE 时大部分为流动状态，但有一个归属例外：链上用户在 TGE 领取的是流动的 W，而 Mad Lads NFT 持有者在 TGE 仅收到 20%——其 16,000 W 中的 3,200 W——其余 12,800 W 在 12 个月内每日线性归属。",
           "whyItSucceeded": [
             {
               "factor": "反女巫过滤",
@@ -5186,6 +5220,7 @@
           "eligibleDefinition": "シビル対策フィルタリング後にW配布の対象となったウォレット（Alliumの支援を受けたクラスタリング）。Wormholeの資格に関する詳細分析による。「400,000+」の対象ウォレット。",
           "tokensDistributedNote": "当初の発表ではコミュニティおよびローンチ配布のために617.3M Wが確保された。Wormholeの最終的な資格詳細分析では、エアドロップ総量は678,823,000 W — オンチェーンユーザーへおよそ549M W、コミュニティグループへおよそ129M W — に引き上げられ、ここではこの数値を用いる。",
           "tokenPriceNote": "CoinDeskは、WがOpenBook DEXで$1.66で始まったと報じた。その開始値付けはトークンの史上最高値でもあるため、そこから計算した配布当日の価値は最高値時点の価値と同一になる — 本調査が区別する2つの測定値はこの配布では切り分けられず、どちらも公表しない。この配布に最もよく結び付けられる数値 — $3 billion — はトークンのローンチ評価であり、配布された配分の価値ではない。",
+          "airdropVestingText": "TGE 時点で大部分は流動的でしたが、ベスティングされる例外が 1 つありました。オンチェーンユーザーは TGE で流動的な W をクレームしましたが、Mad Lads NFT 保有者は TGE で 20%（16,000 W のうち 3,200 W）のみを受け取り、残りの 12,800 W は 12 か月かけて毎日ベスティングされました。",
           "whyItSucceeded": [
             {
               "factor": "シビル対策フィルタリング",
@@ -5354,7 +5389,14 @@
       "antiSybilRules": [],
       "antiSybilNote": "No sybil-filtering methodology was published; registration ran through CoinList accounts.",
       "distributionMechanism": "Eligibility was claimed in 2018: registration with KYC/AML ran on CoinList from 30 May to 8 June 2018. Registered participants then received ICP at the May 2021 Genesis launch directly through their CoinList wallets rather than via a self-serve on-chain claim.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "research",
+          "label": "Tokenomics.com — Internet Computer tokenomics (DFINITY/Messari genesis data)",
+          "url": "https://app.tokenomics.com/tokenomics/internet-computer"
+        },
+        "text": "Not fully liquid at genesis — the ~3.76M ICP airdrop allocation was distributed monthly over one year starting from the May 2021 Genesis launch, rather than paid out in full at claim. Seed Donors' separate neuron dissolve schedules are not part of the airdrop terms."
+      },
       "productBeforeToken": "The Internet Computer network itself launched publicly at Genesis on the same date; there was no live public mainnet before the token.",
       "lore": "DFINITY announced its community airdrop in 2018, offering 35 million Swiss francs worth of tokens to mailing-list members who completed KYC through CoinList, with U.S. residents excluded. Recipients then waited almost three years, until the Internet Computer's Mercury Genesis launch in May 2021, for ICP to exist and be distributed to over 50,000 community members through CoinList. ICP opened at a very high valuation and fell sharply in the weeks after launch, making the long-delayed drop a central part of the debate over the launch.",
       "whyItSucceeded": [
@@ -5405,6 +5447,16 @@
           "label": "Crowdfund Insider — CoinList and DFINITY partner on $35M coin distribution (registration opened 30 May 2018)",
           "url": "https://www.crowdfundinsider.com/2018/05/134138-largest-airdrop-ever-coinlist-and-dfinity-partner-on-huge-35m-coin-distribution/",
           "kind": "press"
+        },
+        {
+          "label": "Tokenomics.com — Internet Computer tokenomics (DFINITY/Messari genesis data)",
+          "url": "https://app.tokenomics.com/tokenomics/internet-computer",
+          "kind": "research"
+        },
+        {
+          "label": "MEXC — ICP tokenomics summary",
+          "url": "https://www.mx-exchange.co/zh-TW/price/ICP/tokenomics",
+          "kind": "research"
         }
       ],
       "coingeckoId": "internet-computer",
@@ -5420,6 +5472,7 @@
           "eligibleDefinition": "Anggota komunitas yang terdaftar dalam DFINITY Community Airdrop 2018 melalui CoinList; DFINITY menyebutkan jumlah peserta lebih dari 50,000.",
           "tokensDistributedNote": "Tabel alokasi genesis Messari yang direproduksi dalam liputan peluncuran menempatkan airdrop komunitas pada 0.80% dari pasokan genesis 469,213,710 ICP. Sebagian ringkasan pers pada masa itu menempatkan bagian airdrop pada 1.25%; angka tabel genesis digunakan di sini.",
           "maxSupplyNote": "ICP tidak memiliki batas tetap: ICP baru dicetak untuk imbalan pemungutan suara dan imbalan penyedia node, sementara ICP yang dikonversi menjadi cycles dibakar, sehingga pasokan bersifat inflasioner dan ditetapkan protokol tanpa maksimum.",
+          "airdropVestingText": "Tidak sepenuhnya likuid saat genesis — alokasi airdrop sekitar 3.76M ICP didistribusikan setiap bulan selama satu tahun sejak peluncuran Genesis pada May 2021, bukan dibayarkan penuh saat klaim. Jadwal pelarutan neuron terpisah milik Seed Donors bukan bagian dari ketentuan airdrop.",
           "whyItSucceeded": [
             {
               "factor": "Pendaftaran komunitas awal",
@@ -5458,6 +5511,7 @@
           "eligibleDefinition": "通过 CoinList 注册了 2018 DFINITY Community Airdrop 的社区成员；DFINITY 称参与者数量超过 50,000。",
           "tokensDistributedNote": "上线报道中转载的 Messari 创世分配表将社区空投定为 469,213,710 ICP 创世供应量的 0.80%。一些同期新闻摘要将空投份额定为 1.25%；此处使用创世表数字。",
           "maxSupplyNote": "ICP 没有固定上限：新的 ICP 为投票奖励和节点提供者奖励而铸造，而转换为 cycles 的 ICP 被销毁，因此供应是通胀的、由协议定义的，没有最大值。",
+          "airdropVestingText": "在创世时并非完全流动——约 3.76M ICP 的空投分配自 2021 年 5 月 Genesis 启动起，在一年内按月发放，而不是在领取时一次性全额支付。Seed Donors 各自的神经元溶解时间表不属于空投条款的一部分。",
           "whyItSucceeded": [
             {
               "factor": "早期社区注册",
@@ -5496,6 +5550,7 @@
           "eligibleDefinition": "CoinListを通じて2018 DFINITY Community Airdropに登録したコミュニティメンバー。DFINITYは参加者数を50,000人超とした。",
           "tokensDistributedNote": "ローンチ報道で再掲されたMessariのジェネシス配分表では、コミュニティエアドロップは469,213,710 ICPのジェネシス供給量の0.80%とされている。一部の同時期の報道要約ではエアドロップのシェアを1.25%としている。ここではジェネシス表の数値を用いる。",
           "maxSupplyNote": "ICPに固定上限はない。新しいICPは投票報酬とノードプロバイダー報酬のために発行され、サイクルに変換されたICPはバーンされるため、供給量はインフレ的であり、最大値なしにプロトコルで定義される。",
+          "airdropVestingText": "ジェネシス時点で完全には流動的ではありませんでした——約 3.76M ICP のエアドロップ配分は、クレーム時に全額支払われるのではなく、2021 年 5 月の Genesis ローンチから 1 年間、毎月分配されました。Seed Donors の個別のニューロン溶解スケジュールはエアドロップ条件には含まれません。",
           "whyItSucceeded": [
             {
               "factor": "初期コミュニティ登録",
@@ -5682,9 +5737,18 @@
         "Participated in the Odyssey testnet or held eligible badges or NFTs.",
         "Met a minimum Gitcoin Passport score of 20 to claim."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "Story filtered sybils before and during claims: three independent firms analysed on- and off-chain behaviour, and clustering algorithms grouped wallets by shared funding sources, synchronised badge-collecting patterns and cross-chain (EVM) activity; wallets with no activity on major EVM chains faced extra scrutiny. Most remaining wallets then had to present a Gitcoin/Human Passport score on the claim platform to prove uniqueness (no official threshold was published); allocations saved by filtering were redistributed to real users."
+      ],
       "distributionMechanism": "Claimed through the Story rewards portal at the Homer mainnet launch, drawn from the Initial Incentives pool.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "research",
+          "label": "Blockworks Token Transparency Filing: Story",
+          "url": "https://blockworks.com/token-transparency/filing/story"
+        },
+        "text": "Fully liquid at claim — the airdrop came from the 10% Initial Incentives allocation (5% direct claims), unlocked on Day 1 of public mainnet (13 Feb 2025). The 48-month vesting applied only to Early Backers (21.6%) and Core Contributors (20%)."
+      },
       "productBeforeToken": "Story ran the Iliad and Odyssey testnets for programmable IP registration and licensing before mainnet; mainnet and the token launched together on 13 February 2025.",
       "lore": "Story launched its public mainnet on February 13, 2025 as a layer 1 for registering and licensing intellectual property, and opened Day 1 rewards claims the same day for Odyssey testnet participants and other contributors. The headline allocation was 10% of the 1 billion IP supply for Initial Incentives, but only half was designated for direct claims, with the rest routed through ecosystem projects. Claims required a Gitcoin Passport score of at least 20 and passed strict Sybil screening, which drew complaints that allocations were smaller and harder to claim than expected.",
       "whyItSucceeded": [
@@ -5740,6 +5804,16 @@
           "label": "SetterVC — Story Protocol funding rounds",
           "url": "https://settervc.com/company/story-protocol",
           "kind": "funding"
+        },
+        {
+          "label": "Blockworks Token Transparency Filing: Story",
+          "url": "https://blockworks.com/token-transparency/filing/story",
+          "kind": "research"
+        },
+        {
+          "label": "Gate Learn — Story: The Initial Incentive Plan",
+          "url": "https://www.gate.com/learn/articles/story-the-initial-incentive-plan-will-drive-the-healthy-development-of-the-ecosystem/6614",
+          "kind": "research"
         }
       ],
       "coingeckoId": "story-2",
@@ -5756,6 +5830,7 @@
           "eligibleNote": "Tidak ada total resmi yang memenuhi syarat atau jumlah penerima yang diterbitkan.",
           "tokensDistributedNote": "100M IP (10%) adalah alokasi Initial Incentives. Pelaporan mengenai pembagian resmi menyebutkan kira-kira separuhnya dapat diklaim langsung oleh pengguna dan separuhnya didistribusikan melalui proyek ekosistem, sehingga bagian yang diklaim langsung mendekati 50M IP.",
           "maxSupplyNote": "Pasokan genesis adalah 1 billion IP, tetapi IP tidak dibatasi: emisi proof-of-stake mencetak IP baru (dokumen awalnya memparameterkan sekitar 20 million IP per tahun) sementara biaya dasar dibakar, sehingga tidak ada pasokan maksimum protokol.",
+          "airdropVestingText": "Sepenuhnya likuid saat klaim — airdrop berasal dari alokasi Initial Incentives sebesar 10% (5% klaim langsung), yang dibuka pada Hari ke-1 mainnet publik (13 Feb 2025). Vesting 48 bulan hanya berlaku untuk Early Backers (21.6%) dan Core Contributors (20%).",
           "whyItSucceeded": [
             {
               "factor": "Partisipasi testnet",
@@ -5769,6 +5844,9 @@
             }
           ],
           "distributionMechanism": "Diklaim melalui portal imbalan Story pada peluncuran mainnet Homer, diambil dari pool Initial Incentives.",
+          "antiSybilRules": [
+            "Story menyaring Sybil sebelum dan selama klaim: tiga firma independen menganalisis perilaku on-chain dan off-chain, dan algoritma pengelompokan mengelompokkan dompet berdasarkan sumber pendanaan bersama, pola pengumpulan lencana yang tersinkronisasi, dan aktivitas lintas rantai (EVM); dompet tanpa aktivitas di rantai EVM utama menghadapi pemeriksaan ekstra. Sebagian besar dompet yang tersisa kemudian harus menunjukkan skor Gitcoin/Human Passport di platform klaim untuk membuktikan keunikan (tidak ada ambang resmi yang diterbitkan); alokasi yang dihemat dari penyaringan didistribusikan kembali ke pengguna asli."
+          ],
           "postAirdropOutcome": "IP tercatat pada peluncuran mainnet Homer pada 13 February 2025; puncak token dalam catatan ini terjadi pada September 2025.",
           "lessons": [
             "Pool insentif dan airdrop bukanlah kelompok yang sama: separuh dari 100M IP Story disalurkan melalui proyek ekosistem, bukan diklaim oleh pengguna."
@@ -5793,6 +5871,7 @@
           "eligibleNote": "没有公布官方的符合资格或接收者总数。",
           "tokensDistributedNote": "100M IP（10%）是 Initial Incentives 分配。关于官方拆分的报道称，大约一半可由用户直接领取，一半通过生态系统项目分发，因此直接领取的份额更接近 50M IP。",
           "maxSupplyNote": "创世供应量为 1 billion IP，但 IP 没有上限：权益证明排放铸造新的 IP（文档最初的参数约为每年 20 million IP），而基础费用被销毁，因此没有协议最大供应量。",
+          "airdropVestingText": "领取时完全流动——空投来自 10% 的 Initial Incentives 分配（5% 为直接领取），在公共主网第 1 天（2025 年 2 月 13 日）解锁。48 个月的归属仅适用于 Early Backers（21.6%）和 Core Contributors（20%）。",
           "whyItSucceeded": [
             {
               "factor": "测试网参与",
@@ -5806,6 +5885,9 @@
             }
           ],
           "distributionMechanism": "在 Homer 主网上线时通过 Story 奖励门户领取，来自 Initial Incentives 池。",
+          "antiSybilRules": [
+            "Story 在领取前和领取过程中过滤女巫账户：三家独立公司分析了链上和链下行为，聚类算法按共同的资金来源、同步的徽章收集模式和跨链（EVM）活动对钱包进行分组；在主要 EVM 链上没有活动的钱包面临额外审查。其余大多数钱包随后必须在领取平台上出示 Gitcoin/Human Passport 分数以证明唯一性（官方未公布门槛）；过滤节省下来的分配被重新分配给真实用户。"
+          ],
           "postAirdropOutcome": "IP 于 13 February 2025 在 Homer 主网上线时上市；本记录中该代币的峰值出现在 September 2025。",
           "lessons": [
             "激励池和空投不是同一个类别：Story 的 100M IP 中有一半是通过生态系统项目分发的，而不是由用户领取的。"
@@ -5830,6 +5912,7 @@
           "eligibleNote": "対象者または受領者の公式な総数は公表されなかった。",
           "tokensDistributedNote": "100M IP（10%）がInitial Incentivesの配分だった。公式な内訳に関する報道によれば、およそ半分がユーザーによる直接請求可能分、半分がエコシステムプロジェクトを通じて配布される分とされており、直接請求されたシェアは50M IPに近い。",
           "maxSupplyNote": "ジェネシス供給量は1 billion IPだったが、IPに上限はない。プルーフ・オブ・ステークの排出により新しいIPが発行され（文書では当初、年間約20 million IPとパラメータ化されていた）、一方でベース手数料はバーンされるため、プロトコル上の最大供給量は存在しない。",
+          "airdropVestingText": "クレーム時に完全に流動——エアドロップは Initial Incentives 配分 10%（直接クレーム 5%）から行われ、パブリックメインネット初日（2025 年 2 月 13 日）にロック解除されました。48 か月のベスティングは Early Backers（21.6%）と Core Contributors（20%）にのみ適用されました。",
           "whyItSucceeded": [
             {
               "factor": "テストネット参加",
@@ -5843,6 +5926,9 @@
             }
           ],
           "distributionMechanism": "Homerメインネットローンチ時にStory報酬ポータルを通じて請求された。Initial Incentivesプールから引き出された。",
+          "antiSybilRules": [
+            "Story はクレーム前とクレーム中にシビルをフィルタリングしました。3 つの独立した企業がオンチェーンおよびオフチェーンの行動を分析し、クラスタリングアルゴリズムが共通の資金源、同期したバッジ収集パターン、クロスチェーン（EVM）活動によってウォレットをグループ化しました。主要な EVM チェーンで活動のないウォレットは追加の精査を受けました。その後、残りのほとんどのウォレットは、独自性を証明するためにクレームプラットフォームで Gitcoin/Human Passport スコアを提示する必要がありました（公式の閾値は公開されていません）。フィルタリングで節約された配分は実在のユーザーに再配分されました。"
+          ],
           "postAirdropOutcome": "IPは13 February 2025のHomerメインネットローンチ時に上場した。本記録におけるトークンの最高値は2025年9月に記録された。",
           "lessons": [
             "インセンティブプールとエアドロップは同じバケットではない。Storyの100M IPの半分はエコシステムプロジェクトを通じて振り向けられたもので、ユーザーが請求したものではない。"
@@ -6733,7 +6819,9 @@
         "Participated in the Artio or bArtio testnets.",
         "Deposited through the Boyco pre-launch liquidity programme."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "Berachain published no sybil-detection methodology for the testnet allocation, which was scored on distinct dApp interactions (e.g. minting HONEY, delegating BGT, posting vault incentives); the social allocation was scored from a Kaito AI / Cookie3 composite with organisation, dApp and team accounts removed. The airdrop terms reserved the Foundation's right to disqualify participants who used multiple addresses to game the airdrop, and claims ran geo-location and proxy-detection controls."
+      ],
       "distributionMechanism": "Category-based claims and distributions at the February 2025 genesis, checked through the Berachain airdrop checker; some categories (such as Boyco) were paid when their programmes ended.",
       "airdropVesting": {
         "source": {
@@ -6788,6 +6876,11 @@
           "label": "DeFiLlama — Berachain total raised",
           "url": "https://defillama.com/chain/berachain?tvl=false&events=false&chainFees=true",
           "kind": "funding"
+        },
+        {
+          "label": "Berachain — BERA Airdrop Terms",
+          "url": "https://airdrop.berachain.com/tos",
+          "kind": "official"
         }
       ],
       "coingeckoId": "berachain-bera",
@@ -6819,6 +6912,9 @@
             }
           ],
           "distributionMechanism": "Klaim dan distribusi berbasis kategori pada genesis February 2025, diperiksa melalui Berachain airdrop checker; beberapa kategori (seperti Boyco) dibayarkan ketika program mereka berakhir.",
+          "antiSybilRules": [
+            "Berachain tidak menerbitkan metodologi deteksi Sybil untuk alokasi testnet, yang dinilai berdasarkan interaksi dApp yang berbeda-beda (mis. mencetak HONEY, mendelegasikan BGT, memasang insentif vault); alokasi sosial dinilai dari gabungan Kaito AI / Cookie3 dengan akun organisasi, dApp, dan tim dihapus. Ketentuan airdrop mencadangkan hak Foundation untuk mendiskualifikasi peserta yang menggunakan banyak alamat untuk memanipulasi airdrop, dan klaim menjalankan kontrol geo-lokasi dan deteksi proksi."
+          ],
           "postAirdropOutcome": "BERA mulai diperdagangkan pada peluncuran mainnet 6 February 2025; harga tertinggi sepanjang masa dalam catatan ini tercetak pada hari yang sama.",
           "lessons": [
             "Menerbitkan tabel kategori mengundang pemeriksaan aritmetika — dua total resmi Berachain sendiri berbeda sekitar 20,000 BERA."
@@ -6858,6 +6954,9 @@
             }
           ],
           "distributionMechanism": "在 2025 年 2 月创世时按类别领取和分发，通过 Berachain 空投查询工具核查；部分类别（如 Boyco）在其计划结束时发放。",
+          "antiSybilRules": [
+            "Berachain 没有公布测试网分配的女巫检测方法，该分配按不同的 dApp 互动评分（例如铸造 HONEY、委托 BGT、发布金库激励）；社交分配则由 Kaito AI / Cookie3 的综合评分决定，并移除了组织、dApp 和团队账户。空投条款保留了 Foundation 取消使用多个地址刷空投的参与者资格的权利，领取过程还运行了地理位置和代理检测控制。"
+          ],
           "postAirdropOutcome": "BERA 于 6 February 2025 主网上线时开始交易；本记录中的历史最高点出现在同一天。",
           "lessons": [
             "公布类别表格会招来算术核查——Berachain 自己的两个官方总数相差约 20,000 BERA。"
@@ -6897,6 +6996,9 @@
             }
           ],
           "distributionMechanism": "2025年2月のジェネシスにおけるカテゴリー別の請求および配布であり、Berachainのエアドロップチェッカーを通じて確認された。一部のカテゴリー（Boycoなど）はプログラム終了時に支払われた。",
+          "antiSybilRules": [
+            "Berachain はテストネット配分についてシビル検出手法を公開しませんでした。この配分は多様な dApp インタラクション（例：HONEY のミント、BGT のデリゲート、ボールトインセンティブの投稿）でスコアリングされ、ソーシャル配分は組織、dApp、チームのアカウントを除いた Kaito AI / Cookie3 の複合スコアで評価されました。エアドロップ規約は、複数のアドレスを使ってエアドロップを不正に操作した参加者を失格させる権利を Foundation に留保し、クレームには地理位置情報とプロキシ検出の制御が実施されました。"
+          ],
           "postAirdropOutcome": "BERAは2025年2月6日のメインネットローンチで取引を開始した。本記録における史上最高値は同日に記録された。",
           "lessons": [
             "カテゴリー表を公表すると算術的な検証を招くことになる。Berachain自身の2つの公式合計は約20,000 BERA異なる。"
@@ -7454,9 +7556,18 @@
         "Traded at least 3 ETH in total volume on OpenSea between 16 June and 16 December 2021.",
         "Listed an NFT for sale on LooksRare before claiming."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "No anti-sybil or wash-trading filtering was applied or published for the airdrop: eligibility was purely a volume threshold — ≥3 ETH traded on OpenSea between 16 June and 16 December 2021, tiered 125–10,000 LOOKS — with claiming additionally requiring the wallet to list an NFT on LooksRare. Any wash volume inside that OpenSea history counted the same as genuine volume."
+      ],
       "distributionMechanism": "Claimed on LooksRare's site, tiered by historical OpenSea volume; claimants first had to list an NFT for sale on LooksRare. The original claim window ran 10 days from 10 January 2022 (to 20 January); it was extended for a Trezor/EIP-712 signing bug, with no replacement deadline printed.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "research",
+          "label": "Chain Broker — LooksRare vesting schedule",
+          "url": "https://chainbroker.io/projects/looksrare/"
+        },
+        "text": "Fully liquid at claim — the airdrop allocation (12% of supply) was 100% unlocked at launch, with no cliff or vesting. Vesting applied only to other allocations (team and strategic sale)."
+      },
       "productBeforeToken": "the LooksRare marketplace and the LOOKS token launched on the same day, 10 January 2022.",
       "lore": "LooksRare launched on 10 January 2022 as a vampire attack on OpenSea, airdropping LOOKS to OpenSea users who had traded at least 3 ETH between 16 June and 16 December 2021 and listing an NFT on the new marketplace to claim. It undercut OpenSea on fees and pledged 100% of its trading fees to LOOKS stakers. Within a day it recorded over $235 million in volume, but analysts quickly flagged apparent wash trading in royalty-free collections such as Meebits and Loot, where the same NFTs were sold back and forth between the same wallets to farm trading rewards.",
       "whyItSucceeded": [
@@ -7497,6 +7608,16 @@
           "label": "ChainCatcher — LooksRare airdrop claim window (original 10-day deadline, 20 January 2022)",
           "url": "https://www.chaincatcher.com/en/article/2068839",
           "kind": "press"
+        },
+        {
+          "label": "Chain Broker — LooksRare vesting schedule",
+          "url": "https://chainbroker.io/projects/looksrare/",
+          "kind": "research"
+        },
+        {
+          "label": "DappRadar — LooksRare NFT marketplace token airdrop is live",
+          "url": "https://dappradar.com/blog/looksrare-nft-marketplace-token-airdrop-is-live",
+          "kind": "press"
         }
       ],
       "coingeckoId": "looksrare",
@@ -7512,6 +7633,7 @@
           "eligibleDefinition": "Pengguna OpenSea yang berdagang dengan volume setidaknya 3 ETH antara 16 June dan 16 December 2021, menurut angka Dune Analytics yang dilaporkan saat peluncuran.",
           "tokensDistributedNote": "120M LOOKS (12% dari suplai 1B) dialokasikan kepada pedagang historis OpenSea, bertingkat dari 125 hingga 10,000 LOOKS per dompet berdasarkan volume.",
           "maxSupplyNote": "Tokenomics resmi LooksRare menyebutkan total/maksimum suplai sebesar 1,000,000,000 LOOKS, dengan 12% (120,000,000) dialokasikan untuk airdrop; pemotongan emisi di kemudian hari memengaruhi jadwal reward, bukan batas 1 billion.",
+          "airdropVestingText": "Sepenuhnya likuid saat klaim — alokasi airdrop (12% dari pasokan) terbuka 100% saat peluncuran, tanpa cliff atau vesting. Vesting hanya berlaku untuk alokasi lain (tim dan penjualan strategis).",
           "whyItSucceeded": [
             {
               "factor": "Penargetan pengguna pesaing",
@@ -7525,6 +7647,9 @@
             }
           ],
           "distributionMechanism": "Diklaim di situs LooksRare, bertingkat berdasarkan volume historis OpenSea; pengklaim terlebih dahulu harus melisting sebuah NFT untuk dijual di LooksRare.",
+          "antiSybilRules": [
+            "Tidak ada penyaringan anti-Sybil atau wash trading yang diterapkan atau diterbitkan untuk airdrop ini: kelayakan murni berupa ambang volume — ≥3 ETH diperdagangkan di OpenSea antara 16 June dan 16 December 2021, berjenjang 125–10,000 LOOKS — dengan klaim juga mensyaratkan dompet mencantumkan NFT di LooksRare. Volume wash apa pun di dalam riwayat OpenSea tersebut dihitung sama seperti volume asli."
+          ],
           "postAirdropOutcome": "LooksRare melampaui volume perdagangan NFT Ethereum sebesar $235M pada hari penuh pertamanya, menurut liputan peluncuran Decrypt.",
           "lessons": [
             "Sebuah airdrop dapat diarahkan kepada pengguna pesaing ketika riwayat mereka bersifat publik secara on-chain — daftar kelayakan adalah penargetannya."
@@ -7550,6 +7675,7 @@
           "eligibleDefinition": "据上线时报道的 Dune Analytics 数据，在 16 June 至 16 December 2021 期间交易量至少达到 3 ETH 的 OpenSea 用户。",
           "tokensDistributedNote": "120M LOOKS（占 1B 供应量的 12%）分配给了历史 OpenSea 交易者，按交易量分级，每个钱包从 125 到 10,000 LOOKS 不等。",
           "maxSupplyNote": "LooksRare 官方代币经济学规定总供应量/最大供应量为 1,000,000,000 LOOKS，其中 12%（120,000,000）分配给空投；后来的发行削减影响的是奖励时间表，而不是 1 billion 的上限。",
+          "airdropVestingText": "领取时完全流动——空投分配（占供应量的 12%）在启动时 100% 解锁，没有悬崖期或归属。归属仅适用于其他分配（团队和战略销售）。",
           "whyItSucceeded": [
             {
               "factor": "瞄准竞争对手的用户",
@@ -7563,6 +7689,9 @@
             }
           ],
           "distributionMechanism": "在 LooksRare 网站上领取，按历史 OpenSea 交易量分级；领取者必须先在 LooksRare 上架一件 NFT 出售。",
+          "antiSybilRules": [
+            "此次空投没有应用或公布任何反女巫或刷量过滤：资格纯粹是一个交易量门槛——在 2021 年 6 月 16 日至 12 月 16 日期间在 OpenSea 上交易 ≥3 ETH，分级为 125–10,000 LOOKS——领取还要求钱包在 LooksRare 上挂单一个 NFT。该 OpenSea 历史中的任何刷量交易量都与真实交易量同等计算。"
+          ],
           "postAirdropOutcome": "据 Decrypt 的上线报道，LooksRare 在第一个完整交易日的以太坊 NFT 交易量超过了 $235M。",
           "lessons": [
             "当竞争对手用户的历史在链上公开时，空投可以瞄准他们——资格名单本身就是定向工具。"
@@ -7588,6 +7717,7 @@
           "eligibleDefinition": "2021年6月16日から12月16日の間に少なくとも3 ETHの取引高を記録したOpenSeaユーザーであり、ローンチ時に報じられたDune Analyticsの数値による。",
           "tokensDistributedNote": "120M LOOKS（1Bの供給量の12%）が過去のOpenSeaトレーダーに割り当てられ、取引高に応じてウォレットあたり125から10,000 LOOKSの段階制となった。",
           "maxSupplyNote": "LooksRareの公式トークノミクスでは総供給量／最大供給量は1,000,000,000 LOOKSとされ、12%（120,000,000）がエアドロップに割り当てられた。その後の排出削減は報酬スケジュールに影響したものであり、1 billionの上限には影響していない。",
+          "airdropVestingText": "クレーム時に完全に流動——エアドロップ配分（供給量の 12%）はローンチ時に 100% ロック解除され、クリフもベスティングもありませんでした。ベスティングは他の配分（チームおよび戦略的販売）にのみ適用されました。",
           "whyItSucceeded": [
             {
               "factor": "競合ユーザーのターゲティング",
@@ -7601,6 +7731,9 @@
             }
           ],
           "distributionMechanism": "LooksRareのサイトで請求され、過去のOpenSea取引高に応じて段階制となった。請求者はまずLooksRareでNFTを販売に出品しなければならなかった。",
+          "antiSybilRules": [
+            "このエアドロップについては、シビル対策やウォッシュトレーディングのフィルタリングは適用も公開もされませんでした。資格は純粋に取引量の閾値であり——2021 年 6 月 16 日から 12 月 16 日の間に OpenSea で ≥3 ETH を取引し、125–10,000 LOOKS の段階制——クレームにはさらに、ウォレットが LooksRare に NFT をリスティングすることが必要でした。その OpenSea 履歴内のウォッシュボリュームは、本物の取引量と同等にカウントされました。"
+          ],
           "postAirdropOutcome": "LooksRareは最初の丸1日でEthereum NFT取引高$235Mを超えた。これはDecryptのローンチ報道による。",
           "lessons": [
             "競合のユーザーの履歴がオンチェーンで公開されている場合、エアドロップはそのユーザーを狙うことができる。資格リストそのものがターゲティングとなる。"
@@ -7724,9 +7857,18 @@
         "Interacted before 24 December 2020 and met at least one of: a trade before 15 September 2020, four trades in total, or $20 in total volume.",
         "Or provided liquidity in the first two Mooniswap / 1inch liquidity-mining stages."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "No dedicated sybil filter was published for the December 2020 drop; eligibility was set by activity thresholds — at least one trade before 15 September 2020, or at least four trades in total, or at least $20 in total trades, before the 24 December 2020 snapshot. In the follow-up February 2021 distribution, 1inch explicitly excluded trading bots from the list of Uniswap traders (who additionally needed ≥20 unique trading days and ≥3 trades in 2021)."
+      ],
       "distributionMechanism": "Retroactive claim by 1inch aggregator traders and Mooniswap / 1inch Liquidity Protocol liquidity providers from the first two liquidity-mining stages.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "press",
+          "label": "Cointelegraph — DeFi trader scores over $20 million in 1inch token Christmas airdrop",
+          "url": "https://cointelegraph.com/news/defi-trader-scores-over-20-million-in-1inch-token-christmas-airdrop"
+        },
+        "text": "Fully liquid at claim — the 25 Dec 2020 distribution (90M 1INCH, the entire 6% initial circulating supply) was claimable and immediately tradable. The 4-year unlocking applied to the wider community-incentive, growth, backer and contributor pools, not to tokens already claimed in this airdrop."
+      },
       "productBeforeToken": "The 1inch aggregator had been live since May 2019 and Mooniswap since August 2020.",
       "lore": "On Christmas Day 2020, DEX aggregator 1inch launched the 1INCH governance token and retroactively distributed 90 million tokens (6% of supply) to wallets that had traded on 1inch or Mooniswap before 24 December 2020, following the model of Uniswap's September 2020 drop. CEO Sergej Kunz framed the token and community incentives as a way to build the liquidity needed to compete with Uniswap. Distribution was highly concentrated at the top: Dune data cited by Cointelegraph showed the largest recipient received about 9.75 million 1INCH, worth about $27.5 million at the peak price that day.",
       "whyItSucceeded": [
@@ -7772,6 +7914,16 @@
           "label": "1inch — The 1inch Network closes a $175M Series B round",
           "url": "https://1inch.com/blog/post/the-1inch-network-closes-a-175-mln-series-b-round",
           "kind": "funding"
+        },
+        {
+          "label": "Cointelegraph — DeFi platform 1inch releases governance and utility token",
+          "url": "https://cointelegraph.com/news/defi-platform-1inch-releases-governance-and-utility-token",
+          "kind": "press"
+        },
+        {
+          "label": "1inch Foundation blog — 1inch Foundation distributes more 1INCH tokens",
+          "url": "https://1inch.com/blog/post/1inch-foundation-distributes-more-1inch-tokens",
+          "kind": "official"
         }
       ],
       "coingeckoId": "1inch",
@@ -7786,6 +7938,7 @@
           ],
           "eligibleDefinition": "Dompet yang memenuhi syarat untuk distribusi pertama. Jumlah pada masa itu berbeda-beda: angka Dune Analytics yang dilaporkan saat peluncuran menyebutkan kelayakan lebih dari 55,200 dompet, sementara riset pasca-distribusi Our Network menghitung sekitar 58,000 dompet penerima; kedua jumlah tersebut mengukur kelayakan dan penerimaan pada waktu yang berbeda.",
           "tokensDistributedNote": "90M 1INCH (6% dari suplai 1.5B) didistribusikan dalam distribusi pertama pada Christmas Day 2020 kepada pedagang agregator dan penyedia likuiditas.",
+          "airdropVestingText": "Sepenuhnya likuid saat klaim — distribusi 25 Dec 2020 (90M 1INCH, seluruh 6% pasokan beredar awal) dapat diklaim dan langsung dapat diperdagangkan. Pembukaan kunci 4 tahun berlaku untuk pool insentif komunitas, pertumbuhan, pendukung, dan kontributor yang lebih luas, bukan untuk token yang sudah diklaim dalam airdrop ini.",
           "whyItSucceeded": [
             {
               "factor": "Kejutan hari Natal",
@@ -7799,6 +7952,9 @@
             }
           ],
           "distributionMechanism": "Klaim retroaktif oleh pedagang agregator 1inch dan penyedia likuiditas Mooniswap / 1inch Liquidity Protocol dari dua tahap pertama liquidity-mining.",
+          "antiSybilRules": [
+            "Tidak ada filter Sybil khusus yang diterbitkan untuk distribusi December 2020; kelayakan ditentukan oleh ambang aktivitas — setidaknya satu perdagangan sebelum 15 September 2020, atau setidaknya empat perdagangan secara total, atau setidaknya $20 dalam total perdagangan, sebelum snapshot 24 December 2020. Dalam distribusi lanjutan February 2021, 1inch secara eksplisit mengecualikan bot perdagangan dari daftar pedagang Uniswap (yang juga harus memiliki ≥20 hari perdagangan unik dan ≥3 perdagangan pada 2021)."
+          ],
           "postAirdropOutcome": "1INCH diperdagangkan sejak Christmas Day 2020; satu dompet terkenal mengklaim lebih dari $20M dari airdrop tersebut, menurut liputan peluncuran Cointelegraph.",
           "lessons": [
             "Kelayakan, klaim, dan penerimaan adalah tiga jumlah yang berbeda bahkan dalam minggu yang sama — airdrop pertama 1inch dilaporkan pada ketiganya, secara tidak konsisten."
@@ -7820,6 +7976,7 @@
           ],
           "eligibleDefinition": "有资格参与第一次分发的钱包。当时的统计存在差异：上线时报道的 Dune Analytics 数据称符合资格的钱包超过 55,200 个，而 Our Network 的分发后研究统计的接收者钱包约为 58,000 个；这两个数字测量的是不同时间点的资格与实际收到情况。",
           "tokensDistributedNote": "90M 1INCH（占 1.5B 供应量的 6%）在 2020 年圣诞节的第一次分发中发放给了聚合器交易者和流动性提供者。",
+          "airdropVestingText": "领取时完全流动——2020 年 12 月 25 日的分配（90M 1INCH，占初始流通供应量的全部 6%）可领取并可立即交易。4 年解锁适用于更广泛的社区激励、增长、支持者和贡献者池，而不适用于已在此次空投中领取的代币。",
           "whyItSucceeded": [
             {
               "factor": "圣诞节当天的惊喜",
@@ -7833,6 +7990,9 @@
             }
           ],
           "distributionMechanism": "由 1inch 聚合器交易者以及 Mooniswap / 1inch Liquidity Protocol 前两个流动性挖矿阶段的流动性提供者追溯领取。",
+          "antiSybilRules": [
+            "2020 年 12 月的这次发放没有公布专门的女巫过滤器；资格由活动门槛设定——在 2020 年 12 月 24 日快照之前，至少在 2020 年 9 月 15 日之前进行过一笔交易，或总共至少进行过四笔交易，或交易总额至少达到 $20。在随后的 2021 年 2 月分配中，1inch 明确将交易机器人排除在 Uniswap 交易者名单之外（这些交易者还需要在 2021 年拥有 ≥20 个独立交易日和 ≥3 笔交易）。"
+          ],
           "postAirdropOutcome": "据 Cointelegraph 的上线报道，1INCH 从 2020 年圣诞节当天开始交易；有一个钱包领取了这次空投中超过 $20M 的份额，颇为出名。",
           "lessons": [
             "资格、领取和收到是三个不同的计数，即便在同一周内也是如此——1inch 的第一次空投在这三个口径下都有报道，且互不一致。"
@@ -7854,6 +8014,7 @@
           ],
           "eligibleDefinition": "最初の配布の対象となったウォレットである。当時の集計には差がある。ローンチ時に報じられたDune Analyticsの数値では対象は55,200を超えるウォレットとされた一方、Our Networkの配布後調査では受領ウォレットは約58,000と数えられた。この2つの集計は、異なる時点における資格と受領を測定したものである。",
           "tokensDistributedNote": "90M 1INCH（1.5Bの供給量の6%）が、2020年のクリスマスの日の最初の配布でアグリゲーターのトレーダーと流動性プロバイダーに配布された。",
+          "airdropVestingText": "クレーム時に完全に流動——2020 年 12 月 25 日の分配（90M 1INCH、初期流通供給量 6% の全部）はクレーム可能で即座に取引可能でした。4 年間のロック解除は、より広範なコミュニティインセンティブ、成長、支援者、コントリビューターのプールに適用され、このエアドロップですでにクレームされたトークンには適用されませんでした。",
           "whyItSucceeded": [
             {
               "factor": "クリスマスの日のサプライズ",
@@ -7867,6 +8028,9 @@
             }
           ],
           "distributionMechanism": "1inchアグリゲーターのトレーダーおよび最初の2回の流動性マイニングステージにおけるMooniswap／1inch Liquidity Protocolの流動性プロバイダーによる遡及的な請求である。",
+          "antiSybilRules": [
+            "2020 年 12 月のドロップについては専用のシビルフィルターは公開されませんでした。資格は活動閾値で設定され——2020 年 12 月 24 日のスナップショット前に、2020 年 9 月 15 日より前に少なくとも 1 回の取引、または合計で少なくとも 4 回の取引、または合計取引額が少なくとも $20 であること。続く 2021 年 2 月の分配では、1inch は Uniswap トレーダーのリストから取引ボットを明示的に除外しました（これらのトレーダーはさらに、2021 年に ≥20 の固有の取引日と ≥3 回の取引が必要でした）。"
+          ],
           "postAirdropOutcome": "1INCHは2020年のクリスマスの日から取引された。Cointelegraphのローンチ報道によれば、あるウォレットはこのエアドロップで$20M超を請求したことで知られる。",
           "lessons": [
             "資格、請求、受領は同じ週であっても3つの異なる集計である。1inchの最初のエアドロップはその3つすべてで報告され、一貫していなかった。"
@@ -8049,9 +8213,18 @@
         "Used Optimism before the 25 March 2022 snapshot (base or repeat-user sets).",
         "Or qualified through an ecosystem set: DAO voters, multisig signers, Gitcoin donors, or users priced out of Ethereum."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "Optimism first flagged patterns of likely sybil attackers — accounts that had created tens, hundreds or more duplicate addresses — and required stronger activity criteria for those addresses. After the announcement it applied a second, undisclosed filtering pass that excluded ~17,000 addresses and recovered ~14M OP, redistributed proportionally to the remaining eligible addresses; the additional filters were deliberately not published."
+      ],
       "distributionMechanism": "Claimed through the Optimism airdrop app; allocations were cumulative across six criteria sets, with overlap bonuses on top.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "official",
+          "label": "OP Allocations documentation (Optimism docs mirror)",
+          "url": "https://docs.rollux.com/docs/governance/allocations/"
+        },
+        "text": "Fully liquid at claim — no lockup or vesting applied to Airdrop #1 tokens (5% of supply, 31 May 2022). Lockups applied only to Core Contributors (19%) and Investors (17%)."
+      },
       "productBeforeToken": "Optimism's Ethereum L2 had been live and in public use well before the OP token and the 25 March 2022 snapshot.",
       "lore": "Optimism launched OP on 31 May 2022 with Airdrop #1, distributing 5% of the initial supply to 248,699 addresses chosen under six criteria rewarding early and repeat Optimism users, DAO voters, multisig signers, Gitcoin donors and users priced out of Ethereum, based on a 25 March 2022 snapshot. The launch was turbulent: exchanges listed OP early and heavy traffic on the public RPC delayed claims. Optimism later applied additional sybil filtering that excluded about 17,000 addresses and recovered 14 million OP for redistribution to the remaining eligible addresses.\n\nAbout a quarter of eligible addresses never claimed, and in September 2023 Optimism sent the remaining roughly 48 million unclaimed OP directly to the roughly 88,000 eligible addresses that had not claimed.",
       "whyItSucceeded": [
@@ -8102,6 +8275,11 @@
           "label": "Clay — How Much Did Optimism Raise?",
           "url": "https://www.clay.com/dossier/optimism-funding",
           "kind": "funding"
+        },
+        {
+          "label": "OP Allocations documentation (Optimism docs mirror)",
+          "url": "https://docs.rollux.com/docs/governance/allocations/",
+          "kind": "official"
         }
       ],
       "coingeckoId": "optimism",
@@ -8117,6 +8295,7 @@
           "eligibleDefinition": "Alamat yang memenuhi syarat berdasarkan enam kumpulan kriteria Airdrop #1 yang diterbitkan, menurut dokumentasi Optimism. Tahap penyaringan berikutnya mengeluarkan sekitar 17,000 alamat dan memulihkan 14M OP untuk distribusi ulang.",
           "tokensDistributedNote": "214,748,365 OP (5.0% dari suplai awal 4,294,967,296) dialokasikan untuk Airdrop #1 di enam kumpulan kriteria.",
           "maxSupplyNote": "OP tidak memiliki batas tetap: OP diluncurkan dengan suplai awal 4,294,967,296 OP dan tingkat inflasi yang ditetapkan tata kelola hingga 2% per year (sebuah proposal tata kelola berupaya menetapkan penyesuaian tahunan pertama ke 0%), sehingga total suplai dapat tumbuh melampaui angka awal.",
+          "airdropVestingText": "Sepenuhnya likuid saat klaim — tidak ada lockup atau vesting yang berlaku untuk token Airdrop #1 (5% dari pasokan, 31 May 2022). Lockup hanya berlaku untuk Core Contributors (19%) dan Investors (17%).",
           "whyItSucceeded": [
             {
               "factor": "Tabel kriteria yang diterbitkan",
@@ -8130,6 +8309,9 @@
             }
           ],
           "distributionMechanism": "Diklaim melalui aplikasi airdrop Optimism; alokasi bersifat kumulatif di enam kumpulan kriteria, dengan bonus tumpang tindih di atasnya.",
+          "antiSybilRules": [
+            "Optimism pertama-tama menandai pola yang kemungkinan merupakan penyerang Sybil — akun yang telah membuat puluhan, ratusan, atau lebih alamat duplikat — dan mensyaratkan kriteria aktivitas yang lebih kuat untuk alamat-alamat tersebut. Setelah pengumuman, Optimism menerapkan penyaringan tahap kedua yang tidak diungkapkan, yang mengecualikan sekitar 17,000 alamat dan memulihkan sekitar 14M OP, yang didistribusikan kembali secara proporsional ke alamat yang tersisa dan memenuhi syarat; filter tambahan tersebut sengaja tidak diterbitkan."
+          ],
           "postAirdropOutcome": "OP mulai diperdagangkan pada 31 May 2022; beberapa pengguna mengklaim mendahului pengumuman resmi setelah kontrak klaim ditemukan, menurut liputan peluncuran.",
           "lessons": [
             "Tabel kriteria yang diterbitkan dapat diaudit, tetapi jumlah yang memenuhi syarat tetap merupakan angka yang bergerak ketika penyaringan berlanjut setelah peluncuran."
@@ -8153,6 +8335,7 @@
           "eligibleDefinition": "据 Optimism 的文档，符合已公布的 Airdrop #1 六项标准组别的地址。后来的过滤又排除了约 17,000 个地址，并收回 14M OP 用于重新分发。",
           "tokensDistributedNote": "214,748,365 OP（占 4,294,967,296 初始供应量的 5.0%）按六项标准组别分配给了 Airdrop #1。",
           "maxSupplyNote": "OP 没有固定上限：它以 4,294,967,296 OP 的初始供应量上线，治理设定的通胀率最高为每年 2%（一项治理提案曾寻求将第一次年度调整设为 0%），因此总供应量可以超过初始数字。",
+          "airdropVestingText": "领取时完全流动——Airdrop #1 代币（占供应量的 5%，2022 年 5 月 31 日）没有任何锁定期或归属。锁定仅适用于 Core Contributors（19%）和 Investors（17%）。",
           "whyItSucceeded": [
             {
               "factor": "公布的标准表格",
@@ -8166,6 +8349,9 @@
             }
           ],
           "distributionMechanism": "通过 Optimism 空投应用领取；分配在六项标准组别之间累加，并在此基础上设有重叠奖励。",
+          "antiSybilRules": [
+            "Optimism 首先标记了疑似女巫攻击者的模式——创建了数十、数百甚至更多重复地址的账户——并对这些地址要求更严格的活动标准。公告之后，它又进行了第二轮未公开的过滤，排除了约 17,000 个地址，回收了约 14M OP，并按比例重新分配给其余符合资格的地址；这些额外过滤条件被有意不予公布。"
+          ],
           "postAirdropOutcome": "OP 于 31 May 2022 开始交易；据上线报道，一些用户在领取合约被发现后，抢在官方公告之前就领取了。",
           "lessons": [
             "公布的标准表格可以审计，但当过滤在上线后继续进行时，符合资格的人数仍然是一个变动的数字。"
@@ -8189,6 +8375,7 @@
           "eligibleDefinition": "Optimismのドキュメントに基づき、公表されたAirdrop #1の6つの基準集合のいずれかで対象となったアドレスである。その後のフィルタリングでは約17,000のアドレスが除外され、再配布のために14M OPが回収された。",
           "tokensDistributedNote": "214,748,365 OP（4,294,967,296の初期供給量の5.0%）が、6つの基準集合にわたってAirdrop #1に割り当てられた。",
           "maxSupplyNote": "OPに固定された上限はない。初期供給量4,294,967,296 OPでローンチし、ガバナンスが設定するインフレ率は年間最大2%であるため（ガバナンス提案では初年度の調整を0%に設定することが目指された）、総供給量は初期の数値を超えて増加しうる。",
+          "airdropVestingText": "クレーム時に完全に流動——Airdrop #1 のトークン（供給量の 5%、2022 年 5 月 31 日）にロックアップやベスティングは適用されませんでした。ロックアップは Core Contributors（19%）と Investors（17%）にのみ適用されました。",
           "whyItSucceeded": [
             {
               "factor": "公表された基準表",
@@ -8202,6 +8389,9 @@
             }
           ],
           "distributionMechanism": "Optimismのエアドロップアプリを通じて請求された。割り当ては6つの基準集合にわたって累積し、重複ボーナスが上乗せされた。",
+          "antiSybilRules": [
+            "Optimism はまず、シビル攻撃者とみられるパターン——数十、数百以上の重複アドレスを作成したアカウント——をフラグ付けし、それらのアドレスにはより厳しい活動基準を要求しました。発表後、Optimism は非公開の第 2 次フィルタリングを実施し、約 17,000 アドレスを除外して約 14M OP を回収し、残りの対象アドレスに比例配分しました。追加のフィルターは意図的に公開されませんでした。"
+          ],
           "postAirdropOutcome": "OPは2022年5月31日に取引を開始した。ローンチ報道によれば、一部のユーザーは請求コントラクトが発見された後、公式発表に先立って請求した。",
           "lessons": [
             "公表された基準表は監査可能であるが、ローンチ後もフィルタリングが続く場合、対象数は依然として変動する数値である。"
@@ -8357,7 +8547,9 @@
         "Restaked ETH or LSTs directly on EigenLayer before the snapshot (Phase 1).",
         "Or held liquid restaking positions, including complex DeFi positions (Phase 2)."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "Allocations were linear in restaked ETH-hours, so splitting funds across many wallets did not increase a user's total, and a minimum floor (10 EIGEN in Phase 1) applied. For Phase 2, where LRT protocols set end-user allocations, the Eigen Foundation conducted its own sybil checks before finalising eligible addresses; claims were also geo-blocked (incl. US, Canada, China and sanctioned states) with VPN/proxy detection on the claims portal."
+      ],
       "distributionMechanism": "Claimed via the Eigen Foundation claims site against the 15 March 2024 snapshot, allocated by restaked amount and duration with a 10 EIGEN minimum; tokens were initially non-transferable.",
       "airdropVesting": {
         "source": {
@@ -8422,6 +8614,16 @@
           "label": "HTX — What Is EigenLayer (EIGEN)? Funding",
           "url": "https://www.htx.com/tokens/eigen/",
           "kind": "funding"
+        },
+        {
+          "label": "Eigen Foundation — Eligibility: Season 1",
+          "url": "https://docs.eigenfoundation.org/faq/season-1",
+          "kind": "official"
+        },
+        {
+          "label": "Decrypt — EIGEN token airdrop plan",
+          "url": "https://decrypt.co/228642/eigen-token-airdrop-plan-ethereum-restaking-protocol-eigenlayer",
+          "kind": "press"
         }
       ],
       "coingeckoId": "eigenlayer",
@@ -8452,6 +8654,9 @@
             }
           ],
           "distributionMechanism": "Diklaim melalui situs klaim Eigen Foundation berdasarkan snapshot 15 March 2024, dialokasikan menurut jumlah dan durasi restaking dengan minimum 10 EIGEN; token pada awalnya tidak dapat ditransfer.",
+          "antiSybilRules": [
+            "Alokasi bersifat linear terhadap ETH-hours yang di-restake, sehingga memecah dana ke banyak dompet tidak menambah total pengguna, dan berlaku batas minimum (10 EIGEN di Phase 1). Untuk Phase 2, di mana protokol LRT menetapkan alokasi pengguna akhir, Eigen Foundation melakukan pemeriksaan Sybil sendiri sebelum memfinalisasi alamat yang memenuhi syarat; klaim juga diblokir berdasarkan geografi (termasuk AS, Kanada, Tiongkok, dan negara yang dikenai sanksi) dengan deteksi VPN/proksi di portal klaim."
+          ],
           "postAirdropOutcome": "Klaim EIGEN dibuka pada 10 May 2024 dengan token yang pada awalnya tidak dapat ditransfer; kemampuan transfer datang kemudian pada 2024.",
           "lessons": [
             "Alokasi yang diumumkan dalam fase-fase adalah target yang bergerak: Season 1 EigenLayer tumbuh sepertiga antara pengumuman dan penyelesaian."
@@ -8490,6 +8695,9 @@
             }
           ],
           "distributionMechanism": "通过 Eigen Foundation 领取网站，依据 15 March 2024 的快照领取，按再质押金额和时长分配，最低为 10 EIGEN；代币最初不可转让。",
+          "antiSybilRules": [
+            "分配与再质押的 ETH 小时数成线性关系，因此将资金分散到多个钱包并不会增加用户的总额度，同时设有最低下限（Phase 1 为 10 EIGEN）。在 Phase 2 中，终端用户分配由 LRT 协议设定，Eigen Foundation 在最终确定合格地址之前进行了自己的女巫检查；领取还受到地域封锁（包括美国、加拿大、中国和受制裁国家），领取门户设有 VPN/代理检测。"
+          ],
           "postAirdropOutcome": "EIGEN 领取于 10 May 2024 开放，代币最初不可转让；可转让性在 2024 年晚些时候到来。",
           "lessons": [
             "分阶段宣布的分配是一个移动的目标：EigenLayer 的 Season 1 在宣布和完成之间增长了三分之一。"
@@ -8528,6 +8736,9 @@
             }
           ],
           "distributionMechanism": "2024年3月15日のスナップショットに基づき、Eigen Foundationの請求サイトを通じて請求された。リステーキング量と期間によって割り当てられ、最低10 EIGENが設定された。トークンは当初移転不可能であった。",
+          "antiSybilRules": [
+            "配分はリステークされた ETH 時間に比例するため、資金を多数のウォレットに分散してもユーザーの合計は増えず、最低下限（Phase 1 では 10 EIGEN）が適用されました。LRT プロトコルがエンドユーザーの配分を設定する Phase 2 では、Eigen Foundation が対象アドレスを確定する前に独自のシビルチェックを実施しました。クレームは地域ブロック（米国、カナダ、中国、制裁対象国を含む）の対象であり、クレームポータルには VPN/プロキシ検出が備わっていました。"
+          ],
           "postAirdropOutcome": "EIGENの請求は2024年5月10日に開始され、トークンは当初移転不可能であった。移転可能性は2024年後半に実現した。",
           "lessons": [
             "フェーズごとに発表される割り当ては変動する目標である。EigenLayerのSeason 1は発表から完了までの間に3分の1増加した。"
@@ -8712,7 +8923,14 @@
         "Self-reporting plus third-party screening cut more than 6M interacting wallets to about 1.28M eligible, as reported at launch."
       ],
       "distributionMechanism": "Claimed on any of seven networks (Ethereum, Arbitrum, Optimism, Base, Polygon, BNB Chain, Avalanche) against a required proof of donation of $0.10 per ZRO to Protocol Guild.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "research",
+          "label": "CoinTeeth — Understanding LayerZero ZRO token economics",
+          "url": "https://www.cointeeth.com/en/news/understanding-layerzero-zro-token-economics-in-one-article"
+        },
+        "text": "Fully liquid at claim — the retroactive community distribution (8.5% of supply, claims opened 20 Jun 2024) was claimable in full; the Proof-of-Donation ($0.10 per ZRO to Protocol Guild) was a claim cost, not vesting. The 3-year lock applied only to Strategic Partners (32.2%) and Core Contributors (25.5%)."
+      },
       "productBeforeToken": "LayerZero's omnichain messaging protocol had been live for years and used by more than 6 million unique wallets before the token.",
       "lore": "LayerZero opened ZRO claims on 20 June 2024, making 85 million ZRO (8.5% of supply) claimable by about 1.28 million wallets out of nearly 6 million addresses that had used the cross-chain messaging protocol. Before launch it ran an extended sybil campaign: farmers could self-report within 14 days and keep 15% of their intended allocation, and 803,093 addresses were identified as potential sybils through the self-report and analysis by LayerZero, Chaos Labs and Nansen. The claim itself was unusual — the Foundation called it 'Proof-of-Donation' rather than an airdrop, requiring claimants to donate $0.10 per ZRO in USDC, USDT or ETH to Protocol Guild, with the Foundation matching donations up to $10 million, which drew community criticism.",
       "whyItSucceeded": [
@@ -8758,6 +8976,11 @@
           "label": "SetterVC — LayerZero funding rounds",
           "url": "https://settervc.com/company/layerzero",
           "kind": "funding"
+        },
+        {
+          "label": "CoinTeeth — Understanding LayerZero ZRO token economics",
+          "url": "https://www.cointeeth.com/en/news/understanding-layerzero-zro-token-economics-in-one-article",
+          "kind": "research"
         }
       ],
       "coingeckoId": "layerzero",
@@ -8772,6 +8995,7 @@
           ],
           "eligibleDefinition": "Dompet yang memenuhi syarat setelah penyaringan Sybil, menurut CEO LayerZero Labs saat peluncuran — dari lebih dari 6 million dompet unik yang telah berinteraksi dengan protokol tersebut.",
           "tokensDistributedNote": "85M ZRO (8.5% dari suplai 1B) dialokasikan kepada pengguna yang memenuhi syarat pada acara pembuatan token.",
+          "airdropVestingText": "Sepenuhnya likuid saat klaim — distribusi komunitas retroaktif (8.5% dari pasokan, klaim dibuka 20 Jun 2024) dapat diklaim penuh; Proof-of-Donation ($0.10 per ZRO ke Protocol Guild) adalah biaya klaim, bukan vesting. Penguncian 3 tahun hanya berlaku untuk Strategic Partners (32.2%) dan Core Contributors (25.5%).",
           "whyItSucceeded": [
             {
               "factor": "Klaim berpagar donasi",
@@ -8811,6 +9035,7 @@
           ],
           "eligibleDefinition": "据 LayerZero Labs 的 CEO 在上线时所说，经过女巫过滤后符合资格的钱包——在与该协议交互过的超过 6 million 个独立钱包之中。",
           "tokensDistributedNote": "85M ZRO（占 1B 供应量的 8.5%）在代币生成事件中分配给了符合资格的用户。",
+          "airdropVestingText": "领取时完全流动——追溯性社区分配（占供应量的 8.5%，2024 年 6 月 20 日开放领取）可全额领取；Proof-of-Donation（每 ZRO $0.10，捐给 Protocol Guild）是领取成本，而不是归属。3 年锁定仅适用于 Strategic Partners（32.2%）和 Core Contributors（25.5%）。",
           "whyItSucceeded": [
             {
               "factor": "以捐赠为门槛的领取",
@@ -8850,6 +9075,7 @@
           ],
           "eligibleDefinition": "ローンチ時のLayerZero LabsのCEOによれば、シビルフィルタリング後の対象ウォレットであり、プロトコルと対話した6 millionを超えるユニークウォレットの中から選ばれた。",
           "tokensDistributedNote": "85M ZRO（1Bの供給量の8.5%）がトークン生成イベントで対象ユーザーに割り当てられた。",
+          "airdropVestingText": "クレーム時に完全に流動——遡及的なコミュニティ分配（供給量の 8.5%、2024 年 6 月 20 日クレーム開始）は全額クレーム可能でした。Proof-of-Donation（ZRO 1 枚あたり $0.10 を Protocol Guild へ）はクレームコストであり、ベスティングではありません。3 年間のロックは Strategic Partners（32.2%）と Core Contributors（25.5%）にのみ適用されました。",
           "whyItSucceeded": [
             {
               "factor": "寄付を条件とする請求",
@@ -9104,7 +9330,9 @@
         "Held ETH, WETH or USDB on Blast and accrued Phase 1 Points.",
         "Or earned Blast Gold through participating dapps."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "No wallet-level sybil filtering was published for the Phase 1 airdrop. Blast Points — half the user allocation — accrued automatically, pro-rata to ETH/WETH/USDB balances over time, so splitting the same capital across wallets did not increase the total; the other half, Blast Gold, was distributed manually by the Foundation to dApps, which set their own user distribution."
+      ],
       "distributionMechanism": "Phase 1 allocations converted from Blast Points (earned by bridging and holding ETH, WETH or USDB on Blast) and Blast Gold (distributed by Blast dapps), claimable at the token generation event.",
       "airdropVesting": {
         "source": {
@@ -9164,6 +9392,11 @@
           "label": "Coinspeaker — Blast secures $20M investment from Paradigm",
           "url": "https://www.coinspeaker.com/ethereum-layer-2-blast-20m/",
           "kind": "funding"
+        },
+        {
+          "label": "Blast Developer Documentation — Airdrop for developers",
+          "url": "https://metalayerlabs.mintlify.app/airdrop/developers",
+          "kind": "official"
         }
       ],
       "coingeckoId": "blast",
@@ -9193,6 +9426,9 @@
             }
           ],
           "distributionMechanism": "Alokasi Phase 1 dikonversi dari Blast Points (diperoleh dengan melakukan bridge dan memegang ETH, WETH, atau USDB di Blast) dan Blast Gold (didistribusikan oleh dapps Blast), dapat diklaim pada acara pembuatan token.",
+          "antiSybilRules": [
+            "Tidak ada penyaringan Sybil di tingkat dompet yang diterbitkan untuk airdrop Phase 1. Blast Points — separuh alokasi pengguna — terakumulasi secara otomatis, secara pro-rata terhadap saldo ETH/WETH/USDB dari waktu ke waktu, sehingga memecah modal yang sama ke banyak dompet tidak menambah total; separuh lainnya, Blast Gold, didistribusikan secara manual oleh Foundation ke dApps, yang menetapkan distribusi penggunanya sendiri."
+          ],
           "postAirdropOutcome": "BLAST mulai diperdagangkan pada 26 June 2024, hari ketika klaim Phase 1 dibuka.",
           "lessons": [
             "Points dan Gold membagi airdrop yang sama menjadi dua perilaku yang berbeda — memegang modal dan menggunakan aplikasi — yang diukur secara terpisah."
@@ -9233,6 +9469,9 @@
             }
           ],
           "distributionMechanism": "Phase 1 分配由 Blast Points（通过将 ETH、WETH 或 USDB 跨链桥接到 Blast 并持有而赚取）和 Blast Gold（由 Blast 的 dapp 分发）转换而来，可在代币生成事件时领取。",
+          "antiSybilRules": [
+            "Phase 1 空投没有公布钱包层面的女巫过滤。Blast Points——占用户分配的一半——随时间按 ETH/WETH/USDB 余额比例自动累积，因此将相同的资金分散到多个钱包并不会增加总额；另一半 Blast Gold 由 Foundation 手动分发给 dApp，由 dApp 自行设定其用户分配。"
+          ],
           "postAirdropOutcome": "BLAST 于 26 June 2024 开始交易，即 Phase 1 领取开放的当天。",
           "lessons": [
             "Points 和 Gold 将同一次空投拆分为两种不同的行为——持有资本和使用应用——并分别衡量。"
@@ -9273,6 +9512,9 @@
             }
           ],
           "distributionMechanism": "Phase 1の割り当ては、Blast Points（Blast上でETH、WETHまたはUSDBをブリッジし保有することで獲得）とBlast Gold（Blastのdappによって配布）から変換され、トークン生成イベントで請求可能となった。",
+          "antiSybilRules": [
+            "Phase 1 エアドロップについては、ウォレットレベルのシビルフィルタリングは公開されませんでした。Blast Points（ユーザー配分の半分）は、ETH/WETH/USDB の残高に比例して時間とともに自動的に蓄積されたため、同じ資本を複数のウォレットに分散しても合計は増えませんでした。もう半分の Blast Gold は Foundation が dApp に手動で配布し、各 dApp が独自のユーザー分配を設定しました。"
+          ],
           "postAirdropOutcome": "BLASTはPhase 1の請求が開始された2024年6月26日に取引を開始した。",
           "lessons": [
             "PointsとGoldは、同じエアドロップを資本の保有とアプリケーションの利用という2つの異なる行動に分割し、それぞれ別々に測定した。"
@@ -9423,9 +9665,18 @@
         "Traded Ethereum NFTs and listed on Blur in the pre-launch rounds.",
         "Listed NFTs on Blur (round 2) or placed bids (round 3) to earn Care Packages."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "Blur deliberately withheld the exact Care Package scoring formula to prevent gaming, and said so in its Airdrop 2 announcement. Within Season 1, Airdrop 3 bidding points were risk-weighted — bids queued behind many others at a safer price earned little — and a loyalty score (listing on Blur at the same or lower price than elsewhere) governed the odds of rarer, higher-value Care Packages rather than raw volume alone."
+      ],
       "distributionMechanism": "Users accumulated off-chain Care Packages across three Season 1 rounds, opened on 14 February 2023 to reveal claimable BLUR; packages had 60 days to be claimed.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "research",
+          "label": "BlackTokenomics — Blur tokenomics",
+          "url": "https://blacktokenomics.com/blur-tokenomics/"
+        },
+        "text": "Fully liquid at claim — the Season 1 airdrop (360M BLUR, 12% of supply) was 100% unlocked at TGE (14 Feb 2023) and claimable via Care Packages. Multi-year vesting with a 4-month cliff applied only to core contributors, investors and advisors."
+      },
       "productBeforeToken": "Blur's zero-fee NFT marketplace for professional traders launched publicly in October 2022, about four months before the token.",
       "lore": "Blur launched in October 2022 as a zero-fee NFT marketplace for professional traders and used 'care packages' to pull activity away from OpenSea. On 14 February 2023 the packages converted into 360 million BLUR, 12% of supply, across three phases rewarding prior Ethereum NFT trading, listings on Blur, and bidding. Claims surged enough to lift Ethereum gas, and by early 2023 Blur had passed 146,823 traders and $1.2 billion in volume, excluding wash trading.",
       "whyItSucceeded": [
@@ -9476,6 +9727,21 @@
           "label": "Derived: Blur’s stated 60-day claim window (“You have 60 days to claim your BLUR”, via Bankless) counted from the 14 February 2023 launch ends 15 April 2023; Boxmining prints 16 April on inclusive counting",
           "url": "https://www.bankless.com/blur-day",
           "kind": "derived"
+        },
+        {
+          "label": "BlackTokenomics — Blur tokenomics",
+          "url": "https://blacktokenomics.com/blur-tokenomics/",
+          "kind": "research"
+        },
+        {
+          "label": "Blur blog — Blur Airdrop 2",
+          "url": "https://paragraph.com/@blurdao/page/2",
+          "kind": "official"
+        },
+        {
+          "label": "CoinVoice — Blur research write-up",
+          "url": "https://coinvoice.net/article/1628215325768933378",
+          "kind": "research"
         }
       ],
       "coingeckoId": "blur",
@@ -9492,6 +9758,7 @@
           "eligibleNote": "Tidak ada jumlah dompet yang memenuhi syarat yang diterbitkan; Blur melaporkan 146,823 users telah berdagang di marketplace hingga peluncuran, yang merupakan angka penggunaan, bukan jumlah kelayakan.",
           "claimantsDefinition": "Dompet unik yang telah mengklaim airdrop BLUR Season 1 per 20 February 2023, ketika 93% token yang di-airdrop telah diklaim, menurut data Dune yang dikutip dalam studi tersebut",
           "tokensDistributedNote": "360M BLUR (12% dari suplai 3B) didistribusikan melalui Care Packages Season 1 di tiga putaran aktivitas.",
+          "airdropVestingText": "Sepenuhnya likuid saat klaim — airdrop Season 1 (360M BLUR, 12% dari pasokan) terbuka 100% saat TGE (14 Feb 2023) dan dapat diklaim melalui Care Packages. Vesting multi-tahun dengan cliff 4 bulan hanya berlaku untuk kontributor inti, investor, dan penasihat.",
           "whyItSucceeded": [
             {
               "factor": "Akrual yang digamifikasi",
@@ -9505,6 +9772,9 @@
             }
           ],
           "distributionMechanism": "Pengguna mengakumulasi Care Packages secara off-chain di tiga putaran Season 1, dibuka pada 14 February 2023 untuk mengungkapkan BLUR yang dapat diklaim; paket memiliki waktu 60 days untuk diklaim.",
+          "antiSybilRules": [
+            "Blur dengan sengaja merahasiakan rumus penilaian Care Package yang pasti untuk mencegah permainan, dan menyatakannya dalam pengumuman Airdrop 2. Dalam Season 1, poin penawaran Airdrop 3 dibobot berdasarkan risiko — tawaran yang mengantre di belakang banyak tawaran lain pada harga yang lebih aman memperoleh sedikit — dan skor loyalitas (mencantumkan di Blur pada harga yang sama atau lebih rendah daripada di tempat lain) menentukan peluang memperoleh Care Packages yang lebih langka dan bernilai lebih tinggi, bukan volume mentah semata."
+          ],
           "postAirdropOutcome": "BLUR mulai diperdagangkan pada 14 February 2023 saat Care Packages dibuka.",
           "lessons": [
             "Membagi satu airdrop menjadi putaran aktivitas (trade, list, bid) memberi harga pada setiap perilaku secara terpisah alih-alih membayar volume semata."
@@ -9529,6 +9799,7 @@
           "eligibleNote": "未公布符合资格的钱包数量；Blur 报告称，截至上线时已有 146,823 名用户在该市场上交易过，这是一个使用量数字，而不是资格计数。",
           "claimantsDefinition": "据该研究引用的 Dune 数据，截至 20 February 2023 已领取 Season 1 BLUR 空投的独立钱包，当时 93% 的空投代币已被领取",
           "tokensDistributedNote": "360M BLUR（占 3B 供应量的 12%）通过 Season 1 Care Packages 在三轮活动中分发。",
+          "airdropVestingText": "领取时完全流动——Season 1 空投（360M BLUR，占供应量的 12%）在 TGE（2023 年 2 月 14 日）100% 解锁，可通过 Care Packages 领取。带 4 个月悬崖期的多年归属仅适用于核心贡献者、投资者和顾问。",
           "whyItSucceeded": [
             {
               "factor": "游戏化的积累",
@@ -9542,6 +9813,9 @@
             }
           ],
           "distributionMechanism": "用户在 Season 1 的三轮活动中积累链下 Care Packages，于 14 February 2023 开启，揭示可领取的 BLUR；关怀包有 60 days 的领取期限。",
+          "antiSybilRules": [
+            "Blur 有意不公开 Care Package 的确切评分公式以防止刷量，并在其 Airdrop 2 公告中如此说明。在 Season 1 中，Airdrop 3 的出价积分按风险加权——在较安全的价格上排在许多其他出价之后的出价获得的积分很少——而忠诚度分数（在 Blur 上以与其他平台相同或更低的价格挂单）决定了获得更稀有、更高价值 Care Packages 的概率，而不仅仅取决于原始交易量。"
+          ],
           "postAirdropOutcome": "BLUR 于 14 February 2023 在 Care Packages 开启时开始交易。",
           "lessons": [
             "将一次空投拆分为活动轮次（交易、上架、出价），是为每种行为分别定价，而不是只为交易量付费。"
@@ -9566,6 +9840,7 @@
           "eligibleNote": "対象ウォレット数は公表されなかった。Blurはローンチまでに146,823のユーザーがマーケットプレイスで取引したと報告したが、これは利用実績の数値であり、対象数ではない。",
           "claimantsDefinition": "2023年2月20日時点でSeason 1のBLURエアドロップを請求したユニークウォレットであり、その時点でエアドロップされたトークンの93%が請求されていた。これは本研究で引用されたDuneのデータによる。",
           "tokensDistributedNote": "360M BLUR（3Bの供給量の12%）が、3回の活動ラウンドにわたるSeason 1 Care Packagesを通じて配布された。",
+          "airdropVestingText": "クレーム時に完全に流動——Season 1 エアドロップ（360M BLUR、供給量の 12%）は TGE（2023 年 2 月 14 日）に 100% ロック解除され、Care Packages を通じてクレーム可能でした。4 か月のクリフを伴う複数年のベスティングは、コアコントリビューター、投資家、アドバイザーにのみ適用されました。",
           "whyItSucceeded": [
             {
               "factor": "ゲーム化された蓄積",
@@ -9579,6 +9854,9 @@
             }
           ],
           "distributionMechanism": "ユーザーはSeason 1の3ラウンドにわたってオフチェーンのCare Packagesを蓄積し、2023年2月14日に開封して請求可能なBLURが明らかになった。パッケージの請求期限は60日間であった。",
+          "antiSybilRules": [
+            "Blur はゲーミングを防ぐため、Care Package の正確なスコアリング式を意図的に非公開とし、Airdrop 2 の発表でその旨を述べました。Season 1 では、Airdrop 3 の入札ポイントはリスク加重され——より安全な価格で多数の他の入札の後ろに並ぶ入札はほとんど得点できませんでした——そしてロイヤルティスコア（他所と同じかそれ以下の価格で Blur にリスティングすること）が、単なる取引量ではなく、より希少で価値の高い Care Packages の当選確率を左右しました。"
+          ],
           "postAirdropOutcome": "BLURはCare Packagesが開封された2023年2月14日に取引を開始した。",
           "lessons": [
             "1つのエアドロップを活動ラウンド（取引、出品、入札）に分割することで、取引高だけに報酬を与えるのではなく、各行動を個別に評価できる。"
@@ -9734,9 +10012,18 @@
         "Listed or bid on NFTs on Blur during Season 2.",
         "Used Blend for lending or borrowing, with loyalty to Blur factored in."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "Blur stated that wash trading would not earn Season 2 rewards and that wash traders would be filtered from Season 2; spoofed bids likewise earned nothing, with bidding points re-weighted toward bids taking real risk. Loyalty was also tracked on the backend — transferring NFTs to list on other marketplaces reduced loyalty even though this was not shown in the UI."
+      ],
       "distributionMechanism": "End-of-season claim of BLUR earned from Season 2 points accrued through marketplace activity over most of 2023.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "press",
+          "label": "Bitcoinist — Blur token airdrop sparks frenzy on crypto exchanges (Lookonchain)",
+          "url": "https://bitcoinist.com/blur-token-airdrop-sparks-frenzy-crypto-exchanges/"
+        },
+        "text": "Fully liquid at claim — the Season 2 distribution (300M BLUR, Nov 2023) was claimable in full with no lockup or vesting, and recipients immediately deposited claimed BLUR to exchanges."
+      },
       "productBeforeToken": "The Blur marketplace had operated since October 2022 and the BLUR token since February 2023; Season 2 was a rewards season, not a token launch.",
       "lore": "Season 2 ran for months after the token launch, paying points for bidding, listing and lending activity on Blur, including through its Blend lending product. It closed on 20 November 2023 with a 300 million BLUR reward pool. Concentration was the story: the top recipient, hanwe.eth, claimed 22.85 million BLUR, and the same week Blur's founder launched the Blast layer-2 network while Binance listed BLUR.",
       "whyItSucceeded": [
@@ -9797,6 +10084,16 @@
           "label": "Derived: Blur’s stated 45-day claim window (“You have 45 days to claim your $BLUR”, announced 21 November 2023, via The Block) counted from the Season 2 claim open ends 5 January 2024",
           "url": "https://www.theblock.co/news/markets/2023-11-24-blur-price-doubles-following-season-2-airdrop-and-binance-listing-264615",
           "kind": "derived"
+        },
+        {
+          "label": "Bitcoinist — Blur token airdrop sparks frenzy on crypto exchanges (Lookonchain)",
+          "url": "https://bitcoinist.com/blur-token-airdrop-sparks-frenzy-crypto-exchanges/",
+          "kind": "press"
+        },
+        {
+          "label": "Blur (@blur_io) — official thread, 7 Jun 2023 (Thread Reader archive)",
+          "url": "https://threadreaderapp.com/thread/1676634662339477504",
+          "kind": "official"
         }
       ],
       "coingeckoId": "blur",
@@ -9813,6 +10110,7 @@
           "eligibleNote": "Tidak ada jumlah dompet yang memenuhi syarat yang diterbitkan; sekitar 38,000 alamat telah mengklaim dalam beberapa hari, menurut CoinTelegraph mengutip Dune — sebuah jumlah klaim, bukan kelayakan.",
           "claimantsDefinition": "Alamat yang telah mengklaim reward BLUR Season 2 sebagaimana dilaporkan pada 23 November 2023, mencakup 267 million BLUR yang diklaim pada saat itu, menurut data Dune Analytics",
           "tokensDistributedNote": "300M BLUR adalah kumpulan reward Season 2 yang diumumkan. Pelaporan on-chain pada waktu klaim menyebutkan jumlah yang diklaim mendekati 307.6M BLUR, yang tidak pernah direkonsiliasi dengan kumpulan yang diumumkan.",
+          "airdropVestingText": "Sepenuhnya likuid saat klaim — distribusi Season 2 (300M BLUR, Nov 2023) dapat diklaim penuh tanpa lockup atau vesting, dan para penerima segera menyetorkan BLUR yang diklaim ke bursa.",
           "whyItSucceeded": [
             {
               "factor": "Struktur musim",
@@ -9826,6 +10124,9 @@
             }
           ],
           "distributionMechanism": "Klaim akhir musim atas BLUR yang diperoleh dari poin Season 2 yang diakumulasi melalui aktivitas marketplace selama sebagian besar 2023.",
+          "antiSybilRules": [
+            "Blur menyatakan bahwa wash trading tidak akan memperoleh hadiah Season 2 dan bahwa pelaku wash trading akan disaring dari Season 2; tawaran palsu juga tidak memperoleh apa pun, dengan poin penawaran dibobot ulang ke arah tawaran yang mengambil risiko nyata. Loyalitas juga dilacak di backend — memindahkan NFT untuk dicantumkan di marketplace lain mengurangi loyalitas meskipun hal ini tidak ditampilkan di UI."
+          ],
           "postAirdropOutcome": "Klaim Season 2 dibuka pada 20 November 2023; BLUR naik sekitar 30% di sekitar airdrop dan listing Binance, menurut Decrypt.",
           "lessons": [
             "Musim reward adalah instrumen yang berbeda dari airdrop peluncuran: Season 2 membayar perilaku yang berkelanjutan, bukan penggunaan di masa lalu."
@@ -9852,6 +10153,7 @@
           "eligibleNote": "未公布符合资格的钱包数量；据 CoinTelegraph 引用 Dune 的数据，几天内约有 38,000 个地址领取——这是一个领取计数，而不是资格计数。",
           "claimantsDefinition": "据 Dune Analytics 数据，截至 23 November 2023 已领取 Season 2 BLUR 奖励的地址，当时已领取 267 million BLUR",
           "tokensDistributedNote": "300M BLUR 是宣布的 Season 2 奖励池。领取时的链上报告称实际被领取的金额接近 307.6M BLUR，这一数字从未与宣布的奖励池对上账。",
+          "airdropVestingText": "领取时完全流动——Season 2 分配（300M BLUR，2023 年 11 月）可全额领取，没有锁定期或归属，领取者随即将领取的 BLUR 存入交易所。",
           "whyItSucceeded": [
             {
               "factor": "赛季结构",
@@ -9865,6 +10167,9 @@
             }
           ],
           "distributionMechanism": "在赛季结束时领取 BLUR，奖励来自 2023 年大部分时间里通过市场活动积累的 Season 2 积分。",
+          "antiSybilRules": [
+            "Blur 表示，刷量交易不会获得 Season 2 奖励，刷量交易者将被从 Season 2 中过滤掉；虚假出价同样一无所获，出价积分被重新加权，偏向承担真实风险的出价。忠诚度也在后端被跟踪——将 NFT 转移到其他市场挂单会降低忠诚度，尽管这一点没有在 UI 中显示。"
+          ],
           "postAirdropOutcome": "据 Decrypt 报道，Season 2 领取于 20 November 2023 开放；BLUR 在空投和 Binance 上线前后上涨了约 30%。",
           "lessons": [
             "奖励季与上线空投是不同的工具：Season 2 奖励的是持续行为，而不是过去的使用。"
@@ -9891,6 +10196,7 @@
           "eligibleNote": "対象ウォレット数は公表されなかった。CoinTelegraphがDuneを引用したところによれば、数日以内に約38,000のアドレスが請求したが、これは請求数であり資格ではない。",
           "claimantsDefinition": "2023年11月23日に報じられた時点でSeason 2のBLUR報酬をすでに請求していたアドレスであり、その時点で267 million BLURが請求されていた。これはDune Analyticsのデータによる。",
           "tokensDistributedNote": "300M BLURが発表されたSeason 2の報酬プールであった。請求時点のオンチェーン報道では請求されつつある量は307.6M BLURに近かったが、これは発表されたプールと決して照合されなかった。",
+          "airdropVestingText": "クレーム時に完全に流動——Season 2 の分配（300M BLUR、2023 年 11 月）はロックアップやベスティングなしに全額クレーム可能で、受取人はクレームした BLUR を直ちに取引所へ入金しました。",
           "whyItSucceeded": [
             {
               "factor": "シーズン構造",
@@ -9904,6 +10210,9 @@
             }
           ],
           "distributionMechanism": "2023年の大半にわたるマーケットプレイス活動を通じて蓄積したSeason 2ポイントから獲得したBLURの、シーズン終了時の請求である。",
+          "antiSybilRules": [
+            "Blur は、ウォッシュトレーディングでは Season 2 の報酬を得られず、ウォッシュトレーダーは Season 2 からフィルタリングされると述べました。偽装入札も同様に何も得られず、入札ポイントは実際のリスクを取る入札に重み付けし直されました。ロイヤルティはバックエンドでも追跡されており、他のマーケットプレイスにリスティングするために NFT を移転すると、UI には表示されなくてもロイヤルティが低下しました。"
+          ],
           "postAirdropOutcome": "Season 2の請求は2023年11月20日に開始された。Decryptによれば、BLURはエアドロップとBinance上場の前後で約30%上昇した。",
           "lessons": [
             "報酬シーズンはローンチ時のエアドロップとは異なる手段である。Season 2は過去の利用ではなく継続的な行動に対して支払った。"
@@ -10056,9 +10365,18 @@
         "Completed an application for an Aptos Incentivized Testnet.",
         "Or minted an APTOS:ZERO testnet NFT as its original minter."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "The Aptos Foundation explicitly removed bot and suspicious accounts: any community-platform account with more than 20 connected wallets, or an IP address shared with more than 20 other accounts, was ineligible. Eligibility itself was gated to Incentivized Testnet applicants and to the original minter — not the current owner — of an APTOS:ZERO testnet NFT; sanctioned users and Foundation/Labs employees and families were also excluded."
+      ],
       "distributionMechanism": "Direct retroactive airdrop claimed through the Aptos Community page, with eligibility notified by email from the Aptos Foundation.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "official",
+          "label": "Aptos Foundation — Tokenomics Overview",
+          "url": "https://aptosnetwork.com/currents/aptos-tokenomics-overview"
+        },
+        "text": "Fully liquid at claim — the airdrop was paid from the Community allocation's initially available pool and claimable in full, with no lockup. The 4-year lock-up (nothing for 12 months, then monthly to year 4) applied only to Investors and Core Contributors."
+      },
       "productBeforeToken": "There was no live mainnet product before the token: Aptos ran incentivized testnets through 2022 and mainnet launched the same week as the airdrop.",
       "lore": "Aptos, built by former Meta Diem engineers, launched mainnet in October 2022 under criticism that its tokenomics were disclosed late and that most supply sat with the team, foundation and investors. The Aptos Foundation then made a retroactive airdrop of 20,076,150 APT to 110,235 early network participants. Eligibility was narrow and simple: applying for an Aptos Incentivized Testnet paid 300 APT, and minting an APTOS:ZERO testnet NFT paid 150 APT, with only original minters counting.",
       "whyItSucceeded": [
@@ -10114,6 +10432,16 @@
           "label": "GizmoTimes — Aptos rewards early testnet users (Foundation claim page: available to claim until October 25, 2022)",
           "url": "https://www.gizmotimes.com/blockchain/cryptocurrency/aptos-rewards-early-testnet-users-with-150-apt-tokens-each/44934",
           "kind": "press"
+        },
+        {
+          "label": "Aptos Foundation — Tokenomics Overview",
+          "url": "https://aptosnetwork.com/currents/aptos-tokenomics-overview",
+          "kind": "official"
+        },
+        {
+          "label": "Aptos Foundation — Airdrop Announcement",
+          "url": "https://aptosnetwork.com/currents/aptos-airdrop-announcement",
+          "kind": "official"
         }
       ],
       "coingeckoId": "aptos",
@@ -10129,6 +10457,7 @@
           "eligibleDefinition": "Peserta yang menyelesaikan pendaftaran untuk Aptos Incentivized Testnet dan/atau mencetak NFT testnet APTOS:ZERO (hanya pencetak asli).",
           "tokensDistributedNote": "20,076,150 APT (sekitar 2% dari suplai awal 1B) didistribusikan kepada peserta awal jaringan, menurut pengumuman Aptos Foundation.",
           "maxSupplyNote": "APT tidak memiliki suplai maksimum yang ditentukan protokol saat peluncuran: suplai awal adalah 1 billion APT dan total suplai tumbuh seiring waktu melalui reward staking, tanpa batas keras dalam desain aslinya. Pembaruan tokenomics Aptos Foundation di kemudian hari (AIP-140, diusulkan February 2026) mengusulkan penerapan batas keras 2.1 billion APT justru karena APT 'currently has no maximum on its total supply', sehingga tidak ada suplai maksimum yang dilaporkan di sini.",
+          "airdropVestingText": "Sepenuhnya likuid saat klaim — airdrop dibayarkan dari pool awal yang tersedia dari alokasi Community dan dapat diklaim penuh, tanpa lockup. Lock-up 4 tahun (tidak ada apa pun selama 12 bulan, lalu bulanan hingga tahun ke-4) hanya berlaku untuk Investors dan Core Contributors.",
           "whyItSucceeded": [
             {
               "factor": "Kelayakan berbasis testnet",
@@ -10142,6 +10471,9 @@
             }
           ],
           "distributionMechanism": "Airdrop retroaktif langsung yang diklaim melalui halaman Aptos Community, dengan kelayakan diberitahukan melalui email dari Aptos Foundation.",
+          "antiSybilRules": [
+            "Aptos Foundation secara eksplisit menghapus akun bot dan akun mencurigakan: akun platform komunitas mana pun dengan lebih dari 20 dompet terhubung, atau alamat IP yang dibagikan dengan lebih dari 20 akun lain, tidak memenuhi syarat. Kelayakan itu sendiri dibatasi untuk pendaftar Incentivized Testnet dan untuk minter asli — bukan pemilik saat ini — dari NFT testnet APTOS:ZERO; pengguna yang dikenai sanksi serta karyawan Foundation/Labs dan keluarga mereka juga dikecualikan."
+          ],
           "postAirdropOutcome": "APT didistribusikan pada 19 October 2022, beberapa hari setelah peluncuran mainnet, dan dilisting di bursa-bursa besar pada minggu yang sama.",
           "lessons": [
             "Ketika tidak ada riwayat mainnet, catatan testnet adalah satu-satunya sinyal kelayakan — seluruh kumpulan Aptos yang memenuhi syarat berasal dari tindakan testnet."
@@ -10164,6 +10496,7 @@
           "eligibleDefinition": "完成了 Aptos Incentivized Testnet 申请和/或铸造了 APTOS:ZERO 测试网 NFT 的参与者（仅限原始铸造者）。",
           "tokensDistributedNote": "据 Aptos Foundation 的公告，20,076,150 APT（约占 1B 初始供应量的 2%）分发给了早期网络参与者。",
           "maxSupplyNote": "APT 在上线时没有协议定义的最大供应量：初始供应量为 1 billion APT，总供应量随时间通过质押奖励增长，原始设计中没有硬性上限。后来 Aptos Foundation 的代币经济学更新（AIP-140，proposed February 2026）提议引入 2.1 billion APT 的硬性上限，理由正是 APT“目前对其总供应量没有最大值”，因此此处不报告最大供应量。",
+          "airdropVestingText": "领取时完全流动——空投由 Community 分配中最初可用的池支付，可全额领取，没有锁定。4 年锁定期（前 12 个月为零，此后按月释放至第 4 年）仅适用于 Investors 和 Core Contributors。",
           "whyItSucceeded": [
             {
               "factor": "基于测试网的资格",
@@ -10177,6 +10510,9 @@
             }
           ],
           "distributionMechanism": "通过 Aptos Community 页面领取的直接追溯空投，资格由 Aptos Foundation 通过电子邮件通知。",
+          "antiSybilRules": [
+            "Aptos Foundation 明确移除了机器人和可疑账户：任何连接了超过 20 个钱包的社区平台账户，或与超过 20 个其他账户共享同一 IP 地址的账户，均不符合资格。资格本身仅限于 Incentivized Testnet 的申请者，以及 APTOS:ZERO 测试网 NFT 的原始铸造者——而非当前所有者；受制裁用户以及 Foundation/Labs 员工及其家属也被排除在外。"
+          ],
           "postAirdropOutcome": "APT 于 19 October 2022 分发，在主网上线后几天，并于同一周在主要交易所上线。",
           "lessons": [
             "当没有主网历史时，测试网记录是唯一的资格信号——Aptos 的整个符合资格群体都来自测试网行为。"
@@ -10199,6 +10535,7 @@
           "eligibleDefinition": "Aptos Incentivized Testnetへの応募を完了した参加者、および／またはAPTOS:ZEROテストネットNFTをミントした参加者（オリジナルミンターのみ）である。",
           "tokensDistributedNote": "Aptos Foundationの発表によれば、20,076,150 APT（1Bの初期供給量の約2%）が初期ネットワーク参加者に配布された。",
           "maxSupplyNote": "APTにはローンチ時点でプロトコルが定める最大供給量はなかった。初期供給量は1 billion APTであり、総供給量はステーキング報酬を通じて時間とともに増加し、当初の設計に硬い上限はなかった。後のAptos Foundationのトークノミクス更新（AIP-140、2026年2月に提案）では、APTは「currently has no maximum on its total supply」であることを理由として、2.1 billion APTのハードキャップ導入が提案された。そのため、ここでは最大供給量は報告しない。",
+          "airdropVestingText": "クレーム時に完全に流動——エアドロップは Community 配分の当初利用可能なプールから支払われ、ロックアップなしに全額クレーム可能でした。4 年間のロックアップ（12 か月間はゼロ、その後 4 年目まで毎月）は Investors と Core Contributors にのみ適用されました。",
           "whyItSucceeded": [
             {
               "factor": "テストネットに基づく資格",
@@ -10212,6 +10549,9 @@
             }
           ],
           "distributionMechanism": "Aptos Communityページを通じて請求される直接の遡及的エアドロップであり、資格はAptos Foundationからのメールで通知された。",
+          "antiSybilRules": [
+            "Aptos Foundation はボットおよび不審なアカウントを明示的に除外しました。接続されたウォレットが 20 を超えるコミュニティプラットフォームのアカウント、または他の 20 を超えるアカウントと IP アドレスを共有しているアカウントは対象外となりました。資格自体は Incentivized Testnet の申請者と、APTOS:ZERO テストネット NFT の現在の所有者ではなく当初のミンターに限定され、制裁対象ユーザーや Foundation/Labs の従業員とその家族も除外されました。"
+          ],
           "postAirdropOutcome": "APTはメインネットローンチから数日後の2022年10月19日に配布され、同じ週に主要取引所に上場した。",
           "lessons": [
             "メインネットの履歴が存在しない場合、テストネットの記録が唯一の資格シグナルとなる。Aptosの対象集合全体はテストネットでの行動から得られた。"
@@ -10361,9 +10701,18 @@
       "eligibilityCriteria": [
         "Held a Loot (for Adventurers) NFT at claim time."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "There was no wallet-level sybil filtering: the drop was NFT-gated, with exactly 10,000 AGLD claimable per original Loot NFT (8,000 bags), so the scarce, fixed-supply NFT itself was the only gate — one claim per NFT, regardless of how many NFTs one wallet held."
+      ],
       "distributionMechanism": "Claim contract: any holder of a Loot NFT could claim 10,000 AGLD per bag, paying only gas.",
-      "airdropVesting": null,
+      "airdropVesting": {
+        "source": {
+          "kind": "press",
+          "label": "CoinDesk — Loot holders get $51K AGLD airdrop",
+          "url": "https://www.coindesk.com/tech/2021/09/03/loot-holders-get-51k-agld-airdrop-because-nfts"
+        },
+        "text": "Fully liquid at claim — each Loot NFT entitled its holder to claim 10,000 AGLD in full (Sep 2021), with no lockup or vesting and no team or VC allocation; claimed tokens traded immediately."
+      },
       "productBeforeToken": "The Loot NFT collection — 8,000 text-based adventurer-gear bags, free to mint for gas — was released in late August 2021, days before AGLD. There was no game or other product.",
       "lore": "Loot (for Adventurers), released by Dom Hofmann in late August 2021, was 8,000 text-only NFTs listing randomised adventurer gear, with no images, stats or game attached; all bags were claimed for gas within hours. Days later, on 2 September 2021, Will Papper launched Adventure Gold as a community token for the project, letting each Loot bag claim 10,000 AGLD for free. At $5.10 per AGLD days after launch, that claim was worth about $51,000 per bag, and the token's design was later changed by the DAO from a fixed supply toward mild inflation paid to staked Lootverse NFTs.",
       "whyItSucceeded": [
@@ -10414,6 +10763,11 @@
           "label": "Kraken — What is Loot?",
           "url": "https://www.kraken.com/in/learn/what-is-loot-nft",
           "kind": "funding"
+        },
+        {
+          "label": "Coinranking — Adventure Gold (AGLD) overview",
+          "url": "https://coinranking.com/coin/SoZYFQ6gj+adventuregold-agld/about",
+          "kind": "research"
         }
       ],
       "coingeckoId": "adventure-gold",
@@ -10429,6 +10783,7 @@
           "eligibleNote": "Kelayakan melekat pada NFT, bukan dompet, sehingga jumlah dompet yang memenuhi syarat tidak pernah diterbitkan.",
           "tokensDistributedNote": "Seluruh suplai awal 80M AGLD dapat diklaim oleh pemegang Loot sebesar 10,000 AGLD per NFT di 8,000 NFT; tidak semuanya tentu diklaim. Suplai kontrak tidak dibatasi secara keras dan kemudian berubah, sehingga 80M adalah angka peluncuran. AGLD dibuat secara independen oleh Will Papper; AGLD tidak diterbitkan oleh pencipta proyek Loot.",
           "maxSupplyNote": "Laporkan dengan hati-hati: ini adalah maksimum lunak yang ditetapkan tata kelola, bukan batas protokol yang tidak dapat diubah. Desain asli menyiratkan 80 million AGLD (8,000 Loot bags x 10,000 AGLD, dijelaskan oleh CoinDesk sebagai 80 million max supply). Whitepaper AGLD menggantikan desain suplai tetap dengan inflasi ringan, dan tata kelola DAO (kerangka AGIP-9) kemudian menaikkan maksimum lunak dari 80 million menjadi 96 million AGLD, dengan pencetakan sekaligus sebesar 15.5 million AGLD pada February 2025 yang mencakup penerbitan 2021-2025; pemungutan suara DAO di masa mendatang dapat mengubah batas tersebut lagi.",
+          "airdropVestingText": "Sepenuhnya likuid saat klaim — setiap NFT Loot memberi hak kepada pemegangnya untuk mengklaim 10,000 AGLD secara penuh (Sep 2021), tanpa lockup atau vesting dan tanpa alokasi tim atau VC; token yang diklaim langsung diperdagangkan.",
           "whyItSucceeded": [
             {
               "factor": "Token yang dibuat komunitas",
@@ -10442,6 +10797,9 @@
             }
           ],
           "distributionMechanism": "Kontrak klaim: setiap pemegang NFT Loot dapat mengklaim 10,000 AGLD per tas, hanya membayar gas.",
+          "antiSybilRules": [
+            "Tidak ada penyaringan Sybil di tingkat dompet: distribusi ini dibatasi oleh NFT, dengan tepat 10,000 AGLD dapat diklaim per NFT Loot asli (8,000 bags), sehingga NFT yang langka dan berpasokan tetap itu sendiri adalah satu-satunya gerbang — satu klaim per NFT, terlepas dari berapa banyak NFT yang dipegang satu dompet."
+          ],
           "postAirdropOutcome": "AGLD diperdagangkan segera di bursa terdesentralisasi, dan klaim yang melekat pada setiap NFT Loot sempat bernilai puluhan ribu dolar pada kegilaan awal.",
           "lessons": [
             "Kelayakan dapat melekat pada aset alih-alih akun: 8,000 NFT, bukan dompet, yang menentukan kumpulan yang memenuhi syarat ini."
@@ -10461,6 +10819,7 @@
           "eligibleNote": "资格附着于 NFT 而非钱包，因此从未公布符合资格的钱包数量。",
           "tokensDistributedNote": "最初的全部 80M AGLD 供应均可由 Loot 持有者领取，每枚 NFT 10,000 AGLD，共 8,000 枚 NFT；并非全部都必然被领取。该合约的供应量没有硬性上限，后来也有所变化，因此 80M 是上线时的数字。AGLD 由 Will Papper 独立创建；它并非由 Loot 项目的创建者发行。",
           "maxSupplyNote": "请谨慎报告：这是一个由治理设定的软性最大值，而不是不可变的协议上限。原始设计意味着 80 million AGLD（8,000 个 Loot 装备包 x 10,000 AGLD，CoinDesk 将其描述为 80 million 的最大供应量）。AGLD 白皮书以温和通胀取代了固定供应设计，DAO 治理（AGIP-9 框架）后来将软性最大值从 80 million 提高到 96 million AGLD，并在 February 2025 一次性铸造了 15.5 million AGLD，涵盖 2021-2025 年的发行量；未来的 DAO 投票仍可能再次改变上限。",
+          "airdropVestingText": "领取时完全流动——每个 Loot NFT 使其持有者有权全额领取 10,000 AGLD（2021 年 9 月），没有锁定期或归属，也没有团队或 VC 分配；领取的代币立即开始交易。",
           "whyItSucceeded": [
             {
               "factor": "社区创建的代币",
@@ -10474,6 +10833,9 @@
             }
           ],
           "distributionMechanism": "领取合约：任何 Loot NFT 持有者都可以按每个装备包领取 10,000 AGLD，仅需支付 gas。",
+          "antiSybilRules": [
+            "没有钱包层面的女巫过滤：此次发放以 NFT 为门槛，每个原始 Loot NFT（共 8,000 个）可领取恰好 10,000 AGLD，因此稀缺且供应固定的 NFT 本身就是唯一的门槛——每个 NFT 只能领取一次，无论一个钱包持有多少个 NFT。"
+          ],
           "postAirdropOutcome": "AGLD 立即在去中心化交易所交易，在最初的热潮中，附着于每枚 Loot NFT 的领取权益一度价值数万美元。",
           "lessons": [
             "资格可以附着于资产而非账户：定义这个符合资格群体的是 8,000 枚 NFT，而不是钱包。"
@@ -10493,6 +10855,7 @@
           "eligibleNote": "資格はウォレットではなくNFTに付随したため、対象ウォレット数は公表されなかった。",
           "tokensDistributedNote": "初期の80M AGLD供給量の全体が、8,000点のNFTに対してNFT 1点あたり10,000 AGLDとしてLoot保有者によって請求可能であったが、そのすべてが必ずしも請求されたわけではない。コントラクトの供給量はハードキャップされておらず後に変更されたため、80Mはローンチ時の数値である。AGLDはWill Papperによって独立に作成されたものであり、Lootプロジェクトの作成者が発行したものではない。",
           "maxSupplyNote": "慎重に報告すべきである。これはガバナンスが設定するソフトな最大値であり、不変のプロトコル上の上限ではない。当初の設計は80 million AGLD（8,000のLootバッグ × 10,000 AGLD）を示唆し、CoinDeskはこれを80 millionの最大供給量と表現した。AGLDのホワイトペーパーは固定供給の設計を緩やかなインフレに置き換え、DAOガバナンス（AGIP-9の枠組み）は後にソフトな最大値を80 millionから96 million AGLDへ引き上げ、2025年2月には2021-2025年の発行分をカバーする15.5 million AGLDの一括ミントが行われた。将来のDAO投票によって上限が再び変更される可能性もある。",
+          "airdropVestingText": "クレーム時に完全に流動——各 Loot NFT の保有者は 10,000 AGLD を全額クレームでき（2021 年 9 月）、ロックアップやベスティングはなく、チームや VC への配分もありませんでした。クレームされたトークンは直ちに取引されました。",
           "whyItSucceeded": [
             {
               "factor": "コミュニティが作成したトークン",
@@ -10506,6 +10869,9 @@
             }
           ],
           "distributionMechanism": "請求コントラクトであり、Loot NFTの保有者は誰でもバッグ1つあたり10,000 AGLDを、ガス代のみを支払って請求できた。",
+          "antiSybilRules": [
+            "ウォレットレベルのシビルフィルタリングはありませんでした。このドロップは NFT ゲート方式で、元の Loot NFT（8,000 bags）1 つにつきちょうど 10,000 AGLD をクレームできました。つまり、希少で供給量が固定された NFT 自体が唯一のゲートであり、1 つのウォレットが何個の NFT を保有していても、NFT ごとに 1 回のクレームのみでした。"
+          ],
           "postAirdropOutcome": "AGLDは分散型取引所で直ちに取引され、各Loot NFTに付随する請求は当初の熱狂の中で一時的に数万ドルの価値となった。",
           "lessons": [
             "資格はアカウントではなく資産に付随しうる。この対象集合を定義したのはウォレットではなく8,000点のNFTであった。"
@@ -10983,7 +11349,9 @@
         "Generated value flow on Gitcoin, e.g. donated to a grant or completed a bounty.",
         "Completed on-platform actions such as opening a bounty or a grant; allocation weighted by past usage."
       ],
-      "antiSybilRules": [],
+      "antiSybilRules": [
+        "No dedicated sybil filter was published for the May 2021 GTC drop. It was retroactive to a 1 May 2021 cut-off and weighted by real platform value flow: the largest slice (10.08M of the 15M GTC) was allocated pro-rata by each user's share of Gitcoin's $22M historical GMV (donations, bounties), with a separate activity allocation that decayed for later actions, plus KERNEL participants and the Funders League. Gitcoin's identity-based sybil defences (Trust Bonus, later Gitcoin Passport) were built for Grants quadratic-funding rounds and post-date / were not part of the GTC claim."
+      ],
       "distributionMechanism": "Fully liquid retroactive claim through the Quadratic Lands flow, which required claimants to delegate their GTC voting power as part of claiming.",
       "airdropVesting": {
         "source": {
@@ -11038,6 +11406,11 @@
           "label": "Derived: Gitcoin’s official 30-day claim window (GTC Distribution Q&A) counted from the 25 May 2021 launch ends 24 June 2021; a 26 June 2021 governance post already treats the window as closed, with 2,000,000+ GTC unclaimed",
           "url": "https://gov.gitcoin.co/t/gtc-distribution-q-a/3253",
           "kind": "derived"
+        },
+        {
+          "label": "Gitcoin governance — Proposal: redistribute GTC to individuals who could not claim due to error",
+          "url": "https://gov.gitcoin.co/t/proposal-redistribute-gtc-to-individuals-who-could-not-claim-due-to-error/8782",
+          "kind": "official"
         }
       ],
       "coingeckoId": "gitcoin",
@@ -11067,6 +11440,9 @@
             }
           ],
           "distributionMechanism": "Klaim retroaktif yang sepenuhnya likuid melalui alur Quadratic Lands, yang mewajibkan pengklaim mendelegasikan kekuatan suara GTC mereka sebagai bagian dari klaim.",
+          "antiSybilRules": [
+            "Tidak ada filter Sybil khusus yang diterbitkan untuk distribusi GTC May 2021. Distribusi ini retroaktif hingga batas 1 May 2021 dan dibobot oleh aliran nilai platform yang nyata: porsi terbesar (10.08M dari 15M GTC) dialokasikan secara pro-rata berdasarkan bagian setiap pengguna dari GMV historis Gitcoin sebesar $22M (donasi, bounty), dengan alokasi aktivitas terpisah yang menyusut untuk tindakan yang lebih akhir, ditambah peserta KERNEL dan Funders League. Pertahanan Sybil berbasis identitas Gitcoin (Trust Bonus, kemudian Gitcoin Passport) dibangun untuk putaran pendanaan kuadratik Grants dan muncul setelahnya / bukan bagian dari klaim GTC."
+          ],
           "postAirdropOutcome": "Klaim GTC dibuka pada 25 May 2021 bersamaan dengan peluncuran Gitcoin DAO; token bersifat likuid sejak klaim.",
           "lessons": [
             "Alur klaim dapat melakukan pekerjaan tata kelola: langkah delegasi Gitcoin mengubah penerima menjadi basis pemilih yang terdelegasi pada saat distribusi."
@@ -11102,6 +11478,9 @@
             }
           ],
           "distributionMechanism": "通过 Quadratic Lands 流程进行的完全可流通的追溯领取，该流程要求领取者在领取时委托其 GTC 投票权。",
+          "antiSybilRules": [
+            "2021 年 5 月的 GTC 发放没有公布专门的女巫过滤器。它追溯至 2021 年 5 月 1 日的截止日期，并按平台真实价值流量加权：最大的部分（15M GTC 中的 10.08M）按每个用户在 Gitcoin 的 $22M 历史 GMV（捐赠、赏金）中所占的份额按比例分配，另有单独的活动分配（越晚的行动权重越低），以及 KERNEL 参与者和 Funders League。Gitcoin 基于身份的女巫防御（Trust Bonus，后来的 Gitcoin Passport）是为 Grants 二次方融资轮次构建的，出现时间更晚，并不属于 GTC 领取的一部分。"
+          ],
           "postAirdropOutcome": "GTC 领取于 25 May 2021 随 Gitcoin DAO 的推出而开放；代币从领取起即可流通。",
           "lessons": [
             "领取流程可以承担治理工作：Gitcoin 的委托步骤在分发的那一刻就将接收者变成了一个受委托的投票基础。"
@@ -11137,6 +11516,9 @@
             }
           ],
           "distributionMechanism": "Quadratic Landsフローを通じた完全に流動的な遡及的請求であり、請求者は請求の一部としてGTCの投票権を委任しなければならなかった。",
+          "antiSybilRules": [
+            "2021 年 5 月の GTC ドロップについては、専用のシビルフィルターは公開されませんでした。これは 2021 年 5 月 1 日の締切まで遡及し、プラットフォームの実際の価値フローで重み付けされました。最大の部分（15M GTC のうち 10.08M）は、Gitcoin の過去の GMV $22M（寄付、バウンティ）に占める各ユーザーの割合に応じて比例配分され、後の行動ほど減衰する別個の活動配分、さらに KERNEL 参加者と Funders League が加わりました。Gitcoin のアイデンティティベースのシビル防御（Trust Bonus、後の Gitcoin Passport）は Grants の二次資金調達ラウンド向けに構築されたもので、GTC クレームより後に登場し、その一部ではありませんでした。"
+          ],
           "postAirdropOutcome": "GTCの請求はGitcoin DAOのローンチとともに2021年5月25日に開始され、トークンは請求時点から流動的であった。",
           "lessons": [
             "請求フローはガバナンスの役割を果たしうる。Gitcoinの委任ステップは、配布の瞬間に受領者を委任された投票基盤へと変えた。"
