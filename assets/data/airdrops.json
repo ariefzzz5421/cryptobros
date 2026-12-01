@@ -19,7 +19,8 @@
       "on-chain": "Block explorer, Dune, or an on-chain analytics dashboard — an on-chain estimate, not a project disclosure.",
       "research": "Named research desk or data provider publication.",
       "press": "Reputable crypto or financial press.",
-      "derived": "Arithmetic on figures from the sources listed on the case."
+      "derived": "Arithmetic on figures from the sources listed on the case.",
+      "funding": "Funding database, announcement, or disclosure filing covering the project's capital raises."
     }
   },
   "cases": [
@@ -234,6 +235,11 @@
           "label": "Etherscan — Arkham: Airdrop distributor",
           "url": "https://etherscan.io/address/0x08c7676680f187a31241e83e6d44c03a98adab05",
           "kind": "on-chain"
+        },
+        {
+          "label": "Blockworks — Arkham Token Transparency Filing",
+          "url": "https://blockworks.com/token-transparency/filing/arkham/d5c200ee-db45-4094-b1a5-86a00b5866e0",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "arkham",
@@ -439,6 +445,34 @@
           ],
           "valueAtDistributionBasisWord": "報告値"
         }
+      },
+      "funding": {
+        "entity": "Arkham Intelligence, Inc.",
+        "totalRaisedUsd": null,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": null,
+            "amountUsd": null,
+            "backers": []
+          },
+          {
+            "name": "Series A",
+            "date": "2023-04",
+            "amountUsd": null,
+            "backers": [
+              "Bedrock Capital",
+              "Tim Draper",
+              "Coinbase Ventures",
+              "Digital Currency Group",
+              "Wintermute",
+              "GSR"
+            ]
+          }
+        ],
+        "sources": [
+          "https://blockworks.com/token-transparency/filing/arkham/d5c200ee-db45-4094-b1a5-86a00b5866e0"
+        ]
       }
     },
     {
@@ -665,6 +699,11 @@
           "label": "CoinGecko historical ranking",
           "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops",
           "kind": "research"
+        },
+        {
+          "label": "Kraken — Crypto Asset Statement: ApeCoin (APE)",
+          "url": "https://assets-cms.kraken.com/files/51n36hrp/facade/620855e1d1fc53f2f4032595c9d90ec68fde5916.pdf",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "apecoin",
@@ -855,6 +894,12 @@
           ],
           "valueAtDistributionBasisWord": "報告値"
         }
+      },
+      "funding": {
+        "none": true,
+        "sources": [
+          "https://assets-cms.kraken.com/files/51n36hrp/facade/620855e1d1fc53f2f4032595c9d90ec68fde5916.pdf"
+        ]
       }
     },
     {
@@ -1059,6 +1104,11 @@
           "label": "CoinGecko — Pudgy Penguins market record",
           "url": "https://www.coingecko.com/en/coins/pudgy-penguins",
           "kind": "research"
+        },
+        {
+          "label": "DropsTab — Pudgy Penguins (PENGU) fundraising",
+          "url": "https://DropsTab.com/coins/pudgy-penguins",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "pudgy-penguins",
@@ -1207,6 +1257,46 @@
           ],
           "valueAtDistributionBasisWord": "報告値"
         }
+      },
+      "funding": {
+        "entity": "Igloo, Inc.",
+        "totalRaisedUsd": 20000000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2023-05",
+            "amountUsd": 9000000,
+            "backers": [
+              "1kx",
+              "Big Brain Holdings",
+              "Kronos Research",
+              "LayerZero Labs founders",
+              "Old Fashion Research",
+              "CRIT Ventures"
+            ],
+            "lead": [
+              "1kx"
+            ]
+          },
+          {
+            "name": "Funding round",
+            "date": "2024-07",
+            "amountUsd": 11000000,
+            "backers": [
+              "Founders Fund",
+              "Fenbushi Capital",
+              "1kx",
+              "Everest Ventures Group",
+              "Selini Capital"
+            ],
+            "lead": [
+              "Founders Fund"
+            ]
+          }
+        ],
+        "sources": [
+          "https://DropsTab.com/coins/pudgy-penguins"
+        ]
       }
     },
     {
@@ -1437,6 +1527,11 @@
           "label": "CoinGecko historical ranking",
           "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops",
           "kind": "research"
+        },
+        {
+          "label": "SetterVC — Offchain Labs funding rounds",
+          "url": "https://settervc.com/company/offchain-labs",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "arbitrum",
@@ -1636,6 +1731,50 @@
           ],
           "valueAtDistributionBasisWord": "計算値"
         }
+      },
+      "funding": {
+        "entity": "Offchain Labs",
+        "totalRaisedUsd": 123700000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2019-04",
+            "amountUsd": 3700000,
+            "backers": [
+              "Pantera Capital",
+              "Compound Ventures"
+            ],
+            "lead": [
+              "Pantera Capital"
+            ]
+          },
+          {
+            "name": "Series A",
+            "date": "2021-04",
+            "amountUsd": 20000000,
+            "backers": []
+          },
+          {
+            "name": "Series B",
+            "date": "2021-08",
+            "amountUsd": 100000000,
+            "backers": [
+              "Lightspeed Venture Partners",
+              "Polychain Capital",
+              "Ribbit Capital",
+              "Redpoint Ventures",
+              "Pantera Capital",
+              "Alameda Research",
+              "Mark Cuban"
+            ],
+            "lead": [
+              "Lightspeed Venture Partners"
+            ]
+          }
+        ],
+        "sources": [
+          "https://settervc.com/company/offchain-labs"
+        ]
       }
     },
     {
@@ -1834,6 +1973,16 @@
           "label": "CoinGecko — Hyperliquid market record",
           "url": "https://www.coingecko.com/en/coins/hyperliquid",
           "kind": "research"
+        },
+        {
+          "label": "Odaily — Hyperliquid: the zero-VC team deep dive",
+          "url": "https://www.odaily.news/en/post/5211077",
+          "kind": "funding"
+        },
+        {
+          "label": "CoinMarketCap — Hyperliquid: how an 11-person team generates $1B a year",
+          "url": "https://coinmarketcap.com/community/articles/68a5bc3d6f6d3f0f79f5b6c8/",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "hyperliquid",
@@ -2021,6 +2170,13 @@
           ],
           "valueAtDistributionBasisWord": "計算値"
         }
+      },
+      "funding": {
+        "none": true,
+        "sources": [
+          "https://www.odaily.news/en/post/5211077",
+          "https://coinmarketcap.com/community/articles/68a5bc3d6f6d3f0f79f5b6c8/"
+        ]
       }
     },
     {
@@ -2256,6 +2412,11 @@
           "label": "dYdX Foundation — Introducing DYDX",
           "url": "https://www.dydx.foundation/blog/introducing-dydx-token",
           "kind": "official"
+        },
+        {
+          "label": "HTX — What Is dYdX? Funding rounds",
+          "url": "https://www.htx.com/en-us/tokens/dydx/",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "dydx",
@@ -2443,6 +2604,89 @@
           ],
           "valueAtDistributionBasisWord": "計算値"
         }
+      },
+      "funding": {
+        "entity": "dYdX Trading",
+        "totalRaisedUsd": 87000000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2017-12",
+            "amountUsd": 2000000,
+            "backers": [
+              "Andreessen Horowitz",
+              "Polychain Capital",
+              "1confirmation",
+              "Kindred Ventures"
+            ],
+            "lead": [
+              "Andreessen Horowitz",
+              "Polychain Capital"
+            ]
+          },
+          {
+            "name": "Series A",
+            "date": "2018-10",
+            "amountUsd": 10000000,
+            "backers": [
+              "Andreessen Horowitz",
+              "Polychain Capital",
+              "1confirmation",
+              "Bain Capital Crypto",
+              "Dragonfly Capital",
+              "Craft Ventures",
+              "Kindred Ventures",
+              "VY Capital"
+            ],
+            "lead": [
+              "Andreessen Horowitz",
+              "Polychain Capital"
+            ]
+          },
+          {
+            "name": "Series B",
+            "date": "2021-01",
+            "amountUsd": 10000000,
+            "backers": [
+              "Three Arrows Capital",
+              "DeFiance Capital",
+              "Wintermute",
+              "Hashed",
+              "GSR",
+              "Scalar Capital",
+              "The Spartan Group",
+              "RockTree Capital",
+              "Polychain Capital",
+              "Andreessen Horowitz"
+            ],
+            "lead": [
+              "Three Arrows Capital",
+              "DeFiance Capital"
+            ]
+          },
+          {
+            "name": "Series C",
+            "date": "2021-06",
+            "amountUsd": 65000000,
+            "backers": [
+              "Paradigm",
+              "QCP Capital",
+              "CMS Holdings",
+              "CMT Digital",
+              "HashKey Capital",
+              "Electric Capital",
+              "Delphi Digital",
+              "StarkWare",
+              "Wintermute"
+            ],
+            "lead": [
+              "Paradigm"
+            ]
+          }
+        ],
+        "sources": [
+          "https://www.htx.com/en-us/tokens/dydx/"
+        ]
       }
     },
     {
@@ -2610,6 +2854,16 @@
           "label": "CoinGecko research — 50 Biggest Crypto Airdrops",
           "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops",
           "kind": "research"
+        },
+        {
+          "label": "ENS — The story of ENS",
+          "url": "https://support.ens.domains/en/articles/7900404-the-story-of-ens",
+          "kind": "funding"
+        },
+        {
+          "label": "Ethereum Foundation — Announcing May 2018 cohort of EF grants",
+          "url": "https://blog.Ethereum.org/2018/05/02/announcing-may-2018-cohort-ef-grants",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "ethereum-name-service",
@@ -2791,6 +3045,13 @@
           ],
           "valueAtDistributionBasisWord": "報告値"
         }
+      },
+      "funding": {
+        "none": true,
+        "sources": [
+          "https://support.ens.domains/en/articles/7900404-the-story-of-ens",
+          "https://blog.Ethereum.org/2018/05/02/announcing-may-2018-cohort-ef-grants"
+        ]
       }
     },
     {
@@ -3018,6 +3279,11 @@
           "label": "CoinDesk: Uniswap Users Have Claimed $560M Worth of UNI Tokens in a Week",
           "url": "https://www.coindesk.com/markets/2020/09/24/uniswap-users-have-claimed-560m-worth-of-uni-tokens-in-a-week/amp/",
           "kind": "press"
+        },
+        {
+          "label": "Forge — Uniswap funding rounds and valuation",
+          "url": "https://forgeglobal.com/uniswap_stock/",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "uniswap",
@@ -3205,6 +3471,59 @@
           ],
           "valueAtDistributionBasisWord": "計算値"
         }
+      },
+      "funding": {
+        "entity": "Uniswap Labs",
+        "totalRaisedUsd": 177860000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2019-04",
+            "amountUsd": 1820000,
+            "backers": [
+              "Paradigm"
+            ],
+            "lead": [
+              "Paradigm"
+            ]
+          },
+          {
+            "name": "Series A",
+            "date": "2020-08",
+            "amountUsd": 11040000,
+            "backers": [
+              "Andreessen Horowitz",
+              "Union Square Ventures",
+              "Paradigm",
+              "Variant",
+              "ParaFi Capital",
+              "SV Angel",
+              "Version One Ventures",
+              "A.Capital Ventures"
+            ],
+            "lead": [
+              "Andreessen Horowitz"
+            ]
+          },
+          {
+            "name": "Series B",
+            "date": "2022-10",
+            "amountUsd": 165000000,
+            "backers": [
+              "Polychain Capital",
+              "a16z crypto",
+              "Paradigm",
+              "SV Angel",
+              "Variant"
+            ],
+            "lead": [
+              "Polychain Capital"
+            ]
+          }
+        ],
+        "sources": [
+          "https://forgeglobal.com/uniswap_stock/"
+        ]
       }
     },
     {
@@ -3406,6 +3725,16 @@
           "label": "CoinGecko — Jupiter market record",
           "url": "https://www.coingecko.com/en/coins/jupiter",
           "kind": "research"
+        },
+        {
+          "label": "CryptoRank — Jupiter company profile: funding & investments",
+          "url": "https://cryptorank.io/companies/jupiter",
+          "kind": "funding"
+        },
+        {
+          "label": "Blockhead — Jupiter secures first-ever outside investment with $35M ParaFi deal",
+          "url": "https://www.blockhead.co/2026/02/04/jupiter-secures-first-ever-outside-investment-with-35m-parafi-capital-deal/?ref=blog.colosseum.com",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "jupiter-exchange-solana",
@@ -3581,6 +3910,32 @@
           ],
           "valueAtDistributionBasisWord": "計算値"
         }
+      },
+      "funding": {
+        "totalRaisedUsd": 172500000,
+        "rounds": [
+          {
+            "name": "Token sale",
+            "date": "2024-01",
+            "amountUsd": 137500000,
+            "backers": []
+          },
+          {
+            "name": "Strategic",
+            "date": "2026-02",
+            "amountUsd": 35000000,
+            "backers": [
+              "ParaFi Capital"
+            ],
+            "lead": [
+              "ParaFi Capital"
+            ]
+          }
+        ],
+        "sources": [
+          "https://cryptorank.io/companies/jupiter",
+          "https://www.blockhead.co/2026/02/04/jupiter-secures-first-ever-outside-investment-with-35m-parafi-capital-deal/?ref=blog.colosseum.com"
+        ]
       }
     },
     {
@@ -3795,6 +4150,11 @@
           "label": "CoinGecko historical ranking",
           "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops",
           "kind": "research"
+        },
+        {
+          "label": "Celestia Foundation — Celestia Foundation raises $100M",
+          "url": "https://blog.celestia.org/celestia-foundation-raise/",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "celestia",
@@ -3976,6 +4336,60 @@
           ],
           "valueAtDistributionBasisWord": "計算値"
         }
+      },
+      "funding": {
+        "totalRaisedUsd": 156500000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2021-03",
+            "amountUsd": 1500000,
+            "backers": [
+              "Binance Labs",
+              "Interchain Foundation",
+              "Maven 11 Capital",
+              "KR1",
+              "Divergence Ventures",
+              "Dokia Capital",
+              "P2P Capital",
+              "Signature Ventures",
+              "Cryptium Labs"
+            ]
+          },
+          {
+            "name": "Series A & B",
+            "date": "2022-10",
+            "amountUsd": 55000000,
+            "backers": [
+              "Bain Capital Crypto",
+              "Polychain Capital",
+              "Delphi Ventures",
+              "Blockchain Capital"
+            ],
+            "lead": [
+              "Bain Capital Crypto",
+              "Polychain Capital"
+            ]
+          },
+          {
+            "name": "Funding round",
+            "date": "2024-09",
+            "amountUsd": 100000000,
+            "backers": [
+              "Bain Capital Crypto",
+              "Syncracy Capital",
+              "1kx",
+              "Robot Ventures",
+              "Placeholder"
+            ],
+            "lead": [
+              "Bain Capital Crypto"
+            ]
+          }
+        ],
+        "sources": [
+          "https://blog.celestia.org/celestia-foundation-raise/"
+        ]
       }
     },
     {
@@ -4183,6 +4597,11 @@
           "label": "CoinGecko — Starknet market record",
           "url": "https://www.coingecko.com/en/coins/starknet",
           "kind": "research"
+        },
+        {
+          "label": "Canborsa — StarkWare Industries: valuation, funding & investors",
+          "url": "https://canborsa.com/en/company/starkware-industries",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "starknet",
@@ -4373,6 +4792,80 @@
             "寄付"
           ]
         }
+      },
+      "funding": {
+        "entity": "StarkWare",
+        "totalRaisedUsd": 261000000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2018-05",
+            "amountUsd": 6000000,
+            "backers": [
+              "Pantera Capital",
+              "Vitalik Buterin",
+              "Polychain Capital",
+              "Naval Ravikant"
+            ],
+            "lead": [
+              "Pantera Capital"
+            ]
+          },
+          {
+            "name": "Series A",
+            "date": "2018-10",
+            "amountUsd": 30000000,
+            "backers": [
+              "Paradigm",
+              "Sequoia Capital",
+              "Intel Capital",
+              "Coinbase Ventures"
+            ],
+            "lead": [
+              "Paradigm"
+            ]
+          },
+          {
+            "name": "Series B",
+            "date": "2021-03",
+            "amountUsd": 75000000,
+            "backers": [
+              "Paradigm"
+            ],
+            "lead": [
+              "Paradigm"
+            ]
+          },
+          {
+            "name": "Series C",
+            "date": "2021-11",
+            "amountUsd": 50000000,
+            "backers": [
+              "Sequoia Capital"
+            ],
+            "lead": [
+              "Sequoia Capital"
+            ]
+          },
+          {
+            "name": "Series D",
+            "date": "2022-05",
+            "amountUsd": 100000000,
+            "backers": [
+              "Greenoaks Capital",
+              "Coatue Management",
+              "Tiger Global",
+              "Multicoin Capital"
+            ],
+            "lead": [
+              "Greenoaks Capital",
+              "Coatue Management"
+            ]
+          }
+        ],
+        "sources": [
+          "https://canborsa.com/en/company/starkware-industries"
+        ]
       }
     },
     {
@@ -4531,6 +5024,11 @@
           "label": "CoinGecko — Wormhole market record",
           "url": "https://www.coingecko.com/en/coins/wormhole",
           "kind": "research"
+        },
+        {
+          "label": "The Block — Wormhole closes $225M funding round at $2.5B valuation",
+          "url": "https://www.theblock.co/news/business/2023-11-29-cross-chain-protocol-wormhole-closes-225-million-funding-round-at-2-5-billion-valuation-265184",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "wormhole",
@@ -4673,6 +5171,29 @@
             "財団トレジャリー"
           ]
         }
+      },
+      "funding": {
+        "totalRaisedUsd": 225000000,
+        "rounds": [
+          {
+            "name": "Funding round",
+            "date": "2023-11",
+            "amountUsd": 225000000,
+            "backers": [
+              "Brevan Howard",
+              "Coinbase Ventures",
+              "Multicoin Capital",
+              "Jump Trading",
+              "ParaFi Capital",
+              "Dialectic",
+              "Borderless Capital",
+              "Arrington Capital"
+            ]
+          }
+        ],
+        "sources": [
+          "https://www.theblock.co/news/business/2023-11-29-cross-chain-protocol-wormhole-closes-225-million-funding-round-at-2-5-billion-valuation-265184"
+        ]
       }
     },
     {
@@ -4817,6 +5338,11 @@
           "label": "Internet Computer developer docs - network economics",
           "url": "https://docs.internetcomputer.org/concepts/network-economics/",
           "kind": "official"
+        },
+        {
+          "label": "DropsTab — Internet Computer (ICP) fundraising",
+          "url": "https://dropstab.com/coins/internet-computer",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "internet-computer",
@@ -4935,6 +5461,61 @@
             "コミュニティエアドロップ"
           ]
         }
+      },
+      "funding": {
+        "entity": "DFINITY Foundation",
+        "totalRaisedUsd": 167200000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2017-02",
+            "amountUsd": 4200000,
+            "backers": [
+              "Andreessen Horowitz"
+            ],
+            "lead": [
+              "Andreessen Horowitz"
+            ]
+          },
+          {
+            "name": "Strategic",
+            "date": "2018-02",
+            "amountUsd": 61000000,
+            "backers": [
+              "Andreessen Horowitz",
+              "Polychain Capital",
+              "Union Square Ventures",
+              "Sequoia Capital"
+            ],
+            "lead": [
+              "Andreessen Horowitz",
+              "Polychain Capital"
+            ]
+          },
+          {
+            "name": "Presale",
+            "date": "2018-08",
+            "amountUsd": 102000000,
+            "backers": [
+              "Andreessen Horowitz",
+              "Polychain Capital",
+              "SV Angel",
+              "Aspect Ventures",
+              "Village Global",
+              "Multicoin Capital",
+              "Scalar Capital",
+              "Amino Capital",
+              "KR1"
+            ],
+            "lead": [
+              "Andreessen Horowitz",
+              "Polychain Capital"
+            ]
+          }
+        ],
+        "sources": [
+          "https://dropstab.com/coins/internet-computer"
+        ]
       }
     },
     {
@@ -5084,6 +5665,11 @@
           "label": "CoinGecko — Story market record",
           "url": "https://www.coingecko.com/en/coins/story",
           "kind": "research"
+        },
+        {
+          "label": "SetterVC — Story Protocol funding rounds",
+          "url": "https://settervc.com/company/story-protocol",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "story-2",
@@ -5199,6 +5785,50 @@
             "コアコントリビューター"
           ]
         }
+      },
+      "funding": {
+        "entity": "PIP Labs",
+        "totalRaisedUsd": 134300000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2023-05",
+            "amountUsd": 29300000,
+            "backers": [
+              "a16z crypto"
+            ],
+            "lead": [
+              "a16z crypto"
+            ]
+          },
+          {
+            "name": "Series A",
+            "date": "2023-09",
+            "amountUsd": 25000000,
+            "backers": [
+              "a16z crypto"
+            ],
+            "lead": [
+              "a16z crypto"
+            ]
+          },
+          {
+            "name": "Series B",
+            "date": "2024-08",
+            "amountUsd": 80000000,
+            "backers": [
+              "a16z crypto",
+              "Polychain Capital",
+              "Samsung Next"
+            ],
+            "lead": [
+              "a16z crypto"
+            ]
+          }
+        ],
+        "sources": [
+          "https://settervc.com/company/story-protocol"
+        ]
       }
     },
     {
@@ -5357,6 +5987,11 @@
           "label": "Solana Compass - Bonk project review",
           "url": "https://solanacompass.com/projects/bonk",
           "kind": "research"
+        },
+        {
+          "label": "CoinGecko — Bonk (BONK) about",
+          "url": "https://www.coingecko.com/en/coins/bonk/usd?ref=coinnounce.com",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "bonk",
@@ -5490,6 +6125,13 @@
             "チーム開発"
           ]
         }
+      },
+      "funding": {
+        "none": true,
+        "sources": [
+          "https://www.coingecko.com/en/coins/bonk/usd?ref=coinnounce.com",
+          "https://app.blockworks.com/report/bonk-from-memecoin-to-utility-flywheel"
+        ]
       }
     },
     {
@@ -5657,6 +6299,11 @@
           "label": "CoinGecko — ZKsync market record",
           "url": "https://www.coingecko.com/en/coins/zksync",
           "kind": "research"
+        },
+        {
+          "label": "SetterVC — Matter Labs funding rounds",
+          "url": "https://settervc.com/company/matter-labs",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "zksync",
@@ -5778,6 +6425,72 @@
             "チーム"
           ]
         }
+      },
+      "funding": {
+        "entity": "Matter Labs",
+        "totalRaisedUsd": 258000000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2019-09",
+            "amountUsd": 2000000,
+            "backers": [
+              "Placeholder",
+              "Hashed",
+              "Dragonfly Capital",
+              "1kx"
+            ],
+            "lead": [
+              "Placeholder"
+            ]
+          },
+          {
+            "name": "Series A",
+            "date": "2021-02",
+            "amountUsd": 6000000,
+            "backers": [
+              "Union Square Ventures",
+              "Placeholder",
+              "Dragonfly Capital",
+              "1kx"
+            ],
+            "lead": [
+              "Union Square Ventures"
+            ]
+          },
+          {
+            "name": "Series B",
+            "date": "2021-11",
+            "amountUsd": 50000000,
+            "backers": [
+              "Andreessen Horowitz",
+              "Placeholder",
+              "Dragonfly Capital"
+            ],
+            "lead": [
+              "Andreessen Horowitz"
+            ]
+          },
+          {
+            "name": "Series C",
+            "date": "2022-11",
+            "amountUsd": 200000000,
+            "backers": [
+              "Blockchain Capital",
+              "Dragonfly Capital",
+              "Andreessen Horowitz",
+              "Variant",
+              "Lightspeed Venture Partners"
+            ],
+            "lead": [
+              "Blockchain Capital",
+              "Dragonfly Capital"
+            ]
+          }
+        ],
+        "sources": [
+          "https://settervc.com/company/matter-labs"
+        ]
       }
     },
     {
@@ -5971,6 +6684,11 @@
           "label": "Allocation + ATH reconstruction",
           "url": "https://airdropalert.com/blogs/crypto-airdrop-data-2025/",
           "kind": "research"
+        },
+        {
+          "label": "DeFiLlama — Berachain total raised",
+          "url": "https://defillama.com/chain/berachain?tvl=false&events=false&chainFees=true",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "berachain-bera",
@@ -6092,6 +6810,61 @@
             "エコシステムおよびR&D"
           ]
         }
+      },
+      "funding": {
+        "totalRaisedUsd": 142000000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2022",
+            "amountUsd": null,
+            "backers": []
+          },
+          {
+            "name": "Series A",
+            "date": "2023-04",
+            "amountUsd": 42000000,
+            "backers": [
+              "Polychain Capital",
+              "Hack VC",
+              "dao5",
+              "Tribe Capital",
+              "Shima Capital",
+              "Robot Ventures",
+              "CitizenX",
+              "OKX Ventures"
+            ],
+            "lead": [
+              "Polychain Capital"
+            ]
+          },
+          {
+            "name": "Series B",
+            "date": "2024-04",
+            "amountUsd": 100000000,
+            "backers": [
+              "Brevan Howard Digital",
+              "Framework Ventures",
+              "Polychain Capital",
+              "Hack VC",
+              "Tribe Capital",
+              "Samsung Next",
+              "Laser Digital",
+              "HashKey Capital",
+              "Nomad Capital",
+              "Hypersphere Ventures",
+              "Arrington Capital",
+              "Cypher Capital"
+            ],
+            "lead": [
+              "Brevan Howard Digital",
+              "Framework Ventures"
+            ]
+          }
+        ],
+        "sources": [
+          "https://defillama.com/chain/berachain?tvl=false&events=false&chainFees=true"
+        ]
       }
     },
     {
@@ -6260,6 +7033,11 @@
           "label": "CoinGecko — Ethena market record",
           "url": "https://www.coingecko.com/en/coins/ethena",
           "kind": "research"
+        },
+        {
+          "label": "Stablecoin Beat — Ethena Labs issuer profile",
+          "url": "https://www.stablecoinbeat.com/companies/ethena/",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "ethena",
@@ -6381,6 +7159,73 @@
             "Season 1エアドロップ（Shard Campaign）"
           ]
         }
+      },
+      "funding": {
+        "entity": "Ethena Labs",
+        "totalRaisedUsd": 120000000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2023-07",
+            "amountUsd": 6000000,
+            "backers": [
+              "Dragonfly Capital",
+              "Deribit",
+              "Bybit",
+              "OKX",
+              "Gemini",
+              "HTX Ventures",
+              "Maelstrom"
+            ],
+            "lead": [
+              "Dragonfly Capital"
+            ]
+          },
+          {
+            "name": "Strategic",
+            "date": "2024-02",
+            "amountUsd": 14000000,
+            "backers": [
+              "Dragonfly Capital",
+              "Brevan Howard Digital",
+              "Maelstrom",
+              "PayPal Ventures",
+              "Franklin Templeton",
+              "Galaxy Digital",
+              "Hashed",
+              "Castle Island Ventures",
+              "Binance Labs",
+              "Deribit",
+              "Gemini",
+              "Kraken Ventures",
+              "Avon Ventures"
+            ],
+            "lead": [
+              "Dragonfly Capital",
+              "Brevan Howard Digital",
+              "Maelstrom"
+            ]
+          },
+          {
+            "name": "Private token sale",
+            "date": "2025-02",
+            "amountUsd": 100000000,
+            "backers": [
+              "Franklin Templeton",
+              "F-Prime Capital",
+              "Dragonfly Capital",
+              "Pantera Capital",
+              "Polychain Capital"
+            ],
+            "lead": [
+              "Franklin Templeton",
+              "F-Prime Capital"
+            ]
+          }
+        ],
+        "sources": [
+          "https://www.stablecoinbeat.com/companies/ethena/"
+        ]
       }
     },
     {
@@ -6775,6 +7620,11 @@
           "label": "Cointelegraph — DeFi trader scores over $20 million in 1INCH token Christmas airdrop",
           "url": "https://cointelegraph.com/news/defi-trader-scores-over-20-million-in-1inch-token-christmas-airdrop",
           "kind": "press"
+        },
+        {
+          "label": "1inch — The 1inch Network closes a $175M Series B round",
+          "url": "https://1inch.com/blog/post/the-1inch-network-closes-a-175-mln-series-b-round",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "1inch",
@@ -6881,6 +7731,73 @@
             "ネットワーク成長ファンド"
           ]
         }
+      },
+      "funding": {
+        "totalRaisedUsd": 189800000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2020-08",
+            "amountUsd": 2800000,
+            "backers": [
+              "Binance Labs",
+              "Galaxy Digital",
+              "Greenfield One",
+              "Libertus Capital",
+              "Dragonfly Capital",
+              "FTX",
+              "IOSG Ventures",
+              "LAUNCHub Ventures",
+              "Divergence Ventures"
+            ],
+            "lead": [
+              "Binance Labs"
+            ]
+          },
+          {
+            "name": "Series A",
+            "date": "2020-12",
+            "amountUsd": 12000000,
+            "backers": [
+              "Pantera Capital",
+              "ParaFi Capital",
+              "Nima Capital",
+              "LAUNCHub Ventures",
+              "Spark Capital",
+              "gumi Cryptos",
+              "Fabric Ventures",
+              "Struck Capital",
+              "Rockaway Capital",
+              "Spartan Group",
+              "Blockchain Capital"
+            ],
+            "lead": [
+              "Pantera Capital"
+            ]
+          },
+          {
+            "name": "Series B",
+            "date": "2021-12",
+            "amountUsd": 175000000,
+            "backers": [
+              "Amber Group",
+              "Jane Street",
+              "VanEck",
+              "Fenbushi Capital",
+              "Alameda Research",
+              "Celsius",
+              "Nexo",
+              "Tribe Capital",
+              "Gemini Frontier Fund"
+            ],
+            "lead": [
+              "Amber Group"
+            ]
+          }
+        ],
+        "sources": [
+          "https://1inch.com/blog/post/the-1inch-network-closes-a-175-mln-series-b-round"
+        ]
       }
     },
     {
@@ -7025,6 +7942,11 @@
           "label": "Optimism Governance — [Final] Inflation Adjustment Proposal (to 0%)",
           "url": "https://gov.optimism.io/t/final-inflation-adjustment-proposal-to-0/5936",
           "kind": "official"
+        },
+        {
+          "label": "Clay — How Much Did Optimism Raise?",
+          "url": "https://www.clay.com/dossier/optimism-funding",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "optimism",
@@ -7137,6 +8059,48 @@
             "Sugar Xaddies（投資家）"
           ]
         }
+      },
+      "funding": {
+        "entity": "OP Labs",
+        "totalRaisedUsd": 178500000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2020-01",
+            "amountUsd": 3500000,
+            "backers": [
+              "Paradigm",
+              "IDEO CoLab"
+            ]
+          },
+          {
+            "name": "Series A",
+            "date": "2021-02",
+            "amountUsd": 25000000,
+            "backers": [
+              "Andreessen Horowitz"
+            ],
+            "lead": [
+              "Andreessen Horowitz"
+            ]
+          },
+          {
+            "name": "Series B",
+            "date": "2022-03",
+            "amountUsd": 150000000,
+            "backers": [
+              "Andreessen Horowitz",
+              "Paradigm"
+            ],
+            "lead": [
+              "Andreessen Horowitz",
+              "Paradigm"
+            ]
+          }
+        ],
+        "sources": [
+          "https://www.clay.com/dossier/optimism-funding"
+        ]
       }
     },
     {
@@ -7293,6 +8257,11 @@
           "label": "CoinGecko — EigenLayer market record",
           "url": "https://www.coingecko.com/en/coins/eigencloud",
           "kind": "research"
+        },
+        {
+          "label": "HTX — What Is EigenLayer (EIGEN)? Funding",
+          "url": "https://www.htx.com/tokens/eigen/",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "eigenlayer",
@@ -7411,6 +8380,66 @@
             "初期コントリビューター"
           ]
         }
+      },
+      "funding": {
+        "entity": "Eigen Labs",
+        "totalRaisedUsd": 234500000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2022-08",
+            "amountUsd": 14500000,
+            "backers": [
+              "Polychain Capital",
+              "Ethereal Ventures",
+              "Figment Capital"
+            ],
+            "lead": [
+              "Polychain Capital"
+            ]
+          },
+          {
+            "name": "Series A",
+            "date": "2023-03",
+            "amountUsd": 50000000,
+            "backers": [
+              "Blockchain Capital",
+              "Electric Capital",
+              "Polychain Capital",
+              "Hack VC",
+              "Finality Capital Partners",
+              "Coinbase Ventures"
+            ],
+            "lead": [
+              "Blockchain Capital"
+            ]
+          },
+          {
+            "name": "Series B",
+            "date": "2024-02",
+            "amountUsd": 100000000,
+            "backers": [
+              "Andreessen Horowitz"
+            ],
+            "lead": [
+              "Andreessen Horowitz"
+            ]
+          },
+          {
+            "name": "Token purchase",
+            "date": "2025-06",
+            "amountUsd": 70000000,
+            "backers": [
+              "a16z crypto"
+            ],
+            "lead": [
+              "a16z crypto"
+            ]
+          }
+        ],
+        "sources": [
+          "https://www.htx.com/tokens/eigen/"
+        ]
       }
     },
     {
@@ -7556,6 +8585,11 @@
           "label": "Cointelegraph — LayerZero (ZRO) price index",
           "url": "https://cointelegraph.com/price-indexes/layerzero",
           "kind": "press"
+        },
+        {
+          "label": "SetterVC — LayerZero funding rounds",
+          "url": "https://settervc.com/company/layerzero",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "layerzero",
@@ -7677,6 +8711,88 @@
             "買い戻されたトークン"
           ]
         }
+      },
+      "funding": {
+        "entity": "LayerZero Labs",
+        "totalRaisedUsd": 316000000,
+        "rounds": [
+          {
+            "name": "Series A",
+            "date": "2021-09",
+            "amountUsd": 6000000,
+            "backers": [
+              "Multicoin Capital",
+              "Binance Labs",
+              "DeFiance Capital",
+              "Delphi Digital",
+              "Spartan Group",
+              "Sino Global Capital"
+            ],
+            "lead": [
+              "Multicoin Capital",
+              "Binance Labs"
+            ]
+          },
+          {
+            "name": "Series A+",
+            "date": "2022-03",
+            "amountUsd": 135000000,
+            "backers": [
+              "Andreessen Horowitz",
+              "Sequoia Capital",
+              "FTX Ventures",
+              "Coinbase Ventures",
+              "PayPal Ventures",
+              "Tiger Global",
+              "Uniswap Labs"
+            ],
+            "lead": [
+              "Andreessen Horowitz",
+              "Sequoia Capital",
+              "FTX Ventures"
+            ]
+          },
+          {
+            "name": "Series B",
+            "date": "2023-04",
+            "amountUsd": 120000000,
+            "backers": [
+              "a16z crypto",
+              "Sequoia Capital",
+              "Circle Ventures",
+              "OKX Ventures",
+              "OpenSea Ventures",
+              "Samsung Next",
+              "Christie's",
+              "BOND Capital",
+              "Lightspeed Venture Partners"
+            ]
+          },
+          {
+            "name": "Token purchase",
+            "date": "2025-04",
+            "amountUsd": 55000000,
+            "backers": [
+              "a16z crypto"
+            ],
+            "lead": [
+              "a16z crypto"
+            ]
+          },
+          {
+            "name": "Strategic",
+            "date": "2026-02",
+            "amountUsd": null,
+            "backers": [
+              "Citadel Securities",
+              "ARK Invest",
+              "Tether"
+            ]
+          }
+        ],
+        "sources": [
+          "https://settervc.com/company/layerzero"
+        ]
       }
     },
     {
@@ -7870,6 +8986,11 @@
           "label": "The Block — Blast issues 17 billion tokens in airdrop",
           "url": "https://www.theblock.co/news/defi/2024-06-26-blast-issues-17-billion-tokens-in-airdrop-35-of-allocations-claimed-just-hours-after-token-launch-302053",
           "kind": "press"
+        },
+        {
+          "label": "Coinspeaker — Blast secures $20M investment from Paradigm",
+          "url": "https://www.coinspeaker.com/ethereum-layer-2-blast-20m/",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "blast",
@@ -7994,6 +9115,32 @@
           ],
           "valueAtDistributionBasisWord": "報告値"
         }
+      },
+      "funding": {
+        "totalRaisedUsd": 20000000,
+        "rounds": [
+          {
+            "name": "Funding round",
+            "date": "2023-11",
+            "amountUsd": 20000000,
+            "backers": [
+              "Paradigm",
+              "Standard Crypto",
+              "eGirl Capital",
+              "Mechanism Capital",
+              "Andrew Kang",
+              "Hasu",
+              "Larry Cermak"
+            ],
+            "lead": [
+              "Paradigm",
+              "Standard Crypto"
+            ]
+          }
+        ],
+        "sources": [
+          "https://www.coinspeaker.com/ethereum-layer-2-blast-20m/"
+        ]
       }
     },
     {
@@ -8138,6 +9285,11 @@
           "label": "ChainCatcher — What can crypto founders learn from Blur's token distribution",
           "url": "https://www.chaincatcher.com/en/article/2088018",
           "kind": "research"
+        },
+        {
+          "label": "Clay — How Much Did Blur Raise?",
+          "url": "https://www.clay.com/dossier/blur-funding",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "blur",
@@ -8253,6 +9405,40 @@
             "アドバイザー"
           ]
         }
+      },
+      "funding": {
+        "totalRaisedUsd": 51000000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2022-03",
+            "amountUsd": 11000000,
+            "backers": [
+              "Paradigm",
+              "eGirl Capital",
+              "6529",
+              "Keyboard Monkey",
+              "Zeneca",
+              "Deeze",
+              "Cozomo de' Medici",
+              "DHOF",
+              "0xMaki",
+              "LedgerStatus"
+            ],
+            "lead": [
+              "Paradigm"
+            ]
+          },
+          {
+            "name": "Funding round",
+            "date": "2023-11",
+            "amountUsd": 40000000,
+            "backers": []
+          }
+        ],
+        "sources": [
+          "https://www.clay.com/dossier/blur-funding"
+        ]
       }
     },
     {
@@ -8415,6 +9601,11 @@
           "label": "CoinGecko historical ranking",
           "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops",
           "kind": "research"
+        },
+        {
+          "label": "Clay — How Much Did Blur Raise?",
+          "url": "https://www.clay.com/dossier/blur-funding",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "blur",
@@ -8536,6 +9727,40 @@
           ],
           "valueAtDistributionBasisWord": "報告値"
         }
+      },
+      "funding": {
+        "totalRaisedUsd": 51000000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2022-03",
+            "amountUsd": 11000000,
+            "backers": [
+              "Paradigm",
+              "eGirl Capital",
+              "6529",
+              "Keyboard Monkey",
+              "Zeneca",
+              "Deeze",
+              "Cozomo de' Medici",
+              "DHOF",
+              "0xMaki",
+              "LedgerStatus"
+            ],
+            "lead": [
+              "Paradigm"
+            ]
+          },
+          {
+            "name": "Funding round",
+            "date": "2023-11",
+            "amountUsd": 40000000,
+            "backers": []
+          }
+        ],
+        "sources": [
+          "https://www.clay.com/dossier/blur-funding"
+        ]
       }
     },
     {
@@ -8675,6 +9900,11 @@
           "label": "CoinGecko historical ranking",
           "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops",
           "kind": "research"
+        },
+        {
+          "label": "DeFiLlama — Aptos total raised",
+          "url": "https://defillama.com/chain/aptos?appRevenue=true&",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "aptos",
@@ -8784,6 +10014,65 @@
             "投資家"
           ]
         }
+      },
+      "funding": {
+        "entity": "Aptos Labs",
+        "totalRaisedUsd": 350000000,
+        "rounds": [
+          {
+            "name": "Strategic",
+            "date": "2022-03",
+            "amountUsd": 200000000,
+            "backers": [
+              "Andreessen Horowitz",
+              "Multicoin Capital",
+              "Tiger Global",
+              "FTX Ventures",
+              "Coinbase Ventures",
+              "PayPal Ventures",
+              "Haun Ventures",
+              "ParaFi Capital",
+              "Hashed",
+              "Variant",
+              "BlockTower Capital",
+              "Paxos"
+            ],
+            "lead": [
+              "Andreessen Horowitz"
+            ]
+          },
+          {
+            "name": "Series A",
+            "date": "2022-07",
+            "amountUsd": 150000000,
+            "backers": [
+              "FTX Ventures",
+              "Jump Crypto",
+              "Griffin Gaming Partners",
+              "Franklin Templeton",
+              "Circle Ventures",
+              "Superscrypt",
+              "Apollo Global Management",
+              "a16z crypto",
+              "Multicoin Capital"
+            ],
+            "lead": [
+              "FTX Ventures",
+              "Jump Crypto"
+            ]
+          },
+          {
+            "name": "Strategic",
+            "date": "2022-09",
+            "amountUsd": null,
+            "backers": [
+              "Binance Labs"
+            ]
+          }
+        ],
+        "sources": [
+          "https://defillama.com/chain/aptos?appRevenue=true&"
+        ]
       }
     },
     {
@@ -8911,6 +10200,11 @@
           "label": "Securities.io — Investing in Adventure Gold (governance raised soft maximum from 80M to 96M AGLD)",
           "url": "https://www.securities.io/investing-in-adventure-gold/",
           "kind": "research"
+        },
+        {
+          "label": "Kraken — What is Loot?",
+          "url": "https://www.kraken.com/in/learn/what-is-loot-nft",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "adventure-gold",
@@ -9011,6 +10305,12 @@
             "Loot保有者エアドロップ"
           ]
         }
+      },
+      "funding": {
+        "none": true,
+        "sources": [
+          "https://www.kraken.com/in/learn/what-is-loot-nft"
+        ]
       }
     },
     {
@@ -9192,6 +10492,16 @@
           "label": "CoinGecko historical ranking",
           "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops",
           "kind": "research"
+        },
+        {
+          "label": "Jito Labs — Announcing our $10M raise",
+          "url": "https://www.jito.wtf/blog/announcing-our-10m-raise/",
+          "kind": "funding"
+        },
+        {
+          "label": "The Block — a16z crypto invests $50M in Jito via private token sale",
+          "url": "https://www.theblock.co/news/deals/2025-10-16-a16z-crypto-invest-50-million-solana-jito-private-token-sale-374934",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "jito-governance-token",
@@ -9313,6 +10623,52 @@
             "投資家"
           ]
         }
+      },
+      "funding": {
+        "entity": "Jito Labs",
+        "totalRaisedUsd": 62100000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2021-12",
+            "amountUsd": 2100000,
+            "backers": []
+          },
+          {
+            "name": "Series A",
+            "date": "2022-08",
+            "amountUsd": 10000000,
+            "backers": [
+              "Multicoin Capital",
+              "Framework Ventures",
+              "Solana Ventures",
+              "Delphi Digital",
+              "MGNR",
+              "Robot Ventures",
+              "18decimal",
+              "Alameda Research"
+            ],
+            "lead": [
+              "Multicoin Capital",
+              "Framework Ventures"
+            ]
+          },
+          {
+            "name": "Token sale",
+            "date": "2025-10",
+            "amountUsd": 50000000,
+            "backers": [
+              "a16z crypto"
+            ],
+            "lead": [
+              "a16z crypto"
+            ]
+          }
+        ],
+        "sources": [
+          "https://www.jito.wtf/blog/announcing-our-10m-raise/",
+          "https://www.theblock.co/news/deals/2025-10-16-a16z-crypto-invest-50-million-solana-jito-private-token-sale-374934"
+        ]
       }
     },
     {
@@ -9446,6 +10802,11 @@
           "label": "CoinGecko historical ranking",
           "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops",
           "kind": "research"
+        },
+        {
+          "label": "Gitcoin — Gitcoin grows treasury to accelerate open source",
+          "url": "https://www.gitcoin.co/blog/gitcoin-grows-treasury-to-accelerate-open-source",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "gitcoin",
@@ -9555,6 +10916,33 @@
             "既存のステークホルダー"
           ]
         }
+      },
+      "funding": {
+        "entity": "Gitcoin Holdings",
+        "totalRaisedUsd": 11300000,
+        "rounds": [
+          {
+            "name": "Funding round",
+            "date": "2021-04",
+            "amountUsd": 11300000,
+            "backers": [
+              "Paradigm",
+              "IDEO",
+              "1kx",
+              "Electric Capital",
+              "Naval Ravikant",
+              "Balaji Srinivasan",
+              "The LAO",
+              "MetaCartel Ventures"
+            ],
+            "lead": [
+              "Paradigm"
+            ]
+          }
+        ],
+        "sources": [
+          "https://www.gitcoin.co/blog/gitcoin-grows-treasury-to-accelerate-open-source"
+        ]
       }
     },
     {
@@ -9722,6 +11110,11 @@
           "label": "CoinGecko historical ranking",
           "url": "https://www.coingecko.com/research/publications/biggest-crypto-airdrops",
           "kind": "research"
+        },
+        {
+          "label": "The Block — ParaSwap raises $3M in seed extension",
+          "url": "https://www.theblock.co/news/deals/2021-05-10-decentralized-exchange-dex-aggregator-paraswap-seed-extension-104308",
+          "kind": "funding"
         }
       ],
       "coingeckoId": "paraswap",
@@ -9852,6 +11245,46 @@
             "プレシード投資家およびアドバイザー"
           ]
         }
+      },
+      "funding": {
+        "totalRaisedUsd": 5700000,
+        "rounds": [
+          {
+            "name": "Seed",
+            "date": "2020-09",
+            "amountUsd": 2700000,
+            "backers": [
+              "Blockchain Capital",
+              "Alameda Research",
+              "Arrington XRP Capital",
+              "CoinFund",
+              "CoinGecko",
+              "Lemniscap",
+              "Stani Kulechov"
+            ]
+          },
+          {
+            "name": "Seed extension",
+            "date": "2021-05",
+            "amountUsd": 3000000,
+            "backers": [
+              "Blockchain Capital",
+              "White Star Capital",
+              "DeFi Alliance",
+              "Andre Cronje",
+              "Michael Egorov",
+              "Fredrik Haga"
+            ],
+            "lead": [
+              "Blockchain Capital",
+              "White Star Capital",
+              "DeFi Alliance"
+            ]
+          }
+        ],
+        "sources": [
+          "https://www.theblock.co/news/deals/2021-05-10-decentralized-exchange-dex-aggregator-paraswap-seed-extension-104308"
+        ]
       }
     }
   ]

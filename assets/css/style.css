@@ -6315,3 +6315,57 @@ html.page-leaving main {
 @media (prefers-reduced-motion: reduce) {
   .alloc-slice, .case-source-row, .alloc-legend-row { transition: none; }
 }
+
+/* --- airdrop case funding ------------------------------------------------ */
+.funding-entity { margin: var(--space-2) 0 0; color: var(--muted); font-size: 12.5px; }
+.funding-stats { margin-top: var(--space-4); }
+.funding-none { margin-top: var(--space-3); }
+.funding-table { margin-top: var(--space-4); }
+.funding-table td { white-space: normal; vertical-align: top; }
+.funding-round-name { font-weight: 600; color: var(--ink); }
+.funding-date-sub { display: none; }
+.funding-table td.funding-amount { text-align: right; font-weight: 600; }
+.backer-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.backer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 2px;
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+.backer-chip.is-lead { border-color: var(--accent); color: var(--ink); }
+.backer-mono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink-035);
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.lead-tag {
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--accent-14);
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Small screens: the Date column folds into the Round cell so the table
+   never scrolls sideways and backer names never truncate. */
+@media (max-width: 40rem) {
+  .funding-table .funding-date-cell { display: none; }
+  .funding-date-sub { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 400; }
+}

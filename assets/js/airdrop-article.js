@@ -25,6 +25,7 @@ const KIND_LABEL_KEYS = {
   research: 'case.kindResearch',
   press: 'case.kindPress',
   derived: 'case.kindDerived',
+  funding: 'case.kindFunding',
 };
 
 function kindLabel(kind) {
@@ -288,6 +289,118 @@ function renderAllocation(item) {
   activate(Math.max(0, slices.findIndex((slice) => slice.airdrop)));
 }
 
+/* Funding: the capital the raising entity actually took in, round by
+   round, from the funding databases and announcements listed in the
+   case's sources. The total is the sum of the DISLOSED round amounts
+   only — a round announced without an amount renders "—" and adds
+   nothing, and a project whose rounds could not be verified at all
+   has no `funding` field and therefore no section. A verified no-VC
+   project (`funding.none`) gets the one factual line instead of a
+   table. Names and figures are data, never translated; only the
+   chrome goes through the dictionary (data-no-i18n, like the
+   allocation block, so the phrase translator leaves names alone). */
+function fmtFundingUsd(value) {
+  if (!Number.isFinite(value)) return t('common.unavailable');
+  const trim = (n) => n.toLocaleString(localeTag(), { maximumFractionDigits: 2 });
+  if (value >= 1e9) return `$${trim(value / 1e9)}B`;
+  if (value >= 1e6) return `$${trim(value / 1e6)}M`;
+  return `$${value.toLocaleString(localeTag())}`;
+}
+
+function backerMonogram(name) {
+  const words = String(name).replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean);
+  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return '—';
+}
+
+function backerChip(name, isLead) {
+  return el('span', { class: `backer-chip${isLead ? ' is-lead' : ''}` },
+    el('span', { class: 'backer-mono', 'aria-hidden': 'true' }, backerMonogram(name)),
+    el('span', { class: 'backer-name' }, name),
+    isLead ? el('span', { class: 'lead-tag' }, t('case.fundingLead')) : null,
+  );
+}
+
+function renderFunding(item) {
+  document.getElementById('fundingSection')?.remove();
+  const funding = item.funding;
+  if (!funding) return;
+
+  const children = [el('h2', {}, t('case.fundingTitle'))];
+  if (funding.entity) {
+    children.push(el('p', { class: 'funding-entity' },
+      t('case.fundingRaisedBy').replace('{entity}', funding.entity)));
+  }
+
+  if (funding.none) {
+    children.push(el('p', { class: 'doc-lead funding-none' }, t('case.fundingNone')));
+  } else {
+    const rounds = funding.rounds || [];
+    const latest = rounds[rounds.length - 1];
+    children.push(el('div', { class: 'evidence-grid funding-stats' },
+      statCard({
+        label: t('case.fundingTotal'),
+        value: fmtFundingUsd(funding.totalRaisedUsd),
+        sub: funding.totalRaisedUsd != null ? t('case.fundingDisclosed') : null,
+        tone: 'accent',
+      }),
+      statCard({ label: t('case.fundingRounds'), value: String(rounds.length) }),
+      latest ? statCard({
+        label: t('case.fundingLatest'),
+        value: latest.name,
+        sub: latest.date ? fmtAirdropDate(latest.date) : null,
+      }) : null,
+    ));
+
+    const bodyRows = rounds.map((round) => {
+      const leads = new Set(round.lead || []);
+      const ordered = [...(round.backers || [])].sort(
+        (a, b) => Number(leads.has(b)) - Number(leads.has(a)));
+      return el('tr', {},
+        el('td', { class: 'funding-round-cell' },
+          el('span', { class: 'funding-round-name' }, round.name),
+          el('span', { class: 'funding-date-sub num' },
+            round.date ? fmtAirdropDate(round.date) : '—'),
+        ),
+        el('td', { class: 'funding-date-cell num' },
+          round.date ? fmtAirdropDate(round.date) : '—'),
+        el('td', { class: 'funding-amount num' },
+          round.amountUsd != null ? fmtFundingUsd(round.amountUsd) : '—'),
+        el('td', { class: 'funding-backers' },
+          ordered.length
+            ? el('span', { class: 'backer-chips' },
+              ...ordered.map((name) => backerChip(name, leads.has(name))))
+            : '—'),
+      );
+    });
+
+    children.push(el('div', { class: 'funding-table-wrap' },
+      el('table', { class: 'data-table funding-table' },
+        el('thead', {}, el('tr', {},
+          el('th', {}, t('case.fundingRoundCol')),
+          el('th', { class: 'funding-date-cell' }, t('case.fundingDateCol')),
+          el('th', { class: 'r' }, t('case.fundingAmountCol')),
+          el('th', {}, t('case.fundingBackersCol')),
+        )),
+        el('tbody', {}, ...bodyRows),
+      ),
+    ));
+  }
+
+  const section = el('section', {
+    class: 'panel doc-section funding-section', id: 'fundingSection', 'data-no-i18n': true,
+  }, ...children);
+
+  const anchor = $('tokenomicsSection');
+  if (anchor) {
+    anchor.after(section);
+    return;
+  }
+  const price = $('priceSection');
+  if (price) price.before(section);
+}
+
 function renderTopCards(item) {
   const criteria = item.eligibilityCriteria?.length
     ? t('case.publishedCriteria').replace('{count}', String(item.eligibilityCriteria.length))
@@ -517,6 +630,7 @@ const KIND_CHIP_KEYS = {
   research: 'case.kindResearch',
   press: 'case.kindPress',
   derived: 'case.kindDerived',
+  funding: 'case.kindFunding',
 };
 
 /* Source labels are stored as "Publisher — Title". The panel renders the
@@ -638,6 +752,7 @@ function renderAll(item) {
   renderFlow(view);
   renderValuations(view);
   renderTokenomics(view);
+  renderFunding(view);
   factorList('whyList', view.whyItSucceeded, t('case.noSuccessFactors'));
   factorList('weaknessList', view.weaknesses, t('case.noWeaknesses'));
   $('mechanism').textContent = view.distributionMechanism;
