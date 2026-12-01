@@ -27,7 +27,7 @@
 const LLAMA_CHAIN = 'https://icons.llamao.fi/icons/chains/';
 const CHAINS = {
   Ethereum: { logo: '/assets/img/chains/ethereum.png' },
-  Solana: { logo: '/assets/img/chains/solana.png' },
+  Solana: { logo: '/assets/img/chains/solana.svg' },
   'BNB Chain': { logo: '/assets/img/chains/bnb.svg' },
   Base: { logo: '/assets/img/chains/base.png' },
   Arbitrum: { logo: '/assets/img/chains/arbitrum.png' },

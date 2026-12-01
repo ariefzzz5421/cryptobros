@@ -4492,14 +4492,22 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
+      "tokenPriceAtDistribution": 1.7661,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "OKX — STRK daily close of $1.7661 on 2024-02-20, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/starknet",
+        "kind": "research"
+      },
       "tokenPriceNote": "Sources disagree materially on STRK's distribution-day price: some report an opening near $1.90–$2.00, others report the token's all-time high of $3.99 printing on the launch day itself. Because a distribution-day price cannot be separated from the all-time high with confidence, no figure is published here.",
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "valueAtDistributionUsd": 1282188600,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 726M STRK at the OKX daily close of $1.7661 on 2024-02-20",
+        "url": "https://www.coingecko.com/en/coins/starknet",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": null,
       "peakValueSource": null,
@@ -4946,14 +4954,22 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
+      "tokenPriceAtDistribution": 1.1576,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "OKX — W daily close of $1.1576 on 2024-04-03, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/wormhole",
+        "kind": "research"
+      },
       "tokenPriceNote": "CoinDesk reported W opening at $1.66 on the OpenBook DEX. That opening print is also the token's all-time high, so a distribution-day value computed from it would be identical to the peak value — the two measurements this research keeps apart cannot be separated for this drop, and neither is published. The figure most often attached to this drop — $3 billion — is the token's launch valuation, not the value of the distributed allocation.",
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "valueAtDistributionUsd": 785805505,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 678.8M W at the OKX daily close of $1.1576 on 2024-04-03",
+        "url": "https://www.coingecko.com/en/coins/wormhole",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": null,
       "peakValueSource": null,
@@ -5274,13 +5290,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 410.1,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "OKX — ICP daily close of $410.10 on 2021-05-10, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/internet-computer",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 1539396471,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 3.75M ICP at the OKX daily close of $410.10 on 2021-05-10",
+        "url": "https://www.coingecko.com/en/coins/internet-computer",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": 1737391583,
       "peakValueSource": {
@@ -5592,13 +5616,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 1.88,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "BestCryptoChecker — IP daily price history: $1.88 close on launch day, 2025-02-13 (CoinGecko-derived)",
+        "url": "https://bestcryptochecker.com/coin/ip/price-history/2025/2",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 188000000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 100M IP at the $1.88 launch-day daily close on 2025-02-13",
+        "url": "https://bestcryptochecker.com/coin/ip/price-history/2025/2",
+        "kind": "derived"
+      },
       "peakTokenPrice": 14.78,
       "peakValueOfDistributedTokensUsd": 1478000000,
       "peakValueSource": {
@@ -5920,13 +5952,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 1.2439e-06,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "MEXC — BONK daily close of $0.0000012439 on 2023-01-03 (first CEX close after the DEX-only launch on 2022-12-25), via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/bonk",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 62195000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 50T BONK at the MEXC daily close of $0.0000012439 on 2023-01-03 — upper-bound basis: BONK traded DEX-only from 2022-12-25 and appreciated into the first CEX close on 2023-01-03",
+        "url": "https://www.coingecko.com/en/coins/bonk",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": 1325428015,
       "peakValueSource": {
@@ -6227,13 +6267,21 @@
           }
         }
       ],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 0.213,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "Binance — ZK daily close of $0.213 on 2024-06-17, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/zksync",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 782775000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 3.675B ZK at the Binance daily close of $0.213 on 2024-06-17",
+        "url": "https://www.coingecko.com/en/coins/zksync",
+        "kind": "derived"
+      },
       "peakTokenPrice": 0.321,
       "peakValueOfDistributedTokensUsd": 1179675000,
       "peakValueSource": {
@@ -6613,13 +6661,21 @@
           }
         }
       ],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 7.795,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "OKX — BERA daily close of $7.795 on 2025-02-06, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/berachain-bera",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 615805000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 79M BERA at the OKX daily close of $7.795 on 2025-02-06",
+        "url": "https://www.coingecko.com/en/coins/berachain-bera",
+        "kind": "derived"
+      },
       "peakTokenPrice": 14.83,
       "peakValueOfDistributedTokensUsd": 1171570000,
       "peakValueSource": {
@@ -6941,13 +6997,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 0.775,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "Binance — ENA daily close of $0.775 on 2024-04-02, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/ethena",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 581250000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 750M ENA at the Binance daily close of $0.775 on 2024-04-02",
+        "url": "https://www.coingecko.com/en/coins/ethena",
+        "kind": "derived"
+      },
       "peakTokenPrice": 1.52,
       "peakValueOfDistributedTokensUsd": 1140000000,
       "peakValueSource": {
@@ -7310,13 +7374,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 2.03,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "DCA Crypto Calculator — LOOKS daily price of $2.03 on launch day, 2022-01-10",
+        "url": "https://dcacryptocalculator.com/looksrare",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 243600000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 120M LOOKS at the $2.03 launch-day daily price on 2022-01-10",
+        "url": "https://dcacryptocalculator.com/looksrare",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": 712335336,
       "peakValueSource": {
@@ -7557,13 +7629,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 1.642,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "OKX — 1INCH daily close of $1.642 on 2020-12-25, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/1inch",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 147780000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 90M 1INCH at the OKX daily close of $1.642 on 2020-12-25",
+        "url": "https://www.coingecko.com/en/coins/1inch",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": 670872722,
       "peakValueSource": {
@@ -7874,13 +7954,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 1.1783,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "OKX — OP daily close of $1.1783 on 2022-05-31, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/optimism",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 253037998,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 214.7M OP at the OKX daily close of $1.1783 on 2022-05-31",
+        "url": "https://www.coingecko.com/en/coins/optimism",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": 666493792,
       "peakValueSource": {
@@ -8520,13 +8608,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 3.02,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "OKX — ZRO daily close of $3.02 on 2024-06-20, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/layerzero",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 256700000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 85M ZRO at the OKX daily close of $3.02 on 2024-06-20",
+        "url": "https://www.coingecko.com/en/coins/layerzero",
+        "kind": "derived"
+      },
       "peakTokenPrice": 7.47,
       "peakValueOfDistributedTokensUsd": 634950000,
       "peakValueSource": {
@@ -9222,13 +9318,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 0.8937,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "OKX — BLUR daily close of $0.8937 on 2023-02-14, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/blur",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 321732000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 360M BLUR at the OKX daily close of $0.8937 on 2023-02-14",
+        "url": "https://www.coingecko.com/en/coins/blur",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": 446197003,
       "peakValueSource": {
@@ -9832,13 +9936,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 7.2712,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "OKX — APT daily close of $7.2712 on 2022-10-19, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/aptos",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 145977702,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 20.08M APT at the OKX daily close of $7.2712 on 2022-10-19",
+        "url": "https://www.coingecko.com/en/coins/aptos",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": 431977140,
       "peakValueSource": {
@@ -10415,13 +10527,21 @@
           }
         }
       ],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 2.3936,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "Binance — JTO daily close of $2.3936 on 2023-12-07, via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/jito-governance-token",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 239360000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 100M JTO at the Binance daily close of $2.3936 on 2023-12-07",
+        "url": "https://www.coingecko.com/en/coins/jito-governance-token",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": 311634115,
       "peakValueSource": {
@@ -10737,13 +10857,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 6.504,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "MEXC — GTC daily close of $6.504 on 2021-05-26 (first close after the 2021-05-25 launch), via the Crypto Bros airdrop price snapshot",
+        "url": "https://www.coingecko.com/en/coins/gitcoin",
+        "kind": "research"
+      },
+      "valueAtDistributionUsd": 97560000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 15M GTC at the MEXC daily close of $6.504 on 2021-05-26 — first close after launch (2021-05-26)",
+        "url": "https://www.coingecko.com/en/coins/gitcoin",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": 283807338,
       "peakValueSource": {
@@ -11027,13 +11155,21 @@
       "medianAllocation": null,
       "largestAllocation": null,
       "allocationShape": [],
-      "tokenPriceAtDistribution": null,
-      "tokenPriceAtDistributionBasis": null,
-      "tokenPriceAtDistributionSource": null,
-      "valueAtDistributionUsd": null,
-      "valueAtDistributionQualifier": null,
-      "valueAtDistributionBasis": null,
-      "valueAtDistributionSource": null,
+      "tokenPriceAtDistribution": 1.49,
+      "tokenPriceAtDistributionBasis": "reported",
+      "tokenPriceAtDistributionSource": {
+        "label": "Unchained — PSP changing hands at $1.49 at 23:28 UTC on launch day, 2021-11-15",
+        "url": "https://unchainedcrypto.com/no-psp-airdrop-for-us-citizens/",
+        "kind": "press"
+      },
+      "valueAtDistributionUsd": 223500000,
+      "valueAtDistributionQualifier": "approximate",
+      "valueAtDistributionBasis": "computed",
+      "valueAtDistributionSource": {
+        "label": "Computed: 150M PSP at the $1.49 spot print reported at 23:28 UTC on launch day, 2021-11-15",
+        "url": "https://unchainedcrypto.com/no-psp-airdrop-for-us-citizens/",
+        "kind": "derived"
+      },
       "peakTokenPrice": null,
       "peakValueOfDistributedTokensUsd": 232604859,
       "peakValueSource": {
