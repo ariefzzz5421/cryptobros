@@ -1,10 +1,9 @@
 import { fmtClock, fmtUsd, el } from './utils.js';
 import { t, localeTag } from './i18n.js';
-import { brandedSourceLink } from './source-brands.js';
 import { rankBoard, rankCard } from './ranking-board.js';
 import { chainLabel } from './chain-brands.js';
 import { chainIcon } from './chain-icons.js';
-import { LAUNCHPAD_VOLUME_AS_OF, launchpadSlug, launchpadVolume } from './launchpad-extra.js';
+import { launchpadSlug, launchpadVolume, launchpadCumulative } from './launchpad-extra.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -26,6 +25,13 @@ function metric(label, value, note = '') {
   );
 }
 
+function fmtDate(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return iso || '—';
+  return new Intl.DateTimeFormat(localeTag(), {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`));
+}
+
 /* The chain mark that sits beside the launchpad name. A launchpad whose
    category spans chains ("Multi-chain") takes the chain its native token
    and verified launches actually live on. */
@@ -36,6 +42,7 @@ function launchpadIconChain(launchpad) {
 
 function launchpadCard(launchpad, fetchedAt) {
   const native = launchpad.nativeToken;
+  const cumulative = launchpadCumulative(launchpad.id);
   const isRanked = Number.isFinite(launchpad.rank);
   const metricNote = launchpad.metricsStale
     ? t('lp.fallbackSnapshot').replace('{time}', fmtClock(launchpad.metricsAsOf))
@@ -60,6 +67,14 @@ function launchpadCard(launchpad, fetchedAt) {
       metric(t('lp.fees30dShort'), fmtUsd(launchpad.metrics.fees30d), metricNote),
       metric(t('lp.revenue30dShort'), fmtUsd(launchpad.metrics.revenue30d), launchpad.metricsStale
         ? t('lp.defillamaFallback') : Number.isFinite(launchpad.metrics.revenue30d) ? '' : t('lp.notIndexed')),
+      /* Round #28: cumulative-revenue preview from the baked DeFiLlama
+         all-time series sum (launchpad-extra.js); a platform with no
+         DeFiLlama fee protocol shows —, never an estimate. */
+      metric(t('projects.cumulativeRevenue'),
+        cumulative ? fmtUsd(cumulative.revenueAllTime) : '—',
+        cumulative
+          ? t('projects.sinceDate').replace('{date}', fmtDate(cumulative.firstDate))
+          : t('projects.earningsNotReported')),
       metric(t('lp.platformToken'), native ? native.symbol : t('lp.noneVerified'), native
         ? `${native.relationship} · ${fmtUsd(native.marketCap)}` : t('lp.ratioDisabled')),
       metric(t('lp.verifiedLaunches'), String(launchpad.verifiedLaunchedTokens), t('lp.categoryCoverage')),
@@ -69,11 +84,10 @@ function launchpadCard(launchpad, fetchedAt) {
     ),
     /* Round #24: the token evidence block moved to the launchpad's
        detail endpoint (/launchpads/<slug>/); the card links there
-       from its title and this footer link instead. */
+       from its title and this footer link instead. Round #28: the
+       footer's source-chips row is gone — source URLs stay in the
+       payload/backend data, not the UI. */
     el('footer', { class: 'launchpad-card-footer' },
-      el('div', { class: 'launchpad-source-row' },
-        ...launchpad.sources.map((source) => brandedSourceLink({ ...source, className: 'lore-source-chip' })),
-      ),
       el('a', { class: 'text-link', href: `/launchpads/${launchpadSlug(launchpad.name)}/` },
         t('lp.tokensLaunchedOn').replace('{name}', launchpad.name)),
       launchpad.warning ? el('p', { class: 'note warn' }, launchpad.warning) : null,
@@ -151,12 +165,6 @@ let lastData = null;
 function render(data) {
   lastData = data;
   $('launchpadVolumeTable').replaceChildren(volumeBoard(data));
-  const asOf = new Date(`${LAUNCHPAD_VOLUME_AS_OF}T00:00:00Z`)
-    .toLocaleDateString(localeTag(), { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-  $('launchpadVolumeSource').replaceChildren(
-    brandedSourceLink({ label: 'DeFiLlama', url: 'https://defillama.com', className: 'lore-source-chip' }),
-    el('span', { class: 'muted' }, t('lp.volumeSourceNote').replace('{date}', asOf)),
-  );
   const verifiedCount = data.launchpads.reduce((sum, launchpad) => sum + launchpad.projects.length, 0);
   const leader = data.launchpads[0];
   $('launchpadLeader').textContent = leader?.name || t('common.unavailable');

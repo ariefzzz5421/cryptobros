@@ -11,13 +11,16 @@
    resolve through launchpad-extra.js's verified snapshot; a token
    without a verified creator shows —, never a guess. */
 
-import { el, fmtClock, fmtUsd } from './utils.js';
-import { t } from './i18n.js';
+import { el, fmtUsd } from './utils.js';
+import { t, localeTag } from './i18n.js';
 import { tokenDetailHref } from './token-registry.js';
-import { brandedSourceLink } from './source-brands.js';
+import { sourceBrand } from './source-brands.js';
 import { chainLabel } from './chain-brands.js';
 import { tableScroll } from './ranking-board.js';
-import { launchpadVolume, tokenCreator } from './launchpad-extra.js';
+import {
+  launchpadVolume, tokenCreator,
+  launchpadCumulative, tokenMarketCap, dexScreenerTokenUrl, creatorExplorer,
+} from './launchpad-extra.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -26,6 +29,7 @@ const $ = (id) => document.getElementById(id);
 const GLYPHS = {
   copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
+  external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
 };
 function glyph(name) {
   const wrap = el('span', { class: 'detail-glyph', 'aria-hidden': 'true' });
@@ -64,23 +68,62 @@ function addressBlock(address, copyLabel) {
   );
 }
 
-const state = { config: null, entry: null, fetchedAt: null };
+/* Small brand-icon link used in the token rows: the DEX Screener mark
+   to the token's own DexScreener page, and the chain explorer's mark
+   to the creator's address page. The explorer's brand resolves through
+   the shared source-brand registry; a brand the registry does not
+   carry (Basescan) falls back to the external-link glyph. */
+function iconLink({ href, label, logo }) {
+  const link = el('a', {
+    class: 'lp-icon-link', href, target: '_blank', rel: 'noopener',
+    'aria-label': label, title: label,
+  });
+  if (logo) {
+    link.append(el('img', {
+      class: 'lp-icon-img', src: logo, alt: '', width: '16', height: '16',
+      loading: 'lazy', decoding: 'async',
+    }));
+  } else {
+    link.append(glyph('external'));
+  }
+  return link;
+}
 
-function kpi(label, value) {
+function fmtDate(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return iso || '—';
+  return new Intl.DateTimeFormat(localeTag(), {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`));
+}
+
+const state = { config: null, entry: null };
+
+function kpi(label, value, note = '') {
   return el('article', {},
     el('span', {}, label),
     el('strong', { class: 'num' }, value),
+    note ? el('small', {}, note) : null,
   );
 }
 
 function renderKpis() {
   const { config, entry } = state;
   const volume = launchpadVolume(config.id);
+  /* Cumulative revenue: the baked all-time sum of the protocol's full
+     daily revenue series on DeFiLlama (launchpad-extra.js). A platform
+     DeFiLlama has no fee protocol for (Ansem.io) shows — with the same
+     not-reported sub-line the Projects earnings card uses. */
+  const cumulative = launchpadCumulative(config.id);
   $('lpKpis').replaceChildren(
     kpi(t('common.chain'), config.chain === 'Multi-chain' ? t('lp.multiChain') : chainLabel(config.chain)),
     kpi(t('lp.volume30d'), volume ? fmtUsd(volume.volume30dUsd) : '—'),
     kpi(t('projects.fees30d'), fmtUsd(entry?.metrics?.fees30d)),
     kpi(t('projects.revenue30d'), fmtUsd(entry?.metrics?.revenue30d)),
+    kpi(t('projects.cumulativeRevenue'),
+      cumulative ? fmtUsd(cumulative.revenueAllTime) : '—',
+      cumulative
+        ? t('projects.sinceDate').replace('{date}', fmtDate(cumulative.firstDate))
+        : t('projects.earningsNotReported')),
     kpi(t('lp.verifiedLaunches'), String(entry?.verifiedLaunchedTokens ?? config.verifiedLaunches.length)),
   );
   $('lpChainLine').textContent = config.chain === 'Multi-chain'
@@ -104,6 +147,8 @@ function tokenRows() {
       chain: project.chain,
       contract: project.contract,
       image: project.image,
+      mcap: project.mcap,
+      dexScreenerUrl: project.dexScreenerUrl,
     }));
   }
   return state.config.verifiedLaunches.map((token) => ({
@@ -113,6 +158,8 @@ function tokenRows() {
     chain: token.chain,
     contract: token.contract,
     image: null,
+    mcap: null,
+    dexScreenerUrl: null,
   }));
 }
 
@@ -128,32 +175,54 @@ function renderTokens() {
     el('th', { scope: 'col' }, '#'),
     el('th', { scope: 'col' }, t('common.token')),
     el('th', { scope: 'col' }, t('lp.tokenSymbol')),
+    el('th', { class: 'r', scope: 'col' }, t('common.marketCap')),
     el('th', { scope: 'col' }, t('label.contract')),
     el('th', { scope: 'col' }, t('lore.creator')),
   )));
   const body = el('tbody');
   rows.forEach((token, index) => {
     const creator = tokenCreator(token.contract);
+    const explorer = creator ? creatorExplorer(creator, token.chain) : null;
+    /* Market cap: the baked DEX Screener snapshot for the configured
+       tokens (launchpad-extra.js); a live row outside the bake falls
+       back to its own live mcap. Neither → —, never an estimate. */
+    const bakedCap = tokenMarketCap(token.contract);
+    const marketCap = bakedCap?.marketCapUsd ?? (Number.isFinite(token.mcap) ? token.mcap : null);
+    const dexUrl = token.dexScreenerUrl || dexScreenerTokenUrl(token.contract, token.chain);
     body.append(el('tr', {},
       el('td', { class: 'muted num' }, String(index + 1)),
-      el('td', {}, el('a', {
-        class: 'coin-cell launchpad-token-link',
-        href: tokenDetailHref({ ...token, coingeckoId: token.id }),
-      },
-        el('img', {
-          class: 'row-logo', src: token.image || '/assets/img/brand/crypto-bros-hex.svg', alt: '',
-          width: '30', height: '30', loading: 'lazy', decoding: 'async',
-        }),
-        el('span', {}, el('strong', {}, token.name)),
+      el('td', {}, el('span', { class: 'lp-token-cell' },
+        el('a', {
+          class: 'coin-cell launchpad-token-link',
+          href: tokenDetailHref({ ...token, coingeckoId: token.id }),
+        },
+          el('img', {
+            class: 'row-logo', src: token.image || '/assets/img/brand/crypto-bros-hex.svg', alt: '',
+            width: '30', height: '30', loading: 'lazy', decoding: 'async',
+          }),
+          el('span', {}, el('strong', {}, token.name)),
+        ),
+        dexUrl ? iconLink({
+          href: dexUrl,
+          label: t('lp.dexLink').replace('{name}', token.name),
+          logo: '/assets/img/sources/dexscreener.ico',
+        }) : null,
       )),
       el('td', { class: 'num' }, token.symbol || '—'),
+      el('td', { class: 'r num' }, marketCap != null ? fmtUsd(marketCap) : el('span', { class: 'muted' }, '—')),
       el('td', {}, token.contract
         ? el('span', { class: 'contract-with-copy' },
           el('code', { class: 'contract-cell', title: token.contract }, token.contract),
           copyButton(token.contract, t('lp.copyContract')))
         : el('span', { class: 'muted' }, '—')),
       el('td', {}, creator
-        ? addressBlock(creator, t('lp.copyCreator'))
+        ? el('span', { class: 'lp-creator-cell' },
+          addressBlock(creator, t('lp.copyCreator')),
+          explorer ? iconLink({
+            href: explorer.url,
+            label: t('lp.creatorExplorerLink').replace('{explorer}', explorer.name),
+            logo: sourceBrand(explorer.url).logo || '',
+          }) : null)
         : el('span', { class: 'muted' }, '—')),
     ));
   });
@@ -161,18 +230,13 @@ function renderTokens() {
   $('lpTokens').replaceChildren(tableScroll(table, t('lp.tokensLaunchedOn').replace('{name}', state.config.name)));
 }
 
-function renderSources() {
-  const sources = state.entry?.sources || [];
-  $('lpSources').replaceChildren(
-    ...sources.map((source) => brandedSourceLink({ ...source, className: 'source-chip' })),
-  );
-  if (state.fetchedAt) $('updatedAt').textContent = fmtClock(state.fetchedAt);
-}
+/* Round #28: the detail pages no longer render a source-chips row —
+   the source URLs stay in the payload/backend data, per the owner's
+   standing rule that sources live on the backend, not in the UI. */
 
 function render() {
   renderKpis();
   renderTokens();
-  renderSources();
 }
 
 async function init() {
@@ -189,7 +253,6 @@ async function init() {
     const payload = await response.json();
     if (!payload?.ok) throw new Error(payload?.error || t('lp.statusUnavailable'));
     state.entry = (payload.launchpads || []).find((entry) => entry.id === state.config.id) || null;
-    state.fetchedAt = payload.fetchedAt;
     render();
   } catch (error) {
     /* The baked config render stands: stats the API would have filled

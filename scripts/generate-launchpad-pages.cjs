@@ -96,7 +96,7 @@ const template = (item, slug) => {
 
 </main>
 
-<footer class="site-foot wrap"><p class="source-line"><span class="source-label">Source</span><span class="source-chips" id="lpSources"></span><span class="source-updated" id="updatedAt">—</span></p><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
+<footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="application/json" id="lpConfig">${bakedJson}</script>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/launchpad-detail.js"></script>

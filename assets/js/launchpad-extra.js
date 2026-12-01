@@ -91,3 +91,113 @@ export function tokenCreator(contract) {
 export function launchpadSlug(name) {
   return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
+
+/* ------------------------------------------------------------
+   Round #28 additions — two more build-time snapshots.
+
+   LAUNCHPAD_CUMULATIVE: all-time protocol revenue per launchpad,
+   the sum of the full daily revenue series on DeFiLlama
+   (api.llama.fi/summary/fees/<feeSlug>?dataType=dailyRevenue,
+   totalDataChart) — the same source and method as the Projects
+   cumulative totals. Pons sums its two protocol slugs (pons-v1 +
+   pons-v2); firstDate is the first recorded day across them.
+   Ansem.io has no DeFiLlama fee protocol at all (it launches
+   through Pump.fun), so it is absent here and renders "—".
+
+   TOKEN_MARKET_CAPS: current market cap per verified launch
+   token, from the DEX Screener API
+   (api.dexscreener.com/latest/dex/tokens/<contract>) — the
+   highest-liquidity pair reporting a figure wins; basis records
+   whether that figure was the pair's marketCap or only its fdv.
+   Tokens DEX Screener does not index at all (WAI Combinator and
+   Seraph by Virtuals returned no pairs) are absent and render
+   "—". Keys follow TOKEN_CREATORS: Solana mints exactly as
+   issued, EVM contracts lowercased.
+
+   Captured 2026-12-01. Nothing here is estimated.
+   ------------------------------------------------------------ */
+
+export const LAUNCHPAD_SNAPSHOT_AS_OF = '2026-12-01';
+
+export const LAUNCHPAD_CUMULATIVE = {
+  pumpfun: { revenueAllTime: 1213586862, firstDate: '2024-03-01', feeSlugs: ['pump.fun'], sourceUrl: 'https://api.llama.fi/summary/fees/pump.fun?dataType=dailyRevenue' },
+  pons: { revenueAllTime: 37225985, firstDate: '2026-07-13', feeSlugs: ['pons-v1', 'pons-v2'], sourceUrl: 'https://api.llama.fi/summary/fees/pons-v1?dataType=dailyRevenue' },
+  virtuals: { revenueAllTime: 42249902, firstDate: '2024-10-16', feeSlugs: ['virtuals-protocol'], sourceUrl: 'https://api.llama.fi/summary/fees/virtuals-protocol?dataType=dailyRevenue' },
+  fourmeme: { revenueAllTime: 98161858, firstDate: '2024-09-24', feeSlugs: ['four.meme'], sourceUrl: 'https://api.llama.fi/summary/fees/four.meme?dataType=dailyRevenue' },
+  bags: { revenueAllTime: 32437297, firstDate: '2025-05-11', feeSlugs: ['bags'], sourceUrl: 'https://api.llama.fi/summary/fees/bags?dataType=dailyRevenue' },
+  bonkfun: { revenueAllTime: 46853800, firstDate: '2025-05-04', feeSlugs: ['bonk.fun-launchpad'], sourceUrl: 'https://api.llama.fi/summary/fees/bonk.fun-launchpad?dataType=dailyRevenue' },
+};
+
+export function launchpadCumulative(id) {
+  return LAUNCHPAD_CUMULATIVE[id] || null;
+}
+
+export const TOKEN_MARKET_CAPS = {
+  'Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump': { marketCapUsd: 15096487, basis: 'marketCap', chainId: 'solana' },
+  '9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump': { marketCapUsd: 85218571, basis: 'marketCap', chainId: 'solana' },
+  '9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump': { marketCapUsd: 16567818, basis: 'marketCap', chainId: 'solana' },
+  'J1Wpmugrooj1yMyQKrdZ2vwRXG5rhfx3vTnYE39gpump': { marketCapUsd: 3933391, basis: 'marketCap', chainId: 'solana' },
+  '9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump': { marketCapUsd: 50098895, basis: 'marketCap', chainId: 'solana' },
+  '0x7fe995a80075df3dc8ae11a9b82c7fe4202cd87f': { marketCapUsd: 6554030, basis: 'marketCap', chainId: 'robinhood' },
+  '0x62c71cd34a52c30d894419cbcc55db2afa8032ea': { marketCapUsd: 220620, basis: 'marketCap', chainId: 'robinhood' },
+  '0x51fb76be80ab6daaa345d818f4e06441816b4fea': { marketCapUsd: 4502, basis: 'marketCap', chainId: 'robinhood' },
+  '0x8ecea3d0e648db646d824aa51eedeb16ac3d6878': { marketCapUsd: 10510, basis: 'marketCap', chainId: 'robinhood' },
+  '0xa4a2e2ca3fbfe21aed83471d28b6f65a233c6e00': { marketCapUsd: 54252896, basis: 'marketCap', chainId: 'base' },
+  '0x407a5fb66cb1b3d50004f7091c08a27b42ba6d6f': { marketCapUsd: 7146679, basis: 'marketCap', chainId: 'base' },
+  '0x4f9fd6be4a90f2620860d680c0d4d5fb53d1a825': { marketCapUsd: 12716572, basis: 'marketCap', chainId: 'base' },
+  '0x55cd6469f597452b5a7536e2cd98fde4c1247ee4': { marketCapUsd: 2283041, basis: 'marketCap', chainId: 'base' },
+  '0x1c4cca7c5db003824208adda61bd749e55f463a3': { marketCapUsd: 2206974, basis: 'marketCap', chainId: 'base' },
+  '0x731814e491571a2e9ee3c5b1f7f3b962ee8f4870': { marketCapUsd: 644313, basis: 'marketCap', chainId: 'base' },
+  '0x1185cb5122edad199bdbc0cbd7a0457e448f23c7': { marketCapUsd: 33589, basis: 'marketCap', chainId: 'base' },
+  '0x924fa68a0fc644485b8df8abfa0a41c2e7744444': { marketCapUsd: 473595237, basis: 'marketCap', chainId: 'bsc' },
+  '0x997a58129890bbda032231a52ed1ddc845fc18e1': { marketCapUsd: 18400509, basis: 'marketCap', chainId: 'bsc' },
+  '0xeccbb861c0dda7efd964010085488b69317e4444': { marketCapUsd: 14489157, basis: 'marketCap', chainId: 'bsc' },
+  '0xcaae2a2f939f51d97cdfa9a86e79e3f085b799f3': { marketCapUsd: 10597520, basis: 'marketCap', chainId: 'bsc' },
+  '4UeLCRqARmfb6e6KQijtiktqqXUxbfk6jZng7DhuBAGS': { marketCapUsd: 307252, basis: 'marketCap', chainId: 'solana' },
+  'HmTi3CQfKfXWbn1tNoiAxH7GzMV7L3tDAmPWabZEBAGS': { marketCapUsd: 6207, basis: 'marketCap', chainId: 'solana' },
+  'FBaQqJAuYkuKQpAcDuHtuupSPpqi33fbTxKXSjLDQory': { marketCapUsd: 100641, basis: 'marketCap', chainId: 'solana' },
+  'Es4RvTdJNyJZ3iCDvQ2vnd1QhB49dWB8Pug4kbrNBAGS': { marketCapUsd: 4454, basis: 'marketCap', chainId: 'solana' },
+  '5c4HyD2rSShqnTsf5z3SaoD2H3GE452u2CUuYjviBAGS': { marketCapUsd: 90108, basis: 'marketCap', chainId: 'solana' },
+  'Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk': { marketCapUsd: 91997762, basis: 'marketCap', chainId: 'solana' },
+  '8SkfuQkYNTskoQUbbjr2JbZQeqQV9egnJXgfMXf5bonk': { marketCapUsd: 50451, basis: 'marketCap', chainId: 'solana' },
+  'HtTYHz1Kf3rrQo6AqDLmss7gq5WrkWAaXn3tupUZbonk': { marketCapUsd: 1773588, basis: 'marketCap', chainId: 'solana' },
+  'RmtMAYVTTFv2iK9muMrXEoAnSSsZPPgRPbqZCKwNDYk': { marketCapUsd: 18738, basis: 'marketCap', chainId: 'solana' },
+  '7MQSupJTpY31HGChEHUAsS1pQhLSrHS5CCsB9bnaN3eS': { marketCapUsd: 14241, basis: 'marketCap', chainId: 'solana' },
+};
+
+export function tokenMarketCap(contract) {
+  if (!contract) return null;
+  return TOKEN_MARKET_CAPS[contract] || TOKEN_MARKET_CAPS[String(contract).toLowerCase()] || null;
+}
+
+/* The direct DEX Screener token URL (dexscreener.com/<chain>/<contract>).
+   The chain slug comes from the baked pair record when the token is
+   indexed; otherwise the launch config's own chain value, which for
+   every chain these launchpads use is already the DexScreener slug. */
+const DEXSCREENER_CHAIN_SLUGS = new Set(['solana', 'base', 'bsc', 'robinhood', 'ethereum']);
+
+export function dexScreenerTokenUrl(contract, chain) {
+  if (!contract) return null;
+  const baked = tokenMarketCap(contract);
+  const slug = baked?.chainId || (DEXSCREENER_CHAIN_SLUGS.has(String(chain || '').toLowerCase())
+    ? String(chain).toLowerCase() : null);
+  return slug ? `https://dexscreener.com/${slug}/${contract}` : null;
+}
+
+/* Creator-address explorer links, per chain: the address page on the
+   chain's canonical explorer (the same hosts server/market-service.mjs
+   uses for token explorer links; accounts use /account/ on Solscan and
+   /address/ on the EVM explorers and Robinhood Chain's Blockscout). */
+const CREATOR_EXPLORERS = {
+  solana: { name: 'Solscan', url: (address) => `https://solscan.io/account/${address}` },
+  base: { name: 'Basescan', url: (address) => `https://basescan.org/address/${address}` },
+  bsc: { name: 'BscScan', url: (address) => `https://bscscan.com/address/${address}` },
+  ethereum: { name: 'Etherscan', url: (address) => `https://etherscan.io/address/${address}` },
+  robinhood: { name: 'Blockscout', url: (address) => `https://robinhoodchain.blockscout.com/address/${address}` },
+};
+
+export function creatorExplorer(creator, chain) {
+  if (!creator) return null;
+  const explorer = CREATOR_EXPLORERS[String(chain || '').toLowerCase()];
+  return explorer ? { name: explorer.name, url: explorer.url(creator) } : null;
+}

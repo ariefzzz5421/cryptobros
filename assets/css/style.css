@@ -312,8 +312,7 @@
 }
 
 .token-lore-foot small { color: var(--muted); text-align: right; }
-.token-lore-sources,
-.launchpad-source-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.token-lore-sources { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .lore-source-chip {
   display: inline-flex;
@@ -387,7 +386,7 @@
 
 .launchpad-metric-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin-bottom: 24px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -418,8 +417,23 @@
 
 .launchpad-table-head h3 { margin: 3px 0 0; font-size: 20px; }
 .coverage-count { color: var(--muted); font-size: 12px; }
-.launchpad-token-table { min-width: 1180px; }
+.launchpad-token-table { min-width: 1330px; }
 .launchpad-token-table td { vertical-align: middle; }
+/* Round #28 row icon links: the DEX Screener mark beside the token
+   name and the chain explorer's mark beside the creator address —
+   compact 16px targets inside the table's scroll pattern. */
+.lp-token-cell { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.lp-creator-cell { display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%; }
+.lp-icon-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none; width: 22px; height: 22px; border-radius: 6px;
+  color: var(--muted); text-decoration: none;
+  transition: color 150ms ease, background 150ms ease;
+}
+.lp-icon-link:hover, .lp-icon-link:focus-visible { color: var(--ink); background: var(--ink-035); }
+.lp-icon-link:focus-visible { outline: 2px solid var(--seq-mid); outline-offset: 1px; }
+.lp-icon-img { display: block; width: 16px; height: 16px; border-radius: 4px; }
+.lp-icon-link .detail-glyph svg { width: 14px; height: 14px; }
 .market-source-note {
   display: block;
   max-width: 160px;
@@ -479,7 +493,10 @@
   .launchpad-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .launchpad-metric { border-bottom: 1px solid var(--border); }
   .launchpad-metric:nth-child(2n) { border-right: 0; }
-  .launchpad-metric:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  /* Six metrics (round #28) fill three even rows; an odd count would
+     still span its last metric across the row. */
+  .launchpad-metric:nth-last-child(-n + 2) { border-bottom: 0; }
+  .launchpad-metric:last-child:nth-child(odd) { grid-column: 1 / -1; border-bottom: 0; }
 }
 
 @media (max-width: 620px) {
@@ -4520,7 +4537,6 @@ body {
 .launchpad-analytics-card,
 .launchpad-card-header,
 .launchpad-card-footer,
-.launchpad-source-row,
 .launchpad-table-head,
 .kpi,
 .hero-kpis > *,
@@ -5842,9 +5858,6 @@ a.rank-card-title::after {
 .launchpad-card-title h2 .chain-ico-fallback { width: 22px; height: 22px; font-size: 10px; }
 
 .launchpad-volume-table { min-width: 680px; }
-/* The volume source row takes the shared .source-line margin (24px,
-   round #24) — it used to carry its own tighter 14px override. */
-.launchpad-volume-source-items { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .chain-cell { display: inline-flex; align-items: center; gap: 7px; }
 
 .detail-ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; color: var(--muted); }
