@@ -3773,6 +3773,14 @@ body[data-nav-open] { overflow: hidden; }
   row-gap: 10px;
   margin-bottom: var(--space-2);
 }
+.doc-meta .doc-meta-chain {
+  flex-basis: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+}
 .doc-meta div {
   display: grid;
   gap: 2px;

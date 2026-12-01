@@ -758,8 +758,11 @@ function renderHero(item) {
   $('docMeta').replaceChildren(
     el('span', {}, `${t('airdrop.date')} `, el('strong', {}, fmtAirdropDate(item.airdropDate))),
     el('span', {}, `${t('case.distributionValueLabel')} `, el('strong', {}, distValue)),
-    el('span', {}, `${t('airdrop.tokensDistributed')} `, el('strong', {}, fmtTokens(distributed))),
-    el('span', {}, `${t('common.chain')} `, chainChip(item.chain)),
+    el('span', {}, `${t('airdrop.tokensDistributed')} `, el('strong', {}, fmtTokens(distributed)),
+      Number.isFinite(distributed) && Number.isFinite(item.percentSupplyDistributed)
+        ? ` (${fmtPct(item.percentSupplyDistributed)})`
+        : ''),
+    el('span', { class: 'doc-meta-chain' }, `${t('common.chain')} `, chainChip(item.chain)),
   );
   if (!item.rankingComparable && item.rankingExclusionReason) {
     $('rankingFlag').replaceChildren(el('p', { class: 'note warn' },
