@@ -21,6 +21,7 @@ const template = (item) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var cbPt=+sessionStorage.getItem('cb-pt');sessionStorage.removeItem('cb-pt');if(cbPt&&Date.now()-cbPt<10000&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(item.project)} (${escape(item.tokenSymbol)}) — Airdrop Case Study</title>
 <meta name="description" content="${escape(item.project)} airdrop case study: eligibility criteria, claimants versus observed recipient addresses, tokens distributed, value at distribution against peak value of the distributed allocation, and what happened afterwards. Every figure sourced.">

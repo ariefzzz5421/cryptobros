@@ -6073,61 +6073,81 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 
 /* ============================================================
-   Page transitions — cross-document View Transitions, with a
-   CSS/JS fade fallback for browsers without them
+   Page transitions — cross-document View Transitions where the
+   engine runs them, with a JS/CSS fallback everywhere else
    ------------------------------------------------------------
-   Supporting browsers (Chrome/Edge, Safari 26+) animate every
-   navigation from the opt-in below: the page content cross-fades
-   with a slight settle while the header — identical on every
-   route — is named so it stays anchored instead of fading with
-   the root. The market tape exists only on the homepage, so it
-   intentionally rides the root transition rather than a name
-   no other page could match.
+   Engines with cross-document View Transitions (Chromium 126+,
+   Safari 26+) animate every navigation from the opt-in below:
+   the page content cross-fades with a slight settle while the
+   header — identical on every route — is named so it stays
+   anchored instead of fading with the root. The market tape
+   exists only on the homepage, so it intentionally rides the
+   root transition rather than a name no other page could match.
 
-   Browsers without View Transitions get the fallback pair from
-   page-transitions.js: a fade-out on eligible link clicks, and
-   the keyframe enter fade below. The enter fade is gated to
-   exactly those browsers (@supports not) so the two mechanisms
-   never stack, and being a plain CSS animation it always
-   completes on its own — no script runs it or ends it.
+   Every other browser gets the fallback pair from
+   page-transitions.js: a short fade-out on eligible link clicks,
+   a slim progress bar across the load gap, and the keyframe
+   enter below. The enter is driven by html.pt-enter, a class an
+   inline script in every page's <head> sets before first paint
+   when the previous page flagged the navigation — so the new
+   page is never painted visible and then hidden, and the two
+   mechanisms can never stack (the flag is only ever set by the
+   fallback's click handler, which stays off where
+   cross-document transitions run).
 
-   Timing follows Fullstack UI Architect v12 §4 on both paths:
-   0.35s, cubic-bezier(0.22, 1, 0.36, 1), fade + a 10px rise +
-   deblur (4px → 0) on entry; the exit is the mirror fade into
-   the same 4px blur.
+   Both paths animate opacity + a small translateY ONLY, on
+   cubic-bezier(0.22, 1, 0.36, 1). The Fullstack UI Architect
+   v12 §4 deblur (a full-page blur(4px) → 0) is deliberately
+   dropped: a filter over a whole-viewport snapshot is the most
+   expensive frame a phone GPU can be handed, and on device it
+   read as a stutter, not a glide. The exit is a short 140ms
+   fade; the 320ms enter carries the motion.
    ============================================================ */
 
 @view-transition { navigation: auto; }
 
 .site-head { view-transition-name: site-head; }
 
-::view-transition-old(root) { animation: page-vt-out 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-::view-transition-new(root) { animation: page-vt-in 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+::view-transition-old(root) { animation: page-vt-out 150ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+::view-transition-new(root) { animation: page-vt-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 ::view-transition-group(site-head),
 ::view-transition-old(site-head),
 ::view-transition-new(site-head) { animation: none; }
 
 @keyframes page-vt-out {
-  to { opacity: 0; filter: blur(4px); }
+  to { opacity: 0; }
 }
 
 @keyframes page-vt-in {
-  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 html.page-leaving main {
   opacity: 0;
-  transition: opacity 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@supports not (view-transition-name: none) {
-  main { animation: page-enter 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-}
+html.pt-enter main { animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 @keyframes page-enter {
-  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Slim top progress bar for the fallback navigation gap, driven
+   by page-transitions.js (width/opacity set inline). Above the
+   sticky layers (--z-sticky: 200), below the drawer backdrop
+   (--z-backdrop: 220) and the modal layer (--z-modal: 300). */
+.pt-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 210;
+  width: 0;
+  height: 2px;
+  background: var(--chart-1);
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6135,8 +6155,9 @@ html.page-leaving main {
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 
-  main { animation: none; }
+  html.pt-enter main { animation: none; }
   html.page-leaving main { opacity: 1; transition: none; }
+  .pt-bar { display: none; }
 }
 
 /* ============================================================

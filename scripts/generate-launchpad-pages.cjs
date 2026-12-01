@@ -51,6 +51,7 @@ const template = (item, slug) => {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var cbPt=+sessionStorage.getItem('cb-pt');sessionStorage.removeItem('cb-pt');if(cbPt&&Date.now()-cbPt<10000&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(item.name)} — Launchpad — Crypto Bros</title>
 <meta name="description" content="${escape(item.name)} launchpad detail: chain, 30-day volume, fees and revenue, and the verified tokens launched on the platform with their contracts and creators.">

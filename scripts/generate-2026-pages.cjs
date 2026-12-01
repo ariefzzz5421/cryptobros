@@ -294,6 +294,7 @@ function template(item) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var cbPt=+sessionStorage.getItem('cb-pt');sessionStorage.removeItem('cb-pt');if(cbPt&&Date.now()-cbPt<10000&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${item.name} (${item.symbol}) — 2026 Memecoin Research</title>
 <meta name="description" content="${item.name} research dossier: launch, $100M crossing, thesis, dated triggers, contract attribution, live market facts, and exact-pair DEX data.">
