@@ -143,14 +143,14 @@ const segLabel = (segment) => (segment.name === 'Other' ? t('airdrop.other') : s
 
 export function renderAirdropChart(holder) {
   const data = buildSeries();
-  const state = { selected: data.years.at(-1), hover: null, isolated: null };
+  const state = { selected: data.years.at(-1), hover: null, isolated: null, zoom: null };
 
   const select = el('select', { class: 'month-select', 'aria-label': t('label.year') });
   const note = el('span', { class: 'chart-controls-note' }, t('airdrop.peakByYearNote'));
   /* v8 §7.1: the year picker wears the shared dropdown box + Calendar
      glyph, identical to every other date control on the site. */
   const controls = el('div', { class: 'interactive-chart-controls' }, note, selectBox(select, 'calendar'));
-  const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
+  const stage = el('div', { class: 'interactive-chart-stage chart-shadcn pz-stage' });
   const legend = el('div', { class: 'pay-legend', 'aria-label': t('airdrop.tokensIsolateAria') });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
   /* v12 §6.3: the readout's Peak value total is a speed counter. The
@@ -161,8 +161,35 @@ export function renderAirdropChart(holder) {
   holder.replaceChildren(controls, stage, legend, live);
   select.addEventListener('change', () => {
     state.selected = select.value === 'all' ? 'all' : Number(select.value);
+    state.zoom = null;
     draw();
   });
+
+  /* Pan + zoom state (round #41), held in the render closure rather
+     than in draw(): draw() rebuilds the whole svg, and a drag that
+     triggers a rebuild must keep its gesture. state.zoom is null for
+     the full domain or a { z0, z1 } window in band coordinates over
+     [0, years]; setZoom clamps the span to [2 bands, full] and the
+     window inside the domain, collapsing a full-span window back to
+     null. */
+  const MIN_ZOOM_BANDS = 2;
+  const pointers = new Map();
+  let gesture = null;
+  let suppressClick = false;
+  let drawQueued = false;
+  const setZoom = (start, span) => {
+    const total = data.years.length;
+    const clampedSpan = Math.min(Math.max(span, Math.min(MIN_ZOOM_BANDS, total)), total);
+    const clampedStart = Math.min(Math.max(start, 0), total - clampedSpan);
+    state.zoom = clampedSpan >= total
+      ? null
+      : { z0: clampedStart, z1: clampedStart + clampedSpan };
+  };
+  const scheduleDraw = () => {
+    if (drawQueued) return;
+    drawQueued = true;
+    requestAnimationFrame(() => { drawQueued = false; draw(); });
+  };
 
   function draw() {
     /* Chrome that is built once still follows the locale: refresh its
@@ -196,7 +223,7 @@ export function renderAirdropChart(holder) {
       type: 'button',
       class: `pay-legend-chip pay-legend-all${!isolatedSegment ? ' is-active' : ''}`,
       'aria-pressed': String(!isolatedSegment),
-      onclick: () => { state.isolated = null; state.hover = null; draw(); },
+      onclick: () => { state.isolated = null; state.hover = null; state.zoom = null; draw(); },
     }, t('common.all'));
     legend.replaceChildren(allChip, ...data.segments.map((segment, index) => {
       const active = isolatedSegment?.name === segment.name;
@@ -224,6 +251,7 @@ export function renderAirdropChart(holder) {
         'aria-pressed': String(active),
         'aria-label': active ? t('chart.showAllAgain') : t('chart.showOnly').replace('{name}', segLabel(segment)),
         onclick: () => {
+          state.zoom = null;
           state.isolated = active ? null : segment.name;
           if (state.isolated) {
             /* Land on the token's peak year: isolating HYPE while 2025
@@ -296,7 +324,11 @@ export function renderAirdropChart(holder) {
     stage.replaceChildren();
     const width = Math.max(stage.clientWidth || 720, 300);
     const height = width < 560 ? 300 : 340;
-    const pad = { top: 16, right: 12, bottom: 34, left: width < 560 ? 52 : 64 };
+    /* Round #41: the plot runs a little wider — left pad trimmed to
+       the widest y tick ("$500M" in a small token's isolation ≈ 37px
+       at the 12px axis font, plus the 8px label gap), right pad to a
+       small minimum. */
+    const pad = { top: 16, right: 8, bottom: 34, left: 46 };
     const plotWidth = width - pad.left - pad.right;
     const plotHeight = height - pad.top - pad.bottom;
     const max = Math.max(...barValues);
@@ -304,10 +336,22 @@ export function renderAirdropChart(holder) {
        the selected bar's value label rides above it and needs the room. */
     const { step, top: yMax } = niceScale(max * 1.2);
     const y = (value) => pad.top + (1 - value / yMax) * plotHeight;
-    const band = plotWidth / count;
+    /* Pan/zoom window in band coordinates (round #41): the domain is
+       [0, count]; state.zoom is null at the full domain, and a stored
+       window is re-clamped on every draw so it can never outlive the
+       domain. At the full domain the mapping is the old one exactly —
+       band = plotWidth / count and barX/centerX reduce to the
+       pre-zoom formulas. The y domain stays global at any zoom, so
+       bar heights never jump while panning. */
+    if (state.zoom) setZoom(state.zoom.z0, state.zoom.z1 - state.zoom.z0);
+    const z0 = state.zoom ? state.zoom.z0 : 0;
+    const z1 = state.zoom ? state.zoom.z1 : count;
+    const span = z1 - z0;
+    const band = plotWidth / span;
     const barWidth = Math.min(band * 0.62, 72);
-    const barX = (index) => pad.left + index * band + (band - barWidth) / 2;
-    const centerX = (index) => pad.left + index * band + band / 2;
+    const barX = (index) => pad.left + (index - z0) * band + (band - barWidth) / 2;
+    const centerX = (index) => pad.left + (index + 0.5 - z0) * band;
+    const centreInWindow = (index) => index + 0.5 >= z0 && index + 0.5 <= z1;
 
     const root = svgNode('svg', {
       viewBox: `0 0 ${width} ${height}`,
@@ -328,6 +372,17 @@ export function renderAirdropChart(holder) {
 
     const defs = svgNode('defs');
     root.append(defs);
+    /* Round #41: bars paint through the zoom window and are clipped
+       to the plot, so a window edge can cut a bar mid-band; the value
+       labels and the focus chrome get a horizontal-only clip with
+       the same left/right bounds, so they never spill past the
+       plot's sides either. */
+    const plotClip = svgNode('clipPath', { id: 'airdrop-plot-clip' });
+    plotClip.append(svgNode('rect', { x: pad.left, y: pad.top, width: plotWidth, height: plotHeight }));
+    defs.append(plotClip);
+    const sideClip = svgNode('clipPath', { id: 'airdrop-side-clip' });
+    sideClip.append(svgNode('rect', { x: pad.left, y: 0, width: plotWidth, height }));
+    defs.append(sideClip);
     const barClipPath = (index, topValue) => {
       const x = barX(index);
       const yTop = y(topValue);
@@ -342,6 +397,7 @@ export function renderAirdropChart(holder) {
       return clipId;
     };
 
+    const barLayer = svgNode('g', { 'clip-path': 'url(#airdrop-plot-clip)' });
     if (isolatedSegment) {
       data.years.forEach((year, index) => {
         const value = isolatedSegment.values[index];
@@ -351,7 +407,7 @@ export function renderAirdropChart(holder) {
           x: barX(index), y: y(value), width: barWidth, height: Math.max(y(0) - y(value), 0.5),
           fill: segmentColor(isolatedSegment.name, isolatedIndex),
         }));
-        root.append(group);
+        barLayer.append(group);
       });
     } else {
       /* stack order: the residual "Other" segment is the base; the named
@@ -373,9 +429,10 @@ export function renderAirdropChart(holder) {
           }));
           cumulative += value;
         });
-        root.append(group);
+        barLayer.append(group);
       });
     }
+    root.append(barLayer);
 
     /* Focus: a soft marker under the focused bar plus, for the selected
        year, a light accent outline — no heavy border. */
@@ -384,15 +441,21 @@ export function renderAirdropChart(holder) {
     const marker = svgNode('rect', { class: 'pay-bar-marker', 'pointer-events': 'none' });
     const outline = svgNode('rect', { class: 'pay-bar-outline', 'pointer-events': 'none' });
     const crosshair = svgNode('line', { y1: pad.top, y2: pad.top + plotHeight, class: 'history-crosshair', visibility: 'hidden' });
-    root.append(crosshair, marker, outline);
+    const chrome = svgNode('g', { 'clip-path': 'url(#airdrop-side-clip)' });
+    chrome.append(crosshair, marker, outline);
+    root.append(chrome);
     const placeFocus = () => {
       const index = focusIndex();
+      /* Under a zoom window the focus chrome follows its bar only
+         while the bar's centre is inside the window (round #41). */
+      const inWindow = centreInWindow(index);
       marker.setAttribute('x', barX(index) - 3);
       marker.setAttribute('y', pad.top + plotHeight + 4);
       marker.setAttribute('width', barWidth + 6);
       marker.setAttribute('height', 3);
+      marker.setAttribute('visibility', inWindow ? 'visible' : 'hidden');
       marker.classList.toggle('is-selected', index === selectedIndex);
-      const showOutline = index === selectedIndex && valueAt(index) > 0;
+      const showOutline = inWindow && index === selectedIndex && valueAt(index) > 0;
       outline.setAttribute('visibility', showOutline ? 'visible' : 'hidden');
       if (showOutline) {
         outline.setAttribute('x', barX(index) - 1);
@@ -402,21 +465,57 @@ export function renderAirdropChart(holder) {
       }
       crosshair.setAttribute('x1', centerX(index));
       crosshair.setAttribute('x2', centerX(index));
-      crosshair.setAttribute('visibility', state.hover != null ? 'visible' : 'hidden');
+      crosshair.setAttribute('visibility', inWindow && state.hover != null ? 'visible' : 'hidden');
     };
 
-    labelIndices(count, plotWidth, band).forEach((index) => {
-      const isFirst = index === 0;
-      const isLast = index === count - 1;
-      const label = svgNode('text', {
-        x: isFirst ? pad.left : isLast ? width - pad.right : centerX(index),
-        y: pad.top + plotHeight + 22,
-        'text-anchor': isFirst ? 'start' : isLast ? 'end' : 'middle',
-        class: 'chart-axis-label',
+    if (!state.zoom) {
+      labelIndices(count, plotWidth, band).forEach((index) => {
+        const isFirst = index === 0;
+        const isLast = index === count - 1;
+        const label = svgNode('text', {
+          x: isFirst ? pad.left : isLast ? width - pad.right : centerX(index),
+          y: pad.top + plotHeight + 22,
+          'text-anchor': isFirst ? 'start' : isLast ? 'end' : 'middle',
+          class: 'chart-axis-label',
+        });
+        label.textContent = String(data.years[index]);
+        root.append(label);
       });
-      label.textContent = String(data.years[index]);
-      root.append(label);
-    });
+    } else {
+      /* Zoomed: only bands whose centre is inside the window are
+         labelled, thinned by the same minimum-gap guard as the full
+         view; positions clamp into the plot so an edge label never
+         spills past the sides. */
+      const candidates = [];
+      for (let index = 0; index < count; index += 1) {
+        if (centreInWindow(index)) candidates.push(index);
+      }
+      let labelled = candidates;
+      if (!(candidates.length <= LABEL_ALL_MAX_COUNT && band >= LABEL_ALL_MIN_PITCH)) {
+        labelled = [];
+        for (const index of candidates) {
+          if (!labelled.length || centerX(index) - centerX(labelled.at(-1)) >= MIN_LABEL_GAP) {
+            labelled.push(index);
+          }
+        }
+        const lastCandidate = candidates.at(-1);
+        if (labelled.length && labelled.at(-1) !== lastCandidate) {
+          if (labelled.length > 1
+            && centerX(lastCandidate) - centerX(labelled.at(-1)) < MIN_LABEL_GAP) labelled.pop();
+          labelled.push(lastCandidate);
+        }
+      }
+      labelled.forEach((index) => {
+        const label = svgNode('text', {
+          x: Math.min(Math.max(centerX(index), pad.left + 15), width - pad.right - 15),
+          y: pad.top + plotHeight + 22,
+          'text-anchor': 'middle',
+          class: 'chart-axis-label',
+        });
+        label.textContent = String(data.years[index]);
+        root.append(label);
+      });
+    }
 
     const tip = el('div', { class: 'chart-hover-card', hidden: true });
     const showTip = (index, clientX, clientY) => {
@@ -478,7 +577,8 @@ export function renderAirdropChart(holder) {
        an isolated token instead shows its own icon + value above every
        bar where it has a segment — and nothing on the bars where it
        has none. Labels are centred on their bar and clamped into the
-       plot on both sides, like the tooltip. */
+       plot on both sides, like the tooltip. Under pan/zoom only bars
+       whose centre is inside the window carry a label (round #41). */
     const CHAR_W = 8.8; /* ≈ px per character of .chart-bar-value (13px/700) */
     const isolatedLogoSrc = isolatedSegment && isolatedSegment.name !== 'Other'
       ? airdropLogoUrl({ symbol: isolatedSegment.name, project: isolatedSegment.project })
@@ -503,14 +603,16 @@ export function renderAirdropChart(holder) {
       const markWidth = isolatedLogoSrc ? 18 : 10;
       data.years.forEach((year, index) => {
         const value = isolatedSegment.values[index];
-        if (value > 0) {
+        if (value > 0 && centreInWindow(index)) {
           collectLabel(index, value, (markWidth + 4 + fmtUsd(value, 2).length * CHAR_W) / 2);
         }
       });
     } else {
       data.years.forEach((year, index) => {
         const value = data.totals[index];
-        if (value > 0) collectLabel(index, value, (fmtUsd(value, 2).length * CHAR_W) / 2);
+        if (value > 0 && centreInWindow(index)) {
+          collectLabel(index, value, (fmtUsd(value, 2).length * CHAR_W) / 2);
+        }
       });
     }
     const levelRight = [];
@@ -527,6 +629,10 @@ export function renderAirdropChart(holder) {
       y(value) - 8 - (labelLevel.get(index) || 0) * LABEL_STEP,
       14,
     );
+    /* Labels paint inside the horizontal-only side clip: even a
+       label clamped to a window edge can never spill past the
+       plot's sides (round #41). */
+    const labelLayer = svgNode('g', { 'clip-path': 'url(#airdrop-side-clip)' });
     const totalLabel = (index, value) => {
       const label = pendingLabels.find((entry) => entry.index === index);
       const node = svgNode('text', {
@@ -534,7 +640,7 @@ export function renderAirdropChart(holder) {
         class: 'chart-bar-value', 'pointer-events': 'none',
       });
       node.textContent = fmtUsd(value, 2);
-      root.append(node);
+      labelLayer.append(node);
     };
     const tokenLabel = (index, value) => {
       const labelText = fmtUsd(value, 2);
@@ -557,21 +663,22 @@ export function renderAirdropChart(holder) {
         /* A failed icon falls back to the segment colour dot — the
            same fallback discipline as the legend chips. */
         icon.addEventListener('error', () => icon.replaceWith(colourDot(startX + iconSize / 2)));
-        root.append(icon);
+        labelLayer.append(icon);
       } else {
-        root.append(colourDot(startX + 5));
+        labelLayer.append(colourDot(startX + 5));
       }
       const node = svgNode('text', {
         x: startX + markWidth + gap, y: baseline,
         class: 'chart-bar-value chart-bar-token-value', 'pointer-events': 'none',
       });
       node.textContent = labelText;
-      root.append(node);
+      labelLayer.append(node);
     };
     for (const label of pendingLabels) {
       if (isolatedSegment) tokenLabel(label.index, label.value);
       else totalLabel(label.index, label.value);
     }
+    root.append(labelLayer);
 
     const overlay = svgNode('rect', {
       x: pad.left, y: pad.top, width: plotWidth, height: plotHeight,
@@ -579,24 +686,128 @@ export function renderAirdropChart(holder) {
     });
     /* The bar index comes from the event's own coordinates — never
        from hover state — so a plain tap (which may fire no
-       pointermove at all on touch) still selects its year. */
-    const indexFromEvent = (event) => {
+       pointermove at all on touch) still selects its year. The
+       pointer x maps through the pan/zoom window; at the full
+       domain coordAtClientX reduces to the old (x − pad.left) /
+       band exactly. */
+    const svgX = (clientX) => {
       const box = root.getBoundingClientRect();
-      const pointerX = ((event.clientX - box.left) / box.width) * width;
-      return Math.min(count - 1, Math.max(0, Math.floor((pointerX - pad.left) / band)));
+      return ((clientX - box.left) / box.width) * width;
     };
-    overlay.addEventListener('pointermove', (event) => {
+    const coordAtClientX = (clientX) => z0 + ((svgX(clientX) - pad.left) / plotWidth) * span;
+    const indexFromEvent = (event) => Math.min(count - 1,
+      Math.max(0, Math.floor(coordAtClientX(event.clientX))));
+
+    /* Pan + zoom gestures (round #41), the Moment chart's model in
+       band coordinates: pointer capture rides on the pressed element
+       itself, so a tap still delivers its click to the overlay; a
+       drag past the 4px threshold pans instead, and the click it
+       ends with is suppressed. The overlay carries touch-action:
+       pan-y (see .pz-stage), so vertical gestures keep scrolling
+       the page while horizontal ones pan. The handlers sit on the
+       svg (events bubble up from the overlay) and the gesture state
+       lives in the render closure, so the svg rebuild inside a drag
+       keeps the same drag going. */
+    root.addEventListener('pointerdown', (event) => {
+      try { event.target.setPointerCapture?.(event.pointerId); } catch { /* older engines */ }
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 1) {
+        gesture = { moved: false, winZ0: z0, span, x0: event.clientX };
+      } else if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        gesture = {
+          pinch: true,
+          moved: true,
+          dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+          span,
+          midCoord: coordAtClientX((a.x + b.x) / 2),
+        };
+        stage.classList.add('is-dragging');
+        state.hover = null;
+        tip.hidden = true;
+      }
+    });
+    root.addEventListener('pointermove', (event) => {
+      if (pointers.has(event.pointerId)) {
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      }
+      if (gesture?.pinch && pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        const newSpan = gesture.span * (gesture.dist / dist);
+        const frac = Math.min(Math.max((svgX((a.x + b.x) / 2) - pad.left) / plotWidth, 0), 1);
+        setZoom(gesture.midCoord - frac * newSpan, newSpan);
+        scheduleDraw();
+        return;
+      }
+      if (gesture && !gesture.pinch && pointers.size === 1) {
+        const dx = event.clientX - gesture.x0;
+        if (Math.abs(dx) > 4) gesture.moved = true;
+        if (gesture.moved) {
+          stage.classList.add('is-dragging');
+          state.hover = null;
+          tip.hidden = true;
+          const box = root.getBoundingClientRect();
+          const dCoord = -(((dx / box.width) * width) / plotWidth) * gesture.span;
+          setZoom(gesture.winZ0 + dCoord, gesture.span);
+          scheduleDraw();
+        }
+        return;
+      }
+      if (event.pointerType === 'touch') return;
       const index = indexFromEvent(event);
       state.hover = index;
       placeFocus();
       showTip(index, event.clientX, event.clientY);
     });
+    const endPointer = (event) => {
+      const finished = gesture;
+      pointers.delete(event.pointerId);
+      if (pointers.size === 1 && finished?.pinch) {
+        /* One finger lifted mid-pinch: the remaining finger keeps
+           panning, re-anchored on the current window. */
+        const [remaining] = [...pointers.values()];
+        gesture = {
+          moved: true,
+          winZ0: state.zoom ? state.zoom.z0 : 0,
+          span: state.zoom ? state.zoom.z1 - state.zoom.z0 : count,
+          x0: remaining.x,
+        };
+        return;
+      }
+      if (pointers.size) return;
+      gesture = null;
+      stage.classList.remove('is-dragging');
+      if (finished?.moved) {
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 0);
+      }
+    };
+    root.addEventListener('pointerup', endPointer);
+    root.addEventListener('pointercancel', endPointer);
+    root.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      const frac = Math.min(Math.max((svgX(event.clientX) - pad.left) / plotWidth, 0), 1);
+      const centreCoord = z0 + frac * span;
+      const newSpan = span * Math.exp(event.deltaY * 0.0015);
+      setZoom(centreCoord - frac * newSpan, newSpan);
+      state.hover = null;
+      tip.hidden = true;
+      scheduleDraw();
+    }, { passive: false });
+    root.addEventListener('dblclick', () => {
+      if (!state.zoom) return;
+      state.zoom = null;
+      draw();
+    });
     overlay.addEventListener('pointerleave', () => {
+      if (pointers.size) return;
       state.hover = null;
       tip.hidden = true;
       placeFocus();
     });
     overlay.addEventListener('click', (event) => {
+      if (suppressClick) return;
       state.selected = data.years[indexFromEvent(event)];
       state.hover = null;
       draw();
