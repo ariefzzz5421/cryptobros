@@ -1,5 +1,5 @@
 {
-  "$comment": "Top 10 crypto projects by revenue, snapshotted from DeFiLlama's public fees API (api.llama.fi/overview/fees) on 2026-11-30. revenue30d = dataType dailyRevenue, total30d; fees30d = dataType dailyFees, total30d. revenueAllTime / feesAllTime = sums of each protocol's FULL daily series as baked in projects-history.json (per-protocol summary/fees payloads, captured 2026-12-01; the series sums were cross-checked against the live API series and the payloads' totalAllTime fields and agree). Earnings: DeFiLlama's public API reports no earnings series for these protocols (dataType=dailyEarnings returns HTTP 500 on both summary and overview; no dailyEarnings/totalEarnings fields exist in the payloads). The earningsAllTime bake (added 2026-12-01) therefore mixes provenance, recorded per project in each earningsAllTime block (value + coverage + definition + source): issuer-reported profits for Tether (BDO-attested annual net profits) and Circle (audited US GAAP net income from SEC filings), and DeFiLlama protocol earnings (gross protocol revenue minus cost of revenue, from each protocol page) for Hyperliquid Perps, pump.fun, Sky Lending, Polymarket International and Papertrade. earningsAllTime stays null where nothing defensible exists: Tron (no earnings series anywhere) and Grayscale / World Liberty Financial (their DeFiLlama lines are gross revenue with $0 recorded costs, not earnings). The detail pages show the figure with its coverage window, or — where null. Refresh = re-capture this file. firstDate per project is copied from the same bake in projects-history.json (series[slug].firstDate) — the start date the detail pages show as the cumulative window.",
+  "$comment": "Top 10 crypto projects by revenue, snapshotted from DeFiLlama's public fees API (api.llama.fi/overview/fees) on 2026-11-30. revenue30d = dataType dailyRevenue, total30d; fees30d = dataType dailyFees, total30d. revenueAllTime / feesAllTime = sums of each protocol's FULL daily series as baked in projects-history.json (per-protocol summary/fees payloads, captured 2026-12-01; the series sums were cross-checked against the live API series and the payloads' totalAllTime fields and agree). Earnings: DeFiLlama's public API reports no earnings series for these protocols (dataType=dailyEarnings returns HTTP 500 on both summary and overview; no dailyEarnings/totalEarnings fields exist in the payloads). The earningsAllTime bake (added 2026-12-01) therefore mixes provenance, recorded per project in each earningsAllTime block (value + coverage + definition + source): issuer-reported profits for Tether (BDO-attested annual net profits) and Circle (audited US GAAP net income from SEC filings), and DeFiLlama protocol earnings (gross protocol revenue minus cost of revenue, from each protocol page) for Hyperliquid Perps, pump.fun, Sky Lending, Polymarket International and Papertrade. earningsAllTime stays null where nothing defensible exists: Tron (no earnings series anywhere) and Grayscale / World Liberty Financial (their DeFiLlama lines are gross revenue with $0 recorded costs, not earnings). The detail pages show the figure with its coverage window, or — where null. Refresh = re-capture this file. firstDate per project is copied from the same bake in projects-history.json (series[slug].firstDate) — the start date the detail pages show as the cumulative window. Window bake (added 2026-12-02): revenue90d/fees90d, revenue1y/fees1y and revenue5y/fees5y are sums of the trailing 90 / 365 / 1825 daily entries of each protocol's series in projects-history.json, ending at the series' own last day; windowDays records how many daily entries each window actually summed (a series shorter than the window sums everything it has). All ten series carry daily fees, so the Fees column is populated for every window. Each project's window sums were verified monotonic (30 days from history <= 90d <= 1y <= 5y <= all-time) before baking; small drift against the snapshot's own revenue30d/fees30d is expected, since the snapshot's 30d figures came from the overview API's total30d on 2026-11-30 while the history series were captured on 2026-12-01.",
   "asOf": "2026-11-30",
   "source": {
     "name": "DeFiLlama",
@@ -20,6 +20,17 @@
       "fees30d": 490057268,
       "revenueAllTime": 20857659142,
       "feesAllTime": 20857659142,
+      "revenue90d": 1534656388,
+      "fees90d": 1534656388,
+      "revenue1y": 5964585292,
+      "fees1y": 5964585292,
+      "revenue5y": 20852159562,
+      "fees5y": 20852159562,
+      "windowDays": {
+        "90d": 90,
+        "1y": 365,
+        "5y": 1825
+      },
       "earningsAllTime": {
         "value": 29300000000,
         "qualifier": "at least",
@@ -57,6 +68,17 @@
       "fees30d": 202471241,
       "revenueAllTime": 7922100740,
       "feesAllTime": 7922100740,
+      "revenue90d": 618061233,
+      "fees90d": 618061233,
+      "revenue1y": 2386351308,
+      "fees1y": 2386351308,
+      "revenue5y": 7922100740,
+      "fees5y": 7922100740,
+      "windowDays": {
+        "90d": 90,
+        "1y": 365,
+        "5y": 1648
+      },
       "earningsAllTime": {
         "value": 683200000,
         "coverage": "CY2023 – CY2026 Q3",
@@ -82,6 +104,17 @@
       "fees30d": 93149345,
       "revenueAllTime": 1409733153,
       "feesAllTime": 1722259771,
+      "revenue90d": 211746532,
+      "fees90d": 267645882,
+      "revenue1y": 661499718,
+      "fees1y": 865088681,
+      "revenue5y": 1409733153,
+      "fees5y": 1722259771,
+      "windowDays": {
+        "90d": 90,
+        "1y": 365,
+        "5y": 707
+      },
       "earningsAllTime": {
         "value": 1409700000,
         "coverage": "Q4 2024 – Q4 2026 (partial)",
@@ -107,6 +140,17 @@
       "fees30d": 37484084,
       "revenueAllTime": 1213586862,
       "feesAllTime": 1350133052,
+      "revenue90d": 104090658,
+      "fees90d": 145472574,
+      "revenue1y": 332340390,
+      "fees1y": 441242767,
+      "revenue5y": 1213586862,
+      "fees5y": 1350133052,
+      "windowDays": {
+        "90d": 90,
+        "1y": 365,
+        "5y": 1004
+      },
       "earningsAllTime": {
         "value": 1214600000,
         "coverage": "Q1 2024 – Q4 2026 (partial)",
@@ -132,6 +176,17 @@
       "fees30d": 22087453,
       "revenueAllTime": 2187733513,
       "feesAllTime": 2187733513,
+      "revenue90d": 70609877,
+      "fees90d": 70609877,
+      "revenue1y": 328398441,
+      "fees1y": 328398441,
+      "revenue5y": 2074681282,
+      "fees5y": 2074681282,
+      "windowDays": {
+        "90d": 90,
+        "1y": 365,
+        "5y": 1825
+      },
       "earningsAllTime": null,
       "firstDate": "2020-02-15",
       "icon": "https://icons.llamao.fi/icons/chains/rsz_tron.jpg",
@@ -149,6 +204,17 @@
       "fees30d": 36032465,
       "revenueAllTime": 160191799,
       "feesAllTime": 303762393,
+      "revenue90d": 52275894,
+      "fees90d": 100247976,
+      "revenue1y": 160191799,
+      "fees1y": 303700182,
+      "revenue5y": 160191799,
+      "fees5y": 303762393,
+      "windowDays": {
+        "90d": 90,
+        "1y": 365,
+        "5y": 1307
+      },
       "earningsAllTime": {
         "value": 160200000,
         "coverage": "2026 YTD",
@@ -174,6 +240,17 @@
       "fees30d": 26901566,
       "revenueAllTime": 791828500,
       "feesAllTime": 1313547623,
+      "revenue90d": 40944633,
+      "fees90d": 82026619,
+      "revenue1y": 185558849,
+      "fees1y": 376960148,
+      "revenue5y": 715405262,
+      "fees5y": 1236259979,
+      "windowDays": {
+        "90d": 90,
+        "1y": 365,
+        "5y": 1825
+      },
       "earningsAllTime": {
         "value": 792300000,
         "coverage": "Q4 2019 – Q4 2026 (partial)",
@@ -199,6 +276,17 @@
       "fees30d": 14150944,
       "revenueAllTime": 211463603,
       "feesAllTime": 211463603,
+      "revenue90d": 49219383,
+      "fees90d": 49219383,
+      "revenue1y": 211463603,
+      "fees1y": 211463603,
+      "revenue5y": 211463603,
+      "fees5y": 211463603,
+      "windowDays": {
+        "90d": 90,
+        "1y": 354,
+        "5y": 354
+      },
       "earningsAllTime": null,
       "firstDate": "2025-12-13",
       "icon": "https://icons.llamao.fi/icons/protocols/grayscale",
@@ -216,6 +304,17 @@
       "fees30d": 10091564,
       "revenueAllTime": 79313033,
       "feesAllTime": 79313033,
+      "revenue90d": 79313033,
+      "fees90d": 79313033,
+      "revenue1y": 79313033,
+      "fees1y": 79313033,
+      "revenue5y": 79313033,
+      "fees5y": 79313033,
+      "windowDays": {
+        "90d": 52,
+        "1y": 52,
+        "5y": 52
+      },
       "earningsAllTime": {
         "value": 79650000,
         "coverage": "Q4 2026",
@@ -242,6 +341,17 @@
       "fees30d": 8920198,
       "revenueAllTime": 172134949,
       "feesAllTime": 172134949,
+      "revenue90d": 32575714,
+      "fees90d": 32575714,
+      "revenue1y": 130320028,
+      "fees1y": 130320028,
+      "revenue5y": 172134949,
+      "fees5y": 172134949,
+      "windowDays": {
+        "90d": 90,
+        "1y": 365,
+        "5y": 542
+      },
       "earningsAllTime": null,
       "firstDate": "2025-06-07",
       "icon": "https://icons.llamao.fi/icons/protocols/world-liberty-financial",

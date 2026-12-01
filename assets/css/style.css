@@ -5672,23 +5672,19 @@ a.rank-card-title::after {
 .pay-bar-marker.is-selected { fill: var(--seq-hi); opacity: 1; }
 
 /* --- projects board + detail dashboards --- */
-/* One table at every width (round #23): fixed layout with set column
-   widths, the project name allowed to wrap rather than truncate, and
-   the Fees column folded away on phones — the same treatment as the
-   airdrop ranking table. */
-.projects-table { table-layout: fixed; }
-.projects-table th:nth-child(1) { width: 2.75rem; }
-.projects-table th:nth-child(3) { width: 27%; }
-.projects-table th:nth-child(4) { width: 22%; }
-.projects-table th:nth-child(5) { width: 15%; }
+/* One table at every width. Round #49: the round-#23 fixed layout
+   squeezed the table into its panel, and the nowrap Revenue header
+   overflowed its percentage column and painted over the Share header
+   on phones. Like the platforms table (round #43), the table now
+   carries a min-width sized from its content and scrolls inside
+   .table-scroll, so no column is ever crushed below its header and
+   nothing folds away — on a phone the board swipes sideways. Auto
+   layout keeps each column at least as wide as its nowrap header;
+   only the project name wraps. */
+.projects-table { min-width: 640px; }
+.projects-table th { white-space: nowrap; }
 .projects-table td:nth-child(2) { white-space: normal; }
 .projects-table tbody tr.clickable { cursor: pointer; }
-
-@media (max-width: 40rem) {
-  .projects-table .col-fees { display: none; }
-  .projects-table th:nth-child(3) { width: 32%; }
-  .projects-table th:nth-child(5) { width: 19%; }
-}
 
 /* Platforms · 24h (round #27, moved to /launchpads/ in round #43):
    one table at every width. Momentum rides as a sub-line under the

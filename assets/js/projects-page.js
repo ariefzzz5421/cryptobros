@@ -1,19 +1,22 @@
 /* Projects index — the top 10 crypto projects by revenue, snapshotted
    from DeFiLlama's public fees API on the date stored in the data file.
    Revenue (dataType dailyRevenue) is what a protocol kept; fees
-   (dataType dailyFees) are the gross that produced it. Every row and
-   card links to the project's own dashboard at /projects/<slug>/.
-   Below the board sits the round-#44 cumulative panel: a bar chart
-   of each project's all-time revenue and a donut of its share of
-   the combined total, both from this same snapshot (revenueAllTime
-   with firstDate, the history series' first day).
+   (dataType dailyFees) are the gross that produced it. Every board row
+   links to the project's own dashboard at /projects/<slug>/.
 
-   The board carries a timeframe dropdown: 30 days (the snapshot's
-   revenue30d / fees30d) or All time (the baked revenueAllTime /
-   feesAllTime — sums of each protocol's full daily series). The stat
-   cards above the board stay 30-day in both modes; they are labelled
-   30D and never re-based. (The Platforms · 24h panel that sat below
-   the board moved to /launchpads/ in round #43.) */
+   Round #49: the page opens with the cumulative panel (the round-#44
+   bar chart of each project's all-time revenue plus the share donut,
+   from revenueAllTime with firstDate, the history series' first day);
+   the old hero zone — H1, intro and the three 30-day KPI cards — is
+   gone. Below the panel sits the board, whose timeframe dropdown now
+   runs 30 days (the snapshot's revenue30d / fees30d), 3 months,
+   1 year and 5 years (window sums baked from the daily series in
+   projects-history.json; see windowDays in the snapshot for how many
+   days each window actually summed) and All time (the baked
+   revenueAllTime / feesAllTime — sums of each protocol's full daily
+   series). The Earnings column is the round-#46 all-time bake and
+   does not follow the timeframe. (The Platforms · 24h panel that sat
+   below the board moved to /launchpads/ in round #43.) */
 
 import { el, fmtUsd } from './utils.js';
 import { setSpeedValue } from './speed-counter.js';
@@ -82,25 +85,18 @@ function projectMark(project, size = 40) {
   return mark;
 }
 
-function renderKpis() {
-  const projects = state.data.projects;
-  const combined = projects.reduce((sum, project) => sum + (project.revenue30d || 0), 0);
-  const fees = projects.reduce((sum, project) => sum + (project.fees30d || 0), 0);
-  const top = projects[0];
-  $('kpiCombined').textContent = fmtUsdExact(combined);
-  $('kpiTop').textContent = top.name;
-  $('kpiTopSub').textContent = `${fmtUsdExact(top.revenue30d)} · ${fmtPct((top.revenue30d / combined) * 100)} ${t('projects.ofCombined', 'of combined top-10 revenue')}`;
-  $('kpiFees').textContent = fmtUsdExact(fees);
-  $('asOfLabel').textContent = fmtAsOf(state.data.asOf);
-}
-
 /* The timeframe dropdown (v8 §7.1 compact Select, Calendar glyph):
-   30 days is the snapshot view; All time re-bases the board on the
-   baked all-time totals. It lives in the panel head, above the table. */
+   30 days is the snapshot view; 3 months / 1 year / 5 years re-base
+   the board on the window sums baked from the daily history series;
+   All time uses the baked all-time totals. It lives in the panel
+   head, above the table. */
 function renderBoardControls() {
   const select = el('select', { class: 'month-select', 'aria-label': t('projects.boardRangeAria') });
   select.append(
     el('option', { value: '30d' }, t('projects.range30d')),
+    el('option', { value: '90d' }, t('projects.range90d')),
+    el('option', { value: '1y' }, t('projects.range1y')),
+    el('option', { value: '5y' }, t('projects.range5y')),
     el('option', { value: 'all' }, t('projects.rangeAllTime')),
   );
   select.value = state.range;
@@ -112,35 +108,62 @@ function renderBoardControls() {
   $('projectBoardControls').replaceChildren(selectBox(select, 'calendar'));
 }
 
-/* One neat table at every width — the same call the airdrop ranking
-   made in round #14. Rank · Project · Revenue · Share stay on a phone;
-   Fees folds away under 40rem instead of scrolling sideways, so no
-   project name ever truncates. The whole row links to the detail page.
-   Rows re-sort by the active timeframe's revenue; in 30-day mode that
-   reproduces the snapshot order exactly. */
+/* The board's timeframes: which snapshot fields carry a range's
+   revenue/fees and which i18n keys label it. The 90d / 1y / 5y sums
+   were baked from the daily history series (round #49); 'all' is the
+   full-series bake. Earnings is not in this map — that column is the
+   all-time bake in every range. */
+const RANGE_FIELDS = {
+  '30d': { revenue: 'revenue30d', fees: 'fees30d' },
+  '90d': { revenue: 'revenue90d', fees: 'fees90d' },
+  '1y': { revenue: 'revenue1y', fees: 'fees1y' },
+  '5y': { revenue: 'revenue5y', fees: 'fees5y' },
+  'all': { revenue: 'revenueAllTime', fees: 'feesAllTime' },
+};
+const RANGE_KEYS = {
+  '30d': { title: 'projects.boardTitle30d', revenue: 'projects.revenue30d', fees: 'projects.fees30d', aria: 'projects.boardAria' },
+  '90d': { title: 'projects.boardTitle90d', revenue: 'projects.revenue90d', fees: 'projects.fees90d', aria: 'projects.boardAria90d' },
+  '1y': { title: 'projects.boardTitle1y', revenue: 'projects.revenue1y', fees: 'projects.fees1y', aria: 'projects.boardAria1y' },
+  '5y': { title: 'projects.boardTitle5y', revenue: 'projects.revenue5y', fees: 'projects.fees5y', aria: 'projects.boardAria5y' },
+  'all': { title: 'projects.boardTitleAllTime', revenue: 'projects.revenueAllTime', fees: 'projects.feesAllTime', aria: 'projects.boardAriaAllTime' },
+};
+
+/* One table at every width, inside the shared .table-scroll: the
+   table carries a min-width and nowrap headers (see .projects-table),
+   so on a phone it swipes sideways instead of squeezing its columns
+   into each other — the Revenue and Share headers can never collide
+   again, and no column folds away. The whole row links to the detail
+   page. Rows re-sort by the active timeframe's revenue; in 30-day
+   mode that reproduces the snapshot order exactly. The Earnings
+   column is the round-#46 all-time figure in every timeframe (Tether
+   keeps its ≥ qualifier, exactly as the detail KPI renders it); the
+   three projects with no defensible figure show —. */
 function renderBoard() {
-  const allTime = state.range === 'all';
-  const revenueOf = (project) => (allTime ? project.revenueAllTime : project.revenue30d);
-  const feesOf = (project) => (allTime ? project.feesAllTime : project.fees30d);
+  const fields = RANGE_FIELDS[state.range] || RANGE_FIELDS['30d'];
+  const keys = RANGE_KEYS[state.range] || RANGE_KEYS['30d'];
+  const revenueOf = (project) => project[fields.revenue];
+  const feesOf = (project) => project[fields.fees];
   const projects = [...state.data.projects]
     .sort((a, b) => (revenueOf(b) ?? -Infinity) - (revenueOf(a) ?? -Infinity));
   const combined = projects.reduce((sum, project) => sum + (revenueOf(project) || 0), 0);
   const detailHref = (project) => `/projects/${project.slug}/`;
 
-  $('projectBoardTitle').textContent = t(allTime ? 'projects.boardTitleAllTime' : 'projects.boardTitle30d');
+  $('projectBoardTitle').textContent = t(keys.title);
 
   const table = el('table', { class: 'data-table neobank-table projects-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
     el('th', { scope: 'col' }, t('projects.project', 'Project')),
-    el('th', { class: 'r', scope: 'col' }, t(allTime ? 'projects.revenueAllTime' : 'projects.revenue30d', 'Revenue')),
-    el('th', { class: 'r col-fees', scope: 'col' }, t(allTime ? 'projects.feesAllTime' : 'projects.fees30d', 'Fees')),
+    el('th', { class: 'r', scope: 'col' }, t(keys.revenue, 'Revenue')),
+    el('th', { class: 'r', scope: 'col' }, t(keys.fees, 'Fees')),
+    el('th', { class: 'r', scope: 'col' }, t('projects.earnings', 'Earnings')),
     el('th', { class: 'r', scope: 'col' }, t('table.share', 'Share')),
   )));
   const body = el('tbody');
   projects.forEach((project, index) => {
     const revenue = revenueOf(project);
     const fees = feesOf(project);
+    const earnings = project.earningsAllTime;
     const row = el('tr', { class: 'clickable' },
       el('td', { class: 'muted num' }, String(index + 1)),
       el('td', {}, el('span', { class: 'neobank-name-cell' },
@@ -148,7 +171,10 @@ function renderBoard() {
         el('a', { class: 'nft-name-link', href: detailHref(project) }, project.name),
       )),
       el('td', { class: 'r num' }, revenue != null ? fmtUsdExact(revenue) : '—'),
-      el('td', { class: 'r num col-fees' }, fees != null ? fmtUsdExact(fees) : '—'),
+      el('td', { class: 'r num' }, fees != null ? fmtUsdExact(fees) : '—'),
+      el('td', { class: 'r num' }, earnings?.value != null
+        ? `${earnings.qualifier === 'at least' ? '≥' : ''}${fmtUsdExact(earnings.value)}`
+        : '—'),
       el('td', { class: 'r num' }, revenue != null ? fmtPct((revenue / combined) * 100) : '—'),
     );
     row.addEventListener('click', (event) => {
@@ -159,8 +185,7 @@ function renderBoard() {
   });
   table.append(body);
 
-  $('projectBoard').replaceChildren(tableScroll(table,
-    t(allTime ? 'projects.boardAriaAllTime' : 'projects.boardAria')));
+  $('projectBoard').replaceChildren(tableScroll(table, t(keys.aria)));
 }
 
 /* --- Round #44: cumulative revenue panel --------------------------------
@@ -617,7 +642,6 @@ async function init() {
     const data = await response.json();
     if (!Array.isArray(data?.projects) || !data.projects.length) throw new Error('Projects payload malformed');
     state.data = data;
-    renderKpis();
     renderBoardControls();
     renderBoard();
     renderCumulative();
@@ -635,7 +659,6 @@ else init();
 
 window.addEventListener('localechange', () => {
   if (!state.data) return;
-  renderKpis();
   renderBoardControls();
   renderBoard();
   renderCumulative();

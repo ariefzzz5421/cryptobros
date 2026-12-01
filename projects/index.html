@@ -24,17 +24,13 @@
 </header>
 
 <main class="wrap">
-  <section class="route-hero cases-hero">
-    <div>
-      <h2>Projects</h2>
-      <p>The top 10 projects by revenue over the last 30 days — what each protocol kept, and the fees that produced it.</p>
-      <p class="hero-meta">Snapshot · <strong id="asOfLabel">30 Nov 2026</strong></p>
+  <section class="panel" id="projectCumulativePanel">
+    <div class="panel-head">
+      <div>
+        <h2 id="projectCumulativeTitle">Cumulative revenue</h2>
+      </div>
     </div>
-    <div class="hero-kpis">
-      <article><span>Top 10 revenue · 30d</span><strong class="num" id="kpiCombined">—</strong><small>combined, all ten projects</small></article>
-      <article><span>Top project</span><strong id="kpiTop">—</strong><small id="kpiTopSub">—</small></article>
-      <article><span>Top 10 fees · 30d</span><strong class="num" id="kpiFees">—</strong><small>gross, before the revenue split</small></article>
-    </div>
+    <div id="projectCumulative"><div class="panel-loading"><span class="spinner"></span> Loading projects…</div></div>
   </section>
 
   <section class="panel" id="projectBoardPanel">
@@ -45,15 +41,6 @@
       <div id="projectBoardControls"></div>
     </div>
     <div class="rank-board-host" id="projectBoard"><div class="panel-loading"><span class="spinner"></span> Loading projects…</div></div>
-  </section>
-
-  <section class="panel" id="projectCumulativePanel">
-    <div class="panel-head">
-      <div>
-        <h2 id="projectCumulativeTitle">Cumulative revenue</h2>
-      </div>
-    </div>
-    <div id="projectCumulative"><div class="panel-loading"><span class="spinner"></span> Loading projects…</div></div>
   </section>
 
 </main>
