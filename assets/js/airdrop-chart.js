@@ -143,7 +143,7 @@ const segLabel = (segment) => (segment.name === 'Other' ? t('airdrop.other') : s
 
 export function renderAirdropChart(holder) {
   const data = buildSeries();
-  const state = { selected: data.years.at(-1), hover: null, isolated: null, zoom: null };
+  const state = { selected: data.years.at(-1), hover: null, isolated: null, zoom: null, tipIndex: null };
 
   const select = el('select', { class: 'month-select', 'aria-label': t('label.year') });
   const note = el('span', { class: 'chart-controls-note' }, t('airdrop.peakByYearNote'));
@@ -203,6 +203,12 @@ export function renderAirdropChart(holder) {
     const allTime = state.selected === 'all';
     if (!allTime && !data.years.includes(state.selected)) state.selected = data.years.at(-1);
     const selectedIndex = allTime ? -1 : data.years.indexOf(state.selected);
+    /* The phone preview tip (round #47) anchors on the selected
+       year; in All-time mode — no single selected year — it keeps
+       the last year that was selected, so it still names a real bar
+       (and still shows that year's total, per the aggregate rule). */
+    if (selectedIndex >= 0) state.tipIndex = selectedIndex;
+    const tipIndex = selectedIndex >= 0 ? selectedIndex : (state.tipIndex ?? count - 1);
     const isolatedSegment = state.isolated
       ? data.segments.find((segment) => segment.name === state.isolated) || null
       : null;
@@ -323,7 +329,14 @@ export function renderAirdropChart(holder) {
     /* --- bars --- */
     stage.replaceChildren();
     const width = Math.max(stage.clientWidth || 720, 300);
-    const height = width < 560 ? 300 : 340;
+    /* Phone mode (round #47) = the file's existing 560px layout
+       breakpoint, the same one that picks the chart height. Below
+       it the always-on bar value labels come off entirely — real-
+       device font metrics kept colliding them however the round
+       #38 stagger arranged them — and the selected bar's value
+       moves into the floating preview tip (updatePreviewTip). */
+    const phone = width < 560;
+    const height = phone ? 300 : 340;
     /* Round #41: the plot runs a little wider — left pad trimmed to
        the widest y tick ("$500M" in a small token's isolation ≈ 37px
        at the 12px axis font, plus the 8px label gap), right pad to a
@@ -518,6 +531,12 @@ export function renderAirdropChart(holder) {
     }
 
     const tip = el('div', { class: 'chart-hover-card', hidden: true });
+    /* Round #47: the phone preview tip — the Moment chart's pinned
+       preview box (#momentTip) ported to this chart. It carries the
+       value the suppressed always-on label would have shown for the
+       selected bar; updatePreviewTip (below) fills and positions it
+       at the end of draw(). */
+    const previewTip = el('div', { class: 'airdrop-tip', hidden: true });
     const showTip = (index, clientX, clientY) => {
       const yearTotal = data.totals[index];
       let rows;
@@ -578,7 +597,9 @@ export function renderAirdropChart(holder) {
        bar where it has a segment — and nothing on the bars where it
        has none. Labels are centred on their bar and clamped into the
        plot on both sides, like the tooltip. Under pan/zoom only bars
-       whose centre is inside the window carry a label (round #41). */
+       whose centre is inside the window carry a label (round #41).
+       Phone mode (round #47) is the exception: no labels are
+       collected at all — the preview tip carries the value instead. */
     const CHAR_W = 8.8; /* ≈ px per character of .chart-bar-value (13px/700) */
     const isolatedLogoSrc = isolatedSegment && isolatedSegment.name !== 'Other'
       ? airdropLogoUrl({ symbol: isolatedSegment.name, project: isolatedSegment.project })
@@ -599,7 +620,7 @@ export function renderAirdropChart(holder) {
       );
       pendingLabels.push({ index, value, center, halfWidth });
     };
-    if (isolatedSegment) {
+    if (!phone && isolatedSegment) {
       const markWidth = isolatedLogoSrc ? 18 : 10;
       data.years.forEach((year, index) => {
         const value = isolatedSegment.values[index];
@@ -607,7 +628,7 @@ export function renderAirdropChart(holder) {
           collectLabel(index, value, (markWidth + 4 + fmtUsd(value, 2).length * CHAR_W) / 2);
         }
       });
-    } else {
+    } else if (!phone) {
       data.years.forEach((year, index) => {
         const value = data.totals[index];
         if (value > 0 && centreInWindow(index)) {
@@ -678,7 +699,7 @@ export function renderAirdropChart(holder) {
       if (isolatedSegment) tokenLabel(label.index, label.value);
       else totalLabel(label.index, label.value);
     }
-    root.append(labelLayer);
+    if (!phone) root.append(labelLayer);
 
     const overlay = svgNode('rect', {
       x: pad.left, y: pad.top, width: plotWidth, height: plotHeight,
@@ -823,9 +844,80 @@ export function renderAirdropChart(holder) {
       state.hover = null;
       draw();
     });
+    /* Round #47: fill + position the phone preview tip, following
+       the Moment chart's updateTip pattern: the card floats over
+       the stage at the selected bar, above it by default, flipped
+       below when the bar top sits in the upper third, horizontally
+       clamped by the same translate tiers, with the arrow aimed
+       back at the bar by measuring where the card actually landed.
+       It re-runs on every draw, so it follows selection, the year
+       Select, isolation and pan/zoom; it hides when the selected
+       bar is outside the zoom window (Moment behaviour) or has no
+       bar to anchor on. Desktop never unhides it. */
+    const updatePreviewTip = () => {
+      if (!phone) { previewTip.hidden = true; return; }
+      const yearTotal = data.totals[tipIndex];
+      /* An isolated token always gets its tip — its own value, or
+         the readout's Unavailable treatment when it has no segment
+         in the selected year. The aggregate views anchor on a real
+         bar: a year with no total has nothing to point at. */
+      const show = centreInWindow(tipIndex)
+        && (isolatedSegment && !allTime ? true : yearTotal > 0);
+      if (!show) { previewTip.hidden = true; return; }
+      const head = [];
+      let meta;
+      if (isolatedSegment && !allTime) {
+        const value = isolatedSegment.values[tipIndex];
+        head.push(el('span', {
+          class: 'airdrop-tip-dot',
+          style: `background:${segmentColor(isolatedSegment.name, isolatedIndex)}`,
+        }));
+        head.push(el('span', { class: 'airdrop-tip-value num' },
+          value > 0
+            ? `${segLabel(isolatedSegment)} ${fmtUsd(value, 2)}`
+            : `${segLabel(isolatedSegment)} · ${t('common.unavailable')}`));
+        meta = `${data.years[tipIndex]} · ${t('common.total')} ${fmtUsd(yearTotal, 2)}`;
+      } else {
+        /* The headline is the suppressed label's own string: the
+           year's total through the same formatter. In All-time mode
+           the tip still names the anchored year's total — only the
+           readout aggregates. */
+        head.push(el('span', { class: 'airdrop-tip-value num' }, fmtUsd(yearTotal, 2)));
+        meta = String(data.years[tipIndex]);
+      }
+      previewTip.replaceChildren(
+        el('div', { class: 'airdrop-tip-head' }, ...head),
+        el('div', { class: 'airdrop-tip-meta num' }, meta),
+      );
+      previewTip.hidden = false;
+      const xPct = (centerX(tipIndex) / width) * 100;
+      const yPct = (y(valueAt(tipIndex)) / height) * 100;
+      const below = yPct < 34;
+      previewTip.classList.toggle('is-below', below);
+      previewTip.style.left = `${xPct}%`;
+      previewTip.style.top = `${yPct}%`;
+      const shiftX = xPct < 20 ? '-14%' : xPct > 80 ? '-86%' : '-50%';
+      previewTip.style.transform = below
+        ? `translate(${shiftX}, 20px)`
+        : `translate(${shiftX}, calc(-100% - 20px))`;
+      /* Aim the triangle at the bar: measure where the box actually
+         landed and offset the arrow by the difference. */
+      const wrapRect = stage.getBoundingClientRect();
+      const tipRect = previewTip.getBoundingClientRect();
+      if (wrapRect.width && tipRect.width) {
+        const markerPx = (xPct / 100) * wrapRect.width;
+        const arrowPx = Math.min(
+          Math.max(markerPx - (tipRect.left - wrapRect.left), 12),
+          tipRect.width - 12,
+        );
+        previewTip.style.setProperty('--tip-arrow-x', `${arrowPx}px`);
+      }
+    };
+
     root.append(overlay);
-    stage.append(root, tip);
+    stage.append(root, tip, previewTip);
     placeFocus();
+    updatePreviewTip();
   }
 
   draw();
