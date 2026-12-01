@@ -351,6 +351,11 @@
 
 /* Launchpad analytics ---------------------------------------------------- */
 .launchpads-page { padding-bottom: 36px; }
+/* Round #50: the hero is the heading alone now (intro + KPI strip
+   deleted) — drop the shared .route-hero 300px centering band and cut
+   its top padding by a third so the heading sits higher. Scoped to
+   this page only; other routes keep the shared hero spacing. */
+.launchpads-page .launchpad-hero { min-height: 0; padding-top: clamp(21px, 3.3vw, 37px); }
 .launchpad-ranking { display: grid; gap: 16px; }
 
 .launchpad-analytics-card {

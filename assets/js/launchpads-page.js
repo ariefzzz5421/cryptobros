@@ -222,13 +222,6 @@ let lastData = null;
 function render(data) {
   lastData = data;
   $('launchpadChart').replaceChildren(launchpadChart(data));
-  const verifiedCount = data.launchpads.reduce((sum, launchpad) => sum + launchpad.projects.length, 0);
-  const leader = data.launchpads[0];
-  $('launchpadLeader').textContent = leader?.name || t('common.unavailable');
-  $('launchpadLeaderFees').textContent = leader ? `${fmtUsd(leader.metrics.fees30d)} · 30d` : t('lp.noFeeCoverage');
-  $('launchpadCount').textContent = String(data.launchpads.length);
-  $('candidateCount').textContent = t('lp.candidatesMonitored').replace('{count}', String(data.candidateCount));
-  $('verifiedProjectCount').textContent = String(verifiedCount);
   $('launchpadMethod').textContent = data.methodology;
   setStatus(data.partial ? t('lp.statusReadyPartial') : t('lp.statusReady'), data.partial ? 'busy' : 'ok');
 }
