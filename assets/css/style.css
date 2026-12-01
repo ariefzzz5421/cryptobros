@@ -5618,6 +5618,35 @@ a.rank-card-title::after {
   .projects-table th:nth-child(5) { width: 19%; }
 }
 
+/* Platforms · 24h (round #27): one table at every width, the same
+   fixed-layout discipline as the revenue board above it — column
+   widths come from the header row, so no cell can push the table
+   wider than its panel, and the platform name wraps rather than
+   truncating. Momentum rides as a sub-line under the name (see
+   projects-page.js for the fit math), so the coin cell drops its
+   desktop min-width and stacks name over momentum. */
+.platforms-table { table-layout: fixed; }
+.platforms-table th:nth-child(1) { width: 2.5rem; }
+.platforms-table th:nth-child(3) { width: 25%; }
+.platforms-table th:nth-child(4) { width: 26%; }
+.platforms-table td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; }
+.platforms-table .coin-cell { display: flex; min-width: 0; }
+.platforms-table .platforms-empty { color: var(--muted); white-space: normal; }
+
+/* Phones: the same ≤40rem adjustment slot the board table uses. The
+   rank column narrows to its two digits, Revenue takes a point from
+   Volume, and the inline padding tightens to the compact rhythm's
+   8px — at 360px every value then fits its own content box in
+   JetBrains Mono ($787.71K = 60px in a 66px box) and the longest
+   unbreakable platform word ("Launchpad") fits beside the logo with
+   room to spare, so nothing bleeds and no word has to break. The
+   vertical padding — the row rhythm — stays the board's 7px. */
+@media (max-width: 40rem) {
+  .platforms-table th:nth-child(1) { width: 2rem; }
+  .platforms-table th:nth-child(4) { width: 27%; }
+  .platforms-table th, .platforms-table td { padding-inline: 8px; }
+}
+
 /* Detail dashboard masthead: the project's own mark beside its name. */
 .project-masthead { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
 .project-masthead-copy { min-width: 0; }

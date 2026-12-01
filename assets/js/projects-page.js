@@ -17,7 +17,7 @@
 
 import { el, fmtUsd } from './utils.js';
 import { t, localeTag } from './i18n.js';
-import { tableScroll, rankBoard, rankCard } from './ranking-board.js';
+import { tableScroll } from './ranking-board.js';
 import { selectBox } from './select-box.js';
 
 const $ = (id) => document.getElementById(id);
@@ -166,52 +166,56 @@ function renderBoard() {
 /* Platforms · 24h — the panel that lived on the cases page until round
    #24. Same data flow as before the move: the sentiment resource of
    the market API, rows sorted by 24h revenue, values that the payload
-   does not carry render as — (cards spell the same gap "Unavailable",
-   exactly as the cases page did). */
-function renderPlatforms() {
-  const rows = [...(state.platforms?.platforms || [])]
-    .sort((a, b) => (b.revenue?.total24h ?? -1) - (a.revenue?.total24h ?? -1));
-  const table = el('table', { class: 'data-table' });
+   does not carry render as —, never estimated.
+
+   Round #27: one neat table at every width, modelled on the revenue
+   board above it — the stacked card rows are gone. Five columns do
+   not fit a phone cleanly (the three nowrap values — a +197.0%
+   momentum, an $81.28M volume, a $787.71K revenue — plus a
+   logo-and-name cell exceed the panel's ~304px at 360px), so Momentum
+   rides as a signed, coloured sub-line under the platform name and
+   the table runs four columns: Rank · Platform · Volume · Revenue.
+   An empty or failed payload renders one row spanning all four. */
+function platformsTable(rows) {
+  const table = el('table', { class: 'data-table platforms-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
     el('th', { scope: 'col' }, t('projects.platform')),
     el('th', { class: 'r', scope: 'col' }, t('common.volume24h')),
     el('th', { class: 'r', scope: 'col' }, t('projects.revenue24h')),
-    el('th', { class: 'r', scope: 'col' }, t('projects.momentum')),
   )));
   const body = el('tbody');
-  const vol = (row) => (Number.isFinite(row.volume?.total24h) ? fmtUsd(row.volume.total24h) : t('common.unavailable'));
-  const rev = (row) => (Number.isFinite(row.revenue?.total24h) ? fmtUsd(row.revenue.total24h) : t('common.unavailable'));
+  if (!rows.length) {
+    body.append(el('tr', {},
+      el('td', { class: 'platforms-empty', colspan: '4' }, t('common.unavailable')),
+    ));
+  }
   rows.forEach((row, index) => body.append(el('tr', {},
     el('td', { class: 'muted num' }, String(index + 1)),
     el('td', {},
       el('span', { class: 'coin-cell' },
         el('img', { class: 'row-logo', src: row.logo, alt: '', width: '24', height: '24', loading: 'lazy', decoding: 'async' }),
-        el('strong', {}, row.name),
+        el('span', {},
+          el('strong', {}, row.name),
+          row.momentum?.label
+            ? el('small', {}, `${t('projects.momentum')} `,
+              el('span', { class: `num ${row.momentum.score >= 0 ? 'up' : 'down'}` }, row.momentum.label))
+            : null,
+        ),
       ),
     ),
     el('td', { class: 'r num' }, Number.isFinite(row.volume?.total24h) ? fmtUsd(row.volume.total24h) : '—'),
     el('td', { class: 'r num' }, Number.isFinite(row.revenue?.total24h) ? fmtUsd(row.revenue.total24h) : '—'),
-    el('td', { class: `r num ${row.momentum?.score >= 0 ? 'up' : 'down'}` }, row.momentum?.label || '—'),
   )));
   table.append(body);
+  return table;
+}
 
-  const cards = rows.map((row, index) => rankCard({
-    rank: String(index + 1),
-    logo: el('img', { class: 'row-logo', src: row.logo, alt: '', width: '30', height: '30', loading: 'lazy', decoding: 'async' }),
-    title: row.name,
-    subtitle: row.momentum?.label ? `${t('projects.momentum')} ${row.momentum.label}` : null,
-    metrics: [
-      { label: t('common.volume24h'), value: vol(row) },
-      { label: t('projects.revenue24h'), value: rev(row) },
-    ],
-  }));
-
-  $('platformBoard').replaceChildren(rankBoard({
-    table,
-    cards,
-    label: t('projects.platformsAria'),
-  }));
+function renderPlatforms() {
+  const rows = [...(state.platforms?.platforms || [])]
+    .sort((a, b) => (b.revenue?.total24h ?? -1) - (a.revenue?.total24h ?? -1));
+  $('platformBoard').replaceChildren(tableScroll(platformsTable(rows),
+    t('projects.platformsAria')));
 }
 
 async function loadPlatforms() {
@@ -224,7 +228,8 @@ async function loadPlatforms() {
     renderPlatforms();
   } catch (error) {
     console.error(error);
-    $('platformBoard').replaceChildren(el('p', { class: 'doc-note' }, t('common.unavailable')));
+    $('platformBoard').replaceChildren(tableScroll(platformsTable([]),
+      t('projects.platformsAria')));
   }
 }
 
