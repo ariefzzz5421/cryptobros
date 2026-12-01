@@ -789,15 +789,15 @@
       "launchAt": null,
       "crossedAt": null,
       "peakDate": "2018-01-05",
-      "peakMarketCapUsd": 1060132010,
-      "peakBasis": "computed",
+      "peakMarketCapUsd": 765000000,
+      "peakBasis": "published",
       "peakPriceAth": 0.0305647,
       "currentMarketCapUsd": 806841,
       "currentStatus": "dead",
       "studyNote": null,
       "source": {
-        "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
-        "url": "https://www.coingecko.com/en/coins/reddcoin"
+        "label": "WorldCryptoIndex — ReddCoin pricing/market cap history (contemporaneous, 2018)",
+        "url": "https://www.worldcryptoindex.com/reddcoin/"
       },
       "image": "https://coin-images.coingecko.com/coins/images/40/large/redd_logo.png?1696501440"
     },
@@ -926,15 +926,15 @@
       "launchAt": "2025-07",
       "crossedAt": null,
       "peakDate": "2025-01-16",
-      "peakMarketCapUsd": 942578000,
-      "peakBasis": "computed",
+      "peakMarketCapUsd": 740000000,
+      "peakBasis": "published",
       "peakPriceAth": 0.942578,
       "currentMarketCapUsd": 12497341,
       "currentStatus": "below now",
       "studyNote": null,
       "source": {
-        "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
-        "url": "https://www.coingecko.com/en/coins/aixbt"
+        "label": "BestChange — Aixbt (AIXBT) token overview (Jan 2025 ATH ~$0.94, market cap surpassing $740M)",
+        "url": "https://www.bestchange.com/blog/aixbt-meme-token"
       },
       "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/51784/large/3.png?1731981138"

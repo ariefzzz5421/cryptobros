@@ -109,7 +109,7 @@ function copyIcon() {
 
 function contractFact(contract) {
   const value = String(contract || '').trim();
-  if (!value) return fact('Contract', 'Unavailable', 'not verified');
+  if (!value || value.toLowerCase().startsWith('unverified:')) return fact('Contract', 'Unavailable', 'not verified');
   if (value.toLowerCase() === 'native') return fact('Contract', 'Native asset', 'no token contract');
 
   const button = el('button', {

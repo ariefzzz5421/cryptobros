@@ -1,5 +1,6 @@
 import { CASES } from './cases-config.js';
-import { fmtUsd, el } from './utils.js';
+import { fmtUsd, fmtUsdShort, el } from './utils.js';
+import { setSpeedValue } from './speed-counter.js';
 import { findToken } from './token-registry.js';
 import { tableScroll } from './ranking-board.js';
 import { chainBadge, canonicalChain } from './chain-brands.js';
@@ -45,6 +46,7 @@ function renderKpis() {
   $('kpiCasesLabel').textContent = t('cases.studyCases');
   $('kpiCasesSub').textContent = t('cases.kpiCasesSub');
   $('kpiPeakLabel').textContent = t('cases.kpiPeak');
+  $('peakChartTitle').textContent = t('cases.kpiPeak');
   $('studyBoardTitle').textContent = t('cases.studyCases');
   $('kpiCount').textContent = String(state.data.cases.length);
   $('kpiTotal').textContent = fmtUsd(
@@ -219,7 +221,10 @@ function renderBoard() {
     body.append(el('tr', {}, el('td', { class: 'study-empty', colspan: '7' }, t('cases.noMatch'))));
   }
   rows.forEach((row, index) => {
-    const detailPath = row.coingeckoId ? findToken({ id: row.coingeckoId })?.articlePath : null;
+    /* A couple of study rows carry no CoinGecko id (their listings
+       moved in a migration); their dataset id still names the coin,
+       so it is the fallback registry key. */
+    const detailPath = findToken({ id: row.coingeckoId || row.id })?.articlePath ?? null;
     body.append(el('tr', detailPath
       ? { class: 'clickable', onclick: () => { location.href = detailPath; } }
       : {},
@@ -248,13 +253,440 @@ function renderBoard() {
   $('studyBoard').replaceChildren(tableScroll(table, t('cases.tableLabel')));
 }
 
-/* The curated dossiers keep their cards; their market figure now comes
-   from the same baked study snapshot as the board instead of a live call. */
+/* ============================================================
+   Combined-peak chart: the study cases' peak market caps stacked
+   into one cumulative step curve, in peak-date order. Every step is
+   one case's peak landing; the curve's final value is the combined
+   total the KPI card shows. Pan + zoom follow the Moment chart's
+   model (drag pan, wheel/pinch zoom around the pointer, double-click
+   reset); hovering inspects the step in effect, a click pins it.
+   ============================================================ */
+
+const svgEl = (tag, attrs = {}, ...children) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value != null) node.setAttribute(key, String(value));
+  }
+  node.append(...children);
+  return node;
+};
+
+const fmtMs = (ms) => new Intl.DateTimeFormat(localeTag(), {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(ms));
+
+const parseStepDate = (value) => {
+  if (!value) return null;
+  const full = value.length === 7 ? `${value}-01` : value;
+  const ms = Date.parse(`${full}T00:00:00Z`);
+  return Number.isFinite(ms) ? ms : null;
+};
+
+const pk = {
+  steps: null, // [{ t, cum, peak, row }] ascending by t
+  zoom: null, // null | { t0, t1 } pan/zoom window in ms
+  selected: -1, // index into steps
+  geom: null,
+  hoverLayer: null,
+};
+const pkPointers = new Map();
+let pkGesture = null;
+let pkSuppressClick = false;
+let pkQueued = false;
+const PK_MIN_SPAN = 26 * 7 * 86_400_000;
+
+function buildPeakSteps() {
+  const rows = (state.data?.cases || [])
+    .filter((row) => row.peakMarketCapUsd != null)
+    .map((row) => ({ row, t: parseStepDate(row.peakDate || row.crossedAt), peak: row.peakMarketCapUsd }))
+    .filter((entry) => entry.t != null)
+    .sort((a, b) => a.t - b.t || b.peak - a.peak);
+  let cum = 0;
+  pk.steps = rows.map((entry) => {
+    cum += entry.peak;
+    return { t: entry.t, cum, peak: entry.peak, row: entry.row };
+  });
+  if (pk.selected < 0 || pk.selected >= pk.steps.length) pk.selected = pk.steps.length - 1;
+}
+
+function pkBaseWindow() {
+  return { t0: pk.steps[0].t, t1: pk.steps[pk.steps.length - 1].t };
+}
+
+function pkSetZoom(start, span) {
+  const base = pkBaseWindow();
+  const fullSpan = base.t1 - base.t0;
+  const clampedSpan = Math.min(Math.max(span, Math.min(PK_MIN_SPAN, fullSpan)), fullSpan);
+  const clampedStart = Math.min(Math.max(start, base.t0), base.t1 - clampedSpan);
+  pk.zoom = clampedSpan >= fullSpan
+    ? null
+    : { t0: clampedStart, t1: clampedStart + clampedSpan };
+}
+
+const pkSchedule = () => {
+  if (pkQueued) return;
+  pkQueued = true;
+  requestAnimationFrame(() => { pkQueued = false; renderPeakChart(); });
+};
+
+/* Step in effect at a timestamp: the last step at or before it. */
+function pkStepAt(ms) {
+  const steps = pk.steps;
+  let lo = 0;
+  let hi = steps.length - 1;
+  let found = 0;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (steps[mid].t <= ms) { found = mid; lo = mid + 1; } else hi = mid - 1;
+  }
+  return found;
+}
+
+function pkLinearTicks(domainMax) {
+  const mag = 10 ** Math.floor(Math.log10(domainMax / 4));
+  let step = mag * 10;
+  for (const factor of [1, 2, 2.5, 5, 10]) {
+    if (domainMax / (mag * factor) <= 6) { step = mag * factor; break; }
+  }
+  const ticks = [];
+  for (let v = 0; v <= domainMax + step * 0.001; v += step) ticks.push(v);
+  return ticks;
+}
+
+function renderPeakChart() {
+  const host = $('peakChart');
+  if (!host || !state.data) return;
+  if (!pk.steps) buildPeakSteps();
+  if (!pk.steps.length) return;
+  const base = pkBaseWindow();
+  if (pk.zoom) pkSetZoom(pk.zoom.t0, pk.zoom.t1 - pk.zoom.t0);
+  const t0 = pk.zoom ? pk.zoom.t0 : base.t0;
+  const t1 = pk.zoom ? pk.zoom.t1 : base.t1;
+
+  const width = Math.max(300, host.clientWidth || 720);
+  const height = width < 560 ? 340 : 400;
+  const view = {
+    left: width < 560 ? 46 : 54,
+    right: 16,
+    top: 14,
+    bottom: 30,
+  };
+  view.plotW = width - view.left - view.right;
+  view.plotH = height - view.top - view.bottom;
+  const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
+
+  /* Step vertices: the curve holds each cumulative value until the
+     next case's peak lands, then jumps. One vertex outside each window
+     edge keeps the steps spanning the full plot width at any zoom. */
+  const vertices = [{ t: pk.steps[0].t, v: 0 }];
+  pk.steps.forEach((step, index) => {
+    vertices.push({ t: step.t, v: index ? pk.steps[index - 1].cum : 0 });
+    vertices.push({ t: step.t, v: step.cum });
+  });
+  const winVertices = vertices.filter((point) => point.t >= t0 && point.t <= t1);
+  const firstIdx = vertices.indexOf(winVertices[0]);
+  const lastIdx = vertices.indexOf(winVertices[winVertices.length - 1]);
+  const drawVertices = [
+    ...(firstIdx > 0 ? [vertices[firstIdx - 1]] : []),
+    ...winVertices,
+    ...(lastIdx < vertices.length - 1 ? [vertices[lastIdx + 1]] : []),
+  ];
+
+  /* v8 §5: the domain keeps ≥18% headroom above the window's peak. */
+  const maxV = Math.max(...winVertices.map((point) => point.v));
+  const domainMax = maxV * 1.2;
+  const yFor = (v) => view.top + view.plotH - (v / domainMax) * view.plotH;
+  pk.geom = { xFor, yFor, view, width, height, t0, t1 };
+
+  const svg = svgEl('svg', {
+    class: 'moment-chart-svg',
+    viewBox: `0 0 ${width} ${height}`,
+    tabindex: '0',
+    'aria-label': 'Cumulative combined peak market cap of every study case, in peak-date order. Arrow keys step through cases.',
+  });
+
+  for (const tick of pkLinearTicks(domainMax)) {
+    const y = yFor(tick);
+    svg.append(
+      svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }),
+      svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, fmtUsdShort(tick)),
+    );
+  }
+
+  /* X grid: year ticks thinned to a minimum centre gap, month ticks
+     when the zoomed window drops below a year (the Moment model). */
+  const yearsSpan = (t1 - t0) / (365.25 * 86_400_000);
+  const minGap = width < 560 ? 46 : 64;
+  if (yearsSpan >= 1) {
+    const pxPerYear = view.plotW / yearsSpan;
+    const stepYears = [1, 2, 5, 10, 20].find((candidate) => candidate * pxPerYear >= minGap) || 20;
+    const firstYear = new Date(t0).getUTCFullYear();
+    const lastYear = new Date(t1).getUTCFullYear();
+    const tickYears = [];
+    for (let year = Math.ceil(firstYear / stepYears) * stepYears; year <= lastYear; year += stepYears) {
+      tickYears.push(year);
+    }
+    if (tickYears.length && lastYear > tickYears[tickYears.length - 1]
+      && (lastYear - tickYears[tickYears.length - 1]) * pxPerYear >= minGap) {
+      tickYears.push(lastYear);
+    }
+    for (const year of tickYears) {
+      const x = xFor(Date.UTC(year, 0, 1));
+      if (x < view.left - 1 || x > view.left + view.plotW + 1) continue;
+      svg.append(
+        svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
+        svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' }, String(year)),
+      );
+    }
+  } else {
+    const monthFmt = new Intl.DateTimeFormat(localeTag(), { month: 'short', timeZone: 'UTC' });
+    const pxPerMonth = view.plotW / (yearsSpan * 12);
+    const monthStep = Math.max(1, Math.ceil(minGap / pxPerMonth));
+    const startDate = new Date(t0);
+    let cursor = Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth(), 1);
+    let monthCount = 0;
+    while (cursor <= t1) {
+      if (cursor >= t0) {
+        if (monthCount % monthStep === 0) {
+          const x = xFor(cursor);
+          const date = new Date(cursor);
+          svg.append(
+            svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
+            svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' },
+              date.getUTCMonth() === 0 ? String(date.getUTCFullYear()) : monthFmt.format(date)),
+          );
+        }
+        monthCount += 1;
+      }
+      const next = new Date(cursor);
+      next.setUTCMonth(next.getUTCMonth() + 1);
+      cursor = next.getTime();
+    }
+  }
+
+  let line = '';
+  drawVertices.forEach((point, index) => {
+    line += `${index ? 'L' : 'M'}${xFor(point.t).toFixed(1)} ${yFor(point.v).toFixed(1)}`;
+  });
+  const area = `${line}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
+
+  svg.append(svgEl('defs', {},
+    svgEl('clipPath', { id: 'peak-plot-clip' },
+      svgEl('rect', { x: view.left, y: view.top, width: view.plotW, height: view.plotH }))));
+  const plot = svgEl('g', { 'clip-path': 'url(#peak-plot-clip)' });
+  plot.append(
+    svgEl('path', { class: 'moment-area', d: area }),
+    svgEl('path', { class: 'moment-line', d: line }),
+  );
+  svg.append(plot);
+
+  pk.hoverLayer = svgEl('g', { class: 'moment-hover-layer' });
+  plot.append(pk.hoverLayer);
+
+  /* The pinned step's marker, when it sits inside the window. */
+  const selected = pk.steps[pk.selected];
+  if (selected && selected.t >= t0 && selected.t <= t1) {
+    plot.append(
+      svgEl('circle', { class: 'peak-sel-ring', cx: xFor(selected.t), cy: yFor(selected.cum), r: 11 }),
+      svgEl('circle', { class: 'peak-sel-dot', cx: xFor(selected.t), cy: yFor(selected.cum), r: 6 }),
+    );
+  }
+
+  const svgX = (clientX) => {
+    const rect = svg.getBoundingClientRect();
+    return (clientX - rect.left) * (pk.geom.width / rect.width);
+  };
+  const msAtClientX = (clientX) => {
+    const geom = pk.geom;
+    return geom.t0 + ((svgX(clientX) - geom.view.left) / geom.view.plotW) * (geom.t1 - geom.t0);
+  };
+  svg.addEventListener('pointerdown', (event) => {
+    if (!pk.geom) return;
+    try { event.target.setPointerCapture?.(event.pointerId); } catch { /* older engines */ }
+    pkPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pkPointers.size === 1) {
+      pkGesture = {
+        moved: false,
+        winT0: pk.geom.t0,
+        span: pk.geom.t1 - pk.geom.t0,
+        x0: event.clientX,
+      };
+    } else if (pkPointers.size === 2) {
+      const [a, b] = [...pkPointers.values()];
+      pkGesture = {
+        pinch: true,
+        moved: true,
+        dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+        span: pk.geom.t1 - pk.geom.t0,
+        midMs: msAtClientX((a.x + b.x) / 2),
+      };
+      host.classList.add('is-dragging');
+      pk.hoverLayer?.replaceChildren();
+    }
+  });
+  svg.addEventListener('pointermove', (event) => {
+    const geom = pk.geom;
+    if (!geom) return;
+    if (pkPointers.has(event.pointerId)) {
+      pkPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    }
+    if (pkGesture?.pinch && pkPointers.size === 2) {
+      const [a, b] = [...pkPointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const newSpan = pkGesture.span * (pkGesture.dist / dist);
+      const frac = Math.min(Math.max((svgX((a.x + b.x) / 2) - geom.view.left) / geom.view.plotW, 0), 1);
+      pkSetZoom(pkGesture.midMs - frac * newSpan, newSpan);
+      pkSchedule();
+      return;
+    }
+    if (pkGesture && !pkGesture.pinch && pkPointers.size === 1) {
+      const dx = event.clientX - pkGesture.x0;
+      if (Math.abs(dx) > 4) pkGesture.moved = true;
+      if (pkGesture.moved) {
+        host.classList.add('is-dragging');
+        const rect = svg.getBoundingClientRect();
+        const dMs = -((dx / rect.width) * geom.width / geom.view.plotW) * pkGesture.span;
+        pkSetZoom(pkGesture.winT0 + dMs, pkGesture.span);
+        pk.hoverLayer?.replaceChildren();
+        pkSchedule();
+        return;
+      }
+    }
+    if (event.pointerType === 'touch') return;
+    const step = pk.steps[pkStepAt(msAtClientX(event.clientX))];
+    if (!step) return;
+    const x = geom.xFor(step.t);
+    const y = geom.yFor(step.cum);
+    pk.hoverLayer.replaceChildren(
+      svgEl('line', {
+        class: 'moment-hover-line', x1: x, x2: x,
+        y1: geom.view.top, y2: geom.view.top + geom.view.plotH,
+      }),
+      svgEl('circle', { class: 'moment-hover-dot', cx: x, cy: y, r: 4.5 }),
+    );
+    $('peakCursor').textContent = `${fmtMs(step.t)} · ${fmtUsd(step.cum)}`;
+  });
+  const endPointer = (event) => {
+    const finished = pkGesture;
+    pkPointers.delete(event.pointerId);
+    if (pkPointers.size === 1 && finished?.pinch) {
+      const [remaining] = [...pkPointers.values()];
+      pkGesture = {
+        moved: true,
+        winT0: pk.geom.t0,
+        span: pk.geom.t1 - pk.geom.t0,
+        x0: remaining.x,
+      };
+      return;
+    }
+    if (pkPointers.size) return;
+    pkGesture = null;
+    host.classList.remove('is-dragging');
+    if (finished?.moved) {
+      pkSuppressClick = true;
+      setTimeout(() => { pkSuppressClick = false; }, 0);
+    }
+  };
+  svg.addEventListener('pointerup', endPointer);
+  svg.addEventListener('pointercancel', endPointer);
+  svg.addEventListener('pointerleave', () => {
+    if (pkPointers.size) return;
+    pk.hoverLayer?.replaceChildren();
+    pkSyncCursor();
+  });
+  svg.addEventListener('click', (event) => {
+    if (pkSuppressClick || !pk.geom) return;
+    selectPeakStep(pkStepAt(msAtClientX(event.clientX)));
+  });
+  svg.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const geom = pk.geom;
+    if (!geom) return;
+    const frac = Math.min(Math.max((svgX(event.clientX) - geom.view.left) / geom.view.plotW, 0), 1);
+    const span = geom.t1 - geom.t0;
+    const centreMs = geom.t0 + frac * span;
+    const newSpan = span * Math.exp(event.deltaY * 0.0015);
+    pkSetZoom(centreMs - frac * newSpan, newSpan);
+    pk.hoverLayer?.replaceChildren();
+    pkSchedule();
+  }, { passive: false });
+  svg.addEventListener('dblclick', () => {
+    if (!pk.zoom) return;
+    pk.zoom = null;
+    renderPeakChart();
+  });
+  svg.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    const next = pk.selected + (event.key === 'ArrowRight' ? 1 : -1);
+    selectPeakStep(Math.min(Math.max(next, 0), pk.steps.length - 1));
+  });
+
+  host.replaceChildren(svg);
+  pkSyncCursor();
+}
+
+function pkSyncCursor() {
+  const cursor = $('peakCursor');
+  if (!cursor || !pk.steps) return;
+  const step = pk.steps[pk.selected];
+  cursor.textContent = step ? `${fmtMs(step.t)} · ${fmtUsd(step.cum)}` : '';
+}
+
+function selectPeakStep(index) {
+  if (!pk.steps || index === pk.selected) {
+    if (pk.steps) { renderPeakChart(); renderPeakReadout(); }
+    return;
+  }
+  pk.selected = index;
+  renderPeakChart();
+  renderPeakReadout();
+}
+
+/* v12 §6.3: the readout's combined value is a speed counter. The
+   element is created once and re-inserted into every rebuilt readout,
+   so stepping between cases rolls the reels from the previous total. */
+const peakValueEl = el('strong', { class: 'num peak-readout-value' });
+
+function renderPeakReadout() {
+  const host = $('peakReadout');
+  if (!host) return;
+  if (!pk.steps) buildPeakSteps();
+  const step = pk.steps?.[pk.selected];
+  if (!step) { host.replaceChildren(); return; }
+  setSpeedValue(peakValueEl, fmtUsd(step.cum));
+  host.replaceChildren(
+    el('span', { class: 'peak-readout-main' },
+      coinMark(step.row),
+      el('strong', {}, step.row.name),
+      el('span', { class: 'peak-readout-sym' }, `$${step.row.symbol}`),
+    ),
+    el('span', { class: 'peak-readout-stats' },
+      el('strong', { class: 'num' }, fmtMs(step.t)),
+      ' · ',
+      peakValueEl,
+      el('span', {}, ` · ${t('cases.peakMarketCap')} ${fmtUsd(step.peak)}`),
+    ),
+  );
+}
+
+/* The dossier grid is the $1B club: every CASES entry is a memecoin
+   verified to have peaked at or above $1B, shown biggest peak first.
+   The card figure is that peak, read from the same baked study
+   snapshot as the board instead of a live call. */
 function renderCurated() {
-  const byId = new Map((state.data?.cases || []).map((row) => [row.coingeckoId, row]));
+  /* Keyed by CoinGecko id, with the dataset id as a second key for the
+     rows whose CoinGecko id is null (see renderBoard). */
+  const byId = new Map();
+  for (const row of state.data?.cases || []) {
+    if (row.coingeckoId) byId.set(row.coingeckoId, row);
+    if (!byId.has(row.id)) byId.set(row.id, row);
+  }
   const grid = $('caseGrid');
   grid.replaceChildren();
-  CASES.forEach((item) => {
+  const peakOf = (item) => byId.get(item.id)?.peakMarketCapUsd ?? null;
+  const club = [...CASES].sort((a, b) => (peakOf(b) ?? -1) - (peakOf(a) ?? -1));
+  club.forEach((item) => {
     const study = byId.get(item.id);
     const registryToken = findToken({ id: item.id });
     grid.append(el('a', { class: 'case-card research-card', href: registryToken?.articlePath || `/cases/${item.slug}/` },
@@ -272,7 +704,7 @@ function renderCurated() {
         ),
         el('p', { class: 'research-summary' }, item.thesis),
         el('div', { class: 'research-meta' },
-          el('span', {}, study ? fmtUsd(study.currentMarketCapUsd) : '—'),
+          el('span', {}, study ? fmtUsd(study.peakMarketCapUsd) : '—'),
         ),
         el('span', { class: 'case-card-cta' }, 'Open dossier'),
       ),
@@ -284,6 +716,8 @@ function render() {
   renderKpis();
   renderFilters();
   renderBoard();
+  renderPeakChart();
+  renderPeakReadout();
   renderCurated();
 }
 
@@ -296,6 +730,12 @@ async function init() {
     $('studyBoard').replaceChildren(el('p', { class: 'error' }, error.message));
     renderCurated();
   }
+  let resizeTimer;
+  const observer = new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (state.data) renderPeakChart(); }, 80);
+  });
+  observer.observe($('peakChart'));
   window.addEventListener('localechange', render);
 }
 

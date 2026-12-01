@@ -66,7 +66,11 @@ function caseSources(item, primaryContract) {
 const CASE_TOKENS = CASES.map((item) => {
   const primaryContract = item.contracts[0];
   const chain = NETWORK_TO_CHAIN[primaryContract.network] || normalizeChain(primaryContract.network);
-  const contract = primaryContract.address || NATIVE_CONTRACT;
+  // True own-chain natives (note "Native coin …") share the NATIVE_CONTRACT sentinel;
+  // a contract that is not carried (address null, "Contract not carried …") must never
+  // impersonate another coin under that shared key, so it gets a per-dossier sentinel.
+  const contract = primaryContract.address
+    || (primaryContract.note?.startsWith('Native coin') ? NATIVE_CONTRACT : `unverified:${item.slug}`);
   return {
     id: item.id,
     articlePath: `/cases/${item.slug}/`,

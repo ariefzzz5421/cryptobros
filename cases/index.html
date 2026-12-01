@@ -30,6 +30,14 @@
       <article><span id="kpiPeakLabel">Combined peak market cap</span><strong id="kpiTotal">—</strong><small id="kpiUpdated">Waiting for data</small></article>
     </div>
   </section>
+  <section class="panel" id="peakPanel">
+    <div class="panel-head">
+      <div><h2 id="peakChartTitle">Combined peak market cap</h2></div>
+    </div>
+    <div id="peakCursor" class="moment-cursor num" aria-live="polite"></div>
+    <div class="moment-chart-wrap"><div id="peakChart" class="chart-shadcn"><div class="panel-loading"><span class="spinner"></span> Loading chart…</div></div></div>
+    <div id="peakReadout" class="peak-readout"></div>
+  </section>
   <section class="panel" id="universe">
     <div class="panel-head">
       <div><h2 id="studyBoardTitle">Study cases</h2></div>

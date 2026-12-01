@@ -167,11 +167,13 @@ function renderIdentityAndSources() {
   );
 
   const definitions = [
-    { label: 'X', url: caseDef.officialX, note: new URL(caseDef.officialX).pathname },
+    /* Dossiers whose research verified no official X account or site
+       carry null here; the url filter below omits those entries. */
+    { label: 'X', url: caseDef.officialX, note: caseDef.officialX ? new URL(caseDef.officialX).pathname : '' },
     {
       label: 'Site',
       url: caseDef.officialSite,
-      note: new URL(caseDef.officialSite).hostname,
+      note: caseDef.officialSite ? new URL(caseDef.officialSite).hostname : '',
       logo: caseDef.logo,
     },
     { label: 'CoinGecko', url: caseDef.coingecko, note: 'current market and ATH' },

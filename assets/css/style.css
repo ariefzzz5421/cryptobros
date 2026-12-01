@@ -1977,6 +1977,16 @@ h1, h2, h3 {
   font-weight: 600;
   white-space: nowrap;
 }
+.peak-readout { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+.peak-readout:empty { display: none; }
+.peak-readout-main { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.peak-readout-sym { color: var(--muted); font-weight: 500; }
+.peak-readout-stats { display: inline-flex; align-items: baseline; gap: 6px; color: var(--muted); font-size: 13px; }
+.peak-readout-stats strong { color: var(--ink); }
+.peak-readout-value { font-size: 20px; }
+.peak-sel-ring { fill: none; stroke: var(--chart-1); stroke-width: 1.5; opacity: .55; pointer-events: none; }
+.peak-sel-dot { fill: var(--chart-1); stroke: var(--plane); stroke-width: 2; pointer-events: none; }
+#peakChart.is-dragging .moment-chart-svg { cursor: grabbing; }
 .study-status[data-status='still'] { color: var(--up); border-color: color-mix(in srgb, var(--up) 45%, transparent); }
 .study-status[data-status='dead'] { color: var(--down); border-color: color-mix(in srgb, var(--down) 40%, transparent); }
 .study-empty { padding: 28px 12px; color: var(--muted); text-align: center; }
