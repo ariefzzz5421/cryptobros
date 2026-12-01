@@ -5,7 +5,7 @@ import { findToken, tokenDetailHref } from './token-registry.js';
 import { rankBoard, rankCard } from './ranking-board.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { overview: null, sentiment: null, sort: 'mcap' };
+const state = { overview: null, sort: 'mcap' };
 
 /* Pages no longer render a status bar (the readiness line lives in the
    backend now); the machinery stays, it just no-ops without one. */
@@ -122,69 +122,16 @@ function renderCurated() {
   });
 }
 
-function renderLaunchpads() {
-  const rows = [...(state.sentiment?.platforms || [])]
-    .sort((a, b) => (b.revenue?.total24h ?? -1) - (a.revenue?.total24h ?? -1));
-  const table = el('table', { class: 'data-table' });
-  table.append(el('thead', {}, el('tr', {},
-    el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, 'Platform'),
-    el('th', { class: 'r', scope: 'col' }, '24h volume'),
-    el('th', { class: 'r', scope: 'col' }, '24h revenue'),
-    el('th', { class: 'r', scope: 'col' }, 'Momentum'),
-  )));
-  const body = el('tbody');
-  const vol = (row) => (Number.isFinite(row.volume?.total24h) ? fmtUsd(row.volume.total24h) : 'Unavailable');
-  const rev = (row) => (Number.isFinite(row.revenue?.total24h) ? fmtUsd(row.revenue.total24h) : 'Unavailable');
-  rows.forEach((row, index) => body.append(el('tr', {},
-    el('td', { class: 'muted num' }, String(index + 1)),
-    el('td', {},
-      el('span', { class: 'coin-cell' },
-        el('img', { class: 'row-logo', src: row.logo, alt: '', width: '24', height: '24', loading: 'lazy', decoding: 'async' }),
-        el('strong', {}, row.name),
-      ),
-    ),
-    el('td', { class: 'r num' }, Number.isFinite(row.volume?.total24h) ? fmtUsd(row.volume.total24h) : '—'),
-    el('td', { class: 'r num' }, Number.isFinite(row.revenue?.total24h) ? fmtUsd(row.revenue.total24h) : '—'),
-    el('td', { class: `r num ${row.momentum?.score >= 0 ? 'up' : 'down'}` }, row.momentum?.label || '—'),
-  )));
-  table.append(body);
-
-  const cards = rows.map((row, index) => rankCard({
-    rank: String(index + 1),
-    logo: el('img', { class: 'row-logo', src: row.logo, alt: '', width: '30', height: '30', loading: 'lazy', decoding: 'async' }),
-    title: row.name,
-    subtitle: row.momentum?.label ? `Momentum ${row.momentum.label}` : null,
-    metrics: [
-      { label: '24h volume', value: vol(row) },
-      { label: '24h revenue', value: rev(row) },
-    ],
-  }));
-
-  $('launchpadTable').replaceChildren(rankBoard({
-    table,
-    cards,
-    label: 'Launch platforms by 24h revenue',
-  }));
-}
+/* The Platforms · 24h panel that used to render here moved to
+   /projects/ in round #24 (projects-page.js renders it from the same
+   sentiment payload); this page no longer fetches that resource. */
 
 async function refresh() {
-  const [overviewResult, sentimentResult] = await Promise.allSettled([
-    market('overview'),
-    market('sentiment'),
-  ]);
-  if (overviewResult.status === 'fulfilled') {
-    state.overview = overviewResult.value;
-    renderUniverse();
-    renderCurated();
-    $('updatedAt').textContent = fmtClock(state.overview.fetchedAt);
-  }
-  if (sentimentResult.status === 'fulfilled') {
-    state.sentiment = sentimentResult.value;
-    renderLaunchpads();
-  }
-  if (!state.overview) throw overviewResult.reason;
-  setStatus(sentimentResult.status === 'fulfilled' ? 'Market data ready' : 'Market data ready · launchpad metrics delayed', 'ok');
+  state.overview = await market('overview');
+  renderUniverse();
+  renderCurated();
+  $('updatedAt').textContent = fmtClock(state.overview.fetchedAt);
+  setStatus('Market data ready', 'ok');
 }
 
 function init() {

@@ -237,13 +237,22 @@
   grid-column: 2 / -1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   color: var(--muted);
   font-size: 11px;
 }
 
 .airdrop-card-year { font-weight: 650; }
+/* The year as a header-row value (round #24): pinned to the right end
+   of the rank + name row, meta-sized, never shrinking into the name. */
+.airdrop-top30-card .airdrop-card-year {
+  margin-left: auto;
+  flex: none;
+  align-self: center;
+  color: var(--muted);
+  font-size: 11px;
+}
 
 /* Case-open button: the board's single action since the external
    source links moved into each case's Sources footer. */

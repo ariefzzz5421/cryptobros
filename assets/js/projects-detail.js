@@ -5,6 +5,14 @@
    and the change KPI come from projects-history.json, the per-protocol
    daily series captured from DeFiLlama's summary API.
 
+   Round #24 added: the Cumulative revenue KPI (the baked all-time
+   total of the full daily series, with its first recorded day) and the
+   Earnings · 30d KPI — DeFiLlama's public API reports no earnings
+   series for these protocols, so until a bake carries earnings30d the
+   card honestly shows — instead of a derived number. The chart gained
+   a bar mode beside the area mode: the visible window's days aggregate
+   into monthly bars, fully inside the same pan/zoom window model.
+
    The chart speaks the site's shadcn language (see payments-chart.js):
    dashed hairline grid, 12px muted tabular ticks, a dashed crosshair and
    a floating hover card with dot + label + value rows. */
@@ -53,6 +61,9 @@ const fmtDayShort = (ts) => new Intl.DateTimeFormat(localeTag(), {
 }).format(new Date(ts * 1000));
 const fmtMonthShort = (ts) => new Intl.DateTimeFormat(localeTag(), {
   month: 'short', year: '2-digit', timeZone: 'UTC',
+}).format(new Date(ts * 1000));
+const fmtMonthYear = (ts) => new Intl.DateTimeFormat(localeTag(), {
+  month: 'short', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(ts * 1000));
 
 /* Nice-number axis anchored at zero, generic over the daily-revenue
@@ -144,6 +155,12 @@ const RANGES = [
 ];
 const MIN_WINDOW = 7 * DAY;
 
+/* Chart-type glyphs, drawn in the site's stroke-icon style. */
+const MODE_ICONS = {
+  area: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 15.5 10.5 11l3 2.5L19 7v8.5H7z" fill="currentColor" opacity=".18" stroke="none"/><path d="m7 15.5 3.5-4.5 3 2.5L19 7"/></svg>',
+  bar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-6"/><path d="M13 17V7"/><path d="M18 17v-9"/></svg>',
+};
+
 function renderChart(holder, series) {
   const revenue = series?.revenue || [];
   const feesByTs = new Map((series?.fees || []).map(([ts, v]) => [ts, v]));
@@ -165,6 +182,7 @@ function renderChart(holder, series) {
   };
   const state = {
     range: '1y',
+    mode: 'area',
     hover: null,
     selectedTs: fullEnd,
     win: baseWindow('1y'),
@@ -194,7 +212,32 @@ function renderChart(holder, series) {
     draw();
   });
 
-  const controls = el('div', { class: 'interactive-chart-controls' }, selectBox(rangeSelect, 'clock'));
+  /* Chart-type toggle: two icon buttons (area / bars) in the shell's
+     chart-toggle chrome. Switching re-renders the same window; the
+     selection snaps to the unit (day or month) that held it. */
+  const modeButtons = {};
+  const modeGroup = el('div', { class: 'chart-toggle-group', role: 'group', 'aria-label': t('projects.chartModeAria') });
+  [['area', 'projects.modeArea'], ['bar', 'projects.modeBar']].forEach(([mode, labelKey]) => {
+    const button = el('button', {
+      class: `chart-toggle chart-mode-btn${state.mode === mode ? ' is-active' : ''}`,
+      type: 'button',
+      'aria-pressed': String(state.mode === mode),
+      'aria-label': t(labelKey),
+      title: t(labelKey),
+    });
+    button.innerHTML = MODE_ICONS[mode];
+    button.addEventListener('click', () => {
+      if (state.mode === mode) return;
+      state.mode = mode;
+      state.hover = null;
+      draw();
+    });
+    modeButtons[mode] = button;
+    modeGroup.append(button);
+  });
+
+  const controls = el('div', { class: 'interactive-chart-controls' },
+    selectBox(rangeSelect, 'clock'), modeGroup);
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn pz-stage' });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
   const coverage = el('p', { class: 'chart-coverage' });
@@ -202,24 +245,80 @@ function renderChart(holder, series) {
 
   const rowsForWindow = () => revenue.filter(([ts]) => ts >= state.win.start && ts <= state.win.end);
 
+  /* Bar mode aggregates the visible window's days into calendar
+     months: each unit is one month with its summed revenue (and fees,
+     where the series carries them) and its recorded-day count. Partial
+     first/last months are included exactly as recorded. */
+  const monthStart = (ts) => {
+    const d = new Date(ts * 1000);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) / 1000;
+  };
+  const nextMonthStart = (ts) => {
+    const d = new Date(ts * 1000);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) / 1000;
+  };
+  const unitsFor = (rows) => {
+    if (state.mode === 'area') {
+      return rows.map(([ts, v]) => ({ ts, value: v, fees: feesByTs.get(ts), days: 1 }));
+    }
+    const months = [];
+    for (const [ts, v] of rows) {
+      const start = monthStart(ts);
+      let unit = months.at(-1);
+      if (!unit || unit.ts !== start) {
+        unit = { ts: start, end: nextMonthStart(start), value: 0, fees: 0, feesSeen: false, days: 0 };
+        months.push(unit);
+      }
+      unit.value += v;
+      unit.days += 1;
+      const fees = feesByTs.get(ts);
+      if (fees != null) { unit.fees += fees; unit.feesSeen = true; }
+    }
+    return months.map((unit) => ({ ...unit, fees: unit.feesSeen ? unit.fees : undefined }));
+  };
+
   function draw() {
     rangeSelect.setAttribute('aria-label', t('projects.chartRangeAria'));
     rangeSelect.value = state.range;
-    const rows = rowsForWindow();
-    const count = rows.length;
-    const found = rows.findIndex(([ts]) => ts === state.selectedTs);
-    const selectedIndex = found >= 0 ? found : count - 1;
+    Object.entries(modeButtons).forEach(([mode, button]) => {
+      const labelKey = mode === 'area' ? 'projects.modeArea' : 'projects.modeBar';
+      button.setAttribute('aria-label', t(labelKey));
+      button.setAttribute('title', t(labelKey));
+      button.setAttribute('aria-pressed', String(state.mode === mode));
+      button.classList.toggle('is-active', state.mode === mode);
+    });
+    modeGroup.setAttribute('aria-label', t('projects.chartModeAria'));
 
-    /* Readout: the hovered day while hovering, otherwise the selected
-       (or latest) day, stated plainly. */
+    const rows = rowsForWindow();
+    const units = unitsFor(rows);
+    const count = units.length;
+    const found = units.findIndex((unit) => unit.ts === state.selectedTs);
+    const selectedIndex = found >= 0 ? found : count - 1;
+    if (found < 0 && count) state.selectedTs = units[selectedIndex].ts;
+
+    /* Readout: the hovered unit while hovering, otherwise the selected
+       (or latest) unit, stated plainly. A day names itself; a month
+       names itself and adds its total + recorded days. */
     const focusIndex = state.hover != null ? state.hover : selectedIndex;
-    const [focusTs, focusValue] = rows[focusIndex] || rows.at(-1);
-    live.replaceChildren(
-      el('strong', {}, fmtDay(focusTs)),
-      el('span', { class: 'num' }, `${t('table.revenue')} ${fmtUsd(focusValue, 2)}`),
-    );
-    /* The coverage line always describes the VISIBLE window, so it
-       tracks pan/zoom as well as the timeframe Select. */
+    const focus = units[focusIndex] || units.at(-1);
+    const renderReadout = (unit) => {
+      if (state.mode === 'bar') {
+        live.replaceChildren(
+          el('strong', {}, fmtMonthYear(unit.ts)),
+          el('span', { class: 'num' },
+            `${t('table.revenue')} ${fmtUsd(unit.value, 2)} · ${t('projects.daysRecorded').replace('{days}', String(unit.days))}`),
+        );
+      } else {
+        live.replaceChildren(
+          el('strong', {}, fmtDay(unit.ts)),
+          el('span', { class: 'num' }, `${t('table.revenue')} ${fmtUsd(unit.value, 2)}`),
+        );
+      }
+    };
+    renderReadout(focus);
+    /* The coverage line always describes the VISIBLE window's days, so
+       it tracks pan/zoom as well as the timeframe Select, in both
+       modes. */
     coverage.textContent = t('projects.dailyRevenueCoverage')
       .replace('{from}', fmtDay(rows[0][0]))
       .replace('{to}', fmtDay(rows.at(-1)[0]))
@@ -231,7 +330,7 @@ function renderChart(holder, series) {
     const pad = { top: 16, right: 12, bottom: 34, left: width < 560 ? 52 : 64 };
     const plotWidth = width - pad.left - pad.right;
     const plotHeight = height - pad.top - pad.bottom;
-    const max = Math.max(...rows.map(([, v]) => v));
+    const max = Math.max(...units.map((unit) => unit.value));
     /* v8 §5: the y domain keeps ≥18% headroom above the highest point. */
     const { step, top: yMax } = niceScale(max * 1.2);
     const firstTs = rows[0][0];
@@ -259,68 +358,98 @@ function renderChart(holder, series) {
       root.append(label);
     }
 
-    const linePath = rows.map(([ts, v], i) => `${i === 0 ? 'M' : 'L'}${x(ts).toFixed(2)},${y(v).toFixed(2)}`).join(' ');
-    const areaPath = `${linePath} L${x(lastTs).toFixed(2)},${y(0)} L${x(firstTs).toFixed(2)},${y(0)} Z`;
-    root.append(svgNode('path', { d: areaPath, class: 'history-area' }));
-    root.append(svgNode('path', {
-      d: linePath, class: 'history-line', fill: 'none', 'stroke-width': '1.75',
-      'stroke-linejoin': 'round', 'stroke-linecap': 'round',
-    }));
-
-    axisTicks(rows, x, pad.left, width - pad.right).forEach(({ label, cx }) => {
-      const text = svgNode('text', {
-        x: cx,
-        y: pad.top + plotHeight + 22,
-        'text-anchor': 'middle',
-        class: 'chart-axis-label',
+    if (state.mode === 'area') {
+      const linePath = rows.map(([ts, v], i) => `${i === 0 ? 'M' : 'L'}${x(ts).toFixed(2)},${y(v).toFixed(2)}`).join(' ');
+      const areaPath = `${linePath} L${x(lastTs).toFixed(2)},${y(0)} L${x(firstTs).toFixed(2)},${y(0)} Z`;
+      root.append(svgNode('path', { d: areaPath, class: 'history-area' }));
+      root.append(svgNode('path', {
+        d: linePath, class: 'history-line', fill: 'none', 'stroke-width': '1.75',
+        'stroke-linejoin': 'round', 'stroke-linecap': 'round',
+      }));
+    } else {
+      /* Monthly bars clipped to the plot: a month the window cuts into
+         still draws, at its visible width only. */
+      units.forEach((unit, index) => {
+        const x0 = Math.max(x(unit.ts), pad.left);
+        const x1 = Math.min(x(unit.end), width - pad.right);
+        if (x1 - x0 < 1) return;
+        const barWidth = Math.max(x1 - x0 - Math.min(2, (x1 - x0) / 4), 1);
+        root.append(svgNode('rect', {
+          x: x0 + (x1 - x0 - barWidth) / 2,
+          y: y(unit.value),
+          width: barWidth,
+          height: Math.max(y(0) - y(unit.value), 0),
+          class: `rev-bar${index === selectedIndex ? ' is-selected' : ''}`,
+          'data-unit': String(index),
+        }));
       });
-      text.textContent = label;
-      root.append(text);
-    });
+    }
+
+    axisTicks(units.map((unit) => [unit.ts, unit.value]), x, pad.left, width - pad.right)
+      .forEach(({ label, cx }) => {
+        const text = svgNode('text', {
+          x: cx,
+          y: pad.top + plotHeight + 22,
+          'text-anchor': 'middle',
+          class: 'chart-axis-label',
+        });
+        text.textContent = label;
+        root.append(text);
+      });
 
     const crosshair = svgNode('line', { y1: pad.top, y2: pad.top + plotHeight, class: 'history-crosshair', visibility: 'hidden' });
     const dot = svgNode('circle', { r: 4, class: 'history-hover-dot', visibility: 'hidden' });
-    root.append(crosshair, dot);
+    const barFocus = svgNode('rect', {
+      y: pad.top, height: plotHeight, class: 'rev-bar-focus', visibility: 'hidden',
+    });
+    root.append(crosshair, dot, barFocus);
     /* Hover updates the readout and the focus marks in place; a full
-       redraw happens only on range change, selection, or resize. */
+       redraw happens only on range/mode change, selection, or resize. */
     const placeFocus = (index, show) => {
-      const [ts, v] = rows[index] || rows.at(-1);
-      crosshair.setAttribute('x1', x(ts));
-      crosshair.setAttribute('x2', x(ts));
-      crosshair.setAttribute('visibility', show ? 'visible' : 'hidden');
-      dot.setAttribute('cx', x(ts));
-      dot.setAttribute('cy', y(v));
-      dot.setAttribute('visibility', show ? 'visible' : 'hidden');
-      live.replaceChildren(
-        el('strong', {}, fmtDay(ts)),
-        el('span', { class: 'num' }, `${t('table.revenue')} ${fmtUsd(v, 2)}`),
-      );
+      const unit = units[index] || units.at(-1);
+      if (state.mode === 'bar') {
+        const x0 = Math.max(x(unit.ts), pad.left);
+        const x1 = Math.min(x(unit.end), width - pad.right);
+        barFocus.setAttribute('x', x0);
+        barFocus.setAttribute('width', Math.max(x1 - x0, 0));
+        barFocus.setAttribute('visibility', show ? 'visible' : 'hidden');
+        crosshair.setAttribute('visibility', 'hidden');
+        dot.setAttribute('visibility', 'hidden');
+      } else {
+        crosshair.setAttribute('x1', x(unit.ts));
+        crosshair.setAttribute('x2', x(unit.ts));
+        crosshair.setAttribute('visibility', show ? 'visible' : 'hidden');
+        dot.setAttribute('cx', x(unit.ts));
+        dot.setAttribute('cy', y(unit.value));
+        dot.setAttribute('visibility', show ? 'visible' : 'hidden');
+        barFocus.setAttribute('visibility', 'hidden');
+      }
+      renderReadout(unit);
     };
 
     const tip = el('div', { class: 'chart-hover-card', hidden: true });
     stage.append(root, tip);
     const showTip = (index, clientX, clientY) => {
-      const [ts, v] = rows[index];
-      const fees = feesByTs.get(ts);
+      const unit = units[index];
       tip.replaceChildren(
-        el('strong', {}, fmtDay(ts)),
+        el('strong', {}, state.mode === 'bar' ? fmtMonthYear(unit.ts) : fmtDay(unit.ts)),
         el('span', { class: 'chart-tip-row' },
           el('i', { class: 'chart-tip-dot' }),
           el('span', { class: 'chart-tip-label' }, t('table.revenue')),
-          el('b', { class: 'chart-tip-value' }, fmtUsd(v, 2)),
+          el('b', { class: 'chart-tip-value' }, fmtUsd(unit.value, 2)),
         ),
-        fees != null
+        unit.fees != null
           ? el('span', { class: 'chart-tip-row' },
             el('i', { class: 'chart-tip-dot is-2' }),
             el('span', { class: 'chart-tip-label' }, t('projects.tooltipFees')),
-            el('b', { class: 'chart-tip-value' }, fmtUsd(fees, 2)),
+            el('b', { class: 'chart-tip-value' }, fmtUsd(unit.fees, 2)),
           )
           : null,
       );
       tip.hidden = false;
       const box = stage.getBoundingClientRect();
       const tipWidth = Math.min(232, box.width - 12);
-      const tipHeight = fees != null ? 76 : 56;
+      const tipHeight = unit.fees != null ? 76 : 56;
       let left = clientX - box.left + 14;
       if (left + tipWidth > box.width - 6) left = clientX - box.left - tipWidth - 10;
       left = Math.min(Math.max(6, left), Math.max(6, box.width - tipWidth - 6));
@@ -337,7 +466,8 @@ function renderChart(holder, series) {
     /* Pointer x in SVG units, and the timestamp under a client x —
        every gesture below is computed from the event's own coordinates,
        never from hover state, so a plain tap (which may fire no
-       pointermove at all on touch) still lands on its day. */
+       pointermove at all on touch) still lands on its unit. In bar
+       mode the unit under the pointer is the month containing it. */
     const svgX = (clientX) => {
       const box = root.getBoundingClientRect();
       return ((clientX - box.left) / box.width) * width;
@@ -346,10 +476,15 @@ function renderChart(holder, series) {
       + ((svgX(clientX) - pad.left) / plotWidth) * span;
     const indexFromEvent = (event) => {
       const pointerTs = tsAtClientX(event.clientX);
+      if (state.mode === 'bar') {
+        let index = 0;
+        units.forEach((unit, i) => { if (pointerTs >= unit.ts) index = i; });
+        return index;
+      }
       let nearest = 0;
       let best = Infinity;
-      rows.forEach(([ts], i) => {
-        const dist = Math.abs(ts - pointerTs);
+      units.forEach((unit, i) => {
+        const dist = Math.abs(unit.ts - pointerTs);
         if (dist < best) { best = dist; nearest = i; }
       });
       return nearest;
@@ -439,7 +574,7 @@ function renderChart(holder, series) {
       gesture = null;
       stage.classList.remove('is-dragging');
       if (finished && !finished.moved) {
-        state.selectedTs = rows[indexFromEvent(event)][0];
+        state.selectedTs = units[indexFromEvent(event)].ts;
         draw();
       }
     };
@@ -475,7 +610,7 @@ function renderChart(holder, series) {
       else if (event.key === 'End') index = count - 1;
       else index += event.key === 'ArrowLeft' ? -1 : 1;
       index = Math.min(Math.max(index, 0), count - 1);
-      state.selectedTs = rows[index][0];
+      state.selectedTs = units[index].ts;
       state.hover = null;
       draw();
     });
@@ -500,7 +635,33 @@ function projectChains(project) {
 /* The loaded payload is cached so a locale switch re-renders the
    page chrome from the same numbers (the chart additionally redraws
    itself through its own localechange listener). */
-const pageState = { project: null, series: null, snapshot: null };
+const pageState = { project: null, series: null, snapshot: null, history: null };
+
+function renderKpiExtras() {
+  const { project, series, history } = pageState;
+  /* Cumulative revenue: the baked all-time total of the full daily
+     series (history totals block; the snapshot's revenueAllTime is the
+     same bake and the fallback if a history payload lacks the block).
+     The sub-line names the protocol's first recorded day. */
+  const totals = history?.series?.[project.slug]?.totals || null;
+  const cumulative = totals?.revenueAllTime ?? project.revenueAllTime;
+  $('kpiCumulative').textContent = cumulative != null ? fmtUsdExact(cumulative) : '—';
+  const firstDate = series?.firstDate || history?.series?.[project.slug]?.firstDate;
+  $('kpiCumulativeNote').textContent = firstDate
+    ? t('projects.sinceDate').replace('{date}', fmtAsOf(firstDate))
+    : t('projects.daysRecorded').replace('{days}', String(series?.revenue?.length || 0));
+  /* Earnings: only a figure DeFiLlama itself reports as earnings is
+     ever shown. The public API reports none for these protocols, so
+     the baked snapshot carries no earnings30d and the card shows —
+     with the reason as its sub-line. Never derived from revenue/fees. */
+  if (project.earnings30d != null) {
+    $('kpiEarnings').textContent = fmtUsdExact(project.earnings30d);
+    $('kpiEarningsNote').textContent = t('projects.earningsNote');
+  } else {
+    $('kpiEarnings').textContent = '—';
+    $('kpiEarningsNote').textContent = t('projects.earningsNotReported');
+  }
+}
 
 function renderPage() {
   const { project, series, snapshot } = pageState;
@@ -511,6 +672,7 @@ function renderPage() {
   $('kpiFees').textContent = project.fees30d != null ? fmtUsdExact(project.fees30d) : '—';
   $('kpiChains').textContent = onchain.length ? String(onchain.length) : '0';
   $('kpiChainsNote').textContent = onchain.length ? t('projects.chainsWithRevenue') : t('projects.chainsNoRevenue');
+  renderKpiExtras();
 
   const revenue = series?.revenue || [];
   /* Change is computed inside the series itself (its own last 30 days
@@ -551,6 +713,7 @@ async function init() {
     pageState.project = project;
     pageState.series = history?.series?.[slug] || null;
     pageState.snapshot = snapshot;
+    pageState.history = history;
     renderPage();
   } catch (error) {
     console.error(error);
@@ -566,6 +729,7 @@ window.addEventListener('localechange', () => {
   const { project, snapshot } = pageState;
   const onchain = projectChains(project);
   $('kpiChainsNote').textContent = onchain.length ? t('projects.chainsWithRevenue') : t('projects.chainsNoRevenue');
+  renderKpiExtras();
   const revenue = pageState.series?.revenue || [];
   if (revenue.length && revenue.length < 60) {
     $('kpiChangeNote').textContent = t('projects.daysCaptured').replace('{days}', String(revenue.length));

@@ -83,3 +83,11 @@ export function tokenCreator(contract) {
   if (!contract) return null;
   return TOKEN_CREATORS[contract] || TOKEN_CREATORS[String(contract).toLowerCase()] || null;
 }
+
+/* The detail-endpoint slug for a launchpad, derived from its display
+   name (Pump.fun → pump-fun, Ansem.io → ansem-io). The generator
+   (scripts/generate-launchpad-pages.cjs) carries the same rule, so
+   the index links and the generated paths cannot drift apart. */
+export function launchpadSlug(name) {
+  return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}

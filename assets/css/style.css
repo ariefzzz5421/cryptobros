@@ -246,7 +246,7 @@
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
   border-radius: var(--radius);
-  padding: clamp(16px, 2.5vw, 28px);
+  padding: var(--space-3);
   background: var(--surface);
   box-shadow: inset 3px 0 0 var(--accent);
 }
@@ -260,7 +260,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-3);
 }
 
 .token-lore-prompt {
@@ -296,7 +296,7 @@
 
 .token-lore-copy {
   max-width: 82ch;
-  margin: 16px 0;
+  margin: var(--space-2) 0;
   color: var(--ink);
   font-size: clamp(15px, 1.35vw, 18px);
   line-height: 1.7;
@@ -306,8 +306,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  padding-top: 16px;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--border);
 }
 
@@ -916,7 +916,13 @@ h1, h2, h3 {
 /* Source chips: one compact pill per source — official brand mark + name,
    linking out. A mark that fails to load removes itself (inline onerror),
    leaving the name alone; a source with no mark is a text-only chip. */
-.source-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* Every source row keeps a full 24px of air above it, wherever it
+   renders — inside the footer or in the last panel's flow (the
+   launchpad volume source) — so it never sits flush under a panel. */
+.source-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--space-5); }
+/* Inside the footer the generic `.site-foot p` margin reset would
+   otherwise swallow that air; the source row keeps it there too. */
+.site-foot > .source-line { margin-top: var(--space-5); }
 .source-line .source-label { margin-right: 0; }
 .source-chips { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .source-chip {
@@ -1246,10 +1252,10 @@ h1, h2, h3 {
 /* ---------------- Detail ---------------- */
 
 .detail-card {
-  margin-top: 16px; background: var(--plane);
-  border: 1px solid var(--accent-40); border-radius: var(--radius); padding: 16px;
+  margin-top: var(--space-3); background: var(--plane);
+  border: 1px solid var(--accent-40); border-radius: var(--radius); padding: var(--space-3);
 }
-.detail-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.detail-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: var(--space-2); }
 .detail-head h3 { margin: 0; font-size: 17px; }
 .detail-head .btn { margin-left: auto; }
 
@@ -1446,15 +1452,15 @@ h1, h2, h3 {
 
 /* ---------------- Metodologi ---------------- */
 
-.method-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.method-grid h3 { margin: 0 0 8px; font-size: 13px; }
+.method-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.method-grid h3 { margin: 0 0 6px; font-size: 13px; }
 .method-grid ul { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
 .method-grid li { margin-bottom: 6px; }
 .method-grid code { background: var(--ink-07); padding: 1px 5px; border-radius: 6px; font-size: 11.5px; }
 
 /* ---------------- Footer & toast ---------------- */
 
-.site-foot { padding: 24px 20px 40px; font-size: 12px; color: var(--ink-2); border-top: 1px solid var(--border); margin-top: var(--space-6); }
+.site-foot { padding: 24px 20px calc(40px + env(safe-area-inset-bottom, 0px)); font-size: 12px; color: var(--ink-2); border-top: 1px solid var(--border); margin-top: var(--space-6); }
 .site-foot p { margin: 0 0 4px; }
 
 /* ---------------- Routed pages ---------------- */
@@ -3867,13 +3873,18 @@ body[data-nav-open] { overflow: hidden; }
 }
 .doc-factor {
   display: grid;
-  gap: var(--space-2xs);
+  gap: var(--space-1);
   padding: var(--space-3);
   border: 1px solid var(--border-2);
   border-radius: var(--radius-sm);
 }
 .doc-factor strong { color: var(--ink); font-size: 14px; }
 .doc-factor span { color: var(--ink-2); font-size: 13.5px; line-height: 1.6; }
+/* The airdrop renderer marks factors up with h3 + p; without these
+   rules the browser's default heading/paragraph margins opened dead
+   bands above the heading and between heading and body (round #24). */
+.doc-factor h3 { margin: 0; color: var(--ink); font-size: 14px; }
+.doc-factor p { margin: 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.6; }
 
 .doc-triggers { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
 .doc-trigger {
@@ -5628,6 +5639,15 @@ a.rank-card-title::after {
 .pz-stage .history-overlay { touch-action: pan-y; cursor: grab; }
 .pz-stage.is-dragging .history-overlay { cursor: grabbing; }
 .chart-shadcn .history-hover-dot { fill: var(--chart-1); stroke: var(--plane); stroke-width: 2; }
+/* Chart-type toggle (projects detail, round #24): the shell's
+   chart-toggle chrome carrying two icon buttons instead of words. */
+.chart-mode-btn { display: inline-grid; place-items: center; padding: var(--space-1); }
+.chart-mode-btn svg { display: block; width: 16px; height: 16px; }
+/* Monthly bars: same chart-1 ink as the area, quieter until selected;
+   the focus wash marks the hovered month without moving any geometry. */
+.chart-shadcn .rev-bar { fill: var(--chart-1); opacity: .55; }
+.chart-shadcn .rev-bar.is-selected { opacity: 1; }
+.chart-shadcn .rev-bar-focus { fill: var(--chart-1); opacity: .1; pointer-events: none; }
 /* The payments controls stay on one row (toggle left, month select
    right) wherever they fit, instead of stacking like the generic
    chart controls do below 720px. */
@@ -5788,7 +5808,8 @@ a.rank-card-title::after {
 .launchpad-card-title h2 .chain-ico-fallback { width: 22px; height: 22px; font-size: 10px; }
 
 .launchpad-volume-table { min-width: 680px; }
-.launchpad-volume-source { margin-top: 14px; }
+/* The volume source row takes the shared .source-line margin (24px,
+   round #24) — it used to carry its own tighter 14px override. */
 .launchpad-volume-source-items { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .chain-cell { display: inline-flex; align-items: center; gap: 7px; }
 

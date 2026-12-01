@@ -163,13 +163,17 @@ function renderTop30() {
           projectNameNode(item),
           el('small', {}, `$${item.symbol}${item.round ? ` · ${t('airdrop.roundLabel').replace('{n}', String(item.round))}` : ''}`),
         ),
+        /* Round #24: the year rides the header row, pinned to the
+           card's top-right — it used to sit at the bottom-left under
+           the basis line. The footer row now holds only the Case
+           button. */
+        el('span', { class: 'airdrop-card-year num' }, String(item.year)),
       ),
       el('div', { class: 'airdrop-card-value' },
         el('span', { class: 'airdrop-value-main num' }, fmtBigUsd(item.valueUsd)),
         item.formula ? el('small', { class: 'airdrop-formula' }, item.formula) : null,
       ),
       el('div', { class: 'airdrop-card-meta' },
-        el('span', { class: 'airdrop-card-year num' }, String(item.year)),
         caseOpenButton(item),
       ),
     )));

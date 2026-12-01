@@ -74,6 +74,8 @@ const template = (item) => `<!DOCTYPE html>
       <article><span>Fees · 30d</span><strong class="num" id="kpiFees">—</strong><small>gross, before the revenue split</small></article>
       <article><span>Revenue change</span><strong class="num" id="kpiChange">—</strong><small id="kpiChangeNote">vs prior 30 days, from the daily series</small></article>
       <article><span>Chains</span><strong class="num" id="kpiChains">—</strong><small id="kpiChainsNote">with recorded revenue</small></article>
+      <article><span>Cumulative revenue</span><strong class="num" id="kpiCumulative">—</strong><small id="kpiCumulativeNote">all recorded time</small></article>
+      <article><span>Earnings · 30d</span><strong class="num" id="kpiEarnings">—</strong><small id="kpiEarningsNote">not reported by DeFiLlama</small></article>
     </div>
   </section>
 
