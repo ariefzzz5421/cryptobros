@@ -1343,7 +1343,7 @@ async function loadLaunchpads() {
     partial: launchpads.some((item) => item.warning || item.metricsStale || item.projects.length === 0),
     launchpads,
     candidateCount: LAUNCHPAD_DEFINITIONS.length,
-    methodology: 'The ranked Top 5 uses DeFiLlama 30-day fees. Ansem.io is shown as an unranked Pump.fun launch layer because separate fee data is not indexed. Project rows require an exact contract and explicit provenance; CoinGecko, DEX Screener, and GeckoTerminal are used in that order without ticker matching.',
+    methodology: 'The ranked Top 5 uses DeFiLlama 30-day fees. Project rows require an exact contract and explicit provenance; CoinGecko, DEX Screener, and GeckoTerminal are used in that order without ticker matching.',
   };
 }
 

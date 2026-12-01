@@ -166,42 +166,4 @@ export const LAUNCHPAD_DEFINITIONS = [
     ],
     provenanceMode: 'category',
   },
-  {
-    id: 'ansemio',
-    name: 'Ansem.io',
-    chain: 'Solana',
-    category: 'Pump.fun launch layer',
-    logo: '/assets/img/platforms/ansem.ico',
-    feeSlugs: [],
-    categoryId: null,
-    categoryUrl: null,
-    officialUrl: 'https://ansem.io/',
-    docsUrl: 'https://ansem.io/leaderboard',
-    docsLabel: 'Leaderboard',
-    researchSources: [
-      { label: 'Launch mechanism', url: 'https://www.kucoin.com/news/flash/ansem-launches-platform-for-token-teams-to-buy-his-attention-via-airdrops' },
-    ],
-    nativeToken: {
-      id: 'the-black-bull', symbol: 'ANSEM', relationship: 'ecosystem', chain: 'solana',
-      contract: '9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump',
-    },
-    excludeProjectIds: ['the-black-bull'],
-    verifiedCoinIds: ['ansem-bulls-eye', 'ansem-z'],
-    verifiedLaunches: [
-      {
-        id: 'ansem-bulls-eye', name: "BULLS'S EYE", symbol: 'EYE', chain: 'solana',
-        contract: 'RmtMAYVTTFv2iK9muMrXEoAnSSsZPPgRPbqZCKwNDYk',
-        source: 'https://ansem.io/launch/coin/RmtMAYVTTFv2iK9muMrXEoAnSSsZPPgRPbqZCKwNDYk',
-      },
-      {
-        id: 'ansem-z', name: 'Z', symbol: 'Z', chain: 'solana',
-        contract: '7MQSupJTpY31HGChEHUAsS1pQhLSrHS5CCsB9bnaN3eS',
-        source: 'https://ansem.io/launch/coin/7MQSupJTpY31HGChEHUAsS1pQhLSrHS5CCsB9bnaN3eS',
-      },
-    ],
-    provenanceMode: 'official-contract-page',
-    alwaysDisplay: true,
-    rankingStatus: 'unranked',
-    note: 'Ansem.io launches through Pump.fun and adds on-chain airdrop, burn, and attention mechanics. DeFiLlama does not currently index separate Ansem.io fees.',
-  },
 ];

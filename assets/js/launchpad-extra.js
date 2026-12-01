@@ -7,13 +7,12 @@
      from DeFiLlama's DEX overview (the launchpad's own DEX protocol —
      for Pump.fun that is the bonding-curve protocol "pump.fun", not
      the separate PumpSwap AMM). Launchpads with no launchpad-specific
-     DEX series on DeFiLlama (Bags, BONK.fun — its tokens trade inside
-     Raydium LaunchLab's aggregate — and Ansem.io, which launches
-     through Pump.fun) are absent here and render "—".
+     DEX series on DeFiLlama (Bags, and BONK.fun — its tokens trade
+     inside Raydium LaunchLab's aggregate) are absent here and
+     render "—".
    - TOKEN_CREATORS: the verified creator/deployer address of record
      per token contract. Basis per launchpad:
-       Pump.fun + Ansem.io — the coin record on pump.fun (creator
-         field; Ansem.io launches through Pump.fun infrastructure).
+       Pump.fun — the coin record on pump.fun (creator field).
        Virtuals (Base) + Pons (Robinhood Chain) — the chain
          explorer's contract-creator record (Blockscout
          creator_address_hash; for several tokens this is the
@@ -50,9 +49,6 @@ export const TOKEN_CREATORS = {
   '9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump': 'yHCxHBEaJW5tbndqC8JciSThr7U1cqLpdcsvHcx6PRe',
   'J1Wpmugrooj1yMyQKrdZ2vwRXG5rhfx3vTnYE39gpump': 'D6UYStkCPETm5uAyF7sBbt5yKgvuC5P6PmmYRaNTE3pW',
   '9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump': '5W7UZNQk6oCFbNdPowRJZpByErqzifQFVNVtN4uKb3cV',
-  /* Ansem.io — pump.fun coin records (launches run on Pump.fun) */
-  'RmtMAYVTTFv2iK9muMrXEoAnSSsZPPgRPbqZCKwNDYk': 'HztgKwxJGh3UiL8fzMa5UJQZFbi2rMMYpUQxetdoAsNT',
-  '7MQSupJTpY31HGChEHUAsS1pQhLSrHS5CCsB9bnaN3eS': '3Eyhmimbx7siKXqqGs4vY2TtXuzi2wUUS9nVypTP72nW',
   /* Virtuals Protocol (Base) — Blockscout contract-creator records */
   '0xa4a2e2ca3fbfe21aed83471d28b6f65a233c6e00': '0x71B8EFC8BCaD65a5D9386D07f2Dff57ab4EAf533',
   '0x407a5fb66cb1b3d50004f7091c08a27b42ba6d6f': '0x29ED8D74877F5a4aBC7D324aD83ed9BA750Dbcb2',
@@ -85,7 +81,7 @@ export function tokenCreator(contract) {
 }
 
 /* The detail-endpoint slug for a launchpad, derived from its display
-   name (Pump.fun → pump-fun, Ansem.io → ansem-io). The generator
+   name (Pump.fun → pump-fun, BONK.fun → bonk-fun). The generator
    (scripts/generate-launchpad-pages.cjs) carries the same rule, so
    the index links and the generated paths cannot drift apart. */
 export function launchpadSlug(name) {
@@ -101,9 +97,6 @@ export function launchpadSlug(name) {
    totalDataChart) — the same source and method as the Projects
    cumulative totals. Pons sums its two protocol slugs (pons-v1 +
    pons-v2); firstDate is the first recorded day across them.
-   Ansem.io has no DeFiLlama fee protocol at all (it launches
-   through Pump.fun), so it is absent here and renders "—".
-
    TOKEN_MARKET_CAPS: current market cap per verified launch
    token, from the DEX Screener API
    (api.dexscreener.com/latest/dex/tokens/<contract>) — the
@@ -161,8 +154,6 @@ export const TOKEN_MARKET_CAPS = {
   'Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk': { marketCapUsd: 91997762, basis: 'marketCap', chainId: 'solana' },
   '8SkfuQkYNTskoQUbbjr2JbZQeqQV9egnJXgfMXf5bonk': { marketCapUsd: 50451, basis: 'marketCap', chainId: 'solana' },
   'HtTYHz1Kf3rrQo6AqDLmss7gq5WrkWAaXn3tupUZbonk': { marketCapUsd: 1773588, basis: 'marketCap', chainId: 'solana' },
-  'RmtMAYVTTFv2iK9muMrXEoAnSSsZPPgRPbqZCKwNDYk': { marketCapUsd: 18738, basis: 'marketCap', chainId: 'solana' },
-  '7MQSupJTpY31HGChEHUAsS1pQhLSrHS5CCsB9bnaN3eS': { marketCapUsd: 14241, basis: 'marketCap', chainId: 'solana' },
 };
 
 export function tokenMarketCap(contract) {

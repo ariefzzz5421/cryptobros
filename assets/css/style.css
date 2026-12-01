@@ -5663,6 +5663,38 @@ a.rank-card-title::after {
   .platforms-table th, .platforms-table td { padding-inline: 8px; }
 }
 
+/* Round #29: launchpad cumulative-revenue bar chart + ranking table.
+   The chart is Pattern A mechanics on baked data — one column per
+   launchpad, bar heights scaled against max x 1.2 (>=18% headroom),
+   the active column pinned in the readout above. The ranking below
+   it is one table at every width; provenance notes ride as sub-lines
+   under their values, the warning sub-line in the warning colour. */
+.lp-readout { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 0 4px; }
+.lp-readout-stat small { display: block; color: var(--muted); font-size: 11px; }
+.lp-readout-stat strong { display: block; font-size: 15px; margin-top: 2px; }
+.lp-chart { display: flex; align-items: flex-end; gap: 10px; padding-top: 10px; }
+.lp-bar-col {
+  appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
+  font: inherit; color: inherit; flex: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.lp-bar-col:focus-visible { outline: 2px solid var(--chart-1); outline-offset: 2px; }
+.lp-bar-value { font-size: 12px; white-space: nowrap; }
+.lp-bar { width: 100%; max-width: 64px; height: 190px; display: flex; align-items: flex-end; }
+.lp-bar i { display: block; width: 100%; border-radius: 6px 6px 0 0; background: var(--chart-2); transition: height .3s ease; }
+.lp-bar-col.is-active .lp-bar i { background: var(--chart-1); }
+.lp-bar-name { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.25; min-height: 2.5em; }
+@media (max-width: 520px) {
+  .lp-bar { height: 150px; }
+  .lp-bar-value { font-size: 11px; }
+}
+.launchpad-table { min-width: 1060px; }
+.launchpad-table td:nth-child(2) { white-space: normal; }
+.lp-name-cell { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.lp-name-cell .lp-chain-ico { margin-left: 2px; flex: none; }
+.launchpad-table .cell-sub { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.launchpad-table .cell-sub.warn { color: var(--warn); }
+
 /* Detail dashboard masthead: the project's own mark beside its name. */
 .project-masthead { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
 .project-masthead-copy { min-width: 0; }
@@ -5858,7 +5890,7 @@ a.rank-card-title::after {
 .launchpad-card-title h2 .chain-ico-fallback { width: 22px; height: 22px; font-size: 10px; }
 
 .launchpad-volume-table { min-width: 680px; }
-.chain-cell { display: inline-flex; align-items: center; gap: 7px; }
+.chain-cell { display: inline-flex; align-items: center; gap: 10px; }
 
 .detail-ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; color: var(--muted); }
 .detail-ico .chain-ico { width: 16px; height: 16px; border-radius: 4px; }

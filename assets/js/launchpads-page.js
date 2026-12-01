@@ -1,6 +1,6 @@
 import { fmtClock, fmtUsd, el } from './utils.js';
 import { t, localeTag } from './i18n.js';
-import { rankBoard, rankCard } from './ranking-board.js';
+import { rankBoard, rankCard, tableScroll } from './ranking-board.js';
 import { chainLabel } from './chain-brands.js';
 import { chainIcon } from './chain-icons.js';
 import { launchpadSlug, launchpadVolume, launchpadCumulative } from './launchpad-extra.js';
@@ -15,14 +15,6 @@ function setStatus(text, kind = 'busy') {
   if (!textEl || !dotEl) return;
   textEl.textContent = text;
   dotEl.className = `dot ${kind}`;
-}
-
-function metric(label, value, note = '') {
-  return el('div', { class: 'launchpad-metric' },
-    el('span', {}, label),
-    el('strong', { class: 'num' }, value),
-    note ? el('small', {}, note) : null,
-  );
 }
 
 function fmtDate(iso) {
@@ -40,60 +32,135 @@ function launchpadIconChain(launchpad) {
   return launchpad.nativeToken?.chain || launchpad.chain;
 }
 
-function launchpadCard(launchpad, fetchedAt) {
+/* Round #29: combined bar chart of cumulative (all-time) revenue per
+   launchpad, from the baked DeFiLlama series sums in
+   launchpad-extra.js. Pattern A mechanics: one column per launchpad,
+   the tallest bar scaled against max x 1.2 so the plot keeps >=18%
+   headroom, and tapping a column pins its figures into the readout
+   above the chart (click-to-inspect). Platforms without a DeFiLlama
+   fee protocol have no cumulative figure and no column. */
+function readoutStat(label, value, sub = '') {
+  return el('div', { class: 'lp-readout-stat' },
+    el('small', {}, label),
+    el('strong', { class: 'num' }, value),
+    sub ? el('small', {}, sub) : null,
+  );
+}
+
+function launchpadChart(data) {
+  const rows = data.launchpads
+    .map((launchpad) => ({ launchpad, cumulative: launchpadCumulative(launchpad.id) }))
+    .filter((row) => row.cumulative)
+    .sort((a, b) => b.cumulative.revenueAllTime - a.cumulative.revenueAllTime);
+  if (!rows.length) return el('p', { class: 'empty-state' }, t('common.unavailable'));
+  const max = Math.max(...rows.map((row) => row.cumulative.revenueAllTime));
+
+  const readout = el('div', { class: 'lp-readout' });
+  const columns = [];
+  const select = (index) => {
+    columns.forEach((column, i) => column.classList.toggle('is-active', i === index));
+    const { launchpad, cumulative } = rows[index];
+    const volume = launchpadVolume(launchpad.id);
+    readout.replaceChildren(
+      el('img', {
+        class: 'row-logo', src: launchpad.logo, alt: '',
+        width: '30', height: '30', loading: 'lazy', decoding: 'async',
+        onerror: (event) => { event.currentTarget.src = '/assets/img/brand/crypto-bros-hex.svg'; },
+      }),
+      el('strong', {}, launchpad.name),
+      chainIcon(launchpadIconChain(launchpad), { size: 18 }),
+      readoutStat(t('projects.cumulativeRevenue'), fmtUsd(cumulative.revenueAllTime),
+        t('projects.sinceDate').replace('{date}', fmtDate(cumulative.firstDate))),
+      readoutStat(t('lp.volume30d'), volume ? fmtUsd(volume.volume30dUsd) : '—'),
+      readoutStat(t('projects.revenue30d'), fmtUsd(launchpad.metrics.revenue30d)),
+    );
+  };
+  const chart = el('div', { class: 'lp-chart' }, ...rows.map((row, index) => {
+    const column = el('button', {
+      type: 'button', class: 'lp-bar-col',
+      onclick: () => select(index),
+    },
+      el('span', { class: 'lp-bar-value num' }, fmtUsd(row.cumulative.revenueAllTime)),
+      el('span', { class: 'lp-bar' },
+        el('i', { style: { height: `${(row.cumulative.revenueAllTime / (max * 1.2)) * 100}%` } })),
+      el('span', { class: 'lp-bar-name' }, row.launchpad.name),
+    );
+    columns.push(column);
+    return column;
+  }));
+  select(0);
+  return el('div', {}, readout, chart);
+}
+
+function cellSub(text, warn = false) {
+  return text ? el('small', { class: `cell-sub${warn ? ' warn' : ''}` }, text) : null;
+}
+
+/* Round #29: the launchpad ranking is one table at every width (the
+   card grid is gone). Every figure the cards carried rides here; the
+   per-metric provenance notes become sub-lines under their values,
+   and a launchpad's warning/note becomes a sub-line under its name. */
+function launchpadRow(launchpad) {
   const native = launchpad.nativeToken;
   const cumulative = launchpadCumulative(launchpad.id);
   const isRanked = Number.isFinite(launchpad.rank);
   const metricNote = launchpad.metricsStale
     ? t('lp.fallbackSnapshot').replace('{time}', fmtClock(launchpad.metricsAsOf))
     : isRanked ? t('lp.rankingMetric') : t('lp.notIndexed');
-  return el('article', { class: 'panel launchpad-analytics-card', id: `launchpad-${launchpad.id}` },
-    el('header', { class: 'launchpad-card-header' },
-      el('span', { class: `launchpad-rank num${isRanked ? '' : ' is-unranked'}` },
-        isRanked ? String(launchpad.rank).padStart(2, '0') : t('lp.tracked')),
+  const revenueNote = launchpad.metricsStale
+    ? t('lp.defillamaFallback')
+    : Number.isFinite(launchpad.metrics.revenue30d) ? '' : t('lp.notIndexed');
+  const chainIco = chainIcon(launchpadIconChain(launchpad), { size: 18 });
+  chainIco.classList.add('lp-chain-ico');
+  return el('tr', {},
+    el('td', { class: 'muted num' }, isRanked ? String(launchpad.rank).padStart(2, '0') : t('lp.tracked')),
+    el('td', {}, el('span', { class: 'lp-name-cell' },
       el('img', {
-        class: 'platform-logo', src: launchpad.logo, alt: t('lp.logoAlt').replace('{name}', launchpad.name),
-        width: '54', height: '54', loading: 'lazy', decoding: 'async',
+        class: 'row-logo', src: launchpad.logo, alt: t('lp.logoAlt').replace('{name}', launchpad.name),
+        width: '30', height: '30', loading: 'lazy', decoding: 'async',
         onerror: (event) => { event.currentTarget.src = '/assets/img/brand/crypto-bros-hex.svg'; },
       }),
-      el('div', { class: 'launchpad-card-title' },
-        el('h2', {}, el('a', { class: 'launchpad-card-link', href: `/launchpads/${launchpadSlug(launchpad.name)}/` },
-          el('span', {}, launchpad.name), chainIcon(launchpadIconChain(launchpad), { size: 22 }))),
+      el('span', {},
+        el('a', { class: 'launchpad-token-link', href: `/launchpads/${launchpadSlug(launchpad.name)}/` }, launchpad.name),
+        cellSub(launchpad.warning, true),
+        cellSub(launchpad.note),
       ),
-      el('time', { class: 'launchpad-asof', datetime: new Date(fetchedAt).toISOString() },
-        t('lp.asOf').replace('{time}', fmtClock(fetchedAt))),
-    ),
-    el('div', { class: 'launchpad-metric-grid' },
-      metric(t('lp.fees30dShort'), fmtUsd(launchpad.metrics.fees30d), metricNote),
-      metric(t('lp.revenue30dShort'), fmtUsd(launchpad.metrics.revenue30d), launchpad.metricsStale
-        ? t('lp.defillamaFallback') : Number.isFinite(launchpad.metrics.revenue30d) ? '' : t('lp.notIndexed')),
-      /* Round #28: cumulative-revenue preview from the baked DeFiLlama
-         all-time series sum (launchpad-extra.js); a platform with no
-         DeFiLlama fee protocol shows —, never an estimate. */
-      metric(t('projects.cumulativeRevenue'),
-        cumulative ? fmtUsd(cumulative.revenueAllTime) : '—',
-        cumulative
-          ? t('projects.sinceDate').replace('{date}', fmtDate(cumulative.firstDate))
-          : t('projects.earningsNotReported')),
-      metric(t('lp.platformToken'), native ? native.symbol : t('lp.noneVerified'), native
-        ? `${native.relationship} · ${fmtUsd(native.marketCap)}` : t('lp.ratioDisabled')),
-      metric(t('lp.verifiedLaunches'), String(launchpad.verifiedLaunchedTokens), t('lp.categoryCoverage')),
-      metric(t('lp.topLaunchedToken'), launchpad.topLaunchedToken?.sym || t('common.unavailable'),
-        Number.isFinite(launchpad.topLaunchedToken?.mcap)
-          ? fmtUsd(launchpad.topLaunchedToken.mcap) : launchpad.topLaunchedToken ? t('lp.mcapUnavailable') : ''),
-    ),
-    /* Round #24: the token evidence block moved to the launchpad's
-       detail endpoint (/launchpads/<slug>/); the card links there
-       from its title and this footer link instead. Round #28: the
-       footer's source-chips row is gone — source URLs stay in the
-       payload/backend data, not the UI. */
-    el('footer', { class: 'launchpad-card-footer' },
-      el('a', { class: 'text-link', href: `/launchpads/${launchpadSlug(launchpad.name)}/` },
-        t('lp.tokensLaunchedOn').replace('{name}', launchpad.name)),
-      launchpad.warning ? el('p', { class: 'note warn' }, launchpad.warning) : null,
-      launchpad.note ? el('p', { class: 'note' }, launchpad.note) : null,
-    ),
+      chainIco,
+    )),
+    el('td', { class: 'r num' }, fmtUsd(launchpad.metrics.fees30d), cellSub(metricNote)),
+    el('td', { class: 'r num' }, fmtUsd(launchpad.metrics.revenue30d), cellSub(revenueNote)),
+    el('td', { class: 'r num' },
+      cumulative ? fmtUsd(cumulative.revenueAllTime) : '—',
+      cellSub(cumulative
+        ? t('projects.sinceDate').replace('{date}', fmtDate(cumulative.firstDate))
+        : t('projects.earningsNotReported'))),
+    el('td', {},
+      native ? native.symbol : t('lp.noneVerified'),
+      cellSub(native ? `${native.relationship} · ${fmtUsd(native.marketCap)}` : t('lp.ratioDisabled'))),
+    el('td', { class: 'r num' }, String(launchpad.verifiedLaunchedTokens), cellSub(t('lp.categoryCoverage'))),
+    el('td', {},
+      launchpad.topLaunchedToken?.sym || t('common.unavailable'),
+      cellSub(Number.isFinite(launchpad.topLaunchedToken?.mcap)
+        ? fmtUsd(launchpad.topLaunchedToken.mcap)
+        : launchpad.topLaunchedToken ? t('lp.mcapUnavailable') : '')),
   );
+}
+
+function launchpadTable(data) {
+  const table = el('table', { class: 'data-table launchpad-table' });
+  table.append(el('thead', {}, el('tr', {},
+    el('th', { scope: 'col' }, '#'),
+    el('th', { scope: 'col' }, t('lp.launchpad')),
+    el('th', { class: 'r', scope: 'col' }, t('lp.fees30dShort')),
+    el('th', { class: 'r', scope: 'col' }, t('lp.revenue30dShort')),
+    el('th', { class: 'r', scope: 'col' }, t('projects.cumulativeRevenue')),
+    el('th', { scope: 'col' }, t('lp.platformToken')),
+    el('th', { class: 'r', scope: 'col' }, t('lp.verifiedLaunches')),
+    el('th', { scope: 'col' }, t('lp.topLaunchedToken')),
+  )));
+  table.append(el('tbody', {}, ...data.launchpads.map((launchpad) => launchpadRow(launchpad))));
+  return el('div', { class: 'panel launchpad-table-panel' },
+    tableScroll(table, t('lp.launchpad')));
 }
 
 /* Ranking by trailing-30d DEX volume from the captured DeFiLlama snapshot
@@ -165,6 +232,7 @@ let lastData = null;
 function render(data) {
   lastData = data;
   $('launchpadVolumeTable').replaceChildren(volumeBoard(data));
+  $('launchpadChart').replaceChildren(launchpadChart(data));
   const verifiedCount = data.launchpads.reduce((sum, launchpad) => sum + launchpad.projects.length, 0);
   const leader = data.launchpads[0];
   $('launchpadLeader').textContent = leader?.name || t('common.unavailable');
@@ -174,7 +242,7 @@ function render(data) {
   $('verifiedProjectCount').textContent = String(verifiedCount);
   $('launchpadMethod').textContent = data.methodology;
   $('updatedAt').textContent = fmtClock(data.fetchedAt);
-  $('launchpadRanking').replaceChildren(...data.launchpads.map((launchpad) => launchpadCard(launchpad, data.fetchedAt)));
+  $('launchpadRanking').replaceChildren(launchpadTable(data));
   setStatus(data.partial ? t('lp.statusReadyPartial') : t('lp.statusReady'), data.partial ? 'busy' : 'ok');
 }
 

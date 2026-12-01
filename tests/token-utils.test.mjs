@@ -110,10 +110,6 @@ test('launchpad definitions exclude their own platform token and carry explicit 
       assert.ok(definition.nativeToken.contract);
     }
   }
-  const ansem = LAUNCHPAD_DEFINITIONS.find((row) => row.id === 'ansemio');
-  assert.equal(ansem?.rankingStatus, 'unranked');
-  assert.equal(ansem?.category, 'Pump.fun launch layer');
-  assert.ok(ansem?.verifiedLaunches.every((row) => row.source?.startsWith('https://ansem.io/launch/coin/')));
 });
 
 test('launchpad fee snapshots prevent a blank ranking when DeFiLlama is unavailable', () => {
