@@ -1,5 +1,5 @@
 {
-  "$comment": "Top 10 crypto projects by revenue, snapshotted from DeFiLlama's public fees API (api.llama.fi/overview/fees) on 2026-11-30. revenue30d = dataType dailyRevenue, total30d; fees30d = dataType dailyFees, total30d. revenueAllTime / feesAllTime = sums of each protocol's FULL daily series as baked in projects-history.json (per-protocol summary/fees payloads, captured 2026-12-01; the series sums were cross-checked against the live API series and the payloads' totalAllTime fields and agree). Earnings: DeFiLlama's public API reports no earnings series for these protocols (dataType=dailyEarnings returns HTTP 500 on both summary and overview; no dailyEarnings/totalEarnings fields exist in the payloads), so no earnings figures are baked and the detail pages show — for earnings. Refresh = re-capture this file.",
+  "$comment": "Top 10 crypto projects by revenue, snapshotted from DeFiLlama's public fees API (api.llama.fi/overview/fees) on 2026-11-30. revenue30d = dataType dailyRevenue, total30d; fees30d = dataType dailyFees, total30d. revenueAllTime / feesAllTime = sums of each protocol's FULL daily series as baked in projects-history.json (per-protocol summary/fees payloads, captured 2026-12-01; the series sums were cross-checked against the live API series and the payloads' totalAllTime fields and agree). Earnings: DeFiLlama's public API reports no earnings series for these protocols (dataType=dailyEarnings returns HTTP 500 on both summary and overview; no dailyEarnings/totalEarnings fields exist in the payloads), so no earnings figures are baked and the detail pages show — for earnings. Refresh = re-capture this file. firstDate per project is copied from the same bake in projects-history.json (series[slug].firstDate) — the start date the detail pages show as the cumulative window.",
   "asOf": "2026-11-30",
   "source": {
     "name": "DeFiLlama",
@@ -20,6 +20,7 @@
       "fees30d": 490057268,
       "revenueAllTime": 20857659142,
       "feesAllTime": 20857659142,
+      "firstDate": "2021-05-01",
       "icon": "https://icons.llamao.fi/icons/protocols/tether",
       "defillamaUrl": "https://defillama.com/protocol/tether"
     },
@@ -36,6 +37,7 @@
       "fees30d": 202471241,
       "revenueAllTime": 7922100740,
       "feesAllTime": 7922100740,
+      "firstDate": "2022-05-28",
       "icon": "https://icons.llamao.fi/icons/protocols/circle-usdc",
       "defillamaUrl": "https://defillama.com/protocol/circle-usdc"
     },
@@ -51,6 +53,7 @@
       "fees30d": 93149345,
       "revenueAllTime": 1409733153,
       "feesAllTime": 1722259771,
+      "firstDate": "2024-12-23",
       "icon": "https://icons.llamao.fi/icons/protocols/hyperliquid",
       "defillamaUrl": "https://defillama.com/protocol/hyperliquid-perps"
     },
@@ -66,6 +69,7 @@
       "fees30d": 37484084,
       "revenueAllTime": 1213586862,
       "feesAllTime": 1350133052,
+      "firstDate": "2024-03-01",
       "icon": "https://icons.llamao.fi/icons/protocols/pump.fun",
       "defillamaUrl": "https://defillama.com/protocol/pump.fun"
     },
@@ -81,6 +85,7 @@
       "fees30d": 22087453,
       "revenueAllTime": 2187733513,
       "feesAllTime": 2187733513,
+      "firstDate": "2020-02-15",
       "icon": "https://icons.llamao.fi/icons/chains/rsz_tron.jpg",
       "defillamaUrl": "https://defillama.com/chain/Tron"
     },
@@ -96,6 +101,7 @@
       "fees30d": 36032465,
       "revenueAllTime": 160191799,
       "feesAllTime": 303762393,
+      "firstDate": "2023-05-04",
       "icon": "https://icons.llamao.fi/icons/protocols/polymarket-international",
       "defillamaUrl": "https://defillama.com/protocol/polymarket-international"
     },
@@ -111,6 +117,7 @@
       "fees30d": 26901566,
       "revenueAllTime": 791828500,
       "feesAllTime": 1313547623,
+      "firstDate": "2019-11-18",
       "icon": "https://icons.llamao.fi/icons/protocols/sky-lending",
       "defillamaUrl": "https://defillama.com/protocol/sky-lending"
     },
@@ -126,6 +133,7 @@
       "fees30d": 14150944,
       "revenueAllTime": 211463603,
       "feesAllTime": 211463603,
+      "firstDate": "2025-12-13",
       "icon": "https://icons.llamao.fi/icons/protocols/grayscale",
       "defillamaUrl": "https://defillama.com/protocol/grayscale"
     },
@@ -141,6 +149,7 @@
       "fees30d": 10091564,
       "revenueAllTime": 79313033,
       "feesAllTime": 79313033,
+      "firstDate": "2026-10-10",
       "icon": null,
       "defillamaUrl": "https://defillama.com/protocol/papertrade"
     },
@@ -157,6 +166,7 @@
       "fees30d": 8920198,
       "revenueAllTime": 172134949,
       "feesAllTime": 172134949,
+      "firstDate": "2025-06-07",
       "icon": "https://icons.llamao.fi/icons/protocols/world-liberty-financial",
       "defillamaUrl": "https://defillama.com/protocol/world-liberty-financial"
     }

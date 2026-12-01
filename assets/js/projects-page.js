@@ -3,6 +3,10 @@
    Revenue (dataType dailyRevenue) is what a protocol kept; fees
    (dataType dailyFees) are the gross that produced it. Every row and
    card links to the project's own dashboard at /projects/<slug>/.
+   Below the board sits the round-#44 cumulative panel: a bar chart
+   of each project's all-time revenue and a donut of its share of
+   the combined total, both from this same snapshot (revenueAllTime
+   with firstDate, the history series' first day).
 
    The board carries a timeframe dropdown: 30 days (the snapshot's
    revenue30d / fees30d) or All time (the baked revenueAllTime /
@@ -11,7 +15,8 @@
    30D and never re-based. (The Platforms · 24h panel that sat below
    the board moved to /launchpads/ in round #43.) */
 
-import { el } from './utils.js';
+import { el, fmtUsd } from './utils.js';
+import { setSpeedValue } from './speed-counter.js';
 import { t, localeTag } from './i18n.js';
 import { tableScroll } from './ranking-board.js';
 import { selectBox } from './select-box.js';
@@ -158,6 +163,263 @@ function renderBoard() {
     t(allTime ? 'projects.boardAriaAllTime' : 'projects.boardAria')));
 }
 
+/* --- Round #44: cumulative revenue panel --------------------------------
+   Short axis/centre names per project (the readouts always carry the
+   full name) and one stable donut colour per project — the chart
+   palette first, then segment tokens, the tokenomics approach. */
+const SHORT_NAMES = {
+  tether: 'Tether',
+  'circle-usdc': 'Circle',
+  tron: 'Tron',
+  'hyperliquid-perps': 'Hyperliquid',
+  'pump.fun': 'pump.fun',
+  'sky-lending': 'Sky',
+  grayscale: 'Grayscale',
+  'world-liberty-financial': 'World Liberty',
+  'polymarket-international': 'Polymarket',
+  papertrade: 'Papertrade',
+};
+
+const DONUT_COLORS = {
+  tether: 'var(--chart-1)',
+  'circle-usdc': 'var(--seg-moonpay)',
+  tron: 'var(--seg-redotpay)',
+  'hyperliquid-perps': 'var(--seg-plasma)',
+  'pump.fun': 'var(--seg-karta)',
+  'sky-lending': 'var(--chart-2)',
+  grayscale: 'var(--seg-p2p)',
+  'world-liberty-financial': 'var(--seg-tazapay)',
+  'polymarket-international': 'var(--seg-kolo)',
+  papertrade: 'var(--seg-other)',
+};
+
+const cumulativeState = { bar: 0, donut: -1 };
+let cumulativeWidth = 0;
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function svgEl(tag, attrs = {}, ...kids) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value == null || value === false) continue;
+    if (key.startsWith('on') && typeof value === 'function') node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value === true ? '' : value);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return node;
+}
+
+/* Same readout-stat shape as the launchpad chart: a pre-built element
+   (the cumulative speed counter) is used as-is; plain strings get a
+   fresh strong. */
+function readoutStat(label, value, sub = '') {
+  return el('div', { class: 'lp-readout-stat' },
+    el('small', {}, label),
+    value instanceof Node ? value : el('strong', { class: 'num' }, value),
+    sub ? el('small', {}, sub) : null,
+  );
+}
+
+let measureCtx = null;
+function labelWidth(text) {
+  if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+  measureCtx.font = '12px Inter, sans-serif';
+  return measureCtx.measureText(text).width + 2;
+}
+
+/* Bar x labels: every short name at desktop width, thinned greedily
+   at phone width — a label is kept only when its box clears the
+   previously kept label's box by 4px (the yearly chart's min-gap
+   discipline), so two painted labels can never touch. A thinned
+   label keeps its empty slot, so the columns stay one rhythm. */
+function visibleBarLabels(width, labels) {
+  const visible = new Set();
+  if (!(width > 0)) {
+    labels.forEach((_, index) => visible.add(index));
+    return visible;
+  }
+  const gap = 10;
+  const colW = (width - gap * (labels.length - 1)) / labels.length;
+  let lastRight = -Infinity;
+  labels.forEach((label, index) => {
+    const centre = colW / 2 + index * (colW + gap);
+    const w = labelWidth(label);
+    const left = Math.max(0, Math.min(centre - w / 2, width - w));
+    if (left >= lastRight + 4) {
+      visible.add(index);
+      lastRight = left + w;
+    }
+  });
+  return visible;
+}
+
+/* The launchpad cumulative chart's mechanics (Pattern A): one button
+   column per project, bar height against max x 1.2 for >=18%
+   headroom, tapping a column pins its figures into the readout. The
+   cumulative figure is a v12 speed counter whose element persists
+   across selections within one build. No per-bar value labels — the
+   readout carries the values. */
+function cumulativeBarChart(rows, total) {
+  const max = Math.max(...rows.map((project) => project.revenueAllTime));
+  const readout = el('div', { class: 'lp-readout' });
+  const cumulativeValueEl = el('strong', { class: 'num' });
+  const columns = [];
+  const select = (index) => {
+    cumulativeState.bar = index;
+    columns.forEach((column, i) => column.classList.toggle('is-active', i === index));
+    const project = rows[index];
+    setSpeedValue(cumulativeValueEl, fmtUsdExact(project.revenueAllTime));
+    readout.replaceChildren(
+      projectMark(project, 28),
+      el('strong', {}, project.name),
+      readoutStat(t('projects.cumulativeRevenue'), cumulativeValueEl,
+        project.firstDate
+          ? t('projects.sinceDate').replace('{date}', fmtAsOf(project.firstDate))
+          : ''),
+      readoutStat(t('table.share'), fmtPct((project.revenueAllTime / total) * 100)),
+    );
+  };
+  const labels = rows.map((project) => SHORT_NAMES[project.slug] || project.name.split(/\s+/)[0]);
+  const visible = visibleBarLabels($('projectCumulative')?.clientWidth || 0, labels);
+  const chart = el('div', { class: 'lp-chart' }, ...rows.map((project, index) => {
+    const column = el('button', {
+      type: 'button', class: 'lp-bar-col',
+      onclick: () => select(index),
+    },
+      el('span', { class: 'lp-bar' },
+        el('i', { style: { height: `${(project.revenueAllTime / (max * 1.2)) * 100}%` } })),
+      el('span', { class: 'lp-bar-name' }, visible.has(index) ? labels[index] : ''),
+    );
+    columns.push(column);
+    return column;
+  }));
+  select(Math.min(cumulativeState.bar, rows.length - 1));
+  return el('div', {}, readout, chart);
+}
+
+/* Share donut on the tokenomics model: SVG arcs at their true
+   angles (the smallest slice, ~0.2%, is drawn as-is, never grouped
+   into an "Other"), slice and legend row both pin the selection,
+   the centre swaps to the picked project. At rest the centre
+   carries the combined total. */
+function cumulativeDonut(rows, total) {
+  const RADIUS = 52;
+  const CIRC = 2 * Math.PI * RADIUS;
+  const slices = rows.map((project) => ({
+    project,
+    share: (project.revenueAllTime / total) * 100,
+    color: DONUT_COLORS[project.slug] || 'var(--seg-other)',
+  }));
+  const centerPct = svgEl('text', { class: 'alloc-center-pct num', x: 60, y: 58, 'text-anchor': 'middle' });
+  const centerLabel = svgEl('text', { class: 'alloc-center-label', x: 60, y: 74, 'text-anchor': 'middle' });
+  let cursor = 0;
+  const arcs = slices.map((slice, index) => {
+    const length = (slice.share / 100) * CIRC;
+    const gap = length > 4 ? 1.4 : 0;
+    const arc = svgEl('circle', {
+      class: 'alloc-slice',
+      cx: 60, cy: 60, r: RADIUS,
+      fill: 'none',
+      'stroke-width': 17,
+      'stroke-dasharray': `${Math.max(length - gap, 0.1)} ${CIRC - Math.max(length - gap, 0.1)}`,
+      'stroke-dashoffset': -cursor,
+      transform: 'rotate(-90 60 60)',
+      tabindex: 0,
+      role: 'button',
+      'aria-label': `${slice.project.name} · ${fmtPct(slice.share)}`,
+    });
+    arc.style.stroke = slice.color;
+    cursor += length;
+    arc.addEventListener('pointerenter', () => activate(index));
+    arc.addEventListener('click', () => activate(index));
+    arc.addEventListener('focus', () => activate(index));
+    return arc;
+  });
+  const svg = svgEl('svg', {
+    class: 'alloc-donut', viewBox: '0 0 120 120', role: 'img',
+    'aria-label': t('projects.cumulativeShare'),
+  }, ...arcs, centerPct, centerLabel);
+
+  const readoutLabel = el('p', { class: 'alloc-readout-label' });
+  const readoutValue = el('p', { class: 'alloc-readout-value num' });
+  const readoutAmount = el('p', { class: 'alloc-readout-amount num' });
+  const readout = el('div', { class: 'alloc-readout', 'aria-live': 'polite' },
+    readoutLabel, readoutValue, readoutAmount);
+
+  const legendRows = slices.map((slice, index) => {
+    const row = el('button', {
+      type: 'button', class: 'alloc-legend-row',
+      'aria-label': `${slice.project.name} · ${fmtPct(slice.share)}`,
+    },
+      el('span', { class: 'alloc-dot', 'aria-hidden': 'true' }),
+      el('span', { class: 'alloc-legend-label' }, slice.project.name),
+      el('span', { class: 'alloc-legend-pct num' }, fmtPct(slice.share)),
+    );
+    row.querySelector('.alloc-dot').style.background = slice.color;
+    row.addEventListener('pointerenter', () => activate(index));
+    row.addEventListener('click', () => activate(index));
+    row.addEventListener('focus', () => activate(index));
+    return row;
+  });
+
+  function activate(index) {
+    cumulativeState.donut = index;
+    const slice = slices[index];
+    arcs.forEach((arc, i) => {
+      arc.style.opacity = i === index ? '1' : '0.32';
+      arc.classList.toggle('is-active', i === index);
+    });
+    legendRows.forEach((row, i) => row.classList.toggle('is-active', i === index));
+    centerPct.textContent = fmtPct(slice.share);
+    centerLabel.textContent = SHORT_NAMES[slice.project.slug] || slice.project.name;
+    readoutLabel.textContent = slice.project.name;
+    readoutValue.textContent = fmtUsdExact(slice.project.revenueAllTime);
+    readoutAmount.textContent = slice.project.firstDate
+      ? `${fmtPct(slice.share)} · ${t('projects.sinceDate').replace('{date}', fmtAsOf(slice.project.firstDate))}`
+      : fmtPct(slice.share);
+  }
+
+  /* Resting state: the centre carries the combined all-time total
+     until a slice or legend row is picked. */
+  centerPct.textContent = fmtUsd(total);
+  centerLabel.textContent = t('projects.rangeAllTime');
+  readoutLabel.textContent = t('projects.combined');
+  readoutValue.textContent = fmtUsdExact(total);
+  readoutAmount.textContent = '';
+  if (cumulativeState.donut >= 0) {
+    activate(Math.min(cumulativeState.donut, slices.length - 1));
+  }
+
+  return el('div', { class: 'alloc-block' },
+    el('h3', { class: 'doc-subhead' }, t('projects.cumulativeShare')),
+    el('div', { class: 'alloc-layout' },
+      svg,
+      el('div', { class: 'alloc-side' }, readout, el('div', { class: 'alloc-legend' }, ...legendRows)),
+    ),
+  );
+}
+
+function renderCumulative() {
+  $('projectCumulativeTitle').textContent = t('projects.cumulativeRevenue');
+  const host = $('projectCumulative');
+  cumulativeWidth = host.clientWidth || 0;
+  const rows = [...state.data.projects]
+    .filter((project) => Number.isFinite(project.revenueAllTime))
+    .sort((a, b) => b.revenueAllTime - a.revenueAllTime);
+  if (!rows.length) {
+    host.replaceChildren(el('p', { class: 'empty-state' }, t('common.unavailable')));
+    return;
+  }
+  const total = rows.reduce((sum, project) => sum + project.revenueAllTime, 0);
+  host.replaceChildren(
+    cumulativeBarChart(rows, total),
+    cumulativeDonut(rows, total),
+  );
+}
+
 async function init() {
   try {
     const response = await fetch('/assets/data/projects-revenue.json', { headers: { accept: 'application/json' } });
@@ -168,11 +430,13 @@ async function init() {
     renderKpis();
     renderBoardControls();
     renderBoard();
+    renderCumulative();
     setStatus(t('projects.statusReady', 'Top 10 by revenue · 30 days'), 'ok');
   } catch (error) {
     console.error(error);
     setStatus(`${t('projects.revenueUnavailable')}: ${error.message}`, 'err');
     $('projectBoard').replaceChildren(el('p', { class: 'error' }, error.message));
+    $('projectCumulative').replaceChildren(el('p', { class: 'error' }, error.message));
   }
 }
 
@@ -184,5 +448,20 @@ window.addEventListener('localechange', () => {
   renderKpis();
   renderBoardControls();
   renderBoard();
+  renderCumulative();
   setStatus(t('projects.statusReady', 'Top 10 by revenue · 30 days'), 'ok');
+});
+
+/* The bar labels' thinning depends on the panel width; rebuild the
+   cumulative panel when that width actually changes (selections are
+   kept in cumulativeState and restored by the builders). */
+let resizeRaf = 0;
+window.addEventListener('resize', () => {
+  if (!state.data || resizeRaf) return;
+  resizeRaf = requestAnimationFrame(() => {
+    resizeRaf = 0;
+    if (Math.abs(($('projectCumulative')?.clientWidth || 0) - cumulativeWidth) > 1) {
+      renderCumulative();
+    }
+  });
 });
