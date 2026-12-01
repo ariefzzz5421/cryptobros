@@ -8,20 +8,16 @@
    revenue30d / fees30d) or All time (the baked revenueAllTime /
    feesAllTime — sums of each protocol's full daily series). The stat
    cards above the board stay 30-day in both modes; they are labelled
-   30D and never re-based.
+   30D and never re-based. (The Platforms · 24h panel that sat below
+   the board moved to /launchpads/ in round #43.) */
 
-   Below the board sits the Platforms · 24h panel, moved here from the
-   cases page in round #24: launchpads and trading tools ranked by 24h
-   revenue from the live sentiment payload (the same fetch the cases
-   page used), unavailable values shown as —, never estimated. */
-
-import { el, fmtUsd } from './utils.js';
+import { el } from './utils.js';
 import { t, localeTag } from './i18n.js';
 import { tableScroll } from './ranking-board.js';
 import { selectBox } from './select-box.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { data: null, range: '30d', platforms: null };
+const state = { data: null, range: '30d' };
 
 /* Pages no longer render a status bar (the readiness line lives in the
    backend now); the machinery stays, it just no-ops without one. */
@@ -162,78 +158,7 @@ function renderBoard() {
     t(allTime ? 'projects.boardAriaAllTime' : 'projects.boardAria')));
 }
 
-/* Platforms · 24h — the panel that lived on the cases page until round
-   #24. Same data flow as before the move: the sentiment resource of
-   the market API, rows sorted by 24h revenue, values that the payload
-   does not carry render as —, never estimated.
-
-   Round #27: one neat table at every width, modelled on the revenue
-   board above it — the stacked card rows are gone. Five columns do
-   not fit a phone cleanly (the three nowrap values — a +197.0%
-   momentum, an $81.28M volume, a $787.71K revenue — plus a
-   logo-and-name cell exceed the panel's ~304px at 360px), so Momentum
-   rides as a signed, coloured sub-line under the platform name and
-   the table runs four columns: Rank · Platform · Volume · Revenue.
-   An empty or failed payload renders one row spanning all four. */
-function platformsTable(rows) {
-  const table = el('table', { class: 'data-table platforms-table' });
-  table.append(el('thead', {}, el('tr', {},
-    el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, t('projects.platform')),
-    el('th', { class: 'r', scope: 'col' }, t('common.volume24h')),
-    el('th', { class: 'r', scope: 'col' }, t('projects.revenue24h')),
-  )));
-  const body = el('tbody');
-  if (!rows.length) {
-    body.append(el('tr', {},
-      el('td', { class: 'platforms-empty', colspan: '4' }, t('common.unavailable')),
-    ));
-  }
-  rows.forEach((row, index) => body.append(el('tr', {},
-    el('td', { class: 'muted num' }, String(index + 1)),
-    el('td', {},
-      el('span', { class: 'coin-cell' },
-        el('img', { class: 'row-logo', src: row.logo, alt: '', width: '24', height: '24', loading: 'lazy', decoding: 'async' }),
-        el('span', {},
-          el('strong', {}, row.name),
-          row.momentum?.label
-            ? el('small', {}, `${t('projects.momentum')} `,
-              el('span', { class: `num ${row.momentum.score >= 0 ? 'up' : 'down'}` }, row.momentum.label))
-            : null,
-        ),
-      ),
-    ),
-    el('td', { class: 'r num' }, Number.isFinite(row.volume?.total24h) ? fmtUsd(row.volume.total24h) : '—'),
-    el('td', { class: 'r num' }, Number.isFinite(row.revenue?.total24h) ? fmtUsd(row.revenue.total24h) : '—'),
-  )));
-  table.append(body);
-  return table;
-}
-
-function renderPlatforms() {
-  const rows = [...(state.platforms?.platforms || [])]
-    .sort((a, b) => (b.revenue?.total24h ?? -1) - (a.revenue?.total24h ?? -1));
-  $('platformBoard').replaceChildren(tableScroll(platformsTable(rows),
-    t('projects.platformsAria')));
-}
-
-async function loadPlatforms() {
-  try {
-    const response = await fetch(`/api/market/?resource=sentiment&t=${Math.floor(Date.now() / 10_000)}`);
-    if (!response.ok) throw new Error(`Backend HTTP ${response.status}`);
-    const payload = await response.json();
-    if (!payload?.ok) throw new Error(payload?.error || 'Data is unavailable');
-    state.platforms = payload;
-    renderPlatforms();
-  } catch (error) {
-    console.error(error);
-    $('platformBoard').replaceChildren(tableScroll(platformsTable([]),
-      t('projects.platformsAria')));
-  }
-}
-
 async function init() {
-  loadPlatforms();
   try {
     const response = await fetch('/assets/data/projects-revenue.json', { headers: { accept: 'application/json' } });
     if (!response.ok) throw new Error(`Projects data HTTP ${response.status}`);
@@ -255,8 +180,6 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 
 window.addEventListener('localechange', () => {
-  $('platformsTitle').textContent = t('projects.platformsTitle');
-  if (state.platforms) renderPlatforms();
   if (!state.data) return;
   renderKpis();
   renderBoardControls();

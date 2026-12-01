@@ -1,10 +1,9 @@
 import { fmtUsd, el } from './utils.js';
 import { setSpeedValue } from './speed-counter.js';
 import { t, localeTag } from './i18n.js';
-import { rankBoard, rankCard, tableScroll } from './ranking-board.js';
-import { chainLabel } from './chain-brands.js';
+import { tableScroll } from './ranking-board.js';
 import { chainIcon } from './chain-icons.js';
-import { launchpadSlug, launchpadVolume, launchpadCumulative } from './launchpad-extra.js';
+import { launchpadSlug, launchpadVolume, launchpadCumulative, launchpadCompany, LAUNCHPAD_CUMULATIVE } from './launchpad-extra.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -100,137 +99,120 @@ function launchpadChart(data) {
   return el('div', {}, readout, chart);
 }
 
-function cellSub(text, warn = false) {
-  return text ? el('small', { class: `cell-sub${warn ? ' warn' : ''}` }, text) : null;
-}
-
-/* Round #29: the launchpad ranking is one table at every width (the
-   card grid is gone). Every figure the cards carried rides here; the
-   per-metric provenance notes become sub-lines under their values,
-   and a launchpad's warning/note becomes a sub-line under its name. */
-function launchpadRow(launchpad) {
-  const native = launchpad.nativeToken;
-  const cumulative = launchpadCumulative(launchpad.id);
-  const isRanked = Number.isFinite(launchpad.rank);
-  const metricNote = launchpad.metricsStale
-    ? t('lp.fallbackSnapshot')
-    : isRanked ? t('lp.rankingMetric') : t('lp.notIndexed');
-  const revenueNote = launchpad.metricsStale
-    ? t('lp.defillamaFallback')
-    : Number.isFinite(launchpad.metrics.revenue30d) ? '' : t('lp.notIndexed');
-  const chainIco = chainIcon(launchpadIconChain(launchpad), { size: 18 });
-  chainIco.classList.add('lp-chain-ico');
-  return el('tr', {},
-    el('td', { class: 'muted num' }, isRanked ? String(launchpad.rank).padStart(2, '0') : t('lp.tracked')),
-    el('td', {}, el('span', { class: 'lp-name-cell' },
-      el('img', {
-        class: 'row-logo', src: launchpad.logo, alt: t('lp.logoAlt').replace('{name}', launchpad.name),
-        width: '30', height: '30', loading: 'lazy', decoding: 'async',
-        onerror: (event) => { event.currentTarget.src = '/assets/img/brand/crypto-bros-hex.svg'; },
-      }),
-      el('span', {},
-        el('a', { class: 'launchpad-token-link', href: `/launchpads/${launchpadSlug(launchpad.name)}/` }, launchpad.name),
-        cellSub(launchpad.warning, true),
-        cellSub(launchpad.note),
-      ),
-      chainIco,
-    )),
-    el('td', { class: 'r num' }, fmtUsd(launchpad.metrics.fees30d), cellSub(metricNote)),
-    el('td', { class: 'r num' }, fmtUsd(launchpad.metrics.revenue30d), cellSub(revenueNote)),
-    el('td', { class: 'r num' },
-      cumulative ? fmtUsd(cumulative.revenueAllTime) : '—',
-      cellSub(cumulative
-        ? t('projects.sinceDate').replace('{date}', fmtDate(cumulative.firstDate))
-        : t('projects.earningsNotReported'))),
-    el('td', {},
-      native ? native.symbol : t('lp.noneVerified'),
-      cellSub(native ? `${native.relationship} · ${fmtUsd(native.marketCap)}` : t('lp.ratioDisabled'))),
-    el('td', { class: 'r num' }, String(launchpad.verifiedLaunchedTokens), cellSub(t('lp.categoryCoverage'))),
-    el('td', {},
-      launchpad.topLaunchedToken?.sym || t('common.unavailable'),
-      cellSub(Number.isFinite(launchpad.topLaunchedToken?.mcap)
-        ? fmtUsd(launchpad.topLaunchedToken.mcap)
-        : launchpad.topLaunchedToken ? t('lp.mcapUnavailable') : '')),
-  );
-}
-
-function launchpadTable(data) {
+/* Round #43: the ranking is a company board, rendered entirely from
+   the baked snapshots in launchpad-extra.js — identity, founding
+   year and runners from LAUNCHPAD_COMPANY, the money column from
+   LAUNCHPAD_CUMULATIVE — so all six launchpads with a cumulative
+   figure appear (Virtuals included) whether or not the live payload
+   carries them, and no warning/note prose rides in the name cell.
+   One table at every width inside the shared scroll region. */
+function companyBoard() {
+  const rows = Object.keys(LAUNCHPAD_CUMULATIVE)
+    .map((id) => ({ id, company: launchpadCompany(id), cumulative: launchpadCumulative(id) }))
+    .filter((row) => row.company && row.cumulative)
+    .sort((a, b) => b.cumulative.revenueAllTime - a.cumulative.revenueAllTime);
   const table = el('table', { class: 'data-table launchpad-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
     el('th', { scope: 'col' }, t('lp.launchpad')),
-    el('th', { class: 'r', scope: 'col' }, t('lp.fees30dShort')),
-    el('th', { class: 'r', scope: 'col' }, t('lp.revenue30dShort')),
+    el('th', { scope: 'col' }, t('pay.founded')),
+    el('th', { scope: 'col' }, t('lp.founder')),
     el('th', { class: 'r', scope: 'col' }, t('projects.cumulativeRevenue')),
-    el('th', { scope: 'col' }, t('lp.platformToken')),
-    el('th', { class: 'r', scope: 'col' }, t('lp.verifiedLaunches')),
-    el('th', { scope: 'col' }, t('lp.topLaunchedToken')),
   )));
-  table.append(el('tbody', {}, ...data.launchpads.map((launchpad) => launchpadRow(launchpad))));
+  const body = el('tbody');
+  rows.forEach((row, index) => {
+    const chainIco = chainIcon(row.company.iconChain, { size: 18 });
+    chainIco.classList.add('lp-chain-ico');
+    body.append(el('tr', {},
+      el('td', { class: 'muted num' }, String(index + 1).padStart(2, '0')),
+      el('td', {}, el('span', { class: 'lp-name-cell' },
+        el('img', {
+          class: 'row-logo', src: row.company.logo, alt: t('lp.logoAlt').replace('{name}', row.company.name),
+          width: '30', height: '30', loading: 'lazy', decoding: 'async',
+          onerror: (event) => { event.currentTarget.src = '/assets/img/brand/crypto-bros-hex.svg'; },
+        }),
+        el('a', { class: 'launchpad-token-link', href: `/launchpads/${launchpadSlug(row.company.name)}/` }, row.company.name),
+        chainIco,
+      )),
+      el('td', { class: 'num' }, row.company.founded),
+      el('td', { class: 'lp-founder' }, row.company.runners),
+      el('td', { class: 'r num' }, fmtUsd(row.cumulative.revenueAllTime)),
+    ));
+  });
+  table.append(body);
   return el('div', { class: 'panel launchpad-table-panel' },
     tableScroll(table, t('lp.launchpad')));
 }
 
-/* Ranking by trailing-30d DEX volume from the captured DeFiLlama snapshot
-   (launchpad-extra.js). Launchpads without a launchpad-specific volume
-   series keep "—" and sort below every verified figure — volume is never
-   inferred from fees. */
-function volumeBoard(data) {
-  const rows = data.launchpads
-    .map((launchpad) => ({ launchpad, volume: launchpadVolume(launchpad.id) }))
-    .sort((a, b) => (b.volume?.volume30dUsd ?? -1) - (a.volume?.volume30dUsd ?? -1));
-  let verifiedRank = 0;
-  const ranked = rows.map((row) => ({
-    ...row,
-    rank: row.volume ? String(++verifiedRank) : '—',
-  }));
+function renderCompanyBoard() {
+  $('launchpadRanking').replaceChildren(companyBoard());
+}
 
-  const table = el('table', { class: 'data-table launchpad-volume-table' });
+/* Platforms · 24h — moved here from /projects/ in round #43. Same
+   data flow as before the move: the sentiment resource of the market
+   API, rows sorted by 24h revenue, values the payload does not carry
+   render as —, never estimated. One table at every width (round #27
+   design): Momentum rides as a signed, coloured sub-line under the
+   platform name, so the table runs four columns — Rank · Platform ·
+   Volume · Revenue. An empty or failed payload renders one row
+   spanning all four. */
+let platformsData = null;
+
+function platformsTable(rows) {
+  const table = el('table', { class: 'data-table platforms-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
-    el('th', { scope: 'col' }, t('lp.launchpad')),
-    el('th', { scope: 'col' }, t('common.chain')),
-    el('th', { class: 'r', scope: 'col' }, t('lp.volume30d')),
-    el('th', { class: 'r', scope: 'col' }, t('projects.fees30d')),
-    el('th', { class: 'r', scope: 'col' }, t('projects.revenue30d')),
+    el('th', { scope: 'col' }, t('projects.platform')),
+    el('th', { class: 'r', scope: 'col' }, t('common.volume24h')),
+    el('th', { class: 'r', scope: 'col' }, t('projects.revenue24h')),
   )));
-  table.append(el('tbody', {}, ...ranked.map(({ launchpad, volume, rank }) => el('tr', {},
-    el('td', { class: 'muted num' }, rank),
-    el('td', {}, el('a', { class: 'coin-cell launchpad-token-link', href: `/launchpads/${launchpadSlug(launchpad.name)}/` },
-      el('img', {
-        class: 'row-logo', src: launchpad.logo, alt: '',
-        width: '30', height: '30', loading: 'lazy', decoding: 'async',
-        onerror: (event) => { event.currentTarget.src = '/assets/img/brand/crypto-bros-hex.svg'; },
-      }),
-      el('span', {}, el('strong', {}, launchpad.name)),
-    )),
-    el('td', {}, launchpad.chain === 'Multi-chain'
-      ? el('span', {}, t('lp.multiChain'))
-      : el('span', { class: 'chain-cell' },
-        chainIcon(launchpad.chain, { size: 18 }), el('span', {}, chainLabel(launchpad.chain)))),
-    el('td', { class: 'r num' }, volume ? fmtUsd(volume.volume30dUsd) : el('span', { class: 'muted' }, '—')),
-    el('td', { class: 'r num' }, fmtUsd(launchpad.metrics.fees30d)),
-    el('td', { class: 'r num' }, fmtUsd(launchpad.metrics.revenue30d)),
-  ))));
+  const body = el('tbody');
+  if (!rows.length) {
+    body.append(el('tr', {},
+      el('td', { class: 'platforms-empty', colspan: '4' }, t('common.unavailable')),
+    ));
+  }
+  rows.forEach((row, index) => body.append(el('tr', {},
+    el('td', { class: 'muted num' }, String(index + 1)),
+    el('td', {},
+      el('span', { class: 'coin-cell' },
+        el('img', { class: 'row-logo', src: row.logo, alt: '', width: '24', height: '24', loading: 'lazy', decoding: 'async' }),
+        el('span', {},
+          el('strong', {}, row.name),
+          row.momentum?.label
+            ? el('small', {}, `${t('projects.momentum')} `,
+              el('span', { class: `num ${row.momentum.score >= 0 ? 'up' : 'down'}` }, row.momentum.label))
+            : null,
+        ),
+      ),
+    ),
+    el('td', { class: 'r num' }, Number.isFinite(row.volume?.total24h) ? fmtUsd(row.volume.total24h) : '—'),
+    el('td', { class: 'r num' }, Number.isFinite(row.revenue?.total24h) ? fmtUsd(row.revenue.total24h) : '—'),
+  )));
+  table.append(body);
+  return table;
+}
 
-  const cards = ranked.map(({ launchpad, volume, rank }) => rankCard({
-    rank,
-    logo: el('img', {
-      class: 'row-logo', src: launchpad.logo, alt: '',
-      width: '30', height: '30', loading: 'lazy', decoding: 'async',
-      onerror: (event) => { event.currentTarget.src = '/assets/img/brand/crypto-bros-hex.svg'; },
-    }),
-    title: launchpad.name,
-    subtitle: launchpad.chain === 'Multi-chain' ? t('lp.multiChain') : chainLabel(launchpad.chain),
-    href: `/launchpads/${launchpadSlug(launchpad.name)}/`,
-    metrics: [
-      { label: t('lp.volume30d'), value: volume ? fmtUsd(volume.volume30dUsd) : '—' },
-      { label: t('projects.fees30d'), value: fmtUsd(launchpad.metrics.fees30d) },
-      { label: t('projects.revenue30d'), value: fmtUsd(launchpad.metrics.revenue30d) },
-    ],
-  }));
+function renderPlatforms() {
+  const rows = [...(platformsData?.platforms || [])]
+    .sort((a, b) => (b.revenue?.total24h ?? -1) - (a.revenue?.total24h ?? -1));
+  $('platformBoard').replaceChildren(tableScroll(platformsTable(rows),
+    t('projects.platformsAria')));
+}
 
-  return rankBoard({ table, cards, label: t('lp.boardVolumeAria') });
+async function loadPlatforms() {
+  try {
+    const response = await fetch(`/api/market/?resource=sentiment&t=${Math.floor(Date.now() / 10_000)}`);
+    if (!response.ok) throw new Error(`Backend HTTP ${response.status}`);
+    const payload = await response.json();
+    if (!payload?.ok) throw new Error(payload?.error || 'Data is unavailable');
+    platformsData = payload;
+    renderPlatforms();
+  } catch (error) {
+    console.error(error);
+    $('platformBoard').replaceChildren(tableScroll(platformsTable([]),
+      t('projects.platformsAria')));
+  }
 }
 
 /* The last payload is kept so a locale switch re-renders the whole
@@ -239,7 +221,6 @@ let lastData = null;
 
 function render(data) {
   lastData = data;
-  $('launchpadVolumeTable').replaceChildren(volumeBoard(data));
   $('launchpadChart').replaceChildren(launchpadChart(data));
   const verifiedCount = data.launchpads.reduce((sum, launchpad) => sum + launchpad.projects.length, 0);
   const leader = data.launchpads[0];
@@ -249,7 +230,6 @@ function render(data) {
   $('candidateCount').textContent = t('lp.candidatesMonitored').replace('{count}', String(data.candidateCount));
   $('verifiedProjectCount').textContent = String(verifiedCount);
   $('launchpadMethod').textContent = data.methodology;
-  $('launchpadRanking').replaceChildren(launchpadTable(data));
   setStatus(data.partial ? t('lp.statusReadyPartial') : t('lp.statusReady'), data.partial ? 'busy' : 'ok');
 }
 
@@ -263,14 +243,22 @@ async function load() {
 }
 
 function init() {
+  /* The company board and the platforms panel do not depend on the
+     launchpads payload: the board is baked data, the panel has its
+     own fetch. Both render even if the payload below fails. */
+  renderCompanyBoard();
+  loadPlatforms();
   load().catch((error) => {
     console.error(error);
     setStatus(t('lp.statusUnavailable'), 'err');
-    $('launchpadRanking').replaceChildren(el('p', { class: 'error' }, error.message));
+    $('launchpadChart').replaceChildren(el('p', { class: 'error' }, error.message));
   });
 }
 
 window.addEventListener('localechange', () => {
+  renderCompanyBoard();
+  $('platformsTitle').textContent = t('projects.platformsTitle');
+  if (platformsData) renderPlatforms();
   if (lastData) render(lastData);
 });
 

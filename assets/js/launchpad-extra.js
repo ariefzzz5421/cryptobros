@@ -125,6 +125,65 @@ export function launchpadCumulative(id) {
   return LAUNCHPAD_CUMULATIVE[id] || null;
 }
 
+/* Round #43: company facts per launchpad — founding year, the people
+   or team running it, and the source each fact was taken from.
+   Sources stay in the data (the owner's backend-only rule); the UI
+   renders only the year and the runners line. foundedNote carries
+   the fuller dated detail for the record and is not rendered.
+   name / logo / chain mirror server/launchpad-config.mjs verbatim so
+   the company board can render all six launchpads from baked data
+   alone — the live payload's own selection omits Virtuals, the board
+   must not. iconChain is the chain whose mark sits beside the name
+   (Virtuals is multi-chain; its native token lives on Base). */
+export const LAUNCHPAD_COMPANY = {
+  pumpfun: {
+    name: 'Pump.fun', logo: '/assets/img/platforms/pump.fun.webp', chain: 'Solana', iconChain: 'Solana',
+    founded: '2023',
+    foundedNote: 'Baton Corporation Ltd, incorporated Mar 2023; product launched 19 Jan 2024',
+    runners: 'Noah Tweedale, Alon Cohen, Dylan Kerler',
+    source: { label: 'CoinDesk — Pump.fun FAQ', url: 'https://www.coindesk.com/price/pump-fun/news' },
+  },
+  fourmeme: {
+    name: 'Four.meme', logo: '/assets/img/platforms/four.meme.webp', chain: 'BNB Chain', iconChain: 'BNB Chain',
+    founded: '2024',
+    foundedNote: 'Product launched 3 Jul 2024, incubated by the BinaryX team (now Four)',
+    runners: 'BinaryX (Four) team — founders undisclosed',
+    source: { label: 'Gate Learn — Four.meme explainer', url: 'https://www.gate.com/learn/articles/xploring-four-meme-the-bnb-chain-memecoin-launchpad/8692' },
+  },
+  bonkfun: {
+    name: 'BONK.fun', logo: '/assets/img/platforms/bonk.fun.webp', chain: 'Solana', iconChain: 'Solana',
+    founded: '2025',
+    foundedNote: 'Launched 25 Apr 2025 as LetsBonk.fun, built by BONK community members on Raydium LaunchLab',
+    runners: 'BONK community team · Tom (@SolportTom)',
+    source: { label: 'CoinDesk via Cointeeth', url: 'https://www.cointeeth.com/en/news-flash/792231' },
+  },
+  pons: {
+    name: 'Pons', logo: '/assets/img/platforms/pons.webp', chain: 'Robinhood Chain', iconChain: 'Robinhood Chain',
+    founded: '2026',
+    foundedNote: 'Launched 13 Jul 2026 on Robinhood Chain; operated by Pons Labs, LLC',
+    runners: 'Ozzy (@MEADGod) — team pseudonymous',
+    source: { label: 'DataWallet — Pons Explained', url: 'https://www.datawallet.com/crypto/pons-explained' },
+  },
+  bags: {
+    name: 'Bags', logo: 'https://bags.fm/icon.png?e952db43040dbe33', chain: 'Solana', iconChain: 'Solana',
+    founded: '2025',
+    foundedNote: 'Launched May 2025 (DL News); Bags Holdings, Inc.',
+    runners: 'Finn Bags (founder & CEO)',
+    source: { label: 'DL News', url: 'https://www.dlnews.com/articles/defi/pump-fun-rival-bags-secures-1bn-user-trading-volume/' },
+  },
+  virtuals: {
+    name: 'Virtuals Protocol', logo: '/assets/img/platforms/virtuals-protocol.webp', chain: 'Multi-chain', iconChain: 'Base',
+    founded: '2021',
+    foundedNote: 'Founded 2021 as PathDAO; relaunched as Virtuals Protocol Dec 2023–Jan 2024',
+    runners: 'Jansen Teng, Wee Kee Tiew',
+    source: { label: 'Blockworks Intel — Virtuals Protocol FAQ', url: 'https://app.blockworks.com/projects/virtuals-protocol/faq' },
+  },
+};
+
+export function launchpadCompany(id) {
+  return LAUNCHPAD_COMPANY[id] || null;
+}
+
 export const TOKEN_MARKET_CAPS = {
   'Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump': { marketCapUsd: 15096487, basis: 'marketCap', chainId: 'solana' },
   '9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump': { marketCapUsd: 85218571, basis: 'marketCap', chainId: 'solana' },

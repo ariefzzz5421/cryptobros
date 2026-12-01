@@ -35,16 +35,21 @@
     <article class="kpi"><h2>Launchpads shown</h2><p class="kpi-val" id="launchpadCount">—</p><p class="kpi-sub" id="candidateCount">— candidates monitored</p></article>
     <article class="kpi"><h2>Verified rows shown</h2><p class="kpi-val" id="verifiedProjectCount">—</p><p class="kpi-sub">exact chain + contract</p></article>
   </section>
-  <section class="panel launchpad-volume-panel" aria-label="Launchpads ranked by 30-day trading volume">
-    <div class="panel-head"><div><h2>Top launchpads by volume · 30 days</h2></div></div>
-    <div id="launchpadVolumeTable"><p class="empty-state">Loading volume ranking…</p></div>
-  </section>
   <section class="panel launchpad-chart-panel" aria-label="Launchpads by cumulative revenue">
     <div class="panel-head"><div><h2>Cumulative revenue by launchpad</h2></div></div>
     <div id="launchpadChart"><p class="empty-state">Loading chart…</p></div>
   </section>
   <section id="launchpadRanking" class="launchpad-ranking" aria-live="polite">
     <p class="empty-state">Loading launchpads…</p>
+  </section>
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2 id="platformsTitle">Platforms · 24h</h2>
+      </div>
+    </div>
+    <div class="rank-board-host" id="platformBoard"><div class="panel-loading"><span class="spinner"></span> Loading metrics…</div></div>
+    <p class="source-line"><span class="source-label">Source</span><span class="source-chips"><a class="source-chip" href="https://defillama.com/revenue" target="_blank" rel="noopener noreferrer"><img class="source-ico" src="/assets/img/sources/defillama.ico" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="this.remove()">DeFiLlama</a></span></p>
   </section>
   <section class="panel methodology-compact">
     <div class="panel-head"><div><h2>What qualifies</h2></div></div>

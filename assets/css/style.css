@@ -5687,17 +5687,20 @@ a.rank-card-title::after {
   .projects-table th:nth-child(5) { width: 19%; }
 }
 
-/* Platforms · 24h (round #27): one table at every width, the same
-   fixed-layout discipline as the revenue board above it — column
-   widths come from the header row, so no cell can push the table
-   wider than its panel, and the platform name wraps rather than
-   truncating. Momentum rides as a sub-line under the name (see
-   projects-page.js for the fit math), so the coin cell drops its
-   desktop min-width and stacks name over momentum. */
-.platforms-table { table-layout: fixed; }
+/* Platforms · 24h (round #27, moved to /launchpads/ in round #43):
+   one table at every width. Momentum rides as a sub-line under the
+   name, so the table runs four columns and the coin cell drops its
+   desktop min-width and stacks name over momentum.
+   Round #43 fix: the round-#27 fixed layout squeezed the table into
+   its panel, and the nowrap Volume/Revenue headers (longest in
+   Indonesian: "PENDAPATAN 24 JAM") overflowed their ~26% columns and
+   painted over each other at 360px. The table now carries a
+   min-width sized from the header text itself and scrolls inside
+   .table-scroll like the site's other wide tables, so no column is
+   ever crushed below its header. */
+.platforms-table { min-width: 560px; }
 .platforms-table th:nth-child(1) { width: 2.5rem; }
-.platforms-table th:nth-child(3) { width: 25%; }
-.platforms-table th:nth-child(4) { width: 26%; }
+.platforms-table th { white-space: nowrap; }
 .platforms-table td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; }
 .platforms-table .coin-cell { display: flex; min-width: 0; }
 .platforms-table .platforms-empty { color: var(--muted); white-space: normal; }
@@ -5712,16 +5715,14 @@ a.rank-card-title::after {
    vertical padding — the row rhythm — stays the board's 7px. */
 @media (max-width: 40rem) {
   .platforms-table th:nth-child(1) { width: 2rem; }
-  .platforms-table th:nth-child(4) { width: 27%; }
   .platforms-table th, .platforms-table td { padding-inline: 8px; }
 }
 
-/* Round #29: launchpad cumulative-revenue bar chart + ranking table.
-   The chart is Pattern A mechanics on baked data — one column per
-   launchpad, bar heights scaled against max x 1.2 (>=18% headroom),
-   the active column pinned in the readout above. The ranking below
-   it is one table at every width; provenance notes ride as sub-lines
-   under their values, the warning sub-line in the warning colour. */
+/* Round #29: launchpad cumulative-revenue bar chart. Pattern A
+   mechanics on baked data — one column per launchpad, bar heights
+   scaled against max x 1.2 (>=18% headroom), the active column
+   pinned in the readout above. (The ranking table that sat below it
+   became the round-#43 company board — see .launchpad-table.) */
 .lp-readout { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 0 4px; }
 .lp-readout-stat small { display: block; color: var(--muted); font-size: 11px; }
 .lp-readout-stat strong { display: block; font-size: 15px; margin-top: 2px; }
@@ -5741,12 +5742,14 @@ a.rank-card-title::after {
   .lp-bar { height: 150px; }
   .lp-bar-value { font-size: 11px; }
 }
-.launchpad-table { min-width: 1060px; }
+/* Round #43: the launchpad table is the five-column company board
+   (# · Launchpad · Founded · Founder · Cumulative revenue); the
+   founder line wraps, everything else stays on one line. */
+.launchpad-table { min-width: 780px; }
 .launchpad-table td:nth-child(2) { white-space: normal; }
+.launchpad-table td.lp-founder { white-space: normal; min-width: 11rem; }
 .lp-name-cell { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
 .lp-name-cell .lp-chain-ico { margin-left: 2px; flex: none; }
-.launchpad-table .cell-sub { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
-.launchpad-table .cell-sub.warn { color: var(--warn); }
 
 /* Detail dashboard masthead: the project's own mark beside its name. */
 .project-masthead { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
@@ -5945,7 +5948,6 @@ a.rank-card-title::after {
 .launchpad-card-title h2 .chain-ico { width: 22px; height: 22px; border-radius: 6px; }
 .launchpad-card-title h2 .chain-ico-fallback { width: 22px; height: 22px; font-size: 10px; }
 
-.launchpad-volume-table { min-width: 680px; }
 .chain-cell { display: inline-flex; align-items: center; gap: 10px; }
 
 .detail-ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; color: var(--muted); }

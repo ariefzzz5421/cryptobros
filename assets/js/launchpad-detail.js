@@ -19,7 +19,7 @@ import { chainLabel } from './chain-brands.js';
 import { tableScroll } from './ranking-board.js';
 import {
   launchpadVolume, tokenCreator,
-  launchpadCumulative, tokenMarketCap, dexScreenerTokenUrl, creatorExplorer,
+  launchpadCumulative, launchpadCompany, tokenMarketCap, dexScreenerTokenUrl, creatorExplorer,
 } from './launchpad-extra.js';
 
 const $ = (id) => document.getElementById(id);
@@ -124,6 +124,12 @@ function renderKpis() {
       cumulative
         ? t('projects.sinceDate').replace('{date}', fmtDate(cumulative.firstDate))
         : t('projects.earningsNotReported')),
+    /* Round #43: company facts from the baked LAUNCHPAD_COMPANY map —
+       the founding year and who runs the launchpad, beside the
+       cumulative KPI. The fuller foundedNote and the source stay in
+       the data, unrendered. */
+    kpi(t('pay.founded'), launchpadCompany(config.id)?.founded ?? '—'),
+    kpi(t('lp.founder'), launchpadCompany(config.id)?.runners ?? '—'),
     kpi(t('lp.verifiedLaunches'), String(entry?.verifiedLaunchedTokens ?? config.verifiedLaunches.length)),
   );
   $('lpChainLine').textContent = config.chain === 'Multi-chain'
