@@ -749,15 +749,21 @@ function renderHero(item) {
   $('docTitle').textContent = item.project;
   $('docSym').textContent = item.tokenSymbol;
   $('docStandfirst').textContent = item.productBeforeToken;
+  const distributed = item.tokensActuallyDistributed ?? item.tokensAllocated;
+  const distValue = Number.isFinite(item.valueAtDistributionUsd)
+    ? fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier)
+    : Number.isFinite(distributed)
+      ? `${fmtTokens(distributed)} ${item.tokenSymbol}`
+      : fmtBigUsd(null);
   $('docMeta').replaceChildren(
     el('span', {}, `${t('airdrop.date')} `, el('strong', {}, fmtAirdropDate(item.airdropDate))),
-    el('span', {}, `${t('case.distributionValueLabel')} `, el('strong', {}, fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier))),
-    el('span', {}, `${t('airdrop.tokensDistributed')} `, el('strong', {}, fmtTokens(item.tokensActuallyDistributed ?? item.tokensAllocated))),
+    el('span', {}, `${t('case.distributionValueLabel')} `, el('strong', {}, distValue)),
+    el('span', {}, `${t('airdrop.tokensDistributed')} `, el('strong', {}, fmtTokens(distributed))),
     el('span', {}, `${t('common.chain')} `, chainChip(item.chain)),
   );
   if (!item.rankingComparable && item.rankingExclusionReason) {
     $('rankingFlag').replaceChildren(el('p', { class: 'note warn' },
-      `${t('case.excludedPrefix')} ${item.rankingExclusionReason}`));
+      item.rankingExclusionReason));
   }
 }
 

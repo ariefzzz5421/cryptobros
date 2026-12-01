@@ -3770,6 +3770,8 @@ body[data-nav-open] { overflow: hidden; }
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-2);
+  row-gap: 10px;
+  margin-bottom: var(--space-2);
 }
 .doc-meta div {
   display: grid;
@@ -5076,6 +5078,18 @@ a.rank-card-title::after {
 /* Airdrop case masthead: the project's own mark and its official page, so a
    case identifies its subject before it starts quoting numbers about it. */
 .airdrop-doc-logo { margin-bottom: var(--space-3); }
+/* The ticker sits on its own line under the logo, centred — it no longer
+   rides inline beside the (often two-line) project title. */
+.airdrop-masthead .doc-sym {
+  display: block;
+  margin: 10px 0 0;
+  text-align: center;
+  font-family: var(--font-outlier);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--muted);
+}
 .airdrop-logo.is-doc {
   display: inline-grid;
   place-items: center;
@@ -5187,7 +5201,7 @@ a.rank-card-title::after {
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-.chain-chip { display: inline-flex; align-items: center; gap: 6px; min-width: 0; vertical-align: middle; }
+.chain-chip { display: inline-flex; align-items: center; gap: 8px; min-width: 0; vertical-align: middle; }
 .chain-chip-name { min-width: 0; overflow-wrap: anywhere; }
 .chain-chip-set { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
 
