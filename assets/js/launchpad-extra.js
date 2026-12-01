@@ -35,6 +35,7 @@ export const LAUNCHPAD_VOLUME = {
   pons: { volume30dUsd: 76444475, dexSlug: 'pons-v2', sourceUrl: 'https://api.llama.fi/summary/dexs/pons-v2' },
   fourmeme: { volume30dUsd: 19723165, dexSlug: 'four.meme', sourceUrl: 'https://api.llama.fi/summary/dexs/four.meme' },
   virtuals: { volume30dUsd: 335105, dexSlug: 'virtuals-protocol', sourceUrl: 'https://api.llama.fi/summary/dexs/virtuals-protocol' },
+  montra: { volume30dUsd: 219718049, dexSlug: 'montra', sourceUrl: 'https://api.llama.fi/summary/dexs/montra' },
 };
 
 export function launchpadVolume(id) {
@@ -119,6 +120,7 @@ export const LAUNCHPAD_CUMULATIVE = {
   fourmeme: { revenueAllTime: 98161858, firstDate: '2024-09-24', feeSlugs: ['four.meme'], sourceUrl: 'https://api.llama.fi/summary/fees/four.meme?dataType=dailyRevenue' },
   bags: { revenueAllTime: 32437297, firstDate: '2025-05-11', feeSlugs: ['bags'], sourceUrl: 'https://api.llama.fi/summary/fees/bags?dataType=dailyRevenue' },
   bonkfun: { revenueAllTime: 46853800, firstDate: '2025-05-04', feeSlugs: ['bonk.fun-launchpad'], sourceUrl: 'https://api.llama.fi/summary/fees/bonk.fun-launchpad?dataType=dailyRevenue' },
+  montra: { revenueAllTime: 901934, firstDate: '2026-11-05', feeSlugs: ['montra'], sourceUrl: 'https://api.llama.fi/summary/fees/montra?dataType=dailyRevenue' },
 };
 
 export function launchpadCumulative(id) {
@@ -131,7 +133,7 @@ export function launchpadCumulative(id) {
    renders only the year and the runners line. foundedNote carries
    the fuller dated detail for the record and is not rendered.
    name / logo / chain mirror server/launchpad-config.mjs verbatim so
-   the company board can render all six launchpads from baked data
+   the company board can render all seven launchpads from baked data
    alone — the live payload's own selection omits Virtuals, the board
    must not. iconChain is the chain whose mark sits beside the name
    (Virtuals is multi-chain; its native token lives on Base). */
@@ -177,6 +179,13 @@ export const LAUNCHPAD_COMPANY = {
     foundedNote: 'Founded 2021 as PathDAO; relaunched as Virtuals Protocol Dec 2023–Jan 2024',
     runners: 'Jansen Teng, Wee Kee Tiew',
     source: { label: 'Blockworks Intel — Virtuals Protocol FAQ', url: 'https://app.blockworks.com/projects/virtuals-protocol/faq' },
+  },
+  montra: {
+    name: 'Montra', logo: 'https://icons.llamao.fi/icons/protocols/montra?w=48&h=48', chain: 'Elysium', iconChain: 'Elysium',
+    founded: '2026',
+    foundedNote: 'Launched 9 Nov 2026 alongside Elysium mainnet (Kinetiq L2); MONTRA token launched 10 Nov 2026; team previously ran the LetsCash launchpad for Cash Cat',
+    runners: 'Spinor (@spinor_) — team pseudonymous, founders undisclosed',
+    source: { label: 'Outposts (Kinetiq)', url: 'https://outposts.io/project/kinetiq/article/montra-celebrates-a-week-of-launches-on-elysium-cmwmej0k6000408lcy1xmku28' },
   },
 };
 

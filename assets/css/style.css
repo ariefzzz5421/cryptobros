@@ -5722,30 +5722,70 @@ a.rank-card-title::after {
   .platforms-table th, .platforms-table td { padding-inline: 8px; }
 }
 
-/* Round #29: launchpad cumulative-revenue bar chart. Pattern A
-   mechanics on baked data — one column per launchpad, bar heights
-   scaled against max x 1.2 (>=18% headroom), the active column
-   pinned in the readout above. (The ranking table that sat below it
-   became the round-#43 company board — see .launchpad-table.) */
-.lp-readout { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 0 4px; }
+/* Launchpad cumulative-revenue bar chart (round #29 origin;
+   round #51 rework below). The .lp-bar-col / .lp-bar / .lp-bar-name
+   / .lp-readout-stat base rules are shared with the /projects/
+   cumulative chart and stay untouched; everything round-#51 is
+   scoped to the launchpads panel. (The ranking table that sat
+   below the chart became the round-#43 company board — see
+   .launchpad-table.) */
 .lp-readout-stat small { display: block; color: var(--muted); font-size: 11px; }
 .lp-readout-stat strong { display: block; font-size: 15px; margin-top: 2px; }
-.lp-chart { display: flex; align-items: flex-end; gap: 10px; padding-top: 10px; }
 .lp-bar-col {
   appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
   font: inherit; color: inherit; flex: 1; min-width: 0;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
 .lp-bar-col:focus-visible { outline: 2px solid var(--chart-1); outline-offset: 2px; }
-.lp-bar-value { font-size: 12px; white-space: nowrap; }
 .lp-bar { width: 100%; max-width: 64px; height: 190px; display: flex; align-items: flex-end; }
 .lp-bar i { display: block; width: 100%; border-radius: 6px 6px 0 0; background: var(--chart-2); transition: height .3s ease; }
 .lp-bar-col.is-active .lp-bar i { background: var(--chart-1); }
 .lp-bar-name { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.25; min-height: 2.5em; }
 @media (max-width: 520px) {
   .lp-bar { height: 150px; }
-  .lp-bar-value { font-size: 11px; }
 }
+
+/* Round #51, launchpad cumulative chart (the /projects/ chart keeps
+   its #projectCumulative-scoped .cum-* rules untouched):
+   - the readout is a stacked header in the round-#46 shape:
+     identity row, the cumulative value as the headline stat, a
+     sub-row with the chain mark beside the since line, then the
+     payload's 30d stats as their own row when present.
+   - the bars ride a translated track inside a clipping stage and
+     pan/zoom in band coordinates; horizontal gestures pan,
+     vertical ones keep scrolling the page (touch-action: pan-y).
+   - each column's meta under the bar reserves the launchpad mark
+     plus two staggered label rows, so a zoomed window can show
+     every in-window name without two labels ever touching. */
+.launchpad-chart-panel .lp-head { padding: 12px 0 4px; }
+.launchpad-chart-panel .lp-head-id { display: flex; align-items: center; gap: 10px; }
+.launchpad-chart-panel .lp-head-mark {
+  width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
+  background: var(--surface-image); flex: none;
+}
+.launchpad-chart-panel .lp-head-name { font-size: 17px; }
+.launchpad-chart-panel .lp-head-value {
+  margin-top: 8px; font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em;
+}
+.launchpad-chart-panel .lp-head-sub { display: flex; align-items: center; gap: 7px; margin-top: 8px; }
+.launchpad-chart-panel .lp-since { color: var(--muted); font-size: 12px; }
+.launchpad-chart-panel .lp-head-stats { display: flex; gap: 20px; margin-top: 10px; }
+.launchpad-chart-panel .lp-stage {
+  position: relative; overflow: hidden; padding-top: 10px;
+  touch-action: pan-y; cursor: grab;
+}
+.launchpad-chart-panel .lp-stage.is-dragging { cursor: grabbing; }
+.launchpad-chart-panel .lp-track { display: flex; align-items: flex-end; will-change: transform; }
+.launchpad-chart-panel .lp-col { flex: 1 1 0; padding-inline: 5px; }
+.launchpad-chart-panel .lp-bar-meta {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; height: 54px;
+}
+.launchpad-chart-panel .lp-bar-icon { display: inline-flex; }
+.launchpad-chart-panel .lp-bar-mark {
+  width: 20px; height: 20px; border-radius: 50%; object-fit: cover;
+  background: var(--surface-image); display: block;
+}
+.launchpad-chart-panel .lp-col-name { min-height: 0; white-space: nowrap; }
 /* Round #43: the launchpad table is the five-column company board
    (# · Launchpad · Founded · Founder · Cumulative revenue); the
    founder line wraps, everything else stays on one line. */

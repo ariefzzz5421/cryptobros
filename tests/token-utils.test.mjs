@@ -98,11 +98,13 @@ test('launchpad definitions exclude their own platform token and carry explicit 
       assert.ok(definition.metricsFallback?.asOf, `${definition.id} fallback needs an as-of timestamp`);
     }
     if (definition.provenanceMode === 'category') assert.ok(definition.categoryUrl);
-    assert.ok(definition.verifiedCoinIds?.length, `${definition.id} needs a sourced fallback set`);
-    assert.ok(definition.verifiedLaunches?.length, `${definition.id} needs exact-contract fallbacks`);
-    for (const launch of definition.verifiedLaunches) {
-      assert.ok(launch.chain, `${definition.id}/${launch.id} needs a chain`);
-      assert.ok(launch.contract, `${definition.id}/${launch.id} needs a contract`);
+    if (definition.rankingStatus !== 'unranked') {
+      assert.ok(definition.verifiedCoinIds?.length, `${definition.id} needs a sourced fallback set`);
+      assert.ok(definition.verifiedLaunches?.length, `${definition.id} needs exact-contract fallbacks`);
+      for (const launch of definition.verifiedLaunches) {
+        assert.ok(launch.chain, `${definition.id}/${launch.id} needs a chain`);
+        assert.ok(launch.contract, `${definition.id}/${launch.id} needs a contract`);
+      }
     }
     if (definition.nativeToken) {
       assert.ok(definition.excludeProjectIds.includes(definition.nativeToken.id));

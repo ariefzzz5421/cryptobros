@@ -24,21 +24,56 @@ function fmtDate(iso) {
   }).format(new Date(`${iso}T00:00:00Z`));
 }
 
-/* The chain mark that sits beside the launchpad name. A launchpad whose
-   category spans chains ("Multi-chain") takes the chain its native token
-   and verified launches actually live on. */
-function launchpadIconChain(launchpad) {
-  if (launchpad.chain && launchpad.chain.toLowerCase() !== 'multi-chain') return launchpad.chain;
-  return launchpad.nativeToken?.chain || launchpad.chain;
+/* Round #51: the cumulative chart renders entirely from the baked
+   snapshots in launchpad-extra.js — one bar per LAUNCHPAD_CUMULATIVE
+   entry (Virtuals included), so the chart is complete before the
+   live payload arrives and a payload failure can no longer empty
+   it. The payload only enriches the readout: the Volume 30d /
+   Revenue 30d stats ride along when the selected launchpad is
+   present in it; an absent platform shows cumulative + since only,
+   never an invented 30d figure. Identity (name, logo, icon chain)
+   comes from LAUNCHPAD_COMPANY, the same baked record the company
+   board renders from.
+
+   The readout is the /projects/ earnings-header shape (round #46):
+   identity row (mark + name), the cumulative revenue as the
+   headline stat directly below it (the persistent v12 speed
+   counter), then a sub-row carrying the chain mark beside the
+   since line, and the 30d stats as their own row under that.
+
+   The bars pan and zoom on the /projects/ cumulative chart's
+   band-coordinate model: the domain is [0, rows] in band
+   coordinates, lpChartState.zoom is null at the full domain or a
+   { z0, z1 } window clamped to [3 bands, full]; the track is sized
+   and translated so band i's centre lands at (i + 0.5 − z0)
+   pitches, and the stage clips it. Bar heights stay scaled
+   against the GLOBAL max x 1.2 (>=18% headroom) at any zoom, so
+   panning never rescales a bar. Each column's meta carries the
+   launchpad's own mark above its name; the label pass staggers
+   names over two rows and hides what cannot fit rather than
+   letting two labels touch. */
+const lpChartState = { selected: 0, zoom: null };
+/* The chart's current zoom applier, registered by its builder so
+   renderChart can re-run it once a rebuilt chart is attached (a
+   detached stage has no width to lay labels out against). */
+let lpApplyZoom = null;
+
+const LP_SHORT_LABELS = { virtuals: 'Virtuals' };
+
+let lpMeasureCtx = null;
+function lpLabelWidth(text) {
+  if (!lpMeasureCtx) lpMeasureCtx = document.createElement('canvas').getContext('2d');
+  lpMeasureCtx.font = '12px Inter, sans-serif';
+  return lpMeasureCtx.measureText(text).width + 2;
 }
 
-/* Round #29: combined bar chart of cumulative (all-time) revenue per
-   launchpad, from the baked DeFiLlama series sums in
-   launchpad-extra.js. Pattern A mechanics: one column per launchpad,
-   the tallest bar scaled against max x 1.2 so the plot keeps >=18%
-   headroom, and tapping a column pins its figures into the readout
-   above the chart (click-to-inspect). Platforms without a DeFiLlama
-   fee protocol have no cumulative figure and no column. */
+function launchpadMark(company, className) {
+  return el('img', {
+    class: className, src: company.logo, alt: '',
+    loading: 'lazy', decoding: 'async',
+    onerror: (event) => { event.currentTarget.src = '/assets/img/brand/crypto-bros-hex.svg'; },
+  });
+}
 function readoutStat(label, value, sub = '') {
   return el('div', { class: 'lp-readout-stat' },
     el('small', {}, label),
@@ -49,54 +84,234 @@ function readoutStat(label, value, sub = '') {
   );
 }
 
-function launchpadChart(data) {
-  const rows = data.launchpads
-    .map((launchpad) => ({ launchpad, cumulative: launchpadCumulative(launchpad.id) }))
-    .filter((row) => row.cumulative)
+function launchpadChart(payloadById) {
+  const rows = Object.keys(LAUNCHPAD_CUMULATIVE)
+    .map((id) => ({
+      id,
+      company: launchpadCompany(id),
+      cumulative: launchpadCumulative(id),
+      payload: payloadById.get(id) || null,
+    }))
+    .filter((row) => row.company && row.cumulative)
     .sort((a, b) => b.cumulative.revenueAllTime - a.cumulative.revenueAllTime);
   if (!rows.length) return el('p', { class: 'empty-state' }, t('common.unavailable'));
+  const count = rows.length;
   const max = Math.max(...rows.map((row) => row.cumulative.revenueAllTime));
 
-  const readout = el('div', { class: 'lp-readout' });
+  const header = el('div', { class: 'lp-head' });
   /* v12 §6.3: the cumulative revenue figure is a speed counter. Its
-     element persists across selections (re-inserted by every readout
-     rebuild), so the reels roll from the previous launchpad's total. */
+     element persists across selections within one build (re-inserted
+     by every readout rebuild), so the reels roll from the previous
+     launchpad's total. */
   const cumulativeValueEl = el('strong', { class: 'num' });
   const columns = [];
+  const nameEls = [];
+  const labels = rows.map((row) => LP_SHORT_LABELS[row.id] || row.company.name);
+
   const select = (index) => {
+    lpChartState.selected = index;
     columns.forEach((column, i) => column.classList.toggle('is-active', i === index));
-    const { launchpad, cumulative } = rows[index];
-    const volume = launchpadVolume(launchpad.id);
-    setSpeedValue(cumulativeValueEl, fmtUsd(cumulative.revenueAllTime));
-    readout.replaceChildren(
-      el('img', {
-        class: 'row-logo', src: launchpad.logo, alt: '',
-        width: '30', height: '30', loading: 'lazy', decoding: 'async',
-        onerror: (event) => { event.currentTarget.src = '/assets/img/brand/crypto-bros-hex.svg'; },
-      }),
-      el('strong', {}, launchpad.name),
-      chainIcon(launchpadIconChain(launchpad), { size: 18 }),
-      readoutStat(t('projects.cumulativeRevenue'), cumulativeValueEl,
-        t('projects.sinceDate').replace('{date}', fmtDate(cumulative.firstDate))),
-      readoutStat(t('lp.volume30d'), volume ? fmtUsd(volume.volume30dUsd) : '—'),
-      readoutStat(t('projects.revenue30d'), fmtUsd(launchpad.metrics.revenue30d)),
+    const row = rows[index];
+    const volume = launchpadVolume(row.id);
+    setSpeedValue(cumulativeValueEl, fmtUsd(row.cumulative.revenueAllTime));
+    header.replaceChildren(
+      el('div', { class: 'lp-head-id' },
+        launchpadMark(row.company, 'lp-head-mark'),
+        el('strong', { class: 'lp-head-name' }, row.company.name)),
+      el('div', { class: 'lp-head-value' }, cumulativeValueEl),
+      el('div', { class: 'lp-head-sub' },
+        chainIcon(row.company.iconChain, { size: 16 }),
+        el('span', { class: 'lp-since' },
+          t('projects.sinceDate').replace('{date}', fmtDate(row.cumulative.firstDate)))),
+      /* The 30d stats exist only when the live payload carries this
+         launchpad; the baked volume snapshot rides the same row.
+         Without the payload the readout is cumulative + since. */
+      row.payload
+        ? el('div', { class: 'lp-head-stats' },
+          readoutStat(t('lp.volume30d'), volume ? fmtUsd(volume.volume30dUsd) : '—'),
+          readoutStat(t('projects.revenue30d'), fmtUsd(row.payload.metrics.revenue30d)))
+        : null,
     );
   };
-  const chart = el('div', { class: 'lp-chart' }, ...rows.map((row, index) => {
+
+  /* --- Pan + zoom state, the /projects/ chart's band model. The
+     gesture state lives in this closure, and the window itself in
+     lpChartState, so a rebuild (payload arrival, locale) keeps it. */
+  const MIN_ZOOM_BANDS = 3;
+  const pointers = new Map();
+  let gesture = null;
+  let suppressClick = false;
+  let applyQueued = false;
+  const zoomSpan = () => (lpChartState.zoom
+    ? lpChartState.zoom.z1 - lpChartState.zoom.z0 : count);
+  const zoomZ0 = () => (lpChartState.zoom ? lpChartState.zoom.z0 : 0);
+  const setZoom = (start, span) => {
+    const clampedSpan = Math.min(Math.max(span, Math.min(MIN_ZOOM_BANDS, count)), count);
+    const clampedStart = Math.min(Math.max(start, 0), count - clampedSpan);
+    lpChartState.zoom = clampedSpan >= count
+      ? null
+      : { z0: clampedStart, z1: clampedStart + clampedSpan };
+  };
+
+  const stage = el('div', { class: 'lp-stage pz-stage' });
+  const track = el('div', { class: 'lp-track' });
+  rows.forEach((row, index) => {
+    const nameEl = el('span', { class: 'lp-bar-name lp-col-name' }, labels[index]);
+    nameEls.push(nameEl);
     const column = el('button', {
-      type: 'button', class: 'lp-bar-col',
-      onclick: () => select(index),
+      type: 'button', class: 'lp-bar-col lp-col',
+      onclick: () => { if (!suppressClick) select(index); },
     },
-      el('span', { class: 'lp-bar-value num' }, fmtUsd(row.cumulative.revenueAllTime)),
       el('span', { class: 'lp-bar' },
         el('i', { style: { height: `${(row.cumulative.revenueAllTime / (max * 1.2)) * 100}%` } })),
-      el('span', { class: 'lp-bar-name' }, row.launchpad.name),
+      el('span', { class: 'lp-bar-meta' },
+        el('span', { class: 'lp-bar-icon' }, launchpadMark(row.company, 'lp-bar-mark')),
+        nameEl),
     );
     columns.push(column);
-    return column;
-  }));
-  select(0);
-  return el('div', {}, readout, chart);
+    track.append(column);
+  });
+  stage.append(track);
+
+  /* Label placement for the current window, the /projects/ pass: a
+     label is placed only when its box — centred on its band,
+     clamped inside the stage — clears the previously placed box in
+     its row by 4px, dropping to a second staggered row before it is
+     ever dropped entirely, so two painted labels can never touch. */
+  const LABEL_STEP = 15;
+  const layoutLabels = (width, span, z0) => {
+    const pitch = width / span;
+    const rowsRight = [-Infinity, -Infinity];
+    nameEls.forEach((nameEl, index) => {
+      const cx = (index + 0.5 - z0) * pitch;
+      if (!(cx > -pitch / 2 && cx < width + pitch / 2)) {
+        nameEl.style.visibility = 'hidden';
+        return;
+      }
+      /* +6px over the canvas measure, so a slightly wider real
+         render still honours the 4px clearance the pass promises. */
+      const w = lpLabelWidth(labels[index]) + 6;
+      const left = Math.min(Math.max(cx - w / 2, 0), Math.max(width - w, 0));
+      let placedRow = -1;
+      for (let r = 0; r < 2; r += 1) {
+        if (left >= rowsRight[r] + 4) { placedRow = r; break; }
+      }
+      if (placedRow < 0) {
+        nameEl.style.visibility = 'hidden';
+        return;
+      }
+      rowsRight[placedRow] = left + w;
+      nameEl.style.visibility = '';
+      nameEl.style.transform = `translate(${(left + w / 2 - cx).toFixed(1)}px, ${placedRow * LABEL_STEP}px)`;
+    });
+  };
+
+  const applyZoom = () => {
+    const span = zoomSpan();
+    const z0 = zoomZ0();
+    track.style.width = `${(count / span) * 100}%`;
+    track.style.transform = `translateX(${-(z0 / count) * 100}%)`;
+    const width = stage.clientWidth || 0;
+    if (width > 0) layoutLabels(width, span, z0);
+  };
+  const scheduleApply = () => {
+    if (applyQueued) return;
+    applyQueued = true;
+    requestAnimationFrame(() => { applyQueued = false; applyZoom(); });
+  };
+  lpApplyZoom = applyZoom;
+
+  /* Gestures, mirroring the /projects/ chart: pointer capture rides
+     on the pressed element itself, so a tap still delivers its click
+     to the column button; a drag past the 4px threshold pans
+     instead, and the click it ends with is suppressed. The stage
+     carries touch-action: pan-y (see .lp-stage), so vertical
+     gestures keep scrolling the page while horizontal ones pan. */
+  const coordAtClientX = (clientX) => {
+    const box = stage.getBoundingClientRect();
+    return zoomZ0() + (((clientX - box.left) / box.width) * zoomSpan());
+  };
+  stage.addEventListener('pointerdown', (event) => {
+    try { event.target.setPointerCapture?.(event.pointerId); } catch { /* older engines */ }
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 1) {
+      gesture = { moved: false, winZ0: zoomZ0(), span: zoomSpan(), x0: event.clientX };
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      gesture = {
+        pinch: true,
+        moved: true,
+        dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+        span: zoomSpan(),
+        midCoord: coordAtClientX((a.x + b.x) / 2),
+      };
+      stage.classList.add('is-dragging');
+    }
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (pointers.has(event.pointerId)) {
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    }
+    if (gesture?.pinch && pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const newSpan = gesture.span * (gesture.dist / dist);
+      const box = stage.getBoundingClientRect();
+      const frac = Math.min(Math.max(((a.x + b.x) / 2 - box.left) / box.width, 0), 1);
+      setZoom(gesture.midCoord - frac * newSpan, newSpan);
+      scheduleApply();
+      return;
+    }
+    if (gesture && !gesture.pinch && pointers.size === 1) {
+      const dx = event.clientX - gesture.x0;
+      if (Math.abs(dx) > 4) gesture.moved = true;
+      if (gesture.moved) {
+        stage.classList.add('is-dragging');
+        const box = stage.getBoundingClientRect();
+        const dCoord = -((dx / box.width) * gesture.span);
+        setZoom(gesture.winZ0 + dCoord, gesture.span);
+        scheduleApply();
+      }
+    }
+  });
+  const endPointer = (event) => {
+    const finished = gesture;
+    pointers.delete(event.pointerId);
+    if (pointers.size === 1 && finished?.pinch) {
+      /* One finger lifted mid-pinch: the remaining finger keeps
+         panning, re-anchored on the current window. */
+      const [remaining] = [...pointers.values()];
+      gesture = { moved: true, winZ0: zoomZ0(), span: zoomSpan(), x0: remaining.x };
+      return;
+    }
+    if (pointers.size) return;
+    gesture = null;
+    stage.classList.remove('is-dragging');
+    if (finished?.moved) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+    }
+  };
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+  stage.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const box = stage.getBoundingClientRect();
+    const frac = Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1);
+    const centreCoord = zoomZ0() + frac * zoomSpan();
+    const newSpan = zoomSpan() * Math.exp(event.deltaY * 0.0015);
+    setZoom(centreCoord - frac * newSpan, newSpan);
+    scheduleApply();
+  }, { passive: false });
+  stage.addEventListener('dblclick', () => {
+    if (!lpChartState.zoom) return;
+    lpChartState.zoom = null;
+    applyZoom();
+  });
+
+  select(Math.min(lpChartState.selected, count - 1));
+  applyZoom();
+  return el('div', {}, header, stage);
 }
 
 /* Round #43: the ranking is a company board, rendered entirely from
@@ -216,12 +431,23 @@ async function loadPlatforms() {
 }
 
 /* The last payload is kept so a locale switch re-renders the whole
-   page from the same data — no refetch, no string left behind. */
+   page from the same data — no refetch, no string left behind. The
+   chart itself is baked (round #51): it renders at init with no
+   payload at all, and the payload only adds its 30d stats to the
+   readout when it lands. */
 let lastData = null;
+
+function renderChart() {
+  const payloadById = new Map((lastData?.launchpads || []).map((lp) => [lp.id, lp]));
+  $('launchpadChart').replaceChildren(launchpadChart(payloadById));
+  /* A detached stage has no width to lay labels out against; re-run
+     the zoom applier once the rebuilt chart is attached. */
+  requestAnimationFrame(() => lpApplyZoom?.());
+}
 
 function render(data) {
   lastData = data;
-  $('launchpadChart').replaceChildren(launchpadChart(data));
+  renderChart();
   $('launchpadMethod').textContent = data.methodology;
   setStatus(data.partial ? t('lp.statusReadyPartial') : t('lp.statusReady'), data.partial ? 'busy' : 'ok');
 }
@@ -236,15 +462,18 @@ async function load() {
 }
 
 function init() {
-  /* The company board and the platforms panel do not depend on the
-     launchpads payload: the board is baked data, the panel has its
-     own fetch. Both render even if the payload below fails. */
+  /* The company board, the platforms panel and (round #51) the
+     cumulative chart do not depend on the launchpads payload: all
+     three render from baked data or their own fetch. The payload
+     below only enriches the chart's readout when it lands. */
   renderCompanyBoard();
+  renderChart();
   loadPlatforms();
   load().catch((error) => {
     console.error(error);
     setStatus(t('lp.statusUnavailable'), 'err');
-    $('launchpadChart').replaceChildren(el('p', { class: 'error' }, error.message));
+    /* The chart stays: it is baked data, shown in full — its
+       readout simply carries no 30d stats. */
   });
 }
 
@@ -252,7 +481,7 @@ window.addEventListener('localechange', () => {
   renderCompanyBoard();
   $('platformsTitle').textContent = t('projects.platformsTitle');
   if (platformsData) renderPlatforms();
-  if (lastData) render(lastData);
+  renderChart();
 });
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
