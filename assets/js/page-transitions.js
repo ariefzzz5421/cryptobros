@@ -5,10 +5,12 @@
  * and this module deliberately stays out of their way: intercepting the
  * click and fading by hand would fight the browser's own snapshots.
  *
- * Everywhere else, eligible same-origin link clicks get a short fade-out
- * (<=160ms) before the navigation, and the stylesheet's CSS-only enter
- * animation (page-enter, gated to the same non-VT browsers) fades the new
- * page in. The enter side is a plain CSS keyframe animation, so it always
+ * Everywhere else, eligible same-origin link clicks get a fade-out
+ * before the navigation, and the stylesheet's CSS-only enter animation
+ * (page-enter, gated to the same non-VT browsers) fades the new page
+ * in. Both halves run the Fullstack UI Architect v12 §4 timing —
+ * 0.35s, cubic-bezier(0.22, 1, 0.36, 1) — matching the View Transition
+ * path. The enter side is a plain CSS keyframe animation, so it always
  * runs to completion on its own — no class removal is ever required to
  * make a page visible, and a script error can never leave a blank page.
  *
@@ -17,8 +19,8 @@
  * once, fade or no fade. */
 
 const root = document.documentElement;
-const FADE_MS = 150;
-const HARD_GUARD_MS = 400;
+const FADE_MS = 350;
+const HARD_GUARD_MS = 800;
 
 const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;

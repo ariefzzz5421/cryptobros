@@ -1,4 +1,5 @@
 import { fmtUsd, el } from './utils.js';
+import { setSpeedValue } from './speed-counter.js';
 import { t, localeTag } from './i18n.js';
 import { rankBoard, rankCard, tableScroll } from './ranking-board.js';
 import { chainLabel } from './chain-brands.js';
@@ -42,7 +43,9 @@ function launchpadIconChain(launchpad) {
 function readoutStat(label, value, sub = '') {
   return el('div', { class: 'lp-readout-stat' },
     el('small', {}, label),
-    el('strong', { class: 'num' }, value),
+    /* A pre-built element (the cumulative speed counter) is used
+       as-is; plain strings get a fresh strong. */
+    value instanceof Node ? value : el('strong', { class: 'num' }, value),
     sub ? el('small', {}, sub) : null,
   );
 }
@@ -56,11 +59,16 @@ function launchpadChart(data) {
   const max = Math.max(...rows.map((row) => row.cumulative.revenueAllTime));
 
   const readout = el('div', { class: 'lp-readout' });
+  /* v12 §6.3: the cumulative revenue figure is a speed counter. Its
+     element persists across selections (re-inserted by every readout
+     rebuild), so the reels roll from the previous launchpad's total. */
+  const cumulativeValueEl = el('strong', { class: 'num' });
   const columns = [];
   const select = (index) => {
     columns.forEach((column, i) => column.classList.toggle('is-active', i === index));
     const { launchpad, cumulative } = rows[index];
     const volume = launchpadVolume(launchpad.id);
+    setSpeedValue(cumulativeValueEl, fmtUsd(cumulative.revenueAllTime));
     readout.replaceChildren(
       el('img', {
         class: 'row-logo', src: launchpad.logo, alt: '',
@@ -69,7 +77,7 @@ function launchpadChart(data) {
       }),
       el('strong', {}, launchpad.name),
       chainIcon(launchpadIconChain(launchpad), { size: 18 }),
-      readoutStat(t('projects.cumulativeRevenue'), fmtUsd(cumulative.revenueAllTime),
+      readoutStat(t('projects.cumulativeRevenue'), cumulativeValueEl,
         t('projects.sinceDate').replace('{date}', fmtDate(cumulative.firstDate))),
       readoutStat(t('lp.volume30d'), volume ? fmtUsd(volume.volume30dUsd) : '—'),
       readoutStat(t('projects.revenue30d'), fmtUsd(launchpad.metrics.revenue30d)),

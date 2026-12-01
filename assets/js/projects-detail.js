@@ -18,6 +18,7 @@
    a floating hover card with dot + label + value rows. */
 
 import { el, fmtUsd } from './utils.js';
+import { setSpeedValue } from './speed-counter.js';
 import { t, localeTag } from './i18n.js';
 import { selectBox } from './select-box.js';
 
@@ -645,7 +646,9 @@ function renderKpiExtras() {
      The sub-line names the protocol's first recorded day. */
   const totals = history?.series?.[project.slug]?.totals || null;
   const cumulative = totals?.revenueAllTime ?? project.revenueAllTime;
-  $('kpiCumulative').textContent = cumulative != null ? fmtUsdExact(cumulative) : '—';
+  /* v12 §6.3: the Cumulative revenue KPI is a hero numeral — it
+     rolls as a speed counter (the element itself persists). */
+  setSpeedValue($('kpiCumulative'), cumulative != null ? fmtUsdExact(cumulative) : '—');
   const firstDate = series?.firstDate || history?.series?.[project.slug]?.firstDate;
   $('kpiCumulativeNote').textContent = firstDate
     ? t('projects.sinceDate').replace('{date}', fmtAsOf(firstDate))

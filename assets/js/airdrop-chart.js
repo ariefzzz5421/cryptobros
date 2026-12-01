@@ -13,6 +13,7 @@
    the only computed figure). */
 
 import { fmtUsd, el } from './utils.js';
+import { setSpeedValue } from './speed-counter.js';
 import { t } from './i18n.js';
 import { selectBox } from './select-box.js';
 import {
@@ -152,6 +153,11 @@ export function renderAirdropChart(holder) {
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
   const legend = el('div', { class: 'pay-legend', 'aria-label': t('airdrop.tokensIsolateAria') });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
+  /* v12 §6.3: the readout's Peak value total is a speed counter. The
+     value element is created once and re-inserted into every rebuilt
+     readout, so its reels roll from the previous figure instead of
+     restarting on each selection. */
+  const peakValueEl = el('span', {});
   holder.replaceChildren(controls, stage, legend, live);
   select.addEventListener('change', () => {
     state.selected = select.value === 'all' ? 'all' : Number(select.value);
@@ -248,7 +254,8 @@ export function renderAirdropChart(holder) {
          vs-previous-year line: there is no previous period. The top
          token is the largest single board entry overall, which is the
          largest of the per-year top entries. */
-      readout.push(el('span', { class: 'num' }, `${t('airdrop.peakValue')} ${fmtUsd(grandTotal, 2)}`));
+      setSpeedValue(peakValueEl, fmtUsd(grandTotal, 2));
+      readout.push(el('span', { class: 'num' }, `${t('airdrop.peakValue')} `, peakValueEl));
       const top = data.topEntries.reduce((best, entry) =>
         (entry && (!best || entry.valueUsd > best.valueUsd) ? entry : best), null);
       if (top) {
@@ -270,7 +277,8 @@ export function renderAirdropChart(holder) {
         readout.push(el('span', { class: 'num' }, `${segLabel(isolatedSegment)} · ${t('common.unavailable')}`));
       }
     } else {
-      readout.push(el('span', { class: 'num' }, `${t('airdrop.peakValue')} ${fmtUsd(total, 2)}`));
+      setSpeedValue(peakValueEl, fmtUsd(total, 2));
+      readout.push(el('span', { class: 'num' }, `${t('airdrop.peakValue')} `, peakValueEl));
       const pct = yoy(total, prevTotal);
       if (pct != null && Number.isFinite(pct)) readout.push(yoySpan(pct, data.years[selectedIndex - 1]));
       /* Top contributor = the year's largest single board entry, never

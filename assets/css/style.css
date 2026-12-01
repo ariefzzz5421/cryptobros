@@ -2574,6 +2574,37 @@ div.detail-nav .breadcrumb { margin: 0; padding-top: 0; }
   font-size: 11px;
 }
 .chart-selection span { color: var(--seq-hi); }
+
+/* ---------------- Speed counter (v12 §6.3) ----------------
+   Kinetic numerals for hero metrics only: each digit is a 0.62em
+   clipped reel whose 0–9 stack rolls to its target over 0.7s of the
+   §4 house easing; non-digit characters stay static spans, so the
+   assembled width is set by the final string and never shifts.
+   Font size, weight and colour inherit from the host element. */
+.speed-counter { display: inline-flex; align-items: baseline; }
+.speed-cells { display: inline-flex; align-items: baseline; }
+.speed-digit {
+  display: inline-block;
+  width: 0.62em;
+  height: 1em;
+  overflow: hidden;
+}
+.speed-stack {
+  display: block;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.speed-line {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+.speed-line::before { content: attr(data-n); }
+.speed-line.has-text::before { content: none; }
+@media (prefers-reduced-motion: reduce) {
+  .speed-stack { transition: none; }
+}
 .chart-milestones {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -6054,44 +6085,49 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
    no other page could match.
 
    Browsers without View Transitions get the fallback pair from
-   page-transitions.js: a <=160ms fade-out on eligible link
-   clicks, and the keyframe enter fade below. The enter fade is
-   gated to exactly those browsers (@supports not) so the two
-   mechanisms never stack, and being a plain CSS animation it
-   always completes on its own — no script runs it or ends it.
+   page-transitions.js: a fade-out on eligible link clicks, and
+   the keyframe enter fade below. The enter fade is gated to
+   exactly those browsers (@supports not) so the two mechanisms
+   never stack, and being a plain CSS animation it always
+   completes on its own — no script runs it or ends it.
+
+   Timing follows Fullstack UI Architect v12 §4 on both paths:
+   0.35s, cubic-bezier(0.22, 1, 0.36, 1), fade + a 10px rise +
+   deblur (4px → 0) on entry; the exit is the mirror fade into
+   the same 4px blur.
    ============================================================ */
 
 @view-transition { navigation: auto; }
 
 .site-head { view-transition-name: site-head; }
 
-::view-transition-old(root) { animation: page-vt-out 140ms var(--ease-out) both; }
-::view-transition-new(root) { animation: page-vt-in 200ms var(--ease-out) both; }
+::view-transition-old(root) { animation: page-vt-out 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+::view-transition-new(root) { animation: page-vt-in 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 ::view-transition-group(site-head),
 ::view-transition-old(site-head),
 ::view-transition-new(site-head) { animation: none; }
 
 @keyframes page-vt-out {
-  to { opacity: 0; }
+  to { opacity: 0; filter: blur(4px); }
 }
 
 @keyframes page-vt-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 html.page-leaving main {
   opacity: 0;
-  transition: opacity 150ms var(--ease-out);
+  transition: opacity 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @supports not (view-transition-name: none) {
-  main { animation: page-enter 180ms var(--ease-out) both; }
+  main { animation: page-enter 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 }
 
 @keyframes page-enter {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

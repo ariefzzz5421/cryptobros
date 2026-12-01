@@ -13,6 +13,7 @@
  * selectable, and hovering inspects the nearest weekly close. */
 
 import { el, fmtPrice, fmtUsdShort } from './utils.js';
+import { setSpeedValue } from './speed-counter.js';
 import { localeTag, t } from './i18n.js';
 import { selectBox } from './select-box.js';
 
@@ -579,11 +580,19 @@ function updateTip() {
   }
 }
 
+/* v12 §6.3: the readout's weekly-close price is a speed counter. The
+   element is created once and re-inserted into every rebuilt readout,
+   so stepping between events rolls the reels from the previous close
+   instead of restarting. (The cursor line and the chart preview box
+   keep their plain bold text.) */
+const readoutPriceEl = el('strong', { class: 'num' });
+
 function renderReadout() {
   const host = $('momentReadout');
   if (!host) return;
   const event = selectedEvent();
   if (!event) { host.replaceChildren(); return; }
+  setSpeedValue(readoutPriceEl, fmtPrice(event.close));
   host.replaceChildren(
     el('span', { class: 'moment-chip is-static' },
       el('span', { class: 'moment-chip-dot', style: { background: CATEGORY_VAR[event.category] } }),
@@ -596,7 +605,7 @@ function renderReadout() {
     el('p', { class: 'moment-readout-date' },
       el('strong', { class: 'num' }, fmtDate(event.ms)),
       ` · ${t('moment.btcWeeklyClose')} `,
-      el('strong', { class: 'num' }, fmtPrice(event.close)),
+      readoutPriceEl,
     ),
     el('p', { class: 'moment-readout-summary' }, event.summary),
     el('p', { class: 'moment-readout-detail' }, event.detail),

@@ -17,6 +17,7 @@ import {
   pad2, el, debounce, seqColor, perceptual,
 } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
+import { setSpeedValue } from './speed-counter.js';
 import { flagImage } from './country-flags.js';
 import { localeTag, t } from './i18n.js';
 
@@ -331,15 +332,18 @@ function renderGlobalDeck() {
   const ethDom = dominanceOf(bySym('ETH'), total);
 
   const set = (id, text) => { const node = $(id); if (node) node.textContent = text; };
-  set('heroGlobalMarketCap', fmtUsd(total));
+  /* v12 §6.3: the deck's five hero numerals roll as speed counters;
+     the composed dominance sentence and the source stamp stay plain. */
+  const setSpeed = (id, text) => { const node = $(id); if (node) setSpeedValue(node, text); };
+  setSpeed('heroGlobalMarketCap', fmtUsd(total));
   set('heroGlobalDominance', t('home.dominanceLine')
     .replace('{btc}', fmtDom(btcDom))
     .replace('{eth}', fmtDom(ethDom)));
   set('heroGlobalSource', snapshotStamp());
-  set('commandBtcDominance', fmtDom(btcDom));
-  set('commandEthDominance', fmtDom(ethDom));
-  set('commandTopTenShare', fmtDom(shareOf(ranked.slice(0, 10))));
-  set('commandStableShare', fmtDom(shareOf(['USDT', 'USDC'].map(bySym))));
+  setSpeed('commandBtcDominance', fmtDom(btcDom));
+  setSpeed('commandEthDominance', fmtDom(ethDom));
+  setSpeed('commandTopTenShare', fmtDom(shareOf(ranked.slice(0, 10))));
+  setSpeed('commandStableShare', fmtDom(shareOf(['USDT', 'USDC'].map(bySym))));
 }
 
 function renderCapSection() {
