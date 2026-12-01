@@ -5841,7 +5841,7 @@ a.rank-card-title::after {
 .pay-legend-all.is-active { background: var(--ink-04); }
 .pay-legend-dot { flex: none; width: 10px; height: 10px; border-radius: 2px; }
 .pay-legend-icon { flex: none; width: 16px; height: 16px; border-radius: 4px; object-fit: contain; }
-/* The selected bar's exact total, drawn on the chart itself. */
+/* A bar's exact value, drawn on the chart itself. */
 .chart-bar-value {
   fill: var(--ink);
   font-size: 13px;
@@ -5850,6 +5850,9 @@ a.rank-card-title::after {
   text-anchor: middle;
   pointer-events: none;
 }
+/* Isolated-token bar labels pair the token's icon with its value, so
+   the text starts after the icon instead of centring on the bar. */
+.chart-bar-token-value { text-anchor: start; }
 .chart-hover-card .chart-tip-total {
   margin-top: 6px;
   padding-top: 6px;

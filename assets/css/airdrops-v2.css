@@ -445,6 +445,19 @@
   line-height: 1.35;
 }
 
+/* Value-by-year panel: the head rides the compact 4/8 rhythm. The
+   generic panel head's 16px margin and the controls bar's 12px
+   padding stacked into a loose void under the title, and the readout
+   strip's 40px minimum height padded it further. Scoped to this
+   panel only — the chart's internal headroom is untouched. */
+.airdrop-year-panel .panel-head { margin-bottom: 4px; }
+.airdrop-year-panel .interactive-chart-controls {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  row-gap: 8px;
+}
+.airdrop-year-panel .chart-selection { min-height: 0; }
+
 /* Phone: wallets and date fold into the preview; the three remaining
    columns fit without any sideways scrolling. */
 @media (max-width: 40rem) {

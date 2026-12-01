@@ -10,13 +10,13 @@
    × token ATH, the board's own metric) inside that year. The seven
    tokens with the largest all-time peak value get their own colour;
    every other token folds into "Other" (year total − named segments,
-   the only computed figure, and the coverage line says so). */
+   the only computed figure). */
 
 import { fmtUsd, el } from './utils.js';
-import { t, localeTag } from './i18n.js';
+import { t } from './i18n.js';
 import { selectBox } from './select-box.js';
 import {
-  ALL_TIME_AIRDROP_TOP_30, AIRDROP_RESEARCH_CUTOFF, airdropLogoUrl,
+  ALL_TIME_AIRDROP_TOP_30, airdropLogoUrl,
 } from './airdrop-leaderboard.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -136,12 +136,6 @@ function buildSeries() {
   };
 }
 
-function cutoffLabel() {
-  return new Intl.DateTimeFormat(localeTag(), {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-  }).format(new Date(`${AIRDROP_RESEARCH_CUTOFF}T00:00:00Z`));
-}
-
 /* Segment names are state keys (and tickers); only the residual
    bucket's name is UI text, translated at display points. */
 const segLabel = (segment) => (segment.name === 'Other' ? t('airdrop.other') : segment.name);
@@ -158,9 +152,11 @@ export function renderAirdropChart(holder) {
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
   const legend = el('div', { class: 'pay-legend', 'aria-label': t('airdrop.tokensIsolateAria') });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
-  const coverage = el('p', { class: 'chart-coverage' });
-  holder.replaceChildren(controls, stage, legend, live, coverage);
-  select.addEventListener('change', () => { state.selected = Number(select.value); draw(); });
+  holder.replaceChildren(controls, stage, legend, live);
+  select.addEventListener('change', () => {
+    state.selected = select.value === 'all' ? 'all' : Number(select.value);
+    draw();
+  });
 
   function draw() {
     /* Chrome that is built once still follows the locale: refresh its
@@ -169,8 +165,11 @@ export function renderAirdropChart(holder) {
     note.textContent = t('airdrop.peakByYearNote');
     legend.setAttribute('aria-label', t('airdrop.tokensIsolateAria'));
     const count = data.years.length;
-    if (!data.years.includes(state.selected)) state.selected = data.years.at(-1);
-    const selectedIndex = data.years.indexOf(state.selected);
+    /* The picker also offers "All time": no single year is active then
+       and the readout aggregates the whole board (see below). */
+    const allTime = state.selected === 'all';
+    if (!allTime && !data.years.includes(state.selected)) state.selected = data.years.at(-1);
+    const selectedIndex = allTime ? -1 : data.years.indexOf(state.selected);
     const isolatedSegment = state.isolated
       ? data.segments.find((segment) => segment.name === state.isolated) || null
       : null;
@@ -179,8 +178,11 @@ export function renderAirdropChart(holder) {
     const barValues = isolatedSegment ? isolatedSegment.values : data.totals;
     const valueAt = (index) => barValues[index];
 
-    select.replaceChildren(...[...data.years].reverse().map((year) =>
-      el('option', { value: String(year) }, String(year))));
+    select.replaceChildren(
+      el('option', { value: 'all' }, t('projects.rangeAllTime')),
+      ...[...data.years].reverse().map((year) =>
+        el('option', { value: String(year) }, String(year))),
+    );
     select.value = String(state.selected);
 
     /* --- legend: "All" plus one toggle chip per segment --- */
@@ -217,6 +219,13 @@ export function renderAirdropChart(holder) {
         'aria-label': active ? t('chart.showAllAgain') : t('chart.showOnly').replace('{name}', segLabel(segment)),
         onclick: () => {
           state.isolated = active ? null : segment.name;
+          if (state.isolated) {
+            /* Land on the token's peak year: isolating HYPE while 2025
+               was selected used to strand the readout on a year where
+               the token has no segment at all. */
+            const peakIndex = segment.values.indexOf(Math.max(...segment.values));
+            if (peakIndex >= 0) state.selected = data.years[peakIndex];
+          }
           state.hover = null;
           draw();
         },
@@ -225,20 +234,41 @@ export function renderAirdropChart(holder) {
       return chip;
     }));
 
-    /* --- readout for the selected year --- */
-    const total = data.totals[selectedIndex];
+    /* --- readout: the all-time aggregate, or the selected year --- */
+    const grandTotal = data.totals.reduce((sum, value) => sum + value, 0);
+    const total = allTime ? grandTotal : data.totals[selectedIndex];
     const prevTotal = selectedIndex > 0 ? data.totals[selectedIndex - 1] : null;
     const yoy = (value, prev) => (prev ? ((value / prev) - 1) * 100 : null);
     const yoySpan = (pct, prevYear) => el('span', { class: `sel-mom num ${pct >= 0 ? 'up' : 'down'}` },
-      `${pct >= 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}% vs ${prevYear} · ${t('chart.computedFromBoard')}`);
-    const readout = [el('strong', {}, String(state.selected))];
-    if (isolatedSegment) {
+      `${pct >= 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}% vs ${prevYear}`);
+    const readout = [el('strong', {}, allTime ? t('projects.rangeAllTime') : String(state.selected))];
+    if (allTime) {
+      /* Aggregate headline — it stays the aggregate even while a token
+         is isolated (the isolation is visual, on the bars). No
+         vs-previous-year line: there is no previous period. The top
+         token is the largest single board entry overall, which is the
+         largest of the per-year top entries. */
+      readout.push(el('span', { class: 'num' }, `${t('airdrop.peakValue')} ${fmtUsd(grandTotal, 2)}`));
+      const top = data.topEntries.reduce((best, entry) =>
+        (entry && (!best || entry.valueUsd > best.valueUsd) ? entry : best), null);
+      if (top) {
+        readout.push(el('span', { class: 'num' },
+          `${t('airdrop.topToken')}: ${top.project} (${top.symbol}) ${fmtUsd(top.valueUsd, 1)} · ${fmtShare(top.valueUsd, grandTotal)}`));
+      }
+    } else if (isolatedSegment) {
       const value = isolatedSegment.values[selectedIndex];
-      const prev = selectedIndex > 0 ? isolatedSegment.values[selectedIndex - 1] : null;
-      readout.push(el('span', { class: 'num' }, `${segLabel(isolatedSegment)} ${fmtUsd(value, 2)}`));
-      readout.push(el('span', { class: 'num' }, t('airdrop.ofYear').replace('{share}', fmtShare(value, total))));
-      const pct = yoy(value, prev);
-      if (pct != null && Number.isFinite(pct)) readout.push(yoySpan(pct, data.years[selectedIndex - 1]));
+      if (value > 0) {
+        const prev = selectedIndex > 0 ? isolatedSegment.values[selectedIndex - 1] : null;
+        readout.push(el('span', { class: 'num' }, `${segLabel(isolatedSegment)} ${fmtUsd(value, 2)}`));
+        readout.push(el('span', { class: 'num' }, t('airdrop.ofYear').replace('{share}', fmtShare(value, total))));
+        const pct = yoy(value, prev);
+        if (pct != null && Number.isFinite(pct)) readout.push(yoySpan(pct, data.years[selectedIndex - 1]));
+      } else {
+        /* The token has no segment in the selected year: say so with
+           the unavailable marker instead of $0.000000 / 0.0% / −100%
+           arithmetic on an empty year. */
+        readout.push(el('span', { class: 'num' }, `${segLabel(isolatedSegment)} · ${t('common.unavailable')}`));
+      }
     } else {
       readout.push(el('span', { class: 'num' }, `${t('airdrop.peakValue')} ${fmtUsd(total, 2)}`));
       const pct = yoy(total, prevTotal);
@@ -253,8 +283,6 @@ export function renderAirdropChart(holder) {
       }
     }
     live.replaceChildren(...readout);
-
-    coverage.textContent = t('airdrop.coverage').replace('{date}', cutoffLabel());
 
     /* --- bars --- */
     stage.replaceChildren();
@@ -343,7 +371,8 @@ export function renderAirdropChart(holder) {
 
     /* Focus: a soft marker under the focused bar plus, for the selected
        year, a light accent outline — no heavy border. */
-    const focusIndex = () => (state.hover != null ? state.hover : selectedIndex);
+    const focusIndex = () => (state.hover != null ? state.hover
+      : selectedIndex >= 0 ? selectedIndex : count - 1);
     const marker = svgNode('rect', { class: 'pay-bar-marker', 'pointer-events': 'none' });
     const outline = svgNode('rect', { class: 'pay-bar-outline', 'pointer-events': 'none' });
     const crosshair = svgNode('line', { y1: pad.top, y2: pad.top + plotHeight, class: 'history-crosshair', visibility: 'hidden' });
@@ -436,24 +465,74 @@ export function renderAirdropChart(holder) {
       tip.style.top = `${Math.max(6, topPos)}px`;
     };
 
-    /* The selected year's exact total rides directly on its bar, so a
-       tap answers "how much?" without reading the readout below. The
-       label is centre-anchored on the bar and clamped into the plot on
-       both sides, like the tooltip. */
-    const selectedValue = valueAt(selectedIndex);
-    if (selectedValue > 0) {
-      const labelText = fmtUsd(selectedValue, 2);
-      const halfWidth = labelText.length * 4.4;
+    /* Every bar carries its value by default, so "how much?" never
+       needs a second tap. In All mode each bar shows its year total;
+       an isolated token instead shows its own icon + value above every
+       bar where it has a segment — and nothing on the bars where it
+       has none. Labels are centred on their bar and clamped into the
+       plot on both sides, like the tooltip. */
+    const CHAR_W = 8.8; /* ≈ px per character of .chart-bar-value (13px/700) */
+    const totalLabel = (index, value) => {
+      const labelText = fmtUsd(value, 2);
+      const halfWidth = (labelText.length * CHAR_W) / 2;
       const labelX = Math.min(
-        Math.max(centerX(selectedIndex), pad.left + halfWidth),
+        Math.max(centerX(index), pad.left + halfWidth),
         width - pad.right - halfWidth,
       );
-      const valueLabel = svgNode('text', {
-        x: labelX, y: Math.max(y(selectedValue) - 8, 13),
+      const node = svgNode('text', {
+        x: labelX, y: Math.max(y(value) - 8, 13),
         class: 'chart-bar-value', 'pointer-events': 'none',
       });
-      valueLabel.textContent = labelText;
-      root.append(valueLabel);
+      node.textContent = labelText;
+      root.append(node);
+    };
+    const isolatedLogoSrc = isolatedSegment && isolatedSegment.name !== 'Other'
+      ? airdropLogoUrl({ symbol: isolatedSegment.name, project: isolatedSegment.project })
+      : null;
+    const tokenLabel = (index, value) => {
+      const labelText = fmtUsd(value, 2);
+      const iconSize = 18;
+      const gap = 4;
+      const markWidth = isolatedLogoSrc ? iconSize : 10;
+      const groupWidth = markWidth + gap + labelText.length * CHAR_W;
+      const center = Math.min(
+        Math.max(centerX(index), pad.left + groupWidth / 2),
+        width - pad.right - groupWidth / 2,
+      );
+      const startX = center - groupWidth / 2;
+      const baseline = Math.max(y(value) - 8, 14);
+      const colourDot = (cx) => svgNode('circle', {
+        cx, cy: baseline - 4, r: 5,
+        fill: segmentColor(isolatedSegment.name, isolatedIndex), 'pointer-events': 'none',
+      });
+      if (isolatedLogoSrc) {
+        const icon = svgNode('image', {
+          href: isolatedLogoSrc, x: startX, y: baseline - 13,
+          width: iconSize, height: iconSize, 'pointer-events': 'none',
+        });
+        /* A failed icon falls back to the segment colour dot — the
+           same fallback discipline as the legend chips. */
+        icon.addEventListener('error', () => icon.replaceWith(colourDot(startX + iconSize / 2)));
+        root.append(icon);
+      } else {
+        root.append(colourDot(startX + 5));
+      }
+      const node = svgNode('text', {
+        x: startX + markWidth + gap, y: baseline,
+        class: 'chart-bar-value chart-bar-token-value', 'pointer-events': 'none',
+      });
+      node.textContent = labelText;
+      root.append(node);
+    };
+    if (isolatedSegment) {
+      data.years.forEach((year, index) => {
+        const value = isolatedSegment.values[index];
+        if (value > 0) tokenLabel(index, value);
+      });
+    } else {
+      data.years.forEach((year, index) => {
+        if (data.totals[index] > 0) totalLabel(index, data.totals[index]);
+      });
     }
 
     const overlay = svgNode('rect', {
@@ -487,7 +566,7 @@ export function renderAirdropChart(holder) {
     root.addEventListener('keydown', (event) => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
-      let index = selectedIndex;
+      let index = selectedIndex >= 0 ? selectedIndex : count - 1;
       if (event.key === 'Home') index = 0;
       else if (event.key === 'End') index = count - 1;
       else index += event.key === 'ArrowLeft' ? -1 : 1;
