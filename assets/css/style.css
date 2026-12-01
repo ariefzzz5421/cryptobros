@@ -524,7 +524,7 @@
   .lore-source-chip { transition: none; }
 }
 
-html { scroll-behavior: smooth; overflow-x: clip; }
+html { scroll-behavior: smooth; overflow-x: clip; overscroll-behavior-y: none; background: var(--surface); }
 
 body {
   margin: 0;
@@ -6626,13 +6626,26 @@ html.page-leaving main {
 }
 .moment-tip-meta { margin-top: 4px; font-size: 12px; color: var(--muted); }
 .moment-tip-meta strong { color: var(--ink); font-weight: 600; }
-/* Footer band (round #34): the shared footer sits on its own surface,
-   fitted and precise rather than loose page background. */
+/* Footer band (rounds #34/#36): the shared footer is a full-bleed
+   band that ENDS the page — no card gap at the sides, no rounded
+   bottom corners, and no page background below it when scrolled to
+   the end. Its content still aligns with the wrap column via the
+   inline padding formula (mirrors .wrap's 20px, 16px under 720px). */
 .site-foot {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
   background: var(--surface);
-  border: 1px solid var(--border-2);
-  border-radius: 16px;
-  padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-top: 1px solid var(--border-2);
+  border-radius: 0;
+  padding-top: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(20px, calc((100% - var(--wrap)) / 2 + 20px));
+  padding-right: max(20px, calc((100% - var(--wrap)) / 2 + 20px));
+}
+@media (max-width: 720px) {
+  .site-foot { padding-left: 16px; padding-right: 16px; }
 }
 .moment-readout {
   margin-top: var(--space-3);
