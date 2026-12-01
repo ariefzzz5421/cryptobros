@@ -64,7 +64,6 @@ const template = (item) => `<!DOCTYPE html>
 
   <header class="doc-masthead">
     <img class="doc-logo" id="docLogo" src="${item.logo}" alt="${item.name} collection logo" width="104" height="104" decoding="async" onerror="this.onerror=null;this.src='${item.logoFallback}'">
-    <p class="doc-kicker" id="docKicker">NFT case study</p>
     <h2 class="doc-title" id="docTitle">${item.name}</h2>
     <p class="doc-standfirst" id="docStandfirst">Loading summary…</p>
     <div class="doc-meta" id="docMeta"></div>

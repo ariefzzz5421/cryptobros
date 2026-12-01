@@ -43,10 +43,6 @@ function renderMeta() {
 }
 
 function renderArticle() {
-  $('docKicker').replaceChildren(
-    chainIcon(item.chain),
-    document.createTextNode(` NFT case study · ${item.chain} · launched ${fmtResearchDate(item.launch)}`),
-  );
   $('docTitle').replaceChildren(item.name, el('span', { class: 'doc-sym' }, item.short));
   $('docStandfirst').textContent = item.standfirst;
 

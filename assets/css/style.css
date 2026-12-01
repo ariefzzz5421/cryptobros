@@ -613,11 +613,11 @@ h1, h2, h3 {
 .fact-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-2);
   margin-top: 16px;
 }
 .fact-grid article {
-  padding: 16px 16px;
+  padding: var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -1063,12 +1063,6 @@ h1, h2, h3 {
 }
 .chk input { accent-color: var(--seq-mid); }
 
-.status-bar {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 12px; color: var(--ink-2);
-  padding-bottom: 8px;
-}
-.status-sep { color: var(--axis); }
 
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
 .dot.busy { background: var(--warn); animation: pulse 1.1s infinite; }
@@ -1085,7 +1079,7 @@ h1, h2, h3 {
 
 .kpi {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 16px 16px;
+  border-radius: var(--radius); padding: var(--space-3);
 }
 .kpi h2 {
   margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .07em;
@@ -1473,16 +1467,12 @@ h1, h2, h3 {
   margin: 4px 0 8px; max-width: 18ch;
   font-size: clamp(38px, 5.5vw, 72px); line-height: .98; letter-spacing: -0.02em;
 }
-.route-hero p:not(.eyebrow) { margin: 0; max-width: 68ch; color: var(--ink-2); }
-.eyebrow {
-  margin: 0; color: var(--seq-hi); font-size: 10px; line-height: 1.2;
-  font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-}
-.hero-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.route-hero p { margin: 0; max-width: 68ch; color: var(--ink-2); }
+.hero-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
 .hero-kpis article {
-  min-height: 142px; padding: 16px; border-radius: var(--radius);
+  min-height: 0; padding: var(--space-3); border-radius: var(--radius);
   border: 1px solid var(--border); background: var(--surface);
-  display: flex; flex-direction: column; justify-content: flex-end;
+  display: flex; flex-direction: column; justify-content: flex-start;
 }
 .hero-kpis article:first-child {
   border-color: var(--warn-48);
@@ -1599,7 +1589,7 @@ h1, h2, h3 {
   .route-hero { grid-template-columns: 1fr; gap: 20px; padding: 34px 0 24px; }
   .route-hero h2 { font-size: 38px; }
   .hero-kpis { grid-template-columns: 1fr 1fr; }
-  .hero-kpis article { min-height: 120px; padding: 16px; }
+  .hero-kpis article { min-height: 0; padding: var(--space-3); }
   .hero-kpis strong { font-size: 19px; }
   .source-chip { justify-self: start; }
   .section-intro { align-items: start; flex-direction: column; gap: 5px; }
@@ -1616,7 +1606,7 @@ h1, h2, h3 {
 
 /* ---------------- Halaman Cases ---------------- */
 
-.cases-hero p:not(.eyebrow) { max-width: 74ch; }
+.cases-hero p { max-width: 74ch; }
 
 .case-chart-holder { position: relative; margin-bottom: 16px; }
 .case-chart-holder svg { display: block; }
@@ -1767,11 +1757,6 @@ h1, h2, h3 {
   cursor: not-allowed;
   pointer-events: none;
 }
-.status-bar {
-  min-height: 28px;
-  padding-bottom: var(--space-2);
-  color: var(--muted);
-}
 
 .kpi-strip {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1785,7 +1770,7 @@ h1, h2, h3 {
   border: 0;
   border-radius: 0;
   min-width: 0;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-3);
 }
 .kpi-accent {
   background: var(--accent-14);
@@ -1857,7 +1842,7 @@ h1, h2, h3 {
 }
 .hero-kpis { align-self: stretch; }
 .hero-kpis article {
-  min-height: 150px;
+  min-height: 0;
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -2834,7 +2819,6 @@ h1, h2, h3 {
   font-size: 18px;
   letter-spacing: -0.02em;
 }
-.breakout-preview-title .eyebrow { margin-bottom: 0; }
 
 .breakout-preview-facts {
   grid-column: 1 / -1;
@@ -3422,10 +3406,6 @@ body { padding-inline-start: 0; }
   border: 0;
 }
 
-.status-bar.wrap {
-  padding-block: var(--space-2);
-  border-top: 0;
-}
 
 .nav-launcher:disabled { opacity: .55; cursor: not-allowed; }
 
@@ -3673,7 +3653,7 @@ body[data-nav-open] { overflow: hidden; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-2);
+  gap: var(--space-5);
 }
 .site-foot p { margin: 0; }
 
@@ -3733,14 +3713,6 @@ body[data-nav-open] { overflow: hidden; }
   background: var(--surface);
 }
 
-.doc-kicker {
-  margin: 0;
-  color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
 
 .doc-title {
   margin: 0;
@@ -3857,7 +3829,6 @@ body[data-nav-open] { overflow: hidden; }
   font-size: 22px;
   letter-spacing: -0.02em;
 }
-.doc-section > .eyebrow { margin: 0; }
 .doc-prose { max-width: 68ch; color: var(--ink-2); font-size: 15px; line-height: 1.75; }
 .doc-prose p { margin: 0 0 var(--space-3); }
 .doc-prose p:last-child { margin-bottom: 0; }
@@ -4372,7 +4343,6 @@ body {
   padding: var(--space-6) clamp(var(--space-5), 5vw, var(--space-2xl)) var(--space-2xl);
 }
 
-.command-copy .eyebrow { margin-bottom: var(--space-3); }
 .command-copy h2 {
   max-width: 12ch;
   min-width: 0;
@@ -4382,7 +4352,7 @@ body {
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
-.command-copy > p:not(.eyebrow) {
+.command-copy > p {
   max-width: 48ch;
   margin: var(--space-5) 0 0;
   color: var(--ink-2);
@@ -4461,7 +4431,7 @@ body {
   display: grid;
   gap: var(--space-2);
   min-width: 0;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-3);
   background: var(--plane);
 }
 .command-metric-rail strong {
@@ -4499,7 +4469,7 @@ body {
   .command-copy h2 { font-size: clamp(42px, 14vw, 62px); }
   .command-primary-metric { padding: var(--space-5) var(--space-4); }
   .command-metric-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .command-metric-rail article { padding: var(--space-4); }
+  .command-metric-rail article { padding: var(--space-3); }
   .command-composition { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4); }
 }
 
@@ -4704,31 +4674,6 @@ a.rank-card-title::after {
   .rank-cards { display: block; }
 }
 
-/* --- 4. Site status moved out of the header ------------------------------ */
-
-/* The status line used to sit under the brand and cost ~30px of a phone's
-   first screen on every route. It now reports from the footer, where it reads
-   as provenance rather than chrome. The dot semantics are unchanged, and the
-   footer reserves the row's height up front so relocating it shifts nothing. */
-.site-foot .status-bar {
-  align-items: flex-start;
-  min-height: 1.5rem;
-  padding: 0;
-  color: var(--ink-2);
-}
-.site-foot .status-bar .dot { margin-top: .45em; }
-.site-foot-status { display: flex; align-items: flex-start; gap: var(--space-2); min-width: 0; }
-.site-foot-status .status-bar { max-width: 100%; }
-
-/* A status carried only by colour is invisible to a reader who cannot see it,
-   so the dot is paired with its own text label. */
-.status-bar .status-state {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
 /* --- 5. Touch targets and focus ----------------------------------------- */
 
 .rank-card-more summary,
@@ -4757,14 +4702,10 @@ a.rank-card-title::after {
   .kpi-val { font-size: 20px; }
 }
 
-/* Hidden in the header from the first paint, so the shell's move into the
-   footer costs no reflow and the mobile header is brand + theme + menu only. */
-.site-head .status-bar { display: none; }
-
-/* The footer row now carries a second item, so it has to be able to wrap and
-   its children have to be allowed to shrink — flex items default to
-   min-width: auto, which pushed the status line past the right edge at 768px. */
-.site-foot { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+/* The footer rows have to be able to wrap and their children have to be
+   allowed to shrink — flex items default to min-width: auto, which pushed
+   a row past the right edge at 768px. */
+.site-foot { flex-wrap: wrap; gap: var(--space-5) var(--space-4); }
 .site-foot > * { min-width: 0; }
 .site-foot p { overflow-wrap: anywhere; }
 /* Host for a ranking board: the board supplies its own scroll region, so the
@@ -4805,7 +4746,7 @@ a.rank-card-title::after {
 .airdrop-project-copy > strong { min-width: 0; overflow-wrap: anywhere; }
 .airdrop-project-copy > small { color: var(--muted); line-height: 1.35; }
 .airdrop-card-sym { color: var(--muted); font-size: 12px; letter-spacing: .06em; flex: none; }
-.airdrop-card-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: var(--space-3); margin: 0; }
+.airdrop-card-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: var(--space-2); margin: 0; }
 .airdrop-card-stats dt { margin-bottom: 3px; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
 .airdrop-card-stats dd { margin: 0; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
 .airdrop-card-sources {
@@ -4967,13 +4908,13 @@ a.rank-card-title::after {
 }
 .valuation {
   min-width: 0;
-  padding: var(--space-4);
+  padding: var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--plane);
 }
 .valuation.is-primary { border-color: var(--accent-45); background: var(--accent-14); }
-.valuation h3 { margin: 3px 0 var(--space-3); font-size: 16px; }
+.valuation h3 { margin: 0 0 var(--space-3); font-size: 16px; }
 .valuation-value { margin: 0; font-size: clamp(26px, 7vw, 38px); font-weight: 650; line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .valuation-formula { margin: var(--space-2) 0 0; color: var(--ink-2); font-size: 12.5px; overflow-wrap: anywhere; }
 .valuation-note { margin: var(--space-3) 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.55; }
@@ -5272,7 +5213,6 @@ a.rank-card-title::after {
 }
 .breakout-preview-logo { width: 40px; height: 40px; border-radius: 8px; }
 .breakout-preview-title h3 { font-size: 14px; }
-.breakout-preview-title .eyebrow { font-size: 9px; }
 .breakout-preview-title .chain-label { font-size: 11px; }
 .breakout-preview-facts { display: contents; }
 .breakout-preview-facts > div {
@@ -5512,17 +5452,6 @@ a.rank-card-title::after {
 }
 .command-primary-metric strong { color: var(--accent); }
 
-/* --- section eyebrows get a solid accent tick --- */
-.eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 16px;
-  height: 2px;
-  margin-right: 8px;
-  border-radius: 6px;
-  vertical-align: middle;
-  background: var(--accent);
-}
 
 /* --- cards: hover changes the border only --- */
 .airdrop-card, .rank-card, .landing-route,
@@ -5655,18 +5584,23 @@ a.rank-card-title::after {
 .pay-bar-marker.is-selected { fill: var(--seq-hi); opacity: 1; }
 
 /* --- projects board + detail dashboards --- */
-/* Revenue cell: the figure over a slim bar proportional to the leader. */
-.rev-cell { display: inline-grid; gap: 4px; justify-items: end; min-width: 7.5rem; }
-.rev-bar {
-  display: block;
-  width: 100%;
-  height: 3px;
-  border-radius: 999px;
-  background: var(--border);
-  overflow: hidden;
-}
-.rev-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--chart-1); }
+/* One table at every width (round #23): fixed layout with set column
+   widths, the project name allowed to wrap rather than truncate, and
+   the Fees column folded away on phones — the same treatment as the
+   airdrop ranking table. */
+.projects-table { table-layout: fixed; }
+.projects-table th:nth-child(1) { width: 2.75rem; }
+.projects-table th:nth-child(3) { width: 27%; }
+.projects-table th:nth-child(4) { width: 22%; }
+.projects-table th:nth-child(5) { width: 15%; }
+.projects-table td:nth-child(2) { white-space: normal; }
 .projects-table tbody tr.clickable { cursor: pointer; }
+
+@media (max-width: 40rem) {
+  .projects-table .col-fees { display: none; }
+  .projects-table th:nth-child(3) { width: 32%; }
+  .projects-table th:nth-child(5) { width: 19%; }
+}
 
 /* Detail dashboard masthead: the project's own mark beside its name. */
 .project-masthead { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
@@ -6164,7 +6098,7 @@ html.page-leaving main {
   align-content: start;
   gap: var(--space-1);
   min-width: 0;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-3);
   background: var(--plane);
 }
 
@@ -6201,7 +6135,7 @@ html.page-leaving main {
 
 @media (max-width: 46rem) {
   .meme-stat-row { grid-template-columns: minmax(0, 1fr); }
-  .meme-stat-row article { padding: var(--space-4); }
+  .meme-stat-row article { padding: var(--space-3); }
 }
 
 /* ============================================================
@@ -6210,9 +6144,9 @@ html.page-leaving main {
 
 /* --- standard footer: brand left, live WIB date/time right ------------- */
 .foot-bar {
-  /* Breathing room above the standard bar: it never hugs the footer's own
-     provenance rows or the panel above the footer. */
-  margin-top: var(--space-5);
+  /* Breathing room above the standard bar comes from the footer's own
+     24px row gap (and the footer's 32px margin above the panel before
+     it): the bar never hugs the provenance rows or the panel above. */
   display: flex;
   align-items: center;
   justify-content: space-between;

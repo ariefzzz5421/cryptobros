@@ -270,7 +270,7 @@ function collectSiteSearchEntries() {
       || anchor.textContent,
     );
     if (!label || label.length < 2) return;
-    const section = anchor.closest('main')?.querySelector('.eyebrow')?.textContent || '';
+    const section = anchor.closest('main')?.querySelector('h2')?.textContent || '';
     add({
       title: label.replace(/^(open|read|view)\s+(research|dossier|case|detail)\s*/i, ''),
       href: `${url.pathname}${url.search}`,

@@ -46,7 +46,6 @@ const template = (item) => `<!DOCTYPE html>
 
   <header class="doc-masthead airdrop-masthead">
     <div class="airdrop-doc-logo" id="docLogo"></div>
-    <p class="doc-kicker" id="docKicker">Airdrop case study</p>
     <h2 class="doc-title"><span id="docTitle">${escape(item.project)}</span> <span class="doc-sym" id="docSym">${escape(item.tokenSymbol)}</span></h2>
     <p class="doc-standfirst" id="docStandfirst">Loading summary…</p>
     <div class="doc-meta" id="docMeta"></div>

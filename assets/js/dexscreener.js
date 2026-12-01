@@ -57,7 +57,6 @@ export function renderDexScreenerChart(holder, pair, tokenName, launchPayload = 
   const shell = el('div', { class: 'dex-chart-shell' });
   const copy = el('div', { class: 'dex-chart-copy' },
     el('div', {},
-      el('p', { class: 'eyebrow' }, 'On-chain market'),
       el('h3', {}, 'Live DEX chart'),
       el('p', {}, resolvedPair
         ? `${resolvedPair.dexName || pair?.dexName || 'DEX'} · ${resolvedPair.base || pair?.base || tokenName}/${resolvedPair.quote || pair?.quote || 'quote'} · exact pair address.`

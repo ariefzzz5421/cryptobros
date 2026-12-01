@@ -452,7 +452,6 @@ function renderValuations(item) {
   const distributed = fmtTokens(item.tokensActuallyDistributed ?? item.tokensAllocated);
   $('valuationBoard').replaceChildren(
     el('article', { class: 'valuation is-primary' },
-      el('p', { class: 'eyebrow' }, t('case.rankingMetric')),
       el('h3', {}, t('airdrop.distributionValue')),
       el('p', { class: 'valuation-value num' }, fmtBigUsd(item.valueAtDistributionUsd, item.valueAtDistributionQualifier)),
       el('p', { class: 'valuation-formula num' },
@@ -469,7 +468,6 @@ function renderValuations(item) {
         t('case.basis').replace('{basis}', item.valueAtDistributionBasis), ' ', sourceTag(item.valueAtDistributionSource)) : null,
     ),
     el('article', { class: 'valuation is-secondary' },
-      el('p', { class: 'eyebrow' }, t('case.separateMeasurement')),
       el('h3', {}, t('label.peakAllocation')),
       el('p', { class: 'valuation-value num' }, fmtBigUsd(item.peakValueOfDistributedTokensUsd)),
       el('p', { class: 'valuation-formula num' },
@@ -613,10 +611,6 @@ function renderHero(item) {
   document.title = `${item.project} (${item.tokenSymbol}) — ${t('case.titleSuffix')}`;
   $('docTitle').textContent = item.project;
   $('docSym').textContent = item.tokenSymbol;
-  $('docKicker').replaceChildren(
-    chainIcon(item.chain),
-    document.createTextNode(` ${t('case.kicker')} · ${item.chain}`),
-  );
   $('docStandfirst').textContent = item.productBeforeToken;
   $('docMeta').replaceChildren(
     el('span', {}, `${t('airdrop.date')} `, el('strong', {}, fmtAirdropDate(item.airdropDate))),

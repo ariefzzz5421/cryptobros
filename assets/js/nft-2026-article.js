@@ -72,10 +72,6 @@ function renderMeta() {
 function renderArticle() {
   const text = ui();
   item = localizeNft2026(sourceItem, getLocale());
-  $('docKicker').replaceChildren(
-    chainIcon(item.chain),
-    document.createTextNode(` ${text.caseStudy} · ${item.chain} · ${fmtResearchDate(item.launch, localeTag())}`),
-  );
   $('docTitle').replaceChildren(item.name, el('span', { class: 'doc-sym' }, item.short));
   $('docStandfirst').textContent = item.standfirst;
 

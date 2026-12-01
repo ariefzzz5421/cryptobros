@@ -35,7 +35,6 @@ const template = (item) => `<!DOCTYPE html>
 
   <header class="doc-masthead">
     <img class="doc-logo" id="tokenLogo" src="${item.logo}" alt="${item.name} logo" width="104" height="104" decoding="async">
-    <p class="doc-kicker">Memecoin case study · launch <span id="tokenYear">${item.launch.slice(0, 4)}</span></p>
     <h2 class="doc-title"><span id="tokenName">${item.name}</span> <span class="doc-sym" id="tokenSym">${item.sym}</span></h2>
     <p class="doc-standfirst" id="articleSummary">Loading summary…</p>
     <div class="doc-meta" id="docMeta"></div>

@@ -319,7 +319,6 @@ function template(item) {
 
   <header class="doc-masthead">
     <img class="doc-logo" id="eventLogo" src="${item.logo}" alt="${item.name} logo" width="104" height="104" decoding="async">
-    <p class="doc-kicker">${escapeHtml(item.cohort)} · ${escapeHtml(item.chain)}</p>
     <h2 class="doc-title">${item.name} <span class="doc-sym">${item.symbol}</span></h2>
     <p class="doc-standfirst">${escapeHtml(item.article[0])}</p>
     <div class="doc-meta">
@@ -377,7 +376,7 @@ function template(item) {
   </section>
 
   <section class="panel source-panel">
-    <div><p class="eyebrow">Provenance</p><h2>Sources</h2></div>
+    <div><h2>Sources</h2></div>
     <div class="breakout-sources" id="eventSources">${staticSources}</div>
   </section>
 

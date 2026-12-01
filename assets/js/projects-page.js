@@ -6,15 +6,19 @@
 
 import { el } from './utils.js';
 import { t, localeTag } from './i18n.js';
-import { rankBoard, rankCard } from './ranking-board.js';
-import { chainChips } from './chain-icons.js';
+import { tableScroll } from './ranking-board.js';
 
 const $ = (id) => document.getElementById(id);
 const state = { data: null };
 
+/* Pages no longer render a status bar (the readiness line lives in the
+   backend now); the machinery stays, it just no-ops without one. */
 function setStatus(text, kind = 'busy') {
-  $('statusText').textContent = text;
-  $('statusDot').className = `dot ${kind}`;
+  const textEl = $('statusText');
+  const dotEl = $('statusDot');
+  if (!textEl || !dotEl) return;
+  textEl.textContent = text;
+  dotEl.className = `dot ${kind}`;
 }
 
 /* Same trimming as the payments board: values carry three significant
@@ -65,14 +69,6 @@ function projectMark(project, size = 40) {
   return mark;
 }
 
-/* 'Off Chain' is a DeFiLlama bookkeeping bucket, not a chain — it never
-   gets a chip. A project with no on-chain entry reads as off-chain. */
-function projectChains(project) {
-  const onchain = (project.chains || []).filter((chain) => chain !== 'Off Chain');
-  if (!onchain.length) return el('span', { class: 'muted' }, t('projects.offChain'));
-  return chainChips(onchain, { size: 16 });
-}
-
 function renderKpis() {
   const projects = state.data.projects;
   const combined = projects.reduce((sum, project) => sum + (project.revenue30d || 0), 0);
@@ -86,19 +82,22 @@ function renderKpis() {
   $('updatedAt').textContent = t('projects.snapshotLine').replace('{date}', fmtAsOf(state.data.asOf));
 }
 
+/* One neat table at every width — the same call the airdrop ranking
+   made in round #14. Rank · Project · Revenue · Share stay on a phone;
+   Fees folds away under 40rem instead of scrolling sideways, so no
+   project name ever truncates. The whole row links to the detail page. */
 function renderBoard() {
   const projects = state.data.projects;
   const combined = projects.reduce((sum, project) => sum + (project.revenue30d || 0), 0);
-  const leader = Math.max(...projects.map((project) => project.revenue30d || 0));
   const detailHref = (project) => `/projects/${project.slug}/`;
 
   const table = el('table', { class: 'data-table neobank-table projects-table' });
   table.append(el('thead', {}, el('tr', {},
     el('th', { scope: 'col' }, '#'),
     el('th', { scope: 'col' }, t('projects.project', 'Project')),
-    el('th', { scope: 'col' }, t('projects.chains', 'Chains')),
     el('th', { class: 'r', scope: 'col' }, t('projects.revenue30d', 'Revenue · 30d')),
-    el('th', { class: 'r', scope: 'col' }, t('projects.fees30d', 'Fees · 30d')),
+    el('th', { class: 'r col-fees', scope: 'col' }, t('projects.fees30d', 'Fees · 30d')),
+    el('th', { class: 'r', scope: 'col' }, t('table.share', 'Share')),
   )));
   const body = el('tbody');
   projects.forEach((project) => {
@@ -106,20 +105,11 @@ function renderBoard() {
       el('td', { class: 'muted num' }, String(project.rank)),
       el('td', {}, el('span', { class: 'neobank-name-cell' },
         projectMark(project, 28),
-        el('span', {},
-          el('a', { class: 'nft-name-link', href: detailHref(project) }, project.name),
-          el('small', { class: 'muted project-cat' }, ` · ${project.category}`),
-        ),
+        el('a', { class: 'nft-name-link', href: detailHref(project) }, project.name),
       )),
-      el('td', {}, projectChains(project)),
-      el('td', { class: 'r num' },
-        el('span', { class: 'rev-cell' },
-          el('span', {}, fmtUsdExact(project.revenue30d)),
-          el('span', { class: 'rev-bar', 'aria-hidden': 'true' },
-            el('span', { style: `width:${leader ? ((project.revenue30d || 0) / leader) * 100 : 0}%` })),
-        ),
-      ),
-      el('td', { class: 'r num' }, project.fees30d != null ? fmtUsdExact(project.fees30d) : '—'),
+      el('td', { class: 'r num' }, fmtUsdExact(project.revenue30d)),
+      el('td', { class: 'r num col-fees' }, project.fees30d != null ? fmtUsdExact(project.fees30d) : '—'),
+      el('td', { class: 'r num' }, fmtPct((project.revenue30d / combined) * 100)),
     );
     row.addEventListener('click', (event) => {
       if (event.target.closest('a')) return;
@@ -129,26 +119,7 @@ function renderBoard() {
   });
   table.append(body);
 
-  const cards = projects.map((project) => rankCard({
-    rank: String(project.rank),
-    logo: projectMark(project, 42),
-    title: project.name,
-    subtitle: project.category,
-    href: detailHref(project),
-    metrics: [
-      {
-        label: t('projects.revenue30d', 'Revenue · 30d'),
-        value: fmtUsdExact(project.revenue30d),
-        note: `${fmtPct((project.revenue30d / combined) * 100)} ${t('projects.ofCombined', 'of combined top-10 revenue')}`,
-      },
-      { label: t('projects.fees30d', 'Fees · 30d'), value: project.fees30d != null ? fmtUsdExact(project.fees30d) : '—' },
-    ],
-    footer: projectChains(project),
-  }));
-
-  $('projectBoard').replaceChildren(rankBoard({
-    table, cards, label: t('projects.boardAria'),
-  }));
+  $('projectBoard').replaceChildren(tableScroll(table, t('projects.boardAria')));
 }
 
 async function init() {

@@ -24,9 +24,14 @@ import { renderAirdropChart } from './airdrop-chart.js';
 const $ = (id) => document.getElementById(id);
 const state = { data: null, ranking: 'distribution', top30Year: 'all', previewSlug: null };
 
+/* Pages no longer render a status bar (the readiness line lives in the
+   backend now); the machinery stays, it just no-ops without one. */
 function setStatus(text, kind = 'busy') {
-  $('statusText').textContent = text;
-  $('statusDot').className = `dot ${kind}`;
+  const textEl = $('statusText');
+  const dotEl = $('statusDot');
+  if (!textEl || !dotEl) return;
+  textEl.textContent = text;
+  dotEl.className = `dot ${kind}`;
 }
 
 function top30Match(item = {}) {

@@ -46,11 +46,16 @@ let map = null;
    Status & toast
    ============================================================ */
 
+/* Pages no longer render a status bar (the readiness line lives in the
+   backend now); the machinery stays, it just no-ops without one. */
 function status(text, kind = 'busy', source = '') {
-  $('statusText').textContent = text;
-  $('statusSource').textContent = source;
+  const textEl = $('statusText');
+  if (!textEl) return;
+  textEl.textContent = text;
+  const sourceEl = $('statusSource');
+  if (sourceEl) sourceEl.textContent = source;
   const dot = $('statusDot');
-  dot.className = `dot ${kind}`;
+  if (dot) dot.className = `dot ${kind}`;
 }
 
 /* ============================================================

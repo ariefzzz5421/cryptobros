@@ -66,7 +66,6 @@ const template = (item) => `<!DOCTYPE html>
     <div class="project-masthead">
       ${mark(item)}
       <div class="project-masthead-copy">
-        <p class="doc-kicker">Project revenue · #${item.rank} of 10</p>
         <h2 class="doc-title">${escape(item.name)}</h2>
       </div>
     </div>

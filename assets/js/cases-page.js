@@ -7,9 +7,14 @@ import { rankBoard, rankCard } from './ranking-board.js';
 const $ = (id) => document.getElementById(id);
 const state = { overview: null, sentiment: null, sort: 'mcap' };
 
+/* Pages no longer render a status bar (the readiness line lives in the
+   backend now); the machinery stays, it just no-ops without one. */
 function setStatus(text, kind = 'busy') {
-  $('statusText').textContent = text;
-  $('statusDot').className = `dot ${kind}`;
+  const textEl = $('statusText');
+  const dotEl = $('statusDot');
+  if (!textEl || !dotEl) return;
+  textEl.textContent = text;
+  dotEl.className = `dot ${kind}`;
 }
 
 async function market(resource) {

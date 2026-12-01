@@ -124,7 +124,6 @@ export function renderTokenLore(holder, token) {
     el('header', { class: 'token-lore-head' },
       el('span', { class: 'token-lore-prompt', 'aria-hidden': 'true' }, '›_'),
       el('div', {},
-        el('p', { class: 'eyebrow' }, `$${symbol} · ${t('label.lore')}`),
         el('h2', {}, token?.lore ? t('lore.origin') : t('lore.pending')),
       ),
       el('span', { class: 'token-lore-state' }, token?.lore ? t('lore.verified') : t('lore.unverifiedStatus')),

@@ -29,9 +29,14 @@ const monthName = () => monthFmt({ month: 'long' }).format(new Date(`${SNAPSHOT_
 const monthShortName = () => monthFmt({ month: 'short' }).format(new Date(`${SNAPSHOT_MONTH}-01T00:00:00Z`));
 const trackingStartLabel = () => monthFmt({ month: 'long', year: 'numeric' }).format(new Date(`${TRACKING_START}-01T00:00:00Z`));
 
+/* Pages no longer render a status bar (the readiness line lives in the
+   backend now); the machinery stays, it just no-ops without one. */
 function setStatus(text, kind = 'busy') {
-  $('statusText').textContent = text;
-  $('statusDot').className = `dot ${kind}`;
+  const textEl = $('statusText');
+  const dotEl = $('statusDot');
+  if (!textEl || !dotEl) return;
+  textEl.textContent = text;
+  dotEl.className = `dot ${kind}`;
 }
 
 /* --- formatting --------------------------------------------------------- */

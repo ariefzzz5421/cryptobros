@@ -9,9 +9,14 @@ import { LAUNCHPAD_VOLUME_AS_OF, launchpadVolume, tokenCreator } from './launchp
 
 const $ = (id) => document.getElementById(id);
 
+/* Pages no longer render a status bar (the readiness line lives in the
+   backend now); the machinery stays, it just no-ops without one. */
 function setStatus(text, kind = 'busy') {
-  $('statusText').textContent = text;
-  $('statusDot').className = `dot ${kind}`;
+  const textEl = $('statusText');
+  const dotEl = $('statusDot');
+  if (!textEl || !dotEl) return;
+  textEl.textContent = text;
+  dotEl.className = `dot ${kind}`;
 }
 
 function comparisonView(launchpad, project) {
@@ -270,7 +275,7 @@ function launchpadCard(launchpad, fetchedAt) {
           ? fmtUsd(launchpad.topLaunchedToken.mcap) : launchpad.topLaunchedToken ? t('lp.mcapUnavailable') : ''),
     ),
     el('div', { class: 'launchpad-table-head' },
-      el('div', {}, el('p', { class: 'eyebrow' }, t('lp.contractVerifiedRanking')), el('h3', {}, t('route.launchpadCases'))),
+      el('div', {}, el('h3', {}, t('route.launchpadCases'))),
       el('span', { class: 'coverage-count' }, t('lp.shownMax').replace('{count}', String(launchpad.projects.length))),
     ),
     projectsTable(launchpad),

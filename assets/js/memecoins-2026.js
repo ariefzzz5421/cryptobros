@@ -20,9 +20,14 @@ const fmtDate = (value) => new Intl.DateTimeFormat(localeTag(), {
   timeZone: 'UTC',
 }).format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value));
 
+/* Pages no longer render a status bar (the readiness line lives in the
+   backend now); the machinery stays, it just no-ops without one. */
 function setStatus(text, kind = 'busy') {
-  $('statusText').textContent = text;
-  $('statusDot').className = `dot ${kind}`;
+  const textEl = $('statusText');
+  const dotEl = $('statusDot');
+  if (!textEl || !dotEl) return;
+  textEl.textContent = text;
+  dotEl.className = `dot ${kind}`;
 }
 
 async function fetchRecords() {
@@ -55,7 +60,6 @@ function renderCard(event, index) {
         loading: 'lazy',
       }),
       el('div', { class: 'breakout-preview-title' },
-        el('p', { class: 'eyebrow' }, event.launchCohort),
         el('h3', {}, event.name),
         el('p', { class: 'chain-label' },
           el('span', {}, `${event.symbol} · `),

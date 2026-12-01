@@ -38,9 +38,14 @@ const copy = () => getLocale() === 'id' ? {
   volume: 'Total volume', rankLabel: '2026 NFT collections ranked by documented peak floor',
 };
 
+/* Pages no longer render a status bar (the readiness line lives in the
+   backend now); the machinery stays, it just no-ops without one. */
 function setStatus(text, kind = 'busy') {
-  $('statusText').textContent = text;
-  $('statusDot').className = `dot ${kind}`;
+  const textEl = $('statusText');
+  const dotEl = $('statusDot');
+  if (!textEl || !dotEl) return;
+  textEl.textContent = text;
+  dotEl.className = `dot ${kind}`;
 }
 
 function collectionLogo(item, live) {

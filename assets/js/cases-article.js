@@ -239,7 +239,6 @@ function init() {
   document.title = `${caseDef.name} (${caseDef.sym}) — Memecoin Case Study`;
   $('tokenName').textContent = caseDef.name;
   $('tokenSym').textContent = caseDef.sym;
-  $('tokenYear').textContent = caseDef.launch.slice(0, 4);
   const img = $('tokenLogo');
   img.src = caseDef.logo;
   img.alt = `${caseDef.name} logo`;
