@@ -1,5 +1,5 @@
 {
-  "$comment": "Top 10 crypto projects by revenue, snapshotted from DeFiLlama's public fees API (api.llama.fi/overview/fees) on 2026-11-30. revenue30d = dataType dailyRevenue, total30d; fees30d = dataType dailyFees, total30d. revenueAllTime / feesAllTime = sums of each protocol's FULL daily series as baked in projects-history.json (per-protocol summary/fees payloads, captured 2026-12-01; the series sums were cross-checked against the live API series and the payloads' totalAllTime fields and agree). Earnings: DeFiLlama's public API reports no earnings series for these protocols (dataType=dailyEarnings returns HTTP 500 on both summary and overview; no dailyEarnings/totalEarnings fields exist in the payloads), so no earnings figures are baked and the detail pages show — for earnings. Refresh = re-capture this file. firstDate per project is copied from the same bake in projects-history.json (series[slug].firstDate) — the start date the detail pages show as the cumulative window.",
+  "$comment": "Top 10 crypto projects by revenue, snapshotted from DeFiLlama's public fees API (api.llama.fi/overview/fees) on 2026-11-30. revenue30d = dataType dailyRevenue, total30d; fees30d = dataType dailyFees, total30d. revenueAllTime / feesAllTime = sums of each protocol's FULL daily series as baked in projects-history.json (per-protocol summary/fees payloads, captured 2026-12-01; the series sums were cross-checked against the live API series and the payloads' totalAllTime fields and agree). Earnings: DeFiLlama's public API reports no earnings series for these protocols (dataType=dailyEarnings returns HTTP 500 on both summary and overview; no dailyEarnings/totalEarnings fields exist in the payloads). The earningsAllTime bake (added 2026-12-01) therefore mixes provenance, recorded per project in each earningsAllTime block (value + coverage + definition + source): issuer-reported profits for Tether (BDO-attested annual net profits) and Circle (audited US GAAP net income from SEC filings), and DeFiLlama protocol earnings (gross protocol revenue minus cost of revenue, from each protocol page) for Hyperliquid Perps, pump.fun, Sky Lending, Polymarket International and Papertrade. earningsAllTime stays null where nothing defensible exists: Tron (no earnings series anywhere) and Grayscale / World Liberty Financial (their DeFiLlama lines are gross revenue with $0 recorded costs, not earnings). The detail pages show the figure with its coverage window, or — where null. Refresh = re-capture this file. firstDate per project is copied from the same bake in projects-history.json (series[slug].firstDate) — the start date the detail pages show as the cumulative window.",
   "asOf": "2026-11-30",
   "source": {
     "name": "DeFiLlama",
@@ -20,6 +20,26 @@
       "fees30d": 490057268,
       "revenueAllTime": 20857659142,
       "feesAllTime": 20857659142,
+      "earningsAllTime": {
+        "value": 29300000000,
+        "qualifier": "at least",
+        "coverage": "FY2023 – FY2025",
+        "definition": "Sum of BDO-attested net profits: FY2023 $6.2B + FY2024 >$13B + FY2025 ≈$10.1B.",
+        "source": {
+          "label": "Tether — Q4 2024 attestation",
+          "url": "https://tether.io/news/tether-hits-13-billion-profits-for-2024-and-all-time-highs-in-u-s-treasury-holdings-usdt-circulation-and-reserve-buffer-in-q4-2024-attestation/"
+        },
+        "sources": [
+          {
+            "label": "Tether — Q4 2024 attestation",
+            "url": "https://tether.io/news/tether-hits-13-billion-profits-for-2024-and-all-time-highs-in-u-s-treasury-holdings-usdt-circulation-and-reserve-buffer-in-q4-2024-attestation/"
+          },
+          {
+            "label": "CoinDesk — Tether's 2025 net profits surpassed $10B",
+            "url": "https://www.coindesk.com/business/2026/01/30/tether-s-gold-holdings-top-usd17-billion-as-net-profits-surpassed-usd10-billion-for-2025"
+          }
+        ]
+      },
       "firstDate": "2021-05-01",
       "icon": "https://icons.llamao.fi/icons/protocols/tether",
       "defillamaUrl": "https://defillama.com/protocol/tether"
@@ -37,6 +57,15 @@
       "fees30d": 202471241,
       "revenueAllTime": 7922100740,
       "feesAllTime": 7922100740,
+      "earningsAllTime": {
+        "value": 683200000,
+        "coverage": "CY2023 – CY2026 Q3",
+        "definition": "Audited US GAAP net income (SEC EDGAR, us-gaap NetIncomeLoss): CY2023 +$267.6M, CY2024 +$155.7M, CY2025 −$69.5M, CY2026 Q1–Q3 +$329.5M.",
+        "source": {
+          "label": "SEC EDGAR — Circle Internet Group (CIK 0001876042), NetIncomeLoss",
+          "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001876042/us-gaap/NetIncomeLoss.json"
+        }
+      },
       "firstDate": "2022-05-28",
       "icon": "https://icons.llamao.fi/icons/protocols/circle-usdc",
       "defillamaUrl": "https://defillama.com/protocol/circle-usdc"
@@ -53,6 +82,15 @@
       "fees30d": 93149345,
       "revenueAllTime": 1409733153,
       "feesAllTime": 1722259771,
+      "earningsAllTime": {
+        "value": 1409700000,
+        "coverage": "Q4 2024 – Q4 2026 (partial)",
+        "definition": "DeFiLlama protocol earnings: gross protocol revenue minus cost of revenue.",
+        "source": {
+          "label": "DeFiLlama — Hyperliquid Perps",
+          "url": "https://defillama.com/protocol/hyperliquid-perps"
+        }
+      },
       "firstDate": "2024-12-23",
       "icon": "https://icons.llamao.fi/icons/protocols/hyperliquid",
       "defillamaUrl": "https://defillama.com/protocol/hyperliquid-perps"
@@ -69,6 +107,15 @@
       "fees30d": 37484084,
       "revenueAllTime": 1213586862,
       "feesAllTime": 1350133052,
+      "earningsAllTime": {
+        "value": 1214600000,
+        "coverage": "Q1 2024 – Q4 2026 (partial)",
+        "definition": "DeFiLlama protocol earnings: gross protocol revenue minus cost of revenue.",
+        "source": {
+          "label": "DeFiLlama — pump.fun",
+          "url": "https://defillama.com/protocol/pump.fun"
+        }
+      },
       "firstDate": "2024-03-01",
       "icon": "https://icons.llamao.fi/icons/protocols/pump.fun",
       "defillamaUrl": "https://defillama.com/protocol/pump.fun"
@@ -85,6 +132,7 @@
       "fees30d": 22087453,
       "revenueAllTime": 2187733513,
       "feesAllTime": 2187733513,
+      "earningsAllTime": null,
       "firstDate": "2020-02-15",
       "icon": "https://icons.llamao.fi/icons/chains/rsz_tron.jpg",
       "defillamaUrl": "https://defillama.com/chain/Tron"
@@ -101,6 +149,15 @@
       "fees30d": 36032465,
       "revenueAllTime": 160191799,
       "feesAllTime": 303762393,
+      "earningsAllTime": {
+        "value": 160200000,
+        "coverage": "2026 YTD",
+        "definition": "DeFiLlama protocol earnings: gross protocol revenue minus cost of revenue. Earnings were $0 across 2023–2025 (the fee-free era), so the all-time total is the 2026 figure.",
+        "source": {
+          "label": "DeFiLlama — Polymarket International",
+          "url": "https://defillama.com/protocol/polymarket-international"
+        }
+      },
       "firstDate": "2023-05-04",
       "icon": "https://icons.llamao.fi/icons/protocols/polymarket-international",
       "defillamaUrl": "https://defillama.com/protocol/polymarket-international"
@@ -117,6 +174,15 @@
       "fees30d": 26901566,
       "revenueAllTime": 791828500,
       "feesAllTime": 1313547623,
+      "earningsAllTime": {
+        "value": 792300000,
+        "coverage": "Q4 2019 – Q4 2026 (partial)",
+        "definition": "DeFiLlama protocol earnings (lending-adapter scope): gross protocol revenue minus cost of revenue.",
+        "source": {
+          "label": "DeFiLlama — Sky Lending",
+          "url": "https://defillama.com/protocol/sky-lending"
+        }
+      },
       "firstDate": "2019-11-18",
       "icon": "https://icons.llamao.fi/icons/protocols/sky-lending",
       "defillamaUrl": "https://defillama.com/protocol/sky-lending"
@@ -133,6 +199,7 @@
       "fees30d": 14150944,
       "revenueAllTime": 211463603,
       "feesAllTime": 211463603,
+      "earningsAllTime": null,
       "firstDate": "2025-12-13",
       "icon": "https://icons.llamao.fi/icons/protocols/grayscale",
       "defillamaUrl": "https://defillama.com/protocol/grayscale"
@@ -149,6 +216,15 @@
       "fees30d": 10091564,
       "revenueAllTime": 79313033,
       "feesAllTime": 79313033,
+      "earningsAllTime": {
+        "value": 79650000,
+        "coverage": "Q4 2026",
+        "definition": "DeFiLlama protocol earnings for Q4 2026, the protocol's entire recorded history. Around 85% of the figure is LP surplus — net trader losses against the protocol-owned LP pool — not fee margin.",
+        "source": {
+          "label": "DeFiLlama — Papertrade",
+          "url": "https://defillama.com/protocol/papertrade"
+        }
+      },
       "firstDate": "2026-10-10",
       "icon": null,
       "defillamaUrl": "https://defillama.com/protocol/papertrade"
@@ -166,6 +242,7 @@
       "fees30d": 8920198,
       "revenueAllTime": 172134949,
       "feesAllTime": 172134949,
+      "earningsAllTime": null,
       "firstDate": "2025-06-07",
       "icon": "https://icons.llamao.fi/icons/protocols/world-liberty-financial",
       "defillamaUrl": "https://defillama.com/protocol/world-liberty-financial"

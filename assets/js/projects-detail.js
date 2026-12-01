@@ -7,9 +7,14 @@
 
    Round #24 added: the Cumulative revenue KPI (the baked all-time
    total of the full daily series, with its first recorded day) and the
-   Earnings · 30d KPI — DeFiLlama's public API reports no earnings
-   series for these protocols, so until a bake carries earnings30d the
-   card honestly shows — instead of a derived number. The chart gained
+   Earnings KPI — DeFiLlama's public API reports no earnings series
+   for these protocols, so the card showed — instead of a derived
+   number. Round #46: the snapshot now bakes earningsAllTime per
+   project (issuer-reported profits for Tether and Circle, DeFiLlama
+   protocol earnings for five more; value, coverage window, definition
+   and source all recorded in the data file), and the card shows that
+   figure with its coverage window. Projects with no defensible
+   earnings figure keep the honest —. The chart gained
    a bar mode beside the area mode: the visible window's days aggregate
    into monthly bars, fully inside the same pan/zoom window model.
 
@@ -653,13 +658,18 @@ function renderKpiExtras() {
   $('kpiCumulativeNote').textContent = firstDate
     ? t('projects.sinceDate').replace('{date}', fmtAsOf(firstDate))
     : t('projects.daysRecorded').replace('{days}', String(series?.revenue?.length || 0));
-  /* Earnings: only a figure DeFiLlama itself reports as earnings is
-     ever shown. The public API reports none for these protocols, so
-     the baked snapshot carries no earnings30d and the card shows —
-     with the reason as its sub-line. Never derived from revenue/fees. */
-  if (project.earnings30d != null) {
-    $('kpiEarnings').textContent = fmtUsdExact(project.earnings30d);
-    $('kpiEarningsNote').textContent = t('projects.earningsNote');
+  /* Earnings: the snapshot's baked all-time figure, shown with its
+     coverage window as the sub-line. Provenance is mixed and recorded
+     per project in the data (issuer-reported profits for Tether and
+     Circle; DeFiLlama protocol earnings for five others). A project
+     whose earningsAllTime is null has no defensible figure anywhere
+     and the card shows — with the reason. Never derived here from
+     revenue/fees. A figure carrying the "at least" qualifier (a sum
+     of reported lower bounds) wears its ≥. */
+  const earnings = project.earningsAllTime;
+  if (earnings?.value != null) {
+    $('kpiEarnings').textContent = `${earnings.qualifier === 'at least' ? '≥' : ''}${fmtUsdExact(earnings.value)}`;
+    $('kpiEarningsNote').textContent = earnings.coverage || t('projects.earningsNote');
   } else {
     $('kpiEarnings').textContent = '—';
     $('kpiEarningsNote').textContent = t('projects.earningsNotReported');

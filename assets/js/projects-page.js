@@ -193,8 +193,12 @@ const DONUT_COLORS = {
   papertrade: 'var(--seg-other)',
 };
 
-const cumulativeState = { bar: 0, donut: -1 };
+const cumulativeState = { bar: 0, donut: -1, zoom: null };
 let cumulativeWidth = 0;
+/* The bar chart's current zoom applier, registered by its builder so
+   renderCumulative can re-run it once the rebuilt panel is attached
+   (a detached stage has no width to lay labels out against). */
+let cumulativeApplyZoom = null;
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -230,74 +234,234 @@ function labelWidth(text) {
   return measureCtx.measureText(text).width + 2;
 }
 
-/* Bar x labels: every short name at desktop width, thinned greedily
-   at phone width — a label is kept only when its box clears the
-   previously kept label's box by 4px (the yearly chart's min-gap
-   discipline), so two painted labels can never touch. A thinned
-   label keeps its empty slot, so the columns stay one rhythm. */
-function visibleBarLabels(width, labels) {
-  const visible = new Set();
-  if (!(width > 0)) {
-    labels.forEach((_, index) => visible.add(index));
-    return visible;
-  }
-  const gap = 10;
-  const colW = (width - gap * (labels.length - 1)) / labels.length;
-  let lastRight = -Infinity;
-  labels.forEach((label, index) => {
-    const centre = colW / 2 + index * (colW + gap);
-    const w = labelWidth(label);
-    const left = Math.max(0, Math.min(centre - w / 2, width - w));
-    if (left >= lastRight + 4) {
-      visible.add(index);
-      lastRight = left + w;
-    }
-  });
-  return visible;
-}
+/* Bar x labels under pan/zoom (round #46): a label is placed only
+   when its box — centred on its band, clamped inside the stage —
+   clears the previously placed box in its row by 4px (the yearly
+   chart's min-gap discipline), dropping to a second staggered row
+   before it is ever dropped entirely, so two painted labels can
+   never touch. At the full 10-bar span some labels still yield; in
+   a zoomed window every in-window label fits across the two rows. */
 
-/* The launchpad cumulative chart's mechanics (Pattern A): one button
-   column per project, bar height against max x 1.2 for >=18%
-   headroom, tapping a column pins its figures into the readout. The
-   cumulative figure is a v12 speed counter whose element persists
-   across selections within one build. No per-bar value labels — the
-   readout carries the values. */
+/* The cumulative bar chart (Pattern A mechanics, reworked in round
+   #46 per akk's annotated screenshot). The readout is now a simple
+   earnings header: logo + name on the first row, the cumulative
+   revenue as the big headline stat directly below it (a v12 speed
+   counter whose element persists across selections within one
+   build), and Share + since as a secondary stat row under the value.
+   No per-bar value labels — the header carries the values.
+
+   The bars pan and zoom on the yearly airdrop chart's model (round
+   #41) ported to DOM bands: the domain is [0, rows] in band
+   coordinates, cumulativeState.zoom is null at the full domain or a
+   { z0, z1 } window clamped to [3 bands, full]; the track is sized
+   and translated so band i's centre lands at (i + 0.5 − z0) pitches,
+   and the stage clips it. Bar heights stay scaled against the GLOBAL
+   max x 1.2 (>=18% headroom) at any zoom, so panning never rescales
+   a bar. Each column carries the project's mark above its name
+   under the bar; icon + label are part of the column's hit area. */
 function cumulativeBarChart(rows, total) {
+  const count = rows.length;
   const max = Math.max(...rows.map((project) => project.revenueAllTime));
-  const readout = el('div', { class: 'lp-readout' });
+  const header = el('div', { class: 'cum-head' });
   const cumulativeValueEl = el('strong', { class: 'num' });
   const columns = [];
+  const nameEls = [];
+  const labels = rows.map((project) => SHORT_NAMES[project.slug] || project.name.split(/\s+/)[0]);
+
   const select = (index) => {
     cumulativeState.bar = index;
     columns.forEach((column, i) => column.classList.toggle('is-active', i === index));
     const project = rows[index];
     setSpeedValue(cumulativeValueEl, fmtUsdExact(project.revenueAllTime));
-    readout.replaceChildren(
-      projectMark(project, 28),
-      el('strong', {}, project.name),
-      readoutStat(t('projects.cumulativeRevenue'), cumulativeValueEl,
+    header.replaceChildren(
+      el('div', { class: 'cum-head-id' },
+        projectMark(project, 40),
+        el('strong', { class: 'cum-head-name' }, project.name)),
+      el('div', { class: 'cum-head-value' }, cumulativeValueEl),
+      el('div', { class: 'cum-head-sub' },
+        readoutStat(t('table.share'), fmtPct((project.revenueAllTime / total) * 100)),
         project.firstDate
-          ? t('projects.sinceDate').replace('{date}', fmtAsOf(project.firstDate))
-          : ''),
-      readoutStat(t('table.share'), fmtPct((project.revenueAllTime / total) * 100)),
+          ? el('span', { class: 'cum-since' },
+            t('projects.sinceDate').replace('{date}', fmtAsOf(project.firstDate)))
+          : null),
     );
   };
-  const labels = rows.map((project) => SHORT_NAMES[project.slug] || project.name.split(/\s+/)[0]);
-  const visible = visibleBarLabels($('projectCumulative')?.clientWidth || 0, labels);
-  const chart = el('div', { class: 'lp-chart' }, ...rows.map((project, index) => {
+
+  /* --- Pan + zoom state, the airdrop chart's band model. The
+     gesture state lives in this closure, and the window itself in
+     cumulativeState, so a rebuild (locale, resize) keeps the zoom. */
+  const MIN_ZOOM_BANDS = 3;
+  const pointers = new Map();
+  let gesture = null;
+  let suppressClick = false;
+  let applyQueued = false;
+  const zoomSpan = () => (cumulativeState.zoom
+    ? cumulativeState.zoom.z1 - cumulativeState.zoom.z0 : count);
+  const zoomZ0 = () => (cumulativeState.zoom ? cumulativeState.zoom.z0 : 0);
+  const setZoom = (start, span) => {
+    const clampedSpan = Math.min(Math.max(span, Math.min(MIN_ZOOM_BANDS, count)), count);
+    const clampedStart = Math.min(Math.max(start, 0), count - clampedSpan);
+    cumulativeState.zoom = clampedSpan >= count
+      ? null
+      : { z0: clampedStart, z1: clampedStart + clampedSpan };
+  };
+
+  const stage = el('div', { class: 'cum-stage pz-stage' });
+  const track = el('div', { class: 'cum-track' });
+  rows.forEach((project, index) => {
+    const nameEl = el('span', { class: 'lp-bar-name cum-bar-name' }, labels[index]);
+    nameEls.push(nameEl);
     const column = el('button', {
-      type: 'button', class: 'lp-bar-col',
-      onclick: () => select(index),
+      type: 'button', class: 'lp-bar-col cum-col',
+      onclick: () => { if (!suppressClick) select(index); },
     },
       el('span', { class: 'lp-bar' },
         el('i', { style: { height: `${(project.revenueAllTime / (max * 1.2)) * 100}%` } })),
-      el('span', { class: 'lp-bar-name' }, visible.has(index) ? labels[index] : ''),
+      el('span', { class: 'cum-bar-meta' },
+        el('span', { class: 'cum-bar-icon' }, projectMark(project, 28)),
+        nameEl),
     );
     columns.push(column);
-    return column;
-  }));
-  select(Math.min(cumulativeState.bar, rows.length - 1));
-  return el('div', {}, readout, chart);
+    track.append(column);
+  });
+  stage.append(track);
+
+  /* Label placement for the current window: see the note above
+     labelWidth. LABEL_STEP is the name's line box (12px at 1.25). */
+  const LABEL_STEP = 15;
+  const layoutLabels = (width, span, z0) => {
+    const pitch = width / span;
+    const rowsRight = [-Infinity, -Infinity];
+    nameEls.forEach((nameEl, index) => {
+      const cx = (index + 0.5 - z0) * pitch;
+      if (!(cx > -pitch / 2 && cx < width + pitch / 2)) {
+        nameEl.style.visibility = 'hidden';
+        return;
+      }
+      /* +6px over the canvas measure, so a slightly wider real
+         render still honours the 4px clearance the pass promises. */
+      const w = labelWidth(labels[index]) + 6;
+      const left = Math.min(Math.max(cx - w / 2, 0), Math.max(width - w, 0));
+      let placedRow = -1;
+      for (let row = 0; row < 2; row += 1) {
+        if (left >= rowsRight[row] + 4) { placedRow = row; break; }
+      }
+      if (placedRow < 0) {
+        nameEl.style.visibility = 'hidden';
+        return;
+      }
+      rowsRight[placedRow] = left + w;
+      nameEl.style.visibility = '';
+      nameEl.style.transform = `translate(${(left + w / 2 - cx).toFixed(1)}px, ${placedRow * LABEL_STEP}px)`;
+    });
+  };
+
+  const applyZoom = () => {
+    const span = zoomSpan();
+    const z0 = zoomZ0();
+    track.style.width = `${(count / span) * 100}%`;
+    track.style.transform = `translateX(${-(z0 / count) * 100}%)`;
+    const width = stage.clientWidth || 0;
+    if (width > 0) layoutLabels(width, span, z0);
+  };
+  const scheduleApply = () => {
+    if (applyQueued) return;
+    applyQueued = true;
+    requestAnimationFrame(() => { applyQueued = false; applyZoom(); });
+  };
+  cumulativeApplyZoom = applyZoom;
+
+  /* Gestures, mirroring the airdrop chart: pointer capture rides on
+     the pressed element itself, so a tap still delivers its click to
+     the column button; a drag past the 4px threshold pans instead,
+     and the click it ends with is suppressed. The stage carries
+     touch-action: pan-y (see .cum-stage), so vertical gestures keep
+     scrolling the page while horizontal ones pan. */
+  const coordAtClientX = (clientX) => {
+    const box = stage.getBoundingClientRect();
+    return zoomZ0() + (((clientX - box.left) / box.width) * zoomSpan());
+  };
+  stage.addEventListener('pointerdown', (event) => {
+    try { event.target.setPointerCapture?.(event.pointerId); } catch { /* older engines */ }
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 1) {
+      gesture = { moved: false, winZ0: zoomZ0(), span: zoomSpan(), x0: event.clientX };
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      gesture = {
+        pinch: true,
+        moved: true,
+        dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+        span: zoomSpan(),
+        midCoord: coordAtClientX((a.x + b.x) / 2),
+      };
+      stage.classList.add('is-dragging');
+    }
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (pointers.has(event.pointerId)) {
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    }
+    if (gesture?.pinch && pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const newSpan = gesture.span * (gesture.dist / dist);
+      const box = stage.getBoundingClientRect();
+      const frac = Math.min(Math.max(((a.x + b.x) / 2 - box.left) / box.width, 0), 1);
+      setZoom(gesture.midCoord - frac * newSpan, newSpan);
+      scheduleApply();
+      return;
+    }
+    if (gesture && !gesture.pinch && pointers.size === 1) {
+      const dx = event.clientX - gesture.x0;
+      if (Math.abs(dx) > 4) gesture.moved = true;
+      if (gesture.moved) {
+        stage.classList.add('is-dragging');
+        const box = stage.getBoundingClientRect();
+        const dCoord = -((dx / box.width) * gesture.span);
+        setZoom(gesture.winZ0 + dCoord, gesture.span);
+        scheduleApply();
+      }
+    }
+  });
+  const endPointer = (event) => {
+    const finished = gesture;
+    pointers.delete(event.pointerId);
+    if (pointers.size === 1 && finished?.pinch) {
+      /* One finger lifted mid-pinch: the remaining finger keeps
+         panning, re-anchored on the current window. */
+      const [remaining] = [...pointers.values()];
+      gesture = { moved: true, winZ0: zoomZ0(), span: zoomSpan(), x0: remaining.x };
+      return;
+    }
+    if (pointers.size) return;
+    gesture = null;
+    stage.classList.remove('is-dragging');
+    if (finished?.moved) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+    }
+  };
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+  stage.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const box = stage.getBoundingClientRect();
+    const frac = Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1);
+    const centreCoord = zoomZ0() + frac * zoomSpan();
+    const newSpan = zoomSpan() * Math.exp(event.deltaY * 0.0015);
+    setZoom(centreCoord - frac * newSpan, newSpan);
+    scheduleApply();
+  }, { passive: false });
+  stage.addEventListener('dblclick', () => {
+    if (!cumulativeState.zoom) return;
+    cumulativeState.zoom = null;
+    applyZoom();
+  });
+
+  select(Math.min(cumulativeState.bar, count - 1));
+  applyZoom();
+  return el('div', {}, header, stage);
 }
 
 /* Share donut on the tokenomics model: SVG arcs at their true
@@ -422,6 +586,9 @@ function renderCumulative() {
     cumulativeBarChart(rows, total),
     cumulativeDonut(rows, total),
   );
+  /* The chart was built detached, so its stage had no width for the
+     label layout; re-apply the zoom now that it is in the document. */
+  requestAnimationFrame(() => cumulativeApplyZoom?.());
 }
 
 async function init() {
@@ -456,9 +623,10 @@ window.addEventListener('localechange', () => {
   setStatus(t('projects.statusReady', 'Top 10 by revenue · 30 days'), 'ok');
 });
 
-/* The bar labels' thinning depends on the panel width; rebuild the
-   cumulative panel when that width actually changes (selections are
-   kept in cumulativeState and restored by the builders). */
+/* The bar labels' layout depends on the panel width; rebuild the
+   cumulative panel when that width actually changes (the selection
+   and the zoom window are kept in cumulativeState and restored by
+   the builders). */
 let resizeRaf = 0;
 window.addEventListener('resize', () => {
   if (!state.data || resizeRaf) return;
