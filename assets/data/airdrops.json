@@ -918,7 +918,7 @@
       "airdropDate": "2024-12-17",
       "snapshotDate": null,
       "claimStart": "2024-12-17",
-      "claimEnd": "2025-03-15",
+      "claimEnd": "2025-02-05",
       "totalSupply": 88888888888,
       "maxSupply": 88888888888,
       "maxSupplyNote": "Protocol-defined supply at launch was fixed at 88,888,888,888 PENGU. This is the original maximum; about 12,165,982,697 unclaimed tokens were later burned, leaving an on-chain maximum near 76.72 billion.",
@@ -1040,7 +1040,7 @@
       ],
       "antiSybilRules": [],
       "antiSybilNote": "No sybil-filtering methodology published for this distribution.",
-      "distributionMechanism": "Claim-based on Solana with an 88-day claim window.",
+      "distributionMechanism": "Claim-based on Solana. The window was originally set to run into March 2025, but on 30 January 2025 the team cut it to five more days; claims closed on 5 February 2025 and 12.16B unclaimed PENGU was burned.",
       "airdropVesting": {
         "source": {
           "kind": "press",
@@ -1114,6 +1114,11 @@
           "label": "DropsTab — Pudgy Penguins (PENGU) fundraising",
           "url": "https://DropsTab.com/coins/pudgy-penguins",
           "kind": "funding"
+        },
+        {
+          "label": "Decrypt — PENGU falls as Pudgy Penguins burn $150M in unclaimed tokens (claims closed 5 February 2025)",
+          "url": "https://decrypt.co/304610/pengu-falls-pudgy-penguins-burn-150-million-solana-tokens",
+          "kind": "press"
         }
       ],
       "coingeckoId": "pudgy-penguins",
@@ -2746,21 +2751,21 @@
         }
       },
       "initialClaimants": {
-        "value": 103000,
-        "qualifier": "approximate",
-        "definition": "Eligible addresses that claimed during the six-month claim window.",
-        "asOf": "2022-05-04",
-        "source": {
-          "label": "ENS DAO basics — $ENS token",
-          "url": "https://basics.ensdao.org/ens-token",
-          "kind": "official"
-        }
-      },
-      "finalRecipientAddresses": {
         "value": null,
         "definition": null,
         "asOf": null,
         "source": null
+      },
+      "finalRecipientAddresses": {
+        "value": 103000,
+        "qualifier": "approximate",
+        "definition": "Addresses that claimed ENS across the whole claim window, which ran to 4 May 2022 — about 19.6M of the 25M ENS allocated was claimed, and the unclaimed remainder returned to the DAO treasury.",
+        "asOf": "2022-05-04",
+        "source": {
+          "label": "ENS DAO basics summary — $ENS token",
+          "url": "https://narrativegoldmine.com/notes/pages/ENS",
+          "kind": "research"
+        }
       },
       "averageAllocation": null,
       "medianAllocation": null,
@@ -5250,8 +5255,8 @@
       "chain": "Internet Computer",
       "airdropDate": "2021-05-10",
       "snapshotDate": null,
-      "claimStart": null,
-      "claimEnd": null,
+      "claimStart": "2018-05-30",
+      "claimEnd": "2018-06-08",
       "totalSupply": 469213710,
       "maxSupply": null,
       "maxSupplyNote": "ICP has no fixed cap: new ICP is minted for voting rewards and node provider rewards, while ICP converted to cycles is burned, so supply is inflationary and protocol-defined without a maximum.",
@@ -5348,7 +5353,7 @@
       ],
       "antiSybilRules": [],
       "antiSybilNote": "No sybil-filtering methodology was published; registration ran through CoinList accounts.",
-      "distributionMechanism": "Registered 2018 participants received ICP at the May 2021 Genesis launch through the CoinList distribution rather than a self-serve on-chain claim.",
+      "distributionMechanism": "Eligibility was claimed in 2018: registration with KYC/AML ran on CoinList from 30 May to 8 June 2018. Registered participants then received ICP at the May 2021 Genesis launch directly through their CoinList wallets rather than via a self-serve on-chain claim.",
       "airdropVesting": null,
       "productBeforeToken": "The Internet Computer network itself launched publicly at Genesis on the same date; there was no live public mainnet before the token.",
       "lore": "DFINITY announced its community airdrop in 2018, offering 35 million Swiss francs worth of tokens to mailing-list members who completed KYC through CoinList, with U.S. residents excluded. Recipients then waited almost three years, until the Internet Computer's Mercury Genesis launch in May 2021, for ICP to exist and be distributed to over 50,000 community members through CoinList. ICP opened at a very high valuation and fell sharply in the weeks after launch, making the long-delayed drop a central part of the debate over the launch.",
@@ -5395,6 +5400,11 @@
           "label": "DropsTab — Internet Computer (ICP) fundraising",
           "url": "https://dropstab.com/coins/internet-computer",
           "kind": "funding"
+        },
+        {
+          "label": "Crowdfund Insider — CoinList and DFINITY partner on $35M coin distribution (registration opened 30 May 2018)",
+          "url": "https://www.crowdfundinsider.com/2018/05/134138-largest-airdrop-ever-coinlist-and-dfinity-partner-on-huge-35m-coin-distribution/",
+          "kind": "press"
         }
       ],
       "coingeckoId": "internet-computer",
@@ -6261,10 +6271,15 @@
         }
       },
       "initialClaimants": {
-        "value": null,
-        "definition": null,
-        "asOf": null,
-        "source": null
+        "value": 513907,
+        "qualifier": "exact",
+        "definition": "Addresses that had claimed ZK as of 19–20 June 2024, per Dune Analytics figures reported by ForkLog — more than 225,000 addresses had claimed within two hours of the 17 June 2024 claim open, and 491,000+ by 18 June.",
+        "asOf": "2024-06-19",
+        "source": {
+          "label": "ForkLog — 41% of major ZKsync airdrop recipients have sold their tokens (Dune Analytics)",
+          "url": "https://forklog.com/en/41-of-major-zksync-airdrop-recipients-have-sold-their-tokens/",
+          "kind": "press"
+        }
       },
       "finalRecipientAddresses": {
         "value": null,
@@ -7010,10 +7025,15 @@
         }
       },
       "initialClaimants": {
-        "value": null,
-        "definition": null,
-        "asOf": null,
-        "source": null
+        "value": 28441,
+        "qualifier": "exact",
+        "definition": "Addresses that had claimed ENA as of 9 April 2024, per Dune Analytics figures reported by CoinTeeth — up from 23,368 on 3 April, with 269,432,454 ENA (about 36% of the allocation) claimed by that date.",
+        "asOf": "2024-04-09",
+        "source": {
+          "label": "CoinTeeth — Ethena ENA claimants (Dune Analytics)",
+          "url": "https://www.cointeeth.com/news-flash/485521",
+          "kind": "press"
+        }
       },
       "finalRecipientAddresses": {
         "value": null,
@@ -7331,7 +7351,7 @@
       "airdropDate": "2022-01-10",
       "snapshotDate": null,
       "claimStart": "2022-01-10",
-      "claimEnd": null,
+      "claimEnd": "2022-01-20",
       "totalSupply": 1000000000,
       "maxSupply": 1000000000,
       "maxSupplyNote": "Official LooksRare tokenomics state a total/maximum supply of 1,000,000,000 LOOKS, with 12% (120,000,000) allocated to the airdrop; later emission cuts affected reward schedules, not the 1 billion cap.",
@@ -7435,7 +7455,7 @@
         "Listed an NFT for sale on LooksRare before claiming."
       ],
       "antiSybilRules": [],
-      "distributionMechanism": "Claimed on LooksRare's site, tiered by historical OpenSea volume; claimants first had to list an NFT for sale on LooksRare.",
+      "distributionMechanism": "Claimed on LooksRare's site, tiered by historical OpenSea volume; claimants first had to list an NFT for sale on LooksRare. The original claim window ran 10 days from 10 January 2022 (to 20 January); it was extended for a Trezor/EIP-712 signing bug, with no replacement deadline printed.",
       "airdropVesting": null,
       "productBeforeToken": "the LooksRare marketplace and the LOOKS token launched on the same day, 10 January 2022.",
       "lore": "LooksRare launched on 10 January 2022 as a vampire attack on OpenSea, airdropping LOOKS to OpenSea users who had traded at least 3 ETH between 16 June and 16 December 2021 and listing an NFT on the new marketplace to claim. It undercut OpenSea on fees and pledged 100% of its trading fees to LOOKS stakers. Within a day it recorded over $235 million in volume, but analysts quickly flagged apparent wash trading in royalty-free collections such as Meebits and Loot, where the same NFTs were sold back and forth between the same wallets to farm trading rewards.",
@@ -7472,6 +7492,11 @@
           "label": "LooksRare Docs — LOOKS Tokenomics",
           "url": "https://docs.looksrare.org/about/looks-tokenomics",
           "kind": "official"
+        },
+        {
+          "label": "ChainCatcher — LooksRare airdrop claim window (original 10-day deadline, 20 January 2022)",
+          "url": "https://www.chaincatcher.com/en/article/2068839",
+          "kind": "press"
         }
       ],
       "coingeckoId": "looksrare",
@@ -7638,7 +7663,7 @@
       "eligibleWallets": {
         "value": 55200,
         "qualifier": "approximate",
-        "definition": "Wallets eligible for the first distribution. Contemporary counts differ: Dune Analytics figures reported at launch put eligibility at over 55,200 wallets, while Our Network's post-distribution research counted about 58,000 recipient wallets; the two counts measure eligibility and receipt at different times.",
+        "definition": "Trader wallets eligible for the first distribution — the eligible trader cohort only; liquidity providers were a separate cohort. Contemporary counts differ: Dune Analytics figures reported at launch put trader eligibility at over 55,200 wallets, while Our Network's post-distribution research counted about 58,000 recipient wallets across traders and LPs; the two counts measure different funnel steps.",
         "source": {
           "label": "1inch — The 1INCH token: pioneering DeFi governance and utility",
           "url": "https://1inch.com/blog/post/1inch-token-pioneering-defi-governance-and-utility",
@@ -7646,16 +7671,26 @@
         }
       },
       "initialClaimants": {
-        "value": null,
-        "definition": null,
-        "asOf": null,
-        "source": null
+        "value": 26174,
+        "qualifier": "exact",
+        "definition": "Wallets that had claimed 1INCH by a later snapshot on launch day, 25 December 2020, per ForkLog — an earlier reading the same day counted 15,652 wallets (55.8M 1INCH) as of 14:00 Moscow time.",
+        "asOf": "2020-12-25",
+        "source": {
+          "label": "ForkLog — 1inch launches its namesake governance token, distributed to users",
+          "url": "https://forklog.com/en/defi-project-1inch-launches-its-namesake-governance-token-with-a-portion-distributed-to-users/",
+          "kind": "press"
+        }
       },
       "finalRecipientAddresses": {
-        "value": null,
-        "definition": null,
+        "value": 58000,
+        "qualifier": "approximate",
+        "definition": "Unique wallets that received 1INCH in the Christmas 2020 distribution — aggregator traders and liquidity providers combined — per Our Network’s Deep Dive #1 research (13 January 2021). A different funnel step from eligibleWallets, which counts the eligible trader cohort only.",
         "asOf": null,
-        "source": null
+        "source": {
+          "label": "Our Network — Deep Dive #1 (1INCH recipient wallets)",
+          "url": "https://ournetwork.substack.com/p/our-network-deep-dive-1",
+          "kind": "research"
+        }
       },
       "averageAllocation": null,
       "medianAllocation": null,
@@ -9292,7 +9327,7 @@
       "airdropDate": "2023-02-14",
       "snapshotDate": null,
       "claimStart": "2023-02-14",
-      "claimEnd": null,
+      "claimEnd": "2023-04-15",
       "totalSupply": 3000000000,
       "maxSupply": 3000000000,
       "maxSupplyNote": null,
@@ -9436,6 +9471,11 @@
           "label": "Clay — How Much Did Blur Raise?",
           "url": "https://www.clay.com/dossier/blur-funding",
           "kind": "funding"
+        },
+        {
+          "label": "Derived: Blur’s stated 60-day claim window (“You have 60 days to claim your BLUR”, via Bankless) counted from the 14 February 2023 launch ends 15 April 2023; Boxmining prints 16 April on inclusive counting",
+          "url": "https://www.bankless.com/blur-day",
+          "kind": "derived"
         }
       ],
       "coingeckoId": "blur",
@@ -9598,7 +9638,7 @@
       "airdropDate": "2023-11-20",
       "snapshotDate": null,
       "claimStart": "2023-11-20",
-      "claimEnd": null,
+      "claimEnd": "2024-01-05",
       "totalSupply": 3000000000,
       "maxSupply": 3000000000,
       "maxSupplyNote": null,
@@ -9752,6 +9792,11 @@
           "label": "Clay — How Much Did Blur Raise?",
           "url": "https://www.clay.com/dossier/blur-funding",
           "kind": "funding"
+        },
+        {
+          "label": "Derived: Blur’s stated 45-day claim window (“You have 45 days to claim your $BLUR”, announced 21 November 2023, via The Block) counted from the Season 2 claim open ends 5 January 2024",
+          "url": "https://www.theblock.co/news/markets/2023-11-24-blur-price-doubles-following-season-2-airdrop-and-binance-listing-264615",
+          "kind": "derived"
         }
       ],
       "coingeckoId": "blur",
@@ -9920,7 +9965,7 @@
       "airdropDate": "2022-10-19",
       "snapshotDate": null,
       "claimStart": "2022-10-19",
-      "claimEnd": null,
+      "claimEnd": "2022-10-25",
       "totalSupply": 1000000000,
       "maxSupply": null,
       "maxSupplyNote": "APT had no protocol-defined maximum supply at launch: the initial supply was 1 billion APT and total supply grows over time through staking rewards, with no hard ceiling in the original design. A later Aptos Foundation tokenomics update (AIP-140, proposed February 2026) proposed introducing a 2.1 billion APT hard cap precisely because APT 'currently has no maximum on its total supply', so no max supply is reported here.",
@@ -9969,10 +10014,15 @@
         "source": null
       },
       "finalRecipientAddresses": {
-        "value": null,
-        "definition": null,
+        "value": 124828,
+        "qualifier": "exact",
+        "definition": "Participants who received APT in the retroactive airdrop: the Aptos Foundation announced 23,454,750 APT distributed to 124,828 participants (19 October 2022). A different funnel step from eligibleWallets (110,235): the Foundation’s participant count and the testnet/NFT eligibility count cover different cohorts.",
         "asOf": null,
-        "source": null
+        "source": {
+          "label": "Aptos Foundation — Aptos Airdrop Announcement",
+          "url": "https://aptosnetwork.com/currents/aptos-airdrop-announcement",
+          "kind": "official"
+        }
       },
       "averageAllocation": null,
       "medianAllocation": null,
@@ -10059,6 +10109,11 @@
           "label": "DeFiLlama — Aptos total raised",
           "url": "https://defillama.com/chain/aptos?appRevenue=true&",
           "kind": "funding"
+        },
+        {
+          "label": "GizmoTimes — Aptos rewards early testnet users (Foundation claim page: available to claim until October 25, 2022)",
+          "url": "https://www.gizmotimes.com/blockchain/cryptocurrency/aptos-rewards-early-testnet-users-with-150-apt-tokens-each/44934",
+          "kind": "press"
         }
       ],
       "coingeckoId": "aptos",
@@ -10601,7 +10656,7 @@
       "antiSybilRules": [
         "JitoSOL user eligibility was screened for sybils before the points tally was finalised."
       ],
-      "distributionMechanism": "Retrospective tiered claim based on Jito Points and network role, from a 25 November 2023 snapshot covering activity from January 2023; the claim window ran 18 months, with unclaimed tokens then moving to the DAO treasury.",
+      "distributionMechanism": "Retrospective tiered claim based on Jito Points and network role, from a 25 November 2023 snapshot covering activity from January 2023; the claim window ran 18 months from the 7 December 2023 token generation — CoinMarketCap Academy prints it as open “until June 7, 2025” — with unclaimed tokens then moving to the DAO treasury.",
       "airdropVesting": {
         "source": {
           "kind": "official",
@@ -10845,7 +10900,7 @@
       "airdropDate": "2021-05-25",
       "snapshotDate": null,
       "claimStart": "2021-05-25",
-      "claimEnd": null,
+      "claimEnd": "2021-06-24",
       "totalSupply": 100000000,
       "maxSupply": 100000000,
       "maxSupplyNote": null,
@@ -10978,6 +11033,11 @@
           "label": "Gitcoin — Gitcoin grows treasury to accelerate open source",
           "url": "https://www.gitcoin.co/blog/gitcoin-grows-treasury-to-accelerate-open-source",
           "kind": "funding"
+        },
+        {
+          "label": "Derived: Gitcoin’s official 30-day claim window (GTC Distribution Q&A) counted from the 25 May 2021 launch ends 24 June 2021; a 26 June 2021 governance post already treats the window as closed, with 2,000,000+ GTC unclaimed",
+          "url": "https://gov.gitcoin.co/t/gtc-distribution-q-a/3253",
+          "kind": "derived"
         }
       ],
       "coingeckoId": "gitcoin",
