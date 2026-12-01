@@ -13,8 +13,13 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 24px;
   align-items: end;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
+
+/* The board follows the yearly chart directly; pull it up so the two
+   panels read as one continuous section instead of floating apart
+   (round #38). */
+.airdrop-year-panel + .airdrop-top30-panel { margin-top: -8px; }
 
 .airdrop-top30-title-row {
   display: flex;

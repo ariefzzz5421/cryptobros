@@ -472,35 +472,71 @@ export function renderAirdropChart(holder) {
        has none. Labels are centred on their bar and clamped into the
        plot on both sides, like the tooltip. */
     const CHAR_W = 8.8; /* ≈ px per character of .chart-bar-value (13px/700) */
-    const totalLabel = (index, value) => {
-      const labelText = fmtUsd(value, 2);
-      const halfWidth = (labelText.length * CHAR_W) / 2;
-      const labelX = Math.min(
-        Math.max(centerX(index), pad.left + halfWidth),
-        width - pad.right - halfWidth,
-      );
-      const node = svgNode('text', {
-        x: labelX, y: Math.max(y(value) - 8, 13),
-        class: 'chart-bar-value', 'pointer-events': 'none',
-      });
-      node.textContent = labelText;
-      root.append(node);
-    };
     const isolatedLogoSrc = isolatedSegment && isolatedSegment.name !== 'Other'
       ? airdropLogoUrl({ symbol: isolatedSegment.name, project: isolatedSegment.project })
       : null;
+    /* Labels are collected first, then staggered: on narrow plots the
+       centred labels of neighbouring bars are wider than the bar pitch
+       and collide on one line, so each label takes the lowest 16px
+       step whose previous label it clears horizontally (round #38).
+       On wide plots nothing collides and every label stays on step 0,
+       exactly as before. */
+    const LABEL_STEP = 16;
+    const LABEL_GAP = 6;
+    const pendingLabels = [];
+    const collectLabel = (index, value, halfWidth) => {
+      const center = Math.min(
+        Math.max(centerX(index), pad.left + halfWidth),
+        width - pad.right - halfWidth,
+      );
+      pendingLabels.push({ index, value, center, halfWidth });
+    };
+    if (isolatedSegment) {
+      const markWidth = isolatedLogoSrc ? 18 : 10;
+      data.years.forEach((year, index) => {
+        const value = isolatedSegment.values[index];
+        if (value > 0) {
+          collectLabel(index, value, (markWidth + 4 + fmtUsd(value, 2).length * CHAR_W) / 2);
+        }
+      });
+    } else {
+      data.years.forEach((year, index) => {
+        const value = data.totals[index];
+        if (value > 0) collectLabel(index, value, (fmtUsd(value, 2).length * CHAR_W) / 2);
+      });
+    }
+    const levelRight = [];
+    const labelLevel = new Map();
+    for (const label of pendingLabels) {
+      const left = label.center - label.halfWidth;
+      const right = label.center + label.halfWidth;
+      let level = 0;
+      while (levelRight[level] != null && left < levelRight[level] + LABEL_GAP) level += 1;
+      levelRight[level] = right;
+      labelLevel.set(label.index, level);
+    }
+    const labelBaseline = (index, value) => Math.max(
+      y(value) - 8 - (labelLevel.get(index) || 0) * LABEL_STEP,
+      14,
+    );
+    const totalLabel = (index, value) => {
+      const label = pendingLabels.find((entry) => entry.index === index);
+      const node = svgNode('text', {
+        x: label.center, y: labelBaseline(index, value),
+        class: 'chart-bar-value', 'pointer-events': 'none',
+      });
+      node.textContent = fmtUsd(value, 2);
+      root.append(node);
+    };
     const tokenLabel = (index, value) => {
       const labelText = fmtUsd(value, 2);
       const iconSize = 18;
       const gap = 4;
       const markWidth = isolatedLogoSrc ? iconSize : 10;
       const groupWidth = markWidth + gap + labelText.length * CHAR_W;
-      const center = Math.min(
-        Math.max(centerX(index), pad.left + groupWidth / 2),
-        width - pad.right - groupWidth / 2,
-      );
-      const startX = center - groupWidth / 2;
-      const baseline = Math.max(y(value) - 8, 14);
+      const label = pendingLabels.find((entry) => entry.index === index);
+      const startX = label.center - groupWidth / 2;
+      const baseline = labelBaseline(index, value);
       const colourDot = (cx) => svgNode('circle', {
         cx, cy: baseline - 4, r: 5,
         fill: segmentColor(isolatedSegment.name, isolatedIndex), 'pointer-events': 'none',
@@ -524,15 +560,9 @@ export function renderAirdropChart(holder) {
       node.textContent = labelText;
       root.append(node);
     };
-    if (isolatedSegment) {
-      data.years.forEach((year, index) => {
-        const value = isolatedSegment.values[index];
-        if (value > 0) tokenLabel(index, value);
-      });
-    } else {
-      data.years.forEach((year, index) => {
-        if (data.totals[index] > 0) totalLabel(index, data.totals[index]);
-      });
+    for (const label of pendingLabels) {
+      if (isolatedSegment) tokenLabel(label.index, label.value);
+      else totalLabel(label.index, label.value);
     }
 
     const overlay = svgNode('rect', {
