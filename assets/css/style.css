@@ -6505,3 +6505,136 @@ html.page-leaving main {
   .funding-table .funding-date-cell { display: none; }
   .funding-date-sub { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 400; }
 }
+
+/* --- Moment --------------------------------------------------------------
+   Bitcoin price history with the events that moved it: a range select,
+   a linear/log toggle and category chips over one inspectable SVG chart,
+   a pinned readout for the selected event, and the timeline as rows.
+   Category colours are the chart tokens: Collapse chart-5, Regulation
+   chart-2, Macro chart-3, Milestone chart-1, Politics chart-4. */
+.moment-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--space-3);
+}
+.moment-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-basis: 100%;
+}
+.moment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+.moment-chip:hover { border-color: var(--border); color: var(--ink); }
+.moment-chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.moment-chip.is-active {
+  border-color: var(--moment-cat, var(--ink-2));
+  background: color-mix(in srgb, var(--moment-cat, transparent) 12%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+}
+.moment-chip.is-static { cursor: default; }
+.moment-chip.is-static:hover { border-color: var(--border-2); color: var(--ink-2); }
+.moment-chip-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.moment-cursor {
+  min-height: 20px;
+  margin-bottom: var(--space-2);
+  color: var(--muted);
+  font-size: 13px;
+}
+.moment-chart-svg { width: 100%; height: auto; display: block; }
+.moment-area { fill: var(--chart-1); opacity: .12; stroke: none; }
+.moment-line { fill: none; stroke: var(--chart-1); stroke-width: 2; }
+.moment-marker { stroke: var(--plane); stroke-width: 2; cursor: pointer; }
+.moment-marker.cat-collapse { fill: var(--chart-5); }
+.moment-marker.cat-regulation { fill: var(--chart-2); }
+.moment-marker.cat-macro { fill: var(--chart-3); }
+.moment-marker.cat-milestone { fill: var(--chart-1); }
+.moment-marker.cat-politics { fill: var(--chart-4); }
+.moment-marker-ring { fill: none; stroke-width: 1.5; opacity: .55; pointer-events: none; }
+.moment-marker-ring.cat-collapse { stroke: var(--chart-5); }
+.moment-marker-ring.cat-regulation { stroke: var(--chart-2); }
+.moment-marker-ring.cat-macro { stroke: var(--chart-3); }
+.moment-marker-ring.cat-milestone { stroke: var(--chart-1); }
+.moment-marker-ring.cat-politics { stroke: var(--chart-4); }
+.moment-marker-g { cursor: pointer; outline: none; }
+.moment-marker-g:focus-visible .moment-marker { stroke: var(--ink); stroke-width: 2.5; }
+.moment-hover-line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; pointer-events: none; }
+.moment-hover-dot { fill: var(--chart-1); stroke: var(--plane); stroke-width: 2; pointer-events: none; }
+.moment-readout {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-2);
+}
+.moment-readout:empty { display: none; }
+.moment-readout-title { margin: 10px 0 4px; font-size: 20px; }
+.moment-readout-date { color: var(--muted); font-size: 13px; }
+.moment-readout-date strong { color: var(--ink); }
+.moment-readout-summary { margin-top: 10px; }
+.moment-readout-detail { margin-top: 6px; color: var(--ink-2); }
+.moment-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.moment-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--border-2);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.moment-row:last-child { border-bottom: 0; }
+.moment-row:hover { background: var(--ink-04); }
+.moment-row:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.moment-row.is-active { background: var(--ink-04); box-shadow: inset 3px 0 0 var(--chart-1); }
+.moment-row-date {
+  flex: none;
+  width: 92px;
+  padding-top: 2px;
+  font-family: var(--font-outlier);
+  font-size: 12px;
+  color: var(--muted);
+}
+.moment-row-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
+.moment-row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.moment-row-title { font-weight: 600; }
+.moment-row-summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .moment-toolbar { gap: 8px; }
+  .moment-readout-title { font-size: 18px; }
+  .moment-row { gap: 10px; }
+  .moment-row-date { width: 76px; }
+}

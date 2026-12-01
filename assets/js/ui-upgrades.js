@@ -25,6 +25,7 @@ const SEARCH_SEED = [
   { title: 'Launchpads', href: '/launchpads/', type: 'Live market', keywords: 'launchpad fees tokens' },
   { title: 'Memecoin cases', href: '/cases/', type: 'Research', keywords: 'case study token dossier lore' },
   { title: 'Airdrops', href: '/airdrops/', type: 'Research', keywords: 'airdrop distribution wallets allocation' },
+  { title: 'Moment', href: '/moment/', type: 'Research', keywords: 'bitcoin history timeline events crash ftx covid china ban etf trump mt gox' },
   { title: '2026 Breakouts', href: '/2026-memecoins/', type: 'Research', keywords: '100m market cap threshold event memecoin' },
   { title: 'NFT history', href: '/nft/', type: 'Research', keywords: 'nft floor volume collection history' },
   { title: 'NFT 2026', href: '/nft-2026/', type: 'Research', keywords: 'nft launches 2026 floor volume' },

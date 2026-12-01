@@ -1,0 +1,490 @@
+/* Moment page: Bitcoin's weekly price history with the major events that
+   moved it, marked on the curve.
+ *
+ * Both datasets are baked research files — the weekly closes in
+ * assets/data/moment-prices.json and the curated events in
+ * assets/data/moments.json — so the page reads no live feed and invents
+ * nothing: each marker sits on the weekly close nearest its event date,
+ * and the readout quotes that same close.
+ *
+ * The chart follows the halving chart's geometry (view box, axis label
+ * classes, tick thinning by pixel gap) and the v8 §7.1/§7.2 rules: the
+ * range is a compact dropdown box, every marker is focusable and
+ * selectable, and hovering inspects the nearest weekly close. */
+
+import { el, fmtPrice, fmtUsdShort } from './utils.js';
+import { localeTag, t } from './i18n.js';
+import { selectBox } from './select-box.js';
+
+const $ = (id) => document.getElementById(id);
+
+const svgEl = (tag, attrs = {}, ...children) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value != null) node.setAttribute(key, String(value));
+  }
+  node.append(...children);
+  return node;
+};
+
+const CATEGORIES = ['Collapse', 'Regulation', 'Macro', 'Milestone', 'Politics'];
+/* Category colours are the site's chart tokens (tokens.css). The marker
+   fills live in style.css classes; this map carries the same vars for the
+   HTML dots and chips. */
+const CATEGORY_VAR = {
+  Collapse: 'var(--chart-5)',
+  Regulation: 'var(--chart-2)',
+  Macro: 'var(--chart-3)',
+  Milestone: 'var(--chart-1)',
+  Politics: 'var(--chart-4)',
+};
+const CATEGORY_CLASS = {
+  Collapse: 'cat-collapse',
+  Regulation: 'cat-regulation',
+  Macro: 'cat-macro',
+  Milestone: 'cat-milestone',
+  Politics: 'cat-politics',
+};
+const CATEGORY_KEY = {
+  Collapse: 'moment.catCollapse',
+  Regulation: 'moment.catRegulation',
+  Macro: 'moment.catMacro',
+  Milestone: 'moment.catMilestone',
+  Politics: 'moment.catPolitics',
+};
+
+const state = {
+  points: null, // [{ t: ms, v: closeUsd }] ascending
+  events: [], // moments.json events + { ms, close }
+  range: 'all', // 'all' | '2017' | '2020' | '2023'
+  scale: 'linear', // 'linear' | 'log'
+  category: 'All',
+  selectedId: null,
+  geom: null, // geometry of the last chart render, for hover maths
+  hoverLayer: null,
+};
+
+const fmtDate = (ms) => new Intl.DateTimeFormat(localeTag(), {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(ms));
+
+const selectedEvent = () => state.events.find((event) => event.id === state.selectedId) || null;
+
+/* The weekly close nearest a timestamp — markers and readouts quote the
+   price the chart actually plots for that week. */
+function nearestClose(ms) {
+  const points = state.points;
+  let lo = 0;
+  let hi = points.length - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (points[mid].t <= ms) lo = mid; else hi = mid;
+  }
+  return ms - points[lo].t <= points[hi].t - ms ? points[lo] : points[hi];
+}
+
+function rangeStartMs() {
+  if (state.range === 'all') return state.points[0].t;
+  return Date.UTC(Number(state.range), 0, 1);
+}
+
+function visiblePoints() {
+  const start = rangeStartMs();
+  return state.points.filter((point) => point.t >= start);
+}
+
+function visibleEvents(points) {
+  const first = points[0].t;
+  const last = points[points.length - 1].t;
+  return state.events.filter((event) =>
+    event.ms >= first && event.ms <= last
+    && (state.category === 'All' || event.category === state.category));
+}
+
+/* Linear gridlines: a 1/2/2.5/5 step ladder, at most ~6 lines. */
+function linearTicks(domainMax) {
+  const mag = 10 ** Math.floor(Math.log10(domainMax / 4));
+  let step = mag * 10;
+  for (const factor of [1, 2, 2.5, 5, 10]) {
+    if (domainMax / (mag * factor) <= 6) { step = mag * factor; break; }
+  }
+  const ticks = [];
+  for (let v = 0; v <= domainMax + step * 0.001; v += step) ticks.push(v);
+  return ticks;
+}
+
+/* Log gridlines: [1, 2, 5] × 10^k inside the domain, thinned to the
+   [1, 5] set when the full ladder would crowd the axis. */
+function logTicks(lo, hi) {
+  const collect = (factors) => {
+    const ticks = [];
+    for (let k = Math.floor(Math.log10(lo)); k <= Math.ceil(Math.log10(hi)); k++) {
+      for (const factor of factors) {
+        const v = factor * 10 ** k;
+        if (v >= lo && v <= hi) ticks.push(v);
+      }
+    }
+    return ticks;
+  };
+  const full = collect([1, 2, 5]);
+  return full.length > 9 ? collect([1, 5]) : full;
+}
+
+function renderChart() {
+  const host = $('momentChart');
+  if (!host || !state.points) return;
+  const points = visiblePoints();
+  if (!points.length) return;
+
+  const width = Math.max(300, host.clientWidth || 720);
+  const height = width < 560 ? 340 : 400;
+  const view = {
+    left: width < 560 ? 46 : 54,
+    right: 16,
+    top: 14,
+    bottom: 30,
+  };
+  view.plotW = width - view.left - view.right;
+  view.plotH = height - view.top - view.bottom;
+
+  const t0 = points[0].t;
+  const t1 = points[points.length - 1].t;
+  const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
+
+  const values = points.map((point) => point.v);
+  const maxV = Math.max(...values);
+  const minV = Math.min(...values);
+  let yFor;
+  let yTicks;
+  if (state.scale === 'log') {
+    const logLo = Math.log10(minV * 0.7);
+    const logHi = Math.log10(maxV * 1.35);
+    yFor = (v) => view.top + view.plotH
+      - ((Math.log10(Math.max(v, minV * 0.7)) - logLo) / (logHi - logLo)) * view.plotH;
+    yTicks = logTicks(minV * 0.7, maxV * 1.35);
+  } else {
+    /* v8 §5: the domain keeps ≥18% headroom above the series peak. */
+    const domainMax = maxV * 1.2;
+    yFor = (v) => view.top + view.plotH - (v / domainMax) * view.plotH;
+    yTicks = linearTicks(domainMax);
+  }
+  state.geom = { points, xFor, yFor, view, width, height, t0, t1 };
+
+  const svg = svgEl('svg', {
+    class: 'moment-chart-svg',
+    viewBox: `0 0 ${width} ${height}`,
+    'aria-label': 'Bitcoin weekly closing price with major market events marked on the curve.',
+  });
+
+  /* Y grid: dashed lines with compact $ labels ending 8px left of the
+     plot edge, the halving chart's axis treatment. */
+  for (const tick of yTicks) {
+    const y = yFor(tick);
+    svg.append(
+      svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }),
+      svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, fmtUsdShort(tick)),
+    );
+  }
+
+  /* X grid: year ticks thinned to a minimum centre gap — 64px on wide
+     plots, 46px on narrow ones (the halving chart's mobile pass). */
+  const yearsSpan = (t1 - t0) / (365.25 * 86_400_000);
+  const pxPerYear = view.plotW / yearsSpan;
+  const minGap = width < 560 ? 46 : 64;
+  const step = [1, 2, 5, 10, 20].find((candidate) => candidate * pxPerYear >= minGap) || 20;
+  const firstYear = new Date(t0).getUTCFullYear();
+  const lastYear = new Date(t1).getUTCFullYear();
+  const tickYears = [];
+  for (let year = Math.ceil(firstYear / step) * step; year <= lastYear; year += step) {
+    tickYears.push(year);
+  }
+  /* The final year joins only when it clears the previous label — the
+     halving chart's end-tick rule. */
+  if (tickYears.length && lastYear > tickYears[tickYears.length - 1]
+    && (lastYear - tickYears[tickYears.length - 1]) * pxPerYear >= minGap) {
+    tickYears.push(lastYear);
+  }
+  for (const year of tickYears) {
+    const x = xFor(Date.UTC(year, 0, 1));
+    if (x < view.left - 1 || x > view.left + view.plotW + 1) continue;
+    svg.append(
+      svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
+      svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' }, String(year)),
+    );
+  }
+
+  /* Area fill, then the price line itself. */
+  let line = '';
+  points.forEach((point, index) => {
+    line += `${index ? 'L' : 'M'}${xFor(point.t).toFixed(1)} ${yFor(point.v).toFixed(1)}`;
+  });
+  const area = `${line}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
+  svg.append(
+    svgEl('path', { class: 'moment-area', d: area }),
+    svgEl('path', { class: 'moment-line', d: line }),
+  );
+
+  /* Hover layer sits above the line but below the markers, so a marker
+     under the pointer still takes its own clicks. */
+  state.hoverLayer = svgEl('g', { class: 'moment-hover-layer' });
+  svg.append(state.hoverLayer);
+
+  /* Event markers: one focusable group per event inside the range and
+     the active category, seated on the nearest weekly close. */
+  for (const event of visibleEvents(points)) {
+    const x = xFor(event.ms);
+    const y = yFor(event.close);
+    const isSelected = event.id === state.selectedId;
+    const group = svgEl('g', {
+      class: 'moment-marker-g',
+      role: 'button',
+      tabindex: '0',
+      'aria-label': event.title,
+    });
+    group.append(svgEl('title', {}, event.title));
+    if (isSelected) {
+      group.append(svgEl('circle', {
+        class: `moment-marker-ring ${CATEGORY_CLASS[event.category]}`,
+        cx: x, cy: y, r: 12.5,
+      }));
+    }
+    group.append(svgEl('circle', {
+      class: `moment-marker ${CATEGORY_CLASS[event.category]}`,
+      cx: x, cy: y, r: isSelected ? 8 : 5.5,
+    }));
+    group.addEventListener('click', () => select(event.id));
+    group.addEventListener('keydown', (keydownEvent) => {
+      if (keydownEvent.key === 'Enter' || keydownEvent.key === ' ') {
+        keydownEvent.preventDefault();
+        select(event.id);
+      }
+    });
+    svg.append(group);
+  }
+
+  svg.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    const geom = state.geom;
+    if (!geom) return;
+    const rect = svg.getBoundingClientRect();
+    const px = (event.clientX - rect.left) * (geom.width / rect.width);
+    const ms = geom.t0 + ((px - geom.view.left) / geom.view.plotW) * (geom.t1 - geom.t0);
+    let best = null;
+    for (const point of geom.points) {
+      if (!best || Math.abs(point.t - ms) < Math.abs(best.t - ms)) best = point;
+    }
+    if (!best) return;
+    const x = geom.xFor(best.t);
+    const y = geom.yFor(best.v);
+    state.hoverLayer.replaceChildren(
+      svgEl('line', {
+        class: 'moment-hover-line', x1: x, x2: x,
+        y1: geom.view.top, y2: geom.view.top + geom.view.plotH,
+      }),
+      svgEl('circle', { class: 'moment-hover-dot', cx: x, cy: y, r: 4.5 }),
+    );
+    $('momentCursor').textContent = `${fmtDate(best.t)} · ${fmtPrice(best.v)}`;
+  });
+  svg.addEventListener('pointerleave', () => {
+    state.hoverLayer?.replaceChildren();
+    syncCursor();
+  });
+
+  host.replaceChildren(svg);
+  syncCursor();
+}
+
+function syncCursor() {
+  const cursor = $('momentCursor');
+  if (!cursor) return;
+  const event = selectedEvent();
+  cursor.textContent = event ? `${fmtDate(event.ms)} · ${fmtPrice(event.close)}` : '';
+}
+
+function renderReadout() {
+  const host = $('momentReadout');
+  if (!host) return;
+  const event = selectedEvent();
+  if (!event) { host.replaceChildren(); return; }
+  host.replaceChildren(
+    el('span', { class: 'moment-chip is-static' },
+      el('span', { class: 'moment-chip-dot', style: { background: CATEGORY_VAR[event.category] } }),
+      t(CATEGORY_KEY[event.category], event.category),
+    ),
+    el('h3', { class: 'moment-readout-title' }, event.title),
+    el('p', { class: 'moment-readout-date' },
+      `${fmtDate(event.ms)} · ${t('moment.btcWeeklyClose')} `,
+      el('strong', { class: 'num' }, fmtPrice(event.close)),
+    ),
+    el('p', { class: 'moment-readout-summary' }, event.summary),
+    el('p', { class: 'moment-readout-detail' }, event.detail),
+    el('p', { class: 'moment-source' },
+      el('span', { class: 'source-label' }, t('common.source')),
+      el('a', {
+        class: 'source-chip',
+        href: event.source.url,
+        target: '_blank',
+        rel: 'noreferrer',
+      }, event.source.label),
+    ),
+  );
+}
+
+function renderTimeline() {
+  const host = $('momentTimeline');
+  if (!host) return;
+  const rows = state.events.filter((event) =>
+    state.category === 'All' || event.category === state.category);
+  host.replaceChildren(...rows.map((event) => el('button', {
+    type: 'button',
+    class: `moment-row${event.id === state.selectedId ? ' is-active' : ''}`,
+    onclick: () => select(event.id),
+  },
+    el('span', { class: 'moment-row-date' }, fmtDate(event.ms)),
+    el('span', { class: 'moment-row-dot', style: { background: CATEGORY_VAR[event.category] } }),
+    el('span', { class: 'moment-row-main' },
+      el('span', { class: 'moment-row-title' }, event.title),
+      el('span', { class: 'moment-row-summary' }, event.summary),
+    ),
+  )));
+}
+
+function renderChips() {
+  const host = $('momentChips');
+  if (!host) return;
+  const chip = (value, label, category) => {
+    const button = el('button', {
+      type: 'button',
+      class: `moment-chip${state.category === value ? ' is-active' : ''}`,
+      'aria-pressed': String(state.category === value),
+      onclick: () => {
+        state.category = value;
+        renderChips();
+        renderChart();
+        renderTimeline();
+      },
+    },
+      category
+        ? el('span', { class: 'moment-chip-dot', style: { background: CATEGORY_VAR[category] } })
+        : null,
+      label,
+    );
+    if (category && state.category === value) {
+      button.style.setProperty('--moment-cat', CATEGORY_VAR[category]);
+    }
+    return button;
+  };
+  host.replaceChildren(
+    chip('All', t('moment.all'), null),
+    ...CATEGORIES.map((category) => chip(category, t(CATEGORY_KEY[category], category), category)),
+  );
+}
+
+function syncRangeLabels() {
+  const select = $('momentRange');
+  if (!select) return;
+  for (const option of select.options) {
+    option.textContent = option.value === 'all'
+      ? t('moment.rangeAll')
+      : t('moment.rangeSince').replace('{year}', option.value);
+  }
+  select.value = state.range;
+}
+
+function syncScaleToggle() {
+  const group = $('momentScaleToggle');
+  if (!group) return;
+  for (const button of group.querySelectorAll('[data-scale]')) {
+    button.textContent = button.dataset.scale === 'log' ? t('moment.scaleLog') : t('moment.scaleLinear');
+    button.classList.toggle('is-active', button.dataset.scale === state.scale);
+  }
+}
+
+function select(id) {
+  state.selectedId = id;
+  renderChart();
+  renderReadout();
+  renderTimeline();
+}
+
+async function fetchJson(url, label) {
+  const response = await fetch(url, { headers: { accept: 'application/json' } });
+  if (!response.ok) throw new Error(`${label} HTTP ${response.status}`);
+  return response.json();
+}
+
+async function init() {
+  const rangeSelect = $('momentRange');
+  if (rangeSelect) {
+    const slot = rangeSelect.parentElement;
+    slot.append(selectBox(rangeSelect, 'calendar'));
+    rangeSelect.addEventListener('change', () => {
+      state.range = rangeSelect.value;
+      renderChart();
+    });
+  }
+  const scaleGroup = $('momentScaleToggle');
+  if (scaleGroup) {
+    for (const button of scaleGroup.querySelectorAll('[data-scale]')) {
+      button.addEventListener('click', () => {
+        if (state.scale === button.dataset.scale) return;
+        state.scale = button.dataset.scale;
+        syncScaleToggle();
+        renderChart();
+      });
+    }
+  }
+  syncRangeLabels();
+  syncScaleToggle();
+  $('momentCursor').textContent = `${t('common.loading')}…`;
+
+  try {
+    const [prices, moments] = await Promise.all([
+      fetchJson('/assets/data/moment-prices.json', 'Moment prices'),
+      fetchJson('/assets/data/moments.json', 'Moment events'),
+    ]);
+    if (!Array.isArray(prices?.points) || !Array.isArray(moments?.events)) {
+      throw new Error('Moment payload malformed');
+    }
+    state.points = prices.points
+      .map(([sec, close]) => ({ t: sec * 1000, v: close }))
+      .sort((a, b) => a.t - b.t);
+    state.events = moments.events.map((event) => {
+      const ms = Date.parse(event.date);
+      return { ...event, ms, close: nearestClose(ms).v };
+    });
+    state.selectedId = state.events.some((event) => event.id === 'ftx-bankruptcy')
+      ? 'ftx-bankruptcy'
+      : state.events[0]?.id ?? null;
+
+    renderChips();
+    renderChart();
+    renderReadout();
+    renderTimeline();
+
+    let resizeTimer;
+    const observer = new ResizeObserver(() => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderChart, 80);
+    });
+    observer.observe($('momentChart'));
+  } catch (error) {
+    console.error(error);
+    $('momentCursor').textContent = t('common.error');
+    $('momentChart').replaceChildren(el('p', { class: 'error' }, error.message));
+    $('momentTimeline').replaceChildren(el('p', { class: 'error' }, error.message));
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+window.addEventListener('localechange', () => {
+  syncRangeLabels();
+  syncScaleToggle();
+  if (!state.points) return;
+  renderChips();
+  renderChart();
+  renderReadout();
+  renderTimeline();
+});

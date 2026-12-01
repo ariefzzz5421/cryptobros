@@ -74,6 +74,7 @@ const ROUTES = [
   '/airdrops/arkham/',
   '/neobank/',
   '/btc-halving/',
+  '/moment/',
 ];
 
 const WIDTHS = [360, 390, 430, 768, 1440];

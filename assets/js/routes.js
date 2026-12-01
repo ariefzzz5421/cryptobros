@@ -79,6 +79,13 @@ export const ROUTE_COLUMNS = [
         icon: 'M5 5h14v14H5zM12 5v14',
       },
       {
+        href: '/moment/',
+        label: 'Moment',
+        labelId: 'Moment',
+        /* a clock face — the price history and the moments on it */
+        icon: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 6v6l4 2',
+      },
+      {
         href: '/neobank/',
         label: 'Payments',
         labelId: 'Pembayaran',

@@ -1,0 +1,199 @@
+{
+  "events": [
+    {
+      "id": "mt-gox-bankruptcy",
+      "date": "2014-02-28",
+      "title": "Mt. Gox files for bankruptcy",
+      "category": "Collapse",
+      "summary": "Mt. Gox, then the world's dominant bitcoin exchange, filed for bankruptcy protection in Tokyo after revealing that roughly 850,000 BTC had disappeared.",
+      "detail": "The exchange said 750,000 bitcoins belonging to customers and 100,000 of its own were lost, and it reported outstanding debts of ¥6.5 billion ($63.6 million). Mt. Gox had halted withdrawals on February 7 and suspended trading entirely on February 24 before going dark.",
+      "source": {
+        "label": "CoinDesk — Mt. Gox files for bankruptcy, claims $63.6 million debt",
+        "url": "https://www.coindesk.com/markets/2014/02/28/mt-gox-files-for-bankruptcy-claims-636-million-debt",
+        "kind": "press"
+      }
+    },
+    {
+      "id": "china-ico-ban",
+      "date": "2017-09-04",
+      "title": "China bans ICOs and orders exchanges to close",
+      "category": "Regulation",
+      "summary": "The People's Bank of China and six other regulators declared initial coin offerings illegal fundraising and banned them with immediate effect.",
+      "detail": "The September 4 joint statement ordered all ICO activity to halt at once and barred trading platforms from exchanging tokens for fiat currency or other virtual currencies. In the weeks that followed, China's domestic bitcoin exchanges announced they would cease trading, most by September 30, 2017.",
+      "source": {
+        "label": "People's Daily — China bans ICOs as risks abound",
+        "url": "http://en.people.cn/n3/2017/0904/c90000-9264331.html",
+        "kind": "press"
+      }
+    },
+    {
+      "id": "bitcoin-20k-peak-2017",
+      "date": "2017-12-17",
+      "title": "Bitcoin peaks near $20,000 in the ICO mania",
+      "category": "Milestone",
+      "summary": "Bitcoin's first mainstream bull market topped out at $19,783, capping a year in which ICO fundraising and retail speculation drove prices up roughly twenty-fold.",
+      "detail": "The CoinDesk Bitcoin Price Index touched $19,783 on December 17, 2017, having started the year at $998. CME bitcoin futures launched the following day, and the market then entered a drawdown of more than 80% over the next year.",
+      "source": {
+        "label": "Market Histories — The 2017 Bitcoin Bubble: from $1,000 to $19,783 and back",
+        "url": "https://www.markethistories.com/en/the-2017-bitcoin-bubble-crypto-mania-from-1000-to-19783-and-back",
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "covid-crash-zirp",
+      "date": "2020-03-12",
+      "title": "COVID crash — and the ZIRP era begins",
+      "category": "Collapse",
+      "summary": "As the COVID-19 pandemic triggered a global dash for cash, bitcoin suffered its worst sell-off in seven years; three days later the Federal Reserve cut rates to zero.",
+      "detail": "Bitcoin plunged 26% to $5,863 by midday on March 12, 2020, and its market capitalization slid by nearly $40 billion to about $107 billion, with selling continuing into March 13. On March 15 the Fed made an emergency cut of a full percentage point to a 0–0.25% target range and announced $700 billion of quantitative easing, opening the zero-interest-rate era that ran until March 2022.",
+      "source": {
+        "label": "CoinDesk — Down 26%: Bitcoin sees worst sell-off in 7 years as coronavirus spurs flight to safety",
+        "url": "https://www.coindesk.com/markets/2020/03/12/down-26-bitcoin-sees-worst-sell-off-in-7-years-as-coronavirus-spurs-flight-to-safety",
+        "kind": "press"
+      }
+    },
+    {
+      "id": "beeple-nft-record",
+      "date": "2021-03-11",
+      "title": "Beeple's $69.3M sale ignites the NFT boom",
+      "category": "Milestone",
+      "summary": "Christie's sold Beeple's purely digital artwork 'Everydays: The First 5000 Days' for $69,346,250, the moment NFTs broke into the mainstream.",
+      "detail": "The single-lot online sale closed at $69,346,250 (a $60.25 million hammer price plus fees) after bidding that had opened at $100 on February 25. It set a world record for digital art and made Beeple the third most valuable living artist at auction, behind Jeff Koons and David Hockney.",
+      "source": {
+        "label": "Christie's — Beeple's NFT-based work achieves $69.3 million at Christie's",
+        "url": "https://www.christies.com/about-us/press-archive/details?PressReleaseID=9970&lid=1",
+        "kind": "official"
+      }
+    },
+    {
+      "id": "china-mining-crackdown-2021",
+      "date": "2021-05-18",
+      "title": "China's mining crackdown breaks the market",
+      "category": "Regulation",
+      "summary": "Chinese regulators escalated from banning crypto services to targeting mining itself, triggering one of the sharpest sell-offs of the 2021 cycle.",
+      "detail": "On May 18, three PBOC-backed industry associations reiterated that financial institutions must not offer crypto-related services; the market broke sharply on May 19. On May 21, a State Council committee statement vowing to crack down on bitcoin mining and trading knocked BTC from $41,454 to as low as $36,880 within two hours, an 11% drop, capping a two-week decline of about 37%.",
+      "source": {
+        "label": "CoinDesk — Market Wrap: China breaks crypto as bitcoin falls to $36K",
+        "url": "https://www.coindesk.com/markets/2021/05/21/market-wrap-china-breaks-crypto-as-bitcoin-falls-to-36k-eth-drops-300-in-two-hours",
+        "kind": "press"
+      }
+    },
+    {
+      "id": "bitcoin-ath-2021",
+      "date": "2021-11-10",
+      "title": "Bitcoin tops at $68,789",
+      "category": "Milestone",
+      "summary": "Bitcoin set the 2021 cycle's all-time high of $68,789.63, the peak of the post-COVID, zero-rate bull market.",
+      "detail": "The intraday record of $68,789.63 was set on November 10, 2021, two days after a record daily close of $67,566.83 on November 8. The peak marked the end of the cycle: bitcoin would fall about 77% over the following year.",
+      "source": {
+        "label": "CoinGlass — Bitcoin price history and all-time highs",
+        "url": "https://www.coinglass.com/currencies/BTC/historical-data",
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "terra-luna-collapse",
+      "date": "2022-05-09",
+      "title": "Terra/LUNA death spiral begins",
+      "category": "Collapse",
+      "summary": "Terra's algorithmic stablecoin UST lost its dollar peg decisively on May 9, starting a death spiral that destroyed the entire Terra ecosystem within days.",
+      "detail": "UST first slipped below $1 on May 7 and broke decisively on May 9; redemptions minted LUNA in ever-greater quantities, expanding its supply from hundreds of millions of tokens to trillions. U.S. authorities later put the combined peak value of UST and LUNA above $50 billion and investor losses from the crash at over $40 billion.",
+      "source": {
+        "label": "U.S. Department of Justice — Superseding indictment of Do Hyeong Kwon",
+        "url": "https://www.justice.gov/d9/2025-01/do_kwon_superseding_indictment.pdf",
+        "kind": "official"
+      }
+    },
+    {
+      "id": "three-arrows-liquidation",
+      "date": "2022-06-27",
+      "title": "Three Arrows Capital ordered into liquidation",
+      "category": "Collapse",
+      "summary": "A British Virgin Islands court ordered the liquidation of Three Arrows Capital, once one of crypto's largest hedge funds, felled by the Terra collapse and leveraged bets.",
+      "detail": "The court order was made on June 27, 2022, and partners from Teneo were appointed to handle the insolvency. The same day, lender Voyager Digital issued a notice of default after 3AC failed to repay a bitcoin and USDC loan; CoinDesk reported the fund had already incurred at least $400 million in liquidations in mid-June.",
+      "source": {
+        "label": "CoinDesk — Three Arrows Capital liquidation ordered in British Virgin Isles",
+        "url": "https://www.coindesk.com/business/2022/06/29/three-arrows-capital-liquidation-ordered-in-british-virgin-isles-report",
+        "kind": "press"
+      }
+    },
+    {
+      "id": "ftx-bankruptcy",
+      "date": "2022-11-11",
+      "title": "FTX files for bankruptcy",
+      "category": "Collapse",
+      "summary": "FTX, one of the world's largest crypto exchanges, filed for Chapter 11 bankruptcy in the U.S. after a week-long liquidity crisis exposed a hole in its finances.",
+      "detail": "FTX, FTX US, Alameda Research and roughly 130 affiliated entities filed for Chapter 11 on November 11, 2022, with filings listing between $10 billion and $50 billion in both assets and liabilities. Founder Sam Bankman-Fried resigned as CEO and was replaced by John J. Ray III, the lawyer who had overseen Enron's bankruptcy.",
+      "source": {
+        "label": "CoinDesk — FTX files for bankruptcy protection in US; CEO Bankman-Fried resigns",
+        "url": "https://www.coindesk.com/policy/2022/11/11/ftx-files-for-bankruptcy-protections-in-us",
+        "kind": "press"
+      }
+    },
+    {
+      "id": "fed-rate-peak-2023",
+      "date": "2023-07-26",
+      "title": "Fed funds rate peaks at 5.25–5.50%",
+      "category": "Macro",
+      "summary": "The Federal Reserve's final hike of the cycle took its benchmark rate to the highest level since 2001, ending the cheap-money era that had fuelled crypto's rise.",
+      "detail": "On July 26, 2023, the FOMC raised the target range by 25 basis points to 5.25%–5.50%, its 11th increase since March 2022, when the range had stood at 0.25%–0.50%. The midpoint of the range was the highest since early 2001; the Fed held rates there until September 2024.",
+      "source": {
+        "label": "CNBC — Fed approves hike that takes rates to highest level in more than 22 years",
+        "url": "https://cnbc.africa/2023/fed-approves-hike-that-takes-interest-rates-to-highest-level-in-more-than-22-years",
+        "kind": "press"
+      }
+    },
+    {
+      "id": "spot-bitcoin-etf-approval",
+      "date": "2024-01-10",
+      "title": "SEC approves spot Bitcoin ETFs",
+      "category": "Milestone",
+      "summary": "After a decade of rejections, the U.S. SEC approved the listing of spot bitcoin exchange-traded products, opening bitcoin to mainstream brokerage accounts.",
+      "detail": "The SEC's January 10, 2024 order approved rule changes to list and trade 11 spot bitcoin ETPs — including BlackRock's iShares Bitcoin Trust, Fidelity's Wise Origin fund and the conversion of Grayscale's Bitcoin Trust — on NYSE Arca, Nasdaq and Cboe BZX. Chair Gary Gensler stressed the Commission 'did not approve or endorse bitcoin' itself.",
+      "source": {
+        "label": "SEC — Order granting approval of spot bitcoin ETP listings (Release No. 34-99306)",
+        "url": "https://www.sec.gov/files/rules/sro/nysearca/2024/34-99306.pdf",
+        "kind": "official"
+      }
+    },
+    {
+      "id": "bitcoin-100k",
+      "date": "2024-12-05",
+      "title": "Bitcoin crosses $100,000",
+      "category": "Milestone",
+      "summary": "Bitcoin traded above $100,000 for the first time, fifteen years after launch, in a rally driven by spot ETF demand and the incoming Trump administration's pro-crypto stance.",
+      "detail": "The CoinDesk Bitcoin Price Index first read $100,000 late on December 4 U.S. time (early December 5 UTC) and reached an intraday high of $103,633.70 that day, taking bitcoin's market value past $2 trillion. The move followed Donald Trump's nomination of crypto advocate Paul Atkins to chair the SEC and Fed Chair Jerome Powell's comparison of bitcoin to gold.",
+      "source": {
+        "label": "CoinDesk — Bitcoin at $100K: the financial world reacts",
+        "url": "https://www.coindesk.com/business/2024/12/05/bitcoin-at-100-k-industry-reaction",
+        "kind": "press"
+      }
+    },
+    {
+      "id": "trump-memecoin-launch",
+      "date": "2025-01-17",
+      "title": "Donald Trump launches the $TRUMP memecoin",
+      "category": "Politics",
+      "summary": "Three days before his second inauguration, President-elect Donald Trump launched a Solana memecoin, the first time a U.S. president has issued a personal token.",
+      "detail": "$TRUMP launched on the evening of January 17, 2025 at under $10 per coin and reached approximately $75 by Sunday, January 19, before falling to $33.88 on the Monday of the inauguration. Of the 1 billion tokens created, 800 million were retained by Trump-linked companies.",
+      "source": {
+        "label": "U.S. Senate Banking Committee — Letter regarding the $TRUMP memecoin",
+        "url": "http://www.banking.senate.gov/imo/media/doc/meme_coin_letter.pdf",
+        "kind": "official"
+      }
+    },
+    {
+      "id": "bitcoin-ath-october-2025",
+      "date": "2025-10-06",
+      "title": "Bitcoin's October 2025 all-time high",
+      "category": "Milestone",
+      "summary": "Bitcoin set its current all-time high above $126,000 in October 2025, powered by record spot ETF inflows and demand for hard assets amid U.S. political uncertainty.",
+      "detail": "Bitcoin breached $126,000 for the first time on October 6, 2025, rising about 2.5% in 24 hours; CoinMarketCap records the intraday peak at $126,198.07 and a record daily close of $124,752.53 the same day. It has not traded above that level since.",
+      "source": {
+        "label": "CryptoSlate — Bitcoin crosses $126,000: why BTC hit a new all-time high",
+        "url": "https://cryptoslate.com/bitcoin-crosses-126000-why-did-btc-reach-a-new-all-time-high/",
+        "kind": "press"
+      }
+    }
+  ]
+}
