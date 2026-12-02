@@ -7532,3 +7532,44 @@ a.club-address-chip:hover { border-color: var(--accent-55); }
   font-weight: 700;
   letter-spacing: -0.01em;
 }
+
+/* Round #77: the All-sectors combined chart. Lines carry their
+   sector colour inline (the shared .moment-line rule paints the
+   single sector's --sector-color); the legend chips toggle lines,
+   and the All readout lists one step value per visible sector. */
+#sectorChart .sector-all-line { fill: none; }
+#sectorChart .sector-all-dot { stroke: var(--surface); stroke-width: 1.5; }
+
+.sector-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.sector-legend[hidden] { display: none; }
+.sector-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: inherit; font: inherit;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  cursor: pointer;
+}
+.sector-chip:hover { background: var(--surface-raised); }
+.sector-chip-icon { display: inline-flex; flex: none; }
+.sector-chip-icon svg {
+  width: 15px; height: 15px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.sector-chip-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.sector-chip.is-off { opacity: .42; }
+
+#sectorPlayersPanel[hidden] { display: none; }
+
+.sector-readout-all { flex-wrap: wrap; }
+.sector-readout-entries {
+  display: flex; flex-wrap: wrap; justify-content: flex-end;
+  gap: 4px 16px; min-width: 0;
+}
+.sector-readout-entry {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; white-space: nowrap;
+}
+.sector-readout-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.sector-readout-entry strong { font-size: 14px; letter-spacing: -0.01em; }

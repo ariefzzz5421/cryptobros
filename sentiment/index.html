@@ -61,12 +61,13 @@
     <div class="panel-head">
       <div class="sector-title-row">
         <span id="sectorTitleIcon" class="sector-title-icon" aria-hidden="true"></span>
-        <h2 id="sectorChartTitle">Stablecoin</h2>
+        <h2 id="sectorChartTitle">All sectors</h2>
       </div>
     </div>
     <div class="moment-toolbar">
       <span class="moment-range-slot"><select id="sectorSelect" aria-label="Sector">
-        <option value="stablecoin" selected>Stablecoin</option>
+        <option value="all" selected>All sectors</option>
+        <option value="stablecoin">Stablecoin</option>
         <option value="defi">DeFi</option>
         <option value="rwa">Real World Assets (RWA)</option>
         <option value="memecoin">Memecoin</option>
@@ -78,11 +79,12 @@
         <button class="chart-toggle" type="button" data-scale="log">Log</button>
       </div>
     </div>
+    <div id="sectorLegend" class="sector-legend" hidden></div>
     <div id="sectorCursor" class="moment-cursor num" aria-live="polite"></div>
     <div class="moment-chart-wrap"><div id="sectorChart" class="chart-shadcn"><p class="muted">Loading sector history…</p></div></div>
     <div id="sectorReadout" class="sector-readout"></div>
   </section>
-  <section class="panel">
+  <section class="panel" id="sectorPlayersPanel">
     <div class="panel-head">
       <div>
         <h2 id="sectorPlayersTitle">Players</h2>

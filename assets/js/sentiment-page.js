@@ -22,7 +22,18 @@
  * total; clicking a row switches the sector everywhere. DeFi's
  * shareBasis is "none" — CoinGecko's DeFi headline total is narrower
  * than its member list, so its players show no share % (see the
- * bake's notes). */
+ * bake's notes).
+ *
+ * Round #77: the page opens in ALL mode — every sector's series on
+ * one chart, one line per sector in its own colour, with legend
+ * chips (icon + name + colour mark) that toggle lines on and off.
+ * Inspection is a date, not a point: each visible line is quoted at
+ * its latest point at or before the date (step semantics, matching
+ * the sparse archive series), the bottom readout lists every
+ * visible sector's value, and the KPIs become the combined total,
+ * the largest sector, and the sector count. The players panel is
+ * single-sector only and hides in All mode. Single-sector mode is
+ * unchanged. */
 
 import { el, fmtUsd, fmtUsdShort } from './utils.js';
 import { setSpeedValue } from './speed-counter.js';
@@ -40,7 +51,10 @@ const svgEl = (tag, attrs = {}, ...children) => {
   return node;
 };
 
+const ALL_ID = 'all';
+
 const SECTOR_KEY = {
+  all: 'sector.all',
   stablecoin: 'sector.stablecoin',
   defi: 'sector.defi',
   rwa: 'sector.rwa',
@@ -78,16 +92,38 @@ function sectorIconSvg(id) {
   return svg;
 }
 
+/* The All-sectors glyph: a 2×2 grid of squares filled with the
+   first four sectors' colours. The rects carry their own fill and
+   stroke attributes, which override the stroke styling the select
+   face and the title icon inherit — so the one glyph paints in
+   colour everywhere the single-sector glyphs paint in currentColor. */
+function allIconContent() {
+  const colors = state.order.slice(0, 4)
+    .map((id) => state.sectors?.get(id)?.color || 'currentColor');
+  const cells = [[3, 3], [13, 3], [3, 13], [13, 13]];
+  return cells.map(([x, y], index) => `<rect x="${x}" y="${y}" width="8" height="8" rx="2" fill="${colors[index]}" stroke="none"></rect>`).join('');
+}
+
+function allIconSvg() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = allIconContent();
+  return svg;
+}
+
 const sectorColor = () => sector()?.color || 'var(--chart-1)';
 const showsShare = () => sector()?.shareBasis !== 'none';
 
 const state = {
   sectors: null, // Map id -> { points: [{t, v}], players: [...] }
   order: [],
-  sectorId: 'stablecoin',
+  sectorId: ALL_ID, // the page opens in All mode (round #77)
   scale: 'linear', // 'linear' | 'log'
-  zoom: null, // null | { t0, t1 } inside the sector's base window
-  selected: 0, // index into the current sector's points
+  zoom: null, // null | { t0, t1 } inside the base window
+  selected: 0, // index into the current sector's points (single mode)
+  allSelected: null, // inspection timestamp in All mode; null = latest
+  hidden: new Set(), // sector ids whose All-mode line is toggled off
   playerSel: null, // coingeckoId of the inspected player row
   geom: null,
   hoverLayer: null,
@@ -95,6 +131,46 @@ const state = {
 
 const sector = () => state.sectors?.get(state.sectorId) || null;
 const points = () => sector()?.points || [];
+const allMode = () => state.sectorId === ALL_ID;
+
+/* The series the chart draws: the one sector in single mode, or
+   every sector whose legend chip is on in All mode, in bake order. */
+function visibleSeries() {
+  if (!state.sectors) return [];
+  if (!allMode()) {
+    const entry = sector();
+    return entry ? [{ id: state.sectorId, color: entry.color, points: entry.points }] : [];
+  }
+  return state.order
+    .filter((id) => !state.hidden.has(id))
+    .map((id) => {
+      const entry = state.sectors.get(id);
+      return entry ? { id, color: entry.color, points: entry.points } : null;
+    })
+    .filter((entry) => entry && entry.points.length);
+}
+
+/* Step lookup for the sparse archive series: the value in effect
+   at a date is the latest point at or before it — null before the
+   series starts (RWA and DePIN have no 2020–2022 values). */
+function stepPoint(pts, ms) {
+  let lo = 0;
+  let hi = pts.length - 1;
+  let found = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (pts[mid].t <= ms) { found = mid; lo = mid + 1; } else { hi = mid - 1; }
+  }
+  return found >= 0 ? pts[found] : null;
+}
+
+/* The timestamp the inspection describes: the selected point in
+   single mode, the scrubbed date (or the latest date) in All mode. */
+function inspectionMs() {
+  if (allMode()) return state.allSelected ?? baseWindowMs().t1;
+  const point = points()[state.selected];
+  return point ? point.t : 0;
+}
 
 const fmtDate = (ms) => new Intl.DateTimeFormat(localeTag(), {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
@@ -141,6 +217,18 @@ let suppressClick = false;
 let drawQueued = false;
 
 function baseWindowMs() {
+  if (allMode()) {
+    /* The union of the visible series: the earliest first point to
+       the latest last point. */
+    const series = visibleSeries();
+    let t0 = Infinity;
+    let t1 = -Infinity;
+    for (const entry of series) {
+      t0 = Math.min(t0, entry.points[0].t);
+      t1 = Math.max(t1, entry.points[entry.points.length - 1].t);
+    }
+    return { t0, t1 };
+  }
   const pts = points();
   return { t0: pts[0].t, t1: pts[pts.length - 1].t };
 }
@@ -189,9 +277,9 @@ function logTicks(lo, hi) {
 
 function renderChart() {
   const host = $('sectorChart');
-  if (!host || !sector()) return;
-  const all = points();
-  if (!all.length) return;
+  if (!host || !state.sectors) return;
+  const series = visibleSeries();
+  if (!series.length) return;
   const base = baseWindowMs();
   if (state.zoom) setZoom(state.zoom.t0, state.zoom.t1 - state.zoom.t0);
   const t0 = state.zoom ? state.zoom.t0 : base.t0;
@@ -207,22 +295,41 @@ function renderChart() {
   };
   view.plotH = height - view.top - view.bottom;
 
-  /* Window points drive the y domain and the hover geometry; draw
-     points add the nearest point outside each edge so the curve
-     spans the full plot width, clipped to the plot rect. Points sit
-     at their true time positions — the archive-print series are not
-     evenly spaced. */
-  const winPoints = all.filter((point) => point.t >= t0 && point.t <= t1);
-  if (!winPoints.length) return;
-  const firstIdx = all.indexOf(winPoints[0]);
-  const lastIdx = all.indexOf(winPoints[winPoints.length - 1]);
-  const drawPoints = [
-    ...(firstIdx > 0 ? [all[firstIdx - 1]] : []),
-    ...winPoints,
-    ...(lastIdx < all.length - 1 ? [all[lastIdx + 1]] : []),
-  ];
+  /* Per-series window points drive the y domain and the hover
+     geometry; draw points add the nearest point outside each edge
+     so the curve spans the full plot width, clipped to the plot
+     rect. Points sit at their true time positions — the
+     archive-print series are not evenly spaced. A series with no
+     point inside the window still crosses it when it has points on
+     both sides: the bracketing pair is drawn so its line spans the
+     plot (its domain contribution falls back to that pair). */
+  const drawn = series.map((entry) => {
+    const pts = entry.points;
+    const win = pts.filter((point) => point.t >= t0 && point.t <= t1);
+    let draw = [];
+    if (win.length) {
+      const firstIdx = pts.indexOf(win[0]);
+      const lastIdx = pts.indexOf(win[win.length - 1]);
+      draw = [
+        ...(firstIdx > 0 ? [pts[firstIdx - 1]] : []),
+        ...win,
+        ...(lastIdx < pts.length - 1 ? [pts[lastIdx + 1]] : []),
+      ];
+    } else {
+      let before = null;
+      for (let i = pts.length - 1; i >= 0; i -= 1) {
+        if (pts[i].t < t0) { before = pts[i]; break; }
+      }
+      const after = pts.find((point) => point.t > t1) || null;
+      if (before && after) draw = [before, after];
+    }
+    return { ...entry, win, draw };
+  });
 
-  const values = winPoints.map((point) => point.v);
+  const values = drawn
+    .flatMap((entry) => (entry.win.length ? entry.win : entry.draw))
+    .map((point) => point.v);
+  if (!values.length) return;
   const maxV = Math.max(...values);
   const minV = Math.min(...values);
   let yFor;
@@ -251,7 +358,11 @@ function renderChart() {
   view.left = Math.max(width < 560 ? 46 : 54, Math.ceil(widestY) + 12);
   view.plotW = width - view.left - view.right;
   const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
-  state.geom = { points: winPoints, xFor, yFor, view, width, height, t0, t1 };
+  state.geom = {
+    points: allMode() ? [] : (drawn[0]?.win || []),
+    series: drawn,
+    xFor, yFor, view, width, height, t0, t1,
+  };
 
   const svg = svgEl('svg', {
     class: 'moment-chart-svg',
@@ -326,40 +437,81 @@ function renderChart() {
     );
   }
 
-  let line = '';
-  drawPoints.forEach((point, index) => {
-    line += `${index ? 'L' : 'M'}${xFor(point.t).toFixed(1)} ${yFor(point.v).toFixed(1)}`;
-  });
-  const area = `${line}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
-
   svg.append(svgEl('defs', {},
     svgEl('clipPath', { id: 'sector-plot-clip' },
       svgEl('rect', { x: view.left, y: view.top, width: view.plotW, height: view.plotH }))));
   const plot = svgEl('g', { 'clip-path': 'url(#sector-plot-clip)' });
-  plot.append(
-    svgEl('path', { class: 'moment-area', d: area }),
-    svgEl('path', { class: 'moment-line', d: line }),
-  );
+  if (allMode()) {
+    /* One line per visible sector in its own colour, no area fill —
+       six fills would bury the lines. The stroke rides inline
+       because the shared .moment-line rule paints the single
+       sector's --sector-color. */
+    for (const entry of drawn) {
+      if (entry.draw.length < 2) continue;
+      let d = '';
+      entry.draw.forEach((point, index) => {
+        d += `${index ? 'L' : 'M'}${xFor(point.t).toFixed(1)} ${yFor(point.v).toFixed(1)}`;
+      });
+      plot.append(svgEl('path', {
+        class: 'moment-line sector-all-line', d, style: `stroke:${entry.color}`,
+      }));
+    }
+  } else {
+    const drawPoints = drawn[0].draw;
+    let line = '';
+    drawPoints.forEach((point, index) => {
+      line += `${index ? 'L' : 'M'}${xFor(point.t).toFixed(1)} ${yFor(point.v).toFixed(1)}`;
+    });
+    const area = `${line}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
+    plot.append(
+      svgEl('path', { class: 'moment-area', d: area }),
+      svgEl('path', { class: 'moment-line', d: line }),
+    );
+  }
   svg.append(plot);
 
   state.hoverLayer = svgEl('g', { class: 'moment-hover-layer' });
   plot.append(state.hoverLayer);
 
-  /* The inspected point's crosshair + marker, when it sits inside
-     the window: dashed guides run from the point down to the x-axis
-     and across to the left-hand axis where the y labels live.
-     Recomputed on every render, so they track scrub and zoom. */
-  const selected = all[state.selected];
-  const selectedInWindow = Boolean(selected && selected.t >= t0 && selected.t <= t1);
-  if (selectedInWindow) {
-    const sx = xFor(selected.t);
-    const sy = yFor(selected.v);
-    plot.append(
-      svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
-      svgEl('line', { class: 'moment-hover-line', x1: view.left, x2: sx, y1: sy, y2: sy }),
-      svgEl('circle', { class: 'peak-sel-ring', cx: sx, cy: sy, r: 11 }),
-      svgEl('circle', { class: 'peak-sel-dot', cx: sx, cy: sy, r: 6 }),
-    );
+  /* The inspection overlay, recomputed on every render so it tracks
+     scrub and zoom. Single mode: the inspected point's crosshair +
+     marker — dashed guides run from the point down to the x-axis
+     and across to the left-hand axis where the y labels live. All
+     mode: a dashed vertical at the inspection date and a dot on
+     each visible line at its step point (the latest print at or
+     before the date — the dot sits on the print itself, which is
+     what the readout quotes). */
+  let selectedPoint = null;
+  if (allMode()) {
+    const ims = inspectionMs();
+    if (ims >= t0 && ims <= t1) {
+      const sx = xFor(ims);
+      const guides = [
+        svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
+      ];
+      for (const entry of drawn) {
+        const step = stepPoint(entry.points, ims);
+        if (!step) continue;
+        guides.push(svgEl('circle', {
+          class: 'sector-all-dot', cx: xFor(step.t), cy: yFor(step.v), r: 5,
+          style: `fill:${entry.color}`,
+        }));
+      }
+      plot.append(...guides);
+    }
+  } else {
+    const selected = points()[state.selected];
+    if (selected && selected.t >= t0 && selected.t <= t1) {
+      selectedPoint = { v: selected.v, y: yFor(selected.v) };
+      const sx = xFor(selected.t);
+      const sy = selectedPoint.y;
+      plot.append(
+        svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
+        svgEl('line', { class: 'moment-hover-line', x1: view.left, x2: sx, y1: sy, y2: sy }),
+        svgEl('circle', { class: 'peak-sel-ring', cx: sx, cy: sy, r: 11 }),
+        svgEl('circle', { class: 'peak-sel-dot', cx: sx, cy: sy, r: 6 }),
+      );
+    }
   }
 
   const svgX = (clientX) => {
@@ -377,6 +529,21 @@ function renderChart() {
      span) so the point stays in view. Pinch and wheel zoom; a
      double-click restores the full span. */
   const scrubTo = (clientX) => {
+    if (allMode()) {
+      /* All mode scrubs a date, not a point index; the zoom window
+         edge-follows the same way, keyed on the date itself. */
+      const bounds = baseWindowMs();
+      const ms = Math.min(Math.max(msAtClientX(clientX), bounds.t0), bounds.t1);
+      if (state.zoom) {
+        const span = state.zoom.t1 - state.zoom.t0;
+        if (ms < state.zoom.t0) setZoom(ms, span);
+        else if (ms > state.zoom.t1) setZoom(ms - span, span);
+      }
+      state.allSelected = ms;
+      renderChart();
+      renderReadout();
+      return;
+    }
     const index = nearestIndex(msAtClientX(clientX));
     let zoomMoved = false;
     if (state.zoom) {
@@ -437,6 +604,29 @@ function renderChart() {
       }
     }
     if (event.pointerType === 'touch') return;
+    if (allMode()) {
+      /* Hover quotes the same step values the readout lists: a
+         dashed guide at the hovered date and a dot on each visible
+         line at its step point. */
+      const ms = Math.min(Math.max(msAtClientX(event.clientX), geom.t0), geom.t1);
+      const layer = [
+        svgEl('line', {
+          class: 'moment-hover-line', x1: geom.xFor(ms), x2: geom.xFor(ms),
+          y1: geom.view.top, y2: geom.view.top + geom.view.plotH,
+        }),
+      ];
+      for (const entry of geom.series) {
+        const step = stepPoint(entry.points, ms);
+        if (!step) continue;
+        layer.push(svgEl('circle', {
+          class: 'sector-all-dot', cx: geom.xFor(step.t), cy: geom.yFor(step.v), r: 4.5,
+          style: `fill:${entry.color}`,
+        }));
+      }
+      state.hoverLayer.replaceChildren(...layer);
+      $('sectorCursor').textContent = fmtDate(ms);
+      return;
+    }
     let best = null;
     for (const point of geom.points) {
       if (!best || Math.abs(point.t - msAtClientX(event.clientX)) < Math.abs(best.t - msAtClientX(event.clientX))) best = point;
@@ -483,6 +673,13 @@ function renderChart() {
   });
   svg.addEventListener('click', (event) => {
     if (suppressClick || !state.geom) return;
+    if (allMode()) {
+      const bounds = baseWindowMs();
+      state.allSelected = Math.min(Math.max(msAtClientX(event.clientX), bounds.t0), bounds.t1);
+      renderChart();
+      renderReadout();
+      return;
+    }
     selectPoint(nearestIndex(msAtClientX(event.clientX)));
   });
   svg.addEventListener('wheel', (event) => {
@@ -505,18 +702,42 @@ function renderChart() {
   svg.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
+    if (allMode()) {
+      /* Arrows step the inspection date through the union of the
+         visible series' print dates. */
+      const dates = [...new Set(
+        visibleSeries().flatMap((entry) => entry.points.map((point) => point.t)),
+      )].sort((a, b) => a - b);
+      if (!dates.length) return;
+      const current = inspectionMs();
+      let at = -1;
+      for (let i = 0; i < dates.length; i += 1) {
+        if (dates[i] <= current) at = i; else break;
+      }
+      const next = Math.min(Math.max(at + (event.key === 'ArrowRight' ? 1 : -1), 0), dates.length - 1);
+      state.allSelected = dates[next];
+      renderChart();
+      renderReadout();
+      return;
+    }
     const next = state.selected + (event.key === 'ArrowRight' ? 1 : -1);
     selectPoint(Math.min(Math.max(next, 0), points().length - 1));
   });
 
   host.replaceChildren(svg);
-  syncLiveTag(selectedInWindow ? { v: selected.v, y: yFor(selected.v) } : null);
+  /* The live tag is single-sector only — All mode's multi-value
+     readout replaces it. */
+  syncLiveTag(allMode() ? null : selectedPoint);
   syncCursor();
 }
 
 function syncCursor() {
   const cursor = $('sectorCursor');
   if (!cursor) return;
+  if (allMode()) {
+    cursor.textContent = state.sectors ? fmtDate(inspectionMs()) : '';
+    return;
+  }
   const point = points()[state.selected];
   cursor.textContent = point ? `${fmtDate(point.t)} · ${fmtUsd(point.v)}` : '';
 }
@@ -560,6 +781,26 @@ const readoutValueEl = el('strong', { class: 'num sector-readout-value' });
 function renderReadout() {
   const host = $('sectorReadout');
   if (!host) return;
+  if (allMode()) {
+    /* One entry per visible sector at the inspection date (step
+       semantics — a sector with no print at or before the date,
+       e.g. RWA in 2021, is simply absent). */
+    const ms = inspectionMs();
+    const entries = visibleSeries()
+      .map((entry) => ({ entry, point: stepPoint(entry.points, ms) }))
+      .filter(({ point }) => point);
+    host.classList.add('sector-readout-all');
+    host.replaceChildren(
+      el('span', { class: 'sector-readout-date num' }, fmtDate(ms)),
+      el('span', { class: 'sector-readout-entries' }, ...entries.map(({ entry, point }) => el('span', { class: 'sector-readout-entry' },
+        el('span', { class: 'sector-readout-dot', style: { background: entry.color || '' }, 'aria-hidden': 'true' }),
+        el('span', {}, t(SECTOR_KEY[entry.id])),
+        el('strong', { class: 'num' }, fmtUsd(point.v)),
+      ))),
+    );
+    return;
+  }
+  host.classList.remove('sector-readout-all');
   const point = points()[state.selected];
   if (!point) { host.replaceChildren(); return; }
   setSpeedValue(readoutValueEl, fmtUsd(point.v));
@@ -577,8 +818,39 @@ function selectPoint(index) {
 }
 
 function renderKpis() {
+  if (allMode()) {
+    /* Combined = the sum of all six sectors' latest totals (every
+       latest point is dated 2026-12-02, so the sum is
+       date-aligned); largest = the biggest of them; the third slot
+       counts the sectors back to the earliest series start. The
+       AI∩DePIN membership overlap is documented in the bake's
+       notes — the strip stays prose-free as usual. */
+    const entries = state.order
+      .map((id) => ({ id, entry: state.sectors.get(id) }))
+      .filter(({ entry }) => entry && entry.points.length);
+    if (!entries.length) return;
+    const latests = entries.map(({ entry }) => entry.points[entry.points.length - 1]);
+    const combined = latests.reduce((sum, point) => sum + point.v, 0);
+    const largest = latests.reduce((a, point) => (point.v > a.v ? point : a), latests[0]);
+    const largestId = entries[latests.indexOf(largest)].id;
+    const earliest = Math.min(...entries.map(({ entry }) => entry.points[0].t));
+    const latestDate = Math.max(...latests.map((point) => point.t));
+    $('kpiNowLabel').textContent = t('sector.combined');
+    setSpeedValue($('kpiNowValue'), fmtUsd(combined));
+    $('kpiNowSub').textContent = fmtDate(latestDate);
+    $('kpiPeakLabel').textContent = t('sector.largest');
+    $('kpiPeakValue').textContent = fmtUsd(largest.v);
+    $('kpiPeakSub').textContent = t(SECTOR_KEY[largestId]);
+    $('kpiGrowthLabel').textContent = t('sector.sectors');
+    $('kpiGrowthValue').textContent = String(entries.length);
+    $('kpiGrowthSub').textContent = t('sector.since').replace('{date}', fmtMonthYear(earliest));
+    return;
+  }
   const pts = points();
   if (!pts.length) return;
+  $('kpiNowLabel').textContent = t('sector.mcapNow');
+  $('kpiPeakLabel').textContent = t('sector.peak');
+  $('kpiGrowthLabel').textContent = t('sector.growth');
   const first = pts[0];
   const last = pts[pts.length - 1];
   const peak = pts.reduce((a, p) => (p.v > a.v ? p : a), pts[0]);
@@ -678,6 +950,68 @@ function selectPlayer(id) {
   renderPlayers();
 }
 
+/* The players panel is single-sector only: in All mode the
+   comparison panel above already lists the sectors, so the whole
+   panel hides. */
+function renderPlayersPanel() {
+  const panel = $('sectorPlayersPanel');
+  if (panel) panel.hidden = allMode();
+  if (allMode()) return;
+  renderPlayers();
+}
+
+/* Round #77 legend chips: one per sector — its icon in its colour,
+   its name, and a colour mark. A chip toggles that sector's line;
+   the last visible line cannot be turned off. The row lives above
+   the chart inside the chart panel and exists only in All mode. */
+function renderLegend() {
+  const host = $('sectorLegend');
+  if (!host) return;
+  host.hidden = !allMode();
+  if (!allMode() || !state.sectors) {
+    if (!allMode()) host.replaceChildren();
+    return;
+  }
+  host.replaceChildren(...state.order.map((id) => {
+    const entry = state.sectors.get(id);
+    const off = state.hidden.has(id);
+    return el('button', {
+      type: 'button',
+      class: `sector-chip${off ? ' is-off' : ''}`,
+      'aria-pressed': String(!off),
+      onclick: () => toggleSectorLine(id),
+    },
+      el('span', {
+        class: 'sector-chip-icon',
+        style: { color: entry?.color || '' },
+        'aria-hidden': 'true',
+      }, sectorIconSvg(id)),
+      el('span', {}, t(SECTOR_KEY[id])),
+      el('span', {
+        class: 'sector-chip-dot',
+        style: { background: entry?.color || '' },
+        'aria-hidden': 'true',
+      }),
+    );
+  }));
+}
+
+function toggleSectorLine(id) {
+  if (state.hidden.has(id)) {
+    state.hidden.delete(id);
+  } else {
+    if (visibleSeries().length <= 1) return; // one line always stays on
+    state.hidden.add(id);
+  }
+  /* The base window is the visible series' union, so a toggle can
+     change it — drop any zoom rather than clamp against a window
+     the user never chose. */
+  state.zoom = null;
+  renderLegend();
+  renderChart();
+  renderReadout();
+}
+
 /* Sector chrome: the colour token the scoped CSS reads (chart line
    and area, selection, live tag, player bars) is set once per sector
    on the chart host and the players/compare hosts, and the sector
@@ -691,21 +1025,35 @@ function syncSectorChrome() {
   }
   const titleIcon = $('sectorTitleIcon');
   if (titleIcon) {
-    titleIcon.replaceChildren(sectorIconSvg(state.sectorId));
-    titleIcon.style.color = color;
+    if (allMode()) {
+      titleIcon.replaceChildren(allIconSvg());
+      titleIcon.style.color = '';
+    } else {
+      titleIcon.replaceChildren(sectorIconSvg(state.sectorId));
+      titleIcon.style.color = color;
+    }
   }
-  const playersIcon = $('sectorPlayersIcon');
-  if (playersIcon) {
-    playersIcon.replaceChildren(sectorIconSvg(state.sectorId));
-    playersIcon.style.color = color;
+  if (!allMode()) {
+    const playersIcon = $('sectorPlayersIcon');
+    if (playersIcon) {
+      playersIcon.replaceChildren(sectorIconSvg(state.sectorId));
+      playersIcon.style.color = color;
+    }
+    const playersSector = $('sectorPlayersSector');
+    if (playersSector) playersSector.textContent = t(SECTOR_KEY[state.sectorId]);
   }
-  const playersSector = $('sectorPlayersSector');
-  if (playersSector) playersSector.textContent = t(SECTOR_KEY[state.sectorId]);
   const select = $('sectorSelect');
   const faceSvg = select?.closest('.select-box')?.querySelector(':scope > svg');
   if (faceSvg) {
-    faceSvg.innerHTML = SECTOR_ICON_PATHS[state.sectorId] || '';
-    faceSvg.style.color = color;
+    if (allMode()) {
+      /* The 2×2 colour grid; its rects paint themselves, so the
+         face's currentColor is left unset. */
+      faceSvg.innerHTML = allIconContent();
+      faceSvg.style.color = '';
+    } else {
+      faceSvg.innerHTML = SECTOR_ICON_PATHS[state.sectorId] || '';
+      faceSvg.style.color = color;
+    }
   }
 }
 
@@ -748,7 +1096,7 @@ function renderCompare() {
 /* One switch path for the Select and the comparison rows: state,
    the native select's value, and every panel move together. */
 function setSector(id) {
-  if (!state.sectors?.has(id)) return;
+  if (id !== ALL_ID && !state.sectors?.has(id)) return;
   state.sectorId = id;
   const select = $('sectorSelect');
   if (select) select.value = id;
@@ -757,15 +1105,20 @@ function setSector(id) {
 
 function renderSector() {
   state.zoom = null;
-  state.selected = points().length - 1;
   state.playerSel = null;
+  if (allMode()) {
+    state.allSelected = null; // inspection opens on the latest date
+  } else {
+    state.selected = points().length - 1;
+  }
   $('sectorChartTitle').textContent = t(SECTOR_KEY[state.sectorId]);
   syncSectorChrome();
+  renderLegend();
   renderCompare();
   renderKpis();
   renderChart();
   renderReadout();
-  renderPlayers();
+  renderPlayersPanel();
 }
 
 function syncScaleToggle() {
@@ -793,7 +1146,7 @@ function syncLabels() {
     select.value = state.sectorId;
   }
   syncScaleToggle();
-  if (sector()) $('sectorChartTitle').textContent = t(SECTOR_KEY[state.sectorId]);
+  if (state.sectors) $('sectorChartTitle').textContent = t(SECTOR_KEY[state.sectorId]);
 }
 
 async function init() {
@@ -834,7 +1187,9 @@ async function init() {
         .sort((a, b) => a.t - b.t),
     }]));
     state.order = payload.sectors.map((entry) => entry.id);
-    if (!state.sectors.has(state.sectorId)) state.sectorId = state.order[0];
+    if (state.sectorId !== ALL_ID && !state.sectors.has(state.sectorId)) {
+      state.sectorId = state.order[0];
+    }
 
     renderSector();
 
@@ -865,11 +1220,12 @@ else init();
 
 window.addEventListener('localechange', () => {
   syncLabels();
-  if (!sector()) return;
+  if (!state.sectors) return;
   syncSectorChrome();
+  renderLegend();
   renderCompare();
   renderKpis();
   renderChart();
   renderReadout();
-  renderPlayers();
+  renderPlayersPanel();
 });
