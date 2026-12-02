@@ -794,7 +794,7 @@ function renderReadout() {
       el('span', { class: 'sector-readout-date num' }, fmtDate(ms)),
       el('span', { class: 'sector-readout-entries' }, ...entries.map(({ entry, point }) => el('span', { class: 'sector-readout-entry' },
         el('span', { class: 'sector-readout-dot', style: { background: entry.color || '' }, 'aria-hidden': 'true' }),
-        el('span', {}, t(SECTOR_KEY[entry.id])),
+        el('span', { class: 'sector-readout-name' }, t(SECTOR_KEY[entry.id])),
         el('strong', { class: 'num' }, fmtUsd(point.v)),
       ))),
     );
