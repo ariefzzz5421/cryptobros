@@ -5,7 +5,7 @@
 <script>try{var cbPt=+sessionStorage.getItem('cb-pt');sessionStorage.removeItem('cb-pt');if(cbPt&&Date.now()-cbPt<10000&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sentiment — Crypto Bros</title>
-<meta name="description" content="Total market cap growth of the stablecoin, memecoin, AI and real-world-asset sectors from 2020 onward, with each sector's leading projects ranked by market cap.">
+<meta name="description" content="Total market cap growth of the stablecoin, DeFi, real-world-asset, memecoin, AI and DePIN sectors from 2020 onward, with each sector's leading projects ranked by market cap.">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,18 +49,29 @@
       <p class="kpi-sub" id="kpiGrowthSub">—</p>
     </article>
   </div>
-  <section class="panel" id="sectorChartPanel">
+  <section class="panel" id="sectorComparePanel">
     <div class="panel-head">
       <div>
+        <h2 id="sectorCompareTitle">Sectors by market cap</h2>
+      </div>
+    </div>
+    <div id="sectorCompare" class="sector-compare"><p class="muted">Loading sectors…</p></div>
+  </section>
+  <section class="panel" id="sectorChartPanel">
+    <div class="panel-head">
+      <div class="sector-title-row">
+        <span id="sectorTitleIcon" class="sector-title-icon" aria-hidden="true"></span>
         <h2 id="sectorChartTitle">Stablecoin</h2>
       </div>
     </div>
     <div class="moment-toolbar">
       <span class="moment-range-slot"><select id="sectorSelect" aria-label="Sector">
         <option value="stablecoin" selected>Stablecoin</option>
+        <option value="defi">DeFi</option>
+        <option value="rwa">Real World Assets (RWA)</option>
         <option value="memecoin">Memecoin</option>
         <option value="ai">AI</option>
-        <option value="rwa">Real World Assets (RWA)</option>
+        <option value="depin">DePIN</option>
       </select></span>
       <div class="chart-toggle-group" role="group" aria-label="Market cap scale" id="sectorScaleToggle">
         <button class="chart-toggle is-active" type="button" data-scale="linear">Linear</button>
@@ -76,6 +87,10 @@
       <div>
         <h2 id="sectorPlayersTitle">Players</h2>
       </div>
+      <span class="sector-title-row sector-players-sector">
+        <span id="sectorPlayersIcon" class="sector-title-icon" aria-hidden="true"></span>
+        <span id="sectorPlayersSector">Stablecoin</span>
+      </span>
     </div>
     <div id="sectorPlayers" class="sector-players"><p class="muted">Loading players…</p></div>
     <div id="sectorPlayerDetail" class="sector-player-detail" hidden></div>

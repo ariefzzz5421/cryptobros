@@ -1,9 +1,10 @@
-/* Sentiment page (round #72): the sector dashboard. Four crypto
- * sectors — stablecoins, memecoins, AI, real-world assets — each with
- * a baked total-market-cap series (assets/data/sector-sentiment.json,
- * researched from DeFiLlama month-end totals and CoinGecko category
- * prints; see the file's $comment for provenance) and its leading
- * projects ranked by current market cap.
+/* Sentiment page (rounds #72–#73): the sector dashboard. Six crypto
+ * sectors — stablecoins, DeFi, real-world assets, memecoins, AI,
+ * DePIN — each with a baked total-market-cap series
+ * (assets/data/sector-sentiment.json, researched from DeFiLlama
+ * month-end totals and CoinGecko category prints; see the file's
+ * $comment for provenance) and its leading projects ranked by
+ * current market cap.
  *
  * The chart is the Moment chart's interaction model — time axis at
  * true point positions, wheel/pinch zoom, double-click reset, linear
@@ -11,7 +12,17 @@
  * #69): a drag moves the inspection point along the series and the
  * readout follows live; when zoomed, the window edge-follows the
  * scrubbed point. The y gutter is measured from the widest painted
- * label (rounds #55/#69), and ticks drop a trailing ".0". */
+ * label (rounds #55/#69), and ticks drop a trailing ".0".
+ *
+ * Round #73: each sector carries its own colour (line, area, live
+ * tag, bars) and a Lucide-style icon (select face, panel titles,
+ * comparison rows). A live value tag rides the chart's left edge,
+ * glued to the inspected point (the round-#71 peak-tag pattern). A
+ * comparison panel above the chart ranks all six sectors by latest
+ * total; clicking a row switches the sector everywhere. DeFi's
+ * shareBasis is "none" — CoinGecko's DeFi headline total is narrower
+ * than its member list, so its players show no share % (see the
+ * bake's notes). */
 
 import { el, fmtUsd, fmtUsdShort } from './utils.js';
 import { setSpeedValue } from './speed-counter.js';
@@ -31,10 +42,44 @@ const svgEl = (tag, attrs = {}, ...children) => {
 
 const SECTOR_KEY = {
   stablecoin: 'sector.stablecoin',
+  defi: 'sector.defi',
+  rwa: 'sector.rwa',
   memecoin: 'sector.memecoin',
   ai: 'sector.ai',
-  rwa: 'sector.rwa',
+  depin: 'sector.depin',
 };
+
+/* One Lucide-style glyph per sector (24×24, stroke geometry in the
+   select-box icon style). The native <select> renders its dropdown
+   options as plain text (OS-drawn), so the icon lives on the select
+   box's face — a page-local swap of the box's leading svg, scoped to
+   this page's select instance only — and beside the panel titles
+   and comparison rows. */
+const SECTOR_ICON_PATHS = {
+  /* lucide circle-dollar-sign */
+  stablecoin: '<circle cx="12" cy="12" r="10"></circle><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 18V6"></path>',
+  /* lucide layers */
+  defi: '<path d="m12 2 10 5-10 5L2 7l10-5Z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path>',
+  /* lucide landmark */
+  rwa: '<path d="M3 22h18"></path><path d="M6 18v-7"></path><path d="M10 18v-7"></path><path d="M14 18v-7"></path><path d="M18 18v-7"></path><path d="M12 2l9 5H3l9-5Z"></path>',
+  /* lucide dog */
+  memecoin: '<path d="M11.25 16.25h1.5L12 17z"></path><path d="M16 14v.5"></path><path d="M8 15h.01"></path><path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309"></path><path d="M12 3c-2.167 0-3.843.744-4.946 1.83A6.97 6.97 0 0 0 5.335 7.803C4.39 9.332 4 11.045 4 12c0 .446.033.885.09 1.31A2 2 0 0 0 6 15a2 2 0 0 0 2-2V9.328A3.333 3.333 0 0 1 10 6.962C10.996 6.32 11.478 6 12 6c.522 0 1.004.32 2 .962a3.333 3.333 0 0 1 2 3.366V13a2 2 0 0 0 2 2 2 2 0 0 0 1.91-1.69c.057-.425.09-.864.09-1.31 0-.955-.39-2.668-1.335-4.197A6.969 6.969 0 0 0 16.946 4.83C15.843 3.744 14.167 3 12 3Z"></path>',
+  /* lucide cpu */
+  ai: '<rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path>',
+  /* lucide radio-tower */
+  depin: '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path><path d="m9 22 3-8 3 8"></path><path d="M9.8 18h4.4"></path>',
+};
+
+function sectorIconSvg(id) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = SECTOR_ICON_PATHS[id] || '';
+  return svg;
+}
+
+const sectorColor = () => sector()?.color || 'var(--chart-1)';
+const showsShare = () => sector()?.shareBasis !== 'none';
 
 const state = {
   sectors: null, // Map id -> { points: [{t, v}], players: [...] }
@@ -305,7 +350,8 @@ function renderChart() {
      and across to the left-hand axis where the y labels live.
      Recomputed on every render, so they track scrub and zoom. */
   const selected = all[state.selected];
-  if (selected && selected.t >= t0 && selected.t <= t1) {
+  const selectedInWindow = Boolean(selected && selected.t >= t0 && selected.t <= t1);
+  if (selectedInWindow) {
     const sx = xFor(selected.t);
     const sy = yFor(selected.v);
     plot.append(
@@ -464,6 +510,7 @@ function renderChart() {
   });
 
   host.replaceChildren(svg);
+  syncLiveTag(selectedInWindow ? { v: selected.v, y: yFor(selected.v) } : null);
   syncCursor();
 }
 
@@ -472,6 +519,37 @@ function syncCursor() {
   if (!cursor) return;
   const point = points()[state.selected];
   cursor.textContent = point ? `${fmtDate(point.t)} · ${fmtUsd(point.v)}` : '';
+}
+
+/* Round #73: a live value tag rides the chart's left edge, tracking
+   the inspected point — the round-#71 peak-tag pattern ported from
+   cases-page.js. The tag is an HTML pill over the chart wrap
+   (.moment-chart-wrap is position:relative), created once and
+   repositioned by syncLiveTag, which renderChart calls with the
+   very point it drew the selection dot for — so tag and dot share
+   one geometry and can never drift apart. It follows scrub, tap,
+   keys and zoom re-renders, hides when the point is out of the
+   window, and takes the sector colour. pointer-events:none via
+   CSS, so it never intercepts a scrub. */
+const liveTagEl = el('div', { class: 'sector-live-tag num', 'aria-hidden': 'true' });
+liveTagEl.hidden = true;
+
+function syncLiveTag(point) {
+  const wrap = $('sectorChart')?.parentElement;
+  if (!wrap) return;
+  if (liveTagEl.parentElement !== wrap) wrap.append(liveTagEl);
+  if (!point || !state.geom) { liveTagEl.hidden = true; return; }
+  const { view, height } = state.geom;
+  /* The pill is ~22px tall; clamping its centre half a pill inside
+     the plot keeps it off the container's top and bottom edges. The
+     offset is a percentage of the chart height, so it tracks the
+     dot's y at any rendered size. */
+  const halfTag = 11;
+  const cy = Math.min(Math.max(point.y, view.top + halfTag), view.top + view.plotH - halfTag);
+  liveTagEl.textContent = fmtUsd(point.v);
+  liveTagEl.style.top = `${(cy / height) * 100}%`;
+  liveTagEl.style.setProperty('--sector-color', sectorColor());
+  liveTagEl.hidden = false;
 }
 
 /* v12 §6.3: the readout's total is a speed counter. The element is
@@ -564,7 +642,11 @@ function renderPlayers() {
       }),
     ),
     el('span', { class: 'sector-player-value num' }, fmtUsd(player.mcapNowUsd)),
-    el('span', { class: 'sector-player-share num' }, `${shareOf(player).toFixed(1)}%`),
+    /* DeFi (shareBasis "none") renders no share cell at all — see
+       the bake's notes for why its headline basis forbids one. */
+    showsShare()
+      ? el('span', { class: 'sector-player-share num' }, `${shareOf(player).toFixed(1)}%`)
+      : null,
   )));
   renderPlayerDetail();
 }
@@ -585,7 +667,7 @@ function renderPlayerDetail() {
         el('small', {}, player.symbol)),
     ),
     stat(t('common.marketCap'), fmtUsd(player.mcapNowUsd)),
-    stat(t('sector.share'), `${shareOf(player).toFixed(1)}%`),
+    showsShare() ? stat(t('sector.share'), `${shareOf(player).toFixed(1)}%`) : null,
     stat(t('sector.launched'), String(player.launchYear)),
   );
   host.hidden = false;
@@ -596,11 +678,90 @@ function selectPlayer(id) {
   renderPlayers();
 }
 
+/* Sector chrome: the colour token the scoped CSS reads (chart line
+   and area, selection, live tag, player bars) is set once per sector
+   on the chart host and the players/compare hosts, and the sector
+   icon is redrawn beside the panel titles and on the select box's
+   face (the box's leading svg is this page's own instance — the
+   shared select-box module is untouched). */
+function syncSectorChrome() {
+  const color = sectorColor();
+  for (const id of ['sectorChart', 'sectorPlayers', 'sectorCompare', 'sectorChartPanel']) {
+    $(id)?.style.setProperty('--sector-color', color);
+  }
+  const titleIcon = $('sectorTitleIcon');
+  if (titleIcon) {
+    titleIcon.replaceChildren(sectorIconSvg(state.sectorId));
+    titleIcon.style.color = color;
+  }
+  const playersIcon = $('sectorPlayersIcon');
+  if (playersIcon) {
+    playersIcon.replaceChildren(sectorIconSvg(state.sectorId));
+    playersIcon.style.color = color;
+  }
+  const playersSector = $('sectorPlayersSector');
+  if (playersSector) playersSector.textContent = t(SECTOR_KEY[state.sectorId]);
+  const select = $('sectorSelect');
+  const faceSvg = select?.closest('.select-box')?.querySelector(':scope > svg');
+  if (faceSvg) {
+    faceSvg.innerHTML = SECTOR_ICON_PATHS[state.sectorId] || '';
+    faceSvg.style.color = color;
+  }
+}
+
+/* The comparison panel: every sector ranked by its latest total,
+   Pattern D rows in the players' row language. Each row's icon and
+   bar take that sector's own colour; the active sector is
+   highlighted, and clicking a row switches the whole page. */
+function renderCompare() {
+  const host = $('sectorCompare');
+  if (!host || !state.sectors) return;
+  const rows = state.order
+    .map((id) => {
+      const entry = state.sectors.get(id);
+      const pts = entry?.points || [];
+      return { id, entry, latest: pts.length ? pts[pts.length - 1].v : 0 };
+    })
+    .sort((a, b) => b.latest - a.latest);
+  const max = rows.length ? rows[0].latest : 0;
+  host.replaceChildren(...rows.map(({ id, entry, latest }) => el('button', {
+    type: 'button',
+    class: `sector-player sector-compare-row${id === state.sectorId ? ' is-active' : ''}`,
+    'aria-pressed': String(id === state.sectorId),
+    style: { '--row-color': entry?.color || '' },
+    onclick: () => setSector(id),
+  },
+    el('span', { class: 'sector-player-main' },
+      el('span', { class: 'sector-compare-icon', 'aria-hidden': 'true' }, sectorIconSvg(id)),
+      el('span', { class: 'sector-player-name' }, t(SECTOR_KEY[id])),
+    ),
+    el('span', { class: 'sector-player-bar', 'aria-hidden': 'true' },
+      el('span', {
+        class: 'sector-player-fill',
+        style: { width: `${max > 0 ? (latest / max) * 100 : 0}%`, background: entry?.color || '' },
+      }),
+    ),
+    el('span', { class: 'sector-player-value num' }, fmtUsd(latest)),
+  )));
+}
+
+/* One switch path for the Select and the comparison rows: state,
+   the native select's value, and every panel move together. */
+function setSector(id) {
+  if (!state.sectors?.has(id)) return;
+  state.sectorId = id;
+  const select = $('sectorSelect');
+  if (select) select.value = id;
+  renderSector();
+}
+
 function renderSector() {
   state.zoom = null;
   state.selected = points().length - 1;
   state.playerSel = null;
   $('sectorChartTitle').textContent = t(SECTOR_KEY[state.sectorId]);
+  syncSectorChrome();
+  renderCompare();
   renderKpis();
   renderChart();
   renderReadout();
@@ -622,6 +783,8 @@ function syncLabels() {
   $('kpiPeakLabel').textContent = t('sector.peak');
   $('kpiGrowthLabel').textContent = t('sector.growth');
   $('sectorPlayersTitle').textContent = t('sector.players');
+  const compareTitle = $('sectorCompareTitle');
+  if (compareTitle) compareTitle.textContent = t('sector.compare');
   const select = $('sectorSelect');
   if (select) {
     for (const option of select.options) {
@@ -638,11 +801,7 @@ async function init() {
   if (select) {
     const slot = select.parentElement;
     slot.append(selectBox(select, 'calendar'));
-    select.addEventListener('change', () => {
-      if (!state.sectors?.has(select.value)) return;
-      state.sectorId = select.value;
-      renderSector();
-    });
+    select.addEventListener('change', () => setSector(select.value));
   }
   const scaleGroup = $('sectorScaleToggle');
   if (scaleGroup) {
@@ -668,6 +827,8 @@ async function init() {
     }
     state.sectors = new Map(payload.sectors.map((entry) => [entry.id, {
       players: entry.players || [],
+      color: entry.color || null,
+      shareBasis: entry.shareBasis || 'headline',
       points: (entry.series || [])
         .map((point) => ({ t: Date.parse(point.date), v: point.totalMcapUsd }))
         .sort((a, b) => a.t - b.t),
@@ -705,6 +866,8 @@ else init();
 window.addEventListener('localechange', () => {
   syncLabels();
   if (!sector()) return;
+  syncSectorChrome();
+  renderCompare();
   renderKpis();
   renderChart();
   renderReadout();

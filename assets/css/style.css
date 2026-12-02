@@ -7395,3 +7395,54 @@ body[data-case] .source-links .source-logo-wrap { border: 0; background: transpa
   .sector-player { grid-template-columns: minmax(0, 1fr) 1.2fr auto; gap: 10px; }
   .sector-player-share { display: none; }
 }
+
+/* Round #73: per-sector colour + icons, the live value tag, and the
+   sector comparison panel. The page sets --sector-color on the
+   chart/players hosts per sector; comparison rows carry their own
+   --row-color. */
+.sector-title-row { display: inline-flex; align-items: center; gap: 10px; }
+.sector-title-icon { display: inline-flex; flex: none; }
+.sector-title-icon svg,
+.sector-compare-icon svg {
+  width: 24px; height: 24px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.sector-players-sector { font-weight: 600; }
+.sector-players-sector .sector-title-icon svg { width: 20px; height: 20px; }
+
+#sectorChart .moment-line { stroke: var(--sector-color, var(--chart-1)); }
+#sectorChart .moment-area { fill: var(--sector-color, var(--chart-1)); }
+#sectorChart .moment-hover-dot { fill: var(--sector-color, var(--chart-1)); }
+#sectorChart .peak-sel-dot { fill: var(--sector-color, var(--chart-1)); }
+#sectorChart .peak-sel-ring { stroke: var(--sector-color, var(--chart-1)); }
+
+/* The live tag mirrors .peak-live-tag, coloured per sector. */
+.sector-live-tag {
+  position: absolute;
+  left: 6px;
+  z-index: 3;
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border: 1px solid var(--sector-color, var(--chart-1));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--sector-color, var(--chart-1));
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.sector-live-tag[hidden] { display: none; }
+
+.sector-player.is-active { border-color: var(--sector-color, var(--chart-1)); }
+.sector-player-fill { background: var(--sector-color, var(--chart-1)); }
+
+.sector-compare { display: grid; gap: 2px; }
+.sector-compare-row { grid-template-columns: minmax(150px, 1.1fr) 2fr auto; }
+.sector-compare-row.is-active { border-color: var(--row-color, var(--border)); }
+.sector-compare-icon { display: inline-flex; flex: none; color: var(--row-color); }
+
+@media (max-width: 559px) {
+  .sector-compare-row { grid-template-columns: minmax(0, 1fr) 1.2fr auto; gap: 10px; }
+}
