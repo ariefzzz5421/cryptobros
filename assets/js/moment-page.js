@@ -137,6 +137,11 @@ const MIN_ZOOM_SPAN = 26 * WEEK_MS;
 const pointers = new Map();
 let gesture = null;
 let suppressMarkerClick = false;
+/* Whether the press cycle that just ended actually moved (a pan or a
+   pinch). The svg click handler reads and clears it to tell a genuine
+   background tap from a drag's tail click, without depending on the
+   timer ordering suppressMarkerClick relies on. */
+let lastPressMoved = false;
 let drawQueued = false;
 
 function baseWindowMs() {
@@ -487,6 +492,7 @@ function renderChart() {
     }
     if (pointers.size) return;
     gesture = null;
+    lastPressMoved = Boolean(finished?.moved);
     host.classList.remove('is-dragging');
     if (finished?.moved) {
       suppressMarkerClick = true;
@@ -517,6 +523,19 @@ function renderChart() {
     state.zoom = null;
     renderChart();
   });
+  svg.addEventListener('click', (event) => {
+    /* Miss-tap reset: a genuine tap on the chart background — not on
+       a marker, and not the tail of a pan or pinch — clears the
+       inspection instead of leaving the chart stuck on a pinned
+       event. Marker taps are claimed by the marker groups' own
+       handler (and filtered out here by the closest check); drags
+       are filtered out by the press-cycle record. */
+    const pressMoved = lastPressMoved;
+    lastPressMoved = false;
+    if (pressMoved || suppressMarkerClick) return;
+    if (event.target?.closest?.('.moment-marker-g')) return;
+    resetInspection();
+  });
 
   host.replaceChildren(svg);
   syncCursor();
@@ -527,7 +546,14 @@ function syncCursor() {
   const cursor = $('momentCursor');
   if (!cursor) return;
   const event = selectedEvent();
-  cursor.textContent = event ? `${fmtDate(event.ms)} · ${fmtPrice(event.close)}` : '';
+  if (event) {
+    cursor.textContent = `${fmtDate(event.ms)} · ${fmtPrice(event.close)}`;
+    return;
+  }
+  /* Neutral state: the cursor line quotes the latest weekly close,
+     the same fact the neutral readout leads with. */
+  const last = state.points?.[state.points.length - 1];
+  cursor.textContent = last ? `${fmtDate(last.t)} · ${fmtPrice(last.v)}` : '';
 }
 
 /* The pinned preview box on the chart itself: the selected event's
@@ -591,7 +617,29 @@ function renderReadout() {
   const host = $('momentReadout');
   if (!host) return;
   const event = selectedEvent();
-  if (!event) { host.replaceChildren(); return; }
+  if (!event) {
+    /* Neutral state (entered only via the miss-tap reset): the
+       readout summarises the baked series itself — its span and its
+       latest weekly close. Every figure comes from moment-prices.json. */
+    if (!state.points?.length) { host.replaceChildren(); return; }
+    const first = state.points[0];
+    const last = state.points[state.points.length - 1];
+    setSpeedValue(readoutPriceEl, fmtPrice(last.v));
+    host.replaceChildren(
+      el('p', { class: 'moment-readout-date' },
+        el('strong', { class: 'num' }, fmtDate(last.t)),
+        ` · ${t('moment.latestClose')} `,
+        readoutPriceEl,
+      ),
+      el('p', { class: 'moment-readout-summary' },
+        t('moment.seriesSpan')
+          .replace('{weeks}', String(state.points.length))
+          .replace('{from}', fmtDate(first.t))
+          .replace('{to}', fmtDate(last.t)),
+      ),
+    );
+    return;
+  }
   setSpeedValue(readoutPriceEl, fmtPrice(event.close));
   host.replaceChildren(
     el('span', { class: 'moment-chip is-static' },
@@ -654,6 +702,7 @@ function renderChips() {
         renderChips();
         renderChart();
         renderTimeline();
+        renderNav();
       },
     },
       category
@@ -697,6 +746,107 @@ function select(id) {
   renderChart();
   renderReadout();
   renderTimeline();
+  renderNav();
+}
+
+/* Miss-tap reset (chart background tap): clear the pin, restore the
+   current range's full window and let the readout fall back to its
+   neutral series summary. The page's initial state is untouched —
+   this is only reachable from the background tap, and any later
+   marker, timeline row or Prev/Next step recovers a full selection. */
+function resetInspection() {
+  if (!state.selectedId && !state.zoom) return;
+  state.selectedId = null;
+  state.zoom = null;
+  renderChart();
+  renderReadout();
+  renderTimeline();
+  renderNav();
+}
+
+/* The Prev/Next stepping list: the events the chart can actually
+   mark right now — inside the current range and the active category
+   filter — in chronological order. */
+function steppableEvents() {
+  if (!state.points) return [];
+  return visibleEvents(visiblePoints()).slice().sort((a, b) => a.ms - b.ms);
+}
+
+function stepEvent(direction) {
+  const list = steppableEvents();
+  if (!list.length) return;
+  const index = list.findIndex((event) => event.id === state.selectedId);
+  let target;
+  if (index === -1) {
+    /* No selection in the list (neutral state, or the selection is
+       filtered out): Next starts at the first visible event, Prev
+       at the last. */
+    target = direction > 0 ? list[0] : list[list.length - 1];
+  } else {
+    const nextIndex = index + direction;
+    if (nextIndex < 0 || nextIndex >= list.length) return;
+    target = list[nextIndex];
+  }
+  /* Keep the stepped-to marker inside the pan/zoom window: shift the
+     window by the minimum amount (same span, a small pad so the
+     marker clears the plot clip) when the event sits outside it. */
+  if (state.zoom && (target.ms < state.zoom.t0 || target.ms > state.zoom.t1)) {
+    const span = state.zoom.t1 - state.zoom.t0;
+    const pad = span * 0.03;
+    setZoom(target.ms < state.zoom.t0 ? target.ms - pad : target.ms + pad - span, span);
+  }
+  select(target.id);
+}
+
+/* Prev/Next row under the readout: chevron buttons at the edges, the
+   position counter between them. Built once; renderNav() only
+   refreshes labels, disabled states and the counter, so stepping
+   never rebuilds the focused button. */
+const navRefs = { root: null, prev: null, next: null, count: null, prevLabel: null, nextLabel: null };
+
+function chevronIcon(direction) {
+  return svgEl('svg', {
+    class: 'moment-nav-icon',
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': 2,
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+  }, svgEl('path', { d: direction < 0 ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6' }));
+}
+
+function buildNav() {
+  const root = $('momentNav');
+  if (!root) return;
+  navRefs.root = root;
+  navRefs.prevLabel = el('span', {}, '');
+  navRefs.nextLabel = el('span', {}, '');
+  navRefs.prev = el('button', {
+    type: 'button', class: 'moment-nav-btn', onclick: () => stepEvent(-1),
+  }, chevronIcon(-1), navRefs.prevLabel);
+  navRefs.next = el('button', {
+    type: 'button', class: 'moment-nav-btn', onclick: () => stepEvent(1),
+  }, navRefs.nextLabel, chevronIcon(1));
+  navRefs.count = el('span', { class: 'moment-nav-count num', 'aria-live': 'polite' });
+  root.replaceChildren(navRefs.prev, navRefs.count, navRefs.next);
+  root.hidden = false;
+}
+
+function renderNav() {
+  if (!navRefs.root || !state.points) return;
+  navRefs.prevLabel.textContent = t('moment.prev');
+  navRefs.nextLabel.textContent = t('moment.next');
+  const list = steppableEvents();
+  const index = list.findIndex((event) => event.id === state.selectedId);
+  navRefs.prev.disabled = !list.length || index === 0;
+  navRefs.next.disabled = !list.length || index === list.length - 1;
+  /* The position shows only when the selection is in the visible
+     list; the denominator always stays honest. */
+  navRefs.count.textContent = !list.length
+    ? '—'
+    : index >= 0 ? `${index + 1} / ${list.length}` : `— / ${list.length}`;
 }
 
 async function fetchJson(url, label) {
@@ -714,6 +864,7 @@ async function init() {
       state.range = rangeSelect.value;
       state.zoom = null;
       renderChart();
+      renderNav();
     });
   }
   const scaleGroup = $('momentScaleToggle');
@@ -755,6 +906,8 @@ async function init() {
     renderChart();
     renderReadout();
     renderTimeline();
+    buildNav();
+    renderNav();
 
     let resizeTimer;
     const observer = new ResizeObserver(() => {
@@ -781,4 +934,5 @@ window.addEventListener('localechange', () => {
   renderChart();
   renderReadout();
   renderTimeline();
+  renderNav();
 });

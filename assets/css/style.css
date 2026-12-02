@@ -7138,3 +7138,42 @@ html.pt-enter main { animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) 
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* ============================================================
+   Moment Prev/Next stepping (round #60): a quiet row under the
+   readout — chevron buttons at the edges in the moment-chip
+   chrome language, the position counter centred between them.
+   The buttons are built once by moment-page.js and only their
+   labels, disabled states and the counter refresh, so stepping
+   never rebuilds the focused button.
+   ============================================================ */
+.moment-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: var(--space-3);
+}
+.moment-nav[hidden] { display: none; }
+.moment-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+.moment-nav-btn:hover:not(:disabled) { border-color: var(--border); color: var(--ink); }
+.moment-nav-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.moment-nav-btn:disabled { opacity: .38; cursor: default; }
+.moment-nav-icon { flex: none; width: 15px; height: 15px; }
+.moment-nav-count { color: var(--muted); font-size: 13px; }
