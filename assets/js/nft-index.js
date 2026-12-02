@@ -111,6 +111,15 @@ function renderYearSwitch() {
   );
 }
 
+/* Chain label for THIS table only (round #58, akk's order): the
+   Robinhood badge drops the word "Chain" — icon + "Robinhood" —
+   because the full "Robinhood Chain" eats the column and the icon
+   already identifies the chain. The override lives at this
+   renderer's level: the shared chain registry keeps the canonical
+   name, other sections keep "Robinhood Chain", and every other
+   chain in this table keeps its full name. */
+const nftChainLabel = (chain) => (chain === 'Robinhood Chain' ? 'Robinhood' : chain);
+
 /* ------------------------------------------------------------
    The one tidy table: every collection in scope, peak-floor order,
    in the shared scroll region so no header is ever crushed.
@@ -124,6 +133,7 @@ function renderBoard() {
     el('th', { scope: 'col' }, '#'),
     el('th', { scope: 'col' }, t('nft.colCollection')),
     el('th', { scope: 'col' }, t('label.chain')),
+    el('th', { scope: 'col' }, t('nft.year')),
     el('th', { scope: 'col' }, t('nft.colLaunched')),
     el('th', { scope: 'col' }, t('nft.colMint')),
     el('th', { scope: 'col' }, t('nft.colBroke')),
@@ -138,12 +148,13 @@ function renderBoard() {
       el('td', { class: 'muted num' }, String(index + 1)),
       el('td', {}, el('span', { class: 'nft-name-cell' },
         nftMark(item, 'nft-name-logo'),
-        el('a', { class: 'nft-name-link', href: row.href }, item.shortName ?? item.name),
+        el('a', { class: 'nft-name-link', href: row.href, title: item.name }, item.shortName ?? item.name),
       )),
       el('td', {}, el('span', { class: 'nft-chain-cell' },
         chainIcon(item.chain, { size: 16 }),
-        el('span', {}, item.chain),
+        el('span', {}, nftChainLabel(item.chain)),
       )),
+      el('td', { class: 'num' }, row.year ? String(row.year) : '—'),
       el('td', { class: 'num' }, fmtResearchDate(item.launch, localeTag())),
       el('td', { class: 'nft-mint-cell' }, item.mint),
       el('td', { class: 'num' }, `${row.threshold} ETH · ${fmtResearchDate(item.thresholdBreak.d, localeTag())}`),

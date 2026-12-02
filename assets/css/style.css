@@ -7073,10 +7073,13 @@ html.pt-enter main { animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) 
 .nft-floor-panel .nftf-bar-name { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; will-change: transform; }
 
 /* The one board: shared scroll region, headers never crushed,
-   mint copy wraps instead of widening the table. */
-.nft-table { min-width: 780px; }
+   mint copy wraps instead of widening the table. Round #58: the
+   min-width is recomputed for the added Year column (+~54px),
+   net of the shortened "Robinhood" chain labels (−~40px);
+   the mint column's wrap exception moves with it, child 5 → 6. */
+.nft-table { min-width: 800px; }
 .nft-table .nft-chain-cell { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
-.nft-table td:nth-child(5) { white-space: normal; }
+.nft-table td:nth-child(6) { white-space: normal; }
 
 /* ---- Settings disclosure (round 56): the drawer foot is one button —
    gear + label + chevron — and the theme row and language rows live in
@@ -7145,3 +7148,16 @@ html.pt-enter main { animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) 
 .nft-floor-panel .nftf-stage.is-phone .nftf-bar-name { display: none; }
 .nft-market-panel .nftm-anchor-drop { stroke: var(--accent2); stroke-width: 1; stroke-dasharray: 3 5; opacity: .5; pointer-events: none; }
 .nft-market-panel .nftm-anchor-tick { stroke: var(--accent2); stroke-width: 1.4; pointer-events: none; }
+
+/* Round #58: the board's name truncates INSIDE its own cell. The
+   name cell becomes a block-level flex filling the td, the
+   collection column is capped, and the link itself carries
+   min-width: 0 + overflow hidden + ellipsis — so at any width and
+   any font metrics a long name ends with "…" inside its box
+   instead of painting under the Chain cell's icon. The cell's own
+   12px right padding is then a real gap before the chain icon.
+   Scoped to .nft-table: the detail pages' .nft-name-cell keeps
+   the shared inline-flex form. */
+.nft-table .nft-name-cell { display: flex; }
+.nft-table td:nth-child(2) { max-width: 240px; }
+.nft-table .nft-name-link { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
