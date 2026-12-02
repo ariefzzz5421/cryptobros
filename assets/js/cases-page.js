@@ -836,10 +836,83 @@ function caseMark(item) {
   };
 }
 
-/* The dossier grid is the $1B club: every CASES entry is a memecoin
-   verified to have peaked at or above $1B, shown biggest peak first.
-   The card figure is that peak, read from the same baked study
-   snapshot as the board instead of a live call. */
+/* Round #74: the $1B club renders as a compact accordion list, not
+   an equal-height card grid — full-width rows separated by full
+   divider lines, content-sized so no row carries empty space. The
+   row head is a single button: mark, ticker with the launch date on
+   the same line, name, the clamped summary, and the labelled peak
+   figure as a right-aligned stat. Clicking the head expands the
+   dossier detail in place (full summary, chain, creator, official
+   links, endpoint link); only one row stays open at a time. The
+   figure is the peak from the same baked study snapshot as the
+   board instead of a live call. */
+let clubOpenId = null;
+
+/* Address-page URL for a creator wallet, mirroring token-lore.js:
+   keyed by the dossier's own chain, with the contract explorer's
+   host as the fallback and the research source as the last resort. */
+const CLUB_CREATOR_URL = {
+  Ethereum: (address) => `https://etherscan.io/address/${address}`,
+  Solana: (address) => `https://solscan.io/account/${address}`,
+  'BNB Chain': (address) => `https://bscscan.com/address/${address}`,
+  Base: (address) => `https://basescan.org/address/${address}`,
+  Polygon: (address) => `https://polygonscan.com/address/${address}`,
+  Cronos: (address) => `https://cronoscan.com/address/${address}`,
+};
+
+function clubCreatorUrl(item, address) {
+  const network = item.contracts?.[0]?.network || '';
+  if (CLUB_CREATOR_URL[network]) return CLUB_CREATOR_URL[network](address);
+  const explorer = item.contracts?.[0]?.explorer || '';
+  try {
+    const url = new URL(explorer);
+    if (url.hostname === 'solscan.io') return `https://solscan.io/account/${address}`;
+    if (/(etherscan\.io|bscscan\.com|basescan\.org|polygonscan\.com|cronoscan\.com)$/.test(url.hostname)) {
+      return `${url.origin}/address/${address}`;
+    }
+  } catch { /* fall through to the research source */ }
+  return item.creatorAddress?.source || null;
+}
+
+function clubPanel(item, study, endpoint) {
+  const facts = [];
+  const chainName = study?.chain || item.contracts?.[0]?.network || '';
+  if (chainName) {
+    facts.push(el('div', { class: 'club-fact' },
+      el('dt', {}, t('common.chain')),
+      el('dd', {}, chainBadge(chainName, { size: 16 })),
+    ));
+  }
+  if (item.creator) {
+    const address = String(item.creatorAddress?.address || '').trim();
+    const dd = [item.creator];
+    if (address) {
+      const short = address.length > 14 ? `${address.slice(0, 6)}…${address.slice(-4)}` : address;
+      const url = clubCreatorUrl(item, address);
+      dd.push(url
+        ? el('a', { class: 'club-address-chip', href: url, target: '_blank', rel: 'noreferrer', title: address }, el('code', {}, short))
+        : el('span', { class: 'club-address-chip', title: address }, el('code', {}, short)));
+    }
+    facts.push(el('div', { class: 'club-fact' },
+      el('dt', {}, t('lore.creator')),
+      el('dd', {}, ...dd),
+    ));
+  }
+  const links = [];
+  if (item.officialX) {
+    links.push(el('a', { class: 'club-link', href: item.officialX, target: '_blank', rel: 'noreferrer' }, 'X'));
+  }
+  if (item.officialSite) {
+    links.push(el('a', { class: 'club-link', href: item.officialSite, target: '_blank', rel: 'noreferrer' }, t('common.officialSite')));
+  }
+  links.push(el('a', { class: 'club-link club-view', href: endpoint }, `${t('cases.viewCase')} →`));
+  return el('div', { class: 'club-panel-inner' },
+    el('p', { class: 'club-panel-summary' }, item.thesis),
+    facts.length ? el('dl', { class: 'club-facts' }, ...facts) : null,
+    el('div', { class: 'club-links' }, ...links),
+  );
+}
+
 function renderCurated() {
   /* Keyed by CoinGecko id, with the dataset id as a second key for the
      rows whose CoinGecko id is null (see renderBoard). */
@@ -853,36 +926,77 @@ function renderCurated() {
   const peakOf = (item) => byId.get(item.id)?.peakMarketCapUsd ?? null;
   const club = [...CASES].sort((a, b) => (peakOf(b) ?? -1) - (peakOf(a) ?? -1));
   const pendingLogos = [];
+  const rows = new Map();
+  const setOpen = (item, open) => {
+    const entry = rows.get(item.id);
+    if (!entry) return;
+    entry.row.classList.toggle('is-open', open);
+    entry.head.setAttribute('aria-expanded', String(open));
+    if ('inert' in entry.panel) entry.panel.inert = !open;
+    entry.panel.setAttribute('aria-hidden', String(!open));
+  };
   club.forEach((item) => {
     const study = byId.get(item.id);
     const registryToken = findToken({ id: item.id });
+    const endpoint = registryToken?.articlePath || `/cases/${item.slug}/`;
     const mark = caseMark(item);
     if (mark.img) pendingLogos.push([mark.img, item.logo]);
-    grid.append(el('a', { class: 'case-card research-card', href: registryToken?.articlePath || `/cases/${item.slug}/` },
+    const panelId = `clubPanel-${item.id}`;
+    const head = el('button', {
+      type: 'button',
+      class: 'club-row-head',
+      'aria-expanded': 'false',
+      'aria-controls': panelId,
+      onclick: () => {
+        const previousId = clubOpenId;
+        clubOpenId = previousId === item.id ? null : item.id;
+        if (previousId) {
+          const previous = CASES.find((entry) => entry.id === previousId);
+          if (previous) setOpen(previous, false);
+        }
+        if (clubOpenId) setOpen(item, true);
+      },
+    },
       mark.node,
-      el('div', { class: 'case-card-body' },
-        el('div', { class: 'case-card-head' },
-          /* Round #45: symbol + name stack as one identity block at the
-             head's left (the name used to sit on its own line below the
-             head); the launch pill stays pinned to the right. */
-          el('span', { class: 'case-card-id' },
-            el('strong', {}, item.sym),
-            el('span', { class: 'case-card-name' }, item.name),
-          ),
-          el('span', { class: 'case-card-year num' }, `Launch ${item.launch}`),
+      el('span', { class: 'club-row-main' },
+        el('span', { class: 'club-row-line' },
+          el('strong', { class: 'club-row-sym' }, item.sym),
+          el('span', { class: 'club-row-date num' }, item.launch),
         ),
-        el('p', { class: 'research-summary' }, item.thesis),
-        el('div', { class: 'research-meta' },
-          el('span', {}, study ? fmtUsd(study.peakMarketCapUsd) : '—'),
-        ),
-        el('span', { class: 'case-card-cta' }, 'Open dossier'),
+        el('span', { class: 'club-row-name' }, item.name),
+        el('span', { class: 'club-row-summary' }, item.thesis),
       ),
-    ));
+      el('span', { class: 'club-row-peak' },
+        el('span', { class: 'club-row-peak-label' }, t('cases.peakMcap')),
+        el('strong', { class: 'club-row-peak-value num' }, study ? fmtUsd(study.peakMarketCapUsd) : '—'),
+      ),
+    );
+    const panel = el('div', { class: 'club-panel', id: panelId, 'aria-hidden': 'true' },
+      clubPanel(item, study, endpoint));
+    if ('inert' in panel) panel.inert = true;
+    const row = el('div', { class: 'club-row' }, head, panel);
+    rows.set(item.id, { row, head, panel });
+    grid.append(row);
   });
-  /* Logo srcs are assigned only now: every card — and its img — is
+  /* Logo srcs are assigned only now: every row — and its img — is
      connected to the document, so each fetch starts against a live
      element (round #65). */
   for (const [img, src] of pendingLogos) img.src = src;
+  /* A locale switch re-renders the list; restore the open row
+     without replaying the expand animation. */
+  if (clubOpenId) {
+    const item = CASES.find((entry) => entry.id === clubOpenId);
+    const entry = item ? rows.get(item.id) : null;
+    if (entry) {
+      entry.row.classList.add('is-open', 'no-anim');
+      entry.head.setAttribute('aria-expanded', 'true');
+      if ('inert' in entry.panel) entry.panel.inert = false;
+      entry.panel.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => entry.row.classList.remove('no-anim'));
+    } else {
+      clubOpenId = null;
+    }
+  }
 }
 
 function render() {

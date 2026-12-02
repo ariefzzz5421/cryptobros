@@ -7446,3 +7446,75 @@ body[data-case] .source-links .source-logo-wrap { border: 0; background: transpa
 @media (max-width: 559px) {
   .sector-compare-row { grid-template-columns: minmax(0, 1fr) 1.2fr auto; gap: 10px; }
 }
+
+/* Round #74: the $1B club is a compact accordion list — full-width
+   rows split by full divider lines, content-sized (no card boxes, no
+   equal-height stretching, no empty gaps). The row head is a button;
+   its panel expands in place on the settings accordion's grid-rows
+   motion. */
+#caseGrid { gap: 0; }
+.club-row { border-bottom: 1px solid var(--border-2); }
+.club-row:first-child { border-top: 1px solid var(--border-2); }
+.club-row-head {
+  display: flex; align-items: flex-start; gap: 14px;
+  width: 100%; padding: 13px 4px;
+  appearance: none; background: none; border: 0;
+  color: inherit; font: inherit; text-align: left; cursor: pointer;
+  transition: background-color 140ms ease;
+}
+.club-row-head:hover { background: color-mix(in srgb, var(--seq-mid) 5%, transparent); }
+.club-row-head:focus-visible { outline: 2px solid var(--seq-hi); outline-offset: -2px; }
+.club-row-head .case-card-mark { margin-top: 2px; }
+.club-row-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.club-row-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.club-row-sym { font-size: 16px; letter-spacing: -0.01em; white-space: nowrap; }
+.club-row-date { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.club-row-date::before { content: '·'; margin-right: 8px; }
+.club-row-name { font-size: 12px; color: var(--muted); }
+.club-row-summary {
+  font-size: 12.5px; color: var(--ink-2); line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.club-row-peak { flex: none; display: grid; gap: 1px; text-align: right; }
+.club-row-peak-label { font-size: 11px; color: var(--muted); }
+.club-row-peak-value { font-size: 15px; }
+.club-panel {
+  display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition:
+    grid-template-rows var(--dur-short) cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear var(--dur-short);
+}
+.club-row.is-open .club-panel {
+  grid-template-rows: 1fr; visibility: visible;
+  transition:
+    grid-template-rows var(--dur-short) cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+.club-row.no-anim .club-panel { transition: none; }
+.club-panel-inner { min-height: 0; overflow: hidden; padding: 1px 4px 15px 58px; }
+.club-panel-summary { margin: 0 0 10px; font-size: 13px; line-height: 1.6; color: var(--ink-2); max-width: 65ch; }
+.club-facts { display: grid; gap: 6px; margin: 0 0 12px; }
+.club-fact { display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; }
+.club-fact dt { flex: none; width: 64px; margin: 0; color: var(--muted); }
+.club-fact dd { margin: 0; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.club-address-chip {
+  display: inline-flex; align-items: center;
+  padding: 1px 8px; border: 1px solid var(--border-2); border-radius: 999px;
+  color: var(--ink-2); text-decoration: none;
+}
+.club-address-chip code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; }
+a.club-address-chip:hover { border-color: var(--accent-55); }
+.club-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.club-link { font-size: 12.5px; font-weight: 600; color: var(--seq-hi); text-decoration: none; }
+.club-link:hover { text-decoration: underline; }
+@media (max-width: 560px) {
+  .club-row-head { flex-wrap: wrap; row-gap: 6px; }
+  .club-row-main { flex-basis: calc(100% - 54px); }
+  .club-row-peak {
+    order: 3; margin-left: 54px;
+    display: flex; align-items: baseline; gap: 8px; text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .club-panel, .club-row.is-open .club-panel { transition: none; }
+}

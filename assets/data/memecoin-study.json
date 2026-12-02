@@ -128,12 +128,12 @@
       "peakDate": "2021-05-15",
       "peakMarketCapUsd": 5750000000,
       "peakBasis": "published",
-      "peakPriceAth": null,
+      "peakPriceAth": 0.00001118,
       "currentMarketCapUsd": 206446,
       "currentStatus": "dead",
-      "studyNote": "2021 reflection-token phenomenon; CMC’s highest recorded cap $5.75B (2021-05-15); SEC complaint cites ~$5.7B, DOJ >$8B. Project bankrupt (Ch. 7, Dec 2023); the CG listing tracks the V2 migration token. The $17B figure sometimes quoted is not used. ATH price nulled Dec 2026: CoinGecko’s ATH field ($0.00338272, Jan 2022) tracks the post-migration V2 token and cannot pair with the 2021 V1 cap; contemporary V1 ATH prints cluster $0.000011–$0.000015 (Apr 20, 2021) with no documented supply at the May 15 cap peak to pin a single consistent price.",
+      "studyNote": "2021 reflection-token phenomenon; CMC’s highest recorded cap $5.75B (2021-05-15); SEC complaint cites ~$5.7B, DOJ >$8B. Project bankrupt (Ch. 7, Dec 2023); the CG listing tracks the V2 migration token. The $17B figure sometimes quoted is not used. ATH price nulled Dec 2026: CoinGecko’s ATH field ($0.00338272, Jan 2022) tracks the post-migration V2 token and cannot pair with the 2021 V1 cap; contemporary V1 ATH prints cluster $0.000011–$0.000015 (Apr 20, 2021) with no documented supply at the May 15 cap peak to pin a single consistent price; the SEC complaint's own figure — $0.00001118 on 2021-04-20 — is used as the primary-source V1 ATH print.",
       "source": {
-        "label": "CoinMarketCap recorded peak via blockchainreporter; SEC complaint",
+        "label": "CoinMarketCap recorded peak via blockchainreporter; SEC complaint (V1 ATH $0.00001118, 2021-04-20)",
         "url": null
       },
       "launchBasis": "Dossier launch date",
@@ -238,7 +238,7 @@
       "chain": "Ethereum",
       "coingeckoId": "floki",
       "contract": "0xfb5B838b6cfEEdC2873aB27866079AC55363D37E",
-      "launchAt": "2022-01",
+      "launchAt": "2021-06",
       "crossedAt": null,
       "peakDate": "2024-06-04",
       "peakMarketCapUsd": 3326041509,
@@ -251,7 +251,7 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/floki"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/16746/large/PNG_image.png?1696516318"
     },
     {
@@ -398,7 +398,7 @@
       "chain": "Ethereum",
       "coingeckoId": "spx6900",
       "contract": "0x50dA645f148798F68EF2d7dB7C1CB22A6819bb2C",
-      "launchAt": "2024-03",
+      "launchAt": "2023-08",
       "crossedAt": null,
       "peakDate": "2025-07-28",
       "peakMarketCapUsd": 2113340894,
@@ -411,7 +411,7 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/spx6900"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/31401/large/centeredcoin_%281%29.png?1737048493"
     },
     {
@@ -604,7 +604,7 @@
       "chain": "Cronos",
       "coingeckoId": "corgiai",
       "contract": null,
-      "launchAt": null,
+      "launchAt": "2023-06",
       "crossedAt": null,
       "peakDate": "2024-03-02",
       "peakMarketCapUsd": 1527647969,
@@ -617,6 +617,7 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/corgiai"
       },
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/30933/large/Token.png?1696529775"
     },
     {
@@ -672,7 +673,7 @@
       "chain": "Solana",
       "coingeckoId": "samoyedcoin",
       "contract": null,
-      "launchAt": null,
+      "launchAt": "2021-04",
       "crossedAt": null,
       "peakDate": "2021-10-28",
       "peakMarketCapUsd": 1359409403,
@@ -685,6 +686,7 @@
         "label": "CoinGecko ATH × current supply (floor)",
         "url": "https://www.coingecko.com/en/coins/samoyedcoin"
       },
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/15051/large/IXeEj5e.png?1696514710"
     },
     {
@@ -740,7 +742,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "baby-doge-coin",
       "contract": "0xc748673057861a797275CD8A068AbB95A902e8de",
-      "launchAt": "2021-05",
+      "launchAt": "2021-06",
       "crossedAt": null,
       "peakDate": "2024-12-09",
       "peakMarketCapUsd": 1196451539,
@@ -753,7 +755,7 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/baby-doge-coin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/16125/large/babydoge.jpg?1696515731"
     },
     {
