@@ -117,7 +117,14 @@ function renderArticle() {
 function renderMeta() {
   const m = state.m;
   const athTimestamp = m?.athDate ? Date.parse(m.athDate) : null;
-  $('docMeta').replaceChildren(
+  /* Round #67: the peak market cap (same baked study snapshot as the
+     Key-facts card) pairs with Market cap now as the strip's closing
+     pair — both share the emphasis treatment and the doc-meta-cap
+     flex so the last row reads as two even cards. The card renders
+     only once the study row has landed with a peak; a dossier with
+     no study peak omits it. */
+  const peak = Number.isFinite(state.study?.peakMarketCapUsd) ? state.study.peakMarketCapUsd : null;
+  $('docMeta').replaceChildren(...[
     el('div', {},
       el('span', {}, 'Launch'),
       el('strong', { class: 'num' }, fmtDate(Date.parse(caseDef.launch))),
@@ -134,11 +141,17 @@ function renderMeta() {
       el('span', {}, 'ATH date'),
       el('strong', { class: 'num' }, Number.isFinite(athTimestamp) ? fmtDate(athTimestamp) : 'Unavailable'),
     ),
-    el('div', { class: 'is-emphasis' },
+    peak != null
+      ? el('div', { class: 'is-emphasis doc-meta-cap' },
+        el('span', {}, 'Peak market cap'),
+        el('strong', { class: 'num' }, fmtUsd(peak)),
+      )
+      : null,
+    el('div', { class: 'is-emphasis doc-meta-cap' },
       el('span', {}, 'Market cap now'),
       el('strong', { class: 'num' }, Number.isFinite(m?.mcap) ? fmtUsd(m.mcap) : 'Unavailable'),
     ),
-  );
+  ].filter(Boolean));
 }
 
 /* Catalyst dates are stored at the granularity the source supports
@@ -266,6 +279,7 @@ async function load() {
     .then((row) => {
       state.study = row;
       renderFacts();
+      renderMeta();
     })
     .catch((error) => console.warn('study snapshot:', error.message));
   const marketsP = refreshMarkets().catch((error) => console.warn('market snapshot:', error.message));

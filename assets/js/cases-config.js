@@ -807,6 +807,7 @@ export const CASES = [
     providers: ['binance', 'kraken', 'okx'],
     symbols: { binance: 'PNUTUSDT', kraken: 'PNUTUSD', okx: 'PNUT-USDT' },
     creator: 'Anonymous/pseudonymous creator on Pump.fun; no team has identified itself, and Peanut\'s owner Mark Longo was not part of the launch',
+    creatorAddress: { address: 'HrHJputHcA8mkwrcQB3GkrJ2u1f7Fm4LzAZptSYSsUcf', confidence: 'verified', source: 'https://www.rug.tools/token/2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump' },
     contracts: [
       { address: null, explorer: null, network: 'Solana', note: 'Contract not carried in the verified study file' },
     ],
@@ -880,6 +881,7 @@ export const CASES = [
     providers: [],
     symbols: {  },
     creator: 'Anonymous/pseudonymous community developers — no named founder is published; the token is an unaffiliated fan tribute to Matt Furie\'s Boy\'s Club character, and Furie is not involved',
+    creatorAddress: { address: '0x46F64BeC31Eaf281176f9bb5899107A80e932B45', confidence: 'verified', source: 'https://api.gopluslabs.io/api/v1/token_security/8453?contract_addresses=0x532f27101965dd16442E59d40670FaF5eBB142E4' },
     contracts: [
       {
         network: 'Base',
@@ -1108,6 +1110,7 @@ export const CASES = [
     providers: ['kraken'],
     symbols: { kraken: 'POPCATUSD' },
     creator: 'Anonymous/pseudonymous deployer; no named founder or company is published, the official site positions POPCAT as 100% community owned, and the original deployer is reported in community accounts to have exited early — that specific claim was not verified in a primary source opened for this record',
+    creatorAddress: { address: 'Gda3vwfRN62ambyyvRN7uSwpUVPzsAVJy7Zk5ue3BuuD', confidence: 'verified', source: 'https://api.rugcheck.xyz/v1/tokens/7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr/report' },
     contracts: [
       { address: null, explorer: null, network: 'Solana', note: 'Contract not carried in the verified study file' },
     ],
@@ -1251,6 +1254,7 @@ export const CASES = [
     providers: ['binance', 'okx'],
     symbols: { binance: 'BOMEUSDT', okx: 'BOME-USDT' },
     creator: 'Darkfarms (pseudonymous Pepe-meme artist, @Darkfarms1), creator of the SMOWL NFT series',
+    creatorAddress: { address: 'E4X8Fihh8RHwwtCPN4XFUFc1F7iygBX3evfLjQnMFak9', confidence: 'verified', source: 'https://api.rugcheck.xyz/v1/tokens/ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82/report' },
     contracts: [
       {
         address: 'ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82',
@@ -1932,6 +1936,7 @@ export const CASES = [
     providers: ['kraken', 'okx'],
     symbols: { kraken: 'SAMOUSD', okx: 'SAMO-USDT' },
     creator: 'Anonymous/pseudonymous members of the Solana community; no named founding team is published in the project\'s own materials — Sam Bankman-Fried and Anatoly Yakovenko were tribute namesakes (the name combines \'Sam\' with the Samoyed breed), not documented founders, despite some exchange/aggregator pages listing them as such',
+    creatorAddress: { address: 'samohexDip23Xe39eKrndWG25QWSnnckUa2Yc3iEe9v', confidence: 'verified', source: 'https://api.rugcheck.xyz/v1/tokens/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU/report' },
     contracts: [
       { address: null, explorer: null, network: 'Solana', note: 'Contract not carried in the verified study file' },
     ],
@@ -2245,6 +2250,7 @@ export const CASES = [
     providers: ['kraken', 'okx'],
     symbols: { kraken: 'MEWUSD', okx: 'MEW-USDT' },
     creator: 'Anonymous/pseudonymous team; no creator or team member is named in the project\'s materials or the sources opened',
+    creatorAddress: { address: '4JuRBGQHVBgNECy1msYwKBngpcn1BkXbvngLyM9Hc5y7', confidence: 'verified', source: 'https://api.rugcheck.xyz/v1/tokens/MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5/report' },
     contracts: [
       {
         address: 'MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5',

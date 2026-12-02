@@ -724,6 +724,42 @@ function renderPeakReadout() {
   );
 }
 
+/* Round #65: the club-grid logo is built exactly like the study
+   board's coin mark above — an initials monogram under the artwork,
+   the artwork layered on top — because that is the pattern that
+   paints reliably, while the old bare <img class="case-card-logo"
+   src=…> rendered as an empty box in real browsers. The img is
+   created WITHOUT a src; renderCurated assigns it (property
+   assignment) only once the card is connected to the document, so
+   the fetch starts against a live element. A failed load removes
+   the img and leaves the monogram — unless the ui-upgrades logo
+   fallback has already swapped in its own mark for this img, which
+   then stays as the last resort. */
+function caseMark(item) {
+  const initials = item.name.replace(/[^A-Za-z0-9 ]/g, '').split(' ')
+    .filter(Boolean).slice(0, 2).map((word) => word[0]).join('').toUpperCase() || '?';
+  const img = item.logo
+    ? el('img', {
+      class: 'case-card-logo',
+      alt: '',
+      width: '40',
+      height: '40',
+      loading: 'lazy',
+      decoding: 'async',
+      onerror: (event) => {
+        if (event.target.dataset.logoFallbackApplied !== 'true') event.target.remove();
+      },
+    })
+    : null;
+  return {
+    img,
+    node: el('span', { class: 'case-card-mark' },
+      el('span', { class: 'case-card-mono', 'aria-hidden': 'true' }, initials),
+      img,
+    ),
+  };
+}
+
 /* The dossier grid is the $1B club: every CASES entry is a memecoin
    verified to have peaked at or above $1B, shown biggest peak first.
    The card figure is that peak, read from the same baked study
@@ -740,11 +776,14 @@ function renderCurated() {
   grid.replaceChildren();
   const peakOf = (item) => byId.get(item.id)?.peakMarketCapUsd ?? null;
   const club = [...CASES].sort((a, b) => (peakOf(b) ?? -1) - (peakOf(a) ?? -1));
+  const pendingLogos = [];
   club.forEach((item) => {
     const study = byId.get(item.id);
     const registryToken = findToken({ id: item.id });
+    const mark = caseMark(item);
+    if (mark.img) pendingLogos.push([mark.img, item.logo]);
     grid.append(el('a', { class: 'case-card research-card', href: registryToken?.articlePath || `/cases/${item.slug}/` },
-      el('img', { class: 'case-card-logo', src: item.logo, alt: '', width: '52', height: '52' }),
+      mark.node,
       el('div', { class: 'case-card-body' },
         el('div', { class: 'case-card-head' },
           /* Round #45: symbol + name stack as one identity block at the
@@ -764,6 +803,10 @@ function renderCurated() {
       ),
     ));
   });
+  /* Logo srcs are assigned only now: every card — and its img — is
+     connected to the document, so each fetch starts against a live
+     element (round #65). */
+  for (const [img, src] of pendingLogos) img.src = src;
 }
 
 function render() {

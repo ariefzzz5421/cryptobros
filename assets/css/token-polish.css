@@ -41,20 +41,23 @@
    horizontal flex row (copy grid beside a wrapping chip row, centred
    against each other) let the chip row ride up over the note's last
    line on phone widths; stacked flow makes that overlap impossible. */
+/* Round #68: the stacked groups get more air — the copy block's
+   internal rhythm opens to 8px, the address block sits 10px below
+   the note, and the chip row clears the copy by 14px. */
 .token-lore-creator {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 16px;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 20px;
   border-top: 1px solid var(--border);
 }
 
 .token-lore-creator-copy {
   min-width: 0;
   display: grid;
-  gap: 4px;
+  gap: 8px;
 }
 
 .token-lore-creator-copy > span {
@@ -89,8 +92,8 @@
    label, truncated mono explorer link and the shared copy button. */
 .creator-address {
   display: grid;
-  gap: 4px;
-  margin-top: 6px;
+  gap: 6px;
+  margin-top: 10px;
 }
 
 .creator-address-label {
