@@ -196,6 +196,11 @@ function initSupplyChart() {
     width: 0,
     height: 0,
     view: null,
+    /* Round #62: 'issuance' plots cumulative supply, 'reward' plots the
+       block-subsidy staircase. The views share the selection and the
+       pan/zoom window (null = the full 2009→2140 span). */
+    mode: 'issuance',
+    zoom: null,
   };
 
   /* v8 §7.1 / Pattern A: the period can also be locked from a compact
@@ -209,6 +214,42 @@ function initSupplyChart() {
       `#${halving.n} · ${halving.yearLabel} · ${fmtReward(halving.rewardAfter)} BTC`));
   }
   periodSelect.addEventListener('change', () => select(Number(periodSelect.value)));
+
+  /* Chart view toggle (round #62): the panel chart in two views —
+     cumulative issuance and the block-reward staircase — switched from
+     a segmented control in the panel head, opposite the title (the
+     projects detail chart-type treatment). Switching preserves the
+     selection and the pan/zoom window; only the plotted series and
+     the y scale differ. */
+  const modeButtons = [];
+  const viewToggle = el('div', { class: 'chart-toggle-group halving-view-toggle', role: 'group', 'aria-label': 'Chart view' });
+  for (const mode of ['issuance', 'reward']) {
+    const button = el('button', {
+      class: 'chart-toggle', type: 'button', 'aria-pressed': 'false',
+    }, t(mode === 'issuance' ? 'halving.viewIssuance' : 'halving.viewReward'));
+    button.addEventListener('click', () => setMode(mode));
+    modeButtons.push({ mode, button });
+    viewToggle.append(button);
+  }
+  const panelHead = document.getElementById('supplyChartTitle')?.closest('.panel-head');
+  if (panelHead) panelHead.append(viewToggle);
+
+  function syncModeButtons() {
+    for (const { mode, button } of modeButtons) {
+      const active = state.mode === mode;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    }
+  }
+
+  function setMode(mode) {
+    if (state.mode === mode) return;
+    state.mode = mode;
+    state.hover = null;
+    tooltip.hidden = true;
+    syncModeButtons();
+    render();
+  }
 
   const readout = el('div', { class: 'halving-readout', 'aria-live': 'polite' });
   const svg = svgEl('svg', {
@@ -227,17 +268,35 @@ function initSupplyChart() {
      that halving's number, the same one the Select and readout show. */
   const eras = el('div', { class: 'halving-eras', role: 'group', 'aria-label': t('halving.erasLabel') });
   const eraButtons = [];
+  /* The era containing today, derived from the page's own estimate
+     model — the era the estimated current height falls in, the same
+     era the next halving ends — never a baked number. Its card carries
+     the quiet "Ongoing" mark under the years. The mark belongs to the
+     era, not the selection: selecting another card never moves it.
+     Card heights stay equal because the rail is a flex row whose
+     cards stretch to the tallest. */
+  const currentEra = Math.min(SUBSIDISED_ERAS - 1,
+    Math.floor(estimateState(Date.now()).height / ERA_BLOCKS));
+  let ongoingText = null;
   for (let era = 0; era < 6; era++) {
     const startMs = dateForBlock(era * ERA_BLOCKS);
     const endMs = dateForBlock((era + 1) * ERA_BLOCKS);
     const yearsLabel = `${new Date(startMs).getUTCFullYear()}–${String(new Date(endMs).getUTCFullYear()).slice(2)}`;
+    const cardChildren = [
+      el('span', { class: 'he-num' }, `#${era + 1}`),
+      el('span', { class: 'he-years' }, yearsLabel),
+    ];
+    if (era === currentEra) {
+      ongoingText = el('span', { class: 'he-ongoing-text' }, t('halving.ongoing'));
+      cardChildren.push(el('span', { class: 'he-ongoing' },
+        el('i', { class: 'he-ongoing-dot', 'aria-hidden': 'true' }),
+        ongoingText,
+      ));
+    }
     const button = el('button', {
       class: 'halving-era', type: 'button', 'aria-pressed': 'false',
       'aria-label': `Halving #${era + 1} · ${yearsLabel}`,
-    },
-      el('span', { class: 'he-num' }, `#${era + 1}`),
-      el('span', { class: 'he-years' }, yearsLabel),
-    );
+    }, ...cardChildren);
     button.addEventListener('click', () => select(era));
     eraButtons.push(button);
     eras.append(button);
@@ -254,9 +313,33 @@ function initSupplyChart() {
     readout,
   );
 
-  const xFor = (ms, view) => view.left + ((ms - WINDOW_START_MS) / (WINDOW_END_MS - WINDOW_START_MS)) * view.plotW;
-  /* v8 §5: the domain keeps ≥18% headroom above the 21M cap line. */
-  const yFor = (btc, view) => view.top + view.plotH - (btc / (CAP_BTC * 1.2)) * view.plotH;
+  /* Pan + zoom (round #62), the Moment chart's model: state.zoom holds
+     the visible window in ms inside the full span; null is the full
+     span itself. The window never leaves [2009, ~2140] and never
+     narrows below ~12 years, so at least three eras stay in view. */
+  const MIN_ZOOM_SPAN_MS = 12 * 365.25 * 86_400_000;
+  function setZoom(start, span) {
+    const fullSpan = WINDOW_END_MS - WINDOW_START_MS;
+    const clampedSpan = Math.min(Math.max(span, Math.min(MIN_ZOOM_SPAN_MS, fullSpan)), fullSpan);
+    const clampedStart = Math.min(Math.max(start, WINDOW_START_MS), WINDOW_END_MS - clampedSpan);
+    state.zoom = clampedSpan >= fullSpan
+      ? null
+      : { t0: clampedStart, t1: clampedStart + clampedSpan };
+  }
+  let drawQueued = false;
+  const scheduleRender = () => {
+    if (drawQueued) return;
+    drawQueued = true;
+    requestAnimationFrame(() => { drawQueued = false; render(); });
+  };
+
+  const xFor = (ms, view) => view.left + ((ms - view.t0) / (view.t1 - view.t0)) * view.plotW;
+  /* v8 §5: each view's domain keeps ≥18% headroom above its peak —
+     the 21M cap for issuance, the 50 BTC genesis subsidy for reward. */
+  const yFor = (value, view) => {
+    const domainMax = state.mode === 'reward' ? 50 * 1.2 : CAP_BTC * 1.2;
+    return view.top + view.plotH - (value / domainMax) * view.plotH;
+  };
   const supplyPath = (view, fromBlock, toBlock) => {
     let d = '';
     for (let block = fromBlock; block <= toBlock; block += 10_500) {
@@ -268,6 +351,31 @@ function initSupplyChart() {
     const y = yFor(supplyAtBlock(toBlock), view).toFixed(1);
     return `${d}L${x} ${y}`;
   };
+
+  /* Block-reward staircase: one tread per era at that era's subsidy
+     (the protocol constants 50 / 2^era, computed — no external data),
+     dropping vertically at each halving date. It is the step form of
+     the same schedule the issuance curve integrates. */
+  const rewardPath = (view) => {
+    let d = '';
+    let prevY = '';
+    for (let era = 0; era < SUBSIDISED_ERAS; era++) {
+      const x = xFor(dateForBlock(era * ERA_BLOCKS), view).toFixed(1);
+      const y = yFor(subsidyAtEra(era), view).toFixed(1);
+      d += era === 0 ? `M${x} ${y}` : `L${x} ${prevY}L${x} ${y}`;
+      prevY = y;
+    }
+    return `${d}L${xFor(dateForBlock(FINAL_BLOCK), view).toFixed(1)} ${prevY}`;
+  };
+
+  /* A halving's plotted point in the active view: on the issuance
+     curve at its supply, or on the staircase at the reward its
+     halving leaves behind (rewardAfter — the new tread's level). */
+  const pointFor = (halving, view) => ({
+    halving,
+    x: xFor(halving.dateMs, view),
+    y: yFor(state.mode === 'reward' ? halving.rewardAfter : halving.supply, view),
+  });
 
   function renderReadout() {
     const halving = HALVINGS[state.selected];
@@ -320,7 +428,11 @@ function initSupplyChart() {
   function renderCallout(point, view) {
     const { halving } = point;
     const line1 = halving.yearLabel;
-    const line2 = halving.price ? halving.price.short : `${fmtReward(halving.rewardAfter)} BTC`;
+    /* In the reward view the callout names the tread the halving
+       leaves behind; in the issuance view it prefers the price. */
+    const line2 = state.mode === 'reward'
+      ? `${fmtReward(halving.rewardAfter)} BTC`
+      : halving.price ? halving.price.short : `${fmtReward(halving.rewardAfter)} BTC`;
     const boxW = Math.ceil(Math.max(line1.length * 6.9, line2.length * 6.1)) + 20;
     const boxH = 36;
     let x = point.x - boxW / 2;
@@ -349,55 +461,98 @@ function initSupplyChart() {
     };
     view.plotW = width - view.left - view.right;
     view.plotH = height - view.top - view.bottom;
+    /* The effective window: the full span, or the pan/zoom window
+       re-clamped inside it (setZoom re-clamps, so a stored zoom can
+       never outlive the span). */
+    if (state.zoom) setZoom(state.zoom.t0, state.zoom.t1 - state.zoom.t0);
+    view.t0 = state.zoom ? state.zoom.t0 : WINDOW_START_MS;
+    view.t1 = state.zoom ? state.zoom.t1 : WINDOW_END_MS;
     state.view = view;
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     svg.replaceChildren();
 
+    /* Everything plotted is clipped to the plot box, so a zoomed
+       window never paints bands, curves or markers over the axes. */
+    svg.append(svgEl('defs', {},
+      svgEl('clipPath', { id: 'halvingPlotClip' },
+        svgEl('rect', { x: view.left, y: view.top, width: view.plotW, height: view.plotH }))));
+    const plot = svgEl('g', { 'clip-path': 'url(#halvingPlotClip)' });
+    svg.append(plot);
+
     const nowState = estimateState(Date.now());
     const nowMs = Date.now();
     const nowX = xFor(nowMs, view);
-    const nowY = yFor(supplyAtBlock(nowState.height), view);
+    const nowY = state.mode === 'reward'
+      ? yFor(subsidyAtEra(currentEra), view)
+      : yFor(supplyAtBlock(nowState.height), view);
 
     /* Alternating era bands across the whole schedule, with the current
-       era's band accented over the top of its stripe. */
+       era's band accented over the top of its stripe. Bands are clamped
+       to the plot box; eras outside the window drop out entirely. */
     for (let era = 0; era < SUBSIDISED_ERAS; era++) {
-      const x1 = xFor(dateForBlock(era * ERA_BLOCKS), view);
-      const x2 = xFor(dateForBlock((era + 1) * ERA_BLOCKS), view);
-      svg.append(svgEl('rect', {
+      const x1 = Math.max(view.left, xFor(dateForBlock(era * ERA_BLOCKS), view));
+      const x2 = Math.min(view.left + view.plotW, xFor(dateForBlock((era + 1) * ERA_BLOCKS), view));
+      if (x2 - x1 <= 0) continue;
+      plot.append(svgEl('rect', {
         class: `halving-era-band ${era % 2 ? 'is-b' : 'is-a'}`,
-        x: x1, y: view.top, width: Math.max(0, x2 - x1), height: view.plotH,
+        x: x1, y: view.top, width: x2 - x1, height: view.plotH,
       }));
     }
-    svg.append(svgEl('rect', {
-      class: 'halving-era-band is-current',
-      x: xFor(ERA_START_MS[4], view),
-      y: view.top,
-      width: Math.max(0, xFor(HALVINGS[4].dateMs, view) - xFor(ERA_START_MS[4], view)),
-      height: view.plotH,
-    }));
+    const currentX1 = Math.max(view.left, xFor(ERA_START_MS[4], view));
+    const currentX2 = Math.min(view.left + view.plotW, xFor(HALVINGS[4].dateMs, view));
+    if (currentX2 - currentX1 > 0) {
+      plot.append(svgEl('rect', {
+        class: 'halving-era-band is-current',
+        x: currentX1, y: view.top, width: currentX2 - currentX1, height: view.plotH,
+      }));
+    }
 
-    /* Y grid: 0/5M/10M/15M/20M — five mono labels, always ≥60px apart. */
-    for (const tick of [0, 5_000_000, 10_000_000, 15_000_000, 20_000_000]) {
-      const y = yFor(tick, view);
+    if (state.mode === 'reward') {
+      /* Y grid: the era reward levels themselves — 50 down to 3.125
+         BTC; the deeper levels (1.5625 and below) would collide with
+         the zero label inside the plot height, so the axis stops
+         where the labels stay ≥16px apart. */
+      for (const tick of [0, 3.125, 6.25, 12.5, 25, 50]) {
+        const y = yFor(tick, view);
+        svg.append(
+          svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }),
+          svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, fmtReward(tick)),
+        );
+      }
+    } else {
+      /* Y grid: 0/5M/10M/15M/20M — five mono labels, always ≥60px apart. */
+      for (const tick of [0, 5_000_000, 10_000_000, 15_000_000, 20_000_000]) {
+        const y = yFor(tick, view);
+        svg.append(
+          svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }),
+          svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, tick === 0 ? '0' : `${tick / 1_000_000}M`),
+        );
+      }
+      /* The 21M cap: a dashed line only, no in-plot label. */
+      const capY = yFor(CAP_BTC, view);
       svg.append(
-        svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }),
-        svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, tick === 0 ? '0' : `${tick / 1_000_000}M`),
+        svgEl('line', { class: 'halving-cap-line', x1: view.left, x2: width - view.right, y1: capY, y2: capY }),
       );
     }
-    /* The 21M cap: a dashed line only, no in-plot label. */
-    const capY = yFor(CAP_BTC, view);
-    svg.append(
-      svgEl('line', { class: 'halving-cap-line', x1: view.left, x2: width - view.right, y1: capY, y2: capY }),
-    );
 
-    /* X grid: decade ticks on wide plots, 20-year ticks on narrow ones,
-       so year labels keep ≥46px between centres at 360px. The 2140 end
-       tick is added only when it clears the previous label. */
-    const yearsSpan = (WINDOW_END_MS - WINDOW_START_MS) / (365.25 * 86_400_000);
-    const tickStep = view.plotW / yearsSpan >= 3.4 ? 10 : 20;
+    /* X grid: year ticks from a 1/2/5/10/20/50 ladder, the smallest
+       step whose labels keep ≥44px between centres at any window —
+       the full span lands on the same decade/20-year ticks as before,
+       a zoomed window resolves to single years. The window's end year
+       is added only when it clears the previous label. */
+    const yearsSpan = (view.t1 - view.t0) / (365.25 * 86_400_000);
+    const pxPerYear = view.plotW / yearsSpan;
+    const tickStep = [1, 2, 5, 10, 20, 50].find((step) => pxPerYear * step >= 44) || 50;
     const tickYears = [];
-    for (let year = 2010; year < 2140; year += tickStep) tickYears.push(year);
-    if (2140 - tickYears[tickYears.length - 1] >= tickStep * 0.75) tickYears.push(2140);
+    for (let year = 2010; year <= 2140; year += tickStep) {
+      const ms = Date.UTC(year, 0, 1);
+      if (ms >= view.t0 && ms <= view.t1) tickYears.push(year);
+    }
+    const endYear = new Date(view.t1).getUTCFullYear();
+    if (tickYears.length && !tickYears.includes(endYear)
+      && endYear - tickYears[tickYears.length - 1] >= tickStep * 0.75) {
+      tickYears.push(endYear);
+    }
     for (const year of tickYears) {
       const x = xFor(Date.UTC(year, 0, 1), view);
       svg.append(
@@ -406,50 +561,60 @@ function initSupplyChart() {
       );
     }
 
-    /* Soft area fill under the whole schedule, then the curve in two
-       pieces at the Now dot: issued supply solid, the rest dashed. */
-    const area = `${supplyPath(view, 0, FINAL_BLOCK)}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
-    svg.append(
-      svgEl('path', { class: 'halving-area', d: area }),
-      svgEl('path', { class: 'history-line', d: supplyPath(view, 0, nowState.height) }),
-      svgEl('path', { class: 'history-line is-projection', d: supplyPath(view, nowState.height, FINAL_BLOCK) }),
-    );
+    if (state.mode === 'reward') {
+      /* The staircase, with the same soft area fill under it. */
+      const steps = rewardPath(view);
+      const area = `${steps}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
+      plot.append(
+        svgEl('path', { class: 'halving-area', d: area }),
+        svgEl('path', { class: 'history-line', d: steps }),
+      );
+    } else {
+      /* Soft area fill under the whole schedule, then the curve in two
+         pieces at the Now dot: issued supply solid, the rest dashed. */
+      const area = `${supplyPath(view, 0, FINAL_BLOCK)}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
+      plot.append(
+        svgEl('path', { class: 'halving-area', d: area }),
+        svgEl('path', { class: 'history-line', d: supplyPath(view, 0, nowState.height) }),
+        svgEl('path', { class: 'history-line is-projection', d: supplyPath(view, nowState.height, FINAL_BLOCK) }),
+      );
+    }
 
     /* Now stage: line + dot, unlabelled in the plot. */
-    svg.append(
+    plot.append(
       svgEl('line', { class: 'halving-now-line', x1: nowX, x2: nowX, y1: view.top, y2: view.top + view.plotH }),
       svgEl('circle', { class: 'history-marker is-now', cx: nowX, cy: nowY, r: 3.5 }),
     );
 
     /* Halving points: dots for #1–#6, small ticks beyond, the selected
-       one enlarged — and only the selected one carries a callout. */
-    const points = HALVINGS.map((halving) => ({
-      halving,
-      x: xFor(halving.dateMs, view),
-      y: yFor(halving.supply, view),
-    }));
+       one enlarged — and only the selected one carries a callout. A
+       selection outside the zoom window keeps its readout but draws
+       no crosshair or callout at the plot's edge. */
+    const points = HALVINGS.map((halving) => pointFor(halving, view));
     const selectedPoint = points[state.selected];
-    if (selectedPoint) {
-      svg.append(svgEl('line', {
+    const selectedInWindow = Boolean(selectedPoint)
+      && selectedPoint.x >= view.left && selectedPoint.x <= view.left + view.plotW;
+    if (selectedInWindow) {
+      plot.append(svgEl('line', {
         class: 'history-crosshair', x1: selectedPoint.x, x2: selectedPoint.x, y1: view.top, y2: view.top + view.plotH,
       }));
     }
     for (const point of points) {
       const isSelected = point === selectedPoint;
       if (point.halving.n > 6 && !isSelected) {
-        svg.append(svgEl('circle', { class: 'halving-tick', cx: point.x, cy: point.y, r: 2 }));
+        plot.append(svgEl('circle', { class: 'halving-tick', cx: point.x, cy: point.y, r: 2 }));
         continue;
       }
-      svg.append(svgEl('circle', {
+      plot.append(svgEl('circle', {
         class: `history-marker${isSelected ? ' is-selected' : point.halving.done ? '' : ' is-next'}`,
         cx: point.x, cy: point.y, r: isSelected ? 6 : 4.5,
       }));
     }
-    if (selectedPoint) renderCallout(selectedPoint, view);
+    if (selectedInWindow) renderCallout(selectedPoint, view);
 
     /* Hover guide for the halving nearest the pointer. */
     if (state.hover) {
-      svg.append(
+      plot.append(
         svgEl('line', {
           class: 'history-crosshair', x1: state.hover.x, x2: state.hover.x, y1: view.top, y2: view.top + view.plotH,
         }),
@@ -464,6 +629,11 @@ function initSupplyChart() {
     syncEras();
   }
 
+  /* The halving nearest a press, resolved from the press's own
+     coordinates — and only among the halvings the current window
+     actually shows, so a tap under zoom can never select a point
+     that is off the plot. Both chart views share this mapping, so a
+     tap at the same x selects the same halving in either view. */
   const nearestHalving = (clientX) => {
     const view = state.view;
     if (!view) return null;
@@ -471,8 +641,9 @@ function initSupplyChart() {
     const px = (clientX - rect.left) * (state.width / rect.width);
     let best = null;
     for (const halving of HALVINGS) {
-      const x = xFor(halving.dateMs, view);
-      if (!best || Math.abs(x - px) < Math.abs(best.x - px)) best = { halving, x, y: yFor(halving.supply, view) };
+      const point = pointFor(halving, view);
+      if (point.x < view.left || point.x > view.left + view.plotW) continue;
+      if (!best || Math.abs(point.x - px) < Math.abs(best.x - px)) best = point;
     }
     return best;
   };
@@ -488,7 +659,83 @@ function initSupplyChart() {
     el('b', { class: 'chart-tip-value' }, value),
   );
 
+  /* Pan + zoom gestures, resolved from each event's own coordinates,
+     never from hover state — the Moment chart's press-cycle model.
+     Pointer capture rides on the svg itself, so a mid-drag re-render
+     (which rebuilds the svg's children) keeps the same drag going. A
+     press that moves past the 4px threshold pans; the click it ends
+     with is the drag's tail and is suppressed, so a pan can never
+     change the selection — a genuine tap still selects, exactly as
+     before. The svg carries touch-action: pan-y, so vertical gestures
+     keep scrolling the page while horizontal ones pan. */
+  const pointers = new Map();
+  let gesture = null;
+  let lastPressMoved = false;
+  let suppressClick = false;
+  const svgX = (clientX) => {
+    const rect = svg.getBoundingClientRect();
+    return (clientX - rect.left) * (state.width / rect.width);
+  };
+  const msAtClientX = (clientX) => {
+    const view = state.view;
+    return view.t0 + ((svgX(clientX) - view.left) / view.plotW) * (view.t1 - view.t0);
+  };
+
+  svg.addEventListener('pointerdown', (event) => {
+    if (!state.view) return;
+    try { svg.setPointerCapture?.(event.pointerId); } catch { /* older engines */ }
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 1) {
+      gesture = {
+        moved: false,
+        winT0: state.view.t0,
+        span: state.view.t1 - state.view.t0,
+        x0: event.clientX,
+      };
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      gesture = {
+        pinch: true,
+        moved: true,
+        dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+        span: state.view.t1 - state.view.t0,
+        midMs: msAtClientX((a.x + b.x) / 2),
+      };
+      host.classList.add('is-dragging');
+      state.hover = null;
+      tooltip.hidden = true;
+    }
+  });
+
   svg.addEventListener('pointermove', (event) => {
+    const view = state.view;
+    if (!view) return;
+    if (pointers.has(event.pointerId)) {
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    }
+    if (gesture?.pinch && pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const newSpan = gesture.span * (gesture.dist / dist);
+      const frac = Math.min(Math.max((svgX((a.x + b.x) / 2) - view.left) / view.plotW, 0), 1);
+      setZoom(gesture.midMs - frac * newSpan, newSpan);
+      scheduleRender();
+      return;
+    }
+    if (gesture && !gesture.pinch && pointers.size === 1) {
+      const dx = event.clientX - gesture.x0;
+      if (Math.abs(dx) > 4) gesture.moved = true;
+      if (gesture.moved) {
+        host.classList.add('is-dragging');
+        state.hover = null;
+        tooltip.hidden = true;
+        const rect = svg.getBoundingClientRect();
+        const dMs = -((dx / rect.width) * state.width / view.plotW) * gesture.span;
+        setZoom(gesture.winT0 + dMs, gesture.span);
+        scheduleRender();
+        return;
+      }
+    }
     if (event.pointerType === 'touch') return;
     const near = nearestHalving(event.clientX);
     state.hover = near;
@@ -499,7 +746,7 @@ function initSupplyChart() {
       tooltip.replaceChildren(
         el('strong', {}, `Halving #${h.n}${h.done ? '' : ' · est.'}`),
         tipRow('', 'Date', h.dateLabel),
-        tipRow('is-2', 'Supply', `${Math.round(h.supply).toLocaleString('en-US')} BTC`),
+        ...(state.mode === 'reward' ? [] : [tipRow('is-2', 'Supply', `${Math.round(h.supply).toLocaleString('en-US')} BTC`)]),
         tipRow('is-3', 'Reward', `${fmtReward(h.rewardBefore)} → ${fmtReward(h.rewardAfter)} BTC`),
         ...(h.price ? [tipRow('', 'Price', h.price.label)] : []),
       );
@@ -508,12 +755,65 @@ function initSupplyChart() {
     }
     render();
   });
+
+  const endPointer = (event) => {
+    const finished = gesture;
+    pointers.delete(event.pointerId);
+    if (pointers.size === 1 && finished?.pinch) {
+      /* One finger lifted mid-pinch: the remaining finger keeps
+         panning, re-anchored where it is now. */
+      const [remaining] = [...pointers.values()];
+      gesture = {
+        moved: true,
+        winT0: state.view.t0,
+        span: state.view.t1 - state.view.t0,
+        x0: remaining.x,
+      };
+      return;
+    }
+    if (pointers.size) return;
+    gesture = null;
+    lastPressMoved = Boolean(finished?.moved);
+    host.classList.remove('is-dragging');
+    if (finished?.moved) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+    }
+  };
+  svg.addEventListener('pointerup', endPointer);
+  svg.addEventListener('pointercancel', endPointer);
+
   svg.addEventListener('pointerleave', () => {
+    if (pointers.size) return;
     state.hover = null;
     tooltip.hidden = true;
     render();
   });
+  svg.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const view = state.view;
+    if (!view) return;
+    const frac = Math.min(Math.max((svgX(event.clientX) - view.left) / view.plotW, 0), 1);
+    const span = view.t1 - view.t0;
+    const centreMs = view.t0 + frac * span;
+    const newSpan = span * Math.exp(event.deltaY * 0.0015);
+    setZoom(centreMs - frac * newSpan, newSpan);
+    state.hover = null;
+    tooltip.hidden = true;
+    scheduleRender();
+  }, { passive: false });
+  svg.addEventListener('dblclick', () => {
+    if (!state.zoom) return;
+    state.zoom = null;
+    render();
+  });
   svg.addEventListener('click', (event) => {
+    /* A pan or pinch ends with a click on the svg too — that click is
+       the gesture's tail, not a selection. The press-cycle record
+       tells a genuine tap apart without depending on timer ordering. */
+    const pressMoved = lastPressMoved;
+    lastPressMoved = false;
+    if (pressMoved || suppressClick) return;
     const near = nearestHalving(event.clientX);
     if (near) select(HALVINGS.indexOf(near.halving));
   });
@@ -524,6 +824,18 @@ function initSupplyChart() {
     else if (event.key === 'End') { event.preventDefault(); select(HALVINGS.length - 1); }
   });
 
+  /* The toggle labels, the period box's label and the Ongoing mark
+     re-read their strings on a locale switch; the era cards and the
+     toggle are built once, so their text nodes update in place. */
+  window.addEventListener('localechange', () => {
+    if (ongoingText) ongoingText.textContent = t('halving.ongoing');
+    for (const { mode, button } of modeButtons) {
+      button.textContent = t(mode === 'issuance' ? 'halving.viewIssuance' : 'halving.viewReward');
+    }
+    periodSelect.setAttribute('aria-label', t('halving.periodAria'));
+  });
+
+  syncModeButtons();
   render();
   let resizeTimer;
   const observer = new ResizeObserver(() => {

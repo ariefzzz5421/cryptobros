@@ -7214,3 +7214,59 @@ html.pt-enter main { animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) 
 .moment-nav-btn:disabled { opacity: .38; cursor: default; }
 .moment-nav-icon { flex: none; width: 15px; height: 15px; }
 .moment-nav-count { color: var(--muted); font-size: 13px; }
+
+/* ============================================================
+   Round #62: halving page — one-line title, Ongoing era mark,
+   chart pan/zoom chrome and the view toggle.
+   ============================================================ */
+
+/* The title row never wraps: the BTC mark keeps its size (flex:
+   none in the round-#59 block) and the words stay on one line; at
+   phone widths the title steps down a vw-aware clamp instead of
+   breaking under the mark. The clamp was sized from the real Space
+   Grotesk SemiBold advances — "Bitcoin Halving" measures 6.99em
+   with this heading's −0.02em tracking, so mark (0.74em) + text +
+   the 12px gap total ≈7.73em: at 320px the 10.6vw size (33.9px)
+   needs ≈275px of the 296px inside the page padding, and the fit
+   only gets roomier towards 720px, where the clamp's 54px cap
+   matches the size the generic hero rule used to give it. */
+.halving-title { flex-wrap: nowrap; }
+.halving-title > span { white-space: nowrap; }
+@media (max-width: 720px) {
+  .route-hero h2.halving-title { font-size: clamp(30px, 10.6vw, 54px); }
+}
+
+/* The current era's "Ongoing" mark: a quiet live-state label under
+   the era years, in the page's good/green token with its dot. It is
+   part of the era card, not of the selection styling. */
+.he-ongoing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--good);
+  white-space: nowrap;
+}
+.he-ongoing-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--good);
+}
+
+/* The view toggle rides the shell's chart-toggle chrome; only the
+   120ms state transitions are added here. */
+.halving-view-toggle .chart-toggle {
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+/* Pan/zoom: horizontal drags pan the window while vertical gestures
+   still scroll the page, and the stage shows the grab affordance
+   (the projects-detail .pz-stage language). */
+#supplyChart .halving-chart,
+#supplyChart .history-overlay { touch-action: pan-y; }
+#supplyChart .halving-chart { cursor: grab; }
+#supplyChart.is-dragging .halving-chart { cursor: grabbing; }
