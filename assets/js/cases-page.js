@@ -257,9 +257,11 @@ function renderBoard() {
    Combined-peak chart: the study cases' peak market caps stacked
    into one cumulative step curve, in peak-date order. Every step is
    one case's peak landing; the curve's final value is the combined
-   total the KPI card shows. Pan + zoom follow the Moment chart's
-   model (drag pan, wheel/pinch zoom around the pointer, double-click
-   reset); hovering inspects the step in effect, a click pins it.
+   total the KPI card shows. Holding and dragging scrubs the pinned
+   step along the series (edge-following the window when zoomed);
+   wheel/pinch zoom around the pointer and a double-click resets,
+   following the Moment chart's gesture model. Hovering inspects
+   the step in effect, a click pins it.
    ============================================================ */
 
 const svgEl = (tag, attrs = {}, ...children) => {
@@ -293,6 +295,7 @@ const pkPointers = new Map();
 let pkGesture = null;
 let pkSuppressClick = false;
 let pkQueued = false;
+let pkFontsSettled = false;
 const PK_MIN_SPAN = 26 * 7 * 86_400_000;
 
 function buildPeakSteps() {
@@ -342,14 +345,26 @@ function pkStepAt(ms) {
   return found;
 }
 
-/* Axis-label measurement in the .chart-axis-label font (10px Inter),
-   the same canvas pattern as the projects/launchpads label passes. */
+/* Axis-label measurement in the font the labels actually paint in:
+   .chart-axis-label takes its family from --font ("Inter", "Geist",
+   "Segoe UI", sans-serif), and the .chart-shadcn wrapper around this
+   chart raises the size to 12px. Round #55 measured at the base
+   rule's 10px, so the painted labels ran ~20% wider than the gutter
+   allowed and the leading "$" still clipped on phones. The same
+   canvas pattern as the projects/launchpads label passes. */
 let pkMeasureCtx = null;
 function pkLabelWidth(text) {
   if (!pkMeasureCtx) pkMeasureCtx = document.createElement('canvas').getContext('2d');
-  pkMeasureCtx.font = '10px Inter, Geist, sans-serif';
+  pkMeasureCtx.font = '12px Inter, Geist, "Segoe UI", sans-serif';
   return pkMeasureCtx.measureText(text).width;
 }
+
+/* Axis ticks drop a trailing ".0": "$200B", never "$200.0B". A
+   genuinely fractional tick keeps its digits — only trailing zeros
+   are trimmed. fmtUsdShort always emits exactly one decimal for
+   M/B/T values, so this is a pure suffix trim (both decimal
+   separators, for locales that render "200,0"). */
+const fmtPeakTick = (v) => fmtUsdShort(v).replace(/[.,]0([A-Z])$/, '$1');
 
 function pkLinearTicks(domainMax) {
   const mag = 10 ** Math.floor(Math.log10(domainMax / 4));
@@ -407,12 +422,16 @@ function renderPeakChart() {
   /* Round #55: the left gutter is sized from the widest y label at the
      current scale, measured in the axis font — the old fixed 46/54px
      gutter clipped "$300.0B" to "00.0B" on phones whose font metrics
-     run wider than the desktop the constants were tuned on. The label
-     is end-anchored 8px left of the axis, so the gutter must hold the
-     label + that offset + a small outer margin, and never shrinks
-     below the old constants. */
+     run wider than the desktop the constants were tuned on. Round #69:
+     the labels measured are the formatted strings actually painted
+     (fmtPeakTick), measured at the painted 12px size (see pkLabelWidth),
+     and init() re-renders once on document.fonts.ready so a late
+     webfont can't leave the gutter sized for a fallback font. The
+     label is end-anchored 8px left of the axis, so the gutter must
+     hold the label + that offset + a small outer margin, and never
+     shrinks below the old constants. */
   const yTicks = pkLinearTicks(domainMax);
-  const widestY = Math.max(...yTicks.map((tick) => pkLabelWidth(fmtUsdShort(tick))));
+  const widestY = Math.max(...yTicks.map((tick) => pkLabelWidth(fmtPeakTick(tick))));
   view.left = Math.max(width < 560 ? 46 : 54, Math.ceil(widestY) + 12);
   view.plotW = width - view.left - view.right;
   const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
@@ -480,7 +499,7 @@ function renderPeakChart() {
      the bottom-left corner. Boxes are the measured glyph extents. */
   let dropZeroLabel = false;
   if (xTicks.length) {
-    const zeroW = pkLabelWidth(fmtUsdShort(0));
+    const zeroW = pkLabelWidth(fmtPeakTick(0));
     const zeroBox = { l: view.left - 8 - zeroW, r: view.left - 8, t: yFor(0) - 6, b: yFor(0) + 6 };
     const first = xTicks[0];
     const half = pkLabelWidth(first.label) / 2;
@@ -494,7 +513,7 @@ function renderPeakChart() {
     const y = yFor(tick);
     svg.append(svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }));
     if (tick !== 0 || !dropZeroLabel) {
-      svg.append(svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, fmtUsdShort(tick)));
+      svg.append(svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, fmtPeakTick(tick)));
     }
   }
 
@@ -551,6 +570,23 @@ function renderPeakChart() {
     const geom = pk.geom;
     return geom.t0 + ((svgX(clientX) - geom.view.left) / geom.view.plotW) * (geom.t1 - geom.t0);
   };
+  /* Round #69: a drag scrubs the inspection point along the series —
+     the pinned step follows the pointer live (readout + crosshair
+     update on every move). Drag-pan is gone: at full span it was a
+     no-op, so holding and sliding on a phone did nothing. When the
+     chart is zoomed and the scrubbed step falls outside the window,
+     the window edge-follows (same span) so the point stays in view. */
+  const scrubTo = (clientX) => {
+    const index = pkStepAt(msAtClientX(clientX));
+    let zoomMoved = false;
+    if (pk.zoom) {
+      const step = pk.steps[index];
+      const span = pk.zoom.t1 - pk.zoom.t0;
+      if (step.t < pk.zoom.t0) { pkSetZoom(step.t, span); zoomMoved = true; }
+      else if (step.t > pk.zoom.t1) { pkSetZoom(step.t - span, span); zoomMoved = true; }
+    }
+    if (index !== pk.selected || zoomMoved) selectPeakStep(index);
+  };
   svg.addEventListener('pointerdown', (event) => {
     if (!pk.geom) return;
     try { event.target.setPointerCapture?.(event.pointerId); } catch { /* older engines */ }
@@ -595,11 +631,8 @@ function renderPeakChart() {
       if (Math.abs(dx) > 4) pkGesture.moved = true;
       if (pkGesture.moved) {
         host.classList.add('is-dragging');
-        const rect = svg.getBoundingClientRect();
-        const dMs = -((dx / rect.width) * geom.width / geom.view.plotW) * pkGesture.span;
-        pkSetZoom(pkGesture.winT0 + dMs, pkGesture.span);
         pk.hoverLayer?.replaceChildren();
-        pkSchedule();
+        scrubTo(event.clientX);
         return;
       }
     }
@@ -709,17 +742,15 @@ function renderPeakReadout() {
   const step = pk.steps?.[pk.selected];
   if (!step) { host.replaceChildren(); return; }
   setSpeedValue(peakValueEl, fmtUsd(step.cum));
+  /* Round #69: the readout shows only the combined figure — the date
+     and the cumulative peak market cap at the selected step. The
+     triggering coin's identity and its own peak used to sit here;
+     akk asked for the overall memecoin total only. */
   host.replaceChildren(
-    el('span', { class: 'peak-readout-main' },
-      coinMark(step.row),
-      el('strong', {}, step.row.name),
-      el('span', { class: 'peak-readout-sym' }, `$${step.row.symbol}`),
-    ),
     el('span', { class: 'peak-readout-stats' },
       el('strong', { class: 'num' }, fmtMs(step.t)),
       ' · ',
       peakValueEl,
-      el('span', {}, ` · ${t('cases.peakMarketCap')} ${fmtUsd(step.peak)}`),
     ),
   );
 }
@@ -833,6 +864,17 @@ async function init() {
     resizeTimer = setTimeout(() => { if (state.data) renderPeakChart(); }, 80);
   });
   observer.observe($('peakChart'));
+  /* The gutter is measured in the webfont's metrics; if Inter lands
+     after the first render, re-render once when fonts settle so the
+     measurement is redone in the true font. fonts.ready resolves
+     once and the flag keeps the hook a no-op afterwards. */
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      if (pkFontsSettled) return;
+      pkFontsSettled = true;
+      if (state.data) renderPeakChart();
+    });
+  }
   window.addEventListener('localechange', render);
 }
 
