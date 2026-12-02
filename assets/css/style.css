@@ -580,29 +580,6 @@ h1, h2, h3 {
 
 /* ---------------- BTC halving page ---------------- */
 
-.halving-count {
-  margin: 6px 0 16px;
-  font-size: clamp(2rem, 7.2vw, 3.6rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-}
-
-.halving-progress {
-  height: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-paper-3);
-  overflow: hidden;
-}
-
-.halving-progress-fill {
-  height: 100%;
-  width: 0;
-  border-radius: inherit;
-  background: var(--color-accent);
-  transition: width 600ms var(--ease-out);
-}
-
 .era-bars { display: grid; gap: 8px; margin-top: 8px; }
 
 .era-row {
@@ -792,15 +769,8 @@ h1, h2, h3 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Chart legend: names the curve, the projection, the Now marker and the
-   cap line in document flow, so the plot itself carries no prose. */
-.halving-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-bottom: 12px;
-}
-/* Legend left, period dropdown box right — one head row for the chart. */
+/* Chart head: the period dropdown box alone on its own row (the legend
+   strip that used to share this row was removed in round #59). */
 .halving-chart-head {
   display: flex;
   flex-wrap: wrap;
@@ -809,28 +779,10 @@ h1, h2, h3 {
   gap: 8px 16px;
   margin-bottom: 12px;
 }
-.halving-chart-head .halving-legend { margin-bottom: 0; }
-.halving-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink-2);
-  font-size: 12px;
-}
-.halving-legend-swatch { display: inline-block; width: 22px; height: 0; flex: none; }
-.halving-legend-swatch.is-issued { border-top: 2px solid var(--chart-1); }
-.halving-legend-swatch.is-projection { border-top: 2px dashed var(--chart-1); opacity: .55; }
-.halving-legend-swatch.is-cap { border-top: 1px dashed var(--muted); }
-.halving-legend-swatch.is-now {
-  width: 9px; height: 9px;
-  border-radius: 50%;
-  background: var(--chart-1);
-  border: 2px solid var(--plane);
-  outline: 1px solid var(--warn);
-}
 
-/* Halving-period timeline under the chart: era segments sized by era
-   length, the tail compressed and symbolic. */
+/* Halving-period timeline under the chart: era cards in a row; the
+   scroll-snap rail behaviour lives in the round-#59 block at the end of
+   this file. */
 .halving-eras {
   display: flex;
   gap: 4px;
@@ -874,15 +826,7 @@ h1, h2, h3 {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.he-reward {
-  color: var(--muted);
-  font-size: 10.5px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.halving-era.is-selected .he-reward { color: var(--ink-2); }
 @media (max-width: 720px) {
-  .he-reward { display: none; }
   .he-years { font-size: 11px; }
   .halving-era { padding: 7px 2px; }
 }
@@ -7161,3 +7105,36 @@ html.pt-enter main { animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) 
 .nft-table .nft-name-cell { display: flex; }
 .nft-table td:nth-child(2) { max-width: 240px; }
 .nft-table .nft-name-link { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Round #59: halving page — the official Bitcoin coin mark sits
+   immediately left of the page title (no box behind it; the mark is
+   the round coin itself), sized to the title's cap height so it
+   scales with the H1 clamp at every width. */
+.halving-title { display: flex; align-items: center; gap: 12px; }
+.halving-title-logo { width: .74em; height: .74em; flex: none; }
+
+/* Round #59: the era timeline is a scroll-snap rail. Exactly three
+   cards are visible at a time on phone — each card's basis is
+   (rail width − 2 gaps) / 3 with the rail's 4px gap — and the width
+   is capped at 180px so wider screens simply show more cards. Snap
+   is mandatory on the card axis, the scrollbar is hidden, and the
+   rail scrolls internally so the page never overflows sideways.
+   The card's mark is its halving number over the era years. */
+.halving-eras {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.halving-eras::-webkit-scrollbar { display: none; }
+.halving-era {
+  flex: 0 0 calc((100% - 8px) / 3);
+  max-width: 180px;
+  scroll-snap-align: start;
+}
+.he-num {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

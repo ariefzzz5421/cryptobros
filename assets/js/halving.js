@@ -54,25 +54,6 @@ function renderCountdown() {
     }).format(eta);
   }
 
-  const totalSeconds = Math.max(0, Math.floor((etaMs - nowMs) / 1000));
-  const days = Math.floor(totalSeconds / 86_400);
-  const hours = Math.floor((totalSeconds % 86_400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  const countEl = document.getElementById('halvingCountdown');
-  if (countEl) {
-    countEl.textContent = `${days}d ${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
-  }
-
-  const eraSpan = ESTIMATE.targetBlock - ESTIMATE.eraStartBlock;
-  const eraDone = Math.min(eraSpan, Math.max(0, height - ESTIMATE.eraStartBlock));
-  const pct = (eraDone / eraSpan) * 100;
-  const fill = document.getElementById('eraProgressFill');
-  if (fill) fill.style.width = `${pct.toFixed(2)}%`;
-  const note = document.getElementById('eraProgressNote');
-  if (note) {
-    note.textContent = `Current era: block 840,000 → 1,050,000 · reward 3.125 BTC · ${pct.toFixed(1)}% of the era mined (estimate)`;
-  }
 }
 
 tickClock();
@@ -217,20 +198,6 @@ function initSupplyChart() {
     view: null,
   };
 
-  /* Legend: the Now marker and the 21M cap line are explained here, in
-     normal document flow, instead of as text inside the plot — the old
-     in-plot labels were what collided in the top-left corner on phones. */
-  const legendItem = (swatchClass, label) => el('span', { class: 'halving-legend-item' },
-    el('span', { class: `halving-legend-swatch ${swatchClass}`, 'aria-hidden': 'true' }),
-    el('span', {}, label),
-  );
-  const legend = el('div', { class: 'halving-legend' },
-    legendItem('is-issued', t('halving.legendIssued')),
-    legendItem('is-projection', t('halving.legendProjection')),
-    legendItem('is-now', t('halving.legendNow')),
-    legendItem('is-cap', t('halving.legendCap')),
-  );
-
   /* v8 §7.1 / Pattern A: the period can also be locked from a compact
      dropdown box with a Calendar glyph — all 33 halvings (#n · year ·
      reward), synced both ways with chart clicks and the era timeline:
@@ -252,26 +219,25 @@ function initSupplyChart() {
   });
   const tooltip = el('div', { class: 'chart-hover-card', hidden: true });
 
-  /* Halving-period timeline: one segment per era for the first six eras,
-     widths proportional to the era's length in years, then a compressed
-     tail segment for the long run to 2140 (symbolic, not to scale).
-     Segment i covers the era that ENDS at halving #(i+1), so tapping it
-     selects that halving in the chart and the readout. */
+  /* Halving-period rail: one card per era for the first six eras, then a
+     dashed tail card for the long run to 2140 (symbolic, not to scale).
+     The rail is a scroll-snap carousel — three cards visible at a time on
+     phone. Card i covers the era that ENDS at halving #(i+1), so tapping
+     it selects that halving in the chart and the readout; its mark is
+     that halving's number, the same one the Select and readout show. */
   const eras = el('div', { class: 'halving-eras', role: 'group', 'aria-label': t('halving.erasLabel') });
   const eraButtons = [];
   for (let era = 0; era < 6; era++) {
     const startMs = dateForBlock(era * ERA_BLOCKS);
     const endMs = dateForBlock((era + 1) * ERA_BLOCKS);
-    const years = (endMs - startMs) / (365.25 * 86_400_000);
     const yearsLabel = `${new Date(startMs).getUTCFullYear()}–${String(new Date(endMs).getUTCFullYear()).slice(2)}`;
     const button = el('button', {
       class: 'halving-era', type: 'button', 'aria-pressed': 'false',
-      'aria-label': `${yearsLabel} · ${fmtReward(subsidyAtEra(era))} BTC`,
+      'aria-label': `Halving #${era + 1} · ${yearsLabel}`,
     },
+      el('span', { class: 'he-num' }, `#${era + 1}`),
       el('span', { class: 'he-years' }, yearsLabel),
-      el('span', { class: 'he-reward' }, `${fmtReward(subsidyAtEra(era))} BTC`),
     );
-    button.style.flexGrow = years.toFixed(2);
     button.addEventListener('click', () => select(era));
     eraButtons.push(button);
     eras.append(button);
@@ -279,11 +245,10 @@ function initSupplyChart() {
   const erasTail = el('div', { class: 'halving-era is-tail', 'aria-hidden': 'true' },
     el('span', { class: 'he-years' }, '… → 2140'),
   );
-  erasTail.style.flexGrow = '2.4';
   eras.append(erasTail);
 
   host.append(
-    el('div', { class: 'halving-chart-head' }, legend, selectBox(periodSelect, 'calendar')),
+    el('div', { class: 'halving-chart-head' }, selectBox(periodSelect, 'calendar')),
     el('div', { class: 'history-chart-wrap chart-shadcn' }, svg, tooltip),
     eras,
     readout,
@@ -319,6 +284,11 @@ function initSupplyChart() {
     );
   }
 
+  /* The rail follows the selection: when (and only when) the selected
+     halving changes, the active card is scrolled into view inside the
+     rail. Hover re-renders and the user's own swiping never trigger it —
+     the scroll is keyed to the selection value, not to render passes. */
+  let lastEraScroll = -1;
   function syncEras() {
     eraButtons.forEach((button, era) => {
       const active = state.selected === era;
@@ -326,6 +296,20 @@ function initSupplyChart() {
       button.setAttribute('aria-pressed', String(active));
     });
     erasTail.classList.toggle('is-selected', state.selected > 5);
+    if (state.selected !== lastEraScroll) {
+      lastEraScroll = state.selected;
+      const card = eraButtons[state.selected] || (state.selected > 5 ? erasTail : null);
+      if (card && eras.clientWidth > 0) {
+        const gap = 4;
+        const left = card.offsetLeft;
+        const right = left + card.offsetWidth;
+        if (left < eras.scrollLeft + gap) {
+          eras.scrollTo({ left: Math.max(0, left - gap), behavior: 'smooth' });
+        } else if (right > eras.scrollLeft + eras.clientWidth - gap) {
+          eras.scrollTo({ left: right - eras.clientWidth + gap, behavior: 'smooth' });
+        }
+      }
+    }
   }
 
   /* The selected halving's callout: the ONLY text label inside the plot.
@@ -400,7 +384,7 @@ function initSupplyChart() {
         svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, tick === 0 ? '0' : `${tick / 1_000_000}M`),
       );
     }
-    /* The 21M cap: dashed line only; the legend above the chart names it. */
+    /* The 21M cap: a dashed line only, no in-plot label. */
     const capY = yFor(CAP_BTC, view);
     svg.append(
       svgEl('line', { class: 'halving-cap-line', x1: view.left, x2: width - view.right, y1: capY, y2: capY }),
@@ -431,7 +415,7 @@ function initSupplyChart() {
       svgEl('path', { class: 'history-line is-projection', d: supplyPath(view, nowState.height, FINAL_BLOCK) }),
     );
 
-    /* Now stage: line + dot, unlabelled in the plot (legend covers it). */
+    /* Now stage: line + dot, unlabelled in the plot. */
     svg.append(
       svgEl('line', { class: 'halving-now-line', x1: nowX, x2: nowX, y1: view.top, y2: view.top + view.plotH }),
       svgEl('circle', { class: 'history-marker is-now', cx: nowX, cy: nowY, r: 3.5 }),
@@ -603,3 +587,25 @@ function initStripCountdown() {
 }
 
 initStripCountdown();
+
+/* --- supply panel title ---------------------------------------------------
+ *
+ * The Supply Schedule panel is named for the event its countdown targets:
+ * "Next Bitcoin Halving #N", where N is DERIVED from the countdown's own
+ * target block (targetBlock / 210,000 = the halving index), never baked
+ * into the translation strings — the locale text carries the words, this
+ * code appends the number, so the title always names the upcoming
+ * halving the strip below it is counting to. */
+
+function initSupplyTitle() {
+  const title = document.getElementById('supplyChartTitle');
+  if (!title) return;
+  const halvingIndex = ESTIMATE.targetBlock / ERA_BLOCKS;
+  const renderTitle = () => {
+    title.textContent = `${t('halving.nextTitle')} #${halvingIndex}`;
+  };
+  renderTitle();
+  window.addEventListener('localechange', renderTitle);
+}
+
+initSupplyTitle();
