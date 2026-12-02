@@ -11,7 +11,7 @@ import { fetchCaseMarkets } from './cases-data.js';
 import { fmtDate, fmtDuration, DAY } from './cases-chart.js';
 import { fetchDexLaunch, renderDexScreenerChart } from './dexscreener.js';
 import { brandedSourceLink } from './source-brands.js';
-import { fmtUsd, fmtPrice, fmtPct, el } from './utils.js';
+import { fmtUsd, fmtPrice, fmtPct, fmtNum, el } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { findToken } from './token-registry.js';
 import { renderTokenLore } from './token-lore.js';
@@ -21,7 +21,7 @@ const $ = (id) => document.getElementById(id);
 const slug = document.body.dataset.case;
 const caseDef = CASE_BY_SLUG[slug];
 
-const state = { m: null, dexLaunch: null };
+const state = { m: null, dexLaunch: null, study: null };
 
 /* Detail pages no longer render a status bar (the readiness line lives
    in the backend now); the machinery stays, it just no-ops without one. */
@@ -61,26 +61,35 @@ function factRow(label, value, note = '', emphasis = false) {
   );
 }
 
+/* Days-to-ATH as its own fact (round #64): the count is the headline,
+   the months/years approximation rides as the sub-line — the same
+   split fmtDuration uses, minus its combined string. */
+function daysToAthRow(days) {
+  if (!Number.isFinite(days)) return factRow('Days to ATH', 'Unavailable');
+  if (days < 1) return factRow('Days to ATH', '< 1 day', 'launch day');
+  const note = days < 60
+    ? 'after launch'
+    : days < 365
+      ? `${(days / 30.44).toFixed(1)} months after launch`
+      : `${(days / 365.25).toFixed(1)} years after launch`;
+  return factRow('Days to ATH', `${fmtNum(Math.round(days))} days`, note);
+}
+
 function renderFacts() {
   const m = state.m;
   const dexPair = state.dexLaunch?.pair;
   const days = launchToAthDays(m);
   const athPrice = Number.isFinite(m?.ath) ? m.ath : null;
   const athTimestamp = m?.athDate ? Date.parse(m.athDate) : null;
-  const launch = state.dexLaunch?.launch;
-  const launchPrice = Number.isFinite(launch?.price) ? fmtPrice(launch.price) : 'Unavailable';
-  const launchValuation = Number.isFinite(launch?.valuation) ? fmtUsd(launch.valuation) : 'Unavailable';
+  const peak = Number.isFinite(state.study?.peakMarketCapUsd) ? state.study.peakMarketCapUsd : null;
 
   $('caseFacts').replaceChildren(
     factRow('Launch date', fmtDate(Date.parse(caseDef.launch)), caseDef.launchNote, true),
-    factRow('First 15m close', launchPrice, launch?.source || 'No public 15m candle returned'),
-    factRow(
-      launch?.metricKind === 'FDV estimate' ? 'First 15m FDV' : 'First 15m mcap proxy',
-      launchValuation,
-      launch?.methodology || 'No value is interpolated',
-    ),
     factRow('ATH', Number.isFinite(athPrice) ? fmtPrice(athPrice) : 'Unavailable',
-      Number.isFinite(athTimestamp) ? `${fmtDate(athTimestamp)} · ${fmtDuration(days)} after launch` : ''),
+      Number.isFinite(athTimestamp) ? fmtDate(athTimestamp) : ''),
+    factRow('Peak market cap', Number.isFinite(peak) ? fmtUsd(peak) : 'Unavailable',
+      state.study?.peakDate ? fmtCatalystDate(state.study.peakDate) : ''),
+    daysToAthRow(days),
     factRow('Current price', Number.isFinite(m?.price) ? fmtPrice(m.price)
       : Number.isFinite(dexPair?.priceUsd) ? fmtPrice(dexPair.priceUsd) : 'Unavailable',
     Number.isFinite(m?.athPct) ? `${fmtPct(m.athPct, 1)} from ATH` : dexPair ? 'DEX Screener exact pair' : ''),
@@ -202,6 +211,17 @@ function renderDexSection() {
   );
 }
 
+/* Peak market cap comes from the same baked study snapshot the
+   /cases/ board and club grid read — joined by the dossier id. */
+async function fetchStudyRow() {
+  const response = await fetch('/assets/data/memecoin-study.json', {
+    headers: { accept: 'application/json' },
+  });
+  if (!response.ok) throw new Error(`Backend HTTP ${response.status}`);
+  const data = await response.json();
+  return (data.cases || []).find((row) => row.id === caseDef.id) || null;
+}
+
 async function refreshMarkets({ force = false } = {}) {
   const byId = await fetchCaseMarkets({ force });
   state.m = byId[caseDef.id] || null;
@@ -217,6 +237,12 @@ async function load() {
   renderSummary();
   renderFacts();
   renderMeta();
+  const studyP = fetchStudyRow()
+    .then((row) => {
+      state.study = row;
+      renderFacts();
+    })
+    .catch((error) => console.warn('study snapshot:', error.message));
   const marketsP = refreshMarkets().catch((error) => console.warn('market snapshot:', error.message));
   const dexP = fetchDexLaunch(findToken({ id: caseDef.id }) || { id: caseDef.id })
     .then((value) => {
@@ -225,7 +251,7 @@ async function load() {
       renderDexSection();
     })
     .catch((error) => console.warn('DEX launch:', error.message));
-  await Promise.allSettled([marketsP, dexP]);
+  await Promise.allSettled([marketsP, dexP, studyP]);
   renderIdentityAndSources();
   setStatus(state.m || state.dexLaunch?.pair ? 'Case data ready' : 'Case research ready · live market unavailable',
     state.m || state.dexLaunch?.pair ? 'ok' : 'busy');

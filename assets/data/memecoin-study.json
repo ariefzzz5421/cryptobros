@@ -114,7 +114,7 @@
         "label": "US DOJ charging papers; CoinMarketCap Saitama page",
         "url": null
       },
-      "image": null
+      "image": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0x8B3192f5eEBD8579568A2Ed41E6FEB402f93f73F/logo.png"
     },
     {
       "id": "safemoon-2",
@@ -595,7 +595,7 @@
         "label": "BeInCrypto / Gate — EGC ATH + circulating supply",
         "url": "https://beincrypto.com/price/evergrowcoin/"
       },
-      "image": null
+      "image": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/smartchain/assets/0xC001BBe2B87079294C63EcE98BdD0a88D761434e/logo.png"
     },
     {
       "id": "corgiai",
@@ -2641,7 +2641,7 @@
       "name": "Michi",
       "symbol": "MICHI",
       "chain": "Solana",
-      "coingeckoId": null,
+      "coingeckoId": "michi",
       "contract": null,
       "launchAt": "2024-04",
       "crossedAt": null,
@@ -2656,7 +2656,7 @@
         "label": "CoinPaprika — MICHI ATH + supply; ChainPlay peak report",
         "url": null
       },
-      "image": null
+      "image": "https://coin-images.coingecko.com/coins/images/102172383/large/michi.png?1773197540"
     },
     {
       "id": "coco-2",

@@ -55,6 +55,7 @@ export const CASES = [
     providers: ['okx', 'binance', 'kraken'],
     symbols: { binance: 'SHIBUSDT', kraken: 'SHIBUSD', okx: 'SHIB-USDT' },
     creator: 'Pseudonymous creator known as Ryoshi',
+    creatorAddress: { address: '0xB8f226dDb7bC672E27dffB67e4adAbFa8c0dFA08', confidence: 'verified', source: 'https://eth.blockscout.com/api/v2/addresses/0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE' },
     contracts: [{ network: 'Ethereum', address: '0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE', explorer: 'https://etherscan.io/token/0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE' }],
     officialX: 'https://x.com/Shibtoken',
     officialSite: 'https://shib.io/',
@@ -99,6 +100,7 @@ export const CASES = [
     providers: ['okx', 'binance', 'kraken'],
     symbols: { binance: 'PEPEUSDT', kraken: 'PEPEUSD', okx: 'PEPE-USDT' },
     creator: 'Anonymous team; no publicly verified individual deployer',
+    creatorAddress: { address: '0xfbfEaF0DA0F2fdE5c66dF570133aE35f3eB58c9A', confidence: 'verified', source: 'https://eth.blockscout.com/api/v2/addresses/0x6982508145454Ce325dDbE47a25d4ec3d2311933' },
     contracts: [{ network: 'Ethereum', address: '0x6982508145454Ce325dDbE47a25d4ec3d2311933', explorer: 'https://etherscan.io/token/0x6982508145454Ce325dDbE47a25d4ec3d2311933' }],
     officialX: 'https://x.com/pepecoineth',
     officialSite: 'https://www.pepe.vip/',
@@ -140,6 +142,7 @@ export const CASES = [
     providers: ['kraken', 'binance', 'okx'],
     symbols: { binance: 'WIFUSDT', kraken: 'WIFUSD', okx: 'WIF-USDT' },
     creator: 'Anonymous deployer; community-led project',
+    creatorAddress: { address: 'wifq4CRwpXCK8NYtKNsQAYoDethT1aR7R1DaKCLFgAd', confidence: 'probable', source: 'https://www.rug.tools/token/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm' },
     contracts: [{ network: 'Solana', address: 'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm', explorer: 'https://solscan.io/token/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm' }],
     officialX: 'https://x.com/dogwifcoin',
     officialSite: 'https://dogwifcoin.org/',
@@ -180,6 +183,7 @@ export const CASES = [
     providers: ['kraken', 'binance', 'okx'],
     symbols: { binance: 'BONKUSDT', kraken: 'BONKUSD', okx: 'BONK-USDT' },
     creator: 'BONK contributors; individual deployer identity not publicly verified',
+    creatorAddress: { address: '9AhKqLR67hwapvG8SA2JFXaCshXc9nALJjpKaHZrsbkw', confidence: 'probable', source: 'https://api.rugcheck.xyz/v1/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/report' },
     contracts: [{ network: 'Solana', address: 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263', explorer: 'https://solscan.io/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263' }],
     officialX: 'https://x.com/bonk_inu',
     officialSite: 'https://bonkcoin.com/',
@@ -268,6 +272,7 @@ export const CASES = [
     providers: ['okx', 'binance', 'kraken'],
     symbols: { binance: 'FLOKIUSDT', kraken: 'FLOKIUSD', okx: 'FLOKI-USDT' },
     creator: 'Original team remains pseudonymous; later community-led governance',
+    creatorAddress: { address: '0xa99c602037f8E85A44bbe88f3C0EE3Af60345B9b', confidence: 'verified', source: 'https://eth.blockscout.com/api/v2/addresses/0xcf0c122c6b73ff809c693db761e7baebe62b6a2e' },
     contracts: [
       { network: 'Ethereum', address: '0xcf0c122c6b73ff809c693db761e7baebe62b6a2e', explorer: 'https://etherscan.io/token/0xcf0c122c6b73ff809c693db761e7baebe62b6a2e' },
       { network: 'BNB Chain', address: '0xfb5b838b6cfeedc2873ab27866079ac55363d37e', explorer: 'https://bscscan.com/token/0xfb5b838b6cfeedc2873ab27866079ac55363d37e' },
@@ -349,12 +354,13 @@ export const CASES = [
     slug: 'saitama',
     sym: 'SAITAMA',
     name: 'Saitama',
-    logo: '/assets/img/brand/crypto-bros-hex.svg',
+    logo: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0x8B3192f5eEBD8579568A2Ed41E6FEB402f93f73F/logo.png',
     launch: '2021-05-30',
     launchNote: 'ERC-20 launched on Ethereum and made available on Uniswap; anonymous founder later handed project to community team',
     providers: [],
     symbols: {  },
     creator: 'Anonymous/pseudonymous original creator who stepped back; public leadership later included Russell Armand, Maxwell Hernandez and Manpreet Kohli (per CoinMarketCap/DOJ and SEC filings)',
+    creatorAddress: { address: '0x980817e617ca5cDf220e87f5544592BF7a9661b3', confidence: 'verified', source: 'https://eth.blockscout.com/api/v2/addresses/0x8B3192f5eEBD8579568A2Ed41E6FEB402f93f73F' },
     contracts: [
       {
         network: 'Ethereum',
@@ -653,6 +659,7 @@ export const CASES = [
     providers: ['okx'],
     symbols: { okx: 'ELON-USDT' },
     creator: 'Anonymous/pseudonymous developers — no founder is named by the project; contract deployed by an unidentified address',
+    creatorAddress: { address: '0xaa9186B9953bA0153F276bf87381F2F6Ca0423F4', confidence: 'verified', source: 'https://eth.blockscout.com/api/v2/addresses/0x761d38e5ddf6ccf6cf7c55759d5210750b5d60f3' },
     contracts: [
       {
         network: 'Ethereum',
@@ -725,6 +732,7 @@ export const CASES = [
     providers: ['kraken'],
     symbols: { kraken: 'FARTCOINUSD' },
     creator: 'Anonymous/pseudonymous deployer on Pump.fun; the concept is attributed to Truth Terminal, the AI agent created by researcher Andy Ayrey, who did not himself deploy this token',
+    creatorAddress: { address: 'HyYNVYmnFmi87NsQqWzLJhUTPBKQUfgfhdbBa554nMFF', confidence: 'probable', source: 'https://www.rug.tools/token/9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump' },
     contracts: [
       { address: null, explorer: null, network: 'Solana', note: 'Contract not carried in the verified study file' },
     ],
@@ -1019,6 +1027,7 @@ export const CASES = [
     providers: ['kraken'],
     symbols: { kraken: 'SPXUSD' },
     creator: 'Anonymous/pseudonymous deployer who reportedly vanished after launch — never publicly identified; Murad Mahmudov is a prominent holder and promoter, not the creator',
+    creatorAddress: { address: '0xedA4e6aEd381b28B53Eb08B761c4060B3664B995', confidence: 'verified', source: 'https://eth.blockscout.com/api/v2/addresses/0xe0f63a424a4439cbe457d80e4f4b51ad25b2c56c' },
     contracts: [
       {
         network: 'Ethereum',
@@ -1312,6 +1321,7 @@ export const CASES = [
     providers: [],
     symbols: {  },
     creator: 'Anonymous/pseudonymous team behind SirenAI (SirenAIAgent); no named founder is published in official or CoinGecko sources',
+    creatorAddress: { address: '0x080ae51c010685b24b789c76b9e9351d6a0be4ea', confidence: 'probable', source: 'https://api.gopluslabs.io/api/v1/token_security/56?contract_addresses=0x997a58129890bbda032231a52ed1ddc845fc18e1' },
     contracts: [
       {
         network: 'BNB Chain',
@@ -1540,6 +1550,7 @@ export const CASES = [
     providers: ['kraken'],
     symbols: { kraken: 'MOGUSD' },
     creator: 'Anonymous/pseudonymous team — the official site states MOG has no formal team or roadmap; one secondary account names a pseudonymous figure \'Aug\', unverified by primary sources',
+    creatorAddress: { address: '0x20E12a9a5c738E265EC81D6F2a8E77785B6Aa8B8', confidence: 'verified', source: 'https://eth.blockscout.com/api/v2/addresses/0xaaeE1A9723aaDB7afA2810263653A34bA2C21C7a' },
     contracts: [
       {
         network: 'Ethereum',
@@ -1608,7 +1619,7 @@ export const CASES = [
     slug: 'evergrow',
     sym: 'EGC',
     name: 'EverGrow Coin',
-    logo: '/assets/img/brand/crypto-bros-hex.svg',
+    logo: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/smartchain/assets/0xC001BBe2B87079294C63EcE98BdD0a88D761434e/logo.png',
     launch: '2021-09-25',
     launchNote: 'BEP-20 launch on Binance Smart Chain; presale sold out in minutes per project accounts, then PancakeSwap trading',
     providers: [],
@@ -1692,6 +1703,7 @@ export const CASES = [
     providers: [],
     symbols: {  },
     creator: 'Anonymous/pseudonymous team, not publicly doxxed but known to Cronos Labs through the Cronos Accelerator Program (per Crypto.com and project materials); not an official Crypto.com product',
+    creatorAddress: { address: '0x2E1467D4600631eCC3f98576375db9f81d4Ab159', confidence: 'probable', source: 'https://eth.blockscout.com/api/v2/addresses/0x6b431b8a964bfcf28191b07c91189ff4403957d0' },
     contracts: [
       { network: 'Cronos', address: null, note: 'Contract not carried in the verified study file', explorer: null },
     ],
@@ -1768,6 +1780,7 @@ export const CASES = [
     providers: ['okx'],
     symbols: { okx: 'AKITA-USDT' },
     creator: 'Anonymous/pseudonymous developers — launched anonymously on 1 Feb 2021; original team later abandoned it and a community Akita DAO took over',
+    creatorAddress: { address: '0x3d5bd63Ee3008F446FaFEA0092fFE6aFE6D548eB', confidence: 'verified', source: 'https://eth.blockscout.com/api/v2/addresses/0x3301ee63fb29f863f2333bd4466acb46cd8323e6' },
     contracts: [
       {
         network: 'Ethereum',
@@ -1837,6 +1850,7 @@ export const CASES = [
     providers: [],
     symbols: {  },
     creator: 'Anonymous/pseudonymous team; described in secondary sources as an anonymous, community-led project with no named founder',
+    creatorAddress: { address: '0xe072c1b3dbab118c54bc0325daf458d4d6f2df9a', confidence: 'probable', source: 'https://api.gopluslabs.io/api/v1/token_security/137?contract_addresses=0xA3f751662e282E83EC3cBc387d225Ca56dD63D3A' },
     contracts: [
       {
         network: 'Polygon',
@@ -1986,6 +2000,7 @@ export const CASES = [
     providers: ['kraken', 'okx'],
     symbols: { kraken: 'GOATUSD', okx: 'GOAT-USDT' },
     creator: 'Anonymous/pseudonymous Pump.fun deployer (never publicly identified); promoter was Truth Terminal, the AI agent built by researcher Andy Ayrey, who has stated neither he nor the bot created the token',
+    creatorAddress: { address: 'EZX7c1hARBCiVTY62EJLEPwVsUaZWhmvKkuW3nxexidY', confidence: 'probable', source: 'https://www.rug.tools/token/CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump' },
     contracts: [
       {
         address: 'CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump',
@@ -2061,6 +2076,7 @@ export const CASES = [
     providers: ['binance', 'kraken', 'okx'],
     symbols: { binance: 'NEIROUSDT', kraken: 'NEIROUSD', okx: 'NEIRO-USDT' },
     creator: 'Anonymous/pseudonymous original deployer who abandoned the project; run since as a community takeover (First Neiro on Ethereum / Neiro CTO) with no named team',
+    creatorAddress: { address: '0xc35DEc0A0180Ded238d90D969C00692C9cCCDfcB', confidence: 'verified', source: 'https://eth.blockscout.com/api/v2/addresses/0x812Ba41e071C7b7fA4EBcFB62dF5F45f6fA853Ee' },
     contracts: [
       {
         network: 'Ethereum',
@@ -2144,6 +2160,7 @@ export const CASES = [
     providers: ['binance', 'okx'],
     symbols: { binance: '1MBABYDOGEUSDT', okx: 'BABYDOGE-USDT' },
     creator: 'Anonymous/pseudonymous launch team; no named founders are published — the project presents itself as community-created by Doge fans',
+    creatorAddress: { address: '0xf103d2aba493749a402b7de11cf31f5844062b74', confidence: 'probable', source: 'https://api.gopluslabs.io/api/v1/token_security/56?contract_addresses=0xc748673057861a797275CD8A068AbB95A902e8de' },
     contracts: [
       {
         network: 'BNB Chain',

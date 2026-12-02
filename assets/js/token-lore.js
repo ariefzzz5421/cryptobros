@@ -56,7 +56,106 @@ function creatorInfo(token) {
     label: anonymous ? 'Anon' : raw,
     note: anonymous && raw ? raw : '',
     profiles,
+    caseDef,
   };
+}
+
+/* Address-page URL for a creator/deployer wallet, keyed by the
+   dossier's own chain so the link lands on the same explorer family
+   the dossier already uses for its contract. */
+const CREATOR_ADDRESS_URL = {
+  Ethereum: (address) => `https://etherscan.io/address/${address}`,
+  Solana: (address) => `https://solscan.io/account/${address}`,
+  'BNB Chain': (address) => `https://bscscan.com/address/${address}`,
+  Base: (address) => `https://basescan.org/address/${address}`,
+  Polygon: (address) => `https://polygonscan.com/address/${address}`,
+  Cronos: (address) => `https://cronoscan.com/address/${address}`,
+};
+
+function creatorAddressUrl(caseDef, address) {
+  const network = caseDef?.contracts?.[0]?.network || '';
+  if (CREATOR_ADDRESS_URL[network]) return CREATOR_ADDRESS_URL[network](address);
+  const explorer = caseDef?.contracts?.[0]?.explorer || '';
+  try {
+    const url = new URL(explorer);
+    if (url.hostname === 'solscan.io') return `https://solscan.io/account/${address}`;
+    if (/(etherscan\.io|bscscan\.com|basescan\.org|polygonscan\.com|cronoscan\.com)$/.test(url.hostname)) {
+      return `${url.origin}/address/${address}`;
+    }
+  } catch { /* fall through to the research source */ }
+  return null;
+}
+
+async function writeClipboard(value) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = value;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  textarea.style.pointerEvents = 'none';
+  document.body.append(textarea);
+  textarea.select();
+  const copied = document.execCommand('copy');
+  textarea.remove();
+  if (!copied) throw new Error('Clipboard API unavailable');
+}
+
+function creatorAddressRow(creator) {
+  const record = creator.caseDef?.creatorAddress;
+  const address = String(record?.address || '').trim();
+  if (!address) return null;
+
+  const url = creatorAddressUrl(creator.caseDef, address) || record.source || null;
+  const short = address.length > 14 ? `${address.slice(0, 6)}…${address.slice(-4)}` : address;
+  const link = url
+    ? el('a', { class: 'creator-address-link', href: url, target: '_blank', rel: 'noreferrer', title: address },
+      el('code', {}, short))
+    : el('span', { class: 'creator-address-link', title: address }, el('code', {}, short));
+
+  const button = el('button', {
+    class: 'contract-copy-button',
+    type: 'button',
+    title: 'Copy creator address',
+    'aria-label': 'Copy creator address',
+  }, el('img', {
+    src: '/assets/img/sources/copy.svg',
+    alt: '',
+    width: '20',
+    height: '20',
+    'aria-hidden': 'true',
+  }));
+  button.addEventListener('click', async () => {
+    try {
+      await writeClipboard(address);
+      button.classList.add('is-copied');
+      button.title = 'Copied';
+      button.setAttribute('aria-label', 'Creator address copied');
+      button.replaceChildren(el('span', { class: 'copy-check', 'aria-hidden': 'true' }, '✓'));
+      window.setTimeout(() => {
+        button.classList.remove('is-copied');
+        button.title = 'Copy creator address';
+        button.setAttribute('aria-label', 'Copy creator address');
+        button.replaceChildren(el('img', {
+          src: '/assets/img/sources/copy.svg',
+          alt: '',
+          width: '20',
+          height: '20',
+          'aria-hidden': 'true',
+        }));
+      }, 1400);
+    } catch (error) {
+      console.warn('Copy creator address:', error.message);
+    }
+  });
+
+  return el('div', { class: 'creator-address' },
+    el('span', { class: 'creator-address-label' }, t('lore.creatorAddress')),
+    el('div', { class: 'creator-address-row' }, link, button),
+  );
 }
 
 function creatorBlock(token) {
@@ -83,6 +182,7 @@ function creatorBlock(token) {
       el('span', {}, t('lore.creator')),
       el('strong', {}, creator.label),
       creator.note ? el('small', {}, creator.note) : null,
+      creatorAddressRow(creator),
     ),
     el('div', { class: 'token-lore-creator-socials', 'aria-label': t('lore.creatorSocial') }, ...socials),
   );

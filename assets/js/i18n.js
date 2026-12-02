@@ -517,6 +517,7 @@ const COPY = {
     'lore.pending': 'Research pending', 'lore.verified': 'Verified', 'lore.unverifiedStatus': 'Unverified',
     'lore.sources': 'Lore sources', 'lore.contractReminder': 'Source-backed summary · Always verify the contract.',
     'lore.creator': 'Creator', 'lore.creatorSocial': 'Creator social profiles', 'lore.noCreatorProfile': 'No verified creator social profile',
+    'lore.creatorAddress': 'Creator address',
   },
   id: {
     'nav.open': 'Buka navigasi', 'nav.close': 'Tutup navigasi', 'nav.routes': 'Jelajahi Crypto Bros',
@@ -1026,6 +1027,7 @@ const COPY = {
     'lore.pending': 'Riset belum tersedia', 'lore.verified': 'Terverifikasi', 'lore.unverifiedStatus': 'Belum terverifikasi',
     'lore.sources': 'Sumber kisah', 'lore.contractReminder': 'Ringkasan bersumber · Selalu verifikasi kontrak.',
     'lore.creator': 'Pembuat', 'lore.creatorSocial': 'Profil sosial pembuat', 'lore.noCreatorProfile': 'Profil sosial pembuat belum terverifikasi',
+    'lore.creatorAddress': 'Alamat pembuat',
   },
   'zh-CN': {
     'nav.open': '打开导航', 'nav.close': '关闭导航', 'nav.routes': '探索 Crypto Bros',
@@ -1535,6 +1537,7 @@ const COPY = {
     'lore.pending': '研究待补充', 'lore.verified': '已验证', 'lore.unverifiedStatus': '未验证',
     'lore.sources': '背景故事来源', 'lore.contractReminder': '来源摘要 · 请务必核实合约。',
     'lore.creator': '创建者', 'lore.creatorSocial': '创建者社交账号', 'lore.noCreatorProfile': '没有已验证的创建者社交账号',
+    'lore.creatorAddress': '创建者地址',
   },
   ja: {
     'nav.open': 'ナビゲーションを開く', 'nav.close': 'ナビゲーションを閉じる', 'nav.routes': 'Crypto Bros を見る',
@@ -2044,6 +2047,7 @@ const COPY = {
     'lore.pending': '調査中', 'lore.verified': '確認済み', 'lore.unverifiedStatus': '未確認',
     'lore.sources': '背景情報の出典', 'lore.contractReminder': '出典付き要約 · コントラクトを必ず確認してください。',
     'lore.creator': '作成者', 'lore.creatorSocial': '作成者の SNS プロフィール', 'lore.noCreatorProfile': '確認済みの作成者 SNS プロフィールはありません',
+    'lore.creatorAddress': '作成者アドレス',
   },
 };
 
