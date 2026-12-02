@@ -7,10 +7,11 @@
    airdrop-leaderboard.js — the board stays the single source of truth,
    so the chart can never drift from it. Each bar is one distribution
    year; each segment is one token's peak value (distributed allocation
-   × token ATH, the board's own metric) inside that year. The seven
-   tokens with the largest all-time peak value get their own colour;
-   every other token folds into "Other" (year total − named segments,
-   the only computed figure). */
+   × token ATH, the board's own metric) inside that year. Every token
+   whose all-time peak value reaches $1B gets its own colour and
+   legend chip (round #61 — the owner's rule, replacing the old top-7
+   cap); every other token folds into "Other" (year total − named
+   segments, the only computed figure). */
 
 import { fmtUsd, el } from './utils.js';
 import { setSpeedValue } from './speed-counter.js';
@@ -22,7 +23,15 @@ import {
 
 const NS = 'http://www.w3.org/2000/svg';
 
-/* One flat colour per top token, stable across years. */
+/* One flat colour per named token, stable across years. The original
+   seven keep their dedicated tokens; the round-#61 newcomers borrow
+   unused hues from the payments segment palette where one fits (ARB
+   the tazapay teal — Arbitrum's sky-blue family, ENS the kast steel
+   blue, BONK the karta amber of the golden dog, BERA the monerium
+   honey-brown, W the etherfi violet of Wormhole's purple) and take
+   derived tokens where the palette had no slot (ICP/IP/ZK/ENA — see
+   tokens.css). No two named tokens share a colour; "Other" stays the
+   neutral grey. */
 const SEGMENT_COLORS = {
   HYPE: 'var(--seg-hype)',
   UNI: 'var(--seg-uni)',
@@ -31,6 +40,15 @@ const SEGMENT_COLORS = {
   PENGU: 'var(--seg-pengu)',
   DYDX: 'var(--seg-dydx)',
   JUP: 'var(--seg-jup)',
+  ARB: 'var(--seg-tazapay)',
+  ENS: 'var(--seg-kast)',
+  ICP: 'var(--seg-icp)',
+  IP: 'var(--seg-ip)',
+  BONK: 'var(--seg-karta)',
+  ZK: 'var(--seg-zk)',
+  BERA: 'var(--seg-monerium)',
+  ENA: 'var(--seg-ena)',
+  W: 'var(--seg-etherfi)',
   Other: 'var(--seg-other)',
 };
 const FALLBACK_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
@@ -124,9 +142,16 @@ function buildSeries() {
   });
 
   const ranked = [...bySymbol.entries()].sort((a, b) => b[1].total - a[1].total);
-  const named = ranked.slice(0, 7).map(([symbol, entry]) => ({
-    name: symbol, project: entry.project, values: entry.values,
-  }));
+  /* Named-segment threshold (round #61): a token earns its own
+     segment + legend chip when its all-time total — the same total
+     that ranks the legend — reaches $1B of distributed-allocation
+     peak value. Everything below the line folds into "Other". */
+  const SEGMENT_MIN_TOTAL = 1e9;
+  const named = ranked
+    .filter(([, entry]) => entry.total >= SEGMENT_MIN_TOTAL)
+    .map(([symbol, entry]) => ({
+      name: symbol, project: entry.project, values: entry.values,
+    }));
   const otherValues = years.map((year, index) =>
     totals[index] - named.reduce((sum, segment) => sum + segment.values[index], 0));
   return {
@@ -152,12 +177,24 @@ export function renderAirdropChart(holder) {
   const controls = el('div', { class: 'interactive-chart-controls' }, note, selectBox(select, 'calendar'));
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn pz-stage' });
   const legend = el('div', { class: 'pay-legend', 'aria-label': t('airdrop.tokensIsolateAria') });
-  const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
+  const live = el('div', { class: 'chart-selection airdrop-readout', 'aria-live': 'polite' });
   /* v12 §6.3: the readout's Peak value total is a speed counter. The
      value element is created once and re-inserted into every rebuilt
      readout, so its reels roll from the previous figure instead of
      restarting on each selection. */
   const peakValueEl = el('span', {});
+  /* Round #61: the phone preview tip is likewise created once and
+     kept inside the stage across draws (draw() swaps only the svg
+     and the hover card), so when the selection changes its left/top
+     transition (see .airdrop-tip in style.css) glides it to the
+     newly selected bar instead of snapping. */
+  const previewTip = el('div', { class: 'airdrop-tip', hidden: true });
+  /* Round #61: the settle animations (readout fade/rise, selected
+     bar fade/slide) are keyed on the selection signature, so they
+     run when — and only when — the selection or isolation actually
+     changes: pan/zoom, resize, theme and locale redraws with the
+     same selection stay perfectly still. */
+  let lastSettleKey = null;
   holder.replaceChildren(controls, stage, legend, live);
   select.addEventListener('change', () => {
     state.selected = select.value === 'all' ? 'all' : Number(select.value);
@@ -216,6 +253,9 @@ export function renderAirdropChart(holder) {
     const isolatedIndex = isolatedSegment ? data.segments.indexOf(isolatedSegment) : -1;
     const barValues = isolatedSegment ? isolatedSegment.values : data.totals;
     const valueAt = (index) => barValues[index];
+    const settleKey = `${state.selected}|${state.isolated || ''}`;
+    const settling = settleKey !== lastSettleKey;
+    lastSettleKey = settleKey;
 
     select.replaceChildren(
       el('option', { value: 'all' }, t('projects.rangeAllTime')),
@@ -325,9 +365,22 @@ export function renderAirdropChart(holder) {
       }
     }
     live.replaceChildren(...readout);
+    /* Round #61: restart the readout's settle animation on a real
+       selection change (the class is re-added after a reflow so the
+       keyframes replay; the SpeedCounter's own reels are untouched
+       and keep rolling inside). */
+    if (settling) {
+      live.classList.remove('is-settling');
+      void live.offsetWidth;
+      live.classList.add('is-settling');
+    }
 
     /* --- bars --- */
-    stage.replaceChildren();
+    /* The persistent preview tip survives the redraw (round #61);
+       everything else in the stage is rebuilt as before. */
+    [...stage.children].forEach((child) => {
+      if (child !== previewTip) child.remove();
+    });
     const width = Math.max(stage.clientWidth || 720, 300);
     /* Phone mode (round #47) = the file's existing 560px layout
        breakpoint, the same one that picks the chart height. Below
@@ -416,6 +469,11 @@ export function renderAirdropChart(holder) {
         const value = isolatedSegment.values[index];
         if (value <= 0) return;
         const group = svgNode('g', { 'clip-path': `url(#${barClipPath(index, value)})` });
+        /* Round #61: the selected bar's segments settle in on a
+           selection change (the svg is rebuilt per draw, so a CSS
+           animation on the fresh group stands in for a fill
+           transition — see .airdrop-bar-settle in style.css). */
+        if (settling && index === selectedIndex) group.classList.add('airdrop-bar-settle');
         group.append(svgNode('rect', {
           x: barX(index), y: y(value), width: barWidth, height: Math.max(y(0) - y(value), 0.5),
           fill: segmentColor(isolatedSegment.name, isolatedIndex),
@@ -431,6 +489,7 @@ export function renderAirdropChart(holder) {
       ];
       data.years.forEach((year, index) => {
         const group = svgNode('g', { 'clip-path': `url(#${barClipPath(index, data.totals[index])})` });
+        if (settling && index === selectedIndex) group.classList.add('airdrop-bar-settle');
         let cumulative = 0;
         stackOrder.forEach((segment) => {
           const value = segment.values[index];
@@ -535,8 +594,8 @@ export function renderAirdropChart(holder) {
        preview box (#momentTip) ported to this chart. It carries the
        value the suppressed always-on label would have shown for the
        selected bar; updatePreviewTip (below) fills and positions it
-       at the end of draw(). */
-    const previewTip = el('div', { class: 'airdrop-tip', hidden: true });
+       at the end of draw(). The element itself is the persistent one
+       created with the chart chrome (round #61), not a fresh node. */
     const showTip = (index, clientX, clientY) => {
       const yearTotal = data.totals[index];
       let rows;

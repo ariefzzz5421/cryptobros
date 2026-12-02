@@ -42,6 +42,17 @@
   --seg-pengu: #7cc7e8;
   --seg-dydx: #8a87ff;
   --seg-jup: #a3d635;
+  /* Round #61: the $1B segmentation brought in nine more named tokens.
+     Five borrow payments-palette hues (ARB tazapay, ENS kast, BONK
+     karta, BERA monerium, W etherfi — mapped in airdrop-chart.js);
+     these four are derived in the same flat, lifted family to fill
+     the hue slots the existing palette leaves empty: red (ICP, its
+     brand gradient's hot end), fuchsia (IP), deep purple (ZK, deeper
+     than etherfi's violet), yellow (ENA, clear of karta's amber). */
+  --seg-icp: #e5484d;
+  --seg-ip: #d946ef;
+  --seg-zk: #9333ea;
+  --seg-ena: #facc15;
   --color-focus: oklch(78% 0.15 252);
   --font-display: "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
@@ -101,6 +112,10 @@
   --seg-pengu: #0284c7;
   --seg-dydx: #4f46e5;
   --seg-jup: #65a30d;
+  --seg-icp: #dc2626;
+  --seg-ip: #a21caf;
+  --seg-zk: #7e22ce;
+  --seg-ena: #ca8a04;
   --color-paper: oklch(92.5% 0.012 255);
   --color-paper-2: oklch(98% 0.004 255);
   --color-paper-3: oklch(95% 0.008 255);
