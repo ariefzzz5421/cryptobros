@@ -390,8 +390,8 @@ function renderPeakChart() {
   const width = Math.max(300, host.clientWidth || 720);
   const height = width < 560 ? 340 : 400;
   const view = {
-    left: 0, // sized from the y labels below, before any x maths
-    right: 16,
+    left: 16, // small fixed margin; the y labels live on the right (round #71)
+    right: 0, // sized from the y labels below, before any x maths
     top: 14,
     bottom: 30,
   };
@@ -419,20 +419,24 @@ function renderPeakChart() {
   const domainMax = maxV * 1.2;
   const yFor = (v) => view.top + view.plotH - (v / domainMax) * view.plotH;
 
-  /* Round #55: the left gutter is sized from the widest y label at the
+  /* Round #55: the gutter is sized from the widest y label at the
      current scale, measured in the axis font — the old fixed 46/54px
      gutter clipped "$300.0B" to "00.0B" on phones whose font metrics
      run wider than the desktop the constants were tuned on. Round #69:
      the labels measured are the formatted strings actually painted
      (fmtPeakTick), measured at the painted 12px size (see pkLabelWidth),
      and init() re-renders once on document.fonts.ready so a late
-     webfont can't leave the gutter sized for a fallback font. The
-     label is end-anchored 8px left of the axis, so the gutter must
+     webfont can't leave the gutter sized for a fallback font.
+     Round #71: the labels moved to the RIGHT of the plot (akk's
+     layout call — the live value tag rides the left edge instead), so
+     the measured gutter now pads the right side: the label is
+     start-anchored 8px past the plot's right edge, so the gutter must
      hold the label + that offset + a small outer margin, and never
-     shrinks below the old constants. */
+     shrinks below the old constants. The left keeps the small fixed
+     margin the chart always had on its non-label side. */
   const yTicks = pkLinearTicks(domainMax);
   const widestY = Math.max(...yTicks.map((tick) => pkLabelWidth(fmtPeakTick(tick))));
-  view.left = Math.max(width < 560 ? 46 : 54, Math.ceil(widestY) + 12);
+  view.right = Math.max(width < 560 ? 46 : 54, Math.ceil(widestY) + 12);
   view.plotW = width - view.left - view.right;
   const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
   pk.geom = { xFor, yFor, view, width, height, t0, t1 };
@@ -495,25 +499,30 @@ function renderPeakChart() {
   }
 
   /* The "$0" baseline label yields (gridline stays) when its box would
-     touch the first x label's box — the two used to jam together in
-     the bottom-left corner. Boxes are the measured glyph extents. */
+     touch an x label's box. Round #71 re-derives the rule for the
+     right side: the "$0" now sits in the right gutter at the baseline,
+     start-anchored past the plot's right edge, and the x tick that
+     crowds it is the LAST one — its centre is clamped inside the
+     canvas, so its box reaches toward the gutter under the "$0".
+     Boxes are the measured glyph extents. */
   let dropZeroLabel = false;
   if (xTicks.length) {
     const zeroW = pkLabelWidth(fmtPeakTick(0));
-    const zeroBox = { l: view.left - 8 - zeroW, r: view.left - 8, t: yFor(0) - 6, b: yFor(0) + 6 };
-    const first = xTicks[0];
-    const half = pkLabelWidth(first.label) / 2;
-    const cx = Math.min(Math.max(first.x, half + 2), width - half - 2);
-    const firstBox = { l: cx - half, r: cx + half, t: height - 18, b: height - 6 };
-    dropZeroLabel = zeroBox.l < firstBox.r + 2 && firstBox.l < zeroBox.r + 2
-      && zeroBox.t < firstBox.b + 2 && firstBox.t < zeroBox.b + 2;
+    const zeroL = view.left + view.plotW + 8;
+    const zeroBox = { l: zeroL, r: zeroL + zeroW, t: yFor(0) - 6, b: yFor(0) + 6 };
+    const last = xTicks[xTicks.length - 1];
+    const half = pkLabelWidth(last.label) / 2;
+    const cx = Math.min(Math.max(last.x, half + 2), width - half - 2);
+    const lastBox = { l: cx - half, r: cx + half, t: height - 18, b: height - 6 };
+    dropZeroLabel = zeroBox.l < lastBox.r + 2 && lastBox.l < zeroBox.r + 2
+      && zeroBox.t < lastBox.b + 2 && lastBox.t < zeroBox.b + 2;
   }
 
   for (const tick of yTicks) {
     const y = yFor(tick);
     svg.append(svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }));
     if (tick !== 0 || !dropZeroLabel) {
-      svg.append(svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, fmtPeakTick(tick)));
+      svg.append(svgEl('text', { class: 'chart-axis-label', x: view.left + view.plotW + 8, y: y + 4, 'text-anchor': 'start' }, fmtPeakTick(tick)));
     }
   }
 
@@ -547,16 +556,21 @@ function renderPeakChart() {
 
   /* The pinned step's crosshair + marker, when it sits inside the
      window: dashed guides (the Moment cursor's styling) run from the
-     point down to the x-axis and across to the y-axis, so the pinned
-     value reads against both axes. Recomputed on every render, so
-     they track pan/zoom; absent when the step is out of window. */
+     point down to the x-axis and across to the right-hand axis, where
+     the y labels now live, so the pinned value reads against both.
+     Recomputed on every render, so they track pan/zoom; absent when
+     the step is out of window. selPoint feeds the live value tag
+     (syncPeakTag below), so the tag rides the very y this pass draws
+     the selection dot at. */
   const selected = pk.steps[pk.selected];
+  let selPoint = null;
   if (selected && selected.t >= t0 && selected.t <= t1) {
     const sx = xFor(selected.t);
     const sy = yFor(selected.cum);
+    selPoint = { step: selected, y: sy };
     plot.append(
       svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
-      svgEl('line', { class: 'moment-hover-line', x1: view.left, x2: sx, y1: sy, y2: sy }),
+      svgEl('line', { class: 'moment-hover-line', x1: sx, x2: view.left + view.plotW, y1: sy, y2: sy }),
       svgEl('circle', { class: 'peak-sel-ring', cx: sx, cy: sy, r: 11 }),
       svgEl('circle', { class: 'peak-sel-dot', cx: sx, cy: sy, r: 6 }),
     );
@@ -647,7 +661,7 @@ function renderPeakChart() {
         y1: geom.view.top, y2: geom.view.top + geom.view.plotH,
       }),
       svgEl('line', {
-        class: 'moment-hover-line', x1: geom.view.left, x2: x, y1: y, y2: y,
+        class: 'moment-hover-line', x1: x, x2: geom.view.left + geom.view.plotW, y1: y, y2: y,
       }),
       svgEl('circle', { class: 'moment-hover-dot', cx: x, cy: y, r: 4.5 }),
     );
@@ -711,6 +725,7 @@ function renderPeakChart() {
 
   host.replaceChildren(svg);
   pkSyncCursor();
+  syncPeakTag(selPoint);
 }
 
 function pkSyncCursor() {
@@ -730,6 +745,37 @@ function selectPeakStep(index) {
   renderPeakReadout();
 }
 
+/* Round #71: a live value tag rides the chart's left edge, tracking
+   the pinned step — the y labels moved to the right gutter, and akk
+   wants the current combined value readable at the line itself. The
+   tag is an HTML pill over the chart wrap (.moment-chart-wrap is
+   position:relative), created once and repositioned by syncPeakTag,
+   which renderPeakChart calls with the very point it drew the
+   selection dot for — so tag and dot share one geometry and can
+   never drift apart. It follows every selection change (scrub, tap,
+   keys, zoom re-renders) and hides when the pinned step is out of
+   the window, exactly like the dot. pointer-events:none via CSS, so
+   it never intercepts a scrub. */
+const peakTagEl = el('div', { class: 'peak-live-tag num', 'aria-hidden': 'true' });
+peakTagEl.hidden = true;
+
+function syncPeakTag(point) {
+  const wrap = $('peakChart')?.parentElement;
+  if (!wrap) return;
+  if (peakTagEl.parentElement !== wrap) wrap.append(peakTagEl);
+  if (!point || !pk.geom) { peakTagEl.hidden = true; return; }
+  const { view, height } = pk.geom;
+  /* The pill is ~22px tall; clamping its centre half a pill inside
+     the plot keeps it off the container's top and bottom edges. The
+     offset is a percentage of the chart height, so it tracks the
+     dot's y at any rendered size. */
+  const halfTag = 11;
+  const cy = Math.min(Math.max(point.y, view.top + halfTag), view.top + view.plotH - halfTag);
+  peakTagEl.textContent = fmtUsd(point.step.cum);
+  peakTagEl.style.top = `${(cy / height) * 100}%`;
+  peakTagEl.hidden = false;
+}
+
 /* v12 §6.3: the readout's combined value is a speed counter. The
    element is created once and re-inserted into every rebuilt readout,
    so stepping between cases rolls the reels from the previous total. */
@@ -745,13 +791,12 @@ function renderPeakReadout() {
   /* Round #69: the readout shows only the combined figure — the date
      and the cumulative peak market cap at the selected step. The
      triggering coin's identity and its own peak used to sit here;
-     akk asked for the overall memecoin total only. */
+     akk asked for the overall memecoin total only.
+     Round #71: the row is justified — date left, value right (the
+     #peakReadout rule in style.css carries the space-between). */
   host.replaceChildren(
-    el('span', { class: 'peak-readout-stats' },
-      el('strong', { class: 'num' }, fmtMs(step.t)),
-      ' · ',
-      peakValueEl,
-    ),
+    el('span', { class: 'peak-readout-date num' }, fmtMs(step.t)),
+    peakValueEl,
   );
 }
 

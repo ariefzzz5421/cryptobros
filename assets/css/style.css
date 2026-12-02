@@ -1944,6 +1944,30 @@ h1, h2, h3 {
 .peak-readout-stats { display: inline-flex; align-items: baseline; gap: 6px; color: var(--muted); font-size: 13px; }
 .peak-readout-stats strong { color: var(--ink); }
 .peak-readout-value { font-size: 20px; }
+/* Round #71: the /cases/ readout row is justified — date left, combined
+   value right, baseline aligned. Scoped to #peakReadout: the shared
+   .peak-readout class also carries the NFT market-cap readout, which
+   keeps its inline flow. */
+#peakReadout { justify-content: space-between; align-items: baseline; }
+.peak-readout-date { color: var(--ink); font-size: 13px; font-weight: 600; }
+/* Round #71: live value tag riding the combined-peak chart's left edge,
+   centred on the pinned step's y (positioned from cases-page.js). */
+.peak-live-tag {
+  position: absolute;
+  left: 6px;
+  z-index: 3;
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border: 1px solid var(--chart-1);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--chart-1);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.peak-live-tag[hidden] { display: none; }
 .peak-sel-ring { fill: none; stroke: var(--chart-1); stroke-width: 1.5; opacity: .55; pointer-events: none; }
 .peak-sel-dot { fill: var(--chart-1); stroke: var(--plane); stroke-width: 2; pointer-events: none; }
 #peakChart.is-dragging .moment-chart-svg { cursor: grabbing; }
