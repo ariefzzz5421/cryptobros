@@ -4004,6 +4004,27 @@ body[data-nav-open] { overflow: hidden; }
 }
 .doc-trigger p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.65; }
 
+/* Round #66: a researched mention icon leads the catalyst text. The row
+   is flex so the mark holds the first line's left edge while the text
+   wraps in its own column; neither kind sits on a tile — flags take the
+   moment-flag treatment (fixed crop, hairline ring so pale flags stay
+   visible), entity logos sit bare. */
+.doc-trigger p { display: flex; align-items: flex-start; gap: var(--space-2); }
+.doc-trigger-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  object-fit: contain;
+}
+.doc-trigger-icon.is-flag {
+  height: 13px;
+  margin-top: 3px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--border-2);
+}
+
 .doc-note { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
 
 .doc-lead {

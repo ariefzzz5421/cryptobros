@@ -151,12 +151,37 @@ function fmtCatalystDate(value) {
   return day ? `${name} ${Number(day)}, ${year}` : `${name} ${year}`;
 }
 
+/* Mention icons (round #66): a catalyst whose text names a country, an
+   exchange, a stock or a brand carries that entity's mark at the head of
+   its text — the mapping is researched per entry and baked into
+   cases-config.js as cat.icon. The mark is decorative (the entity is
+   named in the text itself); its name rides on the title, and a failed
+   load removes the img — the moment-flag pattern — so an entry never
+   shows a broken-image box. */
+function catalystIcon(icon) {
+  const isFlag = icon.kind === 'country';
+  return el('img', {
+    class: isFlag ? 'doc-trigger-icon is-flag' : 'doc-trigger-icon',
+    src: icon.src,
+    alt: '',
+    'aria-hidden': 'true',
+    title: icon.entity,
+    width: '18',
+    height: isFlag ? '13' : '18',
+    loading: 'lazy',
+    decoding: 'async',
+    onerror: (event) => event.currentTarget.remove(),
+  });
+}
+
 function renderCatalysts() {
-  $('caseCatalysts').replaceChildren(...caseDef.catalysts.map((cat) =>
-    el('li', { class: 'doc-trigger' },
+  $('caseCatalysts').replaceChildren(...caseDef.catalysts.map((cat) => {
+    const text = el('p', {}, cat.t);
+    if (cat.icon) text.prepend(catalystIcon(cat.icon));
+    return el('li', { class: 'doc-trigger' },
       el('time', { datetime: cat.d }, fmtCatalystDate(cat.d)),
-      el('p', {}, cat.t),
-    )));
+      text);
+  }));
   $('caseThesis').textContent = caseDef.thesis;
 }
 
