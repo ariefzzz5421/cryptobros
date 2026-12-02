@@ -5,7 +5,7 @@
 <script>try{var cbPt=+sessionStorage.getItem('cb-pt');sessionStorage.removeItem('cb-pt');if(cbPt&&Date.now()-cbPt<10000&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sentiment — Crypto Bros</title>
-<meta name="description" content="Total market cap growth of the stablecoin, DeFi, real-world-asset, memecoin, AI and DePIN sectors from 2020 onward, with each sector's leading projects ranked by market cap.">
+<meta name="description" content="Total market cap growth of the stablecoin, DeFi, real-world-asset, privacy, perp DEX, memecoin, AI, DePIN, launchpad, prediction-market and trading-bot sectors from 2020 onward, with each sector's leading projects ranked by market cap.">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,13 +70,23 @@
         <option value="stablecoin">Stablecoin</option>
         <option value="defi">DeFi</option>
         <option value="rwa">Real World Assets (RWA)</option>
+        <option value="privacy">Privacy</option>
+        <option value="perpdex">Perp DEX</option>
         <option value="memecoin">Memecoin</option>
         <option value="ai">AI</option>
         <option value="depin">DePIN</option>
+        <option value="launchpad">Launchpad</option>
+        <option value="prediction">Prediction Market</option>
+        <option value="tradingbot">Trading Bot</option>
       </select></span>
       <div class="chart-toggle-group" role="group" aria-label="Market cap scale" id="sectorScaleToggle">
         <button class="chart-toggle is-active" type="button" data-scale="linear">Linear</button>
         <button class="chart-toggle" type="button" data-scale="log">Log</button>
+      </div>
+      <div class="chart-toggle-group" role="group" aria-label="Chart zoom" id="sectorZoomControls">
+        <button class="chart-toggle sector-zoom-btn" type="button" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+        <button class="chart-toggle sector-zoom-btn" type="button" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+        <button class="chart-toggle sector-zoom-btn" type="button" data-zoom="reset" aria-label="Reset zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg></button>
       </div>
     </div>
     <div id="sectorCursor" class="moment-cursor num" aria-live="polite"></div>

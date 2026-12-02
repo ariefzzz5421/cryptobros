@@ -7597,3 +7597,12 @@ a.club-address-chip:hover { border-color: var(--accent-55); }
   margin-top: 14px; padding-top: 12px;
   border-top: 1px solid var(--border);
 }
+
+/* Round #79: chart zoom buttons ride the chart-toggle chrome (the
+   chart-mode-btn icon-button pattern) beside the Linear/Log toggle. */
+.sector-zoom-btn { display: inline-grid; place-items: center; padding: var(--space-1) var(--space-2); }
+.sector-zoom-btn svg {
+  display: block; width: 16px; height: 16px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}

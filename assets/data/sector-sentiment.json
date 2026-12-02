@@ -1,5 +1,5 @@
 {
-  "$comment": "Baked sector market-cap research (rounds #72–#73). Series values are carried EXACTLY from the six research files in ~/workspace/meme-ever-100m/ (sector-stablecoin/memecoin/ai/rwa/defi/depin.json); per-point sources were dropped in the bake and are preserved per sector in sourceNote, with the research caveats in notes — backend only, the UI shows no methodology prose. Stablecoin: DeFiLlama month-end total circulating USD-pegged cap, 2020-01..2026-12 (final point is the partial 2026-12-02 value). Memecoin/AI/RWA/DeFi/DePIN: CoinGecko category totals as printed (Internet Archive captures) + the live categories API for the final point; DeFi opens on a labelled nine-token anchor (2020-12-31, no category total exists for 2020) and the DePIN category has no capture before 2023-09-04, so its series honestly starts there. Each sector carries a display `color` and a `shareBasis`: \"headline\" sectors show player share-of-sector % computed against the latest series total; DeFi is \"none\" — CoinGecko's DeFi headline total is narrower than its member list (top 10 alone exceed it), so no share % is shown for DeFi players (see the sector's notes). Researched 2026-12-02.",
+  "$comment": "Baked sector market-cap research (rounds #72–#73, #79). Series values are carried EXACTLY from the eleven research files in ~/workspace/meme-ever-100m/ (sector-stablecoin/memecoin/ai/rwa/defi/depin/privacy/perpdex/launchpad/tradingbot/prediction.json); per-point sources were dropped in the bake and are preserved per sector in sourceNote, with the research caveats in notes — backend only, the UI shows no methodology prose. Stablecoin: DeFiLlama month-end total circulating USD-pegged cap, 2020-01..2026-12 (final point is the partial 2026-12-02 value). The other ten: CoinGecko category totals (Internet Archive captures of the category pages — printed totals where the page offered them, constituent table sums where flagged in the research — plus the live categories API for the final point); DeFi opens on a labelled nine-token anchor (2020-12-31, no category total exists for 2020), Privacy on a labelled three-coin anchor (2020-12-31), and the younger categories (RWA 2023-05, DePIN 2023-09, Trading Bot 2023-07, Perp DEX 2021-03, Launchpad 2021-04, Prediction 2021-10) honestly start at their first archived capture. Each sector carries a display `color` and a `shareBasis`: \"headline\" sectors show player share-of-sector % computed against the latest series total; DeFi and Trading Bot are \"none\" — CoinGecko's headline total for those categories is narrower than its member list (the top 10 alone exceed it), so no share % is shown for their players (see each sector's notes). Category memberships overlap across sectors (e.g. HYPE sits in both DeFi and Perp DEX, VIRTUAL in AI and Launchpad, TAO/RENDER/GRASS in AI and DePIN), so sector totals must never be summed as if disjoint — the All-mode combined KPI is the plain sum of the category totals as published. Researched 2026-12-02.",
   "asOf": "2026-12-02",
   "sectors": [
     {
@@ -939,6 +939,471 @@
       "shareBasis": "headline"
     },
     {
+      "id": "privacy",
+      "series": [
+        {
+          "date": "2020-12-31",
+          "totalMcapUsd": 4449188964
+        },
+        {
+          "date": "2021-03-25",
+          "totalMcapUsd": 12123633818
+        },
+        {
+          "date": "2021-06-28",
+          "totalMcapUsd": 11256450296
+        },
+        {
+          "date": "2021-08-07",
+          "totalMcapUsd": 12527849753
+        },
+        {
+          "date": "2021-10-10",
+          "totalMcapUsd": 13653408412
+        },
+        {
+          "date": "2021-11-06",
+          "totalMcapUsd": 14929188967
+        },
+        {
+          "date": "2022-01-19",
+          "totalMcapUsd": 11688192195
+        },
+        {
+          "date": "2022-03-18",
+          "totalMcapUsd": 10260251858
+        },
+        {
+          "date": "2022-04-09",
+          "totalMcapUsd": 11809726923
+        },
+        {
+          "date": "2022-06-15",
+          "totalMcapUsd": 4656315036
+        },
+        {
+          "date": "2022-09-05",
+          "totalMcapUsd": 5940820725
+        },
+        {
+          "date": "2022-11-07",
+          "totalMcapUsd": 5787497617
+        },
+        {
+          "date": "2023-01-27",
+          "totalMcapUsd": 6435646043
+        },
+        {
+          "date": "2023-02-08",
+          "totalMcapUsd": 6693662869
+        },
+        {
+          "date": "2023-03-15",
+          "totalMcapUsd": 6256904375
+        },
+        {
+          "date": "2023-05-13",
+          "totalMcapUsd": 5838817501
+        },
+        {
+          "date": "2024-04-18",
+          "totalMcapUsd": 6227364781
+        },
+        {
+          "date": "2024-10-01",
+          "totalMcapUsd": 6300428406
+        },
+        {
+          "date": "2024-12-06",
+          "totalMcapUsd": 7864776519
+        },
+        {
+          "date": "2025-05-19",
+          "totalMcapUsd": 8924286324
+        },
+        {
+          "date": "2025-07-26",
+          "totalMcapUsd": 8382747321
+        },
+        {
+          "date": "2025-08-21",
+          "totalMcapUsd": 7164716944
+        },
+        {
+          "date": "2025-10-02",
+          "totalMcapUsd": 10537881951
+        },
+        {
+          "date": "2025-10-11",
+          "totalMcapUsd": 12479724464
+        },
+        {
+          "date": "2025-11-01",
+          "totalMcapUsd": 22791539448
+        },
+        {
+          "date": "2025-12-01",
+          "totalMcapUsd": 15918038647
+        },
+        {
+          "date": "2025-12-29",
+          "totalMcapUsd": 19655622686
+        },
+        {
+          "date": "2026-01-15",
+          "totalMcapUsd": 24289698538
+        },
+        {
+          "date": "2026-02-08",
+          "totalMcapUsd": 12639824171
+        },
+        {
+          "date": "2026-03-03",
+          "totalMcapUsd": 11856810980
+        },
+        {
+          "date": "2026-04-09",
+          "totalMcapUsd": 11976898999
+        },
+        {
+          "date": "2026-09-12",
+          "totalMcapUsd": 30156295167
+        },
+        {
+          "date": "2026-10-06",
+          "totalMcapUsd": 34312088903
+        },
+        {
+          "date": "2026-11-17",
+          "totalMcapUsd": 25955511545
+        },
+        {
+          "date": "2026-11-20",
+          "totalMcapUsd": 21858753563
+        },
+        {
+          "date": "2026-12-02",
+          "totalMcapUsd": 21486789405
+        }
+      ],
+      "players": [
+        {
+          "coingeckoId": "zcash",
+          "launchYear": 2016,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/486/large/Brandmark-Yellow_%281%29.png?1785810558",
+          "mcapNowUsd": 13713046526,
+          "name": "Zcash",
+          "symbol": "ZEC"
+        },
+        {
+          "coingeckoId": "monero",
+          "launchYear": 2014,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/69/large/monero_logo.png?1696501460",
+          "mcapNowUsd": 7316054515,
+          "name": "Monero",
+          "symbol": "XMR"
+        },
+        {
+          "coingeckoId": "decred",
+          "launchYear": 2016,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/329/large/dcr.png?1762890696",
+          "mcapNowUsd": 180921220,
+          "name": "Decred",
+          "symbol": "DCR"
+        },
+        {
+          "coingeckoId": "mimblewimblecoin",
+          "launchYear": 2019,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/9989/large/E5zZUXza_400x400.jpg?1696510026",
+          "mcapNowUsd": 72280968,
+          "name": "MimbleWimbleCoin",
+          "symbol": "MWC"
+        },
+        {
+          "coingeckoId": "zano",
+          "launchYear": 2019,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/8370/large/Icon-App-512x512.png?1761825305",
+          "mcapNowUsd": 47341788,
+          "name": "Zano",
+          "symbol": "ZANO"
+        },
+        {
+          "coingeckoId": "nockchain",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/68474/large/GrCcG9N9_400x400.jpg?1755845184",
+          "mcapNowUsd": 33352357,
+          "name": "Nockchain",
+          "symbol": "NOCK"
+        },
+        {
+          "coingeckoId": "verge",
+          "launchYear": 2014,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/203/large/Verge_Coin_%28native%29_icon_200x200.jpg?1699220755",
+          "mcapNowUsd": 25013276,
+          "name": "Verge",
+          "symbol": "XVG"
+        },
+        {
+          "coingeckoId": "pirate-chain",
+          "launchYear": 2018,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/6905/large/Pirate_Chain.png?1696507223",
+          "mcapNowUsd": 21565431,
+          "name": "Pirate Chain",
+          "symbol": "ARRR"
+        },
+        {
+          "coingeckoId": "epic-cash",
+          "launchYear": 2019,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/9520/large/Epic_Coin_NO_drop_shadow.png?1696509605",
+          "mcapNowUsd": 20465299,
+          "name": "Epic Private Internet Cash",
+          "symbol": "EPIC"
+        },
+        {
+          "coingeckoId": "zcoin",
+          "launchYear": 2016,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/479/large/firocoingecko.png?1696501734",
+          "mcapNowUsd": 12890835,
+          "name": "Firo",
+          "symbol": "FIRO"
+        }
+      ],
+      "sourceNote": "CoinGecko category 'privacy-coins' total market cap. Historical points harvested from Internet Archive captures of https://www.coingecko.com/en/categories/privacy-coins — the exact category total embedded in each capture's stat block where present (Apr 2024 onward), otherwise the sum of the constituents in the capture's own table (Mkt Cap column), cross-checked against the capture's printed category description. Earliest point is a labelled three-coin anchor from the majors' own CoinGecko coin pages. Final point is the live CoinGecko API category total. Researched 2026-12-02.",
+      "notes": [
+        "WHICH CATEGORY: CoinGecko runs several overlapping privacy taxonomies. The umbrella 'privacy' category totals $38,621,221,756 live (2026-12-02) but counts Chainlink — an oracle network nobody would call a privacy coin — as its #3 asset, and the 'privacy-infrastructure' ($13,289,781,565) and 'privacy-blockchain' ($5,995,875,495; Canton Network, Midnight, Injective) categories sweep in general platforms. This file uses 'privacy-coins' ($21.5B), the long-standing category of actual privacy coins (ZEC, XMR, DCR, …) whose page CoinGecko has published since at least March 2021. The sibling categories overlap with it and each other and must NOT be added to it.",
+        "EXTREME TWO-COIN CONCENTRATION: Zcash ($13,713,046,526) and Monero ($7,316,054,515) are ~97.9% of the current category total; #3 Decred is just $180,921,220 and ranks 3–10 combined are ~$326M. The 'sector' series is effectively a two-coin index — nearly every move in it is a ZEC or XMR move. ZEC only took the #1 spot from XMR during the 2025 rally; for most of the series Monero was the larger coin.",
+        "DASH WAS REMOVED FROM THE CATEGORY: Dash appears in the category's own table in the March 2021 capture (at $1,891,055,846) and is one of the three coins in the 2020 anchor — but CoinGecko no longer classifies DASH as a privacy coin (its privacy feature is optional CoinJoin mixing; it is now tagged Payments/Masternodes). At $463,088,083 (2026-12-02) DASH would rank #3 if it were still counted. Pre-removal points are therefore not perfectly like-for-like with later ones. The same applies in miniature to other privacy-adjacent names CoinGecko files elsewhere (Horizen/ZEN, Secret/SCRT, BEAM are not category members).",
+        "THE ZCASH RALLIES DOMINATE THE MODERN SERIES: the category went $8,382,747,321 (2025-07-26) → $22,791,539,448 (2025-11-01) → $24,289,698,538 (2026-01-15) on the late-2025 Zcash-led privacy rally, fell back to ~$11.9–12.6B in Feb–Apr 2026, then ran again through 2026 to the series peak of $34,312,088,903 on 2026-10-06 before deflating to $21,486,789,405 by 2026-12-02 (~63% of peak). Two stretches of these moves are only bracketed by captures, not traced: there are no captures between 2025-11-01 and 2025-12-01 (the intra-November 2025 high is uncaptured, so the true 2025 peak was likely somewhat above the $22.79B print) and none between 2026-04-09 and 2026-09-12 (the 2026 run-up is shown only at its ends).",
+        "CAPTURE GAPS AND THE DELISTING WAVE: the archive has NO captures of the category page between 2023-05-13 and 2024-04-18 (11 months) — exactly the window of the 2023–24 exchange delisting wave (OKX removed XMR/ZEC/DASH pairs around the turn of 2024; Binance delisted Monero outright in February 2024, with other venues following). Any delisting-driven step is inside that gap and cannot be isolated; the level is similar on both sides of it ($5,838,817,501 in May 2023 → $6,227,364,781 in Apr 2024), so the delistings produced no visible cliff in the category total at this sampling density. Other missing months (Dec 2021, Feb 2022, Jul–Aug 2022, Oct 2022, Dec 2022, Apr 2023, Jun 2023, May–Aug 2026) are left empty — no interpolation.",
+        "THE 2022 CRASH IS IN THE SERIES: $11,809,726,923 (2022-04-09) → $4,656,315,036 (2022-06-15), the Terra-era market collapse cutting the sector by ~61% in two months; it then traded sideways in a $4.7–6.7B band through 2022–2023.",
+        "NO PRE-2021 CATEGORY DATA: the Internet Archive's first capture of the CoinGecko Privacy Coins category page is 2021-03-25. The 2020-12-31 series point is an explicitly labelled anchor = Monero + Dash + Zcash summed from their individual CoinGecko coin pages (captures dated 2021-01-01 to 2021-01-03). All three were category members at the time (all three pages are tagged 'Privacy Coins'). The sector in 2020 also included smaller coins (DCR ~$0.7B and a long tail), so the anchor is a majors-only lower bound, not a category total — do not present it as one.",
+        "METHOD NOTE — STAT vs TABLE: from Apr 2024 the captures embed CoinGecko's exact category total in a stat block, and it is used; it agrees with the sum of the capture's own table to within ~0.35% everywhere. At two points the stat block is contradicted by BOTH the capture's printed description and its full table (2025-08-21: stat $7,096,995,027 vs description '$7.16 Billion' and table $7,164,716,944; 2026-09-12: stat $30,098,312,559 vs description '$30.2 Billion' and table $30,156,295,167) — at those two points the table sum is used and the source note says so. Pre-Apr-2024 points are table sums throughout, cross-validated against the printed description within ~0.5% wherever a description exists (2021-11 onward).",
+        "Top 10 by current market cap inside CoinGecko's 'privacy-coins' category (47 members), CoinGecko API /coins/markets?category=privacy-coins, retrieved 2026-12-02 (~13:50 UTC, same pull as the final series point). All 10 logo URLs fetched and verified live (HTTP 200, image/png or image/jpeg). launchYear = CoinGecko genesis_date where set (ZEC 2016-10-28, XMR 2014-04-18, DCR 2016-02-08, XVG 2014-10-09, ARRR 2018-08-29, FIRO 2016-09-28 — Firo launched as Zcoin and rebranded in 2020); for the four coins with no genesis_date (MWC, ZANO, EPIC, NOCK) it is the token market-launch year, corroborated by the first archived CoinGecko coin pages (Zano Aug 2019, Epic Cash Dec 2019, MWC Sep 2020 after a Nov 2019 mainnet launch, Nockchain Aug 2025). The drop after #2 is a cliff: #3 DCR ($180,921,220) is 1.3% of #1 ZEC, and #11 (BlackCoin, $5,330,116) already shows how thin the tail is — the category's ~44 remaining members sum to only ~$60M. NOTABLE EXCLUSION: Dash (DASH, $463,088,083 — would rank #3) is NOT in the category; CoinGecko removed it (see caveats). Horizen (ZEN), Secret (SCRT) and BEAM are likewise classified outside 'privacy-coins' despite their privacy features."
+      ],
+      "asOf": "2026-12-02",
+      "color": "#94a3b8",
+      "shareBasis": "headline"
+    },
+    {
+      "id": "perpdex",
+      "series": [
+        {
+          "date": "2021-03-07",
+          "totalMcapUsd": 315641252
+        },
+        {
+          "date": "2021-10-12",
+          "totalMcapUsd": 2766823023
+        },
+        {
+          "date": "2021-10-14",
+          "totalMcapUsd": 3172616476
+        },
+        {
+          "date": "2022-01-18",
+          "totalMcapUsd": 1953862405
+        },
+        {
+          "date": "2022-04-22",
+          "totalMcapUsd": 1531338776
+        },
+        {
+          "date": "2022-09-04",
+          "totalMcapUsd": 972238374
+        },
+        {
+          "date": "2023-01-27",
+          "totalMcapUsd": 1277440392
+        },
+        {
+          "date": "2023-02-08",
+          "totalMcapUsd": 1760212263
+        },
+        {
+          "date": "2023-02-17",
+          "totalMcapUsd": 2030597674
+        },
+        {
+          "date": "2023-03-06",
+          "totalMcapUsd": 1811688270
+        },
+        {
+          "date": "2023-03-13",
+          "totalMcapUsd": 1751197347
+        },
+        {
+          "date": "2023-03-15",
+          "totalMcapUsd": 1887118338
+        },
+        {
+          "date": "2023-08-30",
+          "totalMcapUsd": 1135748060
+        },
+        {
+          "date": "2024-01-19",
+          "totalMcapUsd": 1936812467
+        },
+        {
+          "date": "2024-03-29",
+          "totalMcapUsd": 3438521282
+        },
+        {
+          "date": "2024-05-30",
+          "totalMcapUsd": 2950247208
+        },
+        {
+          "date": "2024-09-17",
+          "totalMcapUsd": 1378851721
+        },
+        {
+          "date": "2024-12-11",
+          "totalMcapUsd": 9051016116
+        },
+        {
+          "date": "2025-05-23",
+          "totalMcapUsd": 13870546290
+        },
+        {
+          "date": "2025-07-09",
+          "totalMcapUsd": 14317353147
+        },
+        {
+          "date": "2025-10-15",
+          "totalMcapUsd": 19535512066
+        },
+        {
+          "date": "2026-02-11",
+          "totalMcapUsd": 11622535777
+        },
+        {
+          "date": "2026-03-16",
+          "totalMcapUsd": 13839171271
+        },
+        {
+          "date": "2026-04-26",
+          "totalMcapUsd": 14282035052
+        },
+        {
+          "date": "2026-06-04",
+          "totalMcapUsd": 19369623280
+        },
+        {
+          "date": "2026-07-05",
+          "totalMcapUsd": 20206471346
+        },
+        {
+          "date": "2026-10-12",
+          "totalMcapUsd": 25415509517
+        },
+        {
+          "date": "2026-11-18",
+          "totalMcapUsd": 20668415966
+        },
+        {
+          "date": "2026-12-02",
+          "totalMcapUsd": 20582353155
+        }
+      ],
+      "players": [
+        {
+          "name": "Hyperliquid",
+          "symbol": "HYPE",
+          "coingeckoId": "hyperliquid",
+          "mcapNowUsd": 15869851837,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/50882/large/hyperliquid.jpg?1729431300",
+          "launchYear": 2024
+        },
+        {
+          "name": "Aster",
+          "symbol": "ASTER",
+          "coingeckoId": "aster-2",
+          "mcapNowUsd": 1232838079,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/69040/large/_ASTER.png?1757326782",
+          "launchYear": 2025
+        },
+        {
+          "name": "Jupiter",
+          "symbol": "JUP",
+          "coingeckoId": "jupiter-exchange-solana",
+          "mcapNowUsd": 802098194,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
+          "launchYear": 2024
+        },
+        {
+          "name": "Lighter",
+          "symbol": "LIT",
+          "coingeckoId": "lighter",
+          "mcapNowUsd": 716005204,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/71121/large/lighter.png?1765888098",
+          "launchYear": 2025
+        },
+        {
+          "name": "PancakeSwap",
+          "symbol": "CAKE",
+          "coingeckoId": "pancakeswap-token",
+          "mcapNowUsd": 492312960,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/12632/large/pancakeswap-cake-logo_%281%29.png?1696512440",
+          "launchYear": 2020
+        },
+        {
+          "name": "Derive",
+          "symbol": "DRV",
+          "coingeckoId": "derive",
+          "mcapNowUsd": 432614430,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/52889/large/Token_Logo.png?1734601695",
+          "launchYear": 2025
+        },
+        {
+          "name": "Raydium",
+          "symbol": "RAY",
+          "coingeckoId": "raydium",
+          "mcapNowUsd": 370440212,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/13928/large/PSigc4ie_400x400.jpg?1696513668",
+          "launchYear": 2021
+        },
+        {
+          "name": "GMX",
+          "symbol": "GMX",
+          "coingeckoId": "gmx",
+          "mcapNowUsd": 91592032,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/18323/large/arbit.png?1696517814",
+          "launchYear": 2021
+        },
+        {
+          "name": "Genius",
+          "symbol": "GENIUS",
+          "coingeckoId": "genius-3",
+          "mcapNowUsd": 82498420,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/71660/large/genius.png?1768804210",
+          "launchYear": 2026
+        },
+        {
+          "name": "dYdX",
+          "symbol": "DYDX",
+          "coingeckoId": "dydx-chain",
+          "mcapNowUsd": 61761146,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/32594/large/dydx.png?1698673495",
+          "launchYear": 2021
+        }
+      ],
+      "sourceNote": "CoinGecko category 'decentralized-perpetuals' (display name 'Perpetuals') total market cap — chosen over the overlapping 'decentralized-derivatives' category; see caveats for the decision and the rejected alternative. Historical points harvested from Internet Archive captures of https://www.coingecko.com/en/categories/decentralized-perpetuals in two eras: 2021-03 → 2024-03 points are sums of the Market Cap column over every constituent in each capture's server-rendered table (the category was small enough to list in full on one page, and the sums reproduce each page's own printed rounded total to within 0.978–1.014); 2024-05 onward points are the exact category total rendered in each capture's stats block, cross-checked against the capture's own rounded description. Final point is the live CoinGecko API category total. Researched 2026-12-02.",
+      "notes": [
+        "CATEGORY CHOICE — 'decentralized-perpetuals' ($20,582,353,155 live) CHOSEN, 'decentralized-derivatives' ($17,913,532,770 live) REJECTED: the Derivatives basket MISSES three canonical perp platforms — Aster ($1,232,838,079), Jupiter ($802,098,194) and dYdX ($61,761,146) are not members — while sweeping in non-perp names: Pendle (yield trading, $208,845,791), Synthetix/SNX (synthetics, $83,922,723), AWE/STP (synthetic-asset infrastructure, $94,872,645), UMA (oracle, $21,443,045) and Hegic (options, $10,960,345). The Perpetuals basket's top ranks are actual perp venues (Hyperliquid, Aster, Jupiter Perps, Lighter, GMX, dYdX, ApeX, Avantis, SynFutures, GRVT, Extended), and — unlike the DeFi category in sector-defi.json — its headline total AGREES with its membership: the 106 members sum to $20,590,426,244 against the $20,582,353,155 headline (same-hour pulls, ~0.04% apart). CoinGecko's separate Options ($1,958,426,390) and Prediction Markets ($1,564,841,750) categories were likewise not used.",
+        "IMPURITIES INSIDE THE CHOSEN CATEGORY, QUANTIFIED: about $1,033,000,000 (~5.0% of today's total) is not a perpetuals platform — PancakeSwap CAKE $492,312,960 and Raydium RAY $370,440,212 (spot DEXes tagged for their perps products), Arkham ARKM $52,292,045 (an analytics platform, not a venue), Genius GENIUS $82,498,420 (a trading terminal) and Mango MNGO $35,478,086 (a defunct margin/spot exchange). Derive DRV ($432,614,430) is an options+perps hybrid. The remaining ~95% is perp venues and perp infrastructure (e.g. Orderly Network). There are NO CEX derivatives tokens and NO prediction-market tokens in the basket (verified live: RAIN is not a member).",
+        "EXTREME CONCENTRATION — THIS IS MOSTLY A HYPERLIQUID SERIES NOW: HYPE alone is $15,869,851,837 of the $20,582,353,155 total (77.1%); the other 105 members share the remaining ~$4.7B. Before HYPE's launch the category never printed above $3,438,521,282 (2024-03-29) and troughed at $1,378,851,721 on 2024-09-17; the sextupling to $9,051,016,116 by 2024-12-11 is Hyperliquid entering the basket, not broad sector growth. Any 'sector growth' reading of the post-2024 line is a reading of one token's price.",
+        "OVERLAP WITH THE DeFi SECTOR — NEVER SUM THE TWO: 9 of this sector's top 10 (all except GENIUS) are simultaneously members of CoinGecko's 'decentralized-finance-defi' category — $20,069,514,094, i.e. 97.5% of this sector's total, also sits inside DeFi's member universe, and HYPE is the #2 player in sector-defi.json ($15,871,785,246 there, same-hour pull). sector-defi.json likewise records Perpetuals as a subcategory carved out of the DeFi parent. The Perp DEX total and the DeFi total overlap almost completely at the top and must never be added together (25 of the 106 perp members carry the DeFi tag; the shared value is concentrated in the top 10).",
+        "THE TRUE PEAK IS PROBABLY NOT IN THE SERIES: there is no usable capture between 2025-07-09 and 2025-10-15 (the October point survives only via a utm-tagged referral URL) — the late-September 2025 window, when HYPE ran to its all-time high and ASTER spiked days after launching, falls in that hole, so the sector's true cycle peak was very likely higher than the highest harvested print ($25,415,509,517 on 2026-10-12). Other gaps: nothing between 2021-03-07 and 2021-10-12, only one point (August) in Apr–Dec 2023, and five points in 2024. Points are plotted at their true capture dates; nothing is interpolated.",
+        "ASTER'S 2025 SPIKE QUALITY: ASTER launched 2025-09-17 and within days printed a multi-billion-dollar market cap on a small float, amid widespread wash-trading allegations against the venue (DeFiLlama suspended Aster's perpetuals volume data in October 2025 over volume-integrity concerns). The token has since deflated to $1,232,838,079. The 2025-10-15 series point ($19,535,512,066) is post-crash and post-spike, but any autumn-2025 reading of this sector is flattered by that launch; treat ASTER's contribution to the sector total as low-quality market cap.",
+        "MEMBERSHIP DRIFT — POINTS ARE NOT LIKE-FOR-LIKE BASKETS: the category held 3 tokens in March 2021 (INJ, PERP, MCB), 9–11 through 2021–22, 14–22 in 2023, 29 by March 2024 and 106 today. Injective (INJ) — the #1 member in 2021 — was later removed entirely (it is a derivatives L1, absent from today's 106). Jupiter's JUP was missing from the March 2024 table despite being live, then added later; CAKE and RAY were likewise tagged in only after launching perps products. WOO was the #2 member in March 2024 at $835,399,385 and is now ~#18 at ~$15.6M. The series reproduces the category as CoinGecko defined it at each date.",
+        "METHOD SEAM AT 2024-05: points up to 2024-03-29 are constituent table sums (cross-checked against each page's printed rounded total; ratios 0.978–1.014 — the softest are 2023-03-13 at 0.978, where one constituent's cap cell appears blank, and 2023-08-30 at 1.014); points from 2024-05-30 are the pages' printed stats-block totals (cross-checked against each page's rounded description; agreement within ~0.7%). The two methods measure the same published category figure and the seam shows no visible step (2024-03-29 sum $3,438,521,282 → 2024-05-30 printed $2,950,247,208 is market movement, not methodology).",
+        "THE LONG FLAT ERA: from the 2021-10-14 print ($3,172,616,476) the sector fell ~69% to $972,238,374 by 2022-09-04 and then spent two years in a $1.1–3.4B band — the perp-DEX sector was a rounding error next to CEX derivatives until Hyperliquid. The 2021 dYdX-led spike (DYDX at $1.24B within weeks of its September 2021 airdrop) fully retraced; dYdX itself is now the #10 player at $61,761,146, 5% of its own 2021 market cap.",
+        "Top 10 by current market cap inside CoinGecko's 'decentralized-perpetuals' category, CoinGecko API /coins/markets?category=decentralized-perpetuals, retrieved 2026-12-02 (~13:53 UTC). All 10 logo URLs fetched and verified live (HTTP 200, image/png or image/jpeg). launchYear = token market launch: HYPE 2024 (generation event 2024-11-29); ASTER 2025 (launched 2025-09-17); JUP 2024 (airdrop 2024-01-31); LIT 2025 (TGE 2025-12-30 — CoinGecko's own price history for Lighter begins exactly 2025-12-30 at a $681,596,763 cap); CAKE 2020 (PancakeSwap's September 2020 launch); DRV 2025 (the Derive token launched January 2025 — the protocol itself is the 2021-era Lyra, rebranded); RAY 2021 (February 2021 IDO); GMX 2021 (September 2021 — it already appears in the 2021-10-12 category capture at $148,294,519); GENIUS 2026 (CoinGecko price tracking begins 2026-04-13 at a $160,378,309 cap); DYDX 2021 (token launched 2021-09-08 — it leads the 2021-10-12 capture at $1,240,969,258; today's 'dydx-chain' listing is the same token after its 2023 migration to the dYdX Chain). Just outside the top 10: Arkham (ARKM) $52,292,045, Flying Tulip (FT) $45,301,559, Extended (XTEN) $38,159,788, Mango (MNGO) $35,478,086, Avantis (AVNT) $23,992,024. NOTABLE COMPOSITION: two of the top 10 are not perp venues at all — CAKE and RAY are spot DEX tokens CoinGecko tags here for their perps products, and GENIUS is a trading terminal; DRIFT (Drift Protocol's token, $7,478,752) sits only at rank ~30 in the category, and tokenless perp DEXes (Paradex, edgeX, Variational, Ostium) cannot appear in a token ranking at all."
+      ],
+      "asOf": "2026-12-02",
+      "color": "#f87171",
+      "shareBasis": "headline"
+    },
+    {
       "id": "memecoin",
       "series": [
         {
@@ -1828,6 +2293,513 @@
       "asOf": "2026-12-02",
       "color": "#f472b6",
       "shareBasis": "headline"
+    },
+    {
+      "id": "launchpad",
+      "series": [
+        {
+          "date": "2021-04-10",
+          "totalMcapUsd": 1938830723
+        },
+        {
+          "date": "2021-04-22",
+          "totalMcapUsd": 2005143631
+        },
+        {
+          "date": "2021-06-15",
+          "totalMcapUsd": 999890452
+        },
+        {
+          "date": "2021-10-06",
+          "totalMcapUsd": 2428553483
+        },
+        {
+          "date": "2022-04-01",
+          "totalMcapUsd": 2165078638
+        },
+        {
+          "date": "2022-05-11",
+          "totalMcapUsd": 1386036466
+        },
+        {
+          "date": "2022-07-03",
+          "totalMcapUsd": 1336895460
+        },
+        {
+          "date": "2023-02-18",
+          "totalMcapUsd": 892335088
+        },
+        {
+          "date": "2023-03-06",
+          "totalMcapUsd": 889460752
+        },
+        {
+          "date": "2023-06-06",
+          "totalMcapUsd": 639083112
+        },
+        {
+          "date": "2023-06-10",
+          "totalMcapUsd": 528926865
+        },
+        {
+          "date": "2024-06-12",
+          "totalMcapUsd": 1705199751
+        },
+        {
+          "date": "2025-04-26",
+          "totalMcapUsd": 1770377119
+        },
+        {
+          "date": "2025-05-28",
+          "totalMcapUsd": 2340738900
+        },
+        {
+          "date": "2025-08-20",
+          "totalMcapUsd": 3439829643
+        },
+        {
+          "date": "2025-11-12",
+          "totalMcapUsd": 7844012040
+        },
+        {
+          "date": "2026-04-26",
+          "totalMcapUsd": 3675731696
+        },
+        {
+          "date": "2026-06-20",
+          "totalMcapUsd": 6573503046
+        },
+        {
+          "date": "2026-07-26",
+          "totalMcapUsd": 3521531847
+        },
+        {
+          "date": "2026-10-12",
+          "totalMcapUsd": 7359185867
+        },
+        {
+          "date": "2026-11-28",
+          "totalMcapUsd": 3449916438
+        },
+        {
+          "date": "2026-12-02",
+          "totalMcapUsd": 3618270580
+        }
+      ],
+      "players": [
+        {
+          "coingeckoId": "pump-fun",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376",
+          "mcapNowUsd": 1031964010,
+          "name": "Pump.fun",
+          "symbol": "PUMP"
+        },
+        {
+          "coingeckoId": "jupiter-exchange-solana",
+          "launchYear": 2024,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
+          "mcapNowUsd": 802465819,
+          "name": "Jupiter",
+          "symbol": "JUP"
+        },
+        {
+          "coingeckoId": "pancakeswap-token",
+          "launchYear": 2020,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/12632/large/pancakeswap-cake-logo_%281%29.png?1696512440",
+          "mcapNowUsd": 492667627,
+          "name": "PancakeSwap",
+          "symbol": "CAKE"
+        },
+        {
+          "coingeckoId": "raydium",
+          "launchYear": 2021,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/13928/large/PSigc4ie_400x400.jpg?1696513668",
+          "mcapNowUsd": 370484816,
+          "name": "Raydium",
+          "symbol": "RAY"
+        },
+        {
+          "coingeckoId": "virtual-protocol",
+          "launchYear": 2024,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/34057/large/LOGOMARK.png?1708356054",
+          "mcapNowUsd": 236765912,
+          "name": "Virtuals Protocol",
+          "symbol": "VIRTUAL"
+        },
+        {
+          "coingeckoId": "meteora",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/69110/large/meteora.png?1757517561",
+          "mcapNowUsd": 101387771,
+          "name": "Meteora",
+          "symbol": "MET"
+        },
+        {
+          "coingeckoId": "pons",
+          "launchYear": 2026,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/102174571/large/jhitvkisdq8fhxvimdkpcw7y3dx5.?1784093932",
+          "mcapNowUsd": 77501195,
+          "name": "Pons",
+          "symbol": "PONS"
+        },
+        {
+          "coingeckoId": "four",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/54912/large/four.jpg?1742461445",
+          "mcapNowUsd": 64554491,
+          "name": "Four",
+          "symbol": "FORM"
+        },
+        {
+          "coingeckoId": "meta-2-2",
+          "launchYear": 2023,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/68320/large/META.png?1755335883",
+          "mcapNowUsd": 57269363,
+          "name": "MetaDAO",
+          "symbol": "META"
+        },
+        {
+          "coingeckoId": "kaito",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/54411/large/Qm4DW488_400x400.jpg?1739552780",
+          "mcapNowUsd": 38369160,
+          "name": "KAITO",
+          "symbol": "KAITO"
+        }
+      ],
+      "sourceNote": "CoinGecko category 'launchpad' total market cap. Historical points harvested from Internet Archive captures of https://www.coingecko.com/en/categories/launchpad — 2021–2023 points are sums of the constituents rendered in each capture's own table (Market Cap column, never the adjacent FDV column); 2024+ points are the exact category total in each capture's header stat card, cross-checked against the capture's printed description total and its own table sum. Final point is the live CoinGecko API category total. Researched 2026-12-02.",
+      "notes": [
+        "THE CATEGORY IS A MIX, NOT PURE LAUNCHPAD TOKENS: CoinGecko's 'Launchpad' category blends (a) memecoin-launchpad platform tokens — PUMP (#1), PONS (#7), FORM/Four.meme (#8); (b) DEX tokens whose protocols also run launchpads — Jupiter/JUP (#2, LFG launchpad), PancakeSwap/CAKE (#3, IFOs), Raydium/RAY (#4, AcceleRaytor), Meteora/MET (#6, launch tooling); (c) an AI-agent launchpad, Virtuals/VIRTUAL (#5), which is simultaneously a top-10 member of the AI category, so the Launchpad and AI sector totals overlap by VIRTUAL's cap; (d) a futarchy fundraising platform, MetaDAO/META (#9); and (e) KAITO (#10), primarily an AI/InfoFi analytics token whose Capital Launchpad is one product among several. Only three of the top 10 are launchpad-first tokens.",
+        "THE #1 IS PUMP — AND IT IS A TOKEN, NOT THE PLATFORM'S BUSINESS: Pump.fun's PUMP ($1,031,964,010, ~29% of the category total) is the largest member. This sector series measures the market cap of launchpad PLATFORM TOKENS; the site's own /launchpads/ page instead tracks those platforms' fee revenue (where Pump.fun also leads). The two measures must not be conflated — and note PUMP only exists since July 2025, so the category's pre-2025 points contain no Pump.fun exposure at all.",
+        "MAJOR LAUNCHPADS WITH NO TOKEN IN THIS CATEGORY: BONK.fun / LetsBONK has no platform token of its own (BONK is a community memecoin classified under Meme); Believe's LAUNCHCOIN was a member in May 2025 ($181,661,983 in that capture's table) but is no longer in the category; Moonshot, SunPump and Bags have no token in the category either. Binance's launch products are separate CoinGecko categories ('binance-launchpad' $1,881,061,368 and 'binance-launchpool' $5,546,643,249, live 2026-12-02) and are deliberately NOT folded in — their rosters are tokens launched via Binance (SOL, NEAR, SUI, FET…), not launchpad platform tokens, and several already sit in other sector categories.",
+        "TWO ERAS AND HEAVY MEMBERSHIP DRIFT: the 2021–2023 category was the IDO-pad era (PAID Network, TrustSwap, Polkastarter, DAO Maker, BSCPad, Poolz…). Almost none of that roster survives: PAID, BSCPad and Seedify are no longer category members at all, and 2021's leader Polkastarter is now #33 in the category at $4,215,376. Raydium is the only 2021-era member still near the top — and even it entered the category between the 10 Apr and 22 Apr 2021 captures (the roster grew 16 → 19 rows), so no two eras of this series are like-for-like.",
+        "TABLE-SUM POINTS (2021–2023) ARE CLOSE LOWER BOUNDS: those points sum only the constituents rendered in each capture's table; 1–8 rows per capture show no market cap ('?') and contribute nothing, and any member beyond the rendered table is missed. The method follows the sibling sector files (the FDV column present in 2023 tables was never used). Modern (2024+) points instead use CoinGecko's published category total from the capture's stat card, corroborated by the same capture's table sum within ~1.2% in every case (and to within $1 in Jun 2024).",
+        "SINGLE-TOKEN SPIKES DRIVE THE MODERN SERIES: the 20 Jun 2026 point ($6,573,503,046) is majority one token — LAB printed $3,686,868,307 in that capture's table and has since collapsed to ~$26.8M. The 12 Nov 2025 peak ($7,844,012,040) leaned on PUMP at $2,498,123,976. Individual modern points should be read as fragile snapshots, not sector-wide breadth.",
+        "CONCENTRATION: the top 3 members (PUMP, JUP, CAKE) are $2,327,097,456 — ~64% of the current total — and the top 10 are ~90%. The 'sector' is effectively a handful of Solana-ecosystem tokens (7 of the top 10 are Solana-native or Solana-centric).",
+        "ARCHIVE GAPS: the Internet Archive holds no usable captures of the category page for Jul 2022–Feb 2023, Jun 2023–Jun 2024, Jun 2024–Apr 2025, or Nov 2025–Apr 2026 (the 3 Aug 2025 capture returned 403 and was skipped; the 20 Aug 2025 capture brackets it). The series simply has no points in those windows — nothing is interpolated. The true intra-gap peaks (e.g. during the Jan 2025 market top) are therefore likely higher than any harvested point near them.",
+        "Top 10 by current market cap inside CoinGecko's 'launchpad' category, CoinGecko API /coins/markets?category=launchpad, retrieved 2026-12-02 (~13:56 UTC). All 10 logo URLs fetched and verified live (HTTP 200, image/jpeg or image/png). CoinGecko returns genesis_date = null for all ten, so launchYear is the token's market launch: PUMP's ICO was July 2025; JUP launched 31 Jan 2024; CAKE September 2020; RAY February 2021; VIRTUAL began trading on Base in January 2024 after the December 2023 PATH→VIRTUAL swap; MET's TGE was 23 Oct 2025 (Meteora's own docs); PONS launched 13 Jul 2026 on Robinhood Chain; FORM is the March 2025 rebrand of BinaryX (BNX, a 2021 token) as Four.meme's token; META first launched in November 2023, but the current CoinGecko listing (meta-2-2) is the post-migration mint created 7 Aug 2025 in a 1:1000 redenomination; KAITO's TGE was 20 Feb 2025. Just outside the top 10: STONK $35,598,795, Toshi $32,837,346, LAB $26,807,494 (the same LAB that printed $3.69B in the Jun 2026 category table — a >99% collapse), Baseline $26,802,697, Metaplex $24,269,180, Montra $23,120,880. The classic IDO pads are now negligible: PinkSale #19 ($14,397,787), Avalaunch #24 ($8,200,872), DAO Maker #30 ($4,450,873), Polkastarter #33 ($4,215,376)."
+      ],
+      "asOf": "2026-12-02",
+      "color": "#a3e635",
+      "shareBasis": "headline"
+    },
+    {
+      "id": "prediction",
+      "series": [
+        {
+          "date": "2021-10-09",
+          "totalMcapUsd": 726511853
+        },
+        {
+          "date": "2022-01-18",
+          "totalMcapUsd": 876563058
+        },
+        {
+          "date": "2022-11-02",
+          "totalMcapUsd": 399165361
+        },
+        {
+          "date": "2023-01-26",
+          "totalMcapUsd": 414743815
+        },
+        {
+          "date": "2024-04-23",
+          "totalMcapUsd": 1110907324
+        },
+        {
+          "date": "2024-11-13",
+          "totalMcapUsd": 1112847660
+        },
+        {
+          "date": "2025-06-13",
+          "totalMcapUsd": 533908435
+        },
+        {
+          "date": "2026-02-08",
+          "totalMcapUsd": 3315843043
+        },
+        {
+          "date": "2026-10-06",
+          "totalMcapUsd": 8288451899
+        },
+        {
+          "date": "2026-12-01",
+          "totalMcapUsd": 1668547945
+        },
+        {
+          "date": "2026-12-02",
+          "totalMcapUsd": 1564841750
+        }
+      ],
+      "players": [
+        {
+          "coingeckoId": "rain",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/69134/large/Rain_logo_1_.png?1762952191",
+          "mcapNowUsd": 1502032503,
+          "name": "Rain",
+          "symbol": "RAIN"
+        },
+        {
+          "coingeckoId": "overtime",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/54973/large/over.png?1742959291",
+          "mcapNowUsd": 9604760,
+          "name": "Overtime",
+          "symbol": "OVER"
+        },
+        {
+          "coingeckoId": "dexsport",
+          "launchYear": 2021,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/20583/large/desu.png?1696519990",
+          "mcapNowUsd": 8931345,
+          "name": "Dexsport",
+          "symbol": "DESU"
+        },
+        {
+          "coingeckoId": "drift-protocol",
+          "launchYear": 2024,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607",
+          "mcapNowUsd": 7481724,
+          "name": "Drift Protocol",
+          "symbol": "DRIFT"
+        },
+        {
+          "coingeckoId": "cloudbank",
+          "launchYear": 2026,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/102178567/large/A_logo_features_a_three-dimensional__metallic_embl_%282%29_%281%29.png?1790004813",
+          "mcapNowUsd": 6888691,
+          "name": "CloudBank",
+          "symbol": "COD"
+        },
+        {
+          "coingeckoId": "opinion",
+          "launchYear": 2026,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/102171893/large/Opinon.jpg?1770269253",
+          "mcapNowUsd": 5893410,
+          "name": "Opinion",
+          "symbol": "OPN"
+        },
+        {
+          "coingeckoId": "kleros",
+          "launchYear": 2018,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/3833/large/kleros.png?1696504500",
+          "mcapNowUsd": 5166466,
+          "name": "Kleros",
+          "symbol": "PNK"
+        },
+        {
+          "coingeckoId": "alpha-arcade",
+          "launchYear": 2026,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/102179324/large/bR1K0vn8_400x400.jpg?1791449855",
+          "mcapNowUsd": 4788284,
+          "name": "Alpha Arcade",
+          "symbol": "ALPHA"
+        },
+        {
+          "coingeckoId": "true",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/54818/large/512x512.png?1741851363",
+          "mcapNowUsd": 4342339,
+          "name": "True",
+          "symbol": "TRUE"
+        },
+        {
+          "coingeckoId": "augur-2",
+          "launchYear": 2026,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/102175316/large/REPv2_Icon_-_Full_Color_over_Black.png?1786089410",
+          "mcapNowUsd": 3898990,
+          "name": "AUGUR",
+          "symbol": "REPV2_YES_1"
+        }
+      ],
+      "sourceNote": "CoinGecko category 'prediction-markets' total market cap. Historical points harvested from Internet Archive captures of https://www.coingecko.com/en/categories/prediction-markets — only 10 usable captures exist (Oct 2021 – Dec 2026); each point is the sum of the constituents printed in the capture's own table (Market Cap column; the FDV column present from Nov 2022 onward was never used), cross-checked against the rounded category total printed in the same capture's description wherever one exists (agreement within 0.05–0.2% on every checkable capture). Final point is the live CoinGecko API category total. Researched 2026-12-02.",
+      "notes": [
+        "POLYMARKET HAS NO TOKEN — THE SECTOR'S REAL CENTRE OF GRAVITY IS NOT IN THIS SERIES AT ALL: Polymarket, the dominant prediction market, has never issued a token, and its main US rival Kalshi is an off-chain, CFTC-regulated exchange with no token either. Sourced scale (DefiRate, data to 2026-12-01): Polymarket's international exchange traded $4.8B in contracts in the 30 days to 2026-12-01 ($82.2B in 2026 year-to-date; record month $11.3B in Jun 2026) and Polymarket US a further $16.8B notional in the same 30 days; Polymarket's 2026-08-31 funding round valued the (tokenless) company at $21B post-money. So a single tokenless platform's equity value is ~13x the ENTIRE token category's market cap ($1.56B), and its monthly betting flow is an order of magnitude larger than the category's whole capitalisation. This series measures the tokenised fringe of the sector, not prediction-market activity.",
+        "THE 2024 ELECTION BOOM IS INVISIBLE IN TOKEN MARKET CAPS: Polymarket's 2024 US election market alone took roughly $4B in wagers, yet the category total one week after the election (2024-11-13: $1,112,847,660) is identical to its Apr 2024 level ($1,110,907,324) — the boom accrued entirely to a tokenless platform while the category's anchor token, Gnosis, actually fell 34% between the two captures. No election spike should be expected, or drawn, in this series.",
+        "EXTREME CONCENTRATION — THE SERIES IS TWO UNRELATED TOKENS SPLICED TOGETHER: from 2021 to 2025 the 'sector' total was mostly Gnosis (GNO was 62% of the Oct 2021 total and 92% of Apr 2024's) — an L1/oracle-ecosystem token classified here for its prediction-market origins (Conditional Tokens). From Feb 2026 the total is 95–99% Rain (RAIN), an Arbitrum options/prediction protocol whose token launched in Nov 2025. There is no point in the series where the total reflects a broad basket of prediction-market platforms.",
+        "CATEGORY REDEFINITION AND MEMBERSHIP CHURN: CoinGecko removed Gnosis from the category between the Jun 2025 and Feb 2026 captures, and the canonical Augur (REP) — the #2 constituent of the 2021 captures — now returns a market cap of 0 from the API (rank #61 of 66), while a separate 2026 listing literally named 'augur-2' (symbol REPV2_YES_1) occupies the #10 slot. Pre-2026 and post-2026 points are not like-for-like.",
+        "THE OCT 2026 PEAK IS ONE THINLY-TRADED TOKEN'S PRINT: Rain carried the category from $533,908,435 (Jun 2025, before it existed) to the $8,288,451,899 peak on 2026-10-06 and back down to $1,564,841,750 by 2026-12-02 — an ~81% drawdown in under two months. At the final point the entire 66-token category shows only ~$10.1M of 24h trading volume. Treat the peak as a single-token episode, not sector growth.",
+        "SPARSE ARCHIVE: the Internet Archive holds only 10 usable captures of this category page across five years, with a 15-month hole (Jan 2023 → Apr 2024), no capture in the Oct 2024 pre-election run-up, and none between Rain's Nov 2025 launch and Feb 2026. The series is a dotted line through those points; nothing between them is known and nothing has been interpolated.",
+        "CLASSIFICATION SURPRISES IN THE CURRENT TOP 10: Drift Protocol (#4) is primarily a Solana perpetuals DEX — its prediction product is one feature, and DRIFT is also counted in the Perp DEX sector research, so the two sector totals must never be summed. Kleros (#7) is a dispute-resolution/arbitration protocol, not a betting platform. CloudBank (#5) is a BNB Chain DeFi 'super app' that integrates prediction markets alongside a launchpad and other features. The genuine prediction-market platforms in the list are Rain, Overtime, Dexsport, Opinion, Alpha Arcade and True.",
+        "METHOD NOTE ON TABLE SUMS: a handful of rows in some captures print no market cap (untraded or untracked micro-tokens) and are excluded from their point's sum, making each archive point a very slight lower bound; against the rounded totals CoinGecko printed in the same pages, the sums land within 0.05–0.2% in every checkable case (Jan 2022: $876,563,058 vs '$877 Million'; Nov 2022: $399,165,361 vs '$399 Million'; Jun 2025: $533,908,435 vs '$534 Million'; Oct 2026: $8,288,451,899 vs '$8.28 Billion'). The Oct 2021 capture prints no category total at all, so its point rests on the table sum alone.",
+        "Top 10 by current market cap inside CoinGecko's 'prediction-markets' category, CoinGecko API /coins/markets?category=prediction-markets, retrieved 2026-12-02 (~13:50 UTC). The category has 66 members; #1 (Rain, $1,502,032,503) is 96.0% of the category total and #2 is 156x smaller. All 10 logo URLs fetched and verified live (HTTP 200, image/png or image/jpeg). launchYear = token market launch, evidenced as follows: RAIN — CoinGecko page and logo first appear 2025-11-12; OVER — logo uploaded 2025-03-25 and page first archived 2025-04-14 (the Overtime platform dates to 2022, but the OVER token is a 2025 launch); DESU — CoinGecko page first archived 2021-11-18; DRIFT — token generation event May 2024, page first archived 2024-05-24; COD — logo uploaded Sep 2026, first appears in the Oct 2026 category capture, no earlier CoinGecko page capture exists; OPN — logo uploaded 2026-02-05 and page first archived 2026-02-06 (the Opinion platform itself launched Oct 2025 on a points programme); PNK — Kleros' 2018 token launch (its CoinGecko page is archived from Aug 2019); ALPHA — page first archived 2026-10-14; TRUE — the current token's logo was uploaded 2025-03-12 and it debuts in the Jun 2025 category capture (the id's earliest archive hit, Jan 2020, is a 404 page, not this token); AUGUR (augur-2) — logo uploaded Aug 2026, a 2026 listing. Just outside the top 10: Hey Anon (ANON) $3,069,215 at #11 and Limitless (LMTS) $2,436,465 at #12. NOTABLE EXCLUSIONS: Gnosis (GNO) — the category's anchor in every archive capture from Oct 2021 to Jun 2025 ($297,247,052 in the last of them) — has been removed from the category entirely and does not appear in the live list at all. The canonical Augur (REP, CoinGecko id 'augur') is still nominally a member but ranks #61 of 66 and the API now returns a market cap of 0 for it (the archived web table still printed $3,834,529 on 2026-12-01); the #10 slot's 'augur-2' (symbol REPV2_YES_1) is a different, 2026 listing that merely points at Augur's website — do not confuse the two."
+      ],
+      "asOf": "2026-12-02",
+      "color": "#fde047",
+      "shareBasis": "headline"
+    },
+    {
+      "id": "tradingbot",
+      "series": [
+        {
+          "date": "2023-07-19",
+          "totalMcapUsd": 82289948
+        },
+        {
+          "date": "2023-07-20",
+          "totalMcapUsd": 93582141
+        },
+        {
+          "date": "2023-07-28",
+          "totalMcapUsd": 223791747
+        },
+        {
+          "date": "2023-07-30",
+          "totalMcapUsd": 173727298
+        },
+        {
+          "date": "2023-08-11",
+          "totalMcapUsd": 260488044
+        },
+        {
+          "date": "2023-08-16",
+          "totalMcapUsd": 303128144
+        },
+        {
+          "date": "2023-10-31",
+          "totalMcapUsd": 76705810
+        },
+        {
+          "date": "2024-08-04",
+          "totalMcapUsd": 313403668
+        },
+        {
+          "date": "2024-12-06",
+          "totalMcapUsd": 472912940
+        },
+        {
+          "date": "2025-06-19",
+          "totalMcapUsd": 2269530
+        },
+        {
+          "date": "2025-08-10",
+          "totalMcapUsd": 3920308
+        },
+        {
+          "date": "2025-10-04",
+          "totalMcapUsd": 126414062
+        },
+        {
+          "date": "2025-11-17",
+          "totalMcapUsd": 129024892
+        },
+        {
+          "date": "2026-03-22",
+          "totalMcapUsd": 119196773
+        },
+        {
+          "date": "2026-04-25",
+          "totalMcapUsd": 53324414
+        },
+        {
+          "date": "2026-10-11",
+          "totalMcapUsd": 70331570
+        },
+        {
+          "date": "2026-12-02",
+          "totalMcapUsd": 33547829
+        }
+      ],
+      "players": [
+        {
+          "coingeckoId": "swarm-engine",
+          "launchYear": 2026,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/102179329/large/logo_SWARM.jpg?1791469499",
+          "mcapNowUsd": 26389387,
+          "name": "SWARM ENGINE",
+          "symbol": "SWARM"
+        },
+        {
+          "coingeckoId": "antfun",
+          "launchYear": 2026,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/102174619/large/antfun_logo_200x200_transparent.png?1784200901",
+          "mcapNowUsd": 13609746,
+          "name": "AntFun",
+          "symbol": "ANTFUN"
+        },
+        {
+          "coingeckoId": "tradoor",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/68862/large/tradoor.png?1756809006",
+          "mcapNowUsd": 9786316,
+          "name": "Tradoor",
+          "symbol": "TRADOOR"
+        },
+        {
+          "coingeckoId": "cronus-2",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/66301/large/IMG_4154.PNG?1784270481",
+          "mcapNowUsd": 4242053,
+          "name": "CRONUS",
+          "symbol": "CRONUS"
+        },
+        {
+          "coingeckoId": "altcoinist-token",
+          "launchYear": 2024,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/39455/large/Altcoinist_logo_png_%282%29.png?1733342642",
+          "mcapNowUsd": 1464696,
+          "name": "Altcoinist Token",
+          "symbol": "ALTT"
+        },
+        {
+          "coingeckoId": "utrade",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/68956/large/uTrade-Logo.png?1757075678",
+          "mcapNowUsd": 1151046,
+          "name": "uTrade",
+          "symbol": "UTT"
+        },
+        {
+          "coingeckoId": "milk-money",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/69180/large/MM_LOGO.jpeg?1757749045",
+          "mcapNowUsd": 946564,
+          "name": "Milk Money",
+          "symbol": "MM"
+        },
+        {
+          "coingeckoId": "panther-ai",
+          "launchYear": 2024,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/51321/large/PAIlogo.png?1730709497",
+          "mcapNowUsd": 563969,
+          "name": "Panther AI",
+          "symbol": "PAI"
+        },
+        {
+          "coingeckoId": "vapor-wallet",
+          "launchYear": 2024,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/33815/large/Vpr_coin_trans.png?1703039049",
+          "mcapNowUsd": 450710,
+          "name": "VaporFund",
+          "symbol": "VPR"
+        },
+        {
+          "coingeckoId": "roai-scalper",
+          "launchYear": 2026,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/71594/large/3d_splash_matte_black.png?1768472559",
+          "mcapNowUsd": 392928,
+          "name": "ROAI Scalper",
+          "symbol": "ROAI"
+        }
+      ],
+      "sourceNote": "CoinGecko trading-bot category total market cap. 2023 points from Internet Archive captures of the 'Telegram Bots' category page (coingecko.com/en/categories/telegram-bots); 2025–2026 points from captures of its successor 'Trading Bots' page (coingecko.com/en/categories/trading-bots); exact totals taken from each capture's rendered stats block. The Sep 2023 – May 2025 archive gap is bridged by three labelled anchors summing the dominant members from their own CoinGecko coin pages. Final point is the live CoinGecko API category total. Researched 2026-12-02.",
+      "notes": [
+        "CATEGORY REDEFINITION (biggest caveat): this sector's CoinGecko home changed identity mid-series. In 2023 it was the 'Telegram Bots' category (slug telegram-bots). CoinGecko later moved the classic members OUT — today Unibot is classified under Telegram Apps / DeFi / Analytics / AI Applications and Banana Gun under Telegram Apps — and the successor 'Trading Bots' category (slug trading-bots) restarted as a micro-cap shell: its 2025-06-19 print is $2,269,530 across just 5 tracked coins (the capture's own table sums to $2,270,198, within 0.03%). The mid-2025 prints are therefore NOT like-for-like with 2023: the tracked definition collapsed, not the underlying bot business.",
+        "ARCHIVE GAP, SEP 2023 – MAY 2025: the Internet Archive holds no captures of the category page between 2023-08-16 and 2025-06-19, so the gap is bridged only by three explicitly labelled multi-token anchors (sums of the dominant members taken from their own CoinGecko coin pages). The sector's true peak sits inside the gap: the Dec 2024 two-token lower bound ($472,912,940) already exceeds the highest archived category print ($303,128,144 on 2023-08-16), and PAAL AI's own trajectory ($80,400,275 on 2024-01-19 → $264,008,415 on 2024-12-02) shows the peak era was 2024, not 2023. No category total is claimed for the gap.",
+        "HEADLINE TOTAL ≠ MEMBER SUM (current): the live category headline ($33,547,829) is LOWER than the sum of its own top-10 members' published caps ($58,997,415) — CoinGecko evidently computes the headline on a narrower, unpublished basis. The series follows the headline prints consistently (as the page itself displays them); players are ranked by their individual published caps. Do not express player caps as shares of the headline.",
+        "THE 2023 BOOM-BUST, FROM THE PRINTS: the category went $82,289,948 (2023-07-19) → $303,128,144 (2023-08-16) in four weeks on the Unibot mania — UNIBOT alone was $217,027,642 (72%) of the Aug 16 total in the capture's own table. By 2023-10-31, the morning its router contract was exploited, Unibot's own CoinGecko page printed $45,177,694; it never recovered ($8,092,372 on 2024-06-24; $496,808 today, a 99.8% fall from its Aug 2023 print).",
+        "REVENUE-VS-TOKEN DIVERGENCE: the 2023-24 Telegram bots were among crypto's highest fee-generating consumer apps and their tokens were sold partly on revenue-share to holders, yet the tokens collapsed 95–99.8% anyway (Banana Gun: $208,904,525 on 2024-12-06 → $10,611,743 today) as trading volume migrated to newer bots (Trojan, BONKbot, Maestro, BullX and successors) that mostly have no category-tracked token at all. The token series progressively decouples from the sector's real business volume — by 2026 it measures a remnant token roster, not bot usage.",
+        "CURRENT MEMBERSHIP IS MOSTLY NOT 2023-STYLE TELEGRAM BOTS: today's top 10 is dominated by 2025–26 micro-caps, and several are sweep-ins — #1 SWARM ENGINE is an AI-agent 'token desk' token (CoinGecko also files it under AI Agents), #2 AntFun is a social trading wallet, #7 Milk Money is a market-making/liquidity token (categorised via 'Market-Making Solution', not a user-facing bot), #8 Panther AI reads as a generic DeFi/DEX ecosystem token. The genuine bot-platform tokens in the list are Tradoor (Telegram perps), Altcoinist, uTrade, ROAI Scalper, and CRONUS (community token of the cro.trade trading app, also filed under Meme).",
+        "THE OCT–NOV 2025 SPIKE WAS A FRESH ROSTER, NOT A REVIVAL: the $126,414,062 (2025-10-04) and $129,024,892 (2025-11-17) prints were led by names absent in 2023 — Polycule is verified at $50,183,608 in the Oct 4 capture's own table (a Polymarket Telegram bot; ~$82K today, down ~99.8%), with Tradoor and Hyperbot the other large members that era. By 2026-03-22 the total was $119,196,773 and it has since slid to $33,547,829.",
+        "METHOD NOTE: category points use the exact total rendered in each capture's own stats block / header stat card (cross-checked against the capture's rounded 'market cap today is $X' description in every case — all agree). Two page layouts occur (2023 'Telegram Bots' and 2025+ 'Trading Bots'); the extraction anchor differs but the figure is the same stat in both. No series point is interpolated, and no point exists before 2023-07-19 because the category itself was only created in July 2023 — nothing was backfilled.",
+        "Top 10 by current market cap inside CoinGecko's 'trading-bots' category, CoinGecko API /coins/markets?category=trading-bots, retrieved 2026-12-02 (~13:47 UTC). All 10 logo URLs fetched and verified live (HTTP 200, image/jpeg or image/png). launchYear = token market launch, evidenced by each coin's first archived CoinGecko page (SWARM ENGINE Oct 2026, AntFun Nov 2026, Tradoor Sep 2025, CRONUS Oct 2025, Altcoinist Sep 2024, uTrade Sep 2025, Milk Money Oct 2025, Panther AI Dec 2024, VaporFund Jan 2024, ROAI Scalper May 2026); CoinGecko reports no genesis_date for any of them. Just outside the top 10: AIXDROP $330,750, Arqen $319,948, Trillions $156,901. NOTABLE ABSENCES: the sector's 2023-24 leaders are no longer in this category at all — Banana Gun ($10,611,743 today, would rank #3) and Unibot ($496,808) are now classified by CoinGecko under 'Telegram Apps' (Unibot also under DeFi/Analytics/AI Applications), and Maestro, Trojan and BONKbot never had a category-tracked token in this list.",
+        "SHARE BASIS: CoinGecko's Trading Bots headline category total ($33,547,829) is computed on a narrower basis than its category member list — the top 10 members alone sum to $58,997,415, more than the headline — so share-of-sector percentages would be misleading (the top 10 alone exceed 100%) and are not shown for this sector (shareBasis: \"none\" in the bake; the page renders market cap + launch year only)."
+      ],
+      "asOf": "2026-12-02",
+      "color": "#818cf8",
+      "shareBasis": "none"
     }
   ]
 }

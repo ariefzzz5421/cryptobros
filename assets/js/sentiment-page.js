@@ -1,6 +1,8 @@
-/* Sentiment page (rounds #72–#73): the sector dashboard. Six crypto
- * sectors — stablecoins, DeFi, real-world assets, memecoins, AI,
- * DePIN — each with a baked total-market-cap series
+/* Sentiment page (rounds #72–#73): the sector dashboard. Eleven
+ * crypto sectors — stablecoins, DeFi, real-world assets, privacy,
+ * perp DEX, memecoins, AI, DePIN, launchpads, prediction markets,
+ * trading bots (rounds #72–#73 built the first six, round #79 the
+ * rest) — each with a baked total-market-cap series
  * (assets/data/sector-sentiment.json, researched from DeFiLlama
  * month-end totals and CoinGecko category prints; see the file's
  * $comment for provenance) and its leading projects ranked by
@@ -9,20 +11,22 @@
  * The chart is the Moment chart's interaction model — time axis at
  * true point positions, wheel/pinch zoom, double-click reset, linear
  * and log scales — with the combined-peak chart's drag-scrub (round
- * #69): a drag moves the inspection point along the series and the
- * readout follows live; when zoomed, the window edge-follows the
- * scrubbed point. The y gutter is measured from the widest painted
+ * #69): at full span a drag moves the inspection point along the
+ * series and the readout follows live. Round #79: when zoomed, a
+ * drag PANS the window instead (the inspection point stays on its
+ * date), and toolbar buttons zoom in / out / reset beside the
+ * scale toggle. The y gutter is measured from the widest painted
  * label (rounds #55/#69), and ticks drop a trailing ".0".
  *
  * Round #73: each sector carries its own colour (line, area, live
  * tag, bars) and a Lucide-style icon (select face, panel titles,
  * comparison rows). A live value tag rides the chart's left edge,
  * glued to the inspected point (the round-#71 peak-tag pattern). A
- * comparison panel above the chart ranks all six sectors by latest
- * total; clicking a row switches the sector everywhere. DeFi's
- * shareBasis is "none" — CoinGecko's DeFi headline total is narrower
- * than its member list, so its players show no share % (see the
- * bake's notes).
+ * comparison panel above the chart ranks all eleven sectors by
+ * latest total; clicking a row switches the sector everywhere.
+ * DeFi's and Trading Bot's shareBasis is "none" — CoinGecko's
+ * headline total for those categories is narrower than its member
+ * list, so their players show no share % (see the bake's notes).
  *
  * Round #77: the page opens in ALL mode — every sector's series on
  * one chart, one line per sector in its own colour, with legend
@@ -58,9 +62,14 @@ const SECTOR_KEY = {
   stablecoin: 'sector.stablecoin',
   defi: 'sector.defi',
   rwa: 'sector.rwa',
+  privacy: 'sector.privacy',
+  perpdex: 'sector.perpdex',
   memecoin: 'sector.memecoin',
   ai: 'sector.ai',
   depin: 'sector.depin',
+  launchpad: 'sector.launchpad',
+  prediction: 'sector.prediction',
+  tradingbot: 'sector.tradingbot',
 };
 
 /* One Lucide-style glyph per sector (24×24, stroke geometry in the
@@ -82,6 +91,16 @@ const SECTOR_ICON_PATHS = {
   ai: '<rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path>',
   /* lucide radio-tower */
   depin: '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path><path d="m9 22 3-8 3 8"></path><path d="M9.8 18h4.4"></path>',
+  /* lucide eye-off */
+  privacy: '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"></path><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"></path><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"></path><path d="m2 2 20 20"></path>',
+  /* lucide arrow-up-down */
+  perpdex: '<path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path>',
+  /* lucide rocket */
+  launchpad: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>',
+  /* lucide bot */
+  tradingbot: '<path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path>',
+  /* lucide target */
+  prediction: '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>',
 };
 
 function sectorIconSvg(id) {
@@ -248,6 +267,29 @@ const scheduleRender = () => {
   drawQueued = true;
   requestAnimationFrame(() => { drawQueued = false; renderChart(); });
 };
+
+/* Round #79 toolbar zoom buttons: zoom in halves the span, zoom
+   out doubles it — both around the inspection point (the window
+   centre when the inspection sits outside the window), clamped by
+   setZoom to the same span limits as wheel/pinch. Reset restores
+   the full span. All three ride the one state.zoom model. */
+function zoomBy(factor) {
+  if (!state.sectors) return;
+  const base = baseWindowMs();
+  const cur = state.zoom || base;
+  const span = cur.t1 - cur.t0;
+  let anchor = inspectionMs();
+  if (anchor < cur.t0 || anchor > cur.t1) anchor = cur.t0 + span / 2;
+  const frac = span > 0 ? (anchor - cur.t0) / span : 0.5;
+  setZoom(anchor - frac * (span * factor), span * factor);
+  renderChart();
+}
+
+function resetZoom() {
+  if (!state.zoom) return;
+  state.zoom = null;
+  renderChart();
+}
 
 function linearTicks(domainMax) {
   const mag = 10 ** Math.floor(Math.log10(domainMax / 4));
@@ -522,12 +564,13 @@ function renderChart() {
     const geom = state.geom;
     return geom.t0 + ((svgX(clientX) - geom.view.left) / geom.view.plotW) * (geom.t1 - geom.t0);
   };
-  /* Drag-scrub (round #69): a single-pointer drag moves the
-     inspection point along the series — selection, crosshair and
-     readout update live on every move. When zoomed and the scrubbed
-     point falls outside the window, the window edge-follows (same
-     span) so the point stays in view. Pinch and wheel zoom; a
-     double-click restores the full span. */
+  /* Drag-scrub (round #69) at full span: a single-pointer drag
+     moves the inspection point along the series — selection,
+     crosshair and readout update live on every move. Round #79:
+     when the chart is ZOOMED, a drag pans the window instead (see
+     the pointermove branch) — scrubbing resumes at full span, and
+     a tap (press without a real move) inspects in both states.
+     Pinch and wheel zoom; a double-click restores the full span. */
   const scrubTo = (clientX) => {
     if (allMode()) {
       /* All mode scrubs a date, not a point index; the zoom window
@@ -599,7 +642,22 @@ function renderChart() {
       if (gesture.moved) {
         host.classList.add('is-dragging');
         state.hoverLayer?.replaceChildren();
-        scrubTo(event.clientX);
+        if (state.zoom) {
+          /* Round #79: zoomed drags PAN the window on the same
+             state.zoom model — the window start follows the pointer
+             from the anchor captured at pointerdown (gesture.winT0
+             / gesture.span), so the time under the pointer stays
+             under it. The inspection point keeps its date; the
+             render below re-glues the live tag and crosshair to it
+             (and hides the tag if the point leaves the window, the
+             established rule). At full span there is nothing to
+             pan, so the drag falls through to the round-#69 scrub. */
+          const dxMs = ((svgX(event.clientX) - svgX(gesture.x0)) / geom.view.plotW) * gesture.span;
+          setZoom(gesture.winT0 - dxMs, gesture.span);
+          scheduleRender();
+        } else {
+          scrubTo(event.clientX);
+        }
         return;
       }
     }
@@ -819,12 +877,14 @@ function selectPoint(index) {
 
 function renderKpis() {
   if (allMode()) {
-    /* Combined = the sum of all six sectors' latest totals (every
-       latest point is dated 2026-12-02, so the sum is
+    /* Combined = the sum of all eleven sectors' latest totals
+       (every latest point is dated 2026-12-02, so the sum is
        date-aligned); largest = the biggest of them; the third slot
        counts the sectors back to the earliest series start. The
-       AI∩DePIN membership overlap is documented in the bake's
-       notes — the strip stays prose-free as usual. */
+       category-membership overlaps (Perp DEX inside DeFi, VIRTUAL
+       in AI + Launchpad, DRIFT in Perp DEX + Prediction, the
+       AI∩DePIN set) are documented in the bake's notes — the strip
+       stays prose-free as usual. */
     const entries = state.order
       .map((id) => ({ id, entry: state.sectors.get(id) }))
       .filter(({ entry }) => entry && entry.points.length);
@@ -1165,6 +1225,16 @@ async function init() {
         state.zoom = null;
         syncScaleToggle();
         renderChart();
+      });
+    }
+  }
+  const zoomGroup = $('sectorZoomControls');
+  if (zoomGroup) {
+    for (const button of zoomGroup.querySelectorAll('[data-zoom]')) {
+      button.addEventListener('click', () => {
+        if (button.dataset.zoom === 'in') zoomBy(0.5);
+        else if (button.dataset.zoom === 'out') zoomBy(2);
+        else if (button.dataset.zoom === 'reset') resetZoom();
       });
     }
   }
