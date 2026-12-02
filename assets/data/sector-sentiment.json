@@ -2485,6 +2485,136 @@
       "shareBasis": "headline"
     },
     {
+      "id": "neobank",
+      "series": [
+        {
+          "date": "2025-10-09",
+          "totalMcapUsd": 10687331399
+        },
+        {
+          "date": "2025-11-05",
+          "totalMcapUsd": 5130704816
+        },
+        {
+          "date": "2025-11-12",
+          "totalMcapUsd": 5218861580
+        },
+        {
+          "date": "2026-02-08",
+          "totalMcapUsd": 2940078209
+        },
+        {
+          "date": "2026-04-09",
+          "totalMcapUsd": 3131117295
+        },
+        {
+          "date": "2026-06-18",
+          "totalMcapUsd": 2647303309
+        },
+        {
+          "date": "2026-12-02",
+          "totalMcapUsd": 1986509362
+        }
+      ],
+      "players": [
+        {
+          "coingeckoId": "mantle",
+          "launchYear": 2023,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/30980/large/MNT_Token_Logo.png?1765516974",
+          "mcapNowUsd": 1269738614,
+          "name": "Mantle",
+          "symbol": "MNT"
+        },
+        {
+          "coingeckoId": "ether-fi",
+          "launchYear": 2024,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/35958/large/etherfi.jpeg?1710254562",
+          "mcapNowUsd": 461994593,
+          "name": "Ether.fi",
+          "symbol": "ETHFI"
+        },
+        {
+          "coingeckoId": "plasma",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/66489/large/Plasma-symbol-green-1.png?1755142558",
+          "mcapNowUsd": 233121430,
+          "name": "Plasma",
+          "symbol": "XPL"
+        },
+        {
+          "coingeckoId": "superform",
+          "launchYear": 2026,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/70945/large/superform.png?1764747920",
+          "mcapNowUsd": 9479131,
+          "name": "Superform",
+          "symbol": "UP"
+        },
+        {
+          "coingeckoId": "tria",
+          "launchYear": 2026,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/102171854/large/Tria_-_Black_symbol_%281%29.png?1770111654",
+          "mcapNowUsd": 4860581,
+          "name": "TRIA",
+          "symbol": "TRIA"
+        },
+        {
+          "coingeckoId": "avici",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/70082/large/avici.png?1760532923",
+          "mcapNowUsd": 3055572,
+          "name": "Avici",
+          "symbol": "AVICI"
+        },
+        {
+          "coingeckoId": "thor-wallet",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/70474/large/TITNToken%281%29.png?1764103345",
+          "mcapNowUsd": 596339,
+          "name": "THORWallet",
+          "symbol": "TITN"
+        },
+        {
+          "coingeckoId": "clawbank",
+          "launchYear": 2026,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/102172948/large/X_Prof_pic.jpg?1776782170",
+          "mcapNowUsd": 442203,
+          "name": "ClawBank",
+          "symbol": "$CLAWBANK"
+        },
+        {
+          "coingeckoId": "vpay",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/68380/large/2kdj8x6z9keudm0ok5nvfrp98858.?1755528683",
+          "mcapNowUsd": 87957,
+          "name": "VPay",
+          "symbol": "VPAY"
+        },
+        {
+          "coingeckoId": "sanafi-onchain",
+          "launchYear": 2025,
+          "logoUrl": "https://coin-images.coingecko.com/coins/images/66947/large/sana-greenlight.png?1779347936",
+          "mcapNowUsd": 54370,
+          "name": "Sanafi Onchain",
+          "symbol": "SANA"
+        }
+      ],
+      "sourceNote": "CoinGecko category 'neobank' total market cap (category id confirmed via /coins/categories/list). Historical points are sums of the constituents rendered in each Internet Archive capture's table (Market Cap column, taken from the cell preceding the FDV column; FDV never used), and every table sum is cross-checked against the category total printed in the same capture's description. Final point is the live CoinGecko API category total. Researched 2026-12-02.",
+      "notes": [
+        "CATEGORY FOUND AND USED AS-IS: CoinGecko does run a dedicated 'Neobank' category (id 'neobank', confirmed in /coins/categories/list). It is very young: the Internet Archive's first capture of the category page is 2025-10-09 and it launched with only 3 members. No pre-Oct-2025 category total exists and none was backfilled — the series is 7 points (6 archive captures + live). No hand-picked basket was substituted.",
+        "THE PEAK IS THE FIRST POINT: the series maximum ($10,687,331,399 on 2025-10-09) is an artefact of timing — CoinGecko created the category in the same week Mantle hit its all-time high (MNT ATH dated 2025-10-08; MNT alone was $8.48B of the $10.69B). The category has since deflated ~81% to $1.99B. Do not read the first point as a 'sector baseline' the market grew from.",
+        "THE HEADLINE IS NOT REALLY NEOBANK APPS: the top 3 members — 98.9% of the total — are not primarily neobanks. Mantle is a Layer-2 network ('Neobank' is one of 12 category tags on the coin, earned via its banking app); Ether.fi is a liquid-restaking protocol (tagged for its ether.fi Cash card product); Plasma is a stablecoin Layer-1. The recognisable app-first neobanks (Superform, Tria, Avici, THORWallet) sum to roughly $18M — under 1% of the headline. The series is, in effect, mostly an MNT price chart.",
+        "THE SPACE'S REAL GIANTS ARE ABSENT BY CONSTRUCTION: Revolut — the largest crypto-friendly neobank — is private and tokenless, as are the other app-first giants. More surprisingly, the two biggest tokenised card-issuing finance names are NOT members: CRO (Crypto.com) and NEXO are both filed by CoinGecko under 'Centralized Exchange (CEX) Token' / 'Crypto Card Issuer' instead (verified in each coin's category list, 2026-12-02). A reader looking for 'the neobank sector' in the financial sense will not find it in this category.",
+        "SWEEP-INS AND CLASSIFICATION SURPRISES: VPay (#9) is primarily an AI-agents/Virtuals-ecosystem token that also carries the Neobank tag; SanaFi (#10) is a Layer-1 (Believe.app ecosystem); Superform and Tria are as much DeFi/yield and wallet infrastructure as neobanks. Membership follows CoinGecko's tagging exactly as published, surprises included.",
+        "MEMBERSHIP CHURN — POINTS ARE NOT FULLY LIKE-FOR-LIKE: membership went 3 (Oct 2025) → 8 → 10 → 21 (Feb-Jun 2026) → 18 (today). Telcoin was a member from Feb to Jun 2026 at $211-276M (it would have ranked #4) but has since been removed; Scallop, EMoney, Veera, PrivatePay and others entered and left; ChronoBank's TIME token changed CoinGecko id mid-series ('chronotech' in the 2026 captures, 'chronobank' today). The giants dominate every point, so the shape survives the churn, but the tail composition changes completely between points.",
+        "HEADLINE-VERSUS-MEMBERS CHECK — PASSES (unlike the DeFi and Trading Bot siblings): the live headline ($1,986,509,362) agrees with the sum of its 18 members ($1,983,526,072) within 0.15%, and every archive table sum matches its own capture's printed category total within ~0.15%. Player shares of the headline are therefore meaningful — with the caveat that shares of a 98.9%-concentrated total mostly describe Mantle.",
+        "THIN TAIL: ranks 4-18 together are ~$21M and several members (VPAY $87,957, SANA $54,370, TIME $30,223) are sub-$100K tokens with thin, easily-moved prices. A handful of archive table rows rendered without prices at all; those sums are close lower bounds, validated against the printed totals. Treat any tail token's figure as indicative only.",
+        "Top 10 by current market cap inside CoinGecko's 'neobank' category, CoinGecko API /coins/markets?category=neobank, retrieved 2026-12-02 (~14:05 UTC). All 10 logo URLs fetched and verified live (HTTP 200, image/png or image/jpeg). launchYear = token market launch as tracked by CoinGecko (genesis_date is null for all ten): MNT began trading in 2023 in the BitDAO-to-Mantle conversion (CoinGecko's ATH for the id is dated 2025-10-08 and its price history starts in 2023; an unrelated Apr 2022 capture exists under the same page slug and was not used); ETHFI's first archived coin page is 2024-03-29, days after its March 2024 TGE; XPL's page was first captured 2025-09-08 and trading began with Plasma's September 2025 launch; UP's CoinGecko price history begins Feb 2026 (ATL dated 2026-02-17) and it first appears in the category table in Apr 2026; TRIA's first coin-page capture is 2026-02-03 and it already sits in the 2026-02-08 category table at $38,096,174; AVICI's first page capture is 2025-10-25; TITN's current CoinGecko listing (Base) has its first page capture 2025-11-14 and price history from Nov 2025 (the THORWallet app itself is older — the tracked token listing is the 2025 one); CLAWBANK's first page capture is 2026-04-21; VPAY's is 2025-09-19; SANA's is 2025-08-12. Just outside the top 10: ChronoBank (TIME) $30,223 and Machines Cash $26,596 — the entire tail below #3 is under $10M per token. CONCENTRATION: the top 3 (Mantle, Ether.fi, Plasma) are $1,964,854,637 = 98.9% of the live headline total; Mantle alone is 63.9%."
+      ],
+      "asOf": "2026-12-02",
+      "color": "#fb923c",
+      "shareBasis": "headline"
+    },
+    {
       "id": "prediction",
       "series": [
         {
