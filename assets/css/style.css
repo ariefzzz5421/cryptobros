@@ -7518,3 +7518,6 @@ a.club-address-chip:hover { border-color: var(--accent-55); }
 @media (prefers-reduced-motion: reduce) {
   .club-panel, .club-row.is-open .club-panel { transition: none; }
 }
+
+/* Round #75: study board preview footer (Showing X of N + Show more). */
+.study-more { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 2px 2px; font-size: 13px; }

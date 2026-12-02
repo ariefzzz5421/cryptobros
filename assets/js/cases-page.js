@@ -12,6 +12,8 @@ const state = {
   data: null,
   filters: { chain: 'all', era: 'all', status: 'all', q: '' },
   sort: { key: 'peak', dir: -1 },
+  boardLimit: 20,
+  boardSig: '',
 };
 
 const fmtDate = (value) => new Intl.DateTimeFormat(localeTag(), {
@@ -204,6 +206,12 @@ function coinMark(row) {
 function renderBoard() {
   if (!state.data) return;
   const rows = sortedRows(filteredRows());
+  /* Preview cap: the board opens with 20 rows and grows via the Show
+     more button, so the page does not run to 217 rows on first scroll.
+     Any filter/sort/search change (a new signature) resets the cap. */
+  const sig = JSON.stringify([state.filters, state.sort]);
+  if (sig !== state.boardSig) { state.boardSig = sig; state.boardLimit = 20; }
+  const visible = rows.slice(0, state.boardLimit);
   $('studyCount').textContent = t('cases.countLine').replace('{count}', String(rows.length));
 
   const table = el('table', { class: 'data-table study-table' });
@@ -220,7 +228,7 @@ function renderBoard() {
   if (!rows.length) {
     body.append(el('tr', {}, el('td', { class: 'study-empty', colspan: '7' }, t('cases.noMatch'))));
   }
-  rows.forEach((row, index) => {
+  visible.forEach((row, index) => {
     /* A couple of study rows carry no CoinGecko id (their listings
        moved in a migration); their dataset id still names the coin,
        so it is the fallback registry key. */
@@ -250,7 +258,20 @@ function renderBoard() {
     ));
   });
   table.append(body);
-  $('studyBoard').replaceChildren(tableScroll(table, t('cases.tableLabel')));
+  const wrap = el('div', { class: 'study-board-wrap' }, tableScroll(table, t('cases.tableLabel')));
+  if (rows.length > visible.length) {
+    wrap.append(el('div', { class: 'study-more' },
+      el('span', { class: 'muted' }, t('cases.showingLine')
+        .replace('{shown}', String(visible.length))
+        .replace('{total}', String(rows.length))),
+      el('button', {
+        class: 'btn',
+        type: 'button',
+        onclick: () => { state.boardLimit += 50; renderBoard(); },
+      }, t('cases.showMore')),
+    ));
+  }
+  $('studyBoard').replaceChildren(wrap);
 }
 
 /* ============================================================
