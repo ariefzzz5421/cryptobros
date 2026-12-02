@@ -517,7 +517,7 @@ export const CASES = [
     officialX: null,
     officialSite: 'https://www.vivalalibertadproject.com/',
     coingecko: 'https://www.coingecko.com/en/coins/libra-5',
-    article: ['LIBRA was created on Solana on 14 February 2025 as part of the Viva La Libertad project, which claimed it would fund Argentine small businesses and startups. Reporting based on the Argentine investigation states the Delaware-registered Kelsier Ventures created the token that day, and President Javier Milei then promoted it on X with a link to the project site and the contract address. Analysts warned that most of the supply was unlocked and concentrated from the start, with Bubblemaps reporting about 82% was sellable at launch.', 'Milei\'s post was the rise: within minutes the token surged as traders treated a sitting president\'s endorsement as legitimacy, and it briefly reached a multi-billion-dollar valuation the same evening. No comparable exchange-listing or product catalyst is documented; the move was driven by the endorsement post and the attention around the project and its promoters.', 'The study peak is $4,500,000,000 on 2025-02-14 (published basis). Within hours the token fell roughly 94-95% as wallets linked to the team cashed out about $107 million in USDC and SOL, Milei deleted his post and disavowed detailed knowledge, and the episode became the \'Cryptogate\' scandal, followed by Argentine investigations and a New York class-action lawsuit naming Kelsier Ventures, KIP Protocol and Meteora.'],
+    article: ['LIBRA was created on Solana on 14 February 2025 as part of the Viva La Libertad project, which claimed it would fund Argentine small businesses and startups. Reporting based on the Argentine investigation states the Delaware-registered Kelsier Ventures created the token that day, and President Javier Milei then promoted it on X with a link to the project site and the contract address. Analysts warned that most of the supply was unlocked and concentrated from the start, with Bubblemaps reporting about 82% was sellable at launch.', 'Milei\'s post was the rise: within minutes the token surged as traders treated a sitting president\'s endorsement as legitimacy, and it briefly reached a peak circulating market cap of about $1.16 billion (roughly $4.5 billion fully diluted) the same evening. No comparable exchange-listing or product catalyst is documented; the move was driven by the endorsement post and the attention around the project and its promoters.', 'The study peak is $1,160,000,000 in circulating market cap on 2025-02-14 (published basis, DWF Labs); the widely reported $4.5B figure was the fully diluted valuation. Within hours the token fell roughly 94-95% as wallets linked to the team cashed out about $107 million in USDC and SOL, Milei deleted his post and disavowed detailed knowledge, and the episode became the \'Cryptogate\' scandal, followed by Argentine investigations and a New York class-action lawsuit naming Kelsier Ventures, KIP Protocol and Meteora.'],
     catalysts: [
       { d: '2025-02', t: 'Milei promotes LIBRA on X on 14 Feb 2025, minutes after its creation' },
       {
@@ -533,7 +533,7 @@ export const CASES = [
         t: 'Investor class-action lawsuit filed in New York naming Kelsier Ventures, KIP Protocol and Meteora',
       },
     ],
-    narrative: 'A president-endorsed Solana token that reached billions and collapsed the same night.',
+    narrative: 'A president-endorsed Solana token that topped a billion dollars and collapsed the same night.',
     crossingReason: 'The crossing correlates almost entirely with Milei\'s endorsement post and the legitimacy and attention it conferred, combined with a concentrated, largely unlocked supply that let a thin launch market reprice violently; this is correlation from the documented sequence, not proven causality.',
     thesis: 'Distribution by presidential post, destruction by concentrated supply.',
     factors: [
@@ -558,7 +558,7 @@ export const CASES = [
       {
         kind: 'press',
         label: 'Cointelegraph — Milei-endorsed Libra crashes after $107M insider cash-out',
-        note: 'Peak about $4.56B on 14 Feb, $107M cash-out, 82% unlocked supply, Milei post and deletion',
+        note: 'Peak about $4.56B fully diluted on 14 Feb ($1.16B circulating market cap per DWF Labs), $107M cash-out, 82% unlocked supply, Milei post and deletion',
         url: 'https://cointelegraph.com/news/milei-libra-token-scandal-107m-rug-pull?utm_source=rss_feed&utm_medium=rss_tag_blockchain&utm_campaign=rss_partner_inbound',
       },
       {

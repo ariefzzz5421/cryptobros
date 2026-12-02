@@ -9,7 +9,7 @@
       "chain": "Bitcoin-era (own chain)",
       "coingeckoId": "dogecoin",
       "contract": null,
-      "launchAt": "2026-08",
+      "launchAt": "2013-12",
       "crossedAt": null,
       "peakDate": "2021-05-08",
       "peakMarketCapUsd": 88200000000,
@@ -22,7 +22,7 @@
         "label": "InvestingCube / CoinMarketCap recorded peak",
         "url": null
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/5/large/dogecoin.png?1696501409"
     },
     {
@@ -32,7 +32,7 @@
       "chain": "Ethereum",
       "coingeckoId": "shiba-inu",
       "contract": null,
-      "launchAt": "2026-09",
+      "launchAt": "2020-08",
       "crossedAt": null,
       "peakDate": "2021-10-27",
       "peakMarketCapUsd": 50768739779,
@@ -45,7 +45,7 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/shiba-inu"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/11939/large/shiba.png?1696511800"
     },
     {
@@ -55,7 +55,7 @@
       "chain": "Solana",
       "coingeckoId": "official-trump",
       "contract": null,
-      "launchAt": "2026-03",
+      "launchAt": "2025-01",
       "crossedAt": null,
       "peakDate": "2025-01-19",
       "peakMarketCapUsd": 14686000000,
@@ -68,7 +68,7 @@
         "label": "CoinGecko ATH price × launch float",
         "url": "https://www.coingecko.com/en/coins/official-trump"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/53746/large/trump.png?1737171561"
     },
     {
@@ -123,20 +123,20 @@
       "chain": "BNB Chain",
       "coingeckoId": "safemoon-2",
       "contract": "ELPrcU7qRV3DUz8AP6siTE7GkR3gkkBvGmgBRiLnC19Y",
-      "launchAt": "2025-03",
+      "launchAt": "2021-03",
       "crossedAt": null,
       "peakDate": "2021-05-15",
       "peakMarketCapUsd": 5750000000,
       "peakBasis": "published",
-      "peakPriceAth": 0.00338272,
+      "peakPriceAth": null,
       "currentMarketCapUsd": 206446,
       "currentStatus": "dead",
-      "studyNote": "2021 reflection-token phenomenon; CMC's highest recorded cap $5.75B (2021-05-15); SEC complaint cites ~$5.7B, DOJ >$8B. Project bankrupt (Ch. 7, Dec 2023); the CG listing tracks the V2 migration token. The $17B figure sometimes quoted is not used.",
+      "studyNote": "2021 reflection-token phenomenon; CMC’s highest recorded cap $5.75B (2021-05-15); SEC complaint cites ~$5.7B, DOJ >$8B. Project bankrupt (Ch. 7, Dec 2023); the CG listing tracks the V2 migration token. The $17B figure sometimes quoted is not used. ATH price nulled Dec 2026: CoinGecko’s ATH field ($0.00338272, Jan 2022) tracks the post-migration V2 token and cannot pair with the 2021 V1 cap; contemporary V1 ATH prints cluster $0.000011–$0.000015 (Apr 20, 2021) with no documented supply at the May 15 cap peak to pin a single consistent price.",
       "source": {
         "label": "CoinMarketCap recorded peak via blockchainreporter; SEC complaint",
         "url": null
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/21863/large/SFM_logo.jpg?1743324100"
     },
     {
@@ -192,20 +192,20 @@
       "chain": "Solana",
       "coingeckoId": "libra-5",
       "contract": null,
-      "launchAt": "2025-10",
+      "launchAt": "2025-02",
       "crossedAt": null,
       "peakDate": "2025-02-14",
-      "peakMarketCapUsd": 4500000000,
+      "peakMarketCapUsd": 1160000000,
       "peakBasis": "published",
-      "peakPriceAth": 0.752851,
+      "peakPriceAth": null,
       "currentMarketCapUsd": 522419,
       "currentStatus": "dead",
-      "studyNote": "Milei-endorsed Solana token; hit ~$4.5B within hours, then fell ~95% as insiders cashed out ~$107M. CoinGecko's ATH field is inconsistent with the reported peak and is not used.",
+      "studyNote": "Milei-endorsed Solana token; peak circulating market cap $1.16B (DWF Labs) on 14 Feb 2025 — the widely reported ~$4.5B was fully diluted valuation (price × 1B total supply; only ~30% circulated). Then fell ~95% as insiders cashed out ~$107M.",
       "source": {
-        "label": "The Block / CoinDesk — LIBRA $4.5B peak (Feb 2025)",
-        "url": null
+        "label": "DWF Labs research — LIBRA $1.16B circulating peak (~$4.5B fully diluted, Feb 2025)",
+        "url": "https://www.dwf-labs.com/research/527-a-presidential-guide-to-token-launches"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/54433/large/libra-logo.png?1739612550"
     },
     {
@@ -283,7 +283,7 @@
       "chain": "Ethereum",
       "coingeckoId": "dogelon-mars",
       "contract": "0x7bd6FaBD64813c48545C9c0e312A0099d9be2540",
-      "launchAt": "2023-12",
+      "launchAt": "2021-04",
       "crossedAt": null,
       "peakDate": "2021-10-30",
       "peakMarketCapUsd": 2590000000,
@@ -296,7 +296,7 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/dogelon-mars"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/14962/large/6GxcPRo3_400x400.jpg?1696514622"
     },
     {
@@ -306,7 +306,7 @@
       "chain": "Solana",
       "coingeckoId": "fartcoin",
       "contract": null,
-      "launchAt": "2026-11",
+      "launchAt": "2024-10",
       "crossedAt": null,
       "peakDate": "2025-01-19",
       "peakMarketCapUsd": 2479785512,
@@ -319,7 +319,7 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/fartcoin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/50891/large/fart.jpg?1729503972"
     },
     {
@@ -329,7 +329,7 @@
       "chain": "Solana",
       "coingeckoId": "peanut-the-squirrel",
       "contract": null,
-      "launchAt": "2026-11",
+      "launchAt": "2024-11",
       "crossedAt": null,
       "peakDate": "2024-11-13",
       "peakMarketCapUsd": 2439610940,
@@ -342,7 +342,7 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/peanut-the-squirrel"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/51301/large/Peanut_the_Squirrel.png?1734941241"
     },
     {
@@ -421,7 +421,7 @@
       "chain": "Solana",
       "coingeckoId": "popcat",
       "contract": null,
-      "launchAt": "2026-05",
+      "launchAt": "2023-12",
       "crossedAt": null,
       "peakDate": "2024-11-17",
       "peakMarketCapUsd": 2008956273,
@@ -434,7 +434,7 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/popcat"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/33760/large/image.jpg?1702964227"
     },
     {
@@ -490,7 +490,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "siren-2",
       "contract": null,
-      "launchAt": "2026-10",
+      "launchAt": "2025-02",
       "crossedAt": "2026-02-08",
       "peakDate": "2026-03-24",
       "peakMarketCapUsd": 1740174659,
@@ -503,7 +503,7 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/siren-2"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/54479/large/siren.png?1739960056"
     },
     {
@@ -513,7 +513,7 @@
       "chain": "Monacoin (own chain)",
       "coingeckoId": "monacoin",
       "contract": "GJqPSajkwRknsDZa3MWLUbpwJFrSEGvVKUo5VAVpqDKG",
-      "launchAt": "2026-11",
+      "launchAt": "2014-01",
       "crossedAt": null,
       "peakDate": "2017-12-05",
       "peakMarketCapUsd": 1729224000,
@@ -526,7 +526,7 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/monacoin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/99/large/monacoin.png?1696501481"
     },
     {
@@ -626,7 +626,7 @@
       "chain": "Ethereum",
       "coingeckoId": "akita-inu",
       "contract": null,
-      "launchAt": "2026-03",
+      "launchAt": "2021-02",
       "crossedAt": null,
       "peakDate": "2021-05-11",
       "peakMarketCapUsd": 1450000000,
@@ -639,7 +639,7 @@
         "label": "Phemex Academy / Gate — AKITA ATH $0.00002904",
         "url": "https://phemex.com/academy/what-is-akita-inu-akita-token"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
+      "launchBasis": "Dossier launch date",
       "image": "https://coin-images.coingecko.com/coins/images/14115/large/akita.png?1696513836"
     },
     {
@@ -811,15 +811,15 @@
       "launchAt": "2025-01",
       "crossedAt": null,
       "peakDate": "2025-01-23",
-      "peakMarketCapUsd": 1030856176,
-      "peakBasis": "computed",
+      "peakMarketCapUsd": 578744555,
+      "peakBasis": "published",
       "peakPriceAth": 0.186122,
       "currentMarketCapUsd": 12407666,
       "currentStatus": "below now",
-      "studyNote": null,
+      "studyNote": "No source records a ≥$1B market cap; the $1.03B bake was the launch-day intraday ATH price × end-of-day float. Highest corroborated peak is CoinMarketCap’s recorded Jan 23, 2025 close cap of $578,744,555.",
       "source": {
-        "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
-        "url": "https://www.coingecko.com/en/coins/anime"
+        "label": "CoinMarketCap historical data — ANIME peak recorded circulating cap $578.7M (Jan 23, 2025)",
+        "url": "https://coinmarketcap.com/currencies/animecoin/historical-data/"
       },
       "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/53575/large/anime.jpg?1736748703"
@@ -831,7 +831,7 @@
       "chain": "Bitcoin (Runes)",
       "coingeckoId": "dog-go-to-the-moon-rune",
       "contract": null,
-      "launchAt": "2026-08",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-12-11",
       "peakMarketCapUsd": 992370000,
@@ -844,7 +844,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/dog-go-to-the-moon-rune"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/37352/large/DOGGOTOTHEMOON.png?1714096969"
     },
     {
@@ -854,7 +853,7 @@
       "chain": "Ethereum",
       "coingeckoId": "turbo",
       "contract": null,
-      "launchAt": "2026-03",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-12-11",
       "peakMarketCapUsd": 987851610,
@@ -867,7 +866,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/turbo"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/30117/large/TurboMark-QL_200.png?1708079597"
     },
     {
@@ -900,7 +898,7 @@
       "chain": "Base",
       "coingeckoId": "toshi",
       "contract": null,
-      "launchAt": "2025-05",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-01-26",
       "peakMarketCapUsd": 950809883,
@@ -913,7 +911,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/toshi"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/31126/large/Toshi_Logo_-_Circular.png?1721677476"
     },
     {
@@ -923,20 +920,19 @@
       "chain": "Base",
       "coingeckoId": "aixbt",
       "contract": "0x0D37aF9D8AE74F35F3A38bD2a08FcB29890Ca6d2",
-      "launchAt": "2025-07",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-01-16",
-      "peakMarketCapUsd": 740000000,
+      "peakMarketCapUsd": 819900000,
       "peakBasis": "published",
       "peakPriceAth": 0.942578,
       "currentMarketCapUsd": 12497341,
       "currentStatus": "below now",
-      "studyNote": null,
+      "studyNote": "Corrected Dec 2026: the $740M bake was a BestChange way-up print; CoinMarketCap’s recorded peak-day cap is $819.9M.",
       "source": {
-        "label": "BestChange — Aixbt (AIXBT) token overview (Jan 2025 ATH ~$0.94, market cap surpassing $740M)",
-        "url": "https://www.bestchange.com/blog/aixbt-meme-token"
+        "label": "CoinMarketCap historical data — AIXBT peak daily market cap $819.9M (Jan 16, 2025)",
+        "url": "https://coinmarketcap.com/currencies/aixbt/historical-data/"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/51784/large/3.png?1731981138"
     },
     {
@@ -946,7 +942,7 @@
       "chain": "Ethereum",
       "coingeckoId": "constitutiondao",
       "contract": null,
-      "launchAt": "2026-08",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2021-12-22",
       "peakMarketCapUsd": 937410428,
@@ -959,7 +955,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/constitutiondao"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/20612/large/GN_UVm3d_400x400.jpg?1696520017"
     },
     {
@@ -1016,7 +1011,7 @@
       "contract": null,
       "launchAt": "2025-08",
       "crossedAt": null,
-      "peakDate": "2025-08-20",
+      "peakDate": "2025-08-21",
       "peakMarketCapUsd": 881942488,
       "peakBasis": "computed",
       "peakPriceAth": 2.95,
@@ -1106,7 +1101,7 @@
       "chain": "Solana",
       "coingeckoId": "gekko",
       "contract": null,
-      "launchAt": "2026-11",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-03-06",
       "peakMarketCapUsd": 822000000,
@@ -1119,7 +1114,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/gekko"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/32439/large/gekko_%281%29.png?1698228341"
     },
     {
@@ -1129,7 +1123,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "bianrensheng",
       "contract": null,
-      "launchAt": "2026-10",
+      "launchAt": null,
       "crossedAt": "2025-12-02",
       "peakDate": "2026-06-08",
       "peakMarketCapUsd": 817606729,
@@ -1142,7 +1136,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/bianrensheng"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/69848/large/%E5%B8%81%E5%AE%89%E4%BA%BA%E7%94%9F.png?1759839225"
     },
     {
@@ -1290,7 +1283,7 @@
       "chain": "Potcoin (own chain)",
       "coingeckoId": "potcoin",
       "contract": null,
-      "launchAt": "2026-09",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2018-05-03",
       "peakMarketCapUsd": 734999024,
@@ -1303,7 +1296,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/potcoin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/51/large/potcoin.png?1696501447"
     },
     {
@@ -1313,7 +1305,7 @@
       "chain": "Vertcoin (own chain)",
       "coingeckoId": "vertcoin",
       "contract": null,
-      "launchAt": "2026-12",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2017-12-04",
       "peakMarketCapUsd": 732881106,
@@ -1326,7 +1318,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/vertcoin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/18/large/vertcoin-logo-2018.png?1696501422"
     },
     {
@@ -1474,7 +1465,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "catecoin",
       "contract": null,
-      "launchAt": "2026-07",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2021-11-09",
       "peakMarketCapUsd": 658488191,
@@ -1487,7 +1478,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/catecoin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/15364/large/logo.png?1696515013"
     },
     {
@@ -1543,7 +1533,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "build-on",
       "contract": null,
-      "launchAt": "2026-11",
+      "launchAt": null,
       "crossedAt": "2025-12-02",
       "peakDate": "2026-05-14",
       "peakMarketCapUsd": 644901089,
@@ -1556,14 +1546,13 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/build-on"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/55974/large/T7asvmCb_400x400.jpg?1747902862"
     },
     {
       "id": "america-party-5",
       "name": "America Party",
       "symbol": "AMERICA",
-      "chain": "Solana",
+      "chain": "Ethereum",
       "coingeckoId": "america-party-5",
       "contract": "0xB03eEF386A61b5b462051636001485FFfdD3d843",
       "launchAt": "2025-07",
@@ -1589,21 +1578,21 @@
       "chain": "Bitcoin (BRC-20)",
       "coingeckoId": "rune-pups",
       "contract": "2oGLxYuNBJRcepT1mEV6KnETaLD7Bf6qq3CM6skasBfe",
-      "launchAt": "2025-01",
+      "launchAt": "2023-04",
       "crossedAt": null,
       "peakDate": "2024-04-12",
       "peakMarketCapUsd": 630000000,
       "peakBasis": "published",
-      "peakPriceAth": 3.87,
+      "peakPriceAth": 84.08,
       "currentMarketCapUsd": 2193929,
       "currentStatus": "below now",
-      "studyNote": "Bitcoin Puppets BRC-20 meme; CoinGecko data via FXStreet: market cap \"exceeded $630 million\" on 2024-04-12 (ATH price $84.08). Later migrated to Runes/Solana.",
+      "studyNote": "Bitcoin Puppets BRC-20 meme; CoinGecko data via FXStreet: market cap \"exceeded $630 million\" on 2024-04-12 (ATH price $84.08). Later migrated to Runes/Solana. ATH price corrected Dec 2026: the stored $3.87 was CoinGecko’s ATH field for the post-migration token; the BRC-20-era ATH price is $84.08.",
       "source": {
         "label": "FXStreet — PUPS market cap exceeded $630M",
         "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-meme-coin-pups-hits-new-all-time-high-as-ordinals-tokens-see-massive-spike-202404121158"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
-      "image": "https://coin-images.coingecko.com/coins/images/37159/large/token_logo.png?1732383184"
+      "image": "https://coin-images.coingecko.com/coins/images/37159/large/token_logo.png?1732383184",
+      "launchBasis": "CoinGecko coin description (BRC-20 launch, Apr 2023)"
     },
     {
       "id": "griffain",
@@ -1612,7 +1601,7 @@
       "chain": "Solana",
       "coingeckoId": "griffain",
       "contract": null,
-      "launchAt": "2026-12",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-01-21",
       "peakMarketCapUsd": 624773149,
@@ -1625,7 +1614,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/griffain"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/52547/large/aAp7HijF4Uf1SkZO3FsVMyrbBc5kux_0vIlI7Amxiu7ygza2T_Swtp8bA2KoL_yU0YWw7c52LG9wflD7b5KMZ6GNJgDtgQfmMKy75SBQ5ldIHl6qffC9SNWqKyvqKQJ5sWZgJnXztPPsuJD_IVTTdPlabPlxxuNq7OAxQcjCbRxnge3tim3QyyIrc5vTOzWR93BoZVf0pd7EzwziVlhzov.jpg?1733590142"
     },
     {
@@ -1635,7 +1623,7 @@
       "chain": "Avalanche",
       "coingeckoId": "ket",
       "contract": null,
-      "launchAt": "2026-07",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-05-28",
       "peakMarketCapUsd": 616640000,
@@ -1648,7 +1636,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/ket"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/53789/large/edfw.jpg?1737381234"
     },
     {
@@ -1681,20 +1668,19 @@
       "chain": "BNB Chain",
       "coingeckoId": "ai-companions",
       "contract": null,
-      "launchAt": "2026-09",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-10-05",
-      "peakMarketCapUsd": 580508000,
+      "peakMarketCapUsd": 435380826,
       "peakBasis": "computed",
       "peakPriceAth": 0.580508,
       "currentMarketCapUsd": 11368781,
       "currentStatus": "below now",
-      "studyNote": null,
+      "studyNote": "Corrected Dec 2026: the $580.5M bake was ATH price × 1B total supply (FDV); circulating supply per CoinMarketCap is 749,999,700, giving $435,380,826.",
       "source": {
-        "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
+        "label": "CoinGecko ATH price $0.580508 × CoinMarketCap circulating supply 749,999,700 (Oct 5, 2025)",
         "url": "https://www.coingecko.com/en/coins/ai-companions"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/40130/large/AI_Companions.png?1725942702"
     },
     {
@@ -1704,7 +1690,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "banana-for-scale-2",
       "contract": null,
-      "launchAt": "2026-08",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-07-10",
       "peakMarketCapUsd": 577410000,
@@ -1717,14 +1703,13 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/banana-for-scale-2"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/52230/large/Banana_token_image.png?1732801941"
     },
     {
       "id": "dora-2",
       "name": "DORA",
       "symbol": "DORA",
-      "chain": "Solana",
+      "chain": "BNB Chain",
       "coingeckoId": "dora-2",
       "contract": null,
       "launchAt": "2024-09",
@@ -1750,7 +1735,7 @@
       "chain": "Ethereum",
       "coingeckoId": "the-doge-nft",
       "contract": "0xBAac2B4491727D78D2b78815144570b9f2Fe8899",
-      "launchAt": "2023-12",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2021-09-03",
       "peakMarketCapUsd": 575540007,
@@ -1763,7 +1748,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/the-doge-nft"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/18111/large/Doge.png?1696517615"
     },
     {
@@ -1773,7 +1757,7 @@
       "chain": "Ethereum",
       "coingeckoId": "non-playable-coin",
       "contract": null,
-      "launchAt": "2026-08",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-11-18",
       "peakMarketCapUsd": 532668822,
@@ -1786,7 +1770,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/non-playable-coin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/31193/large/NPC_200x200.png?1696530021"
     },
     {
@@ -1819,7 +1802,7 @@
       "chain": "Solana",
       "coingeckoId": "beercoin-2",
       "contract": null,
-      "launchAt": "2026-09",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-06-10",
       "peakMarketCapUsd": 507057623,
@@ -1832,7 +1815,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/beercoin-2"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/38123/large/beer_%281%29.jpg?1716544500"
     },
     {
@@ -1933,7 +1915,7 @@
       "chain": "Solana",
       "coingeckoId": "vine",
       "contract": null,
-      "launchAt": "2026-11",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-01-26",
       "peakMarketCapUsd": 469919584,
@@ -1946,7 +1928,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/vine"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/53859/large/vine.jpg?1737613523"
     },
     {
@@ -1979,20 +1960,19 @@
       "chain": "Solana",
       "coingeckoId": "ben-pasternak",
       "contract": "BLVxek8YMXUQhcKmMvrFTrzh5FXg8ec88Crp6otEaCMf",
-      "launchAt": "2025-10",
+      "launchAt": null,
       "crossedAt": null,
-      "peakDate": "2025-05-14",
-      "peakMarketCapUsd": 456838069,
+      "peakDate": "2025-05-15",
+      "peakMarketCapUsd": 357594507,
       "peakBasis": "computed",
-      "peakPriceAth": 0.356908,
+      "peakPriceAth": 0.357642,
       "currentMarketCapUsd": 2195941,
       "currentStatus": "below now",
-      "studyNote": null,
+      "studyNote": "Corrected Dec 2026: the $456.8M bake multiplied the May 2025 ATH price by the post-migration supply (1.28B after the Oct 2025 LAUNCHCOIN→BELIEVE migration); May-2025 circulating was ~999.87M, giving $357,594,507.",
       "source": {
-        "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
-        "url": "https://www.coingecko.com/en/coins/ben-pasternak"
+        "label": "CoinPaprika — ATH $0.357642 on May 15, 2025 × May-2025 circulating ~999.87M",
+        "url": "https://coinpaprika.com/coin/pasternak-ben-pasternak-cloutme"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/53916/large/launchcoin.jpg?1747131421"
     },
     {
@@ -2002,7 +1982,7 @@
       "chain": "Avalanche",
       "coingeckoId": "coq-inu",
       "contract": null,
-      "launchAt": "2026-07",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-03-09",
       "peakMarketCapUsd": 447759000,
@@ -2015,7 +1995,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/coq-inu"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/33511/large/Coin_CoqInu_1200px.png?1702041053"
     },
     {
@@ -2025,7 +2004,7 @@
       "chain": "Solana",
       "coingeckoId": "myro",
       "contract": "Bm3dgkZrjH7eaz1GBH1R2ZHkp7nZUoPNJhjekoxepump",
-      "launchAt": "2026-06",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-03-08",
       "peakMarketCapUsd": 442825803,
@@ -2038,7 +2017,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/myro"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/32878/large/photo_2026-06-22_19-15-07.jpg?1782207391"
     },
     {
@@ -2071,7 +2049,7 @@
       "chain": "Solana",
       "coingeckoId": "useless-3",
       "contract": null,
-      "launchAt": "2026-09",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-10-14",
       "peakMarketCapUsd": 434565082,
@@ -2084,7 +2062,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/useless-3"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/55684/large/coingeckoupdate.png?1755203747"
     },
     {
@@ -2117,7 +2094,7 @@
       "chain": "HyperEVM",
       "coingeckoId": "purr-2",
       "contract": "0x9b498C3c8A0b8CD8BA1D9851d40D186F1872b44E",
-      "launchAt": "2025-07",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-12-16",
       "peakMarketCapUsd": 410274467,
@@ -2130,7 +2107,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/purr-2"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/37125/large/PURR_CG.png?1713368828"
     },
     {
@@ -2254,7 +2230,7 @@
       "chain": "Ethereum",
       "coingeckoId": "milady-meme-coin",
       "contract": null,
-      "launchAt": "2026-12",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-03-13",
       "peakMarketCapUsd": 379967588,
@@ -2267,7 +2243,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/milady-meme-coin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/30194/large/LADYS_Clean.png?1725897475"
     },
     {
@@ -2414,7 +2389,7 @@
       "chain": "Ethereum",
       "coingeckoId": "katana-inu",
       "contract": "0x6D6bA21E4C4b29CA7Bfa1c344Ba1E35B8DaE7205",
-      "launchAt": "2023-06",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2021-12-23",
       "peakMarketCapUsd": 358860514,
@@ -2427,7 +2402,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/katana-inu"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/21872/large/Katana_Inu512.png?1696521226"
     },
     {
@@ -2528,7 +2502,7 @@
       "chain": "Luckycoin (own chain)",
       "coingeckoId": "luckycoin",
       "contract": "ERRJe9F2VRtC9kJd3DvN7KFvH5cViYN4BuXsb2juPiTT",
-      "launchAt": "2026-11",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-11-25",
       "peakMarketCapUsd": 338799350,
@@ -2541,7 +2515,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/luckycoin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/207/large/luckycoin.png?1696501576"
     },
     {
@@ -2574,7 +2547,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "dogeking",
       "contract": null,
-      "launchAt": "2026-11",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2022-02-05",
       "peakMarketCapUsd": 333242000,
@@ -2587,7 +2560,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/dogeking"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/23349/large/kq245eMw_400x400.jpg?1696522565"
     },
     {
@@ -2711,7 +2683,7 @@
       "chain": "Ethereum",
       "coingeckoId": "maga-hat",
       "contract": null,
-      "launchAt": "2026-05",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-05-26",
       "peakMarketCapUsd": 305011854,
@@ -2724,7 +2696,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/maga-hat"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/37988/large/MAGA200.jpg?1716223291"
     },
     {
@@ -2779,7 +2750,7 @@
       "chain": "Solana",
       "coingeckoId": "pepecoin-on-solana",
       "contract": null,
-      "launchAt": "2024-06",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-02-26",
       "peakMarketCapUsd": 297350995,
@@ -2792,7 +2763,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/pepecoin-on-solana"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/35507/large/pepeonsol200x200.png?1708936206"
     },
     {
@@ -2802,7 +2772,7 @@
       "chain": "Solana",
       "coingeckoId": "american-coin",
       "contract": null,
-      "launchAt": "2026-06",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-01-19",
       "peakMarketCapUsd": 295892898,
@@ -2815,7 +2785,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/american-coin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/37000/large/usacoin.jpg?1757331619"
     },
     {
@@ -2870,7 +2839,7 @@
       "chain": "Ethereum",
       "coingeckoId": "ahatoken",
       "contract": "0x7A2527DDD57E12A7C02cf351AEa500502B0AdA98",
-      "launchAt": "2026-12",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2021-04-02",
       "peakMarketCapUsd": 283726799,
@@ -2883,7 +2852,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/ahatoken"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/12158/large/2022_ahatoken.jpg?1696511997"
     },
     {
@@ -2916,7 +2884,7 @@
       "chain": "Solana",
       "coingeckoId": "troll-2",
       "contract": null,
-      "launchAt": "2026-05",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-08-22",
       "peakMarketCapUsd": 282248661,
@@ -2929,7 +2897,6 @@
         "label": "CoinGecko ATH × supply; CoinGecko market_chart series (recross)",
         "url": "https://www.coingecko.com/en/coins/troll-2"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/55282/large/Untitled_design.png?1777015928"
     },
     {
@@ -2939,7 +2906,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "giggle-fund",
       "contract": null,
-      "launchAt": "2026-08",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-10-24",
       "peakMarketCapUsd": 274540000,
@@ -2952,7 +2919,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/giggle-fund"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/69414/large/giggle-fund.jpg?1758541887"
     },
     {
@@ -3053,7 +3019,7 @@
       "chain": "Ethereum",
       "coingeckoId": "kuma-inu",
       "contract": null,
-      "launchAt": "2024-12",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2021-10-12",
       "peakMarketCapUsd": 251431045,
@@ -3066,7 +3032,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/kuma-inu"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/15526/large/kuma_inu.PNG?1696515168"
     },
     {
@@ -3099,7 +3064,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "czs-dog",
       "contract": null,
-      "launchAt": "2026-09",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-02-14",
       "peakMarketCapUsd": 249227423,
@@ -3112,7 +3077,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/czs-dog"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/54400/large/broccoli.jpg?1739504145"
     },
     {
@@ -3144,7 +3108,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "wiki-cat",
       "contract": null,
-      "launchAt": "2026-08",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-08-20",
       "peakMarketCapUsd": 247566055,
@@ -3157,7 +3121,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/wiki-cat"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/26037/large/Wiki-Logo.png?1696525114"
     },
     {
@@ -3374,7 +3337,7 @@
       "chain": "Bellscoin (own chain)",
       "coingeckoId": "bellscoin",
       "contract": "4ZM5aLWccXrEXHcThWkVo7cVMqywrPLU27rxNt3hpump",
-      "launchAt": "2024-07",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2023-12-20",
       "peakMarketCapUsd": 228179468,
@@ -3387,7 +3350,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/bellscoin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/33822/large/IMG_6067.jpeg?1703118812"
     },
     {
@@ -3489,7 +3451,7 @@
       "chain": "Solana",
       "coingeckoId": "troll-face",
       "contract": null,
-      "launchAt": "2026-12",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-03-02",
       "peakMarketCapUsd": 216197198,
@@ -3502,7 +3464,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/troll-face"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/30246/large/photo_2023-05-04_16-06-17.jpg?1696529155"
     },
     {
@@ -3581,7 +3542,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "mubarak",
       "contract": null,
-      "launchAt": "2026-09",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-03-17",
       "peakMarketCapUsd": 211228000,
@@ -3594,7 +3555,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/mubarak"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/54857/large/DKjv3dc6_400x400.jpg?1742107486"
     },
     {
@@ -3787,7 +3747,7 @@
       "chain": "Ethereum",
       "coingeckoId": "pepecoin-network",
       "contract": "BKmYE8w1GEQ6khhLkvMj4ULvV4Gq7zLfJZSgsHE5pump",
-      "launchAt": "2025-09",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-12-09",
       "peakMarketCapUsd": 187275417,
@@ -3800,7 +3760,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/pepecoin-network"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/36520/large/Pepecoin_onWhite_IconOnly-RGB__Converted_200x200.png?1732384918"
     },
     {
@@ -3833,7 +3792,7 @@
       "chain": "Bitcoin (Runes)",
       "coingeckoId": "magic-internet-money-runes",
       "contract": "M1M6sdffCs3ozzhpRveweRCWdZhxth4mvVujPtYEC3h",
-      "launchAt": "2026-08",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-06-16",
       "peakMarketCapUsd": 185782800,
@@ -3846,14 +3805,13 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/magic-internet-money-runes"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/54456/large/MIM_LOGO_2.png?1740171004"
     },
     {
       "id": "asteroid-shiba",
       "name": "Asteroid Shiba",
       "symbol": "ASTEROID",
-      "chain": "Solana",
+      "chain": "Ethereum",
       "coingeckoId": "asteroid-shiba",
       "contract": "0xf280B16EF293D8e534e370794ef26bF312694126",
       "launchAt": "2024-09",
@@ -4154,7 +4112,7 @@
       "chain": "Solana",
       "coingeckoId": "greenhood",
       "contract": null,
-      "launchAt": "2026-10",
+      "launchAt": null,
       "crossedAt": "2026-09-18",
       "peakDate": "2026-09-18",
       "peakMarketCapUsd": 165088450,
@@ -4167,7 +4125,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/greenhood"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/102176621/large/logo-hood.png?1788349308"
     },
     {
@@ -4338,7 +4295,7 @@
       "chain": "Ethereum",
       "coingeckoId": "bob-token",
       "contract": null,
-      "launchAt": "2024-11",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2023-05-06",
       "peakMarketCapUsd": 150551100,
@@ -4351,7 +4308,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/bob-token"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/29929/large/bob.png?1696528857"
     },
     {
@@ -4361,7 +4317,7 @@
       "chain": "Solana",
       "coingeckoId": "anonymous-cat",
       "contract": null,
-      "launchAt": "2026-12",
+      "launchAt": null,
       "crossedAt": "2026-09-07",
       "peakDate": "2026-09-07",
       "peakMarketCapUsd": 150403346,
@@ -4374,7 +4330,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/anonymous-cat"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/102176753/large/zcat.webp?1788637007"
     },
     {
@@ -4384,7 +4339,7 @@
       "chain": "Cardano",
       "coingeckoId": "welsh-corgi-coin",
       "contract": "SP3NE50GEXFG9SZGTT51P40X2CKYSZ5CC4ZTZ7A2G.welshcorgicoin-token",
-      "launchAt": "2025-06",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-03-06",
       "peakMarketCapUsd": 145927100,
@@ -4397,7 +4352,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/welsh-corgi-coin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/34009/large/welsh.png?1703668279"
     },
     {
@@ -4591,7 +4545,7 @@
       "chain": "BNB Chain",
       "coingeckoId": "niu-lai",
       "contract": "0xBEEA1D618e533a387D941F58a7d4c9b7bD377777",
-      "launchAt": "2026-09",
+      "launchAt": null,
       "crossedAt": "2026-08-31",
       "peakDate": "2026-09-13",
       "peakMarketCapUsd": 135674583,
@@ -4604,7 +4558,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/niu-lai"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/102175567/large/niulai.webp?1786873800"
     },
     {
@@ -4614,7 +4567,7 @@
       "chain": null,
       "coingeckoId": "miu-2",
       "contract": null,
-      "launchAt": "2026-12",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-05-22",
       "peakMarketCapUsd": 135171900,
@@ -4627,7 +4580,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/miu-2"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/54420/large/miu_200_blue.png?1739602159"
     },
     {
@@ -4637,7 +4589,7 @@
       "chain": "Ethereum",
       "coingeckoId": "feg-token-2",
       "contract": "0xF3c7CECF8cBC3066F9a87b310cEBE198d00479aC",
-      "launchAt": "2024-05",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-01-30",
       "peakMarketCapUsd": 133491406,
@@ -4650,7 +4602,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/feg-token-2"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/29643/large/IMG_3919.jpeg?1721352213"
     },
     {
@@ -4683,7 +4634,7 @@
       "chain": "Solana",
       "coingeckoId": "purple-pepe",
       "contract": null,
-      "launchAt": "2025-05",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-11-25",
       "peakMarketCapUsd": 132437419,
@@ -4696,7 +4647,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/purple-pepe"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/38962/large/IMG_3953.jpeg?1719709952"
     },
     {
@@ -4706,7 +4656,7 @@
       "chain": "Solana",
       "coingeckoId": "hatch-2",
       "contract": null,
-      "launchAt": "2026-11",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2025-05-06",
       "peakMarketCapUsd": 131850000,
@@ -4719,7 +4669,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/hatch-2"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/55325/large/hatchcoin200x200.png?1745410686"
     },
     {
@@ -4729,7 +4678,7 @@
       "chain": "Solana",
       "coingeckoId": "jeff-3",
       "contract": null,
-      "launchAt": "2026-10",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-12-08",
       "peakMarketCapUsd": 130102025,
@@ -4742,7 +4691,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/jeff-3"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/38693/large/jef_jeffing_no_background.png?1718764325"
     },
     {
@@ -4752,7 +4700,7 @@
       "chain": "Ethereum",
       "coingeckoId": "troll",
       "contract": null,
-      "launchAt": "2026-05",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-01-16",
       "peakMarketCapUsd": 128714391,
@@ -4765,7 +4713,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/troll"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/29897/large/1000214007.jpg?1754898039"
     },
     {
@@ -4775,7 +4722,7 @@
       "chain": "Solana",
       "coingeckoId": "teddy-bear",
       "contract": null,
-      "launchAt": "2025-04",
+      "launchAt": null,
       "crossedAt": null,
       "peakDate": "2024-12-13",
       "peakMarketCapUsd": 127875459,
@@ -4788,7 +4735,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/teddy-bear"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/32028/large/teddy-bear-logo-250x250-cropedges-sharp-transparent.png?1768020585"
     },
     {
@@ -4818,20 +4764,20 @@
       "id": "meme-horse",
       "name": "MEME HORSE",
       "symbol": "MHORSE",
-      "chain": "Solana",
+      "chain": "BNB Chain",
       "coingeckoId": "meme-horse",
       "contract": "0x9DAF1a070F882d870A8D58D7a27041c752F3B88D",
       "launchAt": "2026-02",
       "crossedAt": null,
-      "peakDate": "2026-06-18",
-      "peakMarketCapUsd": 120745000,
-      "peakBasis": "computed",
-      "peakPriceAth": 0.120745,
+      "peakDate": "2026-06-16",
+      "peakMarketCapUsd": 70382243,
+      "peakBasis": "coingecko-recorded",
+      "peakPriceAth": null,
       "currentMarketCapUsd": 40157807,
       "currentStatus": "below now",
-      "studyNote": null,
+      "studyNote": "Corrected Dec 2026: the $120.7M bake was an intraday ATH price print ($0.120745) × 1B supply; CoinGecko’s recorded daily cap series never exceeds $70,382,243. At $70.4M this coin never crossed $100M on a recorded basis — membership held for akk’s decision. The /bin/bash.120745 price print is not carried as peakPriceAth — it never corresponded to a recorded market cap.",
       "source": {
-        "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
+        "label": "CoinGecko market_chart — recorded daily market-cap series peak $70,382,243 (Jun 16, 2026)",
         "url": "https://www.coingecko.com/en/coins/meme-horse"
       },
       "launchBasis": "first DexScreener pair creation (proxy)",
@@ -4844,7 +4790,7 @@
       "chain": "Solana",
       "coingeckoId": "a-meme-coin",
       "contract": null,
-      "launchAt": "2026-12",
+      "launchAt": null,
       "crossedAt": "2026-09-08",
       "peakDate": "2026-09-08",
       "peakMarketCapUsd": 118111377,
@@ -4857,7 +4803,6 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/a-meme-coin"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/102176700/large/amc.jpg?1788511294"
     },
     {
@@ -4890,7 +4835,7 @@
       "chain": "Solana",
       "coingeckoId": "bulla-3",
       "contract": null,
-      "launchAt": "2026-09",
+      "launchAt": null,
       "crossedAt": "2026-02-01",
       "peakDate": "2026-02-01",
       "peakMarketCapUsd": 117427594,
@@ -4903,14 +4848,13 @@
         "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
         "url": "https://www.coingecko.com/en/coins/bulla-3"
       },
-      "launchBasis": "first DexScreener pair creation (proxy)",
       "image": "https://coin-images.coingecko.com/coins/images/66398/large/hasb.png?1749288195"
     },
     {
       "id": "burnedfi",
       "name": "BurnedFi",
       "symbol": "BURN",
-      "chain": "Solana",
+      "chain": "BNB Chain",
       "coingeckoId": "burnedfi",
       "contract": "0x19c018e13CFf682e729CC7b5Fb68c8A641bf98A4",
       "launchAt": "2023-12",
@@ -4918,12 +4862,12 @@
       "peakDate": "2025-12-28",
       "peakMarketCapUsd": 107707128,
       "peakBasis": "coingecko-recorded",
-      "peakPriceAth": 45.17,
+      "peakPriceAth": 8.77,
       "currentMarketCapUsd": 14551527,
       "currentStatus": "below now",
-      "studyNote": null,
+      "studyNote": "CoinGecko’s recorded market cap on 2025-12-28 is $107,707,128 (price ~$8.77 that day); the $45.17 in CoinGecko’s ATH metadata is a bad print (≈10× the traded level). Chain corrected Dec 2026: CoinGecko platform is BNB Chain (contract matches); the Solana label was wrong.",
       "source": {
-        "label": "CoinGecko coin page — ATH price × circulating supply (computed)",
+        "label": "CoinGecko market_chart — recorded daily market-cap series peak $107,707,128 (Dec 28, 2025)",
         "url": "https://www.coingecko.com/en/coins/burnedfi"
       },
       "launchBasis": "first DexScreener pair creation (proxy)",
