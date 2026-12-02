@@ -1,0 +1,853 @@
+/* ============================================================
+   nft-index.js — the single NFT section's index pages.
+
+   One section, framed by the year a collection crossed its line:
+   the historical set broke 1 ETH, the 2026 cohort broke 0.1 ETH.
+   The hub (/nft/) carries every year; each year route (/nft/<year>/)
+   carries that year's cohort. All three panels — the total market
+   cap chart, the peak-floor bar chart, this table — read the same
+   unified rows, so a collection looks identical wherever it appears.
+
+   Everything on these pages is baked research data: peak floors and
+   lifetime volumes are the sourced snapshots recorded in the two
+   config modules, and the market-cap series is the archived
+   CoinGecko capture set in assets/data/nft-market-cap.json. No live
+   floor is fetched here — a live number is never mixed into a
+   historical table without a label, and these pages carry none.
+   ============================================================ */
+
+import { NFT_CASES, NFT_UPDATES } from './nft-config.js';
+import { CONFIRMED_NFT_2026 } from './nft-2026-config.js';
+import { fmtEthCompact, fmtMonth, fmtResearchDate } from './nft-data.js';
+import { fmtUsd, fmtUsdShort, el } from './utils.js';
+import { setSpeedValue } from './speed-counter.js';
+import { tableScroll } from './ranking-board.js';
+import { selectBox } from './select-box.js';
+import { chainIcon } from './chain-icons.js';
+import { t, localeTag } from './i18n.js';
+
+const $ = (id) => document.getElementById(id);
+
+/* The year routes that exist. generate-nft-year-pages.cjs emits
+   exactly this set: every threshold-crossing year present across
+   both datasets (2020, 2021, 2022, 2023, 2026) plus 2025, whose page
+   is carried by the market-cap chart. 2024 has neither a crossing
+   nor a chart and has no route. */
+export const NFT_YEAR_ROUTES = [2020, 2021, 2022, 2023, 2025, 2026];
+
+const PAGE_YEAR = document.body?.dataset?.nftYear || 'all';
+
+/* Unified rows: one shape for both cohorts. The threshold is the
+   line the cohort is defined by — 1 ETH for the historical set,
+   0.1 ETH for the 2026 register (THRESHOLD_2026_ETH). The crossing
+   year comes from the sourced thresholdBreak date, never invented. */
+const ROWS = [
+  ...NFT_CASES.map((item) => ({ item, threshold: '1', href: `/nft/${item.slug}/` })),
+  ...CONFIRMED_NFT_2026.map((item) => ({ item, threshold: '0.1', href: `/nft-2026/${item.slug}/` })),
+].map((row) => ({
+  ...row,
+  year: Number(String(row.item.thresholdBreak?.d || '').slice(0, 4)) || null,
+})).sort((a, b) => (b.item.peakFloor?.eth ?? 0) - (a.item.peakFloor?.eth ?? 0));
+
+const scopeRows = () => (PAGE_YEAR === 'all'
+  ? ROWS
+  : ROWS.filter((row) => row.year === Number(PAGE_YEAR)));
+
+/* The collection mark with the same failure ladder as the detail
+   pages: official logo, its recorded fallback, then hidden (the
+   monogram behind it shows through). */
+function nftMark(item, className) {
+  return el('img', {
+    class: className, src: item.logo, alt: '',
+    loading: 'lazy', decoding: 'async',
+    onerror: (event) => {
+      const image = event.currentTarget;
+      if (!image.dataset.localFallback) {
+        image.dataset.localFallback = '1';
+        image.src = item.logoFallback;
+        return;
+      }
+      image.hidden = true;
+    },
+  });
+}
+
+/* ------------------------------------------------------------
+   Year switch — the v12 §7.1 select box. Changing it navigates to
+   the year route; the hub is "All years".
+   ------------------------------------------------------------ */
+function renderYearSwitch() {
+  const host = $('nftYearSwitch');
+  if (!host) return;
+  const select = el('select', { class: 'month-select', 'aria-label': t('nft.year') });
+  const options = [
+    { value: '/nft/', label: t('nft.allYears') },
+    ...NFT_YEAR_ROUTES.map((year) => ({ value: `/nft/${year}/`, label: String(year) })),
+  ];
+  select.replaceChildren(...options.map((option) => el('option', { value: option.value }, option.label)));
+  select.value = PAGE_YEAR === 'all' ? '/nft/' : `/nft/${PAGE_YEAR}/`;
+  select.addEventListener('change', () => { window.location.href = select.value; });
+  host.replaceChildren(
+    el('span', { class: 'nft-year-label' }, t('nft.year')),
+    selectBox(select, 'calendar'),
+  );
+}
+
+/* ------------------------------------------------------------
+   The one tidy table: every collection in scope, peak-floor order,
+   in the shared scroll region so no header is ever crushed.
+   ------------------------------------------------------------ */
+function renderBoard() {
+  const host = $('nftBoard');
+  if (!host) return;
+  const rows = scopeRows();
+  const table = el('table', { class: 'data-table nft-table' });
+  table.append(el('thead', {}, el('tr', {},
+    el('th', { scope: 'col' }, '#'),
+    el('th', { scope: 'col' }, t('nft.colCollection')),
+    el('th', { scope: 'col' }, t('label.chain')),
+    el('th', { scope: 'col' }, t('nft.colLaunched')),
+    el('th', { scope: 'col' }, t('nft.colMint')),
+    el('th', { scope: 'col' }, t('nft.colBroke')),
+    el('th', { class: 'r', scope: 'col' }, t('nft.colPeakFloor')),
+    el('th', { class: 'r', scope: 'col' }, t('nft.colVolume')),
+  )));
+  const body = el('tbody');
+  rows.forEach((row, index) => {
+    const { item } = row;
+    body.append(el('tr', {},
+      el('td', { class: 'muted num' }, String(index + 1)),
+      el('td', {}, el('span', { class: 'nft-name-cell' },
+        nftMark(item, 'nft-name-logo'),
+        el('a', { class: 'nft-name-link', href: row.href }, item.shortName ?? item.name),
+      )),
+      el('td', {}, el('span', { class: 'nft-chain-cell' },
+        chainIcon(item.chain, { size: 16 }),
+        el('span', {}, item.chain),
+      )),
+      el('td', { class: 'num' }, fmtResearchDate(item.launch, localeTag())),
+      el('td', { class: 'nft-mint-cell' }, item.mint),
+      el('td', { class: 'num' }, `${row.threshold} ETH · ${fmtResearchDate(item.thresholdBreak.d, localeTag())}`),
+      el('td', { class: 'r num' }, item.peakFloor?.label || '—'),
+      el('td', { class: 'r num' }, fmtEthCompact(item.totalVolumeEth, localeTag()) || '—'),
+    ));
+  });
+  table.append(body);
+  host.replaceChildren(tableScroll(table, t('nft.tableLabel')));
+}
+
+/* Hub only: the dated, sourced update log the history page has
+   always carried. */
+function renderUpdates() {
+  const host = $('nftUpdates');
+  if (!host) return;
+  host.replaceChildren(...NFT_UPDATES.map((update) => el('li', { class: 'doc-trigger' },
+    el('time', { datetime: update.d }, fmtResearchDate(update.d, localeTag())),
+    el('p', {},
+      `${update.t} `,
+      el('a', { href: update.url, target: '_blank', rel: 'noreferrer' }, update.label),
+    ),
+  )));
+}
+
+/* ============================================================
+   Total NFT market cap chart — the Moment model (pan + zoom,
+   hover cursor, click-to-inspect) over the archived CoinGecko
+   capture series. The points are irregular point-in-time readings,
+   roughly monthly; the line joins readings, it never interpolates
+   values between them.
+
+   The Apr 2022 boom peak (~$17B, two converging sources, recorded
+   in the data file) renders as an ISOLATED hollow anchor: no line
+   or area crosses the unmeasured 2022→2024 gap to reach it. On the
+   2022 year page the anchor stands alone — there is nothing
+   verified to draw around it.
+   ============================================================ */
+
+const svgEl = (tag, attrs = {}, ...children) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value != null) node.setAttribute(key, String(value));
+  }
+  node.append(...children);
+  return node;
+};
+
+const fmtMs = (ms) => new Intl.DateTimeFormat(localeTag(), {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(ms));
+
+const mc = {
+  data: null, // baked file
+  entries: null, // [{ t, v, anchor }] ascending — points + optional anchor
+  mode: 'hub', // 'hub' | 'window' | 'anchor'
+  zoom: null,
+  selected: -1,
+  geom: null,
+  hoverLayer: null,
+};
+const mcPointers = new Map();
+let mcGesture = null;
+let mcSuppressClick = false;
+let mcQueued = false;
+const MC_MIN_SPAN = 26 * 7 * 86_400_000;
+
+function mcMode() {
+  if (PAGE_YEAR === 'all') return 'hub';
+  if (PAGE_YEAR === '2022') return 'anchor';
+  return 'window';
+}
+
+function mcBuildEntries() {
+  const points = (mc.data?.points || []).map((point) => ({
+    t: Date.parse(`${point.date}T00:00:00Z`),
+    v: point.totalMarketCapUsd,
+    anchor: false,
+  }));
+  const anchor = mc.data?.anchor
+    ? {
+      t: Date.parse(`${mc.data.anchor.date}-01T00:00:00Z`),
+      v: mc.data.anchor.totalMarketCapUsd,
+      anchor: true,
+    }
+    : null;
+  mc.mode = mcMode();
+  if (mc.mode === 'hub') {
+    mc.entries = [...points, ...(anchor ? [anchor] : [])].sort((a, b) => a.t - b.t);
+  } else if (mc.mode === 'anchor') {
+    mc.entries = anchor ? [anchor] : [];
+  } else {
+    const year = Number(PAGE_YEAR);
+    mc.entries = points.filter((point) => new Date(point.t).getUTCFullYear() === year);
+  }
+  mc.selected = mc.entries.length - 1;
+}
+
+function mcBaseWindow() {
+  if (mc.mode === 'anchor') {
+    return { t0: Date.UTC(2022, 0, 1), t1: Date.UTC(2022, 11, 31) };
+  }
+  const first = mc.entries[0].t;
+  const last = mc.entries[mc.entries.length - 1].t;
+  const pad = (last - first) * 0.02;
+  return { t0: first - pad, t1: last + pad };
+}
+
+function mcSetZoom(start, span) {
+  const base = mcBaseWindow();
+  const fullSpan = base.t1 - base.t0;
+  const clampedSpan = Math.min(Math.max(span, Math.min(MC_MIN_SPAN, fullSpan)), fullSpan);
+  const clampedStart = Math.min(Math.max(start, base.t0), base.t1 - clampedSpan);
+  mc.zoom = clampedSpan >= fullSpan
+    ? null
+    : { t0: clampedStart, t1: clampedStart + clampedSpan };
+}
+
+const mcSchedule = () => {
+  if (mcQueued) return;
+  mcQueued = true;
+  requestAnimationFrame(() => { mcQueued = false; renderMarketChart(); });
+};
+
+/* Entries are sparse (monthly readings), so inspection snaps to
+   the nearest entry rather than a step in effect. */
+function mcEntryAt(ms) {
+  let best = 0;
+  let bestDist = Infinity;
+  mc.entries.forEach((entry, index) => {
+    const dist = Math.abs(entry.t - ms);
+    if (dist < bestDist) { bestDist = dist; best = index; }
+  });
+  return best;
+}
+
+function mcLinearTicks(domainMax) {
+  const mag = 10 ** Math.floor(Math.log10(domainMax / 4));
+  let step = mag * 10;
+  for (const factor of [1, 2, 2.5, 5, 10]) {
+    if (domainMax / (mag * factor) <= 6) { step = mag * factor; break; }
+  }
+  const ticks = [];
+  for (let v = 0; v <= domainMax + step * 0.001; v += step) ticks.push(v);
+  return ticks;
+}
+
+const mcDateLabel = (entry) => (entry.anchor
+  ? fmtMonth(mc.data.anchor.date, localeTag())
+  : fmtMs(entry.t));
+
+function renderMarketChart() {
+  const host = $('nftMarketChart');
+  if (!host || !mc.data) return;
+  if (!mc.entries) mcBuildEntries();
+  if (!mc.entries.length) return;
+  const base = mcBaseWindow();
+  if (mc.zoom) mcSetZoom(mc.zoom.t0, mc.zoom.t1 - mc.zoom.t0);
+  const t0 = mc.zoom ? mc.zoom.t0 : base.t0;
+  const t1 = mc.zoom ? mc.zoom.t1 : base.t1;
+
+  const width = Math.max(300, host.clientWidth || 720);
+  const height = width < 560 ? 340 : 400;
+  const view = { left: width < 560 ? 46 : 54, right: 16, top: 14, bottom: 30 };
+  view.plotW = width - view.left - view.right;
+  view.plotH = height - view.top - view.bottom;
+  const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
+
+  const maxV = Math.max(...mc.entries.map((entry) => entry.v));
+  const domainMax = maxV * 1.2;
+  const yFor = (v) => view.top + view.plotH - (v / domainMax) * view.plotH;
+  mc.geom = { xFor, yFor, view, width, height, t0, t1 };
+
+  const svg = svgEl('svg', {
+    class: 'moment-chart-svg',
+    viewBox: `0 0 ${width} ${height}`,
+    tabindex: '0',
+    'aria-label': 'Total NFT market cap over time. Arrow keys step through readings.',
+  });
+
+  for (const tick of mcLinearTicks(domainMax)) {
+    const y = yFor(tick);
+    svg.append(
+      svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }),
+      svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, fmtUsdShort(tick)),
+    );
+  }
+
+  /* X grid: year ticks thinned to a minimum centre gap, month ticks
+     when the window drops below a year (the Moment model). */
+  const yearsSpan = (t1 - t0) / (365.25 * 86_400_000);
+  const minGap = width < 560 ? 46 : 64;
+  if (yearsSpan >= 1) {
+    const pxPerYear = view.plotW / yearsSpan;
+    const stepYears = [1, 2, 5, 10, 20].find((candidate) => candidate * pxPerYear >= minGap) || 20;
+    const firstYear = new Date(t0).getUTCFullYear();
+    const lastYear = new Date(t1).getUTCFullYear();
+    for (let year = Math.ceil(firstYear / stepYears) * stepYears; year <= lastYear; year += stepYears) {
+      const x = xFor(Date.UTC(year, 0, 1));
+      if (x < view.left - 1 || x > view.left + view.plotW + 1) continue;
+      svg.append(
+        svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
+        svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' }, String(year)),
+      );
+    }
+  } else {
+    const monthFmt = new Intl.DateTimeFormat(localeTag(), { month: 'short', timeZone: 'UTC' });
+    const pxPerMonth = view.plotW / (yearsSpan * 12);
+    const monthStep = Math.max(1, Math.ceil(minGap / pxPerMonth));
+    const startDate = new Date(t0);
+    let cursor = Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth(), 1);
+    let monthCount = 0;
+    while (cursor <= t1) {
+      if (cursor >= t0 && monthCount % monthStep === 0) {
+        const x = xFor(cursor);
+        const date = new Date(cursor);
+        svg.append(
+          svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
+          svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' },
+            date.getUTCMonth() === 0 ? String(date.getUTCFullYear()) : monthFmt.format(date)),
+        );
+      }
+      if (cursor >= t0) monthCount += 1;
+      const next = new Date(cursor);
+      next.setUTCMonth(next.getUTCMonth() + 1);
+      cursor = next.getTime();
+    }
+  }
+
+  svg.append(svgEl('defs', {},
+    svgEl('clipPath', { id: 'nftm-plot-clip' },
+      svgEl('rect', { x: view.left, y: view.top, width: view.plotW, height: view.plotH }))));
+  const plot = svgEl('g', { 'clip-path': 'url(#nftm-plot-clip)' });
+
+  /* The measured line: readings only, extended one point past each
+     window edge so it spans the plot at any zoom. The anchor is
+     never a vertex — nothing connects across the gap. */
+  const readings = mc.entries.filter((entry) => !entry.anchor);
+  const inWindow = readings.filter((entry) => entry.t >= t0 && entry.t <= t1);
+  if (inWindow.length) {
+    const firstIdx = readings.indexOf(inWindow[0]);
+    const lastIdx = readings.indexOf(inWindow[inWindow.length - 1]);
+    const drawPoints = [
+      ...(firstIdx > 0 ? [readings[firstIdx - 1]] : []),
+      ...inWindow,
+      ...(lastIdx < readings.length - 1 ? [readings[lastIdx + 1]] : []),
+    ];
+    let line = '';
+    drawPoints.forEach((point, index) => {
+      line += `${index ? 'L' : 'M'}${xFor(point.t).toFixed(1)} ${yFor(point.v).toFixed(1)}`;
+    });
+    const area = `${line}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
+    plot.append(
+      svgEl('path', { class: 'moment-area', d: area }),
+      svgEl('path', { class: 'moment-line', d: line }),
+    );
+    for (const point of inWindow) {
+      plot.append(svgEl('circle', { class: 'nftm-point', cx: xFor(point.t), cy: yFor(point.v), r: 3 }));
+    }
+  }
+
+  /* The isolated anchor: hollow marker + value label, standing in
+     the unmeasured gap on the hub and alone on the 2022 page. */
+  const anchorEntry = mc.entries.find((entry) => entry.anchor);
+  if (anchorEntry && anchorEntry.t >= t0 && anchorEntry.t <= t1) {
+    const ax = Math.min(Math.max(xFor(anchorEntry.t), view.left + 26), view.left + view.plotW - 26);
+    const ay = yFor(anchorEntry.v);
+    plot.append(
+      svgEl('circle', { class: 'nftm-anchor-ring', cx: ax, cy: ay, r: 10 }),
+      svgEl('circle', { class: 'nftm-anchor-dot', cx: ax, cy: ay, r: 5.5 }),
+      svgEl('text', { class: 'nftm-anchor-label', x: ax, y: ay - 18, 'text-anchor': 'middle' }, fmtUsdShort(anchorEntry.v)),
+    );
+  }
+
+  mc.hoverLayer = svgEl('g', { class: 'moment-hover-layer' });
+  plot.append(mc.hoverLayer);
+
+  const selected = mc.entries[mc.selected];
+  if (selected && selected.t >= t0 && selected.t <= t1) {
+    plot.append(
+      svgEl('circle', { class: 'peak-sel-ring', cx: xFor(selected.t), cy: yFor(selected.v), r: 11 }),
+      svgEl('circle', { class: 'peak-sel-dot', cx: xFor(selected.t), cy: yFor(selected.v), r: 6 }),
+    );
+  }
+  svg.append(plot);
+
+  if (mc.mode !== 'anchor') {
+    const svgX = (clientX) => {
+      const rect = svg.getBoundingClientRect();
+      return (clientX - rect.left) * (mc.geom.width / rect.width);
+    };
+    const msAtClientX = (clientX) => {
+      const geom = mc.geom;
+      return geom.t0 + ((svgX(clientX) - geom.view.left) / geom.view.plotW) * (geom.t1 - geom.t0);
+    };
+    svg.addEventListener('pointerdown', (event) => {
+      if (!mc.geom) return;
+      try { event.target.setPointerCapture?.(event.pointerId); } catch { /* older engines */ }
+      mcPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (mcPointers.size === 1) {
+        mcGesture = { moved: false, winT0: mc.geom.t0, span: mc.geom.t1 - mc.geom.t0, x0: event.clientX };
+      } else if (mcPointers.size === 2) {
+        const [a, b] = [...mcPointers.values()];
+        mcGesture = {
+          pinch: true, moved: true,
+          dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+          span: mc.geom.t1 - mc.geom.t0,
+          midMs: msAtClientX((a.x + b.x) / 2),
+        };
+        host.classList.add('is-dragging');
+        mc.hoverLayer?.replaceChildren();
+      }
+    });
+    svg.addEventListener('pointermove', (event) => {
+      const geom = mc.geom;
+      if (!geom) return;
+      if (mcPointers.has(event.pointerId)) {
+        mcPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      }
+      if (mcGesture?.pinch && mcPointers.size === 2) {
+        const [a, b] = [...mcPointers.values()];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        const newSpan = mcGesture.span * (mcGesture.dist / dist);
+        const frac = Math.min(Math.max((svgX((a.x + b.x) / 2) - geom.view.left) / geom.view.plotW, 0), 1);
+        mcSetZoom(mcGesture.midMs - frac * newSpan, newSpan);
+        mcSchedule();
+        return;
+      }
+      if (mcGesture && !mcGesture.pinch && mcPointers.size === 1) {
+        const dx = event.clientX - mcGesture.x0;
+        if (Math.abs(dx) > 4) mcGesture.moved = true;
+        if (mcGesture.moved) {
+          host.classList.add('is-dragging');
+          const rect = svg.getBoundingClientRect();
+          const dMs = -((dx / rect.width) * geom.width / geom.view.plotW) * mcGesture.span;
+          mcSetZoom(mcGesture.winT0 + dMs, mcGesture.span);
+          mc.hoverLayer?.replaceChildren();
+          mcSchedule();
+          return;
+        }
+      }
+      if (event.pointerType === 'touch') return;
+      const entry = mc.entries[mcEntryAt(msAtClientX(event.clientX))];
+      if (!entry) return;
+      const x = geom.xFor(entry.t);
+      const y = geom.yFor(entry.v);
+      mc.hoverLayer.replaceChildren(
+        svgEl('line', {
+          class: 'moment-hover-line', x1: x, x2: x,
+          y1: geom.view.top, y2: geom.view.top + geom.view.plotH,
+        }),
+        svgEl('circle', { class: 'moment-hover-dot', cx: x, cy: y, r: 4.5 }),
+      );
+      $('nftmCursor').textContent = `${mcDateLabel(entry)} · ${fmtUsd(entry.v)}`;
+    });
+    const endPointer = (event) => {
+      const finished = mcGesture;
+      mcPointers.delete(event.pointerId);
+      if (mcPointers.size === 1 && finished?.pinch) {
+        const [remaining] = [...mcPointers.values()];
+        mcGesture = { moved: true, winT0: mc.geom.t0, span: mc.geom.t1 - mc.geom.t0, x0: remaining.x };
+        return;
+      }
+      if (mcPointers.size) return;
+      mcGesture = null;
+      host.classList.remove('is-dragging');
+      if (finished?.moved) {
+        mcSuppressClick = true;
+        setTimeout(() => { mcSuppressClick = false; }, 0);
+      }
+    };
+    svg.addEventListener('pointerup', endPointer);
+    svg.addEventListener('pointercancel', endPointer);
+    svg.addEventListener('pointerleave', () => {
+      if (mcPointers.size) return;
+      mc.hoverLayer?.replaceChildren();
+      mcSyncCursor();
+    });
+    svg.addEventListener('click', (event) => {
+      if (mcSuppressClick || !mc.geom) return;
+      selectMarketEntry(mcEntryAt(msAtClientX(event.clientX)));
+    });
+    svg.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      const geom = mc.geom;
+      if (!geom) return;
+      const frac = Math.min(Math.max((svgX(event.clientX) - geom.view.left) / geom.view.plotW, 0), 1);
+      const span = geom.t1 - geom.t0;
+      const centreMs = geom.t0 + frac * span;
+      const newSpan = span * Math.exp(event.deltaY * 0.0015);
+      mcSetZoom(centreMs - frac * newSpan, newSpan);
+      mc.hoverLayer?.replaceChildren();
+      mcSchedule();
+    }, { passive: false });
+    svg.addEventListener('dblclick', () => {
+      if (!mc.zoom) return;
+      mc.zoom = null;
+      renderMarketChart();
+    });
+    svg.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const next = mc.selected + (event.key === 'ArrowRight' ? 1 : -1);
+      selectMarketEntry(Math.min(Math.max(next, 0), mc.entries.length - 1));
+    });
+  }
+
+  host.replaceChildren(svg);
+  mcSyncCursor();
+  renderMarketReadout();
+}
+
+function mcSyncCursor() {
+  const cursor = $('nftmCursor');
+  if (!cursor || !mc.entries) return;
+  const entry = mc.entries[mc.selected];
+  cursor.textContent = entry ? `${mcDateLabel(entry)} · ${fmtUsd(entry.v)}` : '';
+}
+
+function selectMarketEntry(index) {
+  if (!mc.entries) return;
+  mc.selected = index;
+  renderMarketChart();
+}
+
+/* v12 §6.3: the readout's market-cap value is a speed counter; the
+   element persists across selections so the reels roll between
+   readings. */
+const mcValueEl = el('strong', { class: 'num peak-readout-value' });
+
+function renderMarketReadout() {
+  const host = $('nftmReadout');
+  if (!host || !mc.entries) return;
+  const entry = mc.entries[mc.selected];
+  if (!entry) { host.replaceChildren(); return; }
+  setSpeedValue(mcValueEl, fmtUsd(entry.v));
+  host.replaceChildren(
+    el('span', { class: 'peak-readout-main' },
+      el('strong', {}, mcDateLabel(entry)),
+    ),
+    el('span', { class: 'peak-readout-stats' },
+      mcValueEl,
+      entry.anchor ? el('span', {}, ` · ${t('nft.anchorPeak')}`) : null,
+    ),
+  );
+}
+
+async function loadMarket() {
+  const host = $('nftMarketChart');
+  if (!host) return;
+  try {
+    const response = await fetch('/assets/data/nft-market-cap.json', {
+      headers: { accept: 'application/json' },
+    });
+    if (!response.ok) throw new Error(`Backend HTTP ${response.status}`);
+    mc.data = await response.json();
+    mc.entries = null;
+    renderMarketChart();
+  } catch (error) {
+    console.error(error);
+    host.replaceChildren(el('p', { class: 'error' }, error.message));
+  }
+}
+
+/* ============================================================
+   Peak-floor bar chart — the launchpad/projects band model:
+   DOM button columns on a translated track, pan + zoom in band
+   coordinates, click-to-inspect readout above the stage. Heights
+   keep the global domain (max × 1.2) at every zoom, and the label
+   pass staggers names across two rows before it ever hides one,
+   so two painted labels can never touch.
+   ============================================================ */
+
+const fcState = { selected: 0, zoom: null };
+let fcApplyZoom = null;
+
+let fcMeasureCtx = null;
+function fcLabelWidth(text) {
+  if (!fcMeasureCtx) fcMeasureCtx = document.createElement('canvas').getContext('2d');
+  fcMeasureCtx.font = '12px Inter, sans-serif';
+  return fcMeasureCtx.measureText(text).width + 2;
+}
+
+function fcStat(label, value, sub = '') {
+  return el('div', { class: 'lp-readout-stat' },
+    el('small', {}, label),
+    el('strong', { class: 'num' }, value),
+    sub ? el('small', {}, sub) : null,
+  );
+}
+
+function renderFloorChart() {
+  const host = $('nftFloorChart');
+  if (!host) return;
+  const rows = scopeRows();
+  if (!rows.length) {
+    host.replaceChildren(el('p', { class: 'empty-state' }, t('common.unavailable')));
+    fcApplyZoom = null;
+    return;
+  }
+  const count = rows.length;
+  const max = Math.max(...rows.map((row) => row.item.peakFloor?.eth ?? 0));
+  const labels = rows.map((row) => row.item.short || row.item.name);
+
+  const header = el('div', { class: 'nftf-head' });
+  const columns = [];
+  const nameEls = [];
+
+  const select = (index) => {
+    fcState.selected = index;
+    columns.forEach((column, i) => column.classList.toggle('is-active', i === index));
+    const row = rows[index];
+    const { item } = row;
+    header.replaceChildren(
+      el('div', { class: 'nftf-head-id' },
+        nftMark(item, 'nftf-head-mark'),
+        el('strong', { class: 'nftf-head-name' }, item.shortName ?? item.name)),
+      el('div', { class: 'nftf-head-stats' },
+        fcStat(t('nft.colPeakFloor'), item.peakFloor?.label || '—',
+          item.peakFloor?.at ? fmtResearchDate(item.peakFloor.at, localeTag()) : ''),
+        fcStat(t('nft.colMint'), item.mint),
+        fcStat(t('nft.colBroke'), `${row.threshold} ETH`,
+          fmtResearchDate(item.thresholdBreak.d, localeTag())),
+        fcStat(t('nft.colVolume'), fmtEthCompact(item.totalVolumeEth, localeTag()) || '—',
+          item.totalVolumeAsOf ? fmtResearchDate(item.totalVolumeAsOf, localeTag()) : ''),
+      ),
+    );
+  };
+
+  /* --- Pan + zoom, band coordinates (the launchpad model). --- */
+  const MIN_ZOOM_BANDS = 3;
+  const pointers = new Map();
+  let gesture = null;
+  let suppressClick = false;
+  let applyQueued = false;
+  const zoomSpan = () => (fcState.zoom ? fcState.zoom.z1 - fcState.zoom.z0 : count);
+  const zoomZ0 = () => (fcState.zoom ? fcState.zoom.z0 : 0);
+  const setZoom = (start, span) => {
+    const clampedSpan = Math.min(Math.max(span, Math.min(MIN_ZOOM_BANDS, count)), count);
+    const clampedStart = Math.min(Math.max(start, 0), count - clampedSpan);
+    fcState.zoom = clampedSpan >= count
+      ? null
+      : { z0: clampedStart, z1: clampedStart + clampedSpan };
+  };
+
+  const stage = el('div', { class: 'nftf-stage pz-stage' });
+  const track = el('div', { class: 'nftf-track' });
+  rows.forEach((row, index) => {
+    const nameEl = el('span', { class: 'nftf-bar-name nftf-col-name' }, labels[index]);
+    nameEls.push(nameEl);
+    const column = el('button', {
+      type: 'button', class: 'nftf-bar-col nftf-col',
+      'aria-label': row.item.name,
+      onclick: () => { if (!suppressClick) select(index); },
+    },
+      el('span', { class: 'nftf-bar' },
+        el('i', { style: { height: `${((row.item.peakFloor?.eth ?? 0) / (max * 1.2)) * 100}%` } })),
+      el('span', { class: 'nftf-bar-meta' },
+        el('span', { class: 'nftf-bar-icon' }, nftMark(row.item, 'nftf-bar-mark')),
+        nameEl),
+    );
+    columns.push(column);
+    track.append(column);
+  });
+  stage.append(track);
+
+  const LABEL_STEP = 15;
+  const layoutLabels = (width, span, z0) => {
+    const pitch = width / span;
+    const rowsRight = [-Infinity, -Infinity];
+    nameEls.forEach((nameEl, index) => {
+      const cx = (index + 0.5 - z0) * pitch;
+      if (!(cx > -pitch / 2 && cx < width + pitch / 2)) {
+        nameEl.style.visibility = 'hidden';
+        return;
+      }
+      const w = fcLabelWidth(labels[index]) + 6;
+      const left = Math.min(Math.max(cx - w / 2, 0), Math.max(width - w, 0));
+      let placedRow = -1;
+      for (let r = 0; r < 2; r += 1) {
+        if (left >= rowsRight[r] + 4) { placedRow = r; break; }
+      }
+      if (placedRow < 0) {
+        nameEl.style.visibility = 'hidden';
+        return;
+      }
+      rowsRight[placedRow] = left + w;
+      nameEl.style.visibility = '';
+      nameEl.style.transform = `translate(${(left + w / 2 - cx).toFixed(1)}px, ${placedRow * LABEL_STEP}px)`;
+    });
+  };
+
+  const applyZoom = () => {
+    const span = zoomSpan();
+    const z0 = zoomZ0();
+    track.style.width = `${(count / span) * 100}%`;
+    track.style.transform = `translateX(${-(z0 / count) * 100}%)`;
+    const width = stage.clientWidth || 0;
+    if (width > 0) layoutLabels(width, span, z0);
+  };
+  const scheduleApply = () => {
+    if (applyQueued) return;
+    applyQueued = true;
+    requestAnimationFrame(() => { applyQueued = false; applyZoom(); });
+  };
+  fcApplyZoom = applyZoom;
+
+  const coordAtClientX = (clientX) => {
+    const box = stage.getBoundingClientRect();
+    return zoomZ0() + (((clientX - box.left) / box.width) * zoomSpan());
+  };
+  stage.addEventListener('pointerdown', (event) => {
+    try { event.target.setPointerCapture?.(event.pointerId); } catch { /* older engines */ }
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 1) {
+      gesture = { moved: false, winZ0: zoomZ0(), span: zoomSpan(), x0: event.clientX };
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      gesture = {
+        pinch: true, moved: true,
+        dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+        span: zoomSpan(),
+        midCoord: coordAtClientX((a.x + b.x) / 2),
+      };
+      stage.classList.add('is-dragging');
+    }
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (pointers.has(event.pointerId)) {
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    }
+    if (gesture?.pinch && pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const newSpan = gesture.span * (gesture.dist / dist);
+      const box = stage.getBoundingClientRect();
+      const frac = Math.min(Math.max(((a.x + b.x) / 2 - box.left) / box.width, 0), 1);
+      setZoom(gesture.midCoord - frac * newSpan, newSpan);
+      scheduleApply();
+      return;
+    }
+    if (gesture && !gesture.pinch && pointers.size === 1) {
+      const dx = event.clientX - gesture.x0;
+      if (Math.abs(dx) > 4) gesture.moved = true;
+      if (gesture.moved) {
+        stage.classList.add('is-dragging');
+        const box = stage.getBoundingClientRect();
+        const dCoord = -((dx / box.width) * gesture.span);
+        setZoom(gesture.winZ0 + dCoord, gesture.span);
+        scheduleApply();
+      }
+    }
+  });
+  const endPointer = (event) => {
+    const finished = gesture;
+    pointers.delete(event.pointerId);
+    if (pointers.size === 1 && finished?.pinch) {
+      const [remaining] = [...pointers.values()];
+      gesture = { moved: true, winZ0: zoomZ0(), span: zoomSpan(), x0: remaining.x };
+      return;
+    }
+    if (pointers.size) return;
+    gesture = null;
+    stage.classList.remove('is-dragging');
+    if (finished?.moved) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+    }
+  };
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+  stage.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const box = stage.getBoundingClientRect();
+    const frac = Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1);
+    const centreCoord = zoomZ0() + frac * zoomSpan();
+    const newSpan = zoomSpan() * Math.exp(event.deltaY * 0.0015);
+    setZoom(centreCoord - frac * newSpan, newSpan);
+    scheduleApply();
+  }, { passive: false });
+  stage.addEventListener('dblclick', () => {
+    if (!fcState.zoom) return;
+    fcState.zoom = null;
+    applyZoom();
+  });
+
+  host.replaceChildren(el('div', {}, header, stage));
+  select(Math.min(fcState.selected, count - 1));
+  applyZoom();
+}
+
+/* ------------------------------------------------------------ */
+
+function renderTitles() {
+  if ($('nftmTitle')) $('nftmTitle').textContent = t('nft.marketCapTitle');
+  if ($('nftfTitle')) $('nftfTitle').textContent = t('nft.peakFloorTitle');
+  if ($('nftBoardTitle')) $('nftBoardTitle').textContent = t('nft.boardTitle');
+}
+
+function render() {
+  renderTitles();
+  renderYearSwitch();
+  renderFloorChart();
+  renderBoard();
+  renderUpdates();
+  if (mc.data) renderMarketChart();
+}
+
+function init() {
+  render();
+  loadMarket();
+  let resizeTimer;
+  const observer = new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (mc.data) renderMarketChart();
+      fcApplyZoom?.();
+    }, 80);
+  });
+  if ($('nftMarketChart')) observer.observe($('nftMarketChart'));
+  if ($('nftFloorChart')) observer.observe($('nftFloorChart'));
+  window.addEventListener('localechange', render);
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();

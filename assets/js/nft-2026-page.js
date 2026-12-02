@@ -27,7 +27,7 @@ const copy = () => getLocale() === 'id' ? {
   context: 'Studi konteks penting', screened: 'Sudah diperiksa', below: 'di bawah batas',
   partial: 'Sebagian floor langsung tersedia · riset tetap bersumber', ready: 'Floor langsung siap',
   collection: 'Koleksi', launch: 'Peluncuran', broke: 'Tembus 0,1 ETH', peak: 'Floor puncak',
-  volume: 'Volume total', rankLabel: 'Koleksi NFT 2026 diurutkan dari floor puncak terdokumentasi',
+  volume: 'Volume total', rankLabel: 'Koleksi NFT diurutkan dari floor puncak terdokumentasi',
 } : {
   live: 'Live floor', documented: 'Documented', mint: 'Mint', unavailable: 'Unavailable',
   lifetime: 'Lifetime volume', day: '24h volume',
@@ -35,7 +35,7 @@ const copy = () => getLocale() === 'id' ? {
   context: 'Important context cases', screened: 'Screened', below: 'below threshold',
   partial: 'Live floors partially available · research remains sourced', ready: 'Live floors ready',
   collection: 'Collection', launch: 'Launch', broke: 'Broke 0.1 ETH', peak: 'Peak floor',
-  volume: 'Total volume', rankLabel: '2026 NFT collections ranked by documented peak floor',
+  volume: 'Total volume', rankLabel: 'NFT collections ranked by documented peak floor',
 };
 
 /* Pages no longer render a status bar (the readiness line lives in the

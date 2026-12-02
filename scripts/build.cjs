@@ -14,6 +14,12 @@ fs.copyFileSync(path.join(root, 'index.html'), path.join(client, 'index.html'));
 for (const directory of ['assets', 'globe', 'heatmap', 'sentiment', 'projects', 'launchpads', 'cases', '2026-memecoins', 'nft', 'nft-2026', 'airdrops', 'neobank', 'btc-halving', 'moment']) {
   fs.cpSync(path.join(root, directory), path.join(client, directory), { recursive: true });
 }
+/* Round #54: the /nft-2026/ INDEX page is retired — its listing lives at
+   /nft/2026/ now. The detail children under nft-2026/ stay (their paths
+   are link-stable); only the index is dropped from the build output.
+   The source file stays in the tree until it is deleted on GitHub, so
+   the removal happens here, after the directory copy. */
+fs.rmSync(path.join(client, 'nft-2026', 'index.html'), { force: true });
 fs.copyFileSync(
   path.join(root, 'server', 'market-service.mjs'),
   path.join(server, 'market-service.mjs'),

@@ -342,6 +342,15 @@ function pkStepAt(ms) {
   return found;
 }
 
+/* Axis-label measurement in the .chart-axis-label font (10px Inter),
+   the same canvas pattern as the projects/launchpads label passes. */
+let pkMeasureCtx = null;
+function pkLabelWidth(text) {
+  if (!pkMeasureCtx) pkMeasureCtx = document.createElement('canvas').getContext('2d');
+  pkMeasureCtx.font = '10px Inter, Geist, sans-serif';
+  return pkMeasureCtx.measureText(text).width;
+}
+
 function pkLinearTicks(domainMax) {
   const mag = 10 ** Math.floor(Math.log10(domainMax / 4));
   let step = mag * 10;
@@ -366,14 +375,12 @@ function renderPeakChart() {
   const width = Math.max(300, host.clientWidth || 720);
   const height = width < 560 ? 340 : 400;
   const view = {
-    left: width < 560 ? 46 : 54,
+    left: 0, // sized from the y labels below, before any x maths
     right: 16,
     top: 14,
     bottom: 30,
   };
-  view.plotW = width - view.left - view.right;
   view.plotH = height - view.top - view.bottom;
-  const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
 
   /* Step vertices: the curve holds each cumulative value until the
      next case's peak lands, then jumps. One vertex outside each window
@@ -396,6 +403,19 @@ function renderPeakChart() {
   const maxV = Math.max(...winVertices.map((point) => point.v));
   const domainMax = maxV * 1.2;
   const yFor = (v) => view.top + view.plotH - (v / domainMax) * view.plotH;
+
+  /* Round #55: the left gutter is sized from the widest y label at the
+     current scale, measured in the axis font — the old fixed 46/54px
+     gutter clipped "$300.0B" to "00.0B" on phones whose font metrics
+     run wider than the desktop the constants were tuned on. The label
+     is end-anchored 8px left of the axis, so the gutter must hold the
+     label + that offset + a small outer margin, and never shrinks
+     below the old constants. */
+  const yTicks = pkLinearTicks(domainMax);
+  const widestY = Math.max(...yTicks.map((tick) => pkLabelWidth(fmtUsdShort(tick))));
+  view.left = Math.max(width < 560 ? 46 : 54, Math.ceil(widestY) + 12);
+  view.plotW = width - view.left - view.right;
+  const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
   pk.geom = { xFor, yFor, view, width, height, t0, t1 };
 
   const svg = svgEl('svg', {
@@ -405,16 +425,12 @@ function renderPeakChart() {
     'aria-label': 'Cumulative combined peak market cap of every study case, in peak-date order. Arrow keys step through cases.',
   });
 
-  for (const tick of pkLinearTicks(domainMax)) {
-    const y = yFor(tick);
-    svg.append(
-      svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }),
-      svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, fmtUsdShort(tick)),
-    );
-  }
-
-  /* X grid: year ticks thinned to a minimum centre gap, month ticks
-     when the zoomed window drops below a year (the Moment model). */
+  /* X tick data is collected before anything is drawn: year ticks
+     thinned to a minimum centre gap, month ticks when the zoomed
+     window drops below a year (the Moment model). Labels are clamped
+     inside the canvas when drawn, and the first label's box decides
+     whether the baseline "$0" label would crowd it. */
+  const xTicks = [];
   const yearsSpan = (t1 - t0) / (365.25 * 86_400_000);
   const minGap = width < 560 ? 46 : 64;
   if (yearsSpan >= 1) {
@@ -433,10 +449,7 @@ function renderPeakChart() {
     for (const year of tickYears) {
       const x = xFor(Date.UTC(year, 0, 1));
       if (x < view.left - 1 || x > view.left + view.plotW + 1) continue;
-      svg.append(
-        svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
-        svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' }, String(year)),
-      );
+      xTicks.push({ x, label: String(year) });
     }
   } else {
     const monthFmt = new Intl.DateTimeFormat(localeTag(), { month: 'short', timeZone: 'UTC' });
@@ -448,13 +461,11 @@ function renderPeakChart() {
     while (cursor <= t1) {
       if (cursor >= t0) {
         if (monthCount % monthStep === 0) {
-          const x = xFor(cursor);
           const date = new Date(cursor);
-          svg.append(
-            svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
-            svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' },
-              date.getUTCMonth() === 0 ? String(date.getUTCFullYear()) : monthFmt.format(date)),
-          );
+          xTicks.push({
+            x: xFor(cursor),
+            label: date.getUTCMonth() === 0 ? String(date.getUTCFullYear()) : monthFmt.format(date),
+          });
         }
         monthCount += 1;
       }
@@ -462,6 +473,38 @@ function renderPeakChart() {
       next.setUTCMonth(next.getUTCMonth() + 1);
       cursor = next.getTime();
     }
+  }
+
+  /* The "$0" baseline label yields (gridline stays) when its box would
+     touch the first x label's box — the two used to jam together in
+     the bottom-left corner. Boxes are the measured glyph extents. */
+  let dropZeroLabel = false;
+  if (xTicks.length) {
+    const zeroW = pkLabelWidth(fmtUsdShort(0));
+    const zeroBox = { l: view.left - 8 - zeroW, r: view.left - 8, t: yFor(0) - 6, b: yFor(0) + 6 };
+    const first = xTicks[0];
+    const half = pkLabelWidth(first.label) / 2;
+    const cx = Math.min(Math.max(first.x, half + 2), width - half - 2);
+    const firstBox = { l: cx - half, r: cx + half, t: height - 18, b: height - 6 };
+    dropZeroLabel = zeroBox.l < firstBox.r + 2 && firstBox.l < zeroBox.r + 2
+      && zeroBox.t < firstBox.b + 2 && firstBox.t < zeroBox.b + 2;
+  }
+
+  for (const tick of yTicks) {
+    const y = yFor(tick);
+    svg.append(svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }));
+    if (tick !== 0 || !dropZeroLabel) {
+      svg.append(svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, fmtUsdShort(tick)));
+    }
+  }
+
+  for (const { x, label } of xTicks) {
+    const half = pkLabelWidth(label) / 2;
+    const labelX = Math.min(Math.max(x, half + 2), width - half - 2);
+    svg.append(
+      svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
+      svgEl('text', { class: 'chart-axis-label', x: labelX, y: height - 8, 'text-anchor': 'middle' }, label),
+    );
   }
 
   let line = '';
@@ -483,12 +526,20 @@ function renderPeakChart() {
   pk.hoverLayer = svgEl('g', { class: 'moment-hover-layer' });
   plot.append(pk.hoverLayer);
 
-  /* The pinned step's marker, when it sits inside the window. */
+  /* The pinned step's crosshair + marker, when it sits inside the
+     window: dashed guides (the Moment cursor's styling) run from the
+     point down to the x-axis and across to the y-axis, so the pinned
+     value reads against both axes. Recomputed on every render, so
+     they track pan/zoom; absent when the step is out of window. */
   const selected = pk.steps[pk.selected];
   if (selected && selected.t >= t0 && selected.t <= t1) {
+    const sx = xFor(selected.t);
+    const sy = yFor(selected.cum);
     plot.append(
-      svgEl('circle', { class: 'peak-sel-ring', cx: xFor(selected.t), cy: yFor(selected.cum), r: 11 }),
-      svgEl('circle', { class: 'peak-sel-dot', cx: xFor(selected.t), cy: yFor(selected.cum), r: 6 }),
+      svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
+      svgEl('line', { class: 'moment-hover-line', x1: view.left, x2: sx, y1: sy, y2: sy }),
+      svgEl('circle', { class: 'peak-sel-ring', cx: sx, cy: sy, r: 11 }),
+      svgEl('circle', { class: 'peak-sel-dot', cx: sx, cy: sy, r: 6 }),
     );
   }
 
@@ -561,6 +612,9 @@ function renderPeakChart() {
       svgEl('line', {
         class: 'moment-hover-line', x1: x, x2: x,
         y1: geom.view.top, y2: geom.view.top + geom.view.plotH,
+      }),
+      svgEl('line', {
+        class: 'moment-hover-line', x1: geom.view.left, x2: x, y1: y, y2: y,
       }),
       svgEl('circle', { class: 'moment-hover-dot', cx: x, cy: y, r: 4.5 }),
     );

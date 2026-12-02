@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script>try{var cbPt=+sessionStorage.getItem('cb-pt');sessionStorage.removeItem('cb-pt');if(cbPt&&Date.now()-cbPt<10000&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NFT History — The 1 ETH Club — Crypto Bros</title>
-<meta name="description" content="The NFT collections whose floor broke above 1 ETH: launch, mint, the break, the documented peak floor, and the lore behind each run. A collection qualifies on a documented peak floor of 1 ETH or more together with lifetime volume of 25 ETH or more.">
+<title>NFT — Crypto Bros</title>
+<meta name="description" content="The NFT collections that broke their line — the historical 1 ETH club and the 2026 breakouts above 0.1 ETH — ranked by documented peak floor, with the total NFT market cap chart and a page for every crossing year.">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
 </head>
-<body>
+<body data-nft-year="all">
 <a class="skip" href="#collections">Skip to the collections</a>
 <header class="site-head">
   <div class="wrap head-inner">
@@ -26,35 +26,33 @@
 <main class="wrap">
   <section class="route-hero cases-hero">
     <div>
-      <h2>NFT history — the 1 ETH club</h2>
-      <p>Ten collections whose floor broke above <strong>1 ETH</strong> — the line that separated curiosities from blue chips. Each entry records the mint, the break, the peak floor and the story between them. Historical qualifiers reached a documented peak floor of <strong>1 ETH</strong> and lifetime volume of <strong>25 ETH</strong>; today’s floor is shown separately.</p>
-      <p class="hero-meta">Research cutoff <strong id="researchCutoff">—</strong></p>
-    </div>
-    <div class="hero-kpis">
-      <article><span>Collections qualified</span><strong id="kpiQualified">—</strong><small id="kpiQualifiedSub">checking both conditions</small></article>
-      <article><span>Combined lifetime volume</span><strong id="kpiVolume">—</strong><small id="kpiVolumeSub">where a source is available</small></article>
-      <article><span>Highest peak floor</span><strong id="kpiPeak">—</strong><small>documented peak across the set</small></article>
-      <article><span>Above 1 ETH today</span><strong id="kpiAbove">—</strong><small id="kpiAboveSub">checking live floors</small></article>
+      <h2>NFT</h2>
     </div>
   </section>
 
-  <section class="panel" id="ranking">
+  <div class="nft-controls" id="nftYearSwitch"></div>
+
+  <section class="panel nft-market-panel">
     <div class="panel-head">
-      <div>
-        <h2>The 1 ETH club, ranked by peak floor</h2>
-      </div>
+      <div><h2 id="nftmTitle">Total NFT market cap</h2></div>
     </div>
-    <div id="nftRanking"></div>
+    <div id="nftmCursor" class="moment-cursor num" aria-live="polite"></div>
+    <div class="moment-chart-wrap"><div id="nftMarketChart" class="chart-shadcn"><div class="panel-loading"><span class="spinner"></span> Loading chart…</div></div></div>
+    <div id="nftmReadout" class="peak-readout"></div>
+  </section>
+
+  <section class="panel nft-floor-panel">
+    <div class="panel-head">
+      <div><h2 id="nftfTitle">Peak floor by collection</h2></div>
+    </div>
+    <div id="nftFloorChart"><div class="panel-loading"><span class="spinner"></span> Loading chart…</div></div>
   </section>
 
   <section class="panel" id="collections">
     <div class="panel-head">
-      <div>
-        <h2>Collections, sorted by documented peak floor</h2>
-        <p class="panel-sub" id="providerState">Checking data providers…</p>
-      </div>
+      <div><h2 id="nftBoardTitle">Collections, ranked by peak floor</h2></div>
     </div>
-    <div class="nft-grid" id="nftGrid"><div class="panel-loading"><span class="spinner"></span> Loading collections…</div></div>
+    <div id="nftBoard"><div class="panel-loading"><span class="spinner"></span> Loading collections…</div></div>
   </section>
 
   <section class="panel doc-section">
@@ -63,23 +61,10 @@
     <p class="doc-note">Each update links to its source.</p>
   </section>
 
-  <details class="panel method-disclosure">
-    <summary>Inclusion method</summary>
-    <ol>
-      <li>The collection has a documented peak floor of 1 ETH or more <em>and</em> documented lifetime trading volume of 25 ETH or more. Both are required; either alone is not enough.</li>
-      <li>The 1 ETH break is dated at the granularity the sources support — a month stays a month. Where no public source dates the first print above the line, the entry says so instead of estimating one.</li>
-      <li>Lifetime volume means cumulative collection trading volume, not a rolling window. It is read from the OpenSea V2 collection stats endpoint through a server-side provider. Where no key is configured it is reported as unavailable and the collection's qualification stays pending — a 24h volume is never substituted for it.</li>
-      <li>The peak-floor condition is historical. A collection that once met it remains a qualifier even if today's floor is lower.</li>
-      <li>Launch date, mint price, and supply are attributable to the project or to a publication, and are shown at the granularity the source supports — a month stays a month.</li>
-      <li>Peak floor is stated only where a single figure is sourced, with the tracker that recorded it named on the collection’s page. Where trackers disagree, the note says so.</li>
-      <li>Live floors come from the CoinGecko NFT collections API and OpenSea, and are never mixed with historical figures without a label.</li>
-    </ol>
-  </details>
-
 </main>
 
-<footer class="site-foot wrap"><p>Live floors: <a href="https://www.coingecko.com/en/nft" target="_blank" rel="noreferrer">CoinGecko NFT</a> · historical claims are linked per collection</p><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
+<footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="module" src="/assets/js/theme.js"></script>
-<script type="module" src="/assets/js/nft-page.js"></script>
+<script type="module" src="/assets/js/nft-index.js"></script>
 </body>
 </html>

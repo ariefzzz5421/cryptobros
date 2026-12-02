@@ -81,7 +81,7 @@ function buildColumns(nav, current) {
         '/projects/': 'route.projects',
         '/launchpads/': 'route.launchpads', '/cases/': 'route.cases', '/airdrops/': 'route.airdrops',
         '/neobank/': 'route.neobank', '/2026-memecoins/': 'route.breakouts',
-        '/nft/': 'route.nft', '/nft-2026/': 'route.nft2026',
+        '/nft/': 'route.nft',
       })[route.href];
       label.textContent = t(routeKey, route.label);
       copy.append(label);

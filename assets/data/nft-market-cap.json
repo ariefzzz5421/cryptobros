@@ -1,0 +1,152 @@
+{
+  "$comment": "Total NFT market cap — CoinGecko Global NFT Stats, baked snapshot (round #54).\nDEFINITION: CoinGecko's global NFT market cap is the sum of the market caps of the NFT collections it tracks across 17 chains, counting only collections it has assigned a market-cap rank to. Page text (May 2026 capture): 'The chart below shows the total market cap & volume of NFT collections tracked across 17 chains. Only the collections that we have assigned a market cap rank to will be counted.' A collection's market cap is its floor price multiplied by its total supply. Tracked universe was ~1,976 ranked collections as of Sep 2026 (findweb3). Contrast NFTGo's definition, from its own archived methodology text: 'The market capitalization based on the last price of each NFT in all collections listed on NFTGo' — last-sale pricing over an unranked universe, which is why NFTGo's 2022 peak (~$35B) runs about 2x CoinGecko's (~$17B).\nGRANULARITY: Irregular point-in-time readings, roughly monthly (26 points, 2024-11-14 to 2026-05-11). CoinGecko's underlying series is daily, but only archived page captures were extractable here. Values are the provider's displayed totals, published rounded to 3 significant figures (e.g. '$7.41 Billion') and stored below as the corresponding USD integers. No interpolation, smoothing, or back-filling was performed.\nPROVIDER: CoinGecko — Global NFT Stats (https://www.coingecko.com/en/nft/global-stats). Values extracted from Internet Archive captures of the live page; each point carries its capture URL. The live page and API are bot-blocked from this research environment, so archived captures are the extraction route.\nSEAMS AND GAPS:\n- COVERAGE GAP (span dropped as unverifiable): No provider series for Jan 2020 - Oct 2024 could be extracted in this environment. CoinGecko's Global NFT Stats page was first archived on 2024-10-05, and the live page/API are bot-blocked here (Cloudflare challenge on direct fetch, HTTP 403 via the reading tool). CoinGecko's underlying daily series demonstrably extends back to at least April 2022 (per Cointelegraph's reading of its chart), but those values could not be extracted point-by-point. Boom-era magnitudes are therefore documented as cross-checks only. No interpolation or back-filling was performed.\n- EXCLUDED PROVIDER ANOMALY: The earliest archived capture (2024-10-05, the page's launch period) displayed a global NFT market cap of $67.1B — 12.6x the next reading 40 days later (2024-11-14: $5.33B), with no corresponding market event and inconsistent with every other provider's Oct 2024 scale (low single-digit billions). Treated as a provider launch-period display artifact / methodology break and excluded from points; recorded here for transparency. Capture: https://web.archive.org/web/20241005091808/https://www.coingecko.com/en/nft/global-stats\n- PRECISION: Values are CoinGecko's displayed totals, published rounded to 3 significant figures ($0.01B resolution). Intra-month peaks and troughs between captures are not represented; in particular the December 2024 intra-month peak (~$10.8B per Cointelegraph) falls between the 2024-12-04 and 2024-12-25 captures.\n- DUPLICATE CAPTURE MERGED: Two captures on 2025-05-28 (02:08 and 05:32 UTC) displayed the identical value ($4.57B) and are delivered as a single point.\n- SERIES END: The latest archived capture is 2026-05-11. CoinGecko's September 2026 value ($2.21B, via findweb3) is recorded as a cross-check, not a point.\n- PROVIDERS CHECKED AND NOT USED: The Block — its NFT data section lists 7 charts (NFT trade volume by chain, monthly marketplace volume, marketplace volume share, monthly active addresses, Ethereum mints, monthly marketplace revenue, monthly marketplace fees); no total NFT market-cap series exists there. NFTGo — a market-cap chart exists on its site, but its API has moved to key-gated data-api.nftgo.io (no key available in this environment; legacy api.nftgo.io endpoints return 404) and its archived pages are client-rendered shells with no embedded series data; its last-sale-price definition also diverges ~2x from CoinGecko at the 2022 peak. CryptoSlam — sales-volume index; no public global market-cap time series found. IntoTheBlock — NFT analytics behind login; not extractable. CoinMarketCap — its /nft section exposes no historical global market-cap series. DappRadar — publishes market-cap figures in articles and reports (used for cross-checks) but offers no machine-readable historical series that could be extracted.\n- NO STITCHING: All delivered points come from a single provider (CoinGecko) and a single metric definition. No second provider's values were stitched into the series; independent figures appear only in crossChecks with their verdicts.\nANCHOR: the Apr 2022 boom peak (~$17B) is documented by two converging sources — CoinGecko's own chart as reported by Cointelegraph (Jan 2026) and DappRadar's figure via CryptoRank (Feb 2026) — and is carried as an isolated anchor point, never stitched into the measured series. NFTGo's ~$35B peak was rejected: its last-sale-price definition runs ~2x CoinGecko's floor x supply definition.\nPoints are CoinGecko's displayed totals read from Internet Archive captures of the live stats page; each point keeps its capture URL. No interpolation, smoothing, back-filling, or provider stitching.",
+  "asOf": "2026-05-11",
+  "provider": "CoinGecko — Global NFT Stats",
+  "points": [
+    {
+      "date": "2024-11-14",
+      "totalMarketCapUsd": 5330000000,
+      "sourceUrl": "https://web.archive.org/web/20241114013702/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2024-11-21",
+      "totalMarketCapUsd": 5520000000,
+      "sourceUrl": "https://web.archive.org/web/20241121120938/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2024-11-22",
+      "totalMarketCapUsd": 5870000000,
+      "sourceUrl": "https://web.archive.org/web/20241122125127/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2024-12-04",
+      "totalMarketCapUsd": 8540000000,
+      "sourceUrl": "https://web.archive.org/web/20241204164143/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2024-12-25",
+      "totalMarketCapUsd": 8430000000,
+      "sourceUrl": "https://web.archive.org/web/20241225153218/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-01-19",
+      "totalMarketCapUsd": 7410000000,
+      "sourceUrl": "https://web.archive.org/web/20250119134514/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-03-11",
+      "totalMarketCapUsd": 3490000000,
+      "sourceUrl": "https://web.archive.org/web/20250311200138/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-03-30",
+      "totalMarketCapUsd": 3450000000,
+      "sourceUrl": "https://web.archive.org/web/20250330005913/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-05-28",
+      "totalMarketCapUsd": 4570000000,
+      "sourceUrl": "https://web.archive.org/web/20250528020845/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-06-13",
+      "totalMarketCapUsd": 4090000000,
+      "sourceUrl": "https://web.archive.org/web/20250613065754/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-06-29",
+      "totalMarketCapUsd": 3510000000,
+      "sourceUrl": "https://web.archive.org/web/20250629232232/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-07-31",
+      "totalMarketCapUsd": 6650000000,
+      "sourceUrl": "https://web.archive.org/web/20250731172350/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-08-29",
+      "totalMarketCapUsd": 6450000000,
+      "sourceUrl": "https://web.archive.org/web/20250829073810/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-09-03",
+      "totalMarketCapUsd": 6190000000,
+      "sourceUrl": "https://web.archive.org/web/20250903045455/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-10-03",
+      "totalMarketCapUsd": 6240000000,
+      "sourceUrl": "https://web.archive.org/web/20251003051414/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-11-04",
+      "totalMarketCapUsd": 3520000000,
+      "sourceUrl": "https://web.archive.org/web/20251104211005/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-11-21",
+      "totalMarketCapUsd": 2760000000,
+      "sourceUrl": "https://web.archive.org/web/20251121115345/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-11-24",
+      "totalMarketCapUsd": 2980000000,
+      "sourceUrl": "https://web.archive.org/web/20251124215525/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-12-08",
+      "totalMarketCapUsd": 3120000000,
+      "sourceUrl": "https://web.archive.org/web/20251208205507/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-12-17",
+      "totalMarketCapUsd": 2750000000,
+      "sourceUrl": "https://web.archive.org/web/20251217150349/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2025-12-28",
+      "totalMarketCapUsd": 2320000000,
+      "sourceUrl": "https://web.archive.org/web/20251228041309/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2026-02-01",
+      "totalMarketCapUsd": 1850000000,
+      "sourceUrl": "https://web.archive.org/web/20260201032411/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2026-03-11",
+      "totalMarketCapUsd": 1510000000,
+      "sourceUrl": "https://web.archive.org/web/20260311062916/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2026-04-10",
+      "totalMarketCapUsd": 1580000000,
+      "sourceUrl": "https://web.archive.org/web/20260410134405/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2026-04-13",
+      "totalMarketCapUsd": 1590000000,
+      "sourceUrl": "https://web.archive.org/web/20260413015544/https://www.coingecko.com/en/nft/global-stats"
+    },
+    {
+      "date": "2026-05-11",
+      "totalMarketCapUsd": 1920000000,
+      "sourceUrl": "https://web.archive.org/web/20260511145424/https://www.coingecko.com/en/nft/global-stats"
+    }
+  ],
+  "anchor": {
+    "date": "2022-04",
+    "totalMarketCapUsd": 17000000000,
+    "label": "Apr 2022 cycle peak",
+    "sources": [
+      {
+        "label": "Cointelegraph — NFT Supply Surges as Sales and Prices Slide in 2025",
+        "url": "https://cointelegraph.com/news/nft-supply-growth-sales-decline-2025"
+      },
+      {
+        "label": "CryptoRank — NFT Market Cap Plummets Below $1.5B (DappRadar figure)",
+        "url": "https://cryptorank.io/news/feed/f3408-nft-market-cap-plummets-below-1-5b"
+      }
+    ]
+  }
+}
