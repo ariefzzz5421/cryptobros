@@ -7077,3 +7077,59 @@ html.pt-enter main { animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) 
 .nft-table { min-width: 780px; }
 .nft-table .nft-chain-cell { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .nft-table td:nth-child(5) { white-space: normal; }
+
+/* ---- Settings disclosure (round 56): the drawer foot is one button —
+   gear + label + chevron — and the theme row and language rows live in
+   its collapsible panel, animated with the grid-rows 0fr→1fr technique
+   on the standard easing. visibility keeps a collapsed panel out of the
+   tab order and the accessibility tree while it is shut. ---- */
+.nav-settings-toggle {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  color: var(--ink-2);
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out);
+}
+.nav-settings-toggle:hover { color: var(--ink); background: var(--ink-05); }
+.nav-settings-toggle-label { color: var(--ink); font-size: 14px; font-weight: 600; }
+.nav-settings-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  transition: transform var(--dur-short) cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-settings.is-open .nav-settings-chevron { transform: rotate(180deg); }
+.nav-settings-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dur-short) cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear var(--dur-short);
+}
+.nav-settings.is-open .nav-settings-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--dur-short) cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+.nav-settings-panel-inner { min-height: 0; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-settings-panel,
+  .nav-settings.is-open .nav-settings-panel,
+  .nav-settings-chevron { transition: none; }
+}
