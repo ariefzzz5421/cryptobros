@@ -1,0 +1,1256 @@
+{
+ "$comment": "Baked sector market-cap research (round #72). Series values are carried EXACTLY from the four research files in ~/workspace/meme-ever-100m/ (sector-stablecoin/memecoin/ai/rwa.json); per-point sources were dropped in the bake and are preserved per sector in sourceNote, with the research caveats in notes — backend only, the UI shows no methodology prose. Stablecoin: DeFiLlama month-end total circulating USD-pegged cap, 2020-01..2026-12 (final point is the partial 2026-12-02 value). Memecoin/AI/RWA: CoinGecko category totals as printed (Internet Archive captures) + the live categories API for the final point; memecoin 2020+H1 2021 points are labelled Dogecoin-only proxies in the research, and the AI 2020-12-31 point is a labelled FET+AGIX+OCEAN anchor — neither is a full-sector 2020 total. RWA category exists only from 2023-05. Player market caps are a single 2026-12-02 pull; shareOfSector is baked only where the research computed it (stablecoins) — the page computes shares for the other sectors from each player cap over the sector latest total.",
+ "asOf": "2026-12-02",
+ "sectors": [
+  {
+   "id": "stablecoin",
+   "series": [
+    {
+     "date": "2020-01-31",
+     "totalMcapUsd": 5227731770
+    },
+    {
+     "date": "2020-02-29",
+     "totalMcapUsd": 5228267847
+    },
+    {
+     "date": "2020-03-31",
+     "totalMcapUsd": 5498138723
+    },
+    {
+     "date": "2020-04-30",
+     "totalMcapUsd": 9147709621
+    },
+    {
+     "date": "2020-05-31",
+     "totalMcapUsd": 10585131167
+    },
+    {
+     "date": "2020-06-30",
+     "totalMcapUsd": 11358684065
+    },
+    {
+     "date": "2020-07-31",
+     "totalMcapUsd": 12945812636
+    },
+    {
+     "date": "2020-08-31",
+     "totalMcapUsd": 16279057059
+    },
+    {
+     "date": "2020-09-30",
+     "totalMcapUsd": 19222857909
+    },
+    {
+     "date": "2020-10-31",
+     "totalMcapUsd": 21187516730
+    },
+    {
+     "date": "2020-11-30",
+     "totalMcapUsd": 23608212131
+    },
+    {
+     "date": "2020-12-31",
+     "totalMcapUsd": 27064709571
+    },
+    {
+     "date": "2021-01-31",
+     "totalMcapUsd": 36629440690
+    },
+    {
+     "date": "2021-02-28",
+     "totalMcapUsd": 50754791523
+    },
+    {
+     "date": "2021-03-31",
+     "totalMcapUsd": 62752974035
+    },
+    {
+     "date": "2021-04-30",
+     "totalMcapUsd": 83556785591
+    },
+    {
+     "date": "2021-05-31",
+     "totalMcapUsd": 102348701327
+    },
+    {
+     "date": "2021-06-30",
+     "totalMcapUsd": 109619475146
+    },
+    {
+     "date": "2021-07-31",
+     "totalMcapUsd": 114659783689
+    },
+    {
+     "date": "2021-08-31",
+     "totalMcapUsd": 118042455335
+    },
+    {
+     "date": "2021-09-30",
+     "totalMcapUsd": 127364889499
+    },
+    {
+     "date": "2021-10-31",
+     "totalMcapUsd": 131866937682
+    },
+    {
+     "date": "2021-11-30",
+     "totalMcapUsd": 148381856884
+    },
+    {
+     "date": "2021-12-31",
+     "totalMcapUsd": 162531043270
+    },
+    {
+     "date": "2022-01-31",
+     "totalMcapUsd": 173200809250
+    },
+    {
+     "date": "2022-02-28",
+     "totalMcapUsd": 184064105121
+    },
+    {
+     "date": "2022-03-31",
+     "totalMcapUsd": 187092546607
+    },
+    {
+     "date": "2022-04-30",
+     "totalMcapUsd": 186782229761
+    },
+    {
+     "date": "2022-05-31",
+     "totalMcapUsd": 158721640193
+    },
+    {
+     "date": "2022-06-30",
+     "totalMcapUsd": 152784384063
+    },
+    {
+     "date": "2022-07-31",
+     "totalMcapUsd": 152825331475
+    },
+    {
+     "date": "2022-08-31",
+     "totalMcapUsd": 152587375064
+    },
+    {
+     "date": "2022-09-30",
+     "totalMcapUsd": 149484558065
+    },
+    {
+     "date": "2022-10-31",
+     "totalMcapUsd": 145621373142
+    },
+    {
+     "date": "2022-11-30",
+     "totalMcapUsd": 141039156363
+    },
+    {
+     "date": "2022-12-31",
+     "totalMcapUsd": 137435385366
+    },
+    {
+     "date": "2023-01-31",
+     "totalMcapUsd": 136598667362
+    },
+    {
+     "date": "2023-02-28",
+     "totalMcapUsd": 134572320015
+    },
+    {
+     "date": "2023-03-31",
+     "totalMcapUsd": 131697534050
+    },
+    {
+     "date": "2023-04-30",
+     "totalMcapUsd": 129867586041
+    },
+    {
+     "date": "2023-05-31",
+     "totalMcapUsd": 128862536334
+    },
+    {
+     "date": "2023-06-30",
+     "totalMcapUsd": 127665226387
+    },
+    {
+     "date": "2023-07-31",
+     "totalMcapUsd": 126096204011
+    },
+    {
+     "date": "2023-08-31",
+     "totalMcapUsd": 125260005831
+    },
+    {
+     "date": "2023-09-30",
+     "totalMcapUsd": 124293768001
+    },
+    {
+     "date": "2023-10-31",
+     "totalMcapUsd": 124562628757
+    },
+    {
+     "date": "2023-11-30",
+     "totalMcapUsd": 128609704258
+    },
+    {
+     "date": "2023-12-31",
+     "totalMcapUsd": 130406634846
+    },
+    {
+     "date": "2024-01-31",
+     "totalMcapUsd": 135519821511
+    },
+    {
+     "date": "2024-02-29",
+     "totalMcapUsd": 140762157230
+    },
+    {
+     "date": "2024-03-31",
+     "totalMcapUsd": 150352716923
+    },
+    {
+     "date": "2024-04-30",
+     "totalMcapUsd": 159386852725
+    },
+    {
+     "date": "2024-05-31",
+     "totalMcapUsd": 160121186809
+    },
+    {
+     "date": "2024-06-30",
+     "totalMcapUsd": 160678468786
+    },
+    {
+     "date": "2024-07-31",
+     "totalMcapUsd": 163456389377
+    },
+    {
+     "date": "2024-08-31",
+     "totalMcapUsd": 169819649732
+    },
+    {
+     "date": "2024-09-30",
+     "totalMcapUsd": 172013939175
+    },
+    {
+     "date": "2024-10-31",
+     "totalMcapUsd": 172214411101
+    },
+    {
+     "date": "2024-11-30",
+     "totalMcapUsd": 192758208538
+    },
+    {
+     "date": "2024-12-31",
+     "totalMcapUsd": 202425643738
+    },
+    {
+     "date": "2025-01-31",
+     "totalMcapUsd": 215218894982
+    },
+    {
+     "date": "2025-02-28",
+     "totalMcapUsd": 222103463523
+    },
+    {
+     "date": "2025-03-31",
+     "totalMcapUsd": 230106224024
+    },
+    {
+     "date": "2025-04-30",
+     "totalMcapUsd": 236506941015
+    },
+    {
+     "date": "2025-05-31",
+     "totalMcapUsd": 241128022280
+    },
+    {
+     "date": "2025-06-30",
+     "totalMcapUsd": 246974571311
+    },
+    {
+     "date": "2025-07-31",
+     "totalMcapUsd": 260074638869
+    },
+    {
+     "date": "2025-08-31",
+     "totalMcapUsd": 277368659662
+    },
+    {
+     "date": "2025-09-30",
+     "totalMcapUsd": 291709834806
+    },
+    {
+     "date": "2025-10-31",
+     "totalMcapUsd": 301111481611
+    },
+    {
+     "date": "2025-11-30",
+     "totalMcapUsd": 300740402095
+    },
+    {
+     "date": "2025-12-31",
+     "totalMcapUsd": 302397765230
+    },
+    {
+     "date": "2026-01-31",
+     "totalMcapUsd": 299004036225
+    },
+    {
+     "date": "2026-02-28",
+     "totalMcapUsd": 301435523066
+    },
+    {
+     "date": "2026-03-31",
+     "totalMcapUsd": 305705899449
+    },
+    {
+     "date": "2026-04-30",
+     "totalMcapUsd": 309139180672
+    },
+    {
+     "date": "2026-05-31",
+     "totalMcapUsd": 309119001079
+    },
+    {
+     "date": "2026-06-30",
+     "totalMcapUsd": 300712383025
+    },
+    {
+     "date": "2026-07-31",
+     "totalMcapUsd": 294635958611
+    },
+    {
+     "date": "2026-08-31",
+     "totalMcapUsd": 298100624302
+    },
+    {
+     "date": "2026-09-30",
+     "totalMcapUsd": 302827849529
+    },
+    {
+     "date": "2026-10-31",
+     "totalMcapUsd": 295715925723
+    },
+    {
+     "date": "2026-11-30",
+     "totalMcapUsd": 280394496613
+    },
+    {
+     "date": "2026-12-02",
+     "totalMcapUsd": 280615430052
+    }
+   ],
+   "players": [
+    {
+     "name": "Tether",
+     "symbol": "USDT",
+     "coingeckoId": "tether",
+     "mcapNowUsd": 173172910553,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/325/large/Tether.png?1696501661",
+     "launchYear": 2014,
+     "shareOfSector": 61.71
+    },
+    {
+     "name": "USD Coin",
+     "symbol": "USDC",
+     "coingeckoId": "usd-coin",
+     "mcapNowUsd": 68761167764,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
+     "launchYear": 2018,
+     "shareOfSector": 24.5
+    },
+    {
+     "name": "Ethena USDe",
+     "symbol": "USDe",
+     "coingeckoId": "ethena-usde",
+     "mcapNowUsd": 4831758635,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/33613/large/usde.png?1733810059",
+     "launchYear": 2024,
+     "shareOfSector": 1.72
+    },
+    {
+     "name": "Sky Dollar",
+     "symbol": "USDS",
+     "coingeckoId": "usds",
+     "mcapNowUsd": 3832584667,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/39926/large/usds.webp?1726666683",
+     "launchYear": 2024,
+     "shareOfSector": 1.37
+    },
+    {
+     "name": "Dai",
+     "symbol": "DAI",
+     "coingeckoId": "dai",
+     "mcapNowUsd": 3703141849,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/9956/large/Badge_Dai.png?1696509996",
+     "launchYear": 2017,
+     "shareOfSector": 1.32
+    },
+    {
+     "name": "Ripple USD",
+     "symbol": "RLUSD",
+     "coingeckoId": "ripple-usd",
+     "mcapNowUsd": 2856395719,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/39651/large/RLUSD_200x200_%281%29.png?1727376633",
+     "launchYear": 2024,
+     "shareOfSector": 1.02
+    },
+    {
+     "name": "Global Dollar",
+     "symbol": "USDG",
+     "coingeckoId": "global-dollar",
+     "mcapNowUsd": 2604945422,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/51281/large/GDN_USDG_Token_200x200.png?1730484111",
+     "launchYear": 2024,
+     "shareOfSector": 0.93
+    },
+    {
+     "name": "World Liberty Financial USD",
+     "symbol": "USD1",
+     "coingeckoId": "usd1-wlfi",
+     "mcapNowUsd": 2415173158,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/54977/large/USD1_1000x1000_transparent.png?1749297002",
+     "launchYear": 2025,
+     "shareOfSector": 0.86
+    }
+   ],
+   "sourceNote": "DeFiLlama stablecoins.llama.fi/stablecoincharts/all (totalCirculatingUSD.peggedUSD), pulled 2026-12-02. Daily series downsampled to MONTH-END closes (last daily observation in each calendar month). The final point (2026-12) is a partial month: the 2026-12-02 value, the latest available.",
+   "notes": [
+    "USDS and DAI (Sky, ex-MakerDAO) are two tickers of one 1:1-convertible complex; treat their combined ~$7.54B (DeFiLlama basis) as one player economically. DeFiLlama's circulating figures for USDS ($3.83B) and DAI ($3.70B) are materially below CoinGecko's market caps ($6.98B / $4.33B) because the two sources treat protocol-held/locked balances differently; shares here use the DeFiLlama basis to stay consistent with the series.",
+    "Backing models differ inside the top 8: USDT, USDC, RLUSD, USDG and USD1 are fiat-backed (reserve attestations, not full audits — Tether publishes BDO attestations); USDe is crypto-backed delta-neutral (Ethena: staked ETH + short perps, no fiat reserve account); DAI/USDS are overcollateralized crypto/RWA-backed (Sky). Market cap alone does not imply equal risk.",
+    "May 2022 TerraUSD (UST) collapse is visible in the series: month-end total fell $28.06B from Apr 2022 ($186.78B) to May 2022 ($158.72B) as ~$18.7B of UST exited and USDT saw heavy redemptions.",
+    "March 2023 shows the USDC/SVB depeg dip ($134.57B Feb -> $131.70B Mar month-end); the sector's post-Terra trough was Sep-Oct 2023 at ~$124.3-124.6B.",
+    "Month-end series peak is Apr 2026 at $309.14B; the sector has since contracted to ~$280.6B (Dec 2, 2026), so the latest point is below the all-time high.",
+    "USD1 (World Liberty Financial, launched Mar 2025) grew to #8 largely via one institutional settlement flow (the $2B MGX/Binance deal settled in USD1); its cap is concentrated rather than organic retail float.",
+    "DeFiLlama counts 362 USD-pegged assets; the long tail (~6.6% of the total) includes algorithmic and lightly-attested coins whose caps are softer than the top 8."
+   ],
+   "asOf": "2026-12-02"
+  },
+  {
+   "id": "memecoin",
+   "series": [
+    {
+     "date": "2020-03-23",
+     "totalMcapUsd": 214107250
+    },
+    {
+     "date": "2020-07-11",
+     "totalMcapUsd": 444109666
+    },
+    {
+     "date": "2020-11-08",
+     "totalMcapUsd": 341130758
+    },
+    {
+     "date": "2020-12-19",
+     "totalMcapUsd": 501458508
+    },
+    {
+     "date": "2021-01-29",
+     "totalMcapUsd": 7099056523
+    },
+    {
+     "date": "2021-02-08",
+     "totalMcapUsd": 9618157866
+    },
+    {
+     "date": "2021-04-09",
+     "totalMcapUsd": 7977371631
+    },
+    {
+     "date": "2021-04-19",
+     "totalMcapUsd": 51066044872
+    },
+    {
+     "date": "2021-04-29",
+     "totalMcapUsd": 41041019128
+    },
+    {
+     "date": "2021-05-08",
+     "totalMcapUsd": 88200000000
+    },
+    {
+     "date": "2021-10-29",
+     "totalMcapUsd": 82600000000
+    },
+    {
+     "date": "2021-11-06",
+     "totalMcapUsd": 74400000000
+    },
+    {
+     "date": "2021-12-16",
+     "totalMcapUsd": 49600000000
+    },
+    {
+     "date": "2022-04-16",
+     "totalMcapUsd": 34900000000
+    },
+    {
+     "date": "2022-05-16",
+     "totalMcapUsd": 19000000000
+    },
+    {
+     "date": "2022-06-21",
+     "totalMcapUsd": 14500000000
+    },
+    {
+     "date": "2022-09-29",
+     "totalMcapUsd": 15300000000
+    },
+    {
+     "date": "2022-10-08",
+     "totalMcapUsd": 15700000000
+    },
+    {
+     "date": "2022-11-01",
+     "totalMcapUsd": 27600000000
+    },
+    {
+     "date": "2022-11-09",
+     "totalMcapUsd": 18000000000
+    },
+    {
+     "date": "2022-12-18",
+     "totalMcapUsd": 16500000000
+    },
+    {
+     "date": "2023-01-19",
+     "totalMcapUsd": 18500000000
+    },
+    {
+     "date": "2023-02-16",
+     "totalMcapUsd": 21900000000
+    },
+    {
+     "date": "2023-03-09",
+     "totalMcapUsd": 17900000000
+    },
+    {
+     "date": "2023-04-30",
+     "totalMcapUsd": 19000000000
+    },
+    {
+     "date": "2023-05-10",
+     "totalMcapUsd": 17700000000
+    },
+    {
+     "date": "2023-06-27",
+     "totalMcapUsd": 15300000000
+    },
+    {
+     "date": "2023-08-04",
+     "totalMcapUsd": 17000000000
+    },
+    {
+     "date": "2023-09-21",
+     "totalMcapUsd": 14000000000
+    },
+    {
+     "date": "2023-10-15",
+     "totalMcapUsd": 13700000000
+    },
+    {
+     "date": "2023-11-08",
+     "totalMcapUsd": 17100000000
+    },
+    {
+     "date": "2023-12-12",
+     "totalMcapUsd": 22500000000
+    },
+    {
+     "date": "2024-01-17",
+     "totalMcapUsd": 21400000000
+    },
+    {
+     "date": "2024-02-23",
+     "totalMcapUsd": 22300000000
+    },
+    {
+     "date": "2024-03-13",
+     "totalMcapUsd": 61700000000
+    },
+    {
+     "date": "2024-04-15",
+     "totalMcapUsd": 54000000000
+    },
+    {
+     "date": "2024-05-15",
+     "totalMcapUsd": 53500000000
+    },
+    {
+     "date": "2024-06-15",
+     "totalMcapUsd": 55000000000
+    },
+    {
+     "date": "2024-07-16",
+     "totalMcapUsd": 54400000000
+    },
+    {
+     "date": "2024-08-03",
+     "totalMcapUsd": 41400000000
+    },
+    {
+     "date": "2024-09-04",
+     "totalMcapUsd": 38400000000
+    },
+    {
+     "date": "2024-10-04",
+     "totalMcapUsd": 48900000000
+    },
+    {
+     "date": "2024-11-11",
+     "totalMcapUsd": 94000000000
+    },
+    {
+     "date": "2024-12-02",
+     "totalMcapUsd": 132000000000
+    },
+    {
+     "date": "2024-12-09",
+     "totalMcapUsd": 144000000000
+    },
+    {
+     "date": "2024-12-12",
+     "totalMcapUsd": 136000000000
+    },
+    {
+     "date": "2024-12-16",
+     "totalMcapUsd": 133000000000
+    },
+    {
+     "date": "2024-12-28",
+     "totalMcapUsd": 108000000000
+    },
+    {
+     "date": "2025-01-06",
+     "totalMcapUsd": 128000000000
+    },
+    {
+     "date": "2025-01-18",
+     "totalMcapUsd": 124000000000
+    },
+    {
+     "date": "2025-01-27",
+     "totalMcapUsd": 97800000000
+    },
+    {
+     "date": "2025-02-01",
+     "totalMcapUsd": 101000000000
+    },
+    {
+     "date": "2025-03-09",
+     "totalMcapUsd": 50000000000
+    },
+    {
+     "date": "2025-04-03",
+     "totalMcapUsd": 50100000000
+    },
+    {
+     "date": "2025-05-06",
+     "totalMcapUsd": 55900000000
+    },
+    {
+     "date": "2025-06-26",
+     "totalMcapUsd": 54500000000
+    },
+    {
+     "date": "2025-07-08",
+     "totalMcapUsd": 58800000000
+    },
+    {
+     "date": "2025-08-01",
+     "totalMcapUsd": 72000000000
+    },
+    {
+     "date": "2025-09-10",
+     "totalMcapUsd": 81800000000
+    },
+    {
+     "date": "2025-10-29",
+     "totalMcapUsd": 64700000000
+    },
+    {
+     "date": "2025-11-04",
+     "totalMcapUsd": 53000000000
+    },
+    {
+     "date": "2025-12-05",
+     "totalMcapUsd": 46400000000
+    },
+    {
+     "date": "2026-01-05",
+     "totalMcapUsd": 51800000000
+    },
+    {
+     "date": "2026-04-07",
+     "totalMcapUsd": 33400000000
+    },
+    {
+     "date": "2026-05-15",
+     "totalMcapUsd": 38100000000
+    },
+    {
+     "date": "2026-06-19",
+     "totalMcapUsd": 29700000000
+    },
+    {
+     "date": "2026-10-02",
+     "totalMcapUsd": 35200000000
+    },
+    {
+     "date": "2026-11-05",
+     "totalMcapUsd": 28300000000
+    },
+    {
+     "date": "2026-12-02",
+     "totalMcapUsd": 20411085868
+    }
+   ],
+   "players": [
+    {
+     "name": "Dogecoin",
+     "symbol": "DOGE",
+     "coingeckoId": "dogecoin",
+     "mcapNowUsd": 9292350197,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/5/large/dogecoin.png?1696501409",
+     "launchYear": 2013
+    },
+    {
+     "name": "Shiba Inu",
+     "symbol": "SHIB",
+     "coingeckoId": "shiba-inu",
+     "mcapNowUsd": 2161927158,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/11939/large/shiba.png?1696511800",
+     "launchYear": 2020
+    },
+    {
+     "name": "MemeCore",
+     "symbol": "M",
+     "coingeckoId": "memecore",
+     "mcapNowUsd": 1655415060,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/53247/large/square-bg-transparent.png?1752637478",
+     "launchYear": 2025
+    },
+    {
+     "name": "Pepe",
+     "symbol": "PEPE",
+     "coingeckoId": "pepe",
+     "mcapNowUsd": 1460831975,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/29850/large/pepe-token.jpeg?1696528776",
+     "launchYear": 2023
+    },
+    {
+     "name": "币安人生 (BinanceLife)",
+     "symbol": "币安人生",
+     "coingeckoId": "bianrensheng",
+     "mcapNowUsd": 466919831,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/69848/large/%E5%B8%81%E5%AE%89%E4%BA%BA%E7%94%9F.png?1759839225",
+     "launchYear": 2025
+    },
+    {
+     "name": "Ape and Pepe",
+     "symbol": "APEPE",
+     "coingeckoId": "ape-and-pepe",
+     "mcapNowUsd": 315892557,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/39614/large/APEPE_200.png?1723142351",
+     "launchYear": 2023
+    },
+    {
+     "name": "Pudgy Penguins",
+     "symbol": "PENGU",
+     "coingeckoId": "pudgy-penguins",
+     "mcapNowUsd": 280849556,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/52622/large/PUDGY_PENGUINS_PENGU_PFP.png?1733809110",
+     "launchYear": 2024
+    },
+    {
+     "name": "SPX6900",
+     "symbol": "SPX",
+     "coingeckoId": "spx6900",
+     "mcapNowUsd": 260758000,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/31401/large/centeredcoin_%281%29.png?1737048493",
+     "launchYear": 2023
+    },
+    {
+     "name": "Official Trump",
+     "symbol": "TRUMP",
+     "coingeckoId": "official-trump",
+     "mcapNowUsd": 235680684,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/53746/large/trump.png?1737171561",
+     "launchYear": 2025
+    },
+    {
+     "name": "Bonk",
+     "symbol": "BONK",
+     "coingeckoId": "bonk",
+     "mcapNowUsd": 192274598,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
+     "launchYear": 2022
+    }
+   ],
+   "sourceNote": "Series = CoinGecko meme-token category total market cap as PRINTED on the category page (\"The Meme (Tokens) market cap today is $X\"), harvested from Internet Archive captures of coingecko.com/en/categories/meme-token (268 captures extracted; thinned to ~one per month, nearest the 15th, plus every capture in the Dec 2024–Jan 2025 peak window and the 2022-11-01 Dogecoin spike print). The category page only began printing its total in Oct 2021 captures, so 2020 + H1 2021 points are Dogecoin coin-page prints (labelled basis \"dogecoin-only-proxy\"). Final point is the live CoinGecko categories API value. No interpolation, no derived totals. The repo study's $307.21B combined-peak figure is a different concept (sum of individual peaks on different dates) and is deliberately NOT used as a sector total. Players = CoinGecko API /coins/markets?category=meme-token ordered by market cap, single pull 2026-12-02T12:36Z; every logo URL fetch-verified (HTTP 200 + image content type).",
+   "notes": [
+    "Category-definition drift: CoinGecko's Meme category membership changed materially over the years (long-tail tokens added continuously; MemeCore is classified as both \"Meme\" and \"Layer 1\"). Each archive point reflects the category as CoinGecko defined it on that date — the series is a record of CoinGecko's category total, not a fixed-basket index.",
+    "Print rounding: category points are CoinGecko's printed figures, rounded to the nearest $0.1B (and to the nearest $1B on some >=$100B prints, e.g. \"$132 Billion\"). Treat them as accurate to printed precision, not to the dollar. Dogecoin-proxy points and the live API point are full precision.",
+    "The 2020 + Jan–May 2021 points are Dogecoin ONLY and therefore UNDERSTATE the true sector total (by May 2021 SHIB alone added several $B on top of Dogecoin's $88.2B peak). They are lower-bound anchors for an era when the sector was effectively one coin; the first true category total is 2021-10-29 ($82.6B).",
+    "Capture gaps (no usable archive captures, no interpolation): Jan–Mar 2022, Jul–Aug 2022, Jul 2023, Feb–Mar 2026, Jul–Sep 2026.",
+    "Peak: $144B on 2024-12-09 is the highest category print found in any capture. No captures exist for 19–20 Jan 2025 (the $TRUMP launch weekend), when the sector may have printed higher intraday; that is unverifiable from captures, so the series peak stands at the Dec 9, 2024 print. Cross-checks that support the shape: the printed $82.6B on 2021-10-29 sits right beside the repo study's recorded SHIB peak ($50.77B, 2021-10-27) plus Dogecoin's ~$35B at the time; the Dec 2024 window ($132B → $144B → $136B → $133B) matches the study's Dec-2024 peak cluster (PEPE 2024-12-09, PENGU 2024-12-17).",
+    "Players — MemeCore (#3, $1.66B) is included because CoinGecko classifies memecore under \"Meme\"; the repo's $1B-club review held MemeCore OUT on class grounds (it is an L1 gas/staking token) and that ruling is still pending akk. If the build follows the club ruling, drop MemeCore and promote FLOKI ($159.6M, #11 in the same pull).",
+    "Players — PUMP (pump-fun, $1,046.6M in the repo's 2026-12-01/02 study snapshot, which would rank #5) is ABSENT from this top 10 because CoinGecko does not classify pump-fun in the Meme category (its categories are DEX / Exchange-based Tokens / Launchpad / DeFi). Flagged for akk/the build: category-faithful (exclude) vs sector-faithful (include).",
+    "Players — Binance-Peg Dogecoin (#12 in the category pull, $151.5M) is a wrapped duplicate of DOGE, not a distinct memecoin; it ranks below #10 anyway and was not promoted.",
+    "MemeCore's CoinGecko logo file is a 1.5KB near-transparent PNG (\"square-bg-transparent.png\") — fetch-verified 200/image/png but visually minimal; the build may prefer a monogram fallback for it.",
+    "Launch years: from the repo study/dossier records (DOGE 2013, SHIB 2020, PEPE 2023, APEPE 2023, SPX6900 2023 — Ethereum fair launch 2023-08-16 per its dossier; the study table's 2024-03 is its Solana-era date — BONK 2022, PENGU 2024, TRUMP 2025). MemeCore 2025 = first CoinGecko trading data 2025-07-03 (its ATL date; no genesis date published). Bianrensheng 2025 = CoinGecko listing/image from Oct 2025 (Four.meme debut in the Oct-2025 BNB meme season); CoinGecko publishes no genesis date for it, so this year is listing-based, not a contract-creation record.",
+    "Player market caps are a single live pull (2026-12-02T12:36Z) and move constantly; the repo study snapshot from the same day agrees on the top-10 membership and order except for the MemeCore/PUMP category treatment described above."
+   ],
+   "asOf": "2026-12-02"
+  },
+  {
+   "id": "ai",
+   "series": [
+    {
+     "date": "2020-12-31",
+     "totalMcapUsd": 271876375
+    },
+    {
+     "date": "2021-03-31",
+     "totalMcapUsd": 7870898751
+    },
+    {
+     "date": "2021-04-18",
+     "totalMcapUsd": 17071427545
+    },
+    {
+     "date": "2021-10-10",
+     "totalMcapUsd": 10065227518
+    },
+    {
+     "date": "2022-07-05",
+     "totalMcapUsd": 1961169195
+    },
+    {
+     "date": "2022-11-09",
+     "totalMcapUsd": 1906505624
+    },
+    {
+     "date": "2023-01-17",
+     "totalMcapUsd": 925133414
+    },
+    {
+     "date": "2023-02-07",
+     "totalMcapUsd": 2388861952
+    },
+    {
+     "date": "2023-03-06",
+     "totalMcapUsd": 1873536269
+    },
+    {
+     "date": "2023-05-22",
+     "totalMcapUsd": 2629703204
+    },
+    {
+     "date": "2023-07-14",
+     "totalMcapUsd": 2698587764
+    },
+    {
+     "date": "2023-08-02",
+     "totalMcapUsd": 2428772690
+    },
+    {
+     "date": "2023-10-28",
+     "totalMcapUsd": 3182328674
+    },
+    {
+     "date": "2023-11-20",
+     "totalMcapUsd": 6522335387
+    },
+    {
+     "date": "2024-03-01",
+     "totalMcapUsd": 19866548980
+    },
+    {
+     "date": "2024-04-08",
+     "totalMcapUsd": 26109601856
+    },
+    {
+     "date": "2024-05-02",
+     "totalMcapUsd": 19889920122
+    },
+    {
+     "date": "2024-06-01",
+     "totalMcapUsd": 38971742706
+    },
+    {
+     "date": "2024-07-09",
+     "totalMcapUsd": 23868913608
+    },
+    {
+     "date": "2024-08-28",
+     "totalMcapUsd": 24114749024
+    },
+    {
+     "date": "2024-09-09",
+     "totalMcapUsd": 20983545426
+    },
+    {
+     "date": "2024-11-13",
+     "totalMcapUsd": 34558528738
+    },
+    {
+     "date": "2024-12-05",
+     "totalMcapUsd": 46276630655
+    },
+    {
+     "date": "2025-01-18",
+     "totalMcapUsd": 49133609638
+    },
+    {
+     "date": "2025-02-01",
+     "totalMcapUsd": 33844906379
+    },
+    {
+     "date": "2025-04-06",
+     "totalMcapUsd": 20184221975
+    },
+    {
+     "date": "2025-05-01",
+     "totalMcapUsd": 26629222616
+    },
+    {
+     "date": "2025-06-29",
+     "totalMcapUsd": 25996197748
+    },
+    {
+     "date": "2025-07-19",
+     "totalMcapUsd": 30208364237
+    },
+    {
+     "date": "2025-08-04",
+     "totalMcapUsd": 28222870836
+    },
+    {
+     "date": "2025-09-26",
+     "totalMcapUsd": 30304000249
+    },
+    {
+     "date": "2025-11-12",
+     "totalMcapUsd": 26110497088
+    },
+    {
+     "date": "2025-12-21",
+     "totalMcapUsd": 25397942157
+    },
+    {
+     "date": "2026-02-26",
+     "totalMcapUsd": 13958103509
+    },
+    {
+     "date": "2026-03-03",
+     "totalMcapUsd": 13947898599
+    },
+    {
+     "date": "2026-04-14",
+     "totalMcapUsd": 21577724222
+    },
+    {
+     "date": "2026-05-31",
+     "totalMcapUsd": 24750518148
+    },
+    {
+     "date": "2026-07-23",
+     "totalMcapUsd": 21908461090
+    },
+    {
+     "date": "2026-10-27",
+     "totalMcapUsd": 22708314189
+    },
+    {
+     "date": "2026-12-02",
+     "totalMcapUsd": 17086844302
+    }
+   ],
+   "players": [
+    {
+     "name": "NEAR Protocol",
+     "symbol": "NEAR",
+     "coingeckoId": "near",
+     "mcapNowUsd": 4100656646,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/10365/large/near.jpg?1696510367",
+     "launchYear": 2020
+    },
+    {
+     "name": "Bittensor",
+     "symbol": "TAO",
+     "coingeckoId": "bittensor",
+     "mcapNowUsd": 2139312458,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/28452/large/ARUsPeNQ_400x400.jpeg?1696527447",
+     "launchYear": 2023
+    },
+    {
+     "name": "Staked TAO (Root)",
+     "symbol": "SN0",
+     "coingeckoId": "staked-tao-root",
+     "mcapNowUsd": 1249789847,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/66305/large/bittensor.jpg?1749177388",
+     "launchYear": 2025
+    },
+    {
+     "name": "Venice Token",
+     "symbol": "VVV",
+     "coingeckoId": "venice-token",
+     "mcapNowUsd": 1245930300,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/54023/large/VVV_Token_Transparent.png?1741856877",
+     "launchYear": 2025
+    },
+    {
+     "name": "Internet Computer",
+     "symbol": "ICP",
+     "coingeckoId": "internet-computer",
+     "mcapNowUsd": 1094028065,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/14495/large/Internet_Computer_logo.png?1696514180",
+     "launchYear": 2021
+    },
+    {
+     "name": "Pieverse",
+     "symbol": "PIEVERSE",
+     "coingeckoId": "pieverse",
+     "mcapNowUsd": 827127294,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/68773/large/pieverse.png?1756546685",
+     "launchYear": 2025
+    },
+    {
+     "name": "Render",
+     "symbol": "RENDER",
+     "coingeckoId": "render-token",
+     "mcapNowUsd": 718688038,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/11636/large/rndr.png?1696511529",
+     "launchYear": 2020
+    },
+    {
+     "name": "Pearl",
+     "symbol": "PEARL",
+     "coingeckoId": "pearl-2",
+     "mcapNowUsd": 658659136,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/102173580/large/pearl.png?1780324634",
+     "launchYear": 2026
+    },
+    {
+     "name": "Artificial Superintelligence Alliance",
+     "symbol": "FET",
+     "coingeckoId": "fetch-ai",
+     "mcapNowUsd": 279002552,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/5681/large/ASI.png?1719827289",
+     "launchYear": 2019
+    },
+    {
+     "name": "Grass",
+     "symbol": "GRASS",
+     "coingeckoId": "grass",
+     "mcapNowUsd": 270659350,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/40094/large/Grass.jpg?1725697048",
+     "launchYear": 2024
+    }
+   ],
+   "sourceNote": "CoinGecko category 'artificial-intelligence' total market cap. Historical points harvested from Internet Archive captures of https://www.coingecko.com/en/categories/artificial-intelligence (the exact category total embedded in each capture, cross-checked against the capture's own constituent table); earliest points are sums of the constituents rendered in the capture's table (Market Cap column). Final point is the live CoinGecko API category total. Researched 2026-12-02.",
+   "notes": [
+    "CATEGORY REDEFINITION (biggest caveat): in 2021 through Nov 2022, CoinGecko's 'Artificial Intelligence' category included VeChain and DigiByte — a supply-chain L1 and a payments coin nobody would call AI tokens today. VeChain alone was $14.22B of the $17.07B total on 2021-04-18 and $5.64B of $7.87B on 2021-03-31. Between the 2022-11-09 and 2023-01-17 captures CoinGecko removed them (and the modern AI-native roster took over). Pre-2023 points are therefore NOT like-for-like with later points; the AI-native core in Mar 2021 (FET+AGIX+OCEAN+VXV+ORAI+...) was only ~$1.2B of the $7.87B headline.",
+    "NO 2020 CATEGORY DATA: the Internet Archive's first capture of the CoinGecko AI category page is 2021-03-31. The 2020-12-31 series point is an explicitly labelled anchor = FET + AGIX + OCEAN summed from their individual CoinGecko coin pages (captures dated 2020-12-10 to 2021-01-25). The sector in 2020 was a handful of small tokens and almost certainly under ~$0.5B in total, but no defensible full-sector 2020 total exists — do not present the anchor as one.",
+    "STALE PRINTED TOTALS, JAN–FEB 2023: the category description text ('market cap today is $381 Million') is identical in the 2023-01-17 and 2023-02-07 captures even though the market roughly tripled between them — CoinGecko had not regenerated the description. For those two points the series uses the sum of the constituents in each capture's own table (Market Cap column, carefully not the adjacent FDV column). Table sums cover only the rows rendered in the archived HTML (20–24 rows), so treat them as close lower bounds; by 2023-03-06 the method cross-validates (table sum $1,891,696,651 vs embedded category total $1,873,536,269, ~1% apart).",
+    "SUBCATEGORY SPLIT: CoinGecko has since split AI into subcategories — AI Applications ($2,831,322,393), AI Agents ($2,792,358,508), AI Framework ($1,195,820,819), AI Agent Launchpad ($773,924,529), AI Meme ($314,747,481), all live 2026-12-02. These overlap with / are carved out of the parent 'Artificial Intelligence (AI)' category ($17,086,844,302) and must NOT be added to it.",
+    "THE AI-AGENT SPIKE AND LONG DEFLATION: the series shows the sector quadrupling in late 2024 — $20.98B (2024-09-09) → $46.28B (2024-12-05) → peak $49.13B (2025-01-18) — on the AI-agent mania (Virtuals/agent tokens) plus the post-election market rally, then deflating almost without interruption through 2025 (to ~$20–30B) and into 2026 (trough ~$13.95B in Feb–Mar 2026), with bounces to ~$24.8B (May 2026) and $22.7B (Oct 2026) before settling at $17.09B on 2026-12-02 — about one-third of the peak.",
+    "HEADLINE TOTAL IS PARTLY L1 PLATFORMS: NEAR ($4.10B) and Internet Computer ($1.09B) — general-purpose L1s that CoinGecko classifies as AI — are ~30% of the current category total. 'Pure-play' AI tokens are a minority of the headline figure throughout the modern era (in Jun 2024 NEAR+ICP+The Graph were ~$17B of $38.97B).",
+    "DOUBLE-COUNTING QUIRK IN THE CURRENT TOP 10: #3, Staked TAO (Root) / SN0 ($1.25B), is a staking derivative whose value mirrors TAO itself (#2, $2.14B). The ranking follows CoinGecko's category list exactly as published, but the pair arguably represents one ecosystem counted twice.",
+    "METHOD NOTE: archive points use the exact category total embedded in each capture's page (the figure behind the rounded 'market cap today is $X Billion' description) wherever present; where the embedded exact figure could not be isolated, the description's rounded figure was matched to a same-page exact figure within 3%. Two captures (2024-01-04, 2024-02-21) returned 403 in the archive and were skipped; neighbouring points (2023-11-20, 2024-03-01) bracket them."
+   ],
+   "asOf": "2026-12-02"
+  },
+  {
+   "id": "rwa",
+   "series": [
+    {
+     "date": "2023-05-13",
+     "totalMcapUsd": 943000000
+    },
+    {
+     "date": "2023-11-22",
+     "totalMcapUsd": 1090000000
+    },
+    {
+     "date": "2024-03-20",
+     "totalMcapUsd": 4760000000
+    },
+    {
+     "date": "2024-04-06",
+     "totalMcapUsd": 8720000000
+    },
+    {
+     "date": "2024-06-04",
+     "totalMcapUsd": 9270000000
+    },
+    {
+     "date": "2024-12-04",
+     "totalMcapUsd": 22200000000
+    },
+    {
+     "date": "2025-01-05",
+     "totalMcapUsd": 20500000000
+    },
+    {
+     "date": "2025-02-06",
+     "totalMcapUsd": 35400000000
+    },
+    {
+     "date": "2025-03-28",
+     "totalMcapUsd": 33500000000
+    },
+    {
+     "date": "2025-04-07",
+     "totalMcapUsd": 28700000000
+    },
+    {
+     "date": "2025-05-01",
+     "totalMcapUsd": 39300000000
+    },
+    {
+     "date": "2025-07-26",
+     "totalMcapUsd": 51000000000
+    },
+    {
+     "date": "2025-10-02",
+     "totalMcapUsd": 68200000000
+    },
+    {
+     "date": "2025-11-14",
+     "totalMcapUsd": 58000000000
+    },
+    {
+     "date": "2025-12-19",
+     "totalMcapUsd": 52600000000
+    },
+    {
+     "date": "2026-02-07",
+     "totalMcapUsd": 50000000000
+    },
+    {
+     "date": "2026-03-25",
+     "totalMcapUsd": 54100000000
+    },
+    {
+     "date": "2026-05-04",
+     "totalMcapUsd": 59900000000
+    },
+    {
+     "date": "2026-06-08",
+     "totalMcapUsd": 62900000000
+    },
+    {
+     "date": "2026-10-03",
+     "totalMcapUsd": 78800000000
+    },
+    {
+     "date": "2026-11-06",
+     "totalMcapUsd": 73900000000
+    },
+    {
+     "date": "2026-12-02",
+     "totalMcapUsd": 70389606311
+    }
+   ],
+   "players": [
+    {
+     "name": "Figure Heloc",
+     "symbol": "FIGR_HELOC",
+     "coingeckoId": "figure-heloc",
+     "mcapNowUsd": 29075461280,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/68480/large/figure.png?1755863954",
+     "launchYear": 2018
+    },
+    {
+     "name": "Chainlink",
+     "symbol": "LINK",
+     "coingeckoId": "chainlink",
+     "mcapNowUsd": 6888120314,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405",
+     "launchYear": 2017
+    },
+    {
+     "name": "Stellar",
+     "symbol": "XLM",
+     "coingeckoId": "stellar",
+     "mcapNowUsd": 4385784804,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/100/large/fmpFRHHQ_400x400.jpg?1735231350",
+     "launchYear": 2014
+    },
+    {
+     "name": "Tether Gold",
+     "symbol": "XAUT",
+     "coingeckoId": "tether-gold",
+     "mcapNowUsd": 2935788834,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/10481/large/logo.png?1774627372",
+     "launchYear": 2020
+    },
+    {
+     "name": "Ondo US Dollar Yield",
+     "symbol": "USDY",
+     "coingeckoId": "ondo-us-dollar-yield",
+     "mcapNowUsd": 2374388852,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/31700/large/usdy_%281%29.png?1696530524",
+     "launchYear": 2023
+    },
+    {
+     "name": "Circle USYC",
+     "symbol": "USYC",
+     "coingeckoId": "hashnote-usyc",
+     "mcapNowUsd": 2183149748,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/51054/large/Hashnote_SDYC_200x200.png?1730370965",
+     "launchYear": 2023
+    },
+    {
+     "name": "Quant",
+     "symbol": "QNT",
+     "coingeckoId": "quant-network",
+     "mcapNowUsd": 2175847023,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/3370/large/5ZOu7brX_400x400.jpg?1696504070",
+     "launchYear": 2018
+    },
+    {
+     "name": "Spiko Amundi Overnight Swap Fund (EUR)",
+     "symbol": "EURSAFO",
+     "coingeckoId": "spiko-amundi-overnight-swap-fund-eur",
+     "mcapNowUsd": 2118451049,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/102172591/large/Fund_eurSAF0.png?1774104814",
+     "launchYear": 2026
+    },
+    {
+     "name": "PAX Gold",
+     "symbol": "PAXG",
+     "coingeckoId": "pax-gold",
+     "mcapNowUsd": 1623633281,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/9519/large/asset-paxg.png?1785284785",
+     "launchYear": 2019
+    },
+    {
+     "name": "BlackRock USD Institutional Digital Liquidity Fund",
+     "symbol": "BUIDL",
+     "coingeckoId": "blackrock-usd-institutional-digital-liquidity-fund",
+     "mcapNowUsd": 1545616277,
+     "logoUrl": "https://coin-images.coingecko.com/coins/images/36291/large/blackrock.png?1711013223",
+     "launchYear": 2024
+    }
+   ],
+   "sourceNote": "(a) CoinGecko category token market cap - category id 'real-world-assets-rwa' ('Real World Assets (RWA)'), total market cap of all tokens CoinGecko tags into the category. CoinGecko created the 'Real World Assets (RWA)' category in 2023; the first Internet Archive capture of the category page is 2023-05-13. No category (and no equivalent tracked series) existed for 2020-2022 - see caveats.",
+   "notes": [
+    "MEASURE: the series is CoinGecko's 'Real World Assets (RWA)' CATEGORY TOKEN market cap (measure a). It is not the value of tokenized assets themselves. For comparison, rwa.xyz's Distributed Asset Value (tokenized assets excl. stablecoins) was $42.83B on 2026-12-02, and CoinGecko's separate /en/rwa 'tokenized Mcap' view (only directly tokenized instruments) was ~$8.9B in early Dec 2026. Three different numbers, three different definitions - do not mix them on one axis.",
+    "NO 2020-2022 SERIES EXISTS: CoinGecko launched this category in 2023 (first archived page 2023-05-13, $943M). Before that there was no tracked 'RWA token sector': the tokenized-treasury segment that kicked the sector off totalled just $114M in January 2023 (CoinGecko 'Rise of Real World Assets in Crypto' report, Mar 2024, using rwa.xyz data), and only 3 of the 11 treasury issuers tracked in Oct 2023 (Arca, Franklin Templeton, WisdomTree) existed before 2023. Backfilling 2020-2022 with today's category membership was rejected: it would mostly plot the 2021 bull-market caps of LINK/XLM/ALGO/QNT, which nobody classified as an 'RWA sector' at the time.",
+    "NOT LIKE-FOR-LIKE - MEMBERSHIP DRIFT DRIVES MUCH OF THE 'GROWTH': in May 2023 the category held only DeFi RWA-lending protocol tokens (Centrifuge, Goldfinch, Maple, TrueFi, Clearpool, Polymesh, Realio...). CoinGecko progressively re-tagged general-purpose majors into it (Quant visible by Dec 2024, Chainlink by Feb 2025, Stellar and Algorand by Jul 2025) and added tokenized-asset AUM (BUIDL and other fund tokens, tokenized gold/stocks, and Figure HELOC in 2025). The $943M -> $70.4B arc therefore mixes genuine sector growth, the 2024-25 bull market, reclassification, and AUM additions. Treat it as 'the size of CoinGecko's RWA bucket over time', not a constant-basket index.",
+    "AUM, NOT TRADED FLOAT, DOMINATES THE TOTAL: the #1 entry, Figure HELOC ($29.08B, ~41% of the category), is outstanding tokenized loan balance, not a traded token; and most of the rest of the top 10 (USDY, USYC, EURSAFO, BUIDL) are permissioned fund shares redeemed at NAV - their 'market cap' is fund AUM. Only LINK, XLM, QNT (majors) and the gold tokens XAUT/PAXG in the top 10 are freely traded. The traded RWA-narrative core is closer to CoinGecko's 'RWA Protocol' subcategory: $9.03B total on 2026-12-02, led by Chainlink and Ondo.",
+    "BUIDL NUANCE: BlackRock's BUIDL and similar tokenized-treasury giants are fund shares, not traded tokens - but CoinGecko DOES carry BUIDL inside this category (rank #10, $1.55B on 2026-12-02, matching rwa.xyz's BUIDL total value to the dollar). A reader should not interpret its presence in the ranking as exchange tradability or price discovery.",
+    "CLASSIFICATION IS COINGECKO'S, FOLLOWED AS-IS: LINK, XLM, QNT and ALGO are general-purpose majors that CoinGecko tags into the RWA category (plausibly for their tokenization/institutional rails); ONDO, the canonical RWA protocol token, sits at #11. All membership judgement calls are flagged per-player in the players list.",
+    "PRECISION: Wayback points are CoinGecko's own headline category totals, which CoinGecko publishes rounded to 2-3 significant figures (e.g. '$943 Million', '$51 Billion'); they are reproduced as published. Only the final point (2026-12-02, $70,389,606,311) is exact, from the live CoinGecko API. Historical category totals cannot be re-derived exactly because past membership is not reconstructible from current API data.",
+    "VOLATILITY NOTE: the series tracks crypto market beta as well as sector growth - e.g. $68.2B (2025-10-02) -> $52.6B (2025-12-19) -> $50.0B (2026-02-07) is mostly the broad market drawdown hitting the traded majors (LINK/XLM/QNT) inside the bucket, not tokenization outflows; rwa.xyz's distributed asset value kept rising over the same window."
+   ],
+   "asOf": "2026-12-02"
+  }
+ ]
+}

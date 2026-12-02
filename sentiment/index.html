@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script>try{var cbPt=+sessionStorage.getItem('cb-pt');sessionStorage.removeItem('cb-pt');if(cbPt&&Date.now()-cbPt<10000&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sentiment — Coming Soon — Crypto Bros</title>
-<meta name="description" content="The sentiment section is being rebuilt and will return soon.">
+<title>Sentiment — Crypto Bros</title>
+<meta name="description" content="Total market cap growth of the stablecoin, memecoin, AI and real-world-asset sectors from 2020 onward, with each sector's leading projects ranked by market cap.">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,22 +14,75 @@
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
 </head>
 <body>
-<a class="skip" href="#comingSoon">Skip to content</a>
+<a class="skip" href="#sectorChartPanel">Skip to the chart</a>
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44"><div><h1>Crypto Bros</h1><p class="brand-sub">Platform volume, revenue, and momentum</p></div></a>
+    <a class="brand brand-link" href="/">
+      <img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44">
+      <div><h1>Crypto Bros</h1><p class="brand-sub">Sector market caps and their leading projects</p></div>
+    </a>
     <nav class="primary-nav"></nav>
-    <div class="head-actions"></div>
+    <div class="head-actions">
+    </div>
   </div>
 </header>
 <main class="wrap">
-  <section class="panel coming-soon" id="comingSoon" aria-labelledby="comingSoonTitle">
-    <img class="coming-soon-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="72" height="72" decoding="async">
-    <h2 id="comingSoonTitle">Coming Soon</h2>
-    <p>This section is being rebuilt.</p>
+  <section class="route-hero">
+    <div>
+      <h2 id="sectorTitle">Sector sentiment</h2>
+    </div>
+  </section>
+  <div class="kpi-strip" id="sectorKpis">
+    <article class="kpi kpi-accent">
+      <h2 id="kpiNowLabel">Market cap now</h2>
+      <p class="kpi-val num" id="kpiNowValue">—</p>
+      <p class="kpi-sub num" id="kpiNowSub">—</p>
+    </article>
+    <article class="kpi">
+      <h2 id="kpiPeakLabel">Sector peak</h2>
+      <p class="kpi-val num" id="kpiPeakValue">—</p>
+      <p class="kpi-sub num" id="kpiPeakSub">—</p>
+    </article>
+    <article class="kpi">
+      <h2 id="kpiGrowthLabel">Growth</h2>
+      <p class="kpi-val num" id="kpiGrowthValue">—</p>
+      <p class="kpi-sub" id="kpiGrowthSub">—</p>
+    </article>
+  </div>
+  <section class="panel" id="sectorChartPanel">
+    <div class="panel-head">
+      <div>
+        <h2 id="sectorChartTitle">Stablecoin</h2>
+      </div>
+    </div>
+    <div class="moment-toolbar">
+      <span class="moment-range-slot"><select id="sectorSelect" aria-label="Sector">
+        <option value="stablecoin" selected>Stablecoin</option>
+        <option value="memecoin">Memecoin</option>
+        <option value="ai">AI</option>
+        <option value="rwa">Real World Assets (RWA)</option>
+      </select></span>
+      <div class="chart-toggle-group" role="group" aria-label="Market cap scale" id="sectorScaleToggle">
+        <button class="chart-toggle is-active" type="button" data-scale="linear">Linear</button>
+        <button class="chart-toggle" type="button" data-scale="log">Log</button>
+      </div>
+    </div>
+    <div id="sectorCursor" class="moment-cursor num" aria-live="polite"></div>
+    <div class="moment-chart-wrap"><div id="sectorChart" class="chart-shadcn"><p class="muted">Loading sector history…</p></div></div>
+    <div id="sectorReadout" class="sector-readout"></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2 id="sectorPlayersTitle">Players</h2>
+      </div>
+    </div>
+    <div id="sectorPlayers" class="sector-players"><p class="muted">Loading players…</p></div>
+    <div id="sectorPlayerDetail" class="sector-player-detail" hidden></div>
   </section>
 </main>
 <footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="module" src="/assets/js/theme.js"></script>
+<script type="module" src="/assets/js/sentiment-page.js"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@ const SEARCH_SEED = [
   { title: 'Dashboard', href: '/', type: 'Live market', keywords: 'crypto volume heatmap trading hours memecoin' },
   { title: 'Globe', href: '/globe/', type: 'Live market', keywords: 'interactive globe playground 3d earth jurisdiction volume' },
   { title: 'Memecoin heatmap', href: '/heatmap/', type: 'Live market', keywords: 'memecoin heatmap volume tiles price change treemap' },
-  { title: 'Sentiment', href: '/sentiment/', type: 'Live market', keywords: 'platform volume revenue chains protocol' },
+  { title: 'Sentiment', href: '/sentiment/', type: 'Research', keywords: 'sector sentiment stablecoin memecoin ai rwa real world assets market cap growth sectors players' },
   { title: 'Projects', href: '/projects/', type: 'Live market', keywords: 'project revenue fees defillama top 10 protocols' },
   { title: 'Launchpads', href: '/launchpads/', type: 'Live market', keywords: 'launchpad fees tokens' },
   { title: 'Study Case Memecoin above $100M+ MCAP', href: '/cases/', type: 'Research', keywords: 'memecoin study case ever crossed 100m peak market cap token dossier lore' },
