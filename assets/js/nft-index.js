@@ -72,6 +72,24 @@ function nftMark(item, className) {
   });
 }
 
+/* The USD the peak floor was worth when it printed: the floor in
+   ETH times the ETH/USD daily close recorded for that moment in
+   ethPriceAtPeak (baked research data on each config record,
+   matched by slug from the round-#57 research pass). Rendered as a
+   muted parenthetical after the ETH figure; it inherits the
+   floor's own approximation. Three records (azuki, doodles,
+   clonex) carry display: false on the field — their stamped peak
+   month and their own quoted USD peak disagree about the ETH
+   price then, so no figure renders rather than a wrong one. */
+const fmtUsdWhole = (v) => `$${new Intl.NumberFormat(localeTag(), { maximumFractionDigits: 0 }).format(Math.round(v))}`;
+function peakFloorUsdText(item) {
+  const at = item.ethPriceAtPeak;
+  if (!at || at.display === false) return null;
+  const eth = item.peakFloor?.eth;
+  if (!Number.isFinite(eth) || !Number.isFinite(at.usd)) return null;
+  return `(${at.approx ? '≈' : ''}${fmtUsdWhole(eth * at.usd)})`;
+}
+
 /* ------------------------------------------------------------
    Year switch — the v12 §7.1 select box. Changing it navigates to
    the year route; the hub is "All years".
@@ -115,6 +133,7 @@ function renderBoard() {
   const body = el('tbody');
   rows.forEach((row, index) => {
     const { item } = row;
+    const peakUsd = peakFloorUsdText(item);
     body.append(el('tr', {},
       el('td', { class: 'muted num' }, String(index + 1)),
       el('td', {}, el('span', { class: 'nft-name-cell' },
@@ -128,7 +147,8 @@ function renderBoard() {
       el('td', { class: 'num' }, fmtResearchDate(item.launch, localeTag())),
       el('td', { class: 'nft-mint-cell' }, item.mint),
       el('td', { class: 'num' }, `${row.threshold} ETH · ${fmtResearchDate(item.thresholdBreak.d, localeTag())}`),
-      el('td', { class: 'r num' }, item.peakFloor?.label || '—'),
+      el('td', { class: 'r num' }, item.peakFloor?.label || '—',
+        peakUsd ? el('span', { class: 'nft-peak-usd' }, ` ${peakUsd}`) : null),
       el('td', { class: 'r num' }, fmtEthCompact(item.totalVolumeEth, localeTag()) || '—'),
     ));
   });
@@ -159,9 +179,11 @@ function renderUpdates() {
 
    The Apr 2022 boom peak (~$17B, two converging sources, recorded
    in the data file) renders as an ISOLATED hollow anchor: no line
-   or area crosses the unmeasured 2022→2024 gap to reach it. On the
-   2022 year page the anchor stands alone — there is nothing
-   verified to draw around it.
+   or area crosses the unmeasured 2022→2024 gap to reach it. The
+   y-domain is the measured series' own, so on the hub the anchor
+   pins to the plot's top edge at its true x with a dashed
+   drop-line to the axis; on the 2022 year page it stands alone in
+   its own domain — there is nothing verified to draw around it.
    ============================================================ */
 
 const svgEl = (tag, attrs = {}, ...children) => {
@@ -261,6 +283,15 @@ function mcEntryAt(ms) {
   return best;
 }
 
+/* Axis-label measurement in the .chart-axis-label font (10px Inter),
+   the same canvas pattern as the cases/projects label passes. */
+let mcMeasureCtx = null;
+function mcLabelWidth(text) {
+  if (!mcMeasureCtx) mcMeasureCtx = document.createElement('canvas').getContext('2d');
+  mcMeasureCtx.font = '10px Inter, Geist, sans-serif';
+  return mcMeasureCtx.measureText(text).width;
+}
+
 function mcLinearTicks(domainMax) {
   const mag = 10 ** Math.floor(Math.log10(domainMax / 4));
   let step = mag * 10;
@@ -289,14 +320,41 @@ function renderMarketChart() {
   const width = Math.max(300, host.clientWidth || 720);
   const height = width < 560 ? 340 : 400;
   const view = { left: width < 560 ? 46 : 54, right: 16, top: 14, bottom: 30 };
-  view.plotW = width - view.left - view.right;
   view.plotH = height - view.top - view.bottom;
-  const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
 
-  const maxV = Math.max(...mc.entries.map((entry) => entry.v));
+  /* Round #57: the y-domain comes from the MEASURED series only.
+     The documented 2022 anchor (~$17B) used to set the scale and
+     squash the readings into the bottom third of the plot; it now
+     renders pinned at the top edge instead (below). On the 2022
+     page the anchor stands alone and keeps its own domain. */
+  const measured = mc.entries.filter((entry) => !entry.anchor);
+  const maxV = measured.length
+    ? Math.max(...measured.map((entry) => entry.v))
+    : Math.max(...mc.entries.map((entry) => entry.v));
   const domainMax = maxV * 1.2;
   const yFor = (v) => view.top + view.plotH - (v / domainMax) * view.plotH;
-  mc.geom = { xFor, yFor, view, width, height, t0, t1 };
+
+  /* Round #57 (the round-#55 pattern): the left gutter is sized at
+     render time from the widest y label at the current scale,
+     measured in the axis font — the old fixed 46/54px gutter
+     clipped "$20.0B" to "20.0" on phones whose font metrics run
+     wider than the constants were tuned on. Recomputed on every
+     render, so it tracks zoom. */
+  const yTicks = mcLinearTicks(domainMax);
+  const widestY = Math.max(...yTicks.map((tick) => mcLabelWidth(fmtUsdShort(tick))));
+  view.left = Math.max(width < 560 ? 46 : 54, Math.ceil(widestY) + 12);
+  view.plotW = width - view.left - view.right;
+  const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
+
+  /* Entry positions: a reading sits at its scaled point; the hub
+     anchor keeps its true x (clamped inside the plot, as before)
+     but pins to the top edge, since its value is far above the
+     measured domain. */
+  const xForEntry = (entry) => (entry.anchor
+    ? Math.min(Math.max(xFor(entry.t), view.left + 26), view.left + view.plotW - 26)
+    : xFor(entry.t));
+  const yForEntry = (entry) => (entry.anchor && mc.mode === 'hub' ? view.top : yFor(entry.v));
+  mc.geom = { xFor, yFor, xForEntry, yForEntry, view, width, height, t0, t1 };
 
   const svg = svgEl('svg', {
     class: 'moment-chart-svg',
@@ -305,7 +363,7 @@ function renderMarketChart() {
     'aria-label': 'Total NFT market cap over time. Arrow keys step through readings.',
   });
 
-  for (const tick of mcLinearTicks(domainMax)) {
+  for (const tick of yTicks) {
     const y = yFor(tick);
     svg.append(
       svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }),
@@ -325,9 +383,14 @@ function renderMarketChart() {
     for (let year = Math.ceil(firstYear / stepYears) * stepYears; year <= lastYear; year += stepYears) {
       const x = xFor(Date.UTC(year, 0, 1));
       if (x < view.left - 1 || x > view.left + view.plotW + 1) continue;
+      /* The label is centre-clamped inside the canvas (round #55);
+         the gridline keeps the true position. */
+      const label = String(year);
+      const half = mcLabelWidth(label) / 2;
+      const labelX = Math.min(Math.max(x, half + 2), width - half - 2);
       svg.append(
         svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
-        svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' }, String(year)),
+        svgEl('text', { class: 'chart-axis-label', x: labelX, y: height - 8, 'text-anchor': 'middle' }, label),
       );
     }
   } else {
@@ -341,10 +404,12 @@ function renderMarketChart() {
       if (cursor >= t0 && monthCount % monthStep === 0) {
         const x = xFor(cursor);
         const date = new Date(cursor);
+        const label = date.getUTCMonth() === 0 ? String(date.getUTCFullYear()) : monthFmt.format(date);
+        const half = mcLabelWidth(label) / 2;
+        const labelX = Math.min(Math.max(x, half + 2), width - half - 2);
         svg.append(
           svgEl('line', { class: 'chart-grid-line', x1: x, x2: x, y1: view.top, y2: view.top + view.plotH }),
-          svgEl('text', { class: 'chart-axis-label', x, y: height - 8, 'text-anchor': 'middle' },
-            date.getUTCMonth() === 0 ? String(date.getUTCFullYear()) : monthFmt.format(date)),
+          svgEl('text', { class: 'chart-axis-label', x: labelX, y: height - 8, 'text-anchor': 'middle' }, label),
         );
       }
       if (cursor >= t0) monthCount += 1;
@@ -386,27 +451,55 @@ function renderMarketChart() {
     }
   }
 
-  /* The isolated anchor: hollow marker + value label, standing in
-     the unmeasured gap on the hub and alone on the 2022 page. */
+  /* The isolated anchor: hollow marker at its true x, standing in
+     the unmeasured gap on the hub and alone on the 2022 page. On
+     the hub its value is far above the measured domain, so the
+     marker pins to the plot's top edge with a short upward tick;
+     a dashed drop-line runs from the marker down to the x-axis,
+     and the value label sits beside the marker (above it would
+     leave the canvas). On the 2022 page it keeps its own scaled
+     position, with the same drop-line. Tapping the chart near it
+     pins it like any reading (nearest-entry selection). */
   const anchorEntry = mc.entries.find((entry) => entry.anchor);
   if (anchorEntry && anchorEntry.t >= t0 && anchorEntry.t <= t1) {
-    const ax = Math.min(Math.max(xFor(anchorEntry.t), view.left + 26), view.left + view.plotW - 26);
-    const ay = yFor(anchorEntry.v);
+    const ax = xForEntry(anchorEntry);
+    const ay = yForEntry(anchorEntry);
+    const labelOnLeft = ax > view.left + view.plotW - 90;
     plot.append(
+      svgEl('line', { class: 'nftm-anchor-drop', x1: ax, x2: ax, y1: ay, y2: view.top + view.plotH }),
+      ...(mc.mode === 'hub'
+        ? [svgEl('line', { class: 'nftm-anchor-tick', x1: ax, x2: ax, y1: view.top - 6, y2: view.top })]
+        : []),
       svgEl('circle', { class: 'nftm-anchor-ring', cx: ax, cy: ay, r: 10 }),
       svgEl('circle', { class: 'nftm-anchor-dot', cx: ax, cy: ay, r: 5.5 }),
-      svgEl('text', { class: 'nftm-anchor-label', x: ax, y: ay - 18, 'text-anchor': 'middle' }, fmtUsdShort(anchorEntry.v)),
+      svgEl('text', {
+        class: 'nftm-anchor-label',
+        x: labelOnLeft ? ax - 15 : ax + 15, y: ay + 4,
+        'text-anchor': labelOnLeft ? 'end' : 'start',
+      }, fmtUsdShort(anchorEntry.v)),
     );
   }
 
   mc.hoverLayer = svgEl('g', { class: 'moment-hover-layer' });
   plot.append(mc.hoverLayer);
 
+  /* The pinned entry's crosshair + marker, when it sits inside the
+     window: dashed guides (the Moment cursor's styling) run from
+     the point down to the x-axis and across to the y-axis, so the
+     pinned value reads against both axes. Recomputed on every
+     render, so they track pan/zoom. The anchor's drop-line already
+     serves as its vertical guide, so it gets the marker alone. */
   const selected = mc.entries[mc.selected];
   if (selected && selected.t >= t0 && selected.t <= t1) {
+    const sx = xForEntry(selected);
+    const sy = yForEntry(selected);
     plot.append(
-      svgEl('circle', { class: 'peak-sel-ring', cx: xFor(selected.t), cy: yFor(selected.v), r: 11 }),
-      svgEl('circle', { class: 'peak-sel-dot', cx: xFor(selected.t), cy: yFor(selected.v), r: 6 }),
+      ...(selected.anchor ? [] : [
+        svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
+        svgEl('line', { class: 'moment-hover-line', x1: view.left, x2: sx, y1: sy, y2: sy }),
+      ]),
+      svgEl('circle', { class: 'peak-sel-ring', cx: sx, cy: sy, r: 11 }),
+      svgEl('circle', { class: 'peak-sel-dot', cx: sx, cy: sy, r: 6 }),
     );
   }
   svg.append(plot);
@@ -469,13 +562,19 @@ function renderMarketChart() {
       if (event.pointerType === 'touch') return;
       const entry = mc.entries[mcEntryAt(msAtClientX(event.clientX))];
       if (!entry) return;
-      const x = geom.xFor(entry.t);
-      const y = geom.yFor(entry.v);
+      const x = geom.xForEntry(entry);
+      const y = geom.yForEntry(entry);
+      /* Dashed crosshair: vertical at the entry's x, horizontal
+         from the point across to the y-axis (the anchor's y is the
+         top edge itself, so it gets the vertical alone). */
       mc.hoverLayer.replaceChildren(
         svgEl('line', {
           class: 'moment-hover-line', x1: x, x2: x,
           y1: geom.view.top, y2: geom.view.top + geom.view.plotH,
         }),
+        ...(entry.anchor ? [] : [svgEl('line', {
+          class: 'moment-hover-line', x1: geom.view.left, x2: x, y1: y, y2: y,
+        })]),
         svgEl('circle', { class: 'moment-hover-dot', cx: x, cy: y, r: 4.5 }),
       );
       $('nftmCursor').textContent = `${mcDateLabel(entry)} · ${fmtUsd(entry.v)}`;
@@ -530,6 +629,12 @@ function renderMarketChart() {
       const next = mc.selected + (event.key === 'ArrowRight' ? 1 : -1);
       selectMarketEntry(Math.min(Math.max(next, 0), mc.entries.length - 1));
     });
+  }
+
+  if (mc.mode === 'anchor') {
+    /* No pan/zoom on the 2022 page — the anchor stands alone — but
+       it stays tappable: a tap re-pins it and refreshes its readout. */
+    svg.addEventListener('click', () => selectMarketEntry(0));
   }
 
   host.replaceChildren(svg);
@@ -619,6 +724,13 @@ function fcStat(label, value, sub = '') {
 function renderFloorChart() {
   const host = $('nftFloorChart');
   if (!host) return;
+  /* Phone mode below 560px of panel width (the /projects/ pattern,
+     rounds #48/#57): the name text under each bar is what collided
+     on akk's phone, so the meta carries the collection mark alone;
+     the column button keeps the full name as aria-label/title. The
+     resize observer in init() rebuilds when the width changes, so
+     crossing the breakpoint re-renders in the right mode. */
+  const phone = (host.clientWidth || 0) > 0 && host.clientWidth < 560;
   const rows = scopeRows();
   if (!rows.length) {
     host.replaceChildren(el('p', { class: 'empty-state' }, t('common.unavailable')));
@@ -638,13 +750,18 @@ function renderFloorChart() {
     columns.forEach((column, i) => column.classList.toggle('is-active', i === index));
     const row = rows[index];
     const { item } = row;
+    const peakUsd = peakFloorUsdText(item);
     header.replaceChildren(
       el('div', { class: 'nftf-head-id' },
         nftMark(item, 'nftf-head-mark'),
         el('strong', { class: 'nftf-head-name' }, item.shortName ?? item.name)),
       el('div', { class: 'nftf-head-stats' },
-        fcStat(t('nft.colPeakFloor'), item.peakFloor?.label || '—',
-          item.peakFloor?.at ? fmtResearchDate(item.peakFloor.at, localeTag()) : ''),
+        el('div', { class: 'lp-readout-stat' },
+          el('small', {}, t('nft.colPeakFloor')),
+          el('strong', { class: 'num' }, item.peakFloor?.label || '—',
+            peakUsd ? el('span', { class: 'nft-peak-usd' }, ` ${peakUsd}`) : null),
+          item.peakFloor?.at ? el('small', {}, fmtResearchDate(item.peakFloor.at, localeTag())) : null,
+        ),
         fcStat(t('nft.colMint'), item.mint),
         fcStat(t('nft.colBroke'), `${row.threshold} ETH`,
           fmtResearchDate(item.thresholdBreak.d, localeTag())),
@@ -670,7 +787,7 @@ function renderFloorChart() {
       : { z0: clampedStart, z1: clampedStart + clampedSpan };
   };
 
-  const stage = el('div', { class: 'nftf-stage pz-stage' });
+  const stage = el('div', { class: `nftf-stage pz-stage${phone ? ' is-phone' : ''}` });
   const track = el('div', { class: 'nftf-track' });
   rows.forEach((row, index) => {
     const nameEl = el('span', { class: 'nftf-bar-name nftf-col-name' }, labels[index]);
@@ -678,6 +795,7 @@ function renderFloorChart() {
     const column = el('button', {
       type: 'button', class: 'nftf-bar-col nftf-col',
       'aria-label': row.item.name,
+      ...(phone ? { title: row.item.name } : {}),
       onclick: () => { if (!suppressClick) select(index); },
     },
       el('span', { class: 'nftf-bar' },
@@ -693,6 +811,9 @@ function renderFloorChart() {
 
   const LABEL_STEP = 15;
   const layoutLabels = (width, span, z0) => {
+    /* Phone mode paints no names at all (the .is-phone CSS hides
+       them), so there is nothing to stagger. */
+    if (phone) return;
     const pitch = width / span;
     const rowsRight = [-Infinity, -Infinity];
     nameEls.forEach((nameEl, index) => {
@@ -837,11 +958,21 @@ function init() {
   render();
   loadMarket();
   let resizeTimer;
+  let floorWidth = $('nftFloorChart')?.clientWidth || 0;
   const observer = new ResizeObserver(() => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (mc.data) renderMarketChart();
-      fcApplyZoom?.();
+      /* The floor chart's phone mode depends on its width; rebuild
+         when the width actually changes (selection + zoom live in
+         fcState and are restored), otherwise just re-apply zoom. */
+      const width = $('nftFloorChart')?.clientWidth || 0;
+      if (Math.abs(width - floorWidth) > 1) {
+        floorWidth = width;
+        renderFloorChart();
+      } else {
+        fcApplyZoom?.();
+      }
     }, 80);
   });
   if ($('nftMarketChart')) observer.observe($('nftMarketChart'));

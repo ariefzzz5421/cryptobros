@@ -69,6 +69,7 @@ export const NFT_CASES = [
     totalVolumeAsOf: '2026-11-30',
     totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/cryptopunks',
     peakFloor: { eth: 123.99, label: '≈124 ETH', at: '2021-08', note: 'late August 2021 across public floor trackers (CCN’s history puts the record at 125 ETH)' },
+    ethPriceAtPeak: { usd: 3429.2, date: '2021-08-31', basis: 'Month precision in config; note says late August 2021 -> last day of the month', approx: true },
     thresholdBreak: { d: '2020-05', note: 'CCN’s floor history: after roughly three years near 0.1 ETH, the floor first broke past 1 ETH in May 2020' },
     lore: 'In June 2017 two software developers in Brooklyn gave away 10,000 pixel faces for the cost of gas, keeping 1,000 for themselves. For about three years the set traded like a curiosity — the floor sat near 0.1 ETH — until May 2020, when it first broke past 1 ETH and never came back. What followed was less a market rally than a change of category: Christie’s sold nine Punks for $16.9M in May 2021, Visa bought one that August, and by the end of that month the floor printed near 124 ETH. A single alien Punk, #5822, sold for 8,000 ETH in February 2022.\n\nThe lore of CryptoPunks is that there is nothing left to announce. No roadmap followed, no token, no second collection from the original contract — the artefact simply stayed fixed while everything around it repriced. Yuga Labs bought the IP in March 2022, and in July 2025 the floor returned to 2022 levels on a 416% weekly volume spike. Nine years after a free claim, the cheapest Punk is still the reference price of the whole category.',
     success: {
@@ -140,6 +141,7 @@ export const NFT_CASES = [
     totalVolumeAsOf: '2026-11-30',
     totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/boredapeyachtclub',
     peakFloor: { eth: 152, label: '≈152 ETH', at: '2022-04-29', note: 'about $429,000 at the time; CoinGecko’s series records 153.7 ETH on 1 May 2022' },
+    ethPriceAtPeak: { usd: 2817.13, date: '2022-04-29', basis: 'Day precision in config', approx: true },
     thresholdBreak: { d: '2021-07', note: 'press through July 2021 put the floor in a $3,000–$15,000 band — above 1 ETH inside the first quarter; DL News records 9.5 ETH by late August 2021' },
     lore: 'The Bored Ape Yacht Club began as a fiction first: a swamp club of wealthy, bored apes, drawn before it was a market. The mint on 23 April 2021 cost 0.08 ETH and sold out in about twelve hours. The floor crossed 1 ETH inside its first quarter, and then the collection started paying its holders — a kennel dog in June, a mutant serum in August that turned every ape into two assets, an ApeCoin allocation in March 2022, and land the following month. Each distribution thinned the sell side at the moment attention peaked, and on 29 April 2022 the floor touched roughly 152 ETH.\n\nThe same flywheel ran in reverse. With no next distribution to price, the floor gave back more than 90% from the high; by November 2026 a Bored Ape changed hands at a 5.79 ETH floor — still about 72 times the mint in ETH terms, and a fraction of the headline the club once commanded. The lore that survives is the mechanism itself: BAYC taught the market that an NFT could be priced as a claim on everything its issuer would do next.',
     success: {
@@ -213,6 +215,7 @@ export const NFT_CASES = [
     totalVolumeAsOf: '2026-11-30',
     totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/mutant-ape-yacht-club',
     peakFloor: { eth: 43, label: '≈43 ETH', at: '2022-04-26', note: 'all-time high recorded by Cointelegraph from OpenSea data; other trackers put the peak near 40 ETH' },
+    ethPriceAtPeak: { usd: 2809.67, date: '2022-04-26', basis: 'Day precision in config', approx: true },
     thresholdBreak: { d: '2021-08-28', note: 'the public Dutch auction cleared at ≈2.79 ETH inside an hour — the floor opened above 1 ETH and never had to cross it from below' },
     lore: 'The mutants were the first proof that the Bored Ape machine could manufacture a second blue chip on demand. On 28 August 2021 every Bored Ape holder received a vial of serum — drink it, and your ape mutated into a second, grosser asset — while the public half of the supply sold through a Dutch auction that started at 3 ETH and cleared near 2.79 ETH in about an hour, raising roughly $96M. The floor opened above 1 ETH and spent its first months bouncing between 5 and 7 ETH, the cheaper ticket into the same club.\n\nWhen the Otherside land sale approached, the mutant floor ran with everything Yuga touched: an ApeCoin allocation in March 2022, then an all-time high near 43 ETH on 26 April 2022, days before the land mint. The unwind was just as faithful — by 2026 the mutant floor sat near 1.1 ETH, down more than 97% from the peak. The lore is inheritance: MAYC never had to build a story of its own, because it was born inside one — and priced accordingly, in both directions.',
     success: {
@@ -282,6 +285,7 @@ export const NFT_CASES = [
     totalVolumeAsOf: '2026-11-30',
     totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/pudgypenguins',
     peakFloor: { eth: 34.1, label: '34.1 ETH', at: '2024-12', note: 'about $136,000, days before the PENGU airdrop' },
+    ethPriceAtPeak: { usd: 3986.24, date: '2024-12-16', basis: 'Month precision in config; note/lore pin the peak to days before the 17 Dec 2024 PENGU airdrop (floor fell from >34 to ~16 ETH on airdrop day) -> last day at the peak, 2024-12-16' },
     thresholdBreak: { d: '2021-08', note: 'the floor went from 0.08 ETH on 5 Aug to 3.5 ETH on 13 Aug 2021 (on-chain roundup) — the 1 ETH cross sits inside that week' },
     lore: 'Pudgy Penguins minted on 22 July 2021 for 0.03 ETH, sold out in minutes, and for two weeks did nothing. Then NFT summer found them: the floor ran from 0.08 ETH on 5 August to 3.5 ETH eight days later, peaking at 3.8 ETH on 29 August, with a New York Times feature in between. The first lore is that speed. The second is the collapse — founder controversy emptied the community wallet story, the floor fell to 0.5 ETH by January 2022, and the project looked finished.\n\nWhat makes Pudgy the only resurrection in this set is that the second act was built outside the market that killed the first: a community buyout in April 2022 (about 750 ETH), plush toys in Walmart and Target from 2023, and finally a token — PENGU, December 2024 — that let the floor be priced against a claim of 1.7M tokens per NFT. The floor hit 34.1 ETH before the airdrop and halved the day it landed. In April 2026 it broke back above 5 ETH and flipped BAYC. The penguins’ lore is a brand that outlived its own market twice.',
     success: {
@@ -356,6 +360,13 @@ export const NFT_CASES = [
     totalVolumeAsOf: '2026-11-30',
     totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/azuki',
     peakFloor: { eth: 29, label: '≈29 ETH', at: '2022-05', note: 'public floor history; an earlier 25 ETH print is dated April 7, 2022' },
+    /* ethPriceAtPeak is baked but NOT displayed (display: false): the config
+       stamps this peak at 2022-05, whose month-end ETH close ($1,941.90) values
+       the 29 ETH floor at ~$56,315, while the spring-2022 pricing this record
+       describes (~$68k class) implies ETH at ~$3,200+ (late Mar / early Apr
+       2022). The two cannot both hold, so no USD parenthetical renders for
+       this row until the peak date is pinned. */
+    ethPriceAtPeak: { usd: 1941.9, date: '2022-05-31', basis: 'Month precision in config; no narrower pin -> month-end close convention', approx: true, display: false },
     thresholdBreak: { d: '2022-01-12', note: 'minted at exactly 1 ETH and the floor never traded below the mint — the break is the mint itself' },
     lore: 'Azuki’s lore starts with an auction that failed in the most bullish way possible. On 12 January 2022 Chiru Labs opened a Dutch auction designed to step down from 1 ETH toward 0.15 ETH; instead, 8,700 pieces cleared at the full opening price in minutes. The mechanism never found a lower price because there wasn’t one — demand had been misjudged by the sellers themselves. Secondary volume passed $300M within weeks and the floor ran into double digits, printing about 25 ETH on 7 April and peaking near 29 ETH in May.\n\nThen the cycle ended on top of it. Terra collapsed days after the peak, the floor bottomed at 5.8 ETH that August, and a founder-history disclosure the same spring had already shown how quickly the story could turn. What survived is the art direction: Azuki’s anime line became the reference other collections copied, and the collection closed 2022 near 13.5 ETH — the last great launch of the first NFT boom, frozen at the top of it.',
     success: {
@@ -424,6 +435,7 @@ export const NFT_CASES = [
     totalVolumeAsOf: '2026-11-30',
     totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/moonbirds',
     peakFloor: { eth: 38.5, label: '38.5 ETH', at: '2022-04', note: 'reached within 48 hours of the mint' },
+    ethPriceAtPeak: { usd: 2988.06, date: '2022-04-17', basis: 'Month precision in config; note says the peak was reached within 48 hours of the 16 Apr 2022 mint -> 2022-04-17' },
     thresholdBreak: { d: '2022-04-16', note: 'a 2.5 ETH allowlist mint — above the line from its first trade, and at 38.5 ETH within 48 hours' },
     lore: 'Moonbirds is the story of a door most people couldn’t walk through. The mint on 16 April 2022 was restricted to PROOF Collective members and their invitees at 2.5 ETH, which meant the entire public demand for the most anticipated drop of the season had to be met on the secondary market from the first block. It was: more than 66,000 ETH — about $191M — changed hands in under 48 hours, and the floor reached 38.5 ETH almost immediately. Nesting, which locked birds away for future benefits, drained the sell side further.\n\nThe lore has a second half that the launch concealed: there was no second act. No airdrop sequence followed at comparable scale, the broader market broke within weeks, and the launch premium drained away over the following months. Moonbirds remains the cleanest specimen in this set of launch mechanics as destiny — a closed list, a high price, and peak-cycle liquidity can manufacture a 15x in two days, and none of it obliges the market to stay.',
     success: {
@@ -489,6 +501,7 @@ export const NFT_CASES = [
     totalVolumeAsOf: '2026-11-30',
     totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/fidenza-by-tyler-hobbs',
     peakFloor: { eth: 92.5, label: '≈92.5 ETH', at: '2021', note: 'CoinGecko all-time-high floor; NFT Price Floor showed the floor near 90 ETH on 30 Nov 2021 (Bitwise fund memorandum)' },
+    ethPriceAtPeak: { usd: 4630.26, date: '2021-11-30', basis: 'YEAR precision only in config (at: 2021); priced at 2021-11-30, the only dated near-peak print the config itself cites (NFT Price Floor showed the floor near 90 ETH on 30 Nov 2021)', approx: true },
     thresholdBreak: { d: '2021-07', note: 'secondary sales were already multiples of 1 ETH by mid-July 2021 — Fidenza #284 resold at 7.5 ETH on 13 July (Decrypt); the first floor print above 1 ETH is not separately published' },
     lore: 'Fidenza began as an algorithm looking for a wall. Tyler Hobbs wrote a flow-field program that bends ribbons of colour around invisible currents, and in June 2021 Art Blocks released 999 outputs at 0.17 ETH — about $400. One of them, #313, changed hands the day it was minted for 0.58 ETH. Two months later it sold for 1,000 ETH. On 23 August 2021, 45 Fidenzas traded at an average of 210 ETH each, and by the end of November the floor itself sat near 90 ETH, on its way to a CoinGecko-recorded high around 92.5 ETH.\n\nThe lore is authorship. Every other collection in this set is a membership or a brand; Fidenza is a named artist’s canonical series, supply 999, bought by collectors who hold rather than flip. That is why its floor has moved in steps around individual sales — Christie’s and Sotheby’s lots among them — instead of breathing with the market, and why a 2021 mint at $400 still trades in the tens of ETH while PFP floors from the same season sit in single digits.',
     success: {
@@ -559,6 +572,13 @@ export const NFT_CASES = [
     totalVolumeAsOf: '2026-11-30',
     totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/doodles-official',
     peakFloor: { eth: 21, label: '≈21 ETH', at: '2022-05', note: 'floor peaked above 21 ETH — an entry price of about $68,000 — in spring 2022' },
+    /* ethPriceAtPeak is baked but NOT displayed (display: false): the config
+       stamps this peak at 2022-05, whose month-end ETH close ($1,941.90) values
+       the 21 ETH floor at ~$40,780, while the record's own note quotes an
+       entry price of about $68,000, implying ETH at ~$3,200+ (late Mar / early
+       Apr 2022). The two cannot both hold, so no USD parenthetical renders
+       for this row until the peak date is pinned. */
+    ethPriceAtPeak: { usd: 1941.9, date: '2022-05-31', basis: 'Month precision in config; no narrower pin -> month-end close convention', approx: true, display: false },
     thresholdBreak: { d: '2021-10', note: 'the floor surpassed 1.5 ETH within the first 10 days of trading (DappRadar, 3 Nov 2021), then consolidated near 0.9 ETH before the winter run' },
     lore: 'Doodles arrived late to the 2021 PFP season with the one advantage the season’s other collections couldn’t copy: the drawings were unmistakably professional. Burnt Toast — illustrator Scott Martin — and two Dapper Labs veterans minted 10,000 pastel characters on 17 October 2021 at 0.123 ETH, and the floor surpassed 1.5 ETH within ten days before settling near 0.9 ETH. The real run came with the winter market: the floor stood at 10.5 ETH by mid-January 2022, Doodle #6914 sold for 296 ETH, and by May the floor peaked above 21 ETH — an entry price near $68,000.\n\nThe second half of the lore is a pivot. In June 2022 the project raised capital, installed Pharrell Williams as chief brand officer, and steered toward entertainment and a second collection off Ethereum; by March 2023 its leadership was saying it was “no longer an NFT project.” The floor never returned to its 2022 range. Doodles remains the set’s clearest case that craft can carry a collection to the top of a cycle — and that the top of the cycle is exactly when the story gets rewritten.',
     success: {
@@ -627,6 +647,13 @@ export const NFT_CASES = [
     totalVolumeAsOf: '2026-11-30',
     totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/clonex',
     peakFloor: { eth: 19, label: '≈19 ETH', at: '2022-05', note: 'about $63,000 — the all-time-high floor recorded by NFT Price Floor; January 2022 prints cluster near 15.5 ETH' },
+    /* ethPriceAtPeak is baked but NOT displayed (display: false): the config
+       stamps this peak at 2022-05, whose month-end ETH close ($1,941.90) values
+       the 19 ETH floor at ~$36,896, while the record's own note quotes about
+       $63,000, implying ETH at ~$3,200+ (late Mar / early Apr 2022). The two
+       cannot both hold, so no USD parenthetical renders for this row until
+       the peak date is pinned. */
+    ethPriceAtPeak: { usd: 1941.9, date: '2022-05-31', basis: 'Month precision in config; no narrower pin -> month-end close convention', approx: true, display: false },
     thresholdBreak: { d: '2021-11', note: 'entered at a 3 ETH mint — above the line from its first sale' },
     lore: 'CLONE X was two audiences colliding. RTFKT had spent two years selling digital sneakers to streetwear culture; Takashi Murakami was one of the most recognisable living artists on earth. Their 20,000 avatars launched in late November 2021 at a 3 ETH entry — expensive for the season — and sold out anyway, above the 1 ETH line from the first trade. On 13 December 2021 Nike acquired RTFKT outright, and the collection acquired something no crypto-native project had: a public company standing behind it. The floor ran to roughly 19 ETH, about $63,000, by May 2022, and creator royalties reached the tens of millions.\n\nThe lore’s turn is that corporate backing is also corporate exposure. In December 2024 Nike wound RTFKT down, and the floor that had once printed $63,000 fell under $1,000 — average sale prices dropped more than 44% on the announcement alone. CLONE X remains the only collection in this set whose rise and fall were both authored by the same acquirer.',
     success: {
@@ -695,6 +722,7 @@ export const NFT_CASES = [
     totalVolumeAsOf: '2026-11-30',
     totalVolumeSource: 'OpenSea collection stats · opensea.io/collection/milady',
     peakFloor: { eth: 7.35, label: '7.35 ETH', at: '2024-12-01', note: 'record floor in November 2026 market retrospectives; the May 2023 Musk spike printed ≈7.3 ETH intraday before it' },
+    ethPriceAtPeak: { usd: 3707.61, date: '2024-12-01', basis: 'Day precision in config' },
     thresholdBreak: { d: '2023-05', note: 'recorded at the first fully documented level above the line: the floor stood at 3.75 ETH immediately before Elon Musk’s 10 May 2023 post. 2022 coverage records single sales near $6,000 and a >50% drawdown that May, but no public source dates the first sustained 1 ETH floor print' },
     lore: 'Milady Maker minted slowly on purpose, or at least behaved that way: a tiered mint from 25 August 2021 that took eight months to sell out, building a dense, weird subculture — the Remilia Collective’s neochibi portraits, scored for aesthetic coherence (“drip”) rather than trait rarity — before it built a price. The floor was 0.2 ETH at the end of 2021. In May 2022 a cancellation campaign against founder Charlotte Fang knocked more than half off the floor; the community’s response — debunking, commemorating a “cancelversary” — became part of the mythology, and the market value recovered past its pre-controversy level.\n\nThen the lore became measurable in single posts. On 10 May 2023 Elon Musk tweeted a Milady meme and the floor jumped from 3.75 ETH to above 7 ETH within hours. In January 2025 Vitalik Buterin bought Milady #9286 for 5.82 ETH and wore it as his profile picture; on New Year’s Day 2026 he did it again and the floor jumped from 0.68 to about 1.07 ETH overnight. The record floor, 7.35 ETH, was set quietly in between, on 1 December 2024. By November 2026 the floor sat near 0.69 ETH — a collection whose price is a seismograph for attention, still swinging on single accounts.',
     success: {
