@@ -45,6 +45,13 @@ export const ROUTE_COLUMNS = [
         icon: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 18l9 5 9-5',
       },
       {
+        href: '/tokenomics/',
+        label: 'Tokenomics',
+        labelId: 'Tokenomics',
+        /* pie chart — market-cap share of the top 100 tokens */
+        icon: 'M12 3a9 9 0 1 0 9 9h-9zM14 2.5A9 9 0 0 1 21.5 10H14z',
+      },
+      {
         href: '/launchpads/',
         label: 'Launchpads',
         labelId: 'Launchpad',
