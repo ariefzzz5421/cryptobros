@@ -48,6 +48,7 @@ export const ROUTE_COLUMNS = [
         href: '/tokenomics/',
         label: 'Tokenomics',
         labelId: 'Tokenomics',
+        badge: 'New',
         /* pie chart — market-cap share of the top 100 tokens */
         icon: 'M12 3a9 9 0 1 0 9 9h-9zM14 2.5A9 9 0 0 1 21.5 10H14z',
       },

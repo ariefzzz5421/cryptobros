@@ -53,11 +53,11 @@ function buildLauncher(navId) {
   return button;
 }
 
-function buildColumns(nav, current) {
+function buildColumns(nav, current, routeColumns = ROUTE_COLUMNS) {
   const columns = document.createElement('div');
   columns.className = 'nav-columns';
 
-  for (const column of ROUTE_COLUMNS) {
+  for (const column of routeColumns) {
     const section = document.createElement('section');
     section.className = 'nav-column';
 
@@ -79,13 +79,23 @@ function buildColumns(nav, current) {
       const routeKey = ({
         '/': 'route.dashboard', '/globe/': 'route.globe', '/sentiment/': 'route.sentiment',
         '/heatmap/': 'route.heatmap', '/moment/': 'route.moment',
-        '/projects/': 'route.projects',
+        '/projects/': 'route.projects', '/tokenomics/': 'route.tokenomics',
         '/launchpads/': 'route.launchpads', '/cases/': 'route.cases', '/airdrops/': 'route.airdrops',
         '/neobank/': 'route.neobank', '/2026-memecoins/': 'route.breakouts',
         '/nft/': 'route.nft',
       })[route.href];
       label.textContent = t(routeKey, route.label);
-      copy.append(label);
+      if (route.badge) {
+        const row = document.createElement('span');
+        row.className = 'nav-label-row';
+        const badge = document.createElement('span');
+        badge.className = 'nav-badge';
+        badge.textContent = route.badge;
+        row.append(label, badge);
+        copy.append(row);
+      } else {
+        copy.append(label);
+      }
       link.append(routeIcon(route.icon), copy);
       section.append(link);
     }
@@ -266,6 +276,19 @@ export function initAppShell() {
     if (event.key === 'Escape' && document.body.hasAttribute('data-nav-open')) {
       setOpen(false, { returnFocus: true });
     }
+  });
+  /* A bfcache restore resurrects the drawer exactly as it was when the
+     tab was frozen — including a route list from before a deploy, which
+     is how a newly shipped page stays invisible in an old tab. Re-import
+     routes.js past the module cache and rebuild, so the restored drawer
+     always lists the routes the server serves now. */
+  window.addEventListener('pageshow', async (event) => {
+    if (!event.persisted) return;
+    try {
+      const fresh = await import(`./routes.js?v=${Date.now()}`);
+      buildColumns(nav, fresh.activeRoute(), fresh.ROUTE_COLUMNS);
+      buildSettings(nav);
+    } catch { /* keep the restored drawer rather than blanking it */ }
   });
   window.addEventListener('localechange', () => {
     buildColumns(nav, activeRoute());
