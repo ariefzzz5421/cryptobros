@@ -19,6 +19,8 @@ export const API_ROUTES = [
   { path: '/api/v1/moment', page: '/moment/', description: 'Crypto moment events and BTC price points' },
   { path: '/api/v1/nft', page: '/nft/', description: 'NFT market-cap history; ?live=1 for live floors' },
   { path: '/api/v1/2026-memecoins', page: '/2026-memecoins/', description: 'Live 2026 memecoin board' },
+  { path: '/api/v1/tokenomics', page: '/tokenomics/', description: 'Top 100 by market cap excluding stablecoins (CoinGecko live); ?search=' },
+  { path: '/api/v1/tokenomics/{id}', page: '/tokenomics/', description: 'One token breakdown by CoinGecko id' },
   { path: '/api/v1/btc-halving', page: '/btc-halving/', description: 'BTC halving page route metadata' },
 ];
 const STATIC = {
@@ -55,6 +57,12 @@ export async function getPublicApiPayload(urlLike, deps = {}) {
     if (!resource) return ok(API_ROUTES, { documentation: `${origin}/developers/`, openapi: `${origin}/api/v1/openapi.json` });
     if (resource === 'routes') return ok(API_ROUTES.map((r) => ({ ...r, endpoint: origin + r.path, pageUrl: origin + r.page })));
     if (resource === 'openapi.json') return ok(openApi(origin));
+    if (resource === 'tokenomics') {
+      const data = await loadTokenomics(fetchJson);
+      if (slug) { const t = data.tokens.find((x) => x.id === decodeURIComponent(slug)); return t ? ok(t, { page: `${origin}/tokenomics/`, asOf: data.asOf, source: data.source }, 'public, s-maxage=300, stale-while-revalidate=900') : err(404, `token '${slug}' not in top 100 ex-stablecoins`); }
+      const { data: rows, meta } = page(data.tokens, url);
+      return ok(rows, { page: `${origin}/tokenomics/`, asOf: data.asOf, source: data.source, totalMarketCapUsd: data.totalMarketCapUsd, excludedStablecoins: data.excludedStablecoins, meta }, 'public, s-maxage=300, stale-while-revalidate=900');
+    }
     if (resource === 'btc-halving') return ok({ page: `${origin}/btc-halving/`, note: 'Interactive page; no static dataset is published for this route yet.' });
     if (LIVE[resource] && !slug) {
       const getMarket = deps.getMarketPayload || (await import('./market-service.mjs')).getMarketPayload;
@@ -94,3 +102,23 @@ export const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400',
 };
+
+let tokenomicsCache = null;
+export async function loadTokenomics(fetchJson) {
+  if (tokenomicsCache && Date.now() - tokenomicsCache.at < 300000) return tokenomicsCache.value;
+  const cg = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&sparkline=false';
+  const [markets, stables] = await Promise.all([fetchJson(cg), fetchJson(cg + '&category=stablecoins').catch(() => [])]);
+  const stableIds = new Set((Array.isArray(stables) ? stables : []).map((c) => c.id));
+  const excluded = markets.filter((c) => stableIds.has(c.id)).map((c) => c.symbol.toUpperCase());
+  const top = markets.filter((c) => !stableIds.has(c.id) && c.market_cap > 0).slice(0, 100);
+  const total = top.reduce((a, c) => a + c.market_cap, 0);
+  const tokens = top.map((c, i) => ({ rank: i + 1, id: c.id, symbol: c.symbol.toUpperCase(), name: c.name, image: c.image,
+    priceUsd: c.current_price, marketCapUsd: c.market_cap, shareOfTop100Pct: +(c.market_cap / total * 100).toFixed(4),
+    volume24hUsd: c.total_volume, volumeToMarketCapPct: c.market_cap ? +(c.total_volume / c.market_cap * 100).toFixed(3) : null,
+    change24hPct: c.price_change_percentage_24h, circulatingSupply: c.circulating_supply, totalSupply: c.total_supply, maxSupply: c.max_supply,
+    circulatingOfMaxPct: c.max_supply ? +(c.circulating_supply / c.max_supply * 100).toFixed(2) : null,
+    fullyDilutedValuationUsd: c.fully_diluted_valuation, fdvToMarketCap: c.fully_diluted_valuation && c.market_cap ? +(c.fully_diluted_valuation / c.market_cap).toFixed(3) : null,
+    athUsd: c.ath, athChangePct: c.ath_change_percentage, lastUpdated: c.last_updated, derived: ['shareOfTop100Pct','volumeToMarketCapPct','circulatingOfMaxPct','fdvToMarketCap'] }));
+  const value = { asOf: new Date().toISOString(), source: 'CoinGecko coins/markets + stablecoins category exclusion', totalMarketCapUsd: total, excludedStablecoins: excluded, tokens };
+  tokenomicsCache = { at: Date.now(), value }; return value;
+}

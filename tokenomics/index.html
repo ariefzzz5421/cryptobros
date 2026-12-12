@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokenomics — Top 100 ex-Stablecoins · Crypto Bros</title>
+<style>body{font-family:Inter,system-ui,sans-serif;background:#0b0e13;color:#e8ecf3;max-width:1180px;margin:auto;padding:28px 18px}a{color:#f0b90b}.muted{color:#93a0b4}.grid{display:grid;grid-template-columns:420px 1fr;gap:22px}@media(max-width:820px){.grid{grid-template-columns:1fr}}.card{background:#121722;border:1px solid #232c3d;border-radius:16px;padding:18px}input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #2a3549;background:#0e1320;color:#fff;font-size:15px}#preview{position:relative}#suggest{position:absolute;left:0;right:0;top:52px;background:#161d2c;border:1px solid #2a3549;border-radius:12px;overflow:hidden;z-index:5;display:none}.sug{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer}.sug:hover{background:#1d2740}.sug img{width:24px;height:24px;border-radius:50%}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 8px;border-bottom:1px solid #1e2739;text-align:right}td:first-child,th:first-child{text-align:left}tr.row{cursor:pointer}tr.row:hover,tr.sel{background:#182136}.pos{color:#3ddc84}.neg{color:#ff6b6b}svg text{fill:#cbd5e6;font-size:11px}.slice{cursor:pointer;transition:opacity .15s}.slice:hover{opacity:.75}.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:14px}.kv b{font-variant-numeric:tabular-nums}</style></head>
+<body><p><a href="/">← Crypto Bros</a> · <a href="/developers/">API</a></p>
+<h1>Tokenomics</h1><p class="muted" id="sub">Top 100 by market cap, stablecoins excluded · live CoinGecko…</p>
+<div id="preview"><input id="q" placeholder="Search token — live preview…" autocomplete="off"><div id="suggest"></div></div>
+<div class="grid" style="margin-top:20px">
+<section class="card"><h2>Market share</h2><div id="pie"></div><p class="muted" id="pie-note">Top 10 + Others. Click a slice.</p></section>
+<section class="card" id="detail"><h2>Breakdown</h2><p class="muted">Pick a token from search, pie, or table.</p></section>
+</div>
+<section class="card" style="margin-top:22px;overflow:auto"><table><thead><tr><th># Token</th><th>Price</th><th>Market cap</th><th>Share</th><th>24h</th><th>Volume 24h</th></tr></thead><tbody id="rows"></tbody></table></section>
+<p class="muted">Source: CoinGecko <code>coins/markets</code>, stablecoins excluded via its stablecoins category. Share / ratios are derived. Endpoint: <a href="/api/v1/tokenomics">/api/v1/tokenomics</a></p>
+<script>
+const fmt=n=>n==null?'—':'$'+Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:2}).format(n);
+const price=n=>n==null?'—':'$'+n.toLocaleString('en',{maximumFractionDigits:n<1?6:2});
+let TOKENS=[];
+function detail(t){document.querySelectorAll('tr.sel').forEach(e=>e.classList.remove('sel'));const r=document.getElementById('r-'+t.id);if(r)r.classList.add('sel');
+document.getElementById('detail').innerHTML=`<h2><img src="${t.image}" width="28" style="vertical-align:-6px;border-radius:50%"> ${t.name} <span class="muted">${t.symbol} · #${t.rank}</span></h2><div class="kv">
+<span>Price</span><b>${price(t.priceUsd)}</b><span>Market cap</span><b>${fmt(t.marketCapUsd)}</b>
+<span>Share of top 100</span><b>${t.shareOfTop100Pct}%</b><span>FDV</span><b>${fmt(t.fullyDilutedValuationUsd)}</b>
+<span>FDV / market cap</span><b>${t.fdvToMarketCap??'—'}×</b><span>Circulating supply</span><b>${t.circulatingSupply?.toLocaleString()??'—'}</b>
+<span>Total supply</span><b>${t.totalSupply?.toLocaleString()??'—'}</b><span>Max supply</span><b>${t.maxSupply?.toLocaleString()??'— (uncapped)'}</b>
+<span>Circulating of max</span><b>${t.circulatingOfMaxPct??'—'}%</b><span>Volume 24h</span><b>${fmt(t.volume24hUsd)} (${t.volumeToMarketCapPct}% of mcap)</b>
+<span>ATH</span><b>${price(t.athUsd)} (${t.athChangePct?.toFixed(1)}%)</b></div>`}
+function pie(){const top=TOKENS.slice(0,10),others=TOKENS.slice(10).reduce((a,t)=>a+t.shareOfTop100Pct,0);
+const parts=[...top.map(t=>({label:t.symbol,pct:t.shareOfTop100Pct,t})),{label:'Others',pct:others}];
+const colors=['#f7931a','#627eea','#f0b90b','#14f195','#8247e5','#e84142','#2775ca','#ff007a','#00d4ff','#a3e635','#475569'];
+let a=-Math.PI/2;const R=150,c=170;let s='';
+parts.forEach((p,i)=>{const a2=a+p.pct/100*Math.PI*2,large=p.pct>50?1:0;
+const x1=c+R*Math.cos(a),y1=c+R*Math.sin(a),x2=c+R*Math.cos(a2),y2=c+R*Math.sin(a2);
+s+=`<path class="slice" data-i="${i}" d="M${c},${c} L${x1},${y1} A${R},${R} 0 ${large} 1 ${x2},${y2} Z" fill="${colors[i]}"><title>${p.label} ${p.pct.toFixed(2)}%</title></path>`;
+const mid=(a+a2)/2;if(p.pct>1.2)s+=`<text x="${c+(R+18)*Math.cos(mid)}" y="${c+(R+18)*Math.sin(mid)}" text-anchor="middle">${p.label} ${p.pct.toFixed(1)}%</text>`;a=a2});
+document.getElementById('pie').innerHTML=`<svg viewBox="0 0 340 340" width="100%">${s}</svg>`;
+document.querySelectorAll('.slice').forEach(el=>el.onclick=()=>{const p=parts[+el.dataset.i];if(p.t)detail(p.t)})}
+fetch('/api/v1/tokenomics').then(r=>r.json()).then(({data,totalMarketCapUsd,asOf,excludedStablecoins})=>{TOKENS=data;
+document.getElementById('sub').textContent=`Top 100 ex-stablecoins · combined ${fmt(totalMarketCapUsd)} · excluded ${excludedStablecoins.join(', ')} · ${new Date(asOf).toLocaleString()}`;
+document.getElementById('rows').innerHTML=data.map(t=>`<tr class="row" id="r-${t.id}" data-id="${t.id}"><td>${t.rank}. <img src="${t.image}" width="20" style="vertical-align:-4px;border-radius:50%"> ${t.name} <span class="muted">${t.symbol}</span></td><td>${price(t.priceUsd)}</td><td>${fmt(t.marketCapUsd)}</td><td>${t.shareOfTop100Pct}%</td><td class="${t.change24hPct>=0?'pos':'neg'}">${t.change24hPct?.toFixed(2)}%</td><td>${fmt(t.volume24hUsd)}</td></tr>`).join('');
+document.querySelectorAll('tr.row').forEach(r=>r.onclick=()=>detail(TOKENS.find(t=>t.id===r.dataset.id)));
+pie();detail(data[0])}).catch(e=>document.getElementById('sub').textContent='Data unavailable: '+e.message);
+const q=document.getElementById('q'),sg=document.getElementById('suggest');
+q.oninput=()=>{const v=q.value.toLowerCase().trim();if(!v){sg.style.display='none';return}
+const hits=TOKENS.filter(t=>(t.name+' '+t.symbol).toLowerCase().includes(v)).slice(0,7);
+sg.innerHTML=hits.map(t=>`<div class="sug" data-id="${t.id}"><img src="${t.image}"><b>${t.name}</b><span class="muted">${t.symbol} · #${t.rank} · ${fmt(t.marketCapUsd)} · ${t.shareOfTop100Pct}%</span></div>`).join('')||'<div class="sug">No match in top 100</div>';
+sg.style.display='block';sg.querySelectorAll('.sug[data-id]').forEach(e=>e.onclick=()=>{detail(TOKENS.find(t=>t.id===e.dataset.id));sg.style.display='none'})};
+document.onclick=e=>{if(!e.target.closest('#preview'))sg.style.display='none'};
+</script></body></html>
