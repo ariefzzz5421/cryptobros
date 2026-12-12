@@ -1,0 +1,96 @@
+// Public read-only API v1. Wraps the site's researched static datasets and
+// the existing live market resources behind stable per-route endpoints.
+export const API_ROUTES = [
+  { path: '/api/v1', page: '/developers/', description: 'API index and endpoint catalog' },
+  { path: '/api/v1/routes', page: '/', description: 'Every public page route and its API endpoint' },
+  { path: '/api/v1/openapi.json', page: '/developers/', description: 'OpenAPI 3.1 description' },
+  { path: '/api/v1/market', page: '/', description: 'Live market overview (globe/home)' },
+  { path: '/api/v1/ticker', page: '/heatmap/', description: 'Live ticker / heatmap data' },
+  { path: '/api/v1/cases', page: '/cases/', description: 'Memecoin case studies; ?limit=&offset=&search=' },
+  { path: '/api/v1/cases/{slug}', page: '/cases/', description: 'One memecoin case by id/slug' },
+  { path: '/api/v1/airdrops', page: '/airdrops/', description: 'Airdrop case studies; ?limit=&offset=&search=' },
+  { path: '/api/v1/airdrops/{slug}', page: '/airdrops/', description: 'One airdrop by slug' },
+  { path: '/api/v1/projects', page: '/projects/', description: 'Project revenue ranking; ?limit=&offset=&search=' },
+  { path: '/api/v1/projects/{slug}', page: '/projects/', description: 'One project by slug' },
+  { path: '/api/v1/launchpads', page: '/launchpads/', description: 'Live launchpad data' },
+  { path: '/api/v1/sentiment', page: '/sentiment/', description: 'Sector sentiment series and players' },
+  { path: '/api/v1/sentiment/{sector}', page: '/sentiment/', description: 'One sector by id' },
+  { path: '/api/v1/neobank', page: '/neobank/', description: 'Crypto neobank dataset' },
+  { path: '/api/v1/moment', page: '/moment/', description: 'Crypto moment events and BTC price points' },
+  { path: '/api/v1/nft', page: '/nft/', description: 'NFT market-cap history; ?live=1 for live floors' },
+  { path: '/api/v1/2026-memecoins', page: '/2026-memecoins/', description: 'Live 2026 memecoin board' },
+  { path: '/api/v1/btc-halving', page: '/btc-halving/', description: 'BTC halving page route metadata' },
+];
+const STATIC = {
+  cases: ['memecoin-study.json', 'cases'], airdrops: ['airdrops.json', 'cases'],
+  projects: ['projects-revenue.json', 'projects'], sentiment: ['sector-sentiment.json', 'sectors'],
+  neobank: ['neobanks.json', null], moment: ['moments.json', 'events'], nft: ['nft-market-cap.json', null],
+};
+const LIVE = { market: 'overview', ticker: 'ticker', launchpads: 'launchpads', '2026-memecoins': 'meme2026' };
+const cache = new Map();
+async function loadStatic(origin, file, fetchJson) {
+  if (!cache.has(file)) cache.set(file, fetchJson(`${origin}/assets/data/${file}`));
+  try { return await cache.get(file); } catch (e) { cache.delete(file); throw e; }
+}
+function page(items, url) {
+  const q = (url.searchParams.get('search') || '').toLowerCase();
+  let out = q ? items.filter((i) => JSON.stringify(i).toLowerCase().includes(q)) : items;
+  const total = out.length;
+  const offset = Math.max(0, Number(url.searchParams.get('offset')) || 0);
+  const limit = Math.min(500, Math.max(1, Number(url.searchParams.get('limit')) || total || 1));
+  return { data: out.slice(offset, offset + limit), meta: { total, offset, limit, returned: Math.min(limit, Math.max(0, total - offset)) } };
+}
+const ok = (data, meta = {}, cacheControl = 'public, s-maxage=3600, stale-while-revalidate=86400') =>
+  ({ status: 200, cacheControl, payload: { ok: true, apiVersion: 'v1', ...meta, data } });
+const err = (status, error) => ({ status, cacheControl: 'public, s-maxage=60', payload: { ok: false, apiVersion: 'v1', error } });
+
+export async function getPublicApiPayload(urlLike, deps = {}) {
+  const url = urlLike instanceof URL ? urlLike : new URL(urlLike, 'http://localhost');
+  const origin = deps.origin || url.origin;
+  const fetchJson = deps.fetchJson || (async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`Dataset fetch ${r.status}`); return r.json(); });
+  const parts = url.pathname.replace(/\/+$/, '').split('/').filter(Boolean); // api v1 ...
+  if (parts[0] !== 'api' || parts[1] !== 'v1') return err(404, 'Unknown API route');
+  const [resource, slug] = parts.slice(2);
+  try {
+    if (!resource) return ok(API_ROUTES, { documentation: `${origin}/developers/`, openapi: `${origin}/api/v1/openapi.json` });
+    if (resource === 'routes') return ok(API_ROUTES.map((r) => ({ ...r, endpoint: origin + r.path, pageUrl: origin + r.page })));
+    if (resource === 'openapi.json') return ok(openApi(origin));
+    if (resource === 'btc-halving') return ok({ page: `${origin}/btc-halving/`, note: 'Interactive page; no static dataset is published for this route yet.' });
+    if (LIVE[resource] && !slug) {
+      const getMarket = deps.getMarketPayload || (await import('./market-service.mjs')).getMarketPayload;
+      const u = new URL(url); u.searchParams.set('resource', LIVE[resource]);
+      const data = await getMarket(u);
+      return { status: data.status || 200, cacheControl: 'public, s-maxage=30, stale-while-revalidate=300', payload: { ok: data.ok !== false, apiVersion: 'v1', page: `${origin}${API_ROUTES.find((r) => r.path === `/api/v1/${resource}`).page}`, data } };
+    }
+    if (STATIC[resource]) {
+      if (resource === 'nft' && url.searchParams.get('live') === '1') {
+        const getMarket = deps.getMarketPayload || (await import('./market-service.mjs')).getMarketPayload;
+        const u = new URL(url); u.searchParams.set('resource', 'nft');
+        return ok(await getMarket(u), { page: `${origin}/nft/` }, 'public, s-maxage=300, stale-while-revalidate=1800');
+      }
+      const [file, key] = STATIC[resource];
+      const raw = await loadStatic(origin, file, fetchJson);
+      const { $comment, ...rest } = raw;
+      if (!key) return ok(rest, { page: `${origin}/${resource}/`, source: raw.source || null, asOf: raw.asOf || null });
+      const items = raw[key] || [];
+      if (slug) {
+        const item = items.find((i) => [i.slug, i.id].includes(decodeURIComponent(slug)));
+        return item ? ok(item, { page: `${origin}/${resource}/` }) : err(404, `${resource} '${slug}' not found`);
+      }
+      const { data, meta } = page(items, url);
+      let extra = {};
+      if (resource === 'moment') extra = { prices: await loadStatic(origin, 'moment-prices.json', fetchJson).catch(() => null) };
+      return ok(data, { page: `${origin}/${resource}/`, asOf: raw.asOf || raw.researchCutoff || null, meta, ...extra });
+    }
+    return err(404, `Unknown resource '${resource}'. See /api/v1`);
+  } catch (e) { return err(502, e?.message || 'API data unavailable'); }
+}
+function openApi(origin) {
+  const paths = {};
+  for (const r of API_ROUTES) paths[r.path] = { get: { summary: r.description, responses: { 200: { description: 'JSON response' }, 404: { description: 'Not found' } } } };
+  return { openapi: '3.1.0', info: { title: 'Crypto Bros Public API', version: '1.0.0', description: 'Read-only public data behind cryptobros-maps.vercel.app. No key required; CORS enabled for GET.' }, servers: [{ url: origin }], paths };
+}
+export const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400',
+};

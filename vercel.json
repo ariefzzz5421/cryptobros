@@ -7,6 +7,9 @@
   "functions": {
     "api/market.js": {
       "maxDuration": 60
+    },
+    "api/v1/[...path].js": {
+      "maxDuration": 60
     }
   }
 }

@@ -11,7 +11,7 @@ fs.mkdirSync(client, { recursive: true });
 fs.mkdirSync(server, { recursive: true });
 
 fs.copyFileSync(path.join(root, 'index.html'), path.join(client, 'index.html'));
-for (const directory of ['assets', 'globe', 'heatmap', 'sentiment', 'projects', 'launchpads', 'cases', '2026-memecoins', 'nft', 'nft-2026', 'airdrops', 'neobank', 'btc-halving', 'moment']) {
+for (const directory of ['assets', 'globe', 'heatmap', 'sentiment', 'projects', 'launchpads', 'cases', '2026-memecoins', 'nft', 'nft-2026', 'airdrops', 'neobank', 'btc-halving', 'moment', 'developers']) {
   fs.cpSync(path.join(root, directory), path.join(client, directory), { recursive: true });
 }
 /* Round #54: the /nft-2026/ INDEX page is retired — its listing lives at
@@ -24,7 +24,7 @@ fs.copyFileSync(
   path.join(root, 'server', 'market-service.mjs'),
   path.join(server, 'market-service.mjs'),
 );
-for (const file of ['token-utils.mjs', 'launchpad-config.mjs']) {
+for (const file of ['token-utils.mjs', 'launchpad-config.mjs', 'public-api.mjs']) {
   fs.copyFileSync(path.join(root, 'server', file), path.join(server, file));
 }
 /* market-service imports the keyed OpenSea provider, so the worker needs the
@@ -34,6 +34,7 @@ fs.cpSync(path.join(root, 'server', 'providers'), path.join(server, 'providers')
 fs.writeFileSync(
   path.join(server, 'index.js'),
   `import { getMarketPayload } from './market-service.mjs';
+import { getPublicApiPayload, CORS_HEADERS } from './public-api.mjs';
 
 export default {
   async fetch(request, env) {
@@ -54,6 +55,11 @@ export default {
           { status: 502 },
         );
       }
+    }
+    if (url.pathname === '/api/v1' || url.pathname.startsWith('/api/v1/')) {
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
+      const { status, cacheControl, payload } = await getPublicApiPayload(url, { origin: url.origin });
+      return Response.json(payload, { status, headers: { ...CORS_HEADERS, 'Cache-Control': cacheControl } });
     }
     if (!url.pathname.includes('.') && !url.pathname.endsWith('/')) {
       return Response.redirect(url.origin + url.pathname + '/' + url.search, 308);
