@@ -48,7 +48,7 @@ export async function getPublicApiPayload(urlLike, deps = {}) {
   const url = urlLike instanceof URL ? urlLike : new URL(urlLike, 'http://localhost');
   const origin = deps.origin || url.origin;
   const fetchJson = deps.fetchJson || (async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`Dataset fetch ${r.status}`); return r.json(); });
-  const parts = url.pathname.replace(/\/+$/, '').split('/').filter(Boolean); // api v1 ...
+  const parts = (deps.path ? `/api/v1/${deps.path}` : url.pathname).replace(/\/+$/, '').split('/').filter(Boolean); // api v1 ...
   if (parts[0] !== 'api' || parts[1] !== 'v1') return err(404, 'Unknown API route');
   const [resource, slug] = parts.slice(2);
   try {
