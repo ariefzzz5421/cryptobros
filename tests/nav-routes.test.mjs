@@ -21,6 +21,64 @@ test('homepage links to tokenomics without opening the drawer', () => {
   assert.match(index, /<a class="command-link" href="\/tokenomics\/">Tokenomics<\/a>/);
 });
 
+test('tokenomics page: no top-100-ex copy, icon-only empty search, interactive chart, mobile table', () => {
+  const page = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(page, /top 100 ex|ex-stablecoin/i);
+  assert.doesNotMatch(page, /placeholder=/);
+  assert.match(page, /class="search-icon"/);
+  assert.match(page, /id="pie-legend"/);
+  assert.match(page, /id="pie-readout"/);
+  assert.match(page, /@media \(max-width: 640px\)/);
+  assert.match(page, /td\.c-mcap::before/);
+});
+
+test('tokenomics list shows ticker only; full name stays in detail', () => {
+  const page = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
+  assert.match(page, /class="token-cell">\$\{t\.rank\}\. <img[^>]*>\$\{t\.symbol\}<\/td>/);
+  assert.match(page, /\$\{t\.name\} <span class="muted">\$\{t\.symbol\}/);
+});
+
+test('curated tokenomics research is sourced and allocation sums are sane', async () => {
+  const { TOKENOMICS_RESEARCH } = await import('../server/tokenomics-research.mjs');
+  const ids = Object.keys(TOKENOMICS_RESEARCH);
+  assert.ok(ids.length >= 60, `expected broad coverage, got ${ids.length}`);
+  for (const [id, entry] of Object.entries(TOKENOMICS_RESEARCH)) {
+    assert.ok(entry.model && entry.emission && entry.utility, id);
+    assert.ok(entry.sources.length >= 1 && entry.sources.every(s => s.url.startsWith('https://')), id);
+    if (entry.allocation) {
+      const sum = entry.allocation.reduce((a, x) => a + x.pct, 0);
+      assert.ok(sum > 90 && sum <= 100.5, `${id} allocation sums to ${sum}`);
+    }
+  }
+});
+
+test('per-token endpoint merges live data, profile and research', async () => {
+  const { getPublicApiPayload } = await import('../server/public-api.mjs');
+  const markets = [
+    { id: 'bitcoin', symbol: 'btc', name: 'Bitcoin', image: '', current_price: 1, market_cap: 100, total_volume: 10, price_change_percentage_24h: 1, circulating_supply: 19, total_supply: 19, max_supply: 21, fully_diluted_valuation: 110, ath: 2, ath_change_percentage: -50, last_updated: '2026-12-13' },
+    { id: 'obscure-coin', symbol: 'obs', name: 'Obscure Coin', image: '', current_price: 1, market_cap: 50, total_volume: 5, price_change_percentage_24h: 1, circulating_supply: 1, total_supply: 1, max_supply: null, fully_diluted_valuation: null, ath: 2, ath_change_percentage: -50, last_updated: '2026-12-13' },
+  ];
+  const fetchJson = async (u) => {
+    if (u.includes('category=stablecoins')) return [];
+    if (u.includes('/coins/markets')) return markets;
+    if (u.includes('/coins/bitcoin')) return { description: { en: '<p>Digital gold.</p>' }, genesis_date: '2009-01-03', categories: ['Layer 1'], links: { homepage: ['https://bitcoin.org'] }, market_data: { ath_date: { usd: '2025-10-06' }, atl: { usd: 1 }, atl_date: { usd: '2013-01-01' } } };
+    throw new Error('unexpected ' + u);
+  };
+  const deps = { origin: 'https://example.test', fetchJson };
+  const list = await getPublicApiPayload('https://example.test/api/v1/tokenomics', deps);
+  assert.equal(list.payload.data[0].endpoint, 'https://example.test/api/v1/tokenomics/bitcoin');
+  assert.equal(list.payload.data[0].hasResearch, true);
+  assert.equal(list.payload.data[1].hasResearch, false);
+  const one = await getPublicApiPayload('https://example.test/api/v1/tokenomics/bitcoin', deps);
+  assert.equal(one.status, 200);
+  assert.equal(one.payload.data.name, 'Bitcoin');
+  assert.match(one.payload.data.research.model, /proof-of-work/i);
+  assert.equal(one.payload.data.profile.descriptionEn, 'Digital gold.');
+  const bySymbol = await getPublicApiPayload('https://example.test/api/v1/tokenomics/obs', deps);
+  assert.equal(bySymbol.payload.data.research, null);
+  assert.equal(bySymbol.payload.data.profile, null);
+});
+
 test('app shell refreshes routes after a bfcache restore', () => {
   const shell = fs.readFileSync(new URL('../assets/js/app-shell.js', import.meta.url), 'utf8');
   assert.match(shell, /addEventListener\('pageshow'/);

@@ -1,5 +1,6 @@
 // Public read-only API v1. Wraps the site's researched static datasets and
 // the existing live market resources behind stable per-route endpoints.
+import { TOKENOMICS_RESEARCH, RESEARCH_AS_OF } from './tokenomics-research.mjs';
 export const API_ROUTES = [
   { path: '/api/v1', page: '/developers/', description: 'API index and endpoint catalog' },
   { path: '/api/v1/routes', page: '/', description: 'Every public page route and its API endpoint' },
@@ -20,7 +21,7 @@ export const API_ROUTES = [
   { path: '/api/v1/nft', page: '/nft/', description: 'NFT market-cap history; ?live=1 for live floors' },
   { path: '/api/v1/2026-memecoins', page: '/2026-memecoins/', description: 'Live 2026 memecoin board' },
   { path: '/api/v1/tokenomics', page: '/tokenomics/', description: 'Top 100 by market cap excluding stablecoins (CoinGecko live); ?search=' },
-  { path: '/api/v1/tokenomics/{id}', page: '/tokenomics/', description: 'One token breakdown by CoinGecko id' },
+  { path: '/api/v1/tokenomics/{id}', page: '/tokenomics/', description: 'One token: live breakdown, CoinGecko profile, curated tokenomics research with sources (research: null when unverified)' },
   { path: '/api/v1/btc-halving', page: '/btc-halving/', description: 'BTC halving page route metadata' },
 ];
 const STATIC = {
@@ -59,9 +60,20 @@ export async function getPublicApiPayload(urlLike, deps = {}) {
     if (resource === 'openapi.json') return ok(openApi(origin));
     if (resource === 'tokenomics') {
       const data = await loadTokenomics(fetchJson);
-      if (slug) { const t = data.tokens.find((x) => x.id === decodeURIComponent(slug)); return t ? ok(t, { page: `${origin}/tokenomics/`, asOf: data.asOf, source: data.source }, 'public, s-maxage=300, stale-while-revalidate=900') : err(404, `token '${slug}' not in top 100 ex-stablecoins`); }
-      const { data: rows, meta } = page(data.tokens, url);
-      return ok(rows, { page: `${origin}/tokenomics/`, asOf: data.asOf, source: data.source, totalMarketCapUsd: data.totalMarketCapUsd, excludedStablecoins: data.excludedStablecoins, meta }, 'public, s-maxage=300, stale-while-revalidate=900');
+      const withEndpoint = (t) => ({ ...t, endpoint: `${origin}/api/v1/tokenomics/${t.id}`, hasResearch: Boolean(TOKENOMICS_RESEARCH[t.id]) });
+      if (slug) {
+        const key = decodeURIComponent(slug).toLowerCase();
+        const t = data.tokens.find((x) => x.id === key || x.symbol.toLowerCase() === key);
+        if (!t) return err(404, `token '${slug}' not in the current tokenomics list`);
+        const profile = await loadCoinProfile(t.id, fetchJson).catch(() => null);
+        return ok(
+          { ...withEndpoint(t), profile, research: TOKENOMICS_RESEARCH[t.id] || null },
+          { page: `${origin}/tokenomics/`, asOf: data.asOf, source: data.source, researchAsOf: RESEARCH_AS_OF },
+          'public, s-maxage=300, stale-while-revalidate=900',
+        );
+      }
+      const { data: rows, meta } = page(data.tokens.map(withEndpoint), url);
+      return ok(rows, { page: `${origin}/tokenomics/`, asOf: data.asOf, source: data.source, totalMarketCapUsd: data.totalMarketCapUsd, excludedStablecoins: data.excludedStablecoins, researchAsOf: RESEARCH_AS_OF, meta }, 'public, s-maxage=300, stale-while-revalidate=900');
     }
     if (resource === 'btc-halving') return ok({ page: `${origin}/btc-halving/`, note: 'Interactive page; no static dataset is published for this route yet.' });
     if (LIVE[resource] && !slug) {
@@ -121,4 +133,41 @@ export async function loadTokenomics(fetchJson) {
     athUsd: c.ath, athChangePct: c.ath_change_percentage, lastUpdated: c.last_updated, derived: ['shareOfTop100Pct','volumeToMarketCapPct','circulatingOfMaxPct','fdvToMarketCap'] }));
   const value = { asOf: new Date().toISOString(), source: 'CoinGecko coins/markets + stablecoins category exclusion', totalMarketCapUsd: total, excludedStablecoins: excluded, tokens };
   tokenomicsCache = { at: Date.now(), value }; return value;
+}
+
+/* Per-token CoinGecko profile (description, links, genesis, categories).
+   Cached for an hour; any failure returns null so the endpoint still
+   serves the live breakdown and curated research. */
+const profileCache = new Map();
+export async function loadCoinProfile(id, fetchJson) {
+  const hit = profileCache.get(id);
+  if (hit && Date.now() - hit.at < 3600000) return hit.value;
+  const c = await fetchJson(
+    `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false`,
+  );
+  const strip = (html) => (html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || null;
+  const md = c.market_data || {};
+  const value = {
+    source: 'CoinGecko coins/{id}',
+    descriptionEn: strip(c.description?.en),
+    genesisDate: c.genesis_date || null,
+    categories: c.categories || [],
+    hashingAlgorithm: c.hashing_algorithm || null,
+    links: {
+      homepage: (c.links?.homepage || []).filter(Boolean),
+      blockchainSites: (c.links?.blockchain_site || []).filter(Boolean).slice(0, 5),
+      officialForum: (c.links?.official_forum_url || []).filter(Boolean),
+      subreddit: c.links?.subreddit_url || null,
+    },
+    athDate: md.ath_date?.usd || null,
+    atlUsd: md.atl?.usd ?? null,
+    atlDate: md.atl_date?.usd || null,
+    priceChangePct: {
+      '7d': md.price_change_percentage_7d ?? null,
+      '30d': md.price_change_percentage_30d ?? null,
+      '1y': md.price_change_percentage_1y ?? null,
+    },
+  };
+  profileCache.set(id, { at: Date.now(), value });
+  return value;
 }

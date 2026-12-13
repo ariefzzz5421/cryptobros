@@ -24,7 +24,7 @@ fs.copyFileSync(
   path.join(root, 'server', 'market-service.mjs'),
   path.join(server, 'market-service.mjs'),
 );
-for (const file of ['token-utils.mjs', 'launchpad-config.mjs', 'public-api.mjs']) {
+for (const file of ['token-utils.mjs', 'launchpad-config.mjs', 'public-api.mjs', 'tokenomics-research.mjs']) {
   fs.copyFileSync(path.join(root, 'server', file), path.join(server, file));
 }
 /* market-service imports the keyed OpenSea provider, so the worker needs the
