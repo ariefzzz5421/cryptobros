@@ -138,3 +138,13 @@ test('API has its own neat routing page and cool back buttons', () => {
     assert.match(page, /back-btn:hover \.arr/, rel);
   }
 });
+
+test('detail charts follow v24: crosshair, zoom/pan, endpoint label, export', () => {
+  const detail = fs.readFileSync(new URL('../tokenomics/detail/index.html', import.meta.url), 'utf8');
+  assert.match(detail, /id="crosshair"/);
+  assert.match(detail, /id="zoom-in"/);
+  assert.match(detail, /id="zoom-reset"/);
+  assert.match(detail, /id="export-svg"/);
+  assert.match(detail, /Drag to pan, hover\/tap to scrub/);
+  assert.match(detail, /tabular-nums/);
+});

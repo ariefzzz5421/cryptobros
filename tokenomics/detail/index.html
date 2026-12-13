@@ -42,7 +42,11 @@
   .range { display:flex; gap:6px; }
   .range button { min-height:36px; padding:6px 12px; border-radius:999px; border:1px solid #2a3549; background:#0e1320; color:#93a0b4; font-weight:700; cursor:pointer; }
   .range button[aria-pressed="true"] { background:#f0b90b; border-color:#f0b90b; color:#111; }
-  .readout { min-height:22px; font-variant-numeric:tabular-nums; font-weight:700; }
+  .readout { min-height:22px; font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; font-weight:700; }
+  .chart-tools { display:flex; gap:6px; flex-wrap:wrap; }
+  .chart-tools button { min-width:38px; min-height:36px; padding:6px 10px; border-radius:999px; border:1px solid #2a3549; background:#0e1320; color:#93a0b4; font-weight:700; cursor:pointer; }
+  .chart-tools button:hover { border-color:#f0b90b; color:#f0b90b; }
+  .legend button { font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; }
   .price-svg { width:100%; height:auto; display:block; touch-action:pan-y; }
   .pie-wrap { display:grid; grid-template-columns:minmax(0,300px) 1fr; gap:18px; align-items:center; }
   .pie-svg { width:100%; max-width:300px; height:auto; display:block; margin:auto; }
@@ -100,6 +104,12 @@ async function main() {
             ${[7,30,90,365].map(d=>`<button type="button" data-days="${d}" aria-pressed="${d===30}">${d===365?'1Y':d+'D'}</button>`).join('')}
           </div></div>
         <p class="readout" id="price-readout">—</p>
+        <div class="chart-tools" role="group" aria-label="Chart tools">
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-reset">Reset view</button>
+          <button type="button" id="export-svg">Export SVG</button>
+        </div>
         <div id="price-chart"><p class="muted">Loading price history…</p></div>
         <p class="muted" id="price-source"></p>
       </section>
@@ -155,28 +165,66 @@ const COLORS = ['#f0b90b','#627eea','#26a17b','#e84142','#8247e5','#00b8d9','#f6
 function drawPrice(t, hist) {
   const box = document.getElementById('price-chart'), out = document.getElementById('price-readout'), src = document.getElementById('price-source');
   if (!box) return;
-  const pts = hist?.points || [];
-  if (pts.length < 2) { box.innerHTML = '<p class="muted">Price history: — (unavailable)</p>'; out.textContent = '—'; src.textContent = ''; return; }
-  const W = 760, H = 240, pad = 12;
-  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const span = (y1 - y0) || y1 * 0.01 || 1;
-  const X = v => pad + (v - x0) / ((x1 - x0) || 1) * (W - pad * 2);
-  const Y = v => H - pad - (v - (y0 - span * 0.08)) / (span * 1.16) * (H - pad * 2);
-  const line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
-  const up = ys[ys.length - 1] >= ys[0], color = up ? '#26a17b' : '#f6465d';
-  box.innerHTML = `<svg class="price-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t.symbol)} price chart">
-    <path d="${line} L${X(x1)} ${H-pad} L${X(x0)} ${H-pad} Z" fill="${color}" opacity="0.14"></path>
-    <path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"></path>
-    <circle id="price-dot" r="5" fill="${color}" stroke="#0b0e13" stroke-width="2" cx="${X(x1)}" cy="${Y(ys[ys.length-1])}"></circle></svg>`;
-  const show = p => { out.textContent = `${price(p[1])} · ${new Date(p[0]).toLocaleDateString()} · ${hist.changePct >= 0 ? '+' : ''}${hist.changePct}% (${hist.days === 365 ? '1Y' : hist.days + 'D'})`;
-    const dot = document.getElementById('price-dot'); if (dot) { dot.setAttribute('cx', X(p[0])); dot.setAttribute('cy', Y(p[1])); } };
-  show(pts[pts.length - 1]);
-  src.textContent = 'Source: ' + hist.source + '. Change is derived from first/last point.';
-  const svg = box.querySelector('svg');
-  const move = e => { const r = svg.getBoundingClientRect(); const vx = (e.clientX - r.left) / r.width * W;
-    let best = pts[0]; for (const p of pts) if (Math.abs(X(p[0]) - vx) < Math.abs(X(best[0]) - vx)) best = p; show(best); };
-  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+  const all = hist?.points || [];
+  if (all.length < 2) { box.innerHTML = '<p class="muted">Price history: — (unavailable)</p>'; out.textContent = '—'; src.textContent = ''; return; }
+  // v24 chart suite: hairline crosshair scrubber, zoom/pan viewport,
+  // right-edge endpoint label, tabular-mono readout, SVG export.
+  let lo = 0, hi = all.length - 1;
+  const render = () => {
+    const pts = all.slice(lo, hi + 1);
+    const W = 760, H = 240, pad = 12, right = 104; // right-edge label margin
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const span = (y1 - y0) || y1 * 0.01 || 1;
+    const X = v => pad + (v - x0) / ((x1 - x0) || 1) * (W - pad - right);
+    const Y = v => H - pad - (v - (y0 - span * 0.08)) / (span * 1.16) * (H - pad * 2);
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+    const up = ys[ys.length - 1] >= ys[0], color = up ? '#26a17b' : '#f6465d';
+    const grid = [0.25, 0.5, 0.75].map(f => `<line x1="${pad}" x2="${W - right}" y1="${H * f}" y2="${H * f}" stroke="#e8ecf3" stroke-width="1" opacity="0.08"></line>`).join('');
+    box.innerHTML = `<svg class="price-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t.symbol)} price chart">
+      ${grid}
+      <path d="${line} L${X(x1)} ${H-pad} L${X(x0)} ${H-pad} Z" fill="${color}" opacity="0.08"></path>
+      <path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"></path>
+      <line id="crosshair" y1="${pad}" y2="${H-pad}" stroke="#e8ecf3" stroke-width="1" opacity="0.45" x1="${X(x1)}" x2="${X(x1)}"></line>
+      <circle id="price-dot" r="4" fill="${color}" stroke="#0b0e13" stroke-width="2" cx="${X(x1)}" cy="${Y(ys[ys.length-1])}"></circle>
+      <text x="${W - right + 10}" y="${Y(ys[ys.length-1])}" fill="${color}" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" dominant-baseline="middle">${esc(t.symbol)} ${hist.changePct >= 0 ? '+' : ''}${hist.changePct}%</text>
+      <text x="${pad}" y="14" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="11">${price(y1)}</text>
+      <text x="${pad}" y="${H - 4}" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="11">${price(y0)}</text></svg>`;
+    const show = p => { out.textContent = `${price(p[1])} · ${new Date(p[0]).toLocaleDateString()} · ${hist.changePct >= 0 ? '+' : ''}${hist.changePct}% (${hist.days === 365 ? '1Y' : hist.days + 'D'})`;
+      const dot = document.getElementById('price-dot'), ch = document.getElementById('crosshair');
+      if (dot) { dot.setAttribute('cx', X(p[0])); dot.setAttribute('cy', Y(p[1])); }
+      if (ch) { ch.setAttribute('x1', X(p[0])); ch.setAttribute('x2', X(p[0])); } };
+    show(pts[pts.length - 1]);
+    const svg = box.querySelector('svg');
+    let drag = null;
+    svg.addEventListener('pointermove', e => {
+      const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * W;
+      if (drag) { // pan viewport by drag distance in points
+        const shift = Math.round((drag.x - e.clientX) / r.width * (hi - lo));
+        const size = hi - lo; let nlo = Math.max(0, Math.min(all.length - 1 - size, drag.lo + shift));
+        if (nlo !== lo) { lo = nlo; hi = lo + size; render(); }
+        return;
+      }
+      let best = pts[0]; for (const p of pts) if (Math.abs(X(p[0]) - vx) < Math.abs(X(best[0]) - vx)) best = p; show(best);
+    });
+    svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, lo }; svg.setPointerCapture?.(e.pointerId); });
+    svg.addEventListener('pointerup', () => drag = null);
+    svg.addEventListener('pointercancel', () => drag = null);
+  };
+  src.textContent = 'Source: ' + hist.source + '. Change is derived from first/last point. Drag to pan, hover/tap to scrub.';
+  const zoom = f => { const size = hi - lo, mid = (lo + hi) / 2;
+    const ns = Math.max(8, Math.min(all.length - 1, Math.round(size * f)));
+    lo = Math.max(0, Math.min(all.length - 1 - ns, Math.round(mid - ns / 2))); hi = lo + ns; render(); };
+  document.getElementById('zoom-in').onclick = () => zoom(0.6);
+  document.getElementById('zoom-out').onclick = () => zoom(1.7);
+  document.getElementById('zoom-reset').onclick = () => { lo = 0; hi = all.length - 1; render(); };
+  document.getElementById('export-svg').onclick = () => {
+    const svg = box.querySelector('svg'); if (!svg) return;
+    const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg.outerHTML], { type: 'image/svg+xml' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = t.id + '-price.svg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  render();
 }
 function pieSlices(t) {
   const alloc = t.research?.allocation;
