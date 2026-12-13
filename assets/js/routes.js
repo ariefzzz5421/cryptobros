@@ -108,6 +108,14 @@ export const ROUTE_COLUMNS = [
         icon: 'M3 17l6-6 4 4 8-8M15 7h6v6',
       },
       {
+        href: '/developers/',
+        label: 'API',
+        labelId: 'API',
+        badge: 'New',
+        /* code brackets — the public API route */
+        icon: 'M8 6 3 12l5 6M16 6l5 6-5 6',
+      },
+      {
         href: '/nft/',
         label: 'NFT',
         labelId: 'NFT',

@@ -124,3 +124,17 @@ test('market share pie shows token logo inside each slice', () => {
   assert.match(page, /class="slice-logo" href="\$\{p\.t\.image\}"/);
   assert.match(page, /logo-clip-\$\{i\}/);
 });
+
+test('API has its own neat routing page and cool back buttons', () => {
+  const research = ROUTE_COLUMNS.find((column) => column.id === 'research');
+  assert.ok(research.routes.some((route) => route.href === '/developers/' && route.label === 'API'));
+  const api = fs.readFileSync(new URL('../developers/index.html', import.meta.url), 'utf8');
+  assert.match(api, /class="back-btn" href="\//);
+  assert.match(api, /id="q"/);
+  assert.match(api, /data-copy/);
+  for (const rel of ['../tokenomics/index.html', '../tokenomics/detail/index.html']) {
+    const page = fs.readFileSync(new URL(rel, import.meta.url), 'utf8');
+    assert.match(page, /class="back-btn"/, rel);
+    assert.match(page, /back-btn:hover \.arr/, rel);
+  }
+});
