@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tokenomics · Crypto Bros</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
+<link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
 <style>
   * { box-sizing: border-box; }
-  body { font-family: Inter, system-ui, sans-serif; background: #0b0e13; color: #e8ecf3; max-width: 860px; margin: auto; padding: 28px 18px 40px; }
+  body { font-family: Inter, system-ui, sans-serif; background: #0b0e13; color: #e8ecf3; margin: 0; }
+  .page-main { max-width: 860px; margin: auto; padding: 28px 18px 40px; }
   a { color: #f0b90b; }
   .topbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
   .back-btn { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:6px 16px 6px 6px;
@@ -21,7 +28,7 @@
   .pill-link:hover { color:#f0b90b; border-color:#f0b90b; }
 
   .muted { color: #93a0b4; }
-  h1 { margin: 8px 0 4px; font-size: clamp(28px, 6vw, 42px); letter-spacing: -.02em; }
+  .page-main h1 { margin: 8px 0 4px; font-size: clamp(28px, 6vw, 42px); letter-spacing: -.02em; }
   h1 img { vertical-align: -6px; border-radius: 50%; margin-right: 8px; }
   .card { background: #121722; border: 1px solid #232c3d; border-radius: 16px; padding: 18px; margin-top: 20px; min-width: 0; }
   .card h2 { margin: 0 0 12px; }
@@ -61,9 +68,20 @@
 </style>
 </head>
 <body>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44"><div><h1>Crypto Bros</h1><p class="brand-sub">Crypto market research</p></div></a>
+    <nav class="primary-nav"></nav>
+    <div class="head-actions"></div>
+  </div>
+</header>
+<main class="page-main">
 <nav class="topbar"><a class="back-btn" href="/tokenomics/"><span class="arr">←</span>Tokenomics</a><a class="pill-link" href="/">Crypto Bros</a><a class="pill-link" href="/developers/">API</a></nav>
 <div id="app"><p class="muted">Loading…</p></div>
 
+</main>
+<footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
+<script type="module" src="/assets/js/theme.js"></script>
 <script>
 const fmt = n => n == null ? '—' : '$' + Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 2 }).format(n);
 const price = n => n == null ? '—' : '$' + n.toLocaleString('en', { maximumFractionDigits: n < 1 ? 6 : 2 });

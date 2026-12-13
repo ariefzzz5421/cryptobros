@@ -148,3 +148,14 @@ test('detail charts follow v24: crosshair, zoom/pan, endpoint label, export', ()
   assert.match(detail, /Drag to pan, hover\/tap to scrub/);
   assert.match(detail, /tabular-nums/);
 });
+
+test('tokenomics and API pages use the main shell, favicon and nav', () => {
+  for (const rel of ['../tokenomics/index.html', '../tokenomics/detail/index.html', '../developers/index.html']) {
+    const page = fs.readFileSync(new URL(rel, import.meta.url), 'utf8');
+    assert.match(page, /assets\/css\/style\.css/, rel);
+    assert.match(page, /crypto-bros-hex\.svg/, rel);
+    assert.match(page, /class="site-head"/, rel);
+    assert.match(page, /class="primary-nav"/, rel);
+    assert.match(page, /assets\/js\/theme\.js/, rel);
+  }
+});
