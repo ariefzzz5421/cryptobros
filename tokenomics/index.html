@@ -11,7 +11,7 @@
   .muted { color: #93a0b4; }
   h1 { margin: 8px 0 4px; font-size: clamp(30px, 6vw, 44px); letter-spacing: -.02em; }
   #sub { margin: 0 0 18px; font-variant-numeric: tabular-nums; }
-  .grid { display: grid; grid-template-columns: minmax(340px, 480px) 1fr; gap: 22px; margin-top: 20px; align-items: start; }
+  .grid { margin-top: 20px; } .grid .card { max-width: 640px; margin: auto; }
   .card { background: #121722; border: 1px solid #232c3d; border-radius: 16px; padding: 18px; min-width: 0; }
   .card h2 { margin: 0 0 12px; }
 
@@ -52,15 +52,8 @@
   }
   .legend-chip:hover, .legend-chip.sel { border-color: #f0b90b; }
   .legend-chip i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .legend-chip img { width: 20px; height: 20px; border-radius: 50%; flex: none; }
 
-  #detail h3 { margin: 18px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #93a0b4; }
-  #detail p { margin: 0 0 8px; line-height: 1.55; font-size: 14.5px; }
-  .alloc-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-top: 8px; }
-  .alloc-row b { font-variant-numeric: tabular-nums; }
-  .alloc-bar { height: 6px; border-radius: 999px; background: #1e2739; overflow: hidden; margin-top: 4px; }
-  .alloc-bar i { display: block; height: 100%; background: #f0b90b; border-radius: 999px; }
-  .kv { display: grid; grid-template-columns: 1fr auto; gap: 9px 14px; font-size: 15px; }
-  .kv b { font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
 
   /* Table */
   .table-card { margin-top: 22px; padding: 6px 18px 12px; }
@@ -73,9 +66,6 @@
   .pos { color: #3ddc84; } .neg { color: #ff6b6b; }
   .token-cell img { vertical-align: -5px; border-radius: 50%; margin-right: 6px; }
 
-  @media (max-width: 860px) {
-    .grid { grid-template-columns: 1fr; }
-  }
   @media (max-width: 640px) {
     body { padding: 20px 12px 32px; }
     .card { padding: 14px; }
@@ -99,7 +89,6 @@
     td.c-share::before { content: "Share "; }
     td.c-change::before { content: "24h "; color: #93a0b4; }
     td.c-volume::before { content: "Vol "; }
-    .kv { font-size: 14px; }
   }
 </style>
 </head>
@@ -118,12 +107,8 @@
   <section class="card">
     <h2>Market share</h2>
     <div id="pie"></div>
-    <p id="pie-readout" class="muted">Tap a slice or legend chip.</p>
+    <p id="pie-readout" class="muted">Tap a slice, legend chip, or table row to open its page.</p>
     <div id="pie-legend"></div>
-  </section>
-  <section class="card" id="detail">
-    <h2>Breakdown</h2>
-    <p class="muted">Pick a token from search, chart, or table.</p>
   </section>
 </div>
 
@@ -143,60 +128,7 @@ let TOKENS = [];
 let PARTS = [];
 const COLORS = ['#f7931a','#627eea','#f0b90b','#14f195','#8247e5','#e84142','#2775ca','#ff007a','#00d4ff','#a3e635','#475569'];
 
-function detail(t) {
-  document.querySelectorAll('tr.sel').forEach(e => e.classList.remove('sel'));
-  const r = document.getElementById('r-' + t.id);
-  if (r) r.classList.add('sel');
-  document.querySelectorAll('.slice,.legend-chip').forEach(e => {
-    e.classList.toggle('sel', PARTS[+e.dataset.i]?.t?.id === t.id);
-  });
-  document.getElementById('detail').innerHTML = `
-    <h2><img src="${t.image}" width="30" height="30" style="vertical-align:-7px;border-radius:50%" alt=""> ${t.name} <span class="muted">${t.symbol} · #${t.rank}</span></h2>
-    <div class="kv">
-      <span>Price</span><b>${price(t.priceUsd)}</b>
-      <span>Market cap</span><b>${fmt(t.marketCapUsd)}</b>
-      <span>Share</span><b>${t.shareOfTop100Pct}%</b>
-      <span>FDV</span><b>${fmt(t.fullyDilutedValuationUsd)}</b>
-      <span>FDV / market cap</span><b>${t.fdvToMarketCap ?? '—'}×</b>
-      <span>Circulating supply</span><b>${t.circulatingSupply?.toLocaleString() ?? '—'}</b>
-      <span>Total supply</span><b>${t.totalSupply?.toLocaleString() ?? '—'}</b>
-      <span>Max supply</span><b>${t.maxSupply?.toLocaleString() ?? '— (uncapped)'}</b>
-      <span>Circulating of max</span><b>${t.circulatingOfMaxPct ?? '—'}%</b>
-      <span>Volume 24h</span><b>${fmt(t.volume24hUsd)} (${t.volumeToMarketCapPct}% of mcap)</b>
-      <span>ATH</span><b>${price(t.athUsd)} (${t.athChangePct?.toFixed(1)}%)</b>
-    </div>
-    <div id="research"><p class="muted">Loading research…</p></div>`;
-  loadResearch(t);
-}
-
-let researchFor = null;
-async function loadResearch(t) {
-  researchFor = t.id;
-  const box = document.getElementById('research');
-  try {
-    const r = await fetch('/api/v1/tokenomics/' + encodeURIComponent(t.id));
-    const { data } = await r.json();
-    if (researchFor !== t.id) return;
-    const res = data?.research, prof = data?.profile;
-    if (!res && !prof) { box.innerHTML = '<p class="muted">Research: —</p>'; return; }
-    const alloc = res?.allocation?.length ? `
-      <h3>Allocation</h3>
-      ${res.allocation.map(a => `
-        <div class="alloc-row"><span>${a.label}</span><b>${a.pct}%</b></div>
-        <div class="alloc-bar"><i style="width:${Math.min(100, a.pct)}%"></i></div>`).join('')}` : '';
-    const field = (label, value) => value ? `<h3>${label}</h3><p>${value}</p>` : '';
-    box.innerHTML = `
-      ${res ? `<h3>Tokenomics research</h3><p><b>${res.model}</b></p>${alloc}
-        ${field('Emission', res.emission)}${field('Utility', res.utility)}
-        ${field('Governance', res.governance)}${field('Burn', res.burn)}
-        <p class="muted">Sources: ${res.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join(' · ')} · as of ${res.asOf}</p>`
-      : '<p class="muted">Research: — (not yet verified from an official source)</p>'}
-      ${prof?.descriptionEn ? `<h3>About</h3><p class="muted">${prof.descriptionEn.slice(0, 600)}${prof.descriptionEn.length > 600 ? '…' : ''}</p>` : ''}
-      <p class="muted">Endpoint: <a href="/api/v1/tokenomics/${t.id}">/api/v1/tokenomics/${t.id}</a></p>`;
-  } catch {
-    if (researchFor === t.id) box.innerHTML = '<p class="muted">Research: —</p>';
-  }
-}
+const goDetail = t => { if (t) location.href = '/tokenomics/' + encodeURIComponent(t.id) + '/'; };
 
 function readout(p) {
   document.getElementById('pie-readout').innerHTML =
@@ -223,8 +155,8 @@ function pie() {
   });
   document.getElementById('pie').innerHTML = `<svg viewBox="0 0 400 400" role="img" aria-label="Market share pie chart">${s}</svg>`;
   document.getElementById('pie-legend').innerHTML = PARTS.map((p, i) =>
-    `<button type="button" class="legend-chip" data-i="${i}"><i style="background:${COLORS[i]}"></i>${p.label} ${p.pct.toFixed(1)}%</button>`).join('');
-  const pick = i => { const p = PARTS[i]; readout(p); if (p.t) detail(p.t); };
+    `<button type="button" class="legend-chip" data-i="${i}">${p.t ? `<img src="${p.t.image}" alt="">` : `<i style="background:${COLORS[i]}"></i>`}${p.label} ${p.pct.toFixed(1)}%</button>`).join('');
+  const pick = i => { const p = PARTS[i]; readout(p); if (p.t) goDetail(p.t); };
   document.querySelectorAll('.slice').forEach(el => {
     el.addEventListener('click', () => pick(+el.dataset.i));
     el.addEventListener('mouseenter', () => readout(PARTS[+el.dataset.i]));
@@ -245,7 +177,7 @@ fetch('/api/v1/tokenomics')
       `Combined ${fmt(totalMarketCapUsd)} · ${new Date(asOf).toLocaleString()}`;
     document.getElementById('rows').innerHTML = data.map(t => `
       <tr class="row" id="r-${t.id}" data-id="${t.id}">
-        <td class="token-cell">${t.rank}. <img src="${t.image}" width="20" height="20" alt="">${t.symbol}</td>
+        <td class="token-cell">${t.rank}. <img src="${t.image}" width="20" height="20" alt=""><a href="/tokenomics/${t.id}/" title="${t.name}" style="color:inherit;text-decoration:none">${t.symbol}</a></td>
         <td class="c-price">${price(t.priceUsd)}</td>
         <td class="c-mcap">${fmt(t.marketCapUsd)}</td>
         <td class="c-share">${t.shareOfTop100Pct}%</td>
@@ -253,9 +185,8 @@ fetch('/api/v1/tokenomics')
         <td class="c-volume">${fmt(t.volume24hUsd)}</td>
       </tr>`).join('');
     document.querySelectorAll('tr.row').forEach(r =>
-      r.onclick = () => detail(TOKENS.find(t => t.id === r.dataset.id)));
+      r.onclick = () => goDetail(TOKENS.find(t => t.id === r.dataset.id)));
     pie();
-    detail(data[0]);
     readout(PARTS[0]);
   })
   .catch(e => document.getElementById('sub').textContent = 'Data unavailable: ' + e.message);
@@ -270,7 +201,7 @@ q.addEventListener('input', () => {
   ).join('') || '<div class="sug">No match</div>';
   sg.style.display = 'block';
   sg.querySelectorAll('.sug[data-id]').forEach(e => e.onclick = () => {
-    detail(TOKENS.find(t => t.id === e.dataset.id));
+    goDetail(TOKENS.find(t => t.id === e.dataset.id));
     sg.style.display = 'none';
   });
 });

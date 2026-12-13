@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokenomics · Crypto Bros</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Inter, system-ui, sans-serif; background: #0b0e13; color: #e8ecf3; max-width: 860px; margin: auto; padding: 28px 18px 40px; }
+  a { color: #f0b90b; }
+  .muted { color: #93a0b4; }
+  h1 { margin: 8px 0 4px; font-size: clamp(28px, 6vw, 42px); letter-spacing: -.02em; }
+  h1 img { vertical-align: -6px; border-radius: 50%; margin-right: 8px; }
+  .card { background: #121722; border: 1px solid #232c3d; border-radius: 16px; padding: 18px; margin-top: 20px; min-width: 0; }
+  .card h2 { margin: 0 0 12px; }
+  .card h3 { margin: 18px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #93a0b4; }
+  .card p { margin: 0 0 8px; line-height: 1.55; font-size: 14.5px; }
+  .kv { display: grid; grid-template-columns: 1fr auto; gap: 9px 14px; font-size: 15px; }
+  .kv b { font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+  .alloc-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-top: 8px; }
+  .alloc-row b { font-variant-numeric: tabular-nums; }
+  .alloc-bar { height: 6px; border-radius: 999px; background: #1e2739; overflow: hidden; margin-top: 4px; }
+  .alloc-bar i { display: block; height: 100%; background: #f0b90b; border-radius: 999px; }
+  .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+  .nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px;
+    border: 1px solid #2a3549; border-radius: 12px; background: #0e1320; color: #e8ecf3; text-decoration: none; font-weight: 600; }
+  .nav a:hover { border-color: #f0b90b; }
+  .nav img { width: 22px; height: 22px; border-radius: 50%; }
+  @media (max-width: 640px) { body { padding: 20px 12px 32px; } .card { padding: 14px; } .kv { font-size: 14px; } }
+</style>
+</head>
+<body>
+<p><a href="/tokenomics/">← Tokenomics</a> · <a href="/">Crypto Bros</a> · <a href="/developers/">API</a></p>
+<div id="app"><p class="muted">Loading…</p></div>
+
+<script>
+const fmt = n => n == null ? '—' : '$' + Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 2 }).format(n);
+const price = n => n == null ? '—' : '$' + n.toLocaleString('en', { maximumFractionDigits: n < 1 ? 6 : 2 });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id = new URLSearchParams(location.search).get('id')
+  || location.pathname.split('/').filter(Boolean).pop();
+
+async function main() {
+  const app = document.getElementById('app');
+  if (!id || id === 'detail') { app.innerHTML = '<p class="muted">Pick a token from the <a href="/tokenomics/">Tokenomics list</a>.</p>'; return; }
+  try {
+    const [one, list] = await Promise.all([
+      fetch('/api/v1/tokenomics/' + encodeURIComponent(id)).then(r => r.json()),
+      fetch('/api/v1/tokenomics').then(r => r.json()).catch(() => null),
+    ]);
+    const t = one.data;
+    if (!t) { app.innerHTML = `<p class="muted">${esc(one.error || 'Token not found.')}</p>`; return; }
+    document.title = `${t.name} (${t.symbol}) Tokenomics · Crypto Bros`;
+    const res = t.research, prof = t.profile;
+    const alloc = res?.allocation?.length ? `
+      <h3>Allocation</h3>
+      ${res.allocation.map(a => `
+        <div class="alloc-row"><span>${esc(a.label)}</span><b>${a.pct}%</b></div>
+        <div class="alloc-bar"><i style="width:${Math.min(100, a.pct)}%"></i></div>`).join('')}` : '';
+    const field = (label, value) => value ? `<h3>${label}</h3><p>${esc(value)}</p>` : '';
+    const rows = list?.data || [];
+    const i = rows.findIndex(x => x.id === t.id);
+    const prev = i > 0 ? rows[i - 1] : null;
+    const next = i >= 0 && i < rows.length - 1 ? rows[i + 1] : null;
+    const navBtn = (x, arrow) => x
+      ? `<a href="/tokenomics/${x.id}/">${arrow === '←' ? '←' : ''}<img src="${x.image}" alt="">${x.symbol}${arrow === '→' ? ' →' : ''}</a>` : '<span></span>';
+    app.innerHTML = `
+      <h1><img src="${t.image}" width="40" height="40" alt="">${esc(t.name)} <span class="muted">${esc(t.symbol)} · #${t.rank}</span></h1>
+      <p class="muted">Combined share ${t.shareOfTop100Pct}% · updated ${new Date(one.asOf).toLocaleString()}</p>
+      <section class="card">
+        <h2>Breakdown</h2>
+        <div class="kv">
+          <span>Price</span><b>${price(t.priceUsd)}</b>
+          <span>Market cap</span><b>${fmt(t.marketCapUsd)}</b>
+          <span>Share</span><b>${t.shareOfTop100Pct}%</b>
+          <span>FDV</span><b>${fmt(t.fullyDilutedValuationUsd)}</b>
+          <span>FDV / market cap</span><b>${t.fdvToMarketCap ?? '—'}×</b>
+          <span>Circulating supply</span><b>${t.circulatingSupply?.toLocaleString() ?? '—'}</b>
+          <span>Total supply</span><b>${t.totalSupply?.toLocaleString() ?? '—'}</b>
+          <span>Max supply</span><b>${t.maxSupply?.toLocaleString() ?? '— (uncapped)'}</b>
+          <span>Circulating of max</span><b>${t.circulatingOfMaxPct ?? '—'}%</b>
+          <span>Volume 24h</span><b>${fmt(t.volume24hUsd)} (${t.volumeToMarketCapPct}% of mcap)</b>
+          <span>24h change</span><b>${t.change24hPct?.toFixed(2) ?? '—'}%</b>
+          <span>ATH</span><b>${price(t.athUsd)} (${t.athChangePct?.toFixed(1)}%)</b>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Tokenomics research</h2>
+        ${res ? `<p><b>${esc(res.model)}</b></p>${alloc}
+          ${field('Emission', res.emission)}${field('Utility', res.utility)}
+          ${field('Governance', res.governance)}${field('Burn', res.burn)}
+          <p class="muted">Sources: ${res.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(' · ')} · as of ${res.asOf}</p>`
+        : '<p class="muted">Research: — (not yet verified from an official source)</p>'}
+        ${prof?.descriptionEn ? `<h3>About</h3><p class="muted">${esc(prof.descriptionEn)}</p>` : ''}
+        <p class="muted">Endpoint: <a href="/api/v1/tokenomics/${t.id}">/api/v1/tokenomics/${t.id}</a></p>
+      </section>
+      <nav class="nav">${navBtn(prev, '←')}${navBtn(next, '→')}</nav>`;
+  } catch (e) {
+    app.innerHTML = `<p class="muted">Data unavailable: ${esc(e.message)}</p>`;
+  }
+}
+main();
+</script>
+</body>
+</html>

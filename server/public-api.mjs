@@ -21,7 +21,7 @@ export const API_ROUTES = [
   { path: '/api/v1/nft', page: '/nft/', description: 'NFT market-cap history; ?live=1 for live floors' },
   { path: '/api/v1/2026-memecoins', page: '/2026-memecoins/', description: 'Live 2026 memecoin board' },
   { path: '/api/v1/tokenomics', page: '/tokenomics/', description: 'Top 100 by market cap excluding stablecoins (CoinGecko live); ?search=' },
-  { path: '/api/v1/tokenomics/{id}', page: '/tokenomics/', description: 'One token: live breakdown, CoinGecko profile, curated tokenomics research with sources (research: null when unverified)' },
+  { path: '/api/v1/tokenomics/{id}', page: '/tokenomics/{id}/', description: 'One token: live breakdown, CoinGecko profile, curated tokenomics research with sources (research: null when unverified)' },
   { path: '/api/v1/btc-halving', page: '/btc-halving/', description: 'BTC halving page route metadata' },
 ];
 const STATIC = {
@@ -60,7 +60,7 @@ export async function getPublicApiPayload(urlLike, deps = {}) {
     if (resource === 'openapi.json') return ok(openApi(origin));
     if (resource === 'tokenomics') {
       const data = await loadTokenomics(fetchJson);
-      const withEndpoint = (t) => ({ ...t, endpoint: `${origin}/api/v1/tokenomics/${t.id}`, hasResearch: Boolean(TOKENOMICS_RESEARCH[t.id]) });
+      const withEndpoint = (t) => ({ ...t, endpoint: `${origin}/api/v1/tokenomics/${t.id}`, page: `${origin}/tokenomics/${t.id}/`, hasResearch: Boolean(TOKENOMICS_RESEARCH[t.id]) });
       if (slug) {
         const key = decodeURIComponent(slug).toLowerCase();
         const t = data.tokens.find((x) => x.id === key || x.symbol.toLowerCase() === key);
@@ -68,7 +68,7 @@ export async function getPublicApiPayload(urlLike, deps = {}) {
         const profile = await loadCoinProfile(t.id, fetchJson).catch(() => null);
         return ok(
           { ...withEndpoint(t), profile, research: TOKENOMICS_RESEARCH[t.id] || null },
-          { page: `${origin}/tokenomics/`, asOf: data.asOf, source: data.source, researchAsOf: RESEARCH_AS_OF },
+          { page: `${origin}/tokenomics/${t.id}/`, asOf: data.asOf, source: data.source, researchAsOf: RESEARCH_AS_OF },
           'public, s-maxage=300, stale-while-revalidate=900',
         );
       }

@@ -34,8 +34,9 @@ test('tokenomics page: no top-100-ex copy, icon-only empty search, interactive c
 
 test('tokenomics list shows ticker only; full name stays in detail', () => {
   const page = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
-  assert.match(page, /class="token-cell">\$\{t\.rank\}\. <img[^>]*>\$\{t\.symbol\}<\/td>/);
-  assert.match(page, /\$\{t\.name\} <span class="muted">\$\{t\.symbol\}/);
+  assert.match(page, /class="token-cell">\$\{t\.rank\}\. <img[^>]*><a href="\/tokenomics\/\$\{t\.id\}\/" title="\$\{t\.name\}"[^>]*>\$\{t\.symbol\}<\/a><\/td>/);
+  const detail = fs.readFileSync(new URL('../tokenomics/detail/index.html', import.meta.url), 'utf8');
+  assert.match(detail, /\$\{esc\(t\.name\)\} <span class="muted">\$\{esc\(t\.symbol\)\}/);
 });
 
 test('curated tokenomics research is sourced and allocation sums are sane', async () => {
@@ -84,4 +85,21 @@ test('app shell refreshes routes after a bfcache restore', () => {
   assert.match(shell, /addEventListener\('pageshow'/);
   assert.match(shell, /routes\.js\?v=/);
   assert.match(shell, /'\/tokenomics\/': 'route\.tokenomics'/);
+});
+
+test('tokenomics detail lives on its own page per token; list clicks navigate there', () => {
+  const page = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(page, /id="detail"/, 'breakdown panel must not stay on the list page');
+  assert.match(page, /location\.href = '\/tokenomics\/' \+ encodeURIComponent\(t\.id\) \+ '\/'/);
+  assert.match(page, /href="\/tokenomics\/\$\{t\.id\}\/"/);
+  const detail = fs.readFileSync(new URL('../tokenomics/detail/index.html', import.meta.url), 'utf8');
+  assert.match(detail, /\/api\/v1\/tokenomics\/' \+ encodeURIComponent\(id\)/);
+  assert.match(detail, /Tokenomics research/);
+  const vercel = JSON.parse(fs.readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  assert.ok(vercel.rewrites.some((r) => r.source === '/tokenomics/:id/' && r.destination === '/tokenomics/detail/?id=:id'));
+});
+
+test('tokenomics chart legend shows the token logo', () => {
+  const page = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
+  assert.match(page, /legend-chip.*p\.t\.image/s);
 });

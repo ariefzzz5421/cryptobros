@@ -16,7 +16,10 @@
     {
       "source": "/assets/:path*",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     }
   ],
@@ -24,6 +27,10 @@
     {
       "source": "/api/v1/:path*/",
       "destination": "/api/v1?__path=:path*"
+    },
+    {
+      "source": "/tokenomics/:id/",
+      "destination": "/tokenomics/detail/?id=:id"
     }
   ]
 }
