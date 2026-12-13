@@ -26,6 +26,21 @@
     border: 1px solid #2a3549; border-radius: 12px; background: #0e1320; color: #e8ecf3; text-decoration: none; font-weight: 600; }
   .nav a:hover { border-color: #f0b90b; }
   .nav img { width: 22px; height: 22px; border-radius: 50%; }
+  .chart-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .range { display:flex; gap:6px; }
+  .range button { min-height:36px; padding:6px 12px; border-radius:999px; border:1px solid #2a3549; background:#0e1320; color:#93a0b4; font-weight:700; cursor:pointer; }
+  .range button[aria-pressed="true"] { background:#f0b90b; border-color:#f0b90b; color:#111; }
+  .readout { min-height:22px; font-variant-numeric:tabular-nums; font-weight:700; }
+  .price-svg { width:100%; height:auto; display:block; touch-action:pan-y; }
+  .pie-wrap { display:grid; grid-template-columns:minmax(0,300px) 1fr; gap:18px; align-items:center; }
+  .pie-svg { width:100%; max-width:300px; height:auto; display:block; margin:auto; }
+  .pie-svg path { cursor:pointer; stroke:#121722; stroke-width:2; }
+  .pie-svg path:focus { outline:none; stroke:#fff; stroke-width:3; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px; }
+  .legend button { display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:7px 11px; border-radius:999px; border:1px solid #2a3549; background:#0e1320; color:#e8ecf3; cursor:pointer; font-weight:600; }
+  .legend button[aria-pressed="true"] { border-color:#f0b90b; }
+  .legend i { width:10px; height:10px; border-radius:50%; flex:none; }
+  @media (max-width: 640px) { .pie-wrap { grid-template-columns:1fr; } }
   @media (max-width: 640px) { body { padding: 20px 12px 32px; } .card { padding: 14px; } .kv { font-size: 14px; } }
 </style>
 </head>
@@ -68,6 +83,21 @@ async function main() {
       <h1><img src="${t.image}" width="40" height="40" alt="">${esc(t.name)} <span class="muted">${esc(t.symbol)} · #${t.rank}</span></h1>
       <p class="muted">Combined share ${t.shareOfTop100Pct}% · updated ${new Date(one.asOf).toLocaleString()}</p>
       <section class="card">
+        <div class="chart-head"><h2>Price</h2>
+          <div class="range" role="group" aria-label="Price range">
+            ${[7,30,90,365].map(d=>`<button type="button" data-days="${d}" aria-pressed="${d===30}">${d===365?'1Y':d+'D'}</button>`).join('')}
+          </div></div>
+        <p class="readout" id="price-readout">—</p>
+        <div id="price-chart"><p class="muted">Loading price history…</p></div>
+        <p class="muted" id="price-source"></p>
+      </section>
+      <section class="card">
+        <h2>Tokenomics pie</h2>
+        <p class="readout" id="pie-readout">—</p>
+        <div class="pie-wrap"><div id="pie-chart"></div><div class="legend" id="pie-legend"></div></div>
+        <p class="muted" id="pie-note"></p>
+      </section>
+      <section class="card">
         <h2>Breakdown</h2>
         <div class="kv">
           <span>Price</span><b>${price(t.priceUsd)}</b>
@@ -95,10 +125,99 @@ async function main() {
         <p class="muted">Endpoint: <a href="/api/v1/tokenomics/${t.id}">/api/v1/tokenomics/${t.id}</a></p>
       </section>
       <nav class="nav">${navBtn(prev, '←')}${navBtn(next, '→')}</nav>`;
+    drawPrice(t, one.data.priceHistory);
+    drawPie(t);
+    document.querySelectorAll('[data-days]').forEach(btn => btn.addEventListener('click', async () => {
+      document.querySelectorAll('[data-days]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      document.getElementById('price-readout').textContent = 'Loading…';
+      try {
+        const r = await fetch('/api/v1/tokenomics/' + encodeURIComponent(t.id) + '?days=' + btn.dataset.days).then(x => x.json());
+        drawPrice(t, r.data?.priceHistory);
+      } catch { drawPrice(t, null); }
+    }));
   } catch (e) {
     app.innerHTML = `<p class="muted">Data unavailable: ${esc(e.message)}</p>`;
   }
 }
+const COLORS = ['#f0b90b','#627eea','#26a17b','#e84142','#8247e5','#00b8d9','#f6465d','#8dc647','#ff8a00','#4cc9f0','#b565d8','#93a0b4'];
+function drawPrice(t, hist) {
+  const box = document.getElementById('price-chart'), out = document.getElementById('price-readout'), src = document.getElementById('price-source');
+  if (!box) return;
+  const pts = hist?.points || [];
+  if (pts.length < 2) { box.innerHTML = '<p class="muted">Price history: — (unavailable)</p>'; out.textContent = '—'; src.textContent = ''; return; }
+  const W = 760, H = 240, pad = 12;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const span = (y1 - y0) || y1 * 0.01 || 1;
+  const X = v => pad + (v - x0) / ((x1 - x0) || 1) * (W - pad * 2);
+  const Y = v => H - pad - (v - (y0 - span * 0.08)) / (span * 1.16) * (H - pad * 2);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+  const up = ys[ys.length - 1] >= ys[0], color = up ? '#26a17b' : '#f6465d';
+  box.innerHTML = `<svg class="price-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t.symbol)} price chart">
+    <path d="${line} L${X(x1)} ${H-pad} L${X(x0)} ${H-pad} Z" fill="${color}" opacity="0.14"></path>
+    <path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"></path>
+    <circle id="price-dot" r="5" fill="${color}" stroke="#0b0e13" stroke-width="2" cx="${X(x1)}" cy="${Y(ys[ys.length-1])}"></circle></svg>`;
+  const show = p => { out.textContent = `${price(p[1])} · ${new Date(p[0]).toLocaleDateString()} · ${hist.changePct >= 0 ? '+' : ''}${hist.changePct}% (${hist.days === 365 ? '1Y' : hist.days + 'D'})`;
+    const dot = document.getElementById('price-dot'); if (dot) { dot.setAttribute('cx', X(p[0])); dot.setAttribute('cy', Y(p[1])); } };
+  show(pts[pts.length - 1]);
+  src.textContent = 'Source: ' + hist.source + '. Change is derived from first/last point.';
+  const svg = box.querySelector('svg');
+  const move = e => { const r = svg.getBoundingClientRect(); const vx = (e.clientX - r.left) / r.width * W;
+    let best = pts[0]; for (const p of pts) if (Math.abs(X(p[0]) - vx) < Math.abs(X(best[0]) - vx)) best = p; show(best); };
+  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+}
+function pieSlices(t) {
+  const alloc = t.research?.allocation;
+  if (alloc?.length) {
+    const sum = alloc.reduce((a, x) => a + x.pct, 0);
+    const slices = alloc.map(x => ({ label: x.label, pct: x.pct }));
+    if (sum < 99.5) slices.push({ label: 'Other / unallocated (derived remainder)', pct: +(100 - sum).toFixed(2) });
+    return { slices, note: 'Allocation from curated tokenomics research below (official sources). Remainder, when shown, is derived.' };
+  }
+  const circ = t.circulatingSupply, cap = t.maxSupply || t.totalSupply;
+  if (circ && cap && cap > circ) return { slices: [
+    { label: 'Circulating', pct: +(circ / cap * 100).toFixed(2) },
+    { label: t.maxSupply ? 'Not yet issued (to max supply)' : 'Not circulating (of total supply)', pct: +((cap - circ) / cap * 100).toFixed(2) },
+  ], note: 'Supply split derived from live CoinGecko circulating vs ' + (t.maxSupply ? 'max' : 'total') + ' supply. No verified allocation split for this token.' };
+  if (circ) return { slices: [{ label: 'Circulating (uncapped / fully circulating)', pct: 100 }],
+    note: 'Live CoinGecko supply: no max-supply cap above circulating supply, so one slice. No verified allocation split.' };
+  return { slices: [], note: 'Tokenomics pie: — (no verified allocation or supply data)' };
+}
+function drawPie(t) {
+  const box = document.getElementById('pie-chart'), legend = document.getElementById('pie-legend'),
+    out = document.getElementById('pie-readout'), note = document.getElementById('pie-note');
+  if (!box) return;
+  const { slices, note: n } = pieSlices(t); note.textContent = n;
+  if (!slices.length) { box.innerHTML = '<p class="muted">—</p>'; out.textContent = '—'; return; }
+  const total = slices.reduce((a, x) => a + x.pct, 0) || 100;
+  const cx = 150, cy = 150, r = 138;
+  let angle = -Math.PI / 2;
+  const paths = slices.map((s, i) => {
+    const frac = s.pct / total, a1 = angle, a2 = angle + frac * Math.PI * 2; angle = a2;
+    if (frac >= 0.999) return `<circle data-i="${i}" tabindex="0" cx="${cx}" cy="${cy}" r="${r}" fill="${COLORS[i % COLORS.length]}" style="cursor:pointer"></circle>`;
+    const large = frac > 0.5 ? 1 : 0;
+    const d = `M${cx} ${cy} L${(cx + r * Math.cos(a1)).toFixed(1)} ${(cy + r * Math.sin(a1)).toFixed(1)} A${r} ${r} 0 ${large} 1 ${(cx + r * Math.cos(a2)).toFixed(1)} ${(cy + r * Math.sin(a2)).toFixed(1)} Z`;
+    return `<path data-i="${i}" tabindex="0" d="${d}" fill="${COLORS[i % COLORS.length]}"><title>${esc(s.label)} ${s.pct}%</title></path>`;
+  }).join('');
+  box.innerHTML = `<svg class="pie-svg" viewBox="0 0 300 300" role="img" aria-label="${esc(t.symbol)} tokenomics pie">${paths}</svg>`;
+  legend.innerHTML = slices.map((s, i) =>
+    `<button type="button" data-i="${i}" aria-pressed="false"><i style="background:${COLORS[i % COLORS.length]}"></i>${esc(s.label)} ${s.pct}%</button>`).join('');
+  const select = i => { const s = slices[i];
+    out.textContent = `${s.label}: ${s.pct}%`;
+    legend.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    box.querySelectorAll('[data-i]').forEach((el, j) => el.setAttribute('opacity', i === j ? '1' : '0.55')); };
+  box.querySelectorAll('[data-i]').forEach(el => {
+    el.addEventListener('click', () => select(+el.dataset.i));
+    el.addEventListener('mouseenter', () => select(+el.dataset.i));
+    el.addEventListener('focus', () => select(+el.dataset.i));
+  });
+  legend.querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => select(+b.dataset.i));
+    b.addEventListener('mouseenter', () => select(+b.dataset.i));
+  });
+  select(slices.indexOf(slices.reduce((a, b) => b.pct > a.pct ? b : a)));
+}
+
 main();
 </script>
 </body>

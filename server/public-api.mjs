@@ -65,9 +65,14 @@ export async function getPublicApiPayload(urlLike, deps = {}) {
         const key = decodeURIComponent(slug).toLowerCase();
         const t = data.tokens.find((x) => x.id === key || x.symbol.toLowerCase() === key);
         if (!t) return err(404, `token '${slug}' not in the current tokenomics list`);
-        const profile = await loadCoinProfile(t.id, fetchJson).catch(() => null);
+        const days = [7, 30, 90, 365].includes(Number(url.searchParams.get('days')))
+          ? Number(url.searchParams.get('days')) : 30;
+        const [profile, priceHistory] = await Promise.all([
+          loadCoinProfile(t.id, fetchJson).catch(() => null),
+          loadPriceHistory(t.id, days, fetchJson).catch(() => null),
+        ]);
         return ok(
-          { ...withEndpoint(t), profile, research: TOKENOMICS_RESEARCH[t.id] || null },
+          { ...withEndpoint(t), profile, priceHistory, research: TOKENOMICS_RESEARCH[t.id] || null },
           { page: `${origin}/tokenomics/${t.id}/`, asOf: data.asOf, source: data.source, researchAsOf: RESEARCH_AS_OF },
           'public, s-maxage=300, stale-while-revalidate=900',
         );
@@ -169,5 +174,34 @@ export async function loadCoinProfile(id, fetchJson) {
     },
   };
   profileCache.set(id, { at: Date.now(), value });
+  return value;
+}
+
+/* Real price history from CoinGecko market_chart, cached 1h per
+   token+range. Points are [timestampMs, priceUsd]; downsampled to at
+   most ~180 points so the simple chart stays light. Failure -> null,
+   the endpoint still serves breakdown + research. */
+const historyCache = new Map();
+export async function loadPriceHistory(id, days, fetchJson) {
+  const key = `${id}:${days}`;
+  const hit = historyCache.get(key);
+  if (hit && Date.now() - hit.at < 3600000) return hit.value;
+  const c = await fetchJson(
+    `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}/market_chart?vs_currency=usd&days=${days}`,
+  );
+  const raw = (Array.isArray(c?.prices) ? c.prices : [])
+    .filter((p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && p[1] > 0);
+  if (!raw.length) return null;
+  const step = Math.max(1, Math.ceil(raw.length / 180));
+  const points = raw.filter((_, i) => i % step === 0 || i === raw.length - 1);
+  const first = points[0][1], last = points[points.length - 1][1];
+  const value = {
+    source: 'CoinGecko coins/{id}/market_chart',
+    days,
+    points,
+    changePct: first ? +(((last - first) / first) * 100).toFixed(2) : null,
+    derived: ['changePct'],
+  };
+  historyCache.set(key, { at: Date.now(), value });
   return value;
 }

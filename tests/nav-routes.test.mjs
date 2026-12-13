@@ -62,6 +62,7 @@ test('per-token endpoint merges live data, profile and research', async () => {
   const fetchJson = async (u) => {
     if (u.includes('category=stablecoins')) return [];
     if (u.includes('/coins/markets')) return markets;
+    if (u.includes('/market_chart')) return { prices: [[1700000000000, 100], [1700086400000, 110]] };
     if (u.includes('/coins/bitcoin')) return { description: { en: '<p>Digital gold.</p>' }, genesis_date: '2009-01-03', categories: ['Layer 1'], links: { homepage: ['https://bitcoin.org'] }, market_data: { ath_date: { usd: '2025-10-06' }, atl: { usd: 1 }, atl_date: { usd: '2013-01-01' } } };
     throw new Error('unexpected ' + u);
   };
@@ -75,6 +76,9 @@ test('per-token endpoint merges live data, profile and research', async () => {
   assert.equal(one.payload.data.name, 'Bitcoin');
   assert.match(one.payload.data.research.model, /proof-of-work/i);
   assert.equal(one.payload.data.profile.descriptionEn, 'Digital gold.');
+  assert.equal(one.payload.data.priceHistory.days, 30);
+  assert.equal(one.payload.data.priceHistory.changePct, 10);
+  assert.equal(one.payload.data.priceHistory.points.length, 2);
   const bySymbol = await getPublicApiPayload('https://example.test/api/v1/tokenomics/obs', deps);
   assert.equal(bySymbol.payload.data.research, null);
   assert.equal(bySymbol.payload.data.profile, null);
@@ -102,4 +106,21 @@ test('tokenomics detail lives on its own page per token; list clicks navigate th
 test('tokenomics chart legend shows the token logo', () => {
   const page = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
   assert.match(page, /legend-chip.*p\.t\.image/s);
+});
+
+test('token detail has simple price chart and interactive tokenomics pie', () => {
+  const detail = fs.readFileSync(new URL('../tokenomics/detail/index.html', import.meta.url), 'utf8');
+  assert.match(detail, /id="price-chart"/);
+  assert.match(detail, /data-days=/);
+  assert.match(detail, /drawPrice\(t, one\.data\.priceHistory\)/);
+  assert.match(detail, /id="pie-chart"/);
+  assert.match(detail, /id="pie-legend"/);
+  assert.match(detail, /function pieSlices/);
+  assert.match(detail, /Not yet issued \(to max supply\)/);
+});
+
+test('market share pie shows token logo inside each slice', () => {
+  const page = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
+  assert.match(page, /class="slice-logo" href="\$\{p\.t\.image\}"/);
+  assert.match(page, /logo-clip-\$\{i\}/);
 });

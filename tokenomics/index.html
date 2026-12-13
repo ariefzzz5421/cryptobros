@@ -39,6 +39,7 @@
   /* Interactive pie: large, labelled, hover/tap to inspect. */
   #pie { display: grid; place-items: center; }
   #pie svg { width: min(100%, 440px); height: auto; display: block; }
+  #pie .slice-logo { pointer-events: none; }
   #pie text { fill: #cbd5e6; font-size: 13px; font-weight: 600; pointer-events: none; }
   .slice { cursor: pointer; transition: opacity .15s ease, transform .15s ease; transform-origin: 200px 200px; }
   .slice:hover, .slice:focus-visible { opacity: .82; }
@@ -148,8 +149,16 @@ function pie() {
     const x2 = c + R * Math.cos(a2), y2 = c + R * Math.sin(a2);
     s += `<path class="slice" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" d="M${c},${c} L${x1},${y1} A${R},${R} 0 ${large} 1 ${x2},${y2} Z" fill="${COLORS[i]}"><title>${p.label} ${p.pct.toFixed(2)}%</title></path>`;
     const mid = (a + a2) / 2;
+    if (p.t?.image && p.pct > 1) {
+      const size = p.pct > 20 ? 46 : p.pct > 8 ? 38 : p.pct > 2.5 ? 30 : 22;
+      const lx = c + (R * 0.72) * Math.cos(mid), ly = c + (R * 0.72) * Math.sin(mid);
+      s += `<clipPath id="logo-clip-${i}"><circle cx="${lx}" cy="${ly}" r="${size / 2}"></circle></clipPath>`
+        + `<circle class="slice-logo" cx="${lx}" cy="${ly}" r="${size / 2 + 2}" fill="#fff"></circle>`
+        + `<image class="slice-logo" href="${p.t.image}" x="${lx - size / 2}" y="${ly - size / 2}" width="${size}" height="${size}" clip-path="url(#logo-clip-${i})"></image>`;
+    }
     if (p.pct > 2.5) {
-      s += `<text x="${c + (R * 0.68) * Math.cos(mid)}" y="${c + (R * 0.68) * Math.sin(mid)}" text-anchor="middle" dominant-baseline="middle">${p.label}</text>`;
+      const lr = p.t?.image ? 0.46 : 0.68;
+      s += `<text x="${c + (R * lr) * Math.cos(mid)}" y="${c + (R * lr) * Math.sin(mid)}" text-anchor="middle" dominant-baseline="middle">${p.label}</text>`;
     }
     a = a2;
   });
