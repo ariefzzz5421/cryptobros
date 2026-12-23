@@ -8300,3 +8300,34 @@ html.cb-route-pending.pt-enter main { animation: none; }
 .project-kpis article > small {
   line-height: 1.45;
 }
+
+/* Daily revenue controls: timeframe dropdown and chart-type toggle on
+   one row at every width (the generic ≤720px stacking rule does not
+   apply here), normal 32px icon buttons, no wasted space. */
+#revChart .interactive-chart-controls {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+#revChart .chart-toggle-group { flex: none; }
+#revChart .chart-mode-btn {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+#revChart .chart-mode-btn svg { width: 16px; height: 16px; }
+#revChart .interactive-chart-stage { min-height: 0; }
+
+/* BTC price: the $ sits left at the same size and weight as the
+   digits, with one precise gap before the number. */
+.btc-live .btc-price-cur {
+  font-size: 1em;
+  font-weight: 900;
+  opacity: 1;
+  letter-spacing: 0;
+  margin-right: .08em;
+}

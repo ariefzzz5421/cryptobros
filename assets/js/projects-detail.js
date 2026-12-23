@@ -77,7 +77,9 @@ const fmtMonthYear = (ts) => new Intl.DateTimeFormat(localeTag(), {
    hard-coded to its own hundreds-of-millions steps. */
 function niceScale(max) {
   if (!(max > 0)) return { step: 1, top: 1 };
-  const raw = max / 4;
+  /* Five intervals keeps the top tick close to the data instead of
+     rounding up to a far ceiling with a band of empty plot above. */
+  const raw = max / 5;
   const mag = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((c) => c >= raw) || 10 * mag;
   return { step, top: step * Math.ceil(max / step) };
@@ -332,13 +334,13 @@ function renderChart(holder, series) {
 
     stage.replaceChildren();
     const width = Math.max(stage.clientWidth || 720, 300);
-    const height = width < 560 ? 300 : 340;
-    const pad = { top: 16, right: 12, bottom: 34, left: width < 560 ? 52 : 64 };
+    const height = width < 560 ? 260 : 300;
+    const pad = { top: 10, right: 12, bottom: 30, left: width < 560 ? 52 : 64 };
     const plotWidth = width - pad.left - pad.right;
     const plotHeight = height - pad.top - pad.bottom;
     const max = Math.max(...units.map((unit) => unit.value));
-    /* v8 §5: the y domain keeps ≥18% headroom above the highest point. */
-    const { step, top: yMax } = niceScale(max * 1.2);
+    /* Small headroom only — the plot hugs the data, no empty band. */
+    const { step, top: yMax } = niceScale(max * 1.08);
     const firstTs = rows[0][0];
     const lastTs = rows.at(-1)[0];
     /* The x domain is the window itself, so panning slides the series
