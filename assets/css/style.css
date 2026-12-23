@@ -5706,10 +5706,12 @@ a.rank-card-title::after {
 .btc-live strong {
   display: block; max-width: 100%; white-space: nowrap;
   font-size: clamp(46px, 13.5vw, 82px); line-height: .98; letter-spacing: -.045em;
-  font-weight: 900; color: var(--accent, #38bdf8); font-variant-numeric: tabular-nums;
+  font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; transition: color .4s ease;
   transition: color .35s ease;
 }
-:root[data-theme="light"] .btc-live strong { color: #0284c7; }
+.btc-live .btc-price-cur,.btc-live .btc-price-dec{font-size:.55em;font-weight:700;opacity:.5}
+.btc-live.is-up strong{color:oklch(72% 0.17 150)}
+.btc-live.is-down strong{color:oklch(65% 0.2 15)}
 .btc-live-change { font-size: 15px; line-height: 1; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
 .btc-live-change.up { color: oklch(72% 0.17 150); }
 .btc-live-change.down { color: var(--down); }

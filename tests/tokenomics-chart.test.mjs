@@ -53,6 +53,8 @@ test('BTC ticker is boxless centered huge counting below Global above Top 10', (
   assert.ok(index.indexOf('id="heroBtcLive"') > index.indexOf('command-metric-rail'));
   assert.ok(index.indexOf('id="heroBtcLive"') < index.indexOf('id="top10"'));
   assert.match(ticker, /minimumFractionDigits: 2, maximumFractionDigits: 2/);
+  assert.match(ticker, /btc-price-cur/);
+  assert.match(ticker, /btc-price-dec/);
   assert.match(ticker, /Count smoothly between the previous and latest real tick/);
   assert.doesNotMatch(index.slice(index.indexOf('id="heroBtcLive"'), index.indexOf('id="top10"')), />LIVE</);
   assert.doesNotMatch(index.slice(index.indexOf('id="heroBtcLive"'), index.indexOf('id="top10"')), /EST\.|heroBtcLiveMode|btc-live-change">—/);
@@ -60,6 +62,10 @@ test('BTC ticker is boxless centered huge counting below Global above Top 10', (
   const css = fs.readFileSync(new URL('../assets/css/style.css', import.meta.url), 'utf8');
   assert.match(css, /\.btc-live \{[\s\S]*?border: 0; border-radius: 0; background: transparent;/);
   assert.match(css, /\.btc-live strong \{[\s\S]*?font-size: clamp\(46px, 13\.5vw, 82px\)/);
+  assert.match(css, /\.btc-live strong \{[\s\S]*?color: var\(--ink\);/);
+  assert.match(css, /btc-price-cur,\.btc-live \.btc-price-dec\{font-size:\.55em;[^}]*opacity:\.5\}/);
+  assert.match(css, /\.btc-live\.is-up strong\{color:/);
+  assert.doesNotMatch(css, /\.btc-live strong \{[^}]*--accent/);
 });
 
 test('regional icons are filled geographic silhouettes', () => {

@@ -75,12 +75,21 @@ export function initBtcLiveTicker() {
     flushTimer = null;
     if (!latest || !Number.isFinite(latest.price)) return;
     const { price, change24h } = latest;
-    const formatPrice = (value) => '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    /* Neutral price: $ and decimals dimmed, integer full ink; colour
+       appears only as the brief up/down flash. */
+    const paintPrice = (value) => {
+      const [whole, decimals] = value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).split('.');
+      priceNode.replaceChildren(
+        Object.assign(document.createElement('span'), { className: 'btc-price-cur', textContent: '$' }),
+        document.createTextNode(whole),
+        Object.assign(document.createElement('span'), { className: 'btc-price-dec', textContent: `.${decimals}` }),
+      );
+    };
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     cancelAnimationFrame(countFrame);
     if (displayedPrice == null || reduceMotion || displayedPrice === price) {
       displayedPrice = price;
-      priceNode.textContent = formatPrice(price);
+      paintPrice(price);
     } else {
       /* Count smoothly between the previous and latest real tick; never beyond it. */
       const from = displayedPrice;
@@ -89,9 +98,9 @@ export function initBtcLiveTicker() {
         const t = Math.min(1, (now - started) / COUNT_MS);
         const eased = 1 - Math.pow(1 - t, 3);
         displayedPrice = from + (price - from) * eased;
-        priceNode.textContent = formatPrice(displayedPrice);
+        paintPrice(displayedPrice);
         if (t < 1) countFrame = requestAnimationFrame(step);
-        else { displayedPrice = price; priceNode.textContent = formatPrice(price); }
+        else { displayedPrice = price; paintPrice(price); }
       };
       countFrame = requestAnimationFrame(step);
     }
