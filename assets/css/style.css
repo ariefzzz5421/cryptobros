@@ -5650,8 +5650,8 @@ a.rank-card-title::after {
 }
 .command-primary-metric strong { color: var(--accent); }
 
-/* Global Crypto Marketcap: centered, compact, bold, Coins icon,
-   dominance chips with token logos, no source line. */
+/* Global Crypto Marketcap: centered, compact, bold, official Crypto Bros
+   logo, dominance chips with token logos, no source line. */
 .command-primary-metric {
   align-content: center;
   justify-items: center;
@@ -5660,17 +5660,13 @@ a.rank-card-title::after {
   padding: var(--space-5) var(--space-4);
   min-height: 0;
 }
-.global-coins-icon {
-  display: grid;
-  place-items: center;
+.global-brand-logo {
+  display: block;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  color: var(--accent);
-  border: 1px solid var(--accent-35, var(--border));
-  background: color-mix(in oklch, var(--accent) 10%, transparent);
+  object-fit: contain;
+  flex: none;
 }
-.global-coins-icon svg { width: 24px; height: 24px; flex: none; }
 .command-primary-metric .global-cap-label {
   font-size: 12px;
   font-weight: 800;
