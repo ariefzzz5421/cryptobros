@@ -74,6 +74,8 @@ test('tokenomics detail topbar has Back left and API icon right', () => {
   assert.match(page, /back-button[\s\S]*id="api-preview"/);
   assert.match(page, /\.token-topbar\{display:flex;align-items:center;justify-content:space-between/);
   assert.doesNotMatch(page, /class="breadcrumb"/);
+  assert.doesNotMatch(read('tokenomics/index.html'), /class="breadcrumb"/);
+  assert.match(read('tokenomics/index.html'), /api-chip[\s\S]*<span>API<\/span>/);
   assert.match(page, /Combined share[\s\S]*<span>Updated/);
 });
 
