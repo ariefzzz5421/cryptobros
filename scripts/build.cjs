@@ -11,7 +11,7 @@ fs.mkdirSync(client, { recursive: true });
 fs.mkdirSync(server, { recursive: true });
 
 fs.copyFileSync(path.join(root, 'index.html'), path.join(client, 'index.html'));
-for (const directory of ['assets', 'globe', 'heatmap', 'sentiment', 'projects', 'launchpads', 'cases', '2026-memecoins', 'nft', 'nft-2026', 'airdrops', 'neobank', 'btc-halving', 'moment', 'developers', 'tokenomics']) {
+for (const directory of ['assets', 'globe', 'heatmap', 'sentiment', 'projects', 'launchpads', 'cases', '2026-memecoins', 'nft', 'nft-2026', 'airdrops', 'neobank', 'btc-halving', 'moment', 'developers', 'tokenomics', 'upcoming-project']) {
   fs.cpSync(path.join(root, directory), path.join(client, directory), { recursive: true });
 }
 /* Round #54: the /nft-2026/ INDEX page is retired — its listing lives at
@@ -56,8 +56,30 @@ injectRouteMotion(client);
     if (entry.isDirectory()) versionLoaderAssets(file);
     else if (entry.name.endsWith('.html')) {
       const html = fs.readFileSync(file, 'utf8')
-        .replaceAll('/assets/css/style.css"', '/assets/css/style.css?v=20261223g"')
+        .replaceAll('/assets/css/style.css"', '/assets/css/style.css?v=20261223h"')
         .replaceAll('/assets/js/theme.js"', '/assets/js/theme.js?v=20261223g"');
+      fs.writeFileSync(file, html);
+    }
+  }
+})(client);
+
+
+/* Footer provenance/source lines stay in source/backend data, but the
+   frontend footer is intentionally one precise line: brand + WIB clock.
+   Strip every direct footer note (source/research/backend copy) from the
+   built HTML, leaving only the standard foot-bar. */
+(function normalizeFooters(directory) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) normalizeFooters(file);
+    else if (entry.name.endsWith('.html')) {
+      const html = fs.readFileSync(file, 'utf8').replace(
+        /<footer class="site-foot([^"]*)">[\s\S]*?<div class="foot-bar">[\s\S]*?<\/div><\/footer>/g,
+        (footer, classes) => {
+          const bar = footer.match(/<div class="foot-bar">[\s\S]*?<\/div>(?=<\/footer>)/)?.[0];
+          return bar ? `<footer class="site-foot${classes}">${bar}</footer>` : footer;
+        },
+      );
       fs.writeFileSync(file, html);
     }
   }

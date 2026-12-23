@@ -41,3 +41,57 @@ test('production build gives every routed page loader CSS and pre-paint gate', (
   assert.match(build, /cb-route-pending/);
   assert.match(build, /pt-enter/);
 });
+
+
+test('built footer is one compact brand/clock line without source copy', () => {
+  const build = read('scripts/build.cjs');
+  const css = read('assets/css/style.css');
+  assert.match(build, /function normalizeFooters\(directory\)/);
+  assert.match(build, /site-foot\(\[\^"\]\*\)/);
+  assert.match(css, /\.site-foot > p \{ display: none !important; \}/);
+  assert.match(css, /\.site-foot \{[\s\S]*?margin-top: 20px;[\s\S]*?padding-top: 10px;/);
+  assert.match(css, /\.foot-bar \{[\s\S]*?flex-wrap: nowrap;[\s\S]*?min-height: 24px;/);
+});
+
+
+test('tokenomics pie logos fit, selection does not navigate, endpoint button below', () => {
+  const page = read('tokenomics/index.html');
+  assert.match(page, /maxSize = Math\.floor\(2 \* \(ring \* Math\.sin/);
+  assert.match(page, /if \(size < 22\) return;/);
+  assert.match(page, /Math\.hypot\(cand\.x - other\.x/);
+  assert.match(page, /id="pie-open-endpoint"/);
+  assert.match(page, /Selecting a slice\/chip only selects it/);
+  assert.doesNotMatch(page, /const pick = i => \{ const p = PARTS\[i\]; readout\(p\); if \(p\.t\) goDetail/);
+});
+
+
+test('tokenomics detail topbar has Back left and API icon right', () => {
+  const page = read('tokenomics/detail/index.html');
+  assert.match(page, /class="token-topbar"[\s\S]*class="back-button" href="\/tokenomics\/"/);
+  assert.match(page, /back-button[\s\S]*id="api-preview"/);
+  assert.match(page, /\.token-topbar\{display:flex;align-items:center;justify-content:space-between/);
+});
+
+
+test('price chart is wide with pan and zoom gestures', () => {
+  const page = read('tokenomics/detail/index.html');
+  assert.match(page, /W < 520 \? 300 : 380/);
+  assert.match(page, /addEventListener\('wheel'/);
+  assert.match(page, /pinchStart/);
+  assert.match(page, /panStart\.moved/);
+  assert.match(page, /dblclick/);
+});
+
+
+test('Upcoming Project coming-soon route is in nav and build', () => {
+  assert.match(read('assets/js/routes.js'), /href: '\/upcoming-project\/'[\s\S]*badge: 'Soon'/);
+  assert.match(read('upcoming-project/index.html'), /Coming soon/);
+  assert.match(read('scripts/build.cjs'), /'upcoming-project'/);
+});
+
+
+test('footer is full width and flush with page bottom', () => {
+  const css = read('assets/css/style.css');
+  assert.match(css, /body \{ padding-bottom: 0 !important; \}/);
+  assert.match(css, /\.site-foot \{[\s\S]*?width: 100vw;[\s\S]*?margin: 20px calc\(50% - 50vw\) 0;/);
+});

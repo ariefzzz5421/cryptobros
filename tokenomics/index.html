@@ -53,6 +53,9 @@
   .slice:hover, .slice:focus-visible { opacity: .82; }
   .slice.sel { stroke: #fff; stroke-width: 2.5; }
   #pie-readout { min-height: 24px; margin: 10px 0 0; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .pie-open { display:flex; justify-content:center; margin-top:10px; }
+  .pie-open a { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:42px; padding:9px 16px; border:1px solid #3B82F6; border-radius:999px; background:#2563EB; color:#fff; font-weight:700; text-decoration:none; }
+  .pie-open a[aria-disabled="true"] { border-color:rgb(63 63 70 / .8); background:#0e1320; color:#93a0b4; pointer-events:none; }
   #pie-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-bottom: 12px; }
   .legend-chip {
     display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 11px;
@@ -124,7 +127,8 @@
   <section class="card">
     <h2>Market share</h2>
     <div id="pie"></div>
-    <p id="pie-readout" class="muted">Tap a slice, legend chip, or table row to open its page.</p>
+    <p id="pie-readout" class="muted">Tap a slice or legend chip to select it.</p>
+    <div class="pie-open"><a id="pie-open-endpoint" href="#" aria-disabled="true">Open endpoint</a></div>
     <div id="pie-legend"></div>
   </section>
 </div>
@@ -163,6 +167,29 @@ function pie() {
   const others = TOKENS.slice(10).reduce((a, t) => a + t.shareOfTop100Pct, 0);
   PARTS = [...top.map(t => ({ label: t.symbol, pct: t.shareOfTop100Pct, t })), { label: 'Others', pct: others }];
   const R = 168, c = 200;
+  /* A logo is drawn only when its whole badge fits inside the slice
+     wedge (angular clearance from both edges) and does not collide
+     with a neighbouring logo. Small slices stay clean colour only. */
+  const logoAt = new Map();
+  {
+    let start = -Math.PI / 2;
+    const candidates = [];
+    PARTS.forEach((p, i) => {
+      const sweep = p.pct / 100 * Math.PI * 2, mid = start + sweep / 2; start += sweep;
+      if (!p.t?.image) return;
+      const ring = R * 0.72;
+      const maxSize = Math.floor(2 * (ring * Math.sin(Math.max(0, sweep / 2 - 0.035)) - 2));
+      const wanted = p.pct > 20 ? 46 : p.pct > 8 ? 38 : p.pct > 2.5 ? 30 : 22;
+      const size = Math.min(wanted, maxSize);
+      if (size < 22) return;
+      candidates.push({ i, size, x: c + ring * Math.cos(mid), y: c + ring * Math.sin(mid) });
+    });
+    for (const cand of candidates.sort((x, y) => y.size - x.size)) {
+      const collides = [...logoAt.values()].some(other =>
+        Math.hypot(cand.x - other.x, cand.y - other.y) < (cand.size + other.size) / 2 + 6);
+      if (!collides) logoAt.set(cand.i, cand);
+    }
+  }
   let a = -Math.PI / 2, s = '';
   PARTS.forEach((p, i) => {
     const a2 = a + p.pct / 100 * Math.PI * 2;
@@ -171,33 +198,54 @@ function pie() {
     const x2 = c + R * Math.cos(a2), y2 = c + R * Math.sin(a2);
     s += `<path class="slice" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" d="M${c},${c} L${x1},${y1} A${R},${R} 0 ${large} 1 ${x2},${y2} Z" fill="${COLORS[i]}"><title>${p.label} ${p.pct.toFixed(2)}%</title></path>`;
     const mid = (a + a2) / 2;
-    if (p.t?.image && p.pct > 1) {
-      const size = p.pct > 20 ? 46 : p.pct > 8 ? 38 : p.pct > 2.5 ? 30 : 22;
-      const lx = c + (R * 0.72) * Math.cos(mid), ly = c + (R * 0.72) * Math.sin(mid);
+    const logo = logoAt.get(i);
+    if (logo) {
+      const { size, x: lx, y: ly } = logo;
       s += `<clipPath id="logo-clip-${i}"><circle cx="${lx}" cy="${ly}" r="${size / 2}"></circle></clipPath>`
         + `<circle class="slice-logo" cx="${lx}" cy="${ly}" r="${size / 2 + 2}" fill="#fff"></circle>`
         + `<image class="slice-logo" href="${p.t.image}" x="${lx - size / 2}" y="${ly - size / 2}" width="${size}" height="${size}" clip-path="url(#logo-clip-${i})"></image>`;
     }
     if (p.pct > 2.5) {
-      const lr = p.t?.image ? 0.46 : 0.68;
+      const lr = logo ? 0.46 : 0.68;
       s += `<text x="${c + (R * lr) * Math.cos(mid)}" y="${c + (R * lr) * Math.sin(mid)}" text-anchor="middle" dominant-baseline="middle">${p.label}</text>`;
     }
     a = a2;
   });
   document.getElementById('pie').innerHTML = `<svg viewBox="0 0 400 400" role="img" aria-label="Market share pie chart">${s}</svg>`;
   document.getElementById('pie-legend').innerHTML = PARTS.map((p, i) =>
-    `<button type="button" class="legend-chip" data-i="${i}">${p.t ? `<img src="${p.t.image}" alt="">` : `<i style="background:${COLORS[i]}"></i>`}${p.label} ${p.pct.toFixed(1)}%</button>`).join('');
-  const pick = i => { const p = PARTS[i]; readout(p); if (p.t) goDetail(p.t); };
+    `<button type="button" class="legend-chip" data-i="${i}" aria-pressed="false">${p.t ? `<img src="${p.t.image}" alt="">` : `<i style="background:${COLORS[i]}"></i>`}${p.label} ${p.pct.toFixed(1)}%</button>`).join('');
+  /* Selecting a slice/chip only selects it — navigation happens
+     solely through the Open endpoint button below the pie. */
+  const openBtn = document.getElementById('pie-open-endpoint');
+  const pick = i => {
+    const p = PARTS[i]; readout(p);
+    document.querySelectorAll('.slice').forEach((el, j) => el.classList.toggle('sel', i === j));
+    document.querySelectorAll('#pie-legend .legend-chip').forEach((el, j) => {
+      el.classList.toggle('sel', i === j);
+      el.setAttribute('aria-pressed', String(i === j));
+    });
+    if (p.t) {
+      openBtn.href = '/tokenomics/' + encodeURIComponent(p.t.id) + '/';
+      openBtn.textContent = `Open ${p.label} endpoint`;
+      openBtn.removeAttribute('aria-disabled');
+    } else {
+      openBtn.href = '#';
+      openBtn.textContent = 'Open endpoint';
+      openBtn.setAttribute('aria-disabled', 'true');
+    }
+  };
   document.querySelectorAll('.slice').forEach(el => {
     el.addEventListener('click', () => pick(+el.dataset.i));
-    el.addEventListener('mouseenter', () => readout(PARTS[+el.dataset.i]));
-    el.addEventListener('focus', () => readout(PARTS[+el.dataset.i]));
+    el.addEventListener('mouseenter', () => pick(+el.dataset.i));
+    el.addEventListener('focus', () => pick(+el.dataset.i));
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(+el.dataset.i); } });
   });
-  document.querySelectorAll('.legend-chip').forEach(el => {
+  document.querySelectorAll('#pie-legend .legend-chip').forEach(el => {
     el.addEventListener('click', () => pick(+el.dataset.i));
-    el.addEventListener('mouseenter', () => readout(PARTS[+el.dataset.i]));
+    el.addEventListener('mouseenter', () => pick(+el.dataset.i));
+    el.addEventListener('focus', () => pick(+el.dataset.i));
   });
+  pick(0);
 }
 
 fetch('/api/v1/tokenomics')
@@ -218,7 +266,6 @@ fetch('/api/v1/tokenomics')
     document.querySelectorAll('tr.row').forEach(r =>
       r.onclick = () => goDetail(TOKENS.find(t => t.id === r.dataset.id)));
     pie();
-    readout(PARTS[0]);
   })
   .catch(e => document.getElementById('sub').textContent = 'Data unavailable: ' + e.message);
 

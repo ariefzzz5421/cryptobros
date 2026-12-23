@@ -38,9 +38,9 @@
   .range-select select { min-height:38px; padding:7px 34px 7px 12px; border-radius:999px; border:1px solid rgb(63 63 70 / .8); background:#0e1320; color:#e8ecf3; font-weight:700; cursor:pointer; } .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .readout { min-height:22px; font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; font-weight:700; overflow-wrap:anywhere; }
   .legend button { font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; }
-  .price-wrap { position:relative; }
+  .price-wrap { position:relative; margin-inline:-6px; }
   .price-wrap.loading .price-svg { opacity:.35; }
-  .price-svg { width:100%; height:auto; display:block; touch-action:pan-y; cursor:crosshair; outline:none; }
+  .price-svg { width:100%; height:auto; display:block; touch-action:none; cursor:grab; outline:none; }
   .price-svg:focus-visible { outline:2px solid #3B82F6; outline-offset:2px; border-radius:8px; }
   .price-tip { position:absolute; z-index:5; pointer-events:none; transform:translate(-50%,calc(-100% - 14px));
     background:#0B0D10; border:1px solid rgb(63 63 70 / .9); border-radius:10px; padding:7px 10px;
@@ -62,6 +62,10 @@
   .btn:hover{border-color:#3B82F6;color:#93C5FD}.badge{display:inline-flex;padding:2px 7px;border:1px solid rgb(63 63 70/.8);border-radius:999px;font-size:11px;color:#A1A1AA}
   .api-button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 14px}
   .api-button svg{width:16px;height:16px;flex:none}
+  .token-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .back-button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 14px;border:1px solid rgb(63 63 70/.8);border-radius:999px;background:#0e1320;color:#e8ecf3;font-weight:700;text-decoration:none}
+  .back-button:hover{border-color:#3B82F6;color:#93C5FD}
+  .back-button svg{width:16px;height:16px;flex:none}
   .about-text{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.about-text.open{display:block}
   .preview{position:fixed;inset:0;z-index:400;display:none}.preview.open{display:block}.preview-backdrop{position:absolute;inset:0;width:100%;background:rgb(0 0 0/.7);backdrop-filter:blur(4px);border:0}
   .preview-panel{position:absolute;top:0;right:0;height:100dvh;width:min(680px,100vw);background:#0B0D10;border-left:1px solid rgb(63 63 70/.8);padding:18px;overflow:auto}
@@ -144,10 +148,13 @@ async function main() {
     const navBtn = (x, arrow) => x
       ? `<a href="/tokenomics/${x.id}/">${arrow === '←' ? '←' : ''}<img src="${x.image}" alt="">${x.symbol}${arrow === '→' ? ' →' : ''}</a>` : '<span></span>';
     app.innerHTML = `
+      <div class="token-topbar">
+        <a class="back-button" href="/tokenomics/" aria-label="Back to Tokenomics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Back</span></a>
+        <button class="btn api-button" id="api-preview" type="button" aria-haspopup="dialog" aria-controls="preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>API</span></button>
+      </div>
       <div class="page-header"><div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Crypto Bros</a><span>/</span><a href="/tokenomics/">Tokenomics</a><span>/</span><span>${esc(t.symbol)}</span></nav>
       <h1><img src="${t.image}" width="40" height="40" alt="">${esc(t.name)} <span class="muted">${esc(t.symbol)} · #${t.rank}</span></h1>
       <p class="muted">Combined share ${pct(t.shareOfTop100Pct)} · updated ${stamp(one.asOf)}</p></div>
-      <div class="page-actions"><button class="btn api-button" id="api-preview" type="button" aria-haspopup="dialog" aria-controls="preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>API</span></button></div>
       </div>
       <section class="card">
         <div class="chart-head"><h2>Price</h2>
@@ -229,16 +236,17 @@ function drawPrice(t, hist) {
      axis labels stay readable and the line is not flattened on
      phones: prices left, dates below. */
   const W = Math.max(280, box.clientWidth || 720);
-  const H = W < 520 ? 264 : 340, L = 68, R = 14, T = 16, B = 34;
+  const H = W < 520 ? 300 : 380, L = 68, R = 14, T = 16, B = 34;
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const x0 = xs[0], x1 = xs[xs.length - 1];
   let y0 = Math.min(...ys), y1 = Math.max(...ys);
   const padY = Math.max((y1 - y0) * 0.14, y1 * 0.002, 1e-9);
   y0 -= padY; y1 += padY;
-  const X = v => L + (v - x0) / ((x1 - x0) || 1) * (W - L - R);
+  let vx0 = x0, vx1 = x1;
+  const X = v => L + (v - vx0) / ((vx1 - vx0) || 1) * (W - L - R);
   const Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
   const up = ys[ys.length - 1] >= ys[0], color = up ? '#26a17b' : '#f6465d';
-  const line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+  let line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
   const fmtDate = (ts, full) => {
     const d = new Date(ts);
     if (hist.days === 1) return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + (full ? ' · ' + d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
@@ -246,16 +254,27 @@ function drawPrice(t, hist) {
     return d.toLocaleDateString('en', { day: 'numeric', month: 'short' });
   };
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f);
-  const grid = yTicks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8ecf3" stroke-width="1" opacity="0.08"></line>
+  let grid = yTicks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8ecf3" stroke-width="1" opacity="0.08"></line>
     <text x="${L - 8}" y="${Y(v)}" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${price(v)}</text>`).join('');
-  const xTicks = [0, 0.33, 0.66, 1].map(f => x0 + (x1 - x0) * f);
-  const xLabels = xTicks.map((v, i) => `<text x="${X(v)}" y="${H - 12}" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === xTicks.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`).join('');
+  let xLabels = '';
+  const render = () => {
+  const visible = pts.filter(p => p[0] >= vx0 && p[0] <= vx1);
+  const vys = (visible.length > 1 ? visible : pts).map(p => p[1]);
+  y0 = Math.min(...vys); y1 = Math.max(...vys);
+  const vPad = Math.max((y1 - y0) * 0.14, y1 * 0.002, 1e-9); y0 -= vPad; y1 += vPad;
+  const xTicks = [0, 0.33, 0.66, 1].map(f => vx0 + (vx1 - vx0) * f);
+  line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+  grid = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f).map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8ecf3" stroke-width="1" opacity="0.08"></line><text x="${L - 8}" y="${Y(v)}" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${price(v)}</text>`).join('');
+  xLabels = xTicks.map((v, i) => `<text x="${X(v)}" y="${H - 12}" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === xTicks.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`).join('');
   box.innerHTML = `<div class="price-wrap">
     <svg class="price-svg" viewBox="0 0 ${W} ${H}" role="img" tabindex="0"
-      aria-label="${esc(t.symbol)} price chart, ${label}. Use left and right arrow keys to inspect points.">
+      aria-label="${esc(t.symbol)} price chart, ${label}. Scroll or pinch to zoom, drag to pan, tap to inspect.">
       ${grid}${xLabels}
+      <clipPath id="price-clip"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"></rect></clipPath>
+      <g clip-path="url(#price-clip)">
       <path d="${line} L${X(x1)} ${H - B} L${X(x0)} ${H - B} Z" fill="${color}" opacity="0.09"></path>
       <path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+      </g>
       <line id="cross-v" y1="${T}" y2="${H - B}" stroke="#e8ecf3" stroke-width="1" opacity="0.5" x1="${X(x1)}" x2="${X(x1)}"></line>
       <line id="cross-h" x1="${L}" x2="${W - R}" stroke="#e8ecf3" stroke-width="1" opacity="0.3" y1="${Y(ys[ys.length - 1])}" y2="${Y(ys[ys.length - 1])}"></line>
       <circle id="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5" cx="${X(x1)}" cy="${Y(ys[ys.length - 1])}"></circle>
@@ -287,14 +306,70 @@ function drawPrice(t, hist) {
     for (let i = 1; i < pts.length; i++) if (Math.abs(X(pts[i][0]) - vx) < Math.abs(X(pts[best][0]) - vx)) best = i;
     show(best, true);
   };
-  svg.addEventListener('pointermove', scrub);
-  svg.addEventListener('pointerdown', scrub);
-  svg.addEventListener('pointerleave', () => show(pts.length - 1, false));
+  /* Wide interactive chart: wheel/pinch zoom around the pointer,
+     drag pans while zoomed, tap/hover scrubs, double-tap resets. */
+  const clampView = () => {
+    const span = Math.min(x1 - x0, Math.max((x1 - x0) / 60, vx1 - vx0));
+    vx0 = Math.max(x0, Math.min(x1 - span, vx0)); vx1 = vx0 + span;
+  };
+  const zoomAt = (clientX, factor) => {
+    const r = svg.getBoundingClientRect();
+    const at = vx0 + ((clientX - r.left) / r.width * W - L) / (W - L - R) * (vx1 - vx0);
+    const span = (vx1 - vx0) * factor;
+    vx0 = at - (at - vx0) * factor; vx1 = vx0 + span; clampView(); render();
+  };
+  const pointers = new Map(); let panStart = null, pinchStart = null;
+  svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.deltaY < 0 ? 0.82 : 1.22); }, { passive: false });
+  svg.addEventListener('dblclick', () => { vx0 = x0; vx1 = x1; render(); });
+  svg.addEventListener('pointerdown', e => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    svg.setPointerCapture?.(e.pointerId);
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinchStart = { d: Math.hypot(a.x - b.x, a.y - b.y), vx0, vx1 };
+    } else { panStart = { x: e.clientX, vx0, vx1, moved: false }; scrub(e); }
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) { if (e.pointerType === 'mouse') scrub(e); return; }
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2 && pinchStart) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d > 0) {
+        const mid = (a.x + b.x) / 2, r = svg.getBoundingClientRect();
+        const at = pinchStart.vx0 + ((mid - r.left) / r.width * W - L) / (W - L - R) * (pinchStart.vx1 - pinchStart.vx0);
+        const factor = pinchStart.d / d;
+        vx0 = at - (at - pinchStart.vx0) * factor; vx1 = vx0 + (pinchStart.vx1 - pinchStart.vx0) * factor;
+        clampView(); render();
+      }
+      return;
+    }
+    if (panStart && vx1 - vx0 < (x1 - x0) * 0.999) {
+      const dx = e.clientX - panStart.x;
+      if (Math.abs(dx) > 4) panStart.moved = true;
+      if (panStart.moved) {
+        const r = svg.getBoundingClientRect();
+        const shift = -dx / r.width * W / (W - L - R) * (panStart.vx1 - panStart.vx0);
+        vx0 = panStart.vx0 + shift; vx1 = panStart.vx1 + shift; clampView(); render();
+        return;
+      }
+    }
+    scrub(e);
+  });
+  const endPointer = e => { pointers.delete(e.pointerId); if (!pointers.size) { panStart = null; pinchStart = null; } };
+  svg.addEventListener('pointerup', endPointer);
+  svg.addEventListener('pointercancel', endPointer);
+  svg.addEventListener('pointerleave', () => { if (!pointers.size) show(idx, false); });
   svg.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1, true); }
     if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1, true); }
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomAt(svg.getBoundingClientRect().left + svg.getBoundingClientRect().width / 2, 0.7); }
+    if (e.key === '-') { e.preventDefault(); zoomAt(svg.getBoundingClientRect().left + svg.getBoundingClientRect().width / 2, 1.4); }
+    if (e.key === '0') { e.preventDefault(); vx0 = x0; vx1 = x1; render(); }
   });
-  show(pts.length - 1, false);
+  show(Math.max(0, pts.findIndex(p => p[0] >= vx0)), false);
+  };
+  render();
   box._ro?.disconnect();
   let lastW = W;
   box._ro = new ResizeObserver(() => {

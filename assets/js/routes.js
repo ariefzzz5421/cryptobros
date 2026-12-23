@@ -53,6 +53,14 @@ export const ROUTE_COLUMNS = [
         icon: 'M12 3a9 9 0 1 0 9 9h-9zM14 2.5A9 9 0 0 1 21.5 10H14z',
       },
       {
+        href: '/upcoming-project/',
+        label: 'Upcoming Project',
+        labelId: 'Proyek Mendatang',
+        badge: 'Soon',
+        /* rocket — the next project surface, not launched yet */
+        icon: 'M5 19c4.5-.5 10.5-4 13-13-9 2.5-12.5 8.5-13 13ZM5 19c-1.2.2-2 1-2.2 2.2C4 21 4.8 20.2 5 19ZM14.5 9.5a2 2 0 1 0 0-.01',
+      },
+      {
         href: '/launchpads/',
         label: 'Launchpads',
         labelId: 'Launchpad',
