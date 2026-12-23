@@ -36,9 +36,19 @@
   .nav img { width: 22px; height: 22px; border-radius: 50%; }
   .chart-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
   .range-select select { min-height:38px; padding:7px 34px 7px 12px; border-radius:999px; border:1px solid rgb(63 63 70 / .8); background:#0e1320; color:#e8ecf3; font-weight:700; cursor:pointer; } .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .readout { min-height:22px; font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; font-weight:700; }
+  .readout { min-height:22px; font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; font-weight:700; overflow-wrap:anywhere; }
   .legend button { font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; }
-  .price-svg { width:100%; height:auto; display:block; touch-action:pan-y; }
+  .price-wrap { position:relative; }
+  .price-wrap.loading .price-svg { opacity:.35; }
+  .price-svg { width:100%; height:auto; display:block; touch-action:pan-y; cursor:crosshair; outline:none; }
+  .price-svg:focus-visible { outline:2px solid #3B82F6; outline-offset:2px; border-radius:8px; }
+  .price-tip { position:absolute; z-index:5; pointer-events:none; transform:translate(-50%,calc(-100% - 14px));
+    background:#0B0D10; border:1px solid rgb(63 63 70 / .9); border-radius:10px; padding:7px 10px;
+    font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; font-size:12.5px;
+    line-height:1.45; white-space:nowrap; opacity:0; transition:opacity .12s ease; box-shadow:0 8px 24px rgb(0 0 0 / .45); }
+  .price-tip.on { opacity:1; }
+  .price-tip b { display:block; font-size:13.5px; }
+  .price-tip span { color:#93a0b4; }
   .pie-wrap { display:grid; grid-template-columns:minmax(0,300px) 1fr; gap:18px; align-items:center; }
   .pie-svg { width:100%; max-width:300px; height:auto; display:block; margin:auto; }
   .pie-svg path { cursor:pointer; stroke:#121722; stroke-width:2; }
@@ -141,7 +151,7 @@ async function main() {
       </div>
       <section class="card">
         <div class="chart-head"><h2>Price</h2>
-          <label class="range-select"><span class="sr-only">Price timeframe</span><select id="price-days" aria-label="Price timeframe"><option value="7">7D</option><option value="30" selected>30D</option><option value="90">90D</option><option value="365">1Y</option></select></label></div>
+          <label class="range-select"><span class="sr-only">Price timeframe</span><select id="price-days" aria-label="Price timeframe"><option value="1">1D</option><option value="7">7D</option><option value="30" selected>30D</option><option value="90">90D</option><option value="365">1Y</option><option value="1825">5Y</option><option value="max">All</option></select></label></div>
         <p class="readout" id="price-readout">—</p>
         <div id="price-chart"><div class="inline-brand-loader" role="status" aria-label="Loading price history"><span class="cb-logo-matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
         <p class="muted" id="price-source"></p>
@@ -182,71 +192,116 @@ async function main() {
     document.getElementById('api-preview').onclick = () => openPreview('/api/v1/tokenomics/' + encodeURIComponent(t.id));
     const aboutToggle = document.getElementById('about-toggle');
     if (aboutToggle) aboutToggle.onclick = () => { const box = document.getElementById('about-text'); const open = box.classList.toggle('open'); aboutToggle.textContent = open ? 'Show less' : 'Read more'; };
+    /* Client-side range cache: switching back to a loaded timeframe
+       is instant and costs no request; the API caches upstream too. */
+    const historyCache = new Map([['30', one.data.priceHistory]]);
     drawPrice(t, one.data.priceHistory);
     drawPie(t);
     document.getElementById('price-days').addEventListener('change', async (event) => {
-      document.getElementById('price-readout').textContent = '—';
+      const range = event.target.value;
+      if (historyCache.has(range)) { drawPrice(t, historyCache.get(range)); return; }
+      const wrap = document.querySelector('.price-wrap');
+      wrap?.classList.add('loading');
       try {
-        const r = await fetch('/api/v1/tokenomics/' + encodeURIComponent(t.id) + '?days=' + event.target.value).then(x => x.json());
-        drawPrice(t, r.data?.priceHistory);
-      } catch { drawPrice(t, null); }
+        const r = await fetch('/api/v1/tokenomics/' + encodeURIComponent(t.id) + '?days=' + encodeURIComponent(range)).then(x => x.json());
+        historyCache.set(range, r.data?.priceHistory || null);
+        if (event.target.value === range) drawPrice(t, r.data?.priceHistory);
+      } catch { if (event.target.value === range) drawPrice(t, null); }
+      finally { wrap?.classList.remove('loading'); }
     });
   } catch (e) {
     app.innerHTML = `<p class="muted">Data unavailable: ${esc(e.message)}</p>`;
   }
 }
 const COLORS = ['#3B82F6','#7DA7D9','#2563EB','#A8C3E4','#71717A','#93C5FD','#1D4ED8','#CBD5E1','#60A5FA','#52525B','#BFDBFE','#3F3F46'];
+const RANGE_LABEL = { 1: '1D', 7: '7D', 30: '30D', 90: '90D', 365: '1Y', 1825: '5Y', max: 'All' };
 function drawPrice(t, hist) {
   const box = document.getElementById('price-chart'), out = document.getElementById('price-readout'), src = document.getElementById('price-source');
   if (!box) return;
-  const all = hist?.points || [];
-  if (all.length < 2) { box.innerHTML = '<div class="chart-empty">No price history for this range.</div>'; out.textContent = '—'; src.innerHTML = 'Source: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>'; return; }
-  // v24 chart suite: hairline crosshair scrubber, zoom/pan viewport,
-  // right-edge endpoint label, tabular-mono readout, SVG export.
-  let lo = 0, hi = all.length - 1;
-  const render = () => {
-    const pts = all.slice(lo, hi + 1);
-    const W = 760, H = 240, pad = 12, right = 104; // right-edge label margin
-    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const span = (y1 - y0) || y1 * 0.01 || 1;
-    const X = v => pad + (v - x0) / ((x1 - x0) || 1) * (W - pad - right);
-    const Y = v => H - pad - (v - (y0 - span * 0.08)) / (span * 1.16) * (H - pad * 2);
-    const line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
-    const up = ys[ys.length - 1] >= ys[0], color = up ? '#26a17b' : '#f6465d';
-    const grid = [0.25, 0.5, 0.75].map(f => `<line x1="${pad}" x2="${W - right}" y1="${H * f}" y2="${H * f}" stroke="#e8ecf3" stroke-width="1" opacity="0.08"></line>`).join('');
-    box.innerHTML = `<svg class="price-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t.symbol)} price chart">
-      ${grid}
-      <path d="${line} L${X(x1)} ${H-pad} L${X(x0)} ${H-pad} Z" fill="${color}" opacity="0.08"></path>
-      <path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"></path>
-      <line id="crosshair" y1="${pad}" y2="${H-pad}" stroke="#e8ecf3" stroke-width="1" opacity="0.45" x1="${X(x1)}" x2="${X(x1)}"></line>
-      <circle id="price-dot" r="4" fill="${color}" stroke="#0b0e13" stroke-width="2" cx="${X(x1)}" cy="${Y(ys[ys.length-1])}"></circle>
-      <text x="${W - right + 10}" y="${Y(ys[ys.length-1])}" fill="${color}" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" dominant-baseline="middle">${esc(t.symbol)} ${hist.changePct >= 0 ? '+' : ''}${hist.changePct}%</text>
-      <text x="${pad}" y="14" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="11">${price(y1)}</text>
-      <text x="${pad}" y="${H - 4}" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="11">${price(y0)}</text></svg>`;
-    const show = p => { out.textContent = `${price(p[1])} · ${new Date(p[0]).toLocaleDateString()} · ${hist.changePct >= 0 ? '+' : ''}${hist.changePct}% (${hist.days === 365 ? '1Y' : hist.days + 'D'})`;
-      const dot = document.getElementById('price-dot'), ch = document.getElementById('crosshair');
-      if (dot) { dot.setAttribute('cx', X(p[0])); dot.setAttribute('cy', Y(p[1])); }
-      if (ch) { ch.setAttribute('x1', X(p[0])); ch.setAttribute('x2', X(p[0])); } };
-    show(pts[pts.length - 1]);
-    const svg = box.querySelector('svg');
-    let drag = null;
-    svg.addEventListener('pointermove', e => {
-      const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * W;
-      if (drag) { // pan viewport by drag distance in points
-        const shift = Math.round((drag.x - e.clientX) / r.width * (hi - lo));
-        const size = hi - lo; let nlo = Math.max(0, Math.min(all.length - 1 - size, drag.lo + shift));
-        if (nlo !== lo) { lo = nlo; hi = lo + size; render(); }
-        return;
-      }
-      let best = pts[0]; for (const p of pts) if (Math.abs(X(p[0]) - vx) < Math.abs(X(best[0]) - vx)) best = p; show(best);
-    });
-    svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, lo }; svg.setPointerCapture?.(e.pointerId); });
-    svg.addEventListener('pointerup', () => drag = null);
-    svg.addEventListener('pointercancel', () => drag = null);
+  const pts = hist?.points || [];
+  const srcName = /Binance/.test(hist?.source || '') ? ['Binance', 'https://www.binance.com']
+    : /Hyperliquid/.test(hist?.source || '') ? ['Hyperliquid', 'https://hyperliquid.xyz']
+    : ['CoinGecko', 'https://www.coingecko.com'];
+  src.innerHTML = `Source: <a href="${srcName[1]}" target="_blank" rel="noopener">${srcName[0]}</a>`;
+  if (pts.length < 2) { box.innerHTML = '<div class="chart-empty">No price history for this range.</div>'; out.textContent = '—'; return; }
+  const label = RANGE_LABEL[hist.days] || hist.days + 'D';
+  /* Plot sized in real container pixels (re-rendered on resize) so
+     axis labels stay readable and the line is not flattened on
+     phones: prices left, dates below. */
+  const W = Math.max(280, box.clientWidth || 720);
+  const H = W < 520 ? 264 : 340, L = 68, R = 14, T = 16, B = 34;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = xs[0], x1 = xs[xs.length - 1];
+  let y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const padY = Math.max((y1 - y0) * 0.14, y1 * 0.002, 1e-9);
+  y0 -= padY; y1 += padY;
+  const X = v => L + (v - x0) / ((x1 - x0) || 1) * (W - L - R);
+  const Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+  const up = ys[ys.length - 1] >= ys[0], color = up ? '#26a17b' : '#f6465d';
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+  const fmtDate = (ts, full) => {
+    const d = new Date(ts);
+    if (hist.days === 1) return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + (full ? ' · ' + d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+    if (full || hist.days > 365 || hist.days === 'max') return d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' });
+    return d.toLocaleDateString('en', { day: 'numeric', month: 'short' });
   };
-  src.innerHTML = 'Source: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>';
-  render();
+  const yTicks = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f);
+  const grid = yTicks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8ecf3" stroke-width="1" opacity="0.08"></line>
+    <text x="${L - 8}" y="${Y(v)}" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${price(v)}</text>`).join('');
+  const xTicks = [0, 0.33, 0.66, 1].map(f => x0 + (x1 - x0) * f);
+  const xLabels = xTicks.map((v, i) => `<text x="${X(v)}" y="${H - 12}" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === xTicks.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`).join('');
+  box.innerHTML = `<div class="price-wrap">
+    <svg class="price-svg" viewBox="0 0 ${W} ${H}" role="img" tabindex="0"
+      aria-label="${esc(t.symbol)} price chart, ${label}. Use left and right arrow keys to inspect points.">
+      ${grid}${xLabels}
+      <path d="${line} L${X(x1)} ${H - B} L${X(x0)} ${H - B} Z" fill="${color}" opacity="0.09"></path>
+      <path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+      <line id="cross-v" y1="${T}" y2="${H - B}" stroke="#e8ecf3" stroke-width="1" opacity="0.5" x1="${X(x1)}" x2="${X(x1)}"></line>
+      <line id="cross-h" x1="${L}" x2="${W - R}" stroke="#e8ecf3" stroke-width="1" opacity="0.3" y1="${Y(ys[ys.length - 1])}" y2="${Y(ys[ys.length - 1])}"></line>
+      <circle id="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5" cx="${X(x1)}" cy="${Y(ys[ys.length - 1])}"></circle>
+    </svg>
+    <div class="price-tip" id="price-tip" aria-hidden="true"></div>
+  </div>`;
+  const svg = box.querySelector('svg'), tip = box.querySelector('#price-tip');
+  const dot = box.querySelector('#price-dot'), cv = box.querySelector('#cross-v'), ch = box.querySelector('#cross-h');
+  let idx = pts.length - 1;
+  const show = (i, withTip) => {
+    idx = Math.max(0, Math.min(pts.length - 1, i));
+    const p = pts[idx];
+    const chg = (p[1] / pts[0][1] - 1) * 100;
+    out.textContent = `${price(p[1])} · ${fmtDate(p[0], true)} · ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}% (${label})`;
+    dot.setAttribute('cx', X(p[0])); dot.setAttribute('cy', Y(p[1]));
+    cv.setAttribute('x1', X(p[0])); cv.setAttribute('x2', X(p[0]));
+    ch.setAttribute('y1', Y(p[1])); ch.setAttribute('y2', Y(p[1]));
+    if (withTip) {
+      const r = svg.getBoundingClientRect();
+      tip.innerHTML = `<b>${price(p[1])}</b><span>${fmtDate(p[0], true)} · ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
+      tip.style.left = Math.max(64, Math.min(r.width - 64, X(p[0]) / W * r.width)) + 'px';
+      tip.style.top = (Y(p[1]) / H * r.height) + 'px';
+      tip.classList.add('on');
+    } else tip.classList.remove('on');
+  };
+  const scrub = e => {
+    const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * W;
+    let best = 0;
+    for (let i = 1; i < pts.length; i++) if (Math.abs(X(pts[i][0]) - vx) < Math.abs(X(pts[best][0]) - vx)) best = i;
+    show(best, true);
+  };
+  svg.addEventListener('pointermove', scrub);
+  svg.addEventListener('pointerdown', scrub);
+  svg.addEventListener('pointerleave', () => show(pts.length - 1, false));
+  svg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1, true); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1, true); }
+  });
+  show(pts.length - 1, false);
+  box._ro?.disconnect();
+  let lastW = W;
+  box._ro = new ResizeObserver(() => {
+    const w = box.clientWidth;
+    if (w && Math.abs(w - lastW) > 24) { lastW = w; drawPrice(t, hist); }
+  });
+  box._ro.observe(box);
 }
 function pieSlices(t) {
   const alloc = t.research?.allocation;

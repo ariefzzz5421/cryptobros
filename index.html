@@ -59,16 +59,20 @@
         </div>
       </div>
       <article class="command-primary-metric" aria-label="Global crypto market capitalization">
-        <span>Global market cap</span>
+        <span class="global-coins-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span>
+        <span class="global-cap-label">Global Crypto Marketcap</span>
         <strong class="num" id="heroGlobalMarketCap">—</strong>
-        <small class="num" id="heroGlobalDominance">—</small>
-        <p id="heroGlobalSource">Snapshot · CoinGecko</p>
+        <small class="global-dominance num" id="heroGlobalDominance">
+          <span class="dom-chip"><img src="/assets/img/coins/majors/btc.png" alt="" width="18" height="18" loading="lazy">BTC <b id="heroBtcDominance">—</b></span>
+          <span class="dom-sep" aria-hidden="true">·</span>
+          <span class="dom-chip"><img src="/assets/img/coins/majors/eth.png" alt="" width="18" height="18" loading="lazy">ETH <b id="heroEthDominance">—</b></span>
+        </small>
       </article>
     </div>
 
     <div class="command-metric-rail" aria-label="Global market summary">
-      <article><span>BTC dominance</span><strong class="num" id="commandBtcDominance">—</strong></article>
-      <article><span>ETH dominance</span><strong class="num" id="commandEthDominance">—</strong></article>
+      <article><span class="rail-label"><img src="/assets/img/coins/majors/btc.png" alt="" width="16" height="16" loading="lazy">BTC dominance</span><strong class="num" id="commandBtcDominance">—</strong></article>
+      <article><span class="rail-label"><img src="/assets/img/coins/majors/eth.png" alt="" width="16" height="16" loading="lazy">ETH dominance</span><strong class="num" id="commandEthDominance">—</strong></article>
       <article><span>Top 10 share</span><strong class="num" id="commandTopTenShare">—</strong></article>
       <article><span>Stablecoin share</span><strong class="num" id="commandStableShare">—</strong></article>
     </div>

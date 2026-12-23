@@ -65,8 +65,9 @@ export async function getPublicApiPayload(urlLike, deps = {}) {
         const key = decodeURIComponent(slug).toLowerCase();
         const t = data.tokens.find((x) => x.id === key || x.symbol.toLowerCase() === key);
         if (!t) return err(404, `token '${slug}' not in the current tokenomics list`);
-        const days = [7, 30, 90, 365].includes(Number(url.searchParams.get('days')))
-          ? Number(url.searchParams.get('days')) : 30;
+        const rawDays = url.searchParams.get('days');
+        const days = rawDays === 'max' ? 'max'
+          : [1, 7, 30, 90, 365, 1825].includes(Number(rawDays)) ? Number(rawDays) : 30;
         const [profile, priceHistory] = await Promise.all([
           loadCoinProfile(t.id, fetchJson).catch(() => null),
           loadPriceHistory(t.id, days, fetchJson, { symbol: t.symbol, priceUsd: t.priceUsd, fetchImpl: deps.fetchImpl }).catch(() => null),
@@ -255,21 +256,27 @@ function historyValue(source, days, raw) {
    omits (api.binance.com is geo-blocked from the deployment region). */
 async function binanceHistory(symbol, days, priceUsd, fetchJson) {
   if (!symbol || !/^[A-Z0-9]{2,15}$/.test(symbol)) return null;
-  const interval = days <= 7 ? '4h' : days <= 90 ? '1d' : '1w';
-  const limit = days <= 7 ? 42 : days <= 30 ? 30 : days <= 90 ? 90 : 53;
+  const interval = days === 1 ? '15m' : days <= 7 ? '4h' : days <= 90 ? '1d' : '1w';
+  const limit = days === 1 ? 96 : days <= 7 ? 42 : days <= 30 ? 30 : days <= 90 ? 90
+    : days === 'max' ? 1000 : days > 365 ? 261 : 53;
   const rows = await fetchJson(`https://data-api.binance.vision/api/v3/klines?symbol=${symbol}USDT&interval=${interval}&limit=${limit}`);
   if (!Array.isArray(rows) || rows.length < 2) return null;
   const points = rows.map((r) => [Number(r[0]), Number(r[4])]);
+  /* Wrong-asset guard: a same-symbol Binance pair for another token
+     would end far from the token's current price. */
+  const last = points[points.length - 1][1];
+  if (finitePositive(priceUsd) && finitePositive(last) && (last < priceUsd / 3 || last > priceUsd * 3)) return null;
   return historyValue('Binance klines (CoinGecko range unavailable)', days, points);
 }
 
 /* Official Hyperliquid candles for HYPE ranges. */
 async function hyperliquidHistory(days, fetchImpl = fetch) {
   const endTime = Date.now();
-  const interval = days <= 7 ? '4h' : '1d';
+  const interval = days === 1 ? '15m' : days <= 7 ? '4h' : days === 'max' || days > 365 ? '1w' : '1d';
+  const startTime = days === 'max' ? 0 : endTime - days * 86400000;
   const response = await fetchImpl('https://api.hyperliquid.xyz/info', {
     method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ type: 'candleSnapshot', req: { coin: '@107', interval, startTime: endTime - days * 86400000, endTime } }),
+    body: JSON.stringify({ type: 'candleSnapshot', req: { coin: '@107', interval, startTime, endTime } }),
   });
   if (!response.ok) return null;
   const rows = await response.json();
@@ -277,23 +284,30 @@ async function hyperliquidHistory(days, fetchImpl = fetch) {
   return historyValue('Hyperliquid candleSnapshot', days, rows.map((r) => [Number(r.t), Number(r.c)]));
 }
 
-/* Price history cached 1h per token+range (empty results 5m, stale up
-   to 24h on upstream failure). CoinGecko first; HYPE falls back to
-   Hyperliquid, other tokens to a price-validated Binance pair. */
+/* Price history cached per token+range (1D 5m, up to 1Y 1h, 5Y/All
+   6h; empty results 5m, stale up to 24h on upstream failure).
+   CoinGecko first up to 1Y — its public API rejects longer ranges
+   (error 10012), so 5Y/All go straight to Hyperliquid (HYPE) or a
+   price-validated Binance pair. */
 export async function loadPriceHistory(id, days, fetchJson, { symbol = null, priceUsd = null, fetchImpl = fetch } = {}) {
   const key = `history:${id}:${days}`;
   const hit = ttlCache.get(key);
   if (hit?.value === null && Date.now() - hit.at < 300000) return null;
-  return cached(key, 3600000, async () => {
-    const cg = await fetchJson(
-      `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}/market_chart?vs_currency=usd&days=${days}`,
-    ).catch(() => null);
-    const fromCg = historyValue('CoinGecko coins/{id}/market_chart', days, Array.isArray(cg?.prices) ? cg.prices : []);
-    if (fromCg) return fromCg;
+  const ttl = days === 1 ? 300000 : days === 'max' || days > 365 ? 21600000 : 3600000;
+  const fallback = async () => {
     if (id === 'hyperliquid') {
       const fromHl = await hyperliquidHistory(days, fetchImpl).catch(() => null);
       if (fromHl) return fromHl;
     }
     return binanceHistory(symbol, days, priceUsd, fetchJson).catch(() => null);
+  };
+  return cached(key, ttl, async () => {
+    if (days === 'max' || days > 365) return fallback();
+    const cg = await fetchJson(
+      `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}/market_chart?vs_currency=usd&days=${days}`,
+    ).catch(() => null);
+    const fromCg = historyValue('CoinGecko coins/{id}/market_chart', days, Array.isArray(cg?.prices) ? cg.prices : []);
+    if (fromCg) return fromCg;
+    return fallback();
   }, 86400000);
 }

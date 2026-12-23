@@ -44,3 +44,24 @@ test('HYPE price and ranges fall back to Hyperliquid; missing CG range uses vali
   const btc = await loadPriceHistory('bitcoin', 365, async (u) => u.includes('binance') ? [[1000,0,0,0,'40000'],[2000,0,0,0,'46500']] : { prices: [] }, { symbol: 'BTC', priceUsd: 46503 });
   assert.match(btc.source, /Binance/);
 });
+
+test('1D/5Y/All ranges: long ranges skip CoinGecko, wrong-asset Binance rejected', async () => {
+  const { loadPriceHistory } = await import('../server/public-api.mjs');
+  const urls = [];
+  const fetchJson = async (u) => { urls.push(u);
+    if (u.includes('binance')) return [[1000,0,0,0,'300'],[2000,0,0,0,'46500']];
+    return { prices: [[1000, 46000], [2000, 46500]] }; };
+  const d1 = await loadPriceHistory('bitcoin', 1, fetchJson, { symbol: 'BTC', priceUsd: 46503 });
+  assert.match(d1.source, /CoinGecko/); assert.equal(d1.days, 1);
+  const y5 = await loadPriceHistory('bitcoin', 1825, fetchJson, { symbol: 'BTC', priceUsd: 46503 });
+  assert.match(y5.source, /Binance/); assert.equal(y5.days, 1825);
+  assert.ok(urls.some((u) => u.includes('interval=1w') && u.includes('limit=261')));
+  const all = await loadPriceHistory('bitcoin', 'max', fetchJson, { symbol: 'BTC', priceUsd: 46503 });
+  assert.match(all.source, /Binance/); assert.equal(all.days, 'max');
+  assert.ok(urls.some((u) => u.includes('limit=1000')));
+  assert.ok(!urls.some((u) => u.includes('days=1825') || u.includes('days=max')));
+  const wrong = await loadPriceHistory('some-coin', 'max',
+    async (u) => u.includes('binance') ? [[1000,0,0,0,'1'],[2000,0,0,0,'2']] : { prices: [] },
+    { symbol: 'SOME', priceUsd: 500 });
+  assert.equal(wrong, null);
+});

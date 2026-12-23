@@ -142,9 +142,11 @@ test('API has shared header and preview drawer', () => {
   }
 });
 
-test('detail chart crosshair and endpoint label, no zoom/export row', () => {
+test('detail chart crosshair, tooltip, 1D/5Y/All ranges, no zoom/export row', () => {
   const detail = fs.readFileSync(new URL('../tokenomics/detail/index.html', import.meta.url), 'utf8');
-  assert.match(detail, /id="crosshair"/);
+  assert.match(detail, /id="cross-v"/); assert.match(detail, /id="cross-h"/);
+  assert.match(detail, /id="price-tip"/); assert.match(detail, /historyCache/);
+  for (const v of ['1', '7', '30', '90', '365', '1825', 'max']) assert.match(detail, new RegExp(`<option value="${v}"`));
   assert.doesNotMatch(detail, /id="zoom-in"|id="zoom-reset"|id="export-svg"/);
   assert.doesNotMatch(detail, /Drag to pan, hover\/tap to scrub/);
   assert.match(detail, /tabular-nums/);

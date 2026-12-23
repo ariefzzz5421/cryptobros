@@ -5652,6 +5652,58 @@ a.rank-card-title::after {
 }
 .command-primary-metric strong { color: var(--accent); }
 
+/* Global Crypto Marketcap: centered, compact, bold, Coins icon,
+   dominance chips with token logos, no source line. */
+.command-primary-metric {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4);
+  min-height: 0;
+}
+.global-coins-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--accent);
+  border: 1px solid var(--accent-35, var(--border));
+  background: color-mix(in oklch, var(--accent) 10%, transparent);
+}
+.global-coins-icon svg { width: 24px; height: 24px; flex: none; }
+.command-primary-metric .global-cap-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  color: var(--ink-2, var(--muted));
+}
+.command-primary-metric strong {
+  margin-top: 0;
+  font-weight: 800;
+  font-size: clamp(34px, 4.4vw, 56px);
+}
+.global-dominance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.dom-chip { display: inline-flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--ink-2); }
+.dom-chip img, .rail-label img { border-radius: 50%; flex: none; }
+.dom-chip b { font-variant-numeric: tabular-nums; }
+.dom-sep { color: var(--muted); }
+.command-metric-rail .rail-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+.command-metric-rail strong { font-weight: 800; }
+@media (max-width: 62rem) {
+  .command-primary-metric { min-height: 0; }
+}
+
 
 /* --- cards: hover changes the border only --- */
 .airdrop-card, .rank-card, .landing-route,
@@ -7642,3 +7694,9 @@ a.club-address-chip:hover { border-color: var(--accent-55); }
  .study-filters{display:grid;grid-template-columns:1fr 1fr}
  .study-search{grid-column:1/-1;width:100%}
 }
+
+/* Dual-Theme Ambient Gradient Canvas */
+:root{--ambient-a:#090B10;--ambient-b:#0F131B;--ambient-glow-1:rgb(30 64 175/.20);--ambient-glow-2:rgb(8 145 178/.12);--ambient-card:rgb(17 20 27/.78);--ambient-border:rgb(255 255 255/.10)}
+:root[data-theme="light"]{--ambient-a:#F6F5F1;--ambient-b:#EEECE5;--ambient-glow-1:rgb(59 130 246/.08);--ambient-glow-2:rgb(16 185 129/.06);--ambient-card:rgb(255 255 255/.85);--ambient-border:rgb(0 0 0/.10);--plane:#F1EFE8;--surface:rgb(255 255 255/.85);--surface-2:rgb(255 255 255/.72);--surface-raised:rgb(255 255 255/.9)}
+.bg-ambient-canvas,body{background:radial-gradient(60rem 40rem at 0% 0%,var(--ambient-glow-1),transparent 60%),radial-gradient(60rem 40rem at 100% 100%,var(--ambient-glow-2),transparent 60%),linear-gradient(180deg,var(--ambient-a),var(--ambient-b));background-attachment:fixed}
+.panel,.detail-card,.case-card,.evidence-card,.nft-card,.airdrop-card,.launchpad-analytics-card,.club-panel,.dex-panel,.market-history-panel,.meme-market-panel,.nft-market-panel,.nft-floor-panel{background-color:var(--ambient-card);border:1px solid var(--ambient-border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:none}
