@@ -30,6 +30,22 @@ const coverageLabel = (value) => {
   return text;
 };
 
+
+/* Geography glyph per region for the Regional distribution list. */
+const REGION_ICONS = {
+  'Asia-Pacific': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>',
+  'Europe': '<path d="M4 21h16"/><path d="M6 21v-8"/><path d="M10 21v-8"/><path d="M14 21v-8"/><path d="M18 21v-8"/><path d="m3 13 9-8 9 8Z"/>',
+  'North America': '<path d="m3 20 6-11 4 6 3-4 5 9Z"/><circle cx="17.5" cy="5.5" r="2"/>',
+  'Latin America': '<path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7Z"/><path d="M12 13c0-4-3-7-8-7 0 5 3 8 8 7Z"/>',
+  'Middle East & Africa': '<path d="m12 4 9 16H3Z"/><path d="M12 4v16"/><path d="m12 12 4.5 8"/>',
+  'Offshore / islands': '<path d="M12 15c-2-1.6-4.5-2-7-1 1.6 2.4 4.2 3.4 7 3 2.8.4 5.4-.6 7-3-2.5-1-5-.6-7 1Z"/><path d="M12 15V7"/><path d="M12 7c1.8-2.4 4.4-3.4 7-3-.6 2.8-2.6 4.6-7 3Z"/><path d="M3 21c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/>',
+};
+function regionIcon(region) {
+  const span = el('span', { class: 'region-ico', 'aria-hidden': 'true' });
+  span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${REGION_ICONS[region] || REGION_ICONS['Asia-Pacific']}</svg>`;
+  return span;
+}
+
 let detailRow = null;
 
 const state = {
@@ -112,7 +128,7 @@ function renderMapSection() {
   for (const g of agg.regions) {
     rl.append(el('div', { class: 'region-row' },
       el('div', { class: 'region-top' },
-        el('span', {}, g.region),
+        el('span', { class: 'region-name' }, regionIcon(g.region), el('span', {}, g.region)),
         el('span', { class: 'num' }, `${(g.share * 100).toFixed(1)}%`),
       ),
       el('div', { class: 'region-bar' },

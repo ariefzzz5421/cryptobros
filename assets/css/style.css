@@ -7766,3 +7766,17 @@ body { min-height: 100vh; min-height: 100svh; }
 body > .site-foot { margin-bottom: 0; }
 .route-back-row { display: flex; align-items: center; padding-top: 16px; margin-bottom: 4px; }
 .route-back-row .back-btn { min-height: 36px; }
+
+/* Regional geography icons + Full Data jurisdiction button */
+.region-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; }
+.region-ico { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 8px; color: var(--accent, #3B82F6); background: rgb(59 130 246 / .12); border: 1px solid rgb(59 130 246 / .28); }
+.region-ico svg { width: 16px; height: 16px; }
+.disclosure summary.full-data-summary { justify-content: space-between; padding: 10px 12px; }
+.disclosure summary.full-data-summary::before { content: none; }
+.full-data-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 8px 14px; border-radius: 999px; background: #2563EB; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; box-shadow: 0 6px 18px rgb(37 99 235 / .35); transition: transform .15s ease, background .15s ease; }
+.full-data-summary:hover .full-data-btn { background: #1D4ED8; transform: translateY(-1px); }
+.full-data-ico { width: 17px; height: 17px; flex: none; }
+.full-data-chev { width: 15px; height: 15px; flex: none; transition: transform .2s ease; }
+.disclosure[open] .full-data-chev { transform: rotate(180deg); }
+.full-data-note { color: var(--muted); font-size: 12px; font-weight: 500; text-align: right; }
+@media (max-width: 420px) { .full-data-note { display: none; } }

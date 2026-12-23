@@ -106,3 +106,14 @@ test('every routed page gets previous-page Back and footer flushes via svh', () 
   assert.match(css, /body \{ min-height: 100vh; min-height: 100svh; \}/);
   assert.match(css, /\.route-back-row \{/);
 });
+
+test('regional geography icons and Full Data jurisdiction button', () => {
+  const app = read('assets/js/app.js');
+  for (const r of ['Asia-Pacific','Europe','North America','Latin America','Middle East & Africa','Offshore / islands'])
+    assert.match(app, new RegExp(r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(app, /regionIcon\(g\.region\)/);
+  for (const rel of ['index.html','globe/index.html']) {
+    assert.match(read(rel), /full-data-btn[\s\S]*Full Data/);
+    assert.match(read(rel), /full-data-ico/);
+  }
+});
