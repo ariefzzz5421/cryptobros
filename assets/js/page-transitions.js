@@ -24,10 +24,13 @@
  * that could throw, and navigation itself is wrapped so it happens
  * exactly once, fade or no fade. */
 
+import { showRouteLoader, hideRouteLoader } from './brand-motion.js';
+
 const root = document.documentElement;
 const EXIT_MS = 140;
 const HARD_GUARD_MS = 800;
 const NAV_FLAG_KEY = 'cb-pt';
+const ROUTE_LOADER_KEY = 'cb-route-loading';
 
 const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -149,6 +152,15 @@ export function initPageTransitions() {
     clearLeaveState();
     removeBar();
   });
+  try {
+    if (window.sessionStorage.getItem(ROUTE_LOADER_KEY)) {
+      window.sessionStorage.removeItem(ROUTE_LOADER_KEY);
+      showRouteLoader();
+      if (document.readyState === 'complete') hideRouteLoader();
+      else window.addEventListener('load', hideRouteLoader, { once: true });
+      window.setTimeout(hideRouteLoader, 4000);
+    }
+  } catch { /* storage can be disabled */ }
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) {
       clearLeaveState();
@@ -163,7 +175,16 @@ export function initPageTransitions() {
     completeBar();
   }
 
-  if (crossDocumentVTSupported()) return;
+  if (crossDocumentVTSupported()) {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reducedMotion()) return;
+      const anchor = event.target?.closest?.('a[href]');
+      if (!eligibleUrl(anchor)) return;
+      try { window.sessionStorage.setItem(ROUTE_LOADER_KEY, '1'); } catch { /* ignore */ }
+      showRouteLoader();
+    });
+    return;
+  }
 
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented) return;
@@ -188,10 +209,12 @@ export function initPageTransitions() {
        navigation proceeds either way. */
     try {
       window.sessionStorage.setItem(NAV_FLAG_KEY, String(Date.now()));
+      window.sessionStorage.setItem(ROUTE_LOADER_KEY, '1');
     } catch {
       /* destination simply skips its enter animation */
     }
     try {
+      showRouteLoader();
       startBar();
       root.classList.add('page-leaving');
       setTimeout(go, EXIT_MS);

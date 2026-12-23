@@ -1,0 +1,145 @@
+/* Crypto Bros brand motion: Concentric Ring Splash + Logo Matrix 3x3.
+   Official mark: /assets/img/brand/crypto-bros-hex.svg.
+   Tokens: BG --plane, Surface --surface, Text --ink, Accent --seq-mid. */
+
+.cb-intro { display: none; }
+html.cb-intro-pending .cb-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--plane);
+  color: var(--ink);
+  opacity: 1;
+  clip-path: inset(0);
+  transition: opacity 280ms cubic-bezier(.65,0,.35,1), clip-path 280ms cubic-bezier(.65,0,.35,1);
+}
+html.cb-intro-pending .cb-intro.is-leaving {
+  opacity: 0;
+  clip-path: inset(50% 0);
+  pointer-events: none;
+}
+.cb-intro-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(78vw, 320px);
+  text-align: center;
+}
+.cb-intro-rings {
+  position: absolute;
+  left: 50%;
+  top: 54px;
+  width: 112px;
+  height: 112px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.cb-intro-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #008cfd;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(.28);
+  animation: cb-ring-expand 1.3s cubic-bezier(.65,0,.35,1) both;
+}
+.cb-intro-ring:nth-child(2) { border-color: #863afc; animation-delay: .14s; }
+.cb-intro-ring:nth-child(3) { border-color: var(--seq-mid); animation-delay: .28s; }
+@keyframes cb-ring-expand {
+  0% { opacity: 0; transform: scale(.28); }
+  18% { opacity: .9; }
+  72% { opacity: .38; }
+  100% { opacity: 0; transform: scale(2.65); }
+}
+.cb-intro-logo {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 94px;
+  object-fit: contain;
+  animation: cb-intro-logo 1.3s cubic-bezier(.65,0,.35,1) both;
+}
+@keyframes cb-intro-logo {
+  0% { opacity: 0; transform: translateY(12px) scale(.82); }
+  28%, 78% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-8px) scale(1.04); }
+}
+.cb-intro-wordmark {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-title);
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1;
+  animation: cb-intro-word 1.3s cubic-bezier(.65,0,.35,1) both;
+}
+@keyframes cb-intro-word {
+  0%, 18% { opacity: 0; transform: translateY(14px); }
+  42%, 80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+/* Logo Matrix 3x3: nine tiles form the official Crypto Bros mark. */
+.cb-logo-matrix {
+  --cb-matrix-size: 54px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: var(--cb-matrix-size);
+  height: calc(var(--cb-matrix-size) * 1.3);
+  flex: none;
+}
+.cb-logo-matrix > span {
+  background-image: url("/assets/img/brand/crypto-bros-hex.svg");
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  opacity: .14;
+  transform: scale(.72);
+  animation: cb-matrix-tile 1.08s cubic-bezier(.65,0,.35,1) infinite;
+}
+.cb-logo-matrix > span:nth-child(1) { background-position: 0 0; animation-delay: 0ms; }
+.cb-logo-matrix > span:nth-child(2) { background-position: 50% 0; animation-delay: 70ms; }
+.cb-logo-matrix > span:nth-child(3) { background-position: 100% 0; animation-delay: 140ms; }
+.cb-logo-matrix > span:nth-child(4) { background-position: 0 50%; animation-delay: 210ms; }
+.cb-logo-matrix > span:nth-child(5) { background-position: 50% 50%; animation-delay: 280ms; }
+.cb-logo-matrix > span:nth-child(6) { background-position: 100% 50%; animation-delay: 350ms; }
+.cb-logo-matrix > span:nth-child(7) { background-position: 0 100%; animation-delay: 420ms; }
+.cb-logo-matrix > span:nth-child(8) { background-position: 50% 100%; animation-delay: 490ms; }
+.cb-logo-matrix > span:nth-child(9) { background-position: 100% 100%; animation-delay: 560ms; }
+@keyframes cb-matrix-tile {
+  0%, 100% { opacity: .14; transform: scale(.72); }
+  38%, 62% { opacity: 1; transform: scale(1); }
+}
+.cb-matrix-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.cb-route-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  display: grid;
+  place-items: center;
+  background: var(--plane);
+  color: var(--ink);
+  opacity: 1;
+  transition: opacity 220ms cubic-bezier(.65,0,.35,1);
+}
+.cb-route-loader.is-leaving { opacity: 0; pointer-events: none; }
+.cb-route-loader .cb-matrix-loader { flex-direction: column; text-align: center; }
+.cb-route-loader .cb-logo-matrix { --cb-matrix-size: 66px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.cb-intro-pending .cb-intro { display: none !important; }
+  .cb-logo-matrix > span { animation: none; opacity: 1; transform: none; }
+  .cb-route-loader { transition: none; }
+}

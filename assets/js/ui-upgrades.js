@@ -8,6 +8,7 @@ import { t } from './i18n.js';
 import { ROUTES } from './routes.js';
 import { attachFullscreenToggle } from './globe-map.js';
 import { canonicalChain } from './chain-brands.js';
+import { logoMatrixMarkup } from './brand-motion.js';
 
 const STYLE_ID = 'crypto-bros-ui-upgrades';
 const GLOBE_STYLE_ID = 'crypto-bros-dashboard-globe';
@@ -115,7 +116,7 @@ function enhanceDashboardGlobe() {
   }
 
   const loading = holder.querySelector('#mapLoading');
-  if (loading) loading.innerHTML = `<span class="spinner"></span> ${t('home.loadingGlobeGeometry')}`;
+  if (loading) loading.innerHTML = logoMatrixMarkup(t('home.loadingGlobeGeometry'));
 }
 
 function patchChainTable() {
