@@ -1,5 +1,5 @@
 /* ============================================================
-   btc-live-ticker.js — live BTC price in the Global card.
+   btc-live-ticker.js — live BTC price strip below the Global card, above Top 10.
 
    Primary feed: Binance public WebSocket mini-ticker
    (btcusdt@miniTicker, ~1 update/sec). DOM writes are throttled
@@ -10,7 +10,7 @@
    The socket pauses while the tab is hidden.
    ============================================================ */
 
-import { fmtPct, fmtPrice } from './utils.js';
+import { fmtPct } from './utils.js';
 import { fetchBtcPrice } from './datasource.js';
 
 const WS_URL = 'wss://stream.binance.com:9443/ws/btcusdt@miniTicker';
@@ -42,7 +42,7 @@ export function initBtcLiveTicker() {
     flushTimer = null;
     if (!latest || !Number.isFinite(latest.price)) return;
     const { price, change24h } = latest;
-    priceNode.textContent = fmtPrice(price);
+    priceNode.textContent = '$' + price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     if (Number.isFinite(change24h)) {
       changeNode.textContent = fmtPct(change24h, 2);
       changeNode.classList.toggle('up', change24h >= 0);

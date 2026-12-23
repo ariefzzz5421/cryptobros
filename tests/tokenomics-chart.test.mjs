@@ -46,3 +46,11 @@ test('route bio fills only titles without a subtitle, from meta description', ()
   assert.match(theme, /meta\[name="description"\]/);
   assert.match(theme, /next\.tagName === 'P'/);
 });
+
+test('BTC live ticker sits below Global card above Top 10, two decimals', () => {
+  const index = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const ticker = fs.readFileSync(new URL('../assets/js/btc-live-ticker.js', import.meta.url), 'utf8');
+  assert.ok(index.indexOf('id="heroBtcLive"') > index.indexOf('command-metric-rail'));
+  assert.ok(index.indexOf('id="heroBtcLive"') < index.indexOf('id="top10"'));
+  assert.match(ticker, /minimumFractionDigits: 2, maximumFractionDigits: 2/);
+});

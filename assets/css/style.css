@@ -5699,20 +5699,22 @@ a.rank-card-title::after {
 .command-metric-rail .rail-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
 .command-metric-rail strong { font-weight: 800; }
 .btc-live {
-  display: inline-flex; align-items: center; gap: 7px;
-  margin-top: 4px; padding: 6px 12px;
-  border: 1px solid var(--border); border-radius: 999px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 20px 0 4px; padding: 16px 20px;
+  border: 1px solid var(--border); border-radius: 16px;
   background: color-mix(in oklch, var(--surface) 82%, transparent);
-  font-size: 14px; font-weight: 700; color: var(--ink-2);
+  font-size: 16px; font-weight: 700; color: var(--ink-2);
   transition: border-color .3s ease, background-color .3s ease;
 }
+.btc-live-id, .btc-live-values { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+.btc-live-sym small { display: block; margin-top: 2px; font-size: 10px; letter-spacing: .14em; color: var(--muted); }
 .btc-live img { border-radius: 50%; flex: none; }
 .btc-live-sym { font-weight: 800; letter-spacing: .04em; }
-.btc-live strong { font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
-.btc-live-change { font-variant-numeric: tabular-nums; font-weight: 700; }
+.btc-live strong { font-size: clamp(22px, 6vw, 28px); letter-spacing: -.01em; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.btc-live-change { font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
 .btc-live-change.up { color: oklch(72% 0.17 150); }
 .btc-live-change.down { color: var(--down); }
-.btc-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
+.btc-live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
 .btc-live[data-state="live"] .btc-live-dot { background: oklch(72% 0.17 150); animation: btc-live-pulse 1.6s ease-in-out infinite; }
 .btc-live[data-state="fallback"] .btc-live-dot { background: #f59e0b; }
 @keyframes btc-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
