@@ -129,6 +129,13 @@ html.cb-intro-pending .cb-intro.is-leaving {
   justify-content: center;
   color: var(--ink-2);
 }
+/* Inline dashboard variant: replaces visible Loading text inside
+   stat cards while data is in flight; JS textContent swaps it out. */
+.cb-logo-matrix--sm {
+  --cb-matrix-size: 18px;
+  display: inline-grid;
+  vertical-align: -3px;
+}
 
 /* Route loading is scoped to the content area: the navbar stays
    anchored and visible, a 2px hairline runs at the very top, and a
