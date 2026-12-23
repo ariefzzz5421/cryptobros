@@ -49,9 +49,14 @@ const daysBetween = (start, end) => {
   const b = timeOf(end);
   return a == null || b == null ? Number.POSITIVE_INFINITY : Math.max(0, Math.round((b - a) / dayMs));
 };
-const milestoneKind = (event) => String(event.launchAt || '').startsWith('2026-')
-  ? '2026-launch'
-  : 'prior-launch';
+const milestoneKind = (event) => {
+  const year = String(event.launchAt || '').slice(0, 4);
+  return year === '2026' || year === '2025' ? `${year}-launch` : 'prior-launch';
+};
+const launchBadge = (event) => {
+  const kind = milestoneKind(event);
+  return kind === 'prior-launch' ? null : `${kind.slice(0, 4)} launch`;
+};
 
 function visibleRecords() {
   const sort = $('breakoutSort')?.value || 'milestone-desc';
@@ -99,9 +104,9 @@ function renderCard(event, index) {
         el('div', { class: 'breakout-preview-title' },
           el('div', { class: 'breakout-title-row' },
             el('h3', {}, event.name),
-            /* Only the 2026-launch mark shows, right of the title. */
-            milestoneKind(event) === '2026-launch'
-              ? el('span', { class: 'breakout-milestone-chip' }, '2026 launch')
+            /* Launch-year mark (2025 / 2026) right of the title. */
+            launchBadge(event)
+              ? el('span', { class: 'breakout-milestone-chip' }, launchBadge(event))
               : null,
           ),
           el('p', { class: 'chain-label' },

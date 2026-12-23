@@ -202,7 +202,8 @@ test('token breakout: compact dossiers, milestone sort/filter, sources bottom, E
   assert.ok(factOrder.every((pos, i) => pos > 0 && (i === 0 || pos > factOrder[i - 1])));
   /* Only the 2026-launch mark, right of the title; short 5-digit price. */
   assert.match(js, /breakout-title-row/);
-  assert.match(js, /milestoneKind\(event\) === '2026-launch'/);
+  assert.match(js, /launchBadge\(event\)/);
+  assert.match(page, /value="2025-launch">2025 launch/);
   assert.doesNotMatch(js, /launchCohort/);
   assert.match(js, /maximumSignificantDigits: 5/);
   assert.match(js, /milestone-desc/);
