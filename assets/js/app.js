@@ -316,11 +316,13 @@ function snapshotStamp() {
   return `${t('common.snapshot')} ${snapshotDate()} · ${t('common.source')}: ${MARKETCAP_SNAPSHOT.source}`;
 }
 
-/* The command deck leads with the global market, and the market API has
-   no market-cap resource — so, exactly like the dominance panel below
-   it, the deck renders the dated CoinGecko snapshot and labels it as
-   one. Dominance and shares are computed from the snapshot at render
-   time, never stored as second copies of its numbers. */
+/* The command deck and Top 10 read the same dated CoinGecko snapshot
+   object, so BTC/ETH dominance and the Bitcoin row cannot drift apart.
+   The live global endpoint currently exposes total + BTC dominance but
+   not ETH/top-10/stablecoin shares or a per-value timestamp; relabelling
+   these snapshot figures with a live date would mix bases. The card
+   therefore says Snapshot · CoinGecko, while the Top 10 panel keeps the
+   snapshot's actual date. */
 function renderGlobalDeck() {
   const snap = MARKETCAP_SNAPSHOT;
   const total = snap.totalMcapUsd;
@@ -332,14 +334,9 @@ function renderGlobalDeck() {
   const ethDom = dominanceOf(bySym('ETH'), total);
 
   const set = (id, text) => { const node = $(id); if (node) node.textContent = text; };
-  /* v12 §6.3: the deck's five hero numerals roll as speed counters;
-     the composed dominance sentence and the source stamp stay plain. */
   const setSpeed = (id, text) => { const node = $(id); if (node) setSpeedValue(node, text); };
   setSpeed('heroGlobalMarketCap', fmtUsd(total));
-  set('heroGlobalDominance', t('home.dominanceLine')
-    .replace('{btc}', fmtDom(btcDom))
-    .replace('{eth}', fmtDom(ethDom)));
-  set('heroGlobalSource', snapshotStamp());
+  set('heroGlobalSource', `${t('common.snapshot')} · ${snap.source}`);
   setSpeed('commandBtcDominance', fmtDom(btcDom));
   setSpeed('commandEthDominance', fmtDom(ethDom));
   setSpeed('commandTopTenShare', fmtDom(shareOf(ranked.slice(0, 10))));
