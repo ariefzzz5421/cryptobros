@@ -125,17 +125,18 @@ test('market share pie shows token logo inside each slice', () => {
   assert.match(page, /logo-clip-\$\{i\}/);
 });
 
-test('API has its own neat routing page and cool back buttons', () => {
+test('API has shared header and preview drawer', () => {
   const research = ROUTE_COLUMNS.find((column) => column.id === 'research');
   assert.ok(research.routes.some((route) => route.href === '/developers/' && route.label === 'API'));
   const api = fs.readFileSync(new URL('../developers/index.html', import.meta.url), 'utf8');
-  assert.match(api, /class="back-btn" href="\//);
+  assert.match(api, /class="breadcrumb"/);
+  assert.match(api, /data-open-preview/);
   assert.match(api, /id="q"/);
   assert.match(api, /data-copy/);
   for (const rel of ['../tokenomics/index.html', '../tokenomics/detail/index.html']) {
     const page = fs.readFileSync(new URL(rel, import.meta.url), 'utf8');
-    assert.match(page, /class="back-btn"/, rel);
-    assert.match(page, /back-btn:hover \.arr/, rel);
+    assert.doesNotMatch(page, /class="back-btn"/, rel);
+    assert.match(page, /page-container/, rel);
   }
 });
 
@@ -145,7 +146,7 @@ test('detail charts follow v24: crosshair, zoom/pan, endpoint label, export', ()
   assert.match(detail, /id="zoom-in"/);
   assert.match(detail, /id="zoom-reset"/);
   assert.match(detail, /id="export-svg"/);
-  assert.match(detail, /Drag to pan, hover\/tap to scrub/);
+  assert.doesNotMatch(detail, /Drag to pan, hover\/tap to scrub/);
   assert.match(detail, /tabular-nums/);
 });
 

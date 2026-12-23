@@ -12,26 +12,15 @@
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
 <style>
   * { box-sizing: border-box; }
-  body { font-family: Inter, system-ui, sans-serif; background: #0b0e13; color: #e8ecf3; margin: 0; }
-  .page-main { max-width: 1180px; margin: auto; padding: 28px 18px 40px; }
-  a { color: #f0b90b; }
-  .topbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-  .back-btn { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:6px 16px 6px 6px;
-    border:1px solid #2a3549; border-radius:999px; background:#121722; color:#e8ecf3; text-decoration:none; font-weight:700;
-    transition:transform .18s ease,border-color .18s ease,background .18s ease; }
-  .back-btn .arr { display:grid; place-items:center; width:32px; height:32px; border-radius:50%;
-    background:#f0b90b; color:#111; font-size:17px; transition:transform .18s ease; }
-  .back-btn:hover { transform:translateY(-1px); border-color:#f0b90b; background:#161d2c; }
-  .back-btn:hover .arr { transform:translateX(-3px); }
-  .pill-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border:1px solid #2a3549;
-    border-radius:999px; color:#93a0b4; text-decoration:none; font-weight:600; }
-  .pill-link:hover { color:#f0b90b; border-color:#f0b90b; }
+  body { font-family: Inter, system-ui, sans-serif; background: #090B0E; color: #e8ecf3; margin: 0; }
+  .page-main { padding-top: 28px; padding-bottom: 40px; }
+  a { color: #3B82F6; }
 
   .muted { color: #93a0b4; }
-  .page-main h1 { margin: 8px 0 4px; font-size: clamp(30px, 6vw, 44px); letter-spacing: -.02em; }
+  
   #sub { margin: 0 0 18px; font-variant-numeric: tabular-nums; }
   .grid { margin-top: 20px; } .grid .card { max-width: 640px; margin: auto; }
-  .card { background: #121722; border: 1px solid #232c3d; border-radius: 16px; padding: 18px; min-width: 0; }
+  .card { background: #11141A; border: 1px solid rgb(63 63 70 / .8); border-radius: 16px; padding: 18px; min-width: 0; }
   .card h2 { margin: 0 0 12px; }
 
   /* Search: icon only while empty, live preview below (v24). */
@@ -42,12 +31,12 @@
   }
   #q {
     width: 100%; padding: 13px 14px 13px 44px; border-radius: 12px;
-    border: 1px solid #2a3549; background: #0e1320; color: #fff; font-size: 16px; outline: none;
+    border: 1px solid rgb(63 63 70 / .8); background: #0e1320; color: #fff; font-size: 16px; outline: none;
   }
-  #q:focus { border-color: #f0b90b; }
+  #q:focus { border-color: #3B82F6; }
   #suggest {
     position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; display: none;
-    background: #161d2c; border: 1px solid #2a3549; border-radius: 12px; overflow: hidden;
+    background: #161d2c; border: 1px solid rgb(63 63 70 / .8); border-radius: 12px; overflow: hidden;
     box-shadow: 0 18px 40px rgba(0,0,0,.45);
   }
   .sug { display: flex; gap: 10px; align-items: center; padding: 11px 12px; cursor: pointer; min-height: 44px; }
@@ -64,13 +53,13 @@
   .slice:hover, .slice:focus-visible { opacity: .82; }
   .slice.sel { stroke: #fff; stroke-width: 2.5; }
   #pie-readout { min-height: 24px; margin: 10px 0 0; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
-  #pie-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #pie-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-bottom: 12px; }
   .legend-chip {
     display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 11px;
-    border: 1px solid #2a3549; border-radius: 999px; background: #0e1320; color: #e8ecf3;
+    border: 1px solid rgb(63 63 70 / .8); border-radius: 999px; background: #0e1320; color: #e8ecf3;
     font-size: 13px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums;
   }
-  .legend-chip:hover, .legend-chip.sel { border-color: #f0b90b; }
+  .legend-chip:hover, .legend-chip.sel { border-color: #3B82F6; }
   .legend-chip i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
   .legend-chip img { width: 20px; height: 20px; border-radius: 50%; flex: none; }
 
@@ -120,10 +109,10 @@
     <div class="head-actions"></div>
   </div>
 </header>
-<main class="page-main">
-<nav class="topbar"><a class="back-btn" href="/"><span class="arr">←</span>Crypto Bros</a><a class="pill-link" href="/developers/">API</a></nav>
-<h1>Tokenomics</h1>
-<p class="muted" id="sub">Live CoinGecko…</p>
+<main class="page-main page-container">
+<div class="page-header"><div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Crypto Bros</a><span>/</span><span>Tokenomics</span></nav>
+<h1>Tokenomics</h1><p class="muted" id="sub">—</p></div>
+<div class="page-actions"><a class="legend-chip" href="/developers/">API</a></div></div>
 
 <div id="preview">
   <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -147,17 +136,20 @@
   </table>
 </section>
 
-<p class="muted">Source: CoinGecko <code>coins/markets</code>. Share / ratios are derived. Endpoint: <a href="/api/v1/tokenomics">/api/v1/tokenomics</a></p>
+<p class="muted">Source: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></p>
 
 </main>
 <footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script>
-const fmt = n => n == null ? '—' : '$' + Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 2 }).format(n);
-const price = n => n == null ? '—' : '$' + n.toLocaleString('en', { maximumFractionDigits: n < 1 ? 6 : 2 });
+const finite = n => typeof n === 'number' && Number.isFinite(n);
+const fmt = n => !finite(n) ? '—' : '$' + Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 2 }).format(n);
+const price = n => !finite(n) ? '—' : '$' + n.toLocaleString('en', { minimumFractionDigits: Math.abs(n) >= 1 ? 0 : 4, maximumFractionDigits: Math.abs(n) >= 1000 ? 0 : Math.abs(n) >= 1 ? 2 : 4 });
+const pct = n => !finite(n) ? '—' : n.toFixed(2).replace('-0.00','0.00') + '%';
+const stamp = v => { const d = new Date(v); return Number.isNaN(d) ? '—' : new Intl.DateTimeFormat('en', {day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Jakarta'}).format(d) + ' WIB'; };
 let TOKENS = [];
 let PARTS = [];
-const COLORS = ['#f7931a','#627eea','#f0b90b','#14f195','#8247e5','#e84142','#2775ca','#ff007a','#00d4ff','#a3e635','#475569'];
+const COLORS = ['#3B82F6','#7DA7D9','#2563EB','#A8C3E4','#71717A','#93C5FD','#1D4ED8','#CBD5E1','#60A5FA','#52525B','#BFDBFE'];
 
 const goDetail = t => { if (t) location.href = '/tokenomics/' + encodeURIComponent(t.id) + '/'; };
 
@@ -213,14 +205,14 @@ fetch('/api/v1/tokenomics')
   .then(({ data, totalMarketCapUsd, asOf }) => {
     TOKENS = data;
     document.getElementById('sub').textContent =
-      `Combined ${fmt(totalMarketCapUsd)} · ${new Date(asOf).toLocaleString()}`;
+      `Combined ${fmt(totalMarketCapUsd)} · ${stamp(asOf)}`;
     document.getElementById('rows').innerHTML = data.map(t => `
       <tr class="row" id="r-${t.id}" data-id="${t.id}">
         <td class="token-cell">${t.rank}. <img src="${t.image}" width="20" height="20" alt=""><a href="/tokenomics/${t.id}/" title="${t.name}" style="color:inherit;text-decoration:none">${t.symbol}</a></td>
         <td class="c-price">${price(t.priceUsd)}</td>
         <td class="c-mcap">${fmt(t.marketCapUsd)}</td>
         <td class="c-share">${t.shareOfTop100Pct}%</td>
-        <td class="c-change ${t.change24hPct >= 0 ? 'pos' : 'neg'}">${t.change24hPct?.toFixed(2)}%</td>
+        <td class="c-change ${t.change24hPct >= 0 ? 'pos' : 'neg'}">${pct(t.change24hPct)}</td>
         <td class="c-volume">${fmt(t.volume24hUsd)}</td>
       </tr>`).join('');
     document.querySelectorAll('tr.row').forEach(r =>

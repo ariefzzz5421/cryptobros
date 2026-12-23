@@ -150,15 +150,9 @@ export function setSpeedValue(el, formatted) {
     children.push(cellState.cell);
     nextCells.push(cellState);
     const delay = digitIndex * STAGGER_MS;
-    if (firstMount && !reduced) {
-      /* Odometer start: the reel is built parked at 0 (transition
-         suppressed, transform at the 0 line); the roll to the target
-         is armed for the next frame, once the element is in place. */
-      placeText(cellState, token.digit);
-      cellState.stack.style.transition = 'none';
-      cellState.stack.style.transform = 'translateY(0em)';
-      pendingRolls.push({ cellState, digit: token.digit, delay });
-    } else if (isFresh || reduced) {
+    if (firstMount || isFresh || reduced) {
+      /* First paint is deterministic: the real value, never a rolling
+         placeholder that can disagree with a neighbouring label. */
       /* A position that appears mid-life starts at its target. */
       rollCell(cellState, token.digit, { instant: true });
     } else {

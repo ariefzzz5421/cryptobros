@@ -10,7 +10,7 @@ function footStamp(now = new Date()) {
   }).format(now);
   const time = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).format(now).replace(':', '.');
+  }).format(now);
   return `${date} · ${time} WIB`;
 }
 

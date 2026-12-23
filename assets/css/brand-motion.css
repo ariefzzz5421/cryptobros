@@ -41,13 +41,13 @@ html.cb-intro-pending .cb-intro.is-leaving {
 .cb-intro-ring {
   position: absolute;
   inset: 0;
-  border: 2px solid #008cfd;
+  border: 2px solid #3B82F6;
   border-radius: 50%;
   opacity: 0;
   transform: scale(.28);
   animation: cb-ring-expand 1.3s cubic-bezier(.65,0,.35,1) both;
 }
-.cb-intro-ring:nth-child(2) { border-color: #863afc; animation-delay: .14s; }
+.cb-intro-ring:nth-child(2) { border-color: #7DA7D9; animation-delay: .14s; }
 .cb-intro-ring:nth-child(3) { border-color: var(--seq-mid); animation-delay: .28s; }
 @keyframes cb-ring-expand {
   0% { opacity: 0; transform: scale(.28); }
@@ -134,16 +134,18 @@ html.cb-route-pending {
   background: var(--plane, #07090f);
 }
 html.cb-route-pending body {
-  visibility: hidden;
+  visibility: visible;
 }
 .cb-route-loader {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 16px;
   z-index: 990;
   display: grid;
   place-items: center;
   visibility: visible;
-  background: var(--plane, #07090f);
+  pointer-events: none;
+  background: transparent;
   color: var(--ink, #f4f6fb);
   opacity: 1;
   transition: opacity 220ms cubic-bezier(.65,0,.35,1);
@@ -151,7 +153,8 @@ html.cb-route-pending body {
 }
 .cb-route-loader.is-arrival { animation: none; }
 .cb-route-loader.is-leaving { opacity: 0; pointer-events: none; }
-.cb-route-loader .cb-logo-matrix { --cb-matrix-size: 72px; }
+.cb-route-loader .cb-logo-matrix { --cb-matrix-size: 34px; }
+.cb-route-loader::before{content:"";position:fixed;top:0;left:0;height:2px;width:72%;background:#3B82F6}
 @keyframes cb-route-loader-in {
   from { opacity: 0; }
   to { opacity: 1; }

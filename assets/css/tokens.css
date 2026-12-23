@@ -1,21 +1,21 @@
 :root {
-  --color-paper: oklch(13% 0.008 255);
-  --color-paper-2: oklch(19% 0.008 255);
-  --color-paper-3: oklch(23% 0.01 255);
+  --color-paper: #090B0E;
+  --color-paper-2: #11141A;
+  --color-paper-3: #171B22;
   --color-ink: oklch(98% 0.004 255);
   --color-ink-2: oklch(79% 0.01 255);
   --color-muted: oklch(61% 0.012 255);
-  --color-rule: oklch(100% 0 0 / 0.11);
+  --color-rule: rgb(63 63 70 / 0.8);
   --color-rule-2: oklch(100% 0 0 / 0.06);
-  --color-accent: oklch(62% 0.17 253);
+  --color-accent: #3B82F6;
   --color-accent-ink: oklch(100% 0.004 255);
   /* Chart series palette (shadcn/ui Charts convention): five steps in the
      site's own blue family, --chart-1 is the primary series colour. */
-  --chart-1: oklch(62% 0.17 253);
-  --chart-2: oklch(72% 0.12 215);
-  --chart-3: oklch(50% 0.15 258);
-  --chart-4: oklch(78% 0.09 195);
-  --chart-5: oklch(58% 0.06 255);
+  --chart-1: #3B82F6;
+  --chart-2: #7DA7D9;
+  --chart-3: #2563EB;
+  --chart-4: #A8C3E4;
+  --chart-5: #71717A;
   /* Payments stacked-bar segment palette: one flat colour per program /
      provider, stable across months (brand colours, lifted where a brand
      colour would vanish on the dark plane). */

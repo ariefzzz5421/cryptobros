@@ -107,28 +107,29 @@ function renderFilters() {
     renderBoard();
   });
 
+  const labelled = (label, control) => el('label', { class: 'study-filter-field' }, el('span', {}, label), control);
   $('studyFilters').replaceChildren(
-    buildSelect({
+    labelled(t('label.chain', 'Chain'), buildSelect({
       value: state.filters.chain,
       options: chainOptions,
       ariaLabel: t('label.chain'),
       icon: 'clock',
       onChange: (value) => { state.filters.chain = value; renderBoard(); },
-    }),
-    buildSelect({
+    })),
+    labelled(t('cases.filterEra', 'Era'), buildSelect({
       value: state.filters.era,
       options: eraOptions,
       ariaLabel: t('cases.filterEra'),
       icon: 'calendar',
       onChange: (value) => { state.filters.era = value; renderBoard(); },
-    }),
-    buildSelect({
+    })),
+    labelled(t('cases.filterStatus', 'Status'), buildSelect({
       value: state.filters.status,
       options: statusOptions,
       ariaLabel: t('cases.filterStatus'),
       icon: 'clock',
       onChange: (value) => { state.filters.status = value; renderBoard(); },
-    }),
+    })),
     search,
   );
 }
