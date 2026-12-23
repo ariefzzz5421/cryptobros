@@ -173,31 +173,24 @@ function pie() {
   PARTS = [...top.map(t => ({ label: t.symbol, pct: t.shareOfTop100Pct, t })), { label: 'Others', pct: others }];
   const R = 168, c = 200;
   /* Every slice shows its token logo only — no text labels inside the
-     pie. Logo size scales with the slice share so small slices get a
-     small badge that fits the wedge, and small slices stagger across
-     three rings so neighbouring badges never collide. */
+     pie. Each badge sits at the exact centroid of its sector (mid-angle
+     at the sector-centroid radius) and is sized smaller, strictly capped
+     so the whole badge fits inside the wedge and the pie rim. */
   const logoAt = new Map();
   {
-    let start = -Math.PI / 2, smallIdx = 0;
-    const candidates = [];
+    let start = -Math.PI / 2;
     PARTS.forEach((p, i) => {
       const sweep = p.pct / 100 * Math.PI * 2, mid = start + sweep / 2; start += sweep;
-      const ringFrac = p.pct > 2.5 ? 0.78 : [0.88, 0.66, 0.44][smallIdx++ % 3];
-      const ring = R * ringFrac;
-      const wanted = p.pct > 20 ? 46 : p.pct > 8 ? 38 : p.pct > 2.5 ? 30
-        : p.pct > 1.2 ? 24 : p.pct > 0.7 ? 19 : 16;
-      /* Cap by the wedge width at this ring, but keep a readable
-         minimum badge; the staggered ring keeps it clear of others. */
-      const wedge = Math.floor(2 * (ring * Math.sin(Math.max(0, sweep / 2 - 0.02)) - 1));
-      const size = Math.max(15, Math.min(wanted, wedge));
-      candidates.push({ i, size, x: c + ring * Math.cos(mid), y: c + ring * Math.sin(mid) });
+      const half = Math.max(sweep / 2, 1e-4);
+      const ring = Math.min(R * 0.72, (2 * R * Math.sin(half)) / (3 * half));
+      const wanted = p.pct > 20 ? 34 : p.pct > 8 ? 28 : p.pct > 2.5 ? 22
+        : p.pct > 1.2 ? 18 : p.pct > 0.7 ? 14 : 11;
+      /* Badge backing extends 1.5px past the logo; keep badge + 1px
+         clearance inside both wedge edges and the outer rim. */
+      const fit = 2 * Math.min(ring * Math.sin(half), R - ring) - 5;
+      const size = Math.max(4, Math.min(wanted, fit));
+      logoAt.set(i, { i, size, x: c + ring * Math.cos(mid), y: c + ring * Math.sin(mid) });
     });
-    for (const cand of candidates.sort((x, y) => y.size - x.size)) {
-      const collides = () => [...logoAt.values()].some(other =>
-        Math.hypot(cand.x - other.x, cand.y - other.y) < (cand.size + other.size) / 2 + 4);
-      while (collides() && cand.size > 13) cand.size -= 2;
-      logoAt.set(cand.i, cand);
-    }
   }
   let a = -Math.PI / 2, s = '';
   PARTS.forEach((p, i) => {
@@ -210,12 +203,12 @@ function pie() {
     if (logo && p.t?.image) {
       const { size, x: lx, y: ly } = logo;
       s += `<clipPath id="logo-clip-${i}"><circle cx="${lx}" cy="${ly}" r="${size / 2}"></circle></clipPath>`
-        + `<circle class="slice-logo" cx="${lx}" cy="${ly}" r="${size / 2 + 2}" fill="#fff" stroke="rgba(0,0,0,.18)"></circle>`
+        + `<circle class="slice-logo" cx="${lx}" cy="${ly}" r="${size / 2 + 1.5}" fill="#fff" stroke="rgba(0,0,0,.18)"></circle>`
         + `<image class="slice-logo" href="${p.t.image}" x="${lx - size / 2}" y="${ly - size / 2}" width="${size}" height="${size}" clip-path="url(#logo-clip-${i})"></image>`;
     } else if (logo) {
       /* Others has no token logo: a three-dot badge instead of text. */
       const { size, x: lx, y: ly } = logo, d = size * 0.24;
-      s += `<circle class="slice-logo" cx="${lx}" cy="${ly}" r="${size / 2 + 2}" fill="#fff" stroke="rgba(0,0,0,.18)"></circle>`
+      s += `<circle class="slice-logo" cx="${lx}" cy="${ly}" r="${size / 2 + 1.5}" fill="#fff" stroke="rgba(0,0,0,.18)"></circle>`
         + [-d, 0, d].map(dx => `<circle class="slice-logo" cx="${lx + dx}" cy="${ly}" r="${Math.max(2, size * 0.09)}" fill="#52525B"></circle>`).join('');
     }
     a = a2;

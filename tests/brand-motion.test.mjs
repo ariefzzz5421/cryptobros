@@ -60,11 +60,11 @@ test('built footer is one compact brand/clock line without source copy', () => {
 
 test('tokenomics pie logos fit, selection does not navigate, endpoint button below', () => {
   const page = read('tokenomics/index.html');
-  assert.match(page, /wedge = Math\.floor\(2 \* \(ring \* Math\.sin/);
+  assert.match(page, /const fit = 2 \* Math\.min\(ring \* Math\.sin\(half\), R - ring\) - 5/);
   assert.match(page, /Every slice shows its token logo only/);
   assert.match(page, /\.slice\.sel \{ fill: #F59E0B/);
   assert.doesNotMatch(page, /<text x=/);
-  assert.match(page, /Math\.hypot\(cand\.x - other\.x/);
+  assert.match(page, /\(2 \* R \* Math\.sin\(half\)\) \/ \(3 \* half\)/);
   assert.match(page, /id="pie-open-endpoint"/);
   assert.match(page, /Selecting a slice\/chip only selects it/);
   assert.doesNotMatch(page, /const pick = i => \{ const p = PARTS\[i\]; readout\(p\); if \(p\.t\) goDetail/);

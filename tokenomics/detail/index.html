@@ -226,7 +226,7 @@ const RANGE_LABEL = { 1: '1D', 7: '7D', 30: '30D', 90: '90D', 365: '1Y', 1825: '
 function drawPrice(t, hist) {
   const box = document.getElementById('price-chart'), out = document.getElementById('price-readout'), src = document.getElementById('price-source');
   if (!box) return;
-  const pts = hist?.points || [];
+  const pts = (hist?.points || []).filter(p => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]));
   const srcName = /Binance/.test(hist?.source || '') ? ['Binance', 'https://www.binance.com']
     : /Hyperliquid/.test(hist?.source || '') ? ['Hyperliquid', 'https://hyperliquid.xyz']
     : ['CoinGecko', 'https://www.coingecko.com'];
@@ -238,126 +238,183 @@ function drawPrice(t, hist) {
      phones: prices left, dates below. */
   const W = Math.max(280, box.clientWidth || 720);
   const H = W < 520 ? 300 : 380, L = 68, R = 14, T = 16, B = 34;
-  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-  const x0 = xs[0], x1 = xs[xs.length - 1];
-  let y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const padY = Math.max((y1 - y0) * 0.14, y1 * 0.002, 1e-9);
-  y0 -= padY; y1 += padY;
-  let vx0 = x0, vx1 = x1;
-  const X = v => L + (v - vx0) / ((vx1 - vx0) || 1) * (W - L - R);
-  const Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
-  const up = ys[ys.length - 1] >= ys[0], color = up ? '#26a17b' : '#f6465d';
-  let line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+  const plotW = W - L - R, plotH = H - T - B;
+  const x0 = pts[0][0], x1 = pts[pts.length - 1][0], fullSpan = Math.max(1, x1 - x0);
+  const viewKey = `${hist.days}|${pts.length}|${x0}|${x1}`;
+  let vx0 = x0, vx1 = x1, y0 = 0, y1 = 1, idx = pts.length - 1;
+  if (box._priceView?.key === viewKey) { vx0 = box._priceView.vx0; vx1 = box._priceView.vx1; }
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  /* Every redraw clamps to a finite in-range window first. A bad
+     gesture coordinate can therefore never blank the line or stack
+     the axis labels at x=NaN. */
+  const clampView = () => {
+    if (!Number.isFinite(vx0) || !Number.isFinite(vx1) || vx1 <= vx0) { vx0 = x0; vx1 = x1; }
+    const span = clamp(vx1 - vx0, fullSpan / 60, fullSpan);
+    vx0 = clamp(vx0, x0, x1 - span);
+    vx1 = vx0 + span;
+    box._priceView = { key: viewKey, vx0, vx1 };
+  };
+  clampView();
+  const X = v => L + (v - vx0) / (vx1 - vx0) * plotW;
+  const Y = v => T + (y1 - v) / (y1 - y0) * plotH;
+  const up = pts[pts.length - 1][1] >= pts[0][1], color = up ? '#26a17b' : '#f6465d';
   const fmtDate = (ts, full) => {
     const d = new Date(ts);
     if (hist.days === 1) return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + (full ? ' · ' + d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
     if (full || hist.days > 365 || hist.days === 'max') return d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' });
     return d.toLocaleDateString('en', { day: 'numeric', month: 'short' });
   };
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f);
-  let grid = yTicks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--ink)" stroke-width="1" opacity="0.08"></line>
-    <text x="${L - 8}" y="${Y(v)}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${price(v)}</text>`).join('');
-  let xLabels = '';
-  const render = () => {
-  const visible = pts.filter(p => p[0] >= vx0 && p[0] <= vx1);
-  const vys = (visible.length > 1 ? visible : pts).map(p => p[1]);
-  y0 = Math.min(...vys); y1 = Math.max(...vys);
-  const vPad = Math.max((y1 - y0) * 0.14, y1 * 0.002, 1e-9); y0 -= vPad; y1 += vPad;
-  const xTicks = [0, 0.33, 0.66, 1].map(f => vx0 + (vx1 - vx0) * f);
-  line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
-  grid = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f).map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--ink)" stroke-width="1" opacity="0.08"></line><text x="${L - 8}" y="${Y(v)}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${price(v)}</text>`).join('');
-  xLabels = xTicks.map((v, i) => `<text x="${X(v)}" y="${H - 12}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === xTicks.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`).join('');
+  /* Build the SVG and its listeners exactly once. Pan/pinch redraws
+     only update attributes in place, so pointer capture and the
+     active gesture survive every frame (replacing innerHTML mid-
+     gesture was what made the line vanish while wide-panning). */
   box.innerHTML = `<div class="price-wrap">
     <svg class="price-svg" viewBox="0 0 ${W} ${H}" role="img" tabindex="0"
       aria-label="${esc(t.symbol)} price chart, ${label}. Scroll or pinch to zoom, drag to pan, tap to inspect.">
-      ${grid}${xLabels}
-      <clipPath id="price-clip"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"></rect></clipPath>
+      <g class="price-grid"></g>
+      <g class="price-xlabels"></g>
+      <clipPath id="price-clip"><rect x="${L}" y="${T}" width="${plotW}" height="${plotH}"></rect></clipPath>
       <g clip-path="url(#price-clip)">
-      <path d="${line} L${X(x1)} ${H - B} L${X(x0)} ${H - B} Z" fill="${color}" opacity="0.09"></path>
-      <path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+        <path class="price-area" fill="${color}" opacity="0.09"></path>
+        <path class="price-line" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
       </g>
-      <line id="cross-v" y1="${T}" y2="${H - B}" style="stroke:var(--ink)" stroke-width="1" opacity="0.5" x1="${X(x1)}" x2="${X(x1)}"></line>
-      <line id="cross-h" x1="${L}" x2="${W - R}" style="stroke:var(--ink)" stroke-width="1" opacity="0.3" y1="${Y(ys[ys.length - 1])}" y2="${Y(ys[ys.length - 1])}"></line>
-      <circle id="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5" cx="${X(x1)}" cy="${Y(ys[ys.length - 1])}"></circle>
+      <line id="cross-v" y1="${T}" y2="${H - B}" style="stroke:var(--ink)" stroke-width="1" opacity="0.5"></line>
+      <line id="cross-h" x1="${L}" x2="${W - R}" style="stroke:var(--ink)" stroke-width="1" opacity="0.3"></line>
+      <circle id="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5"></circle>
     </svg>
     <div class="price-tip" id="price-tip" aria-hidden="true"></div>
   </div>`;
   const svg = box.querySelector('svg'), tip = box.querySelector('#price-tip');
+  const gridEl = box.querySelector('.price-grid'), xEl = box.querySelector('.price-xlabels');
+  const areaEl = box.querySelector('.price-area'), lineEl = box.querySelector('.price-line');
   const dot = box.querySelector('#price-dot'), cv = box.querySelector('#cross-v'), ch = box.querySelector('#cross-h');
-  let idx = pts.length - 1;
+  const valueAt = ts => {
+    if (ts <= x0) return pts[0][1];
+    if (ts >= x1) return pts[pts.length - 1][1];
+    let lo = 0, hi = pts.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pts[mid][0] <= ts) lo = mid; else hi = mid; }
+    const [ax, ay] = pts[lo], [bx, by] = pts[hi];
+    return bx === ax ? ay : ay + (by - ay) * (ts - ax) / (bx - ax);
+  };
+  const visibleBounds = () => {
+    let first = pts.findIndex(p => p[0] >= vx0);
+    if (first < 0) first = pts.length - 1;
+    let last = first;
+    while (last + 1 < pts.length && pts[last + 1][0] <= vx1) last++;
+    return [first, Math.max(first, last)];
+  };
   const show = (i, withTip) => {
-    idx = Math.max(0, Math.min(pts.length - 1, i));
+    const [first, last] = visibleBounds();
+    idx = clamp(Math.round(i), first, last);
     const p = pts[idx];
     const chg = (p[1] / pts[0][1] - 1) * 100;
     out.textContent = `${price(p[1])} · ${fmtDate(p[0], true)} · ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}% (${label})`;
-    dot.setAttribute('cx', X(p[0])); dot.setAttribute('cy', Y(p[1]));
-    cv.setAttribute('x1', X(p[0])); cv.setAttribute('x2', X(p[0]));
-    ch.setAttribute('y1', Y(p[1])); ch.setAttribute('y2', Y(p[1]));
+    dot.setAttribute('cx', X(p[0]).toFixed(1)); dot.setAttribute('cy', Y(p[1]).toFixed(1));
+    cv.setAttribute('x1', X(p[0]).toFixed(1)); cv.setAttribute('x2', X(p[0]).toFixed(1));
+    ch.setAttribute('y1', Y(p[1]).toFixed(1)); ch.setAttribute('y2', Y(p[1]).toFixed(1));
     if (withTip) {
       const r = svg.getBoundingClientRect();
       tip.innerHTML = `<b>${price(p[1])}</b><span>${fmtDate(p[0], true)} · ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
-      tip.style.left = Math.max(64, Math.min(r.width - 64, X(p[0]) / W * r.width)) + 'px';
-      tip.style.top = (Y(p[1]) / H * r.height) + 'px';
+      const half = Math.min(110, Math.max(56, tip.offsetWidth / 2 || 72));
+      tip.style.left = clamp(X(p[0]) / W * r.width, half, Math.max(half, r.width - half)) + 'px';
+      tip.style.top = clamp(Y(p[1]) / H * r.height, 54, r.height) + 'px';
       tip.classList.add('on');
     } else tip.classList.remove('on');
   };
+  const update = () => {
+    clampView();
+    /* Segment includes interpolated edge points, so a zoom window
+       between samples still draws a line and scales Y to what is
+       actually visible instead of the whole range. */
+    const seg = [[vx0, valueAt(vx0)], ...pts.filter(p => p[0] > vx0 && p[0] < vx1), [vx1, valueAt(vx1)]];
+    const ys = seg.map(p => p[1]);
+    y0 = Math.min(...ys); y1 = Math.max(...ys);
+    const padY = Math.max((y1 - y0) * 0.14, Math.abs(y1) * 0.002, 1e-9);
+    y0 -= padY; y1 += padY;
+    const d = seg.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+    lineEl.setAttribute('d', d);
+    areaEl.setAttribute('d', `${d} L${X(vx1).toFixed(1)} ${H - B} L${X(vx0).toFixed(1)} ${H - B} Z`);
+    gridEl.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f).map(v =>
+      `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--ink)" stroke-width="1" opacity="0.08"></line><text x="${L - 8}" y="${Y(v).toFixed(1)}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${price(v)}</text>`).join('');
+    const fractions = W < 440 ? [0, 0.5, 1] : [0, 0.33, 0.66, 1];
+    xEl.innerHTML = fractions.map((f, i) => {
+      const v = vx0 + (vx1 - vx0) * f;
+      return `<text x="${clamp(X(v), L, W - R).toFixed(1)}" y="${H - 12}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === fractions.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`;
+    }).join('');
+    show(idx, false);
+  };
   const scrub = e => {
-    const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * W;
-    let best = 0;
-    for (let i = 1; i < pts.length; i++) if (Math.abs(X(pts[i][0]) - vx) < Math.abs(X(pts[best][0]) - vx)) best = i;
+    if (!Number.isFinite(e.clientX)) return;
+    const r = svg.getBoundingClientRect();
+    if (!r.width) return;
+    const ratio = clamp(((e.clientX - r.left) / r.width * W - L) / plotW, 0, 1);
+    const at = vx0 + ratio * (vx1 - vx0);
+    const [first, last] = visibleBounds();
+    let best = first;
+    for (let i = first + 1; i <= last; i++) if (Math.abs(pts[i][0] - at) < Math.abs(pts[best][0] - at)) best = i;
     show(best, true);
   };
   /* Wide interactive chart: wheel/pinch zoom around the pointer,
      drag pans while zoomed, tap/hover scrubs, double-tap resets. */
-  const clampView = () => {
-    const span = Math.min(x1 - x0, Math.max((x1 - x0) / 60, vx1 - vx0));
-    vx0 = Math.max(x0, Math.min(x1 - span, vx0)); vx1 = vx0 + span;
-  };
   const zoomAt = (clientX, factor) => {
+    if (!Number.isFinite(clientX) || !Number.isFinite(factor) || factor <= 0) return;
     const r = svg.getBoundingClientRect();
-    const at = vx0 + ((clientX - r.left) / r.width * W - L) / (W - L - R) * (vx1 - vx0);
-    const span = (vx1 - vx0) * factor;
-    vx0 = at - (at - vx0) * factor; vx1 = vx0 + span; clampView(); render();
+    if (!r.width) return;
+    const ratio = clamp(((clientX - r.left) / r.width * W - L) / plotW, 0, 1);
+    const at = vx0 + ratio * (vx1 - vx0);
+    const span = clamp((vx1 - vx0) * clamp(factor, 0.2, 5), fullSpan / 60, fullSpan);
+    vx0 = at - ratio * span; vx1 = vx0 + span; update();
   };
   const pointers = new Map(); let panStart = null, pinchStart = null;
   svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.deltaY < 0 ? 0.82 : 1.22); }, { passive: false });
-  svg.addEventListener('dblclick', () => { vx0 = x0; vx1 = x1; render(); });
+  svg.addEventListener('dblclick', () => { vx0 = x0; vx1 = x1; idx = pts.length - 1; update(); });
   svg.addEventListener('pointerdown', e => {
+    if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    svg.setPointerCapture?.(e.pointerId);
+    try { svg.setPointerCapture(e.pointerId); } catch {}
     if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
-      pinchStart = { d: Math.hypot(a.x - b.x, a.y - b.y), vx0, vx1 };
+      pinchStart = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mid: (a.x + b.x) / 2, vx0, vx1 };
+      panStart = null; tip.classList.remove('on');
     } else { panStart = { x: e.clientX, vx0, vx1, moved: false }; scrub(e); }
   });
   svg.addEventListener('pointermove', e => {
+    if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
     if (!pointers.has(e.pointerId)) { if (e.pointerType === 'mouse') scrub(e); return; }
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 2 && pinchStart) {
       const [a, b] = [...pointers.values()];
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d > 0) {
-        const mid = (a.x + b.x) / 2, r = svg.getBoundingClientRect();
-        const at = pinchStart.vx0 + ((mid - r.left) / r.width * W - L) / (W - L - R) * (pinchStart.vx1 - pinchStart.vx0);
-        const factor = pinchStart.d / d;
-        vx0 = at - (at - pinchStart.vx0) * factor; vx1 = vx0 + (pinchStart.vx1 - pinchStart.vx0) * factor;
-        clampView(); render();
+      const d = Math.hypot(a.x - b.x, a.y - b.y), r = svg.getBoundingClientRect();
+      if (d > 0 && r.width) {
+        const span = clamp((pinchStart.vx1 - pinchStart.vx0) * clamp(pinchStart.d / d, 0.2, 5), fullSpan / 60, fullSpan);
+        const startRatio = clamp(((pinchStart.mid - r.left) / r.width * W - L) / plotW, 0, 1);
+        const midRatio = clamp((((a.x + b.x) / 2 - r.left) / r.width * W - L) / plotW, 0, 1);
+        const at = pinchStart.vx0 + startRatio * (pinchStart.vx1 - pinchStart.vx0);
+        vx0 = at - midRatio * span; vx1 = vx0 + span; update();
       }
       return;
     }
-    if (panStart && vx1 - vx0 < (x1 - x0) * 0.999) {
+    if (panStart && vx1 - vx0 < fullSpan * 0.999) {
       const dx = e.clientX - panStart.x;
       if (Math.abs(dx) > 4) panStart.moved = true;
       if (panStart.moved) {
         const r = svg.getBoundingClientRect();
-        const shift = -dx / r.width * W / (W - L - R) * (panStart.vx1 - panStart.vx0);
-        vx0 = panStart.vx0 + shift; vx1 = panStart.vx1 + shift; clampView(); render();
+        if (!r.width) return;
+        const shift = -dx / r.width * W / plotW * (panStart.vx1 - panStart.vx0);
+        vx0 = panStart.vx0 + shift; vx1 = panStart.vx1 + shift; update();
         return;
       }
     }
     scrub(e);
   });
-  const endPointer = e => { pointers.delete(e.pointerId); if (!pointers.size) { panStart = null; pinchStart = null; } };
+  const endPointer = e => {
+    pointers.delete(e.pointerId);
+    pinchStart = null;
+    if (pointers.size === 1) {
+      const [p] = [...pointers.values()];
+      panStart = { x: p.x, vx0, vx1, moved: false };
+    } else if (!pointers.size) panStart = null;
+  };
   svg.addEventListener('pointerup', endPointer);
   svg.addEventListener('pointercancel', endPointer);
   svg.addEventListener('pointerleave', () => { if (!pointers.size) show(idx, false); });
@@ -366,11 +423,9 @@ function drawPrice(t, hist) {
     if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1, true); }
     if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomAt(svg.getBoundingClientRect().left + svg.getBoundingClientRect().width / 2, 0.7); }
     if (e.key === '-') { e.preventDefault(); zoomAt(svg.getBoundingClientRect().left + svg.getBoundingClientRect().width / 2, 1.4); }
-    if (e.key === '0') { e.preventDefault(); vx0 = x0; vx1 = x1; render(); }
+    if (e.key === '0') { e.preventDefault(); vx0 = x0; vx1 = x1; idx = pts.length - 1; update(); }
   });
-  show(Math.max(0, pts.findIndex(p => p[0] >= vx0)), false);
-  };
-  render();
+  update();
   box._ro?.disconnect();
   let lastW = W;
   box._ro = new ResizeObserver(() => {
