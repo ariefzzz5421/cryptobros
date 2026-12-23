@@ -56,8 +56,8 @@ injectRouteMotion(client);
     if (entry.isDirectory()) versionLoaderAssets(file);
     else if (entry.name.endsWith('.html')) {
       const html = fs.readFileSync(file, 'utf8')
-        .replaceAll('/assets/css/style.css"', '/assets/css/style.css?v=20261223h"')
-        .replaceAll('/assets/js/theme.js"', '/assets/js/theme.js?v=20261223g"');
+        .replaceAll('/assets/css/style.css"', '/assets/css/style.css?v=20261223i"')
+        .replaceAll('/assets/js/theme.js"', '/assets/js/theme.js?v=20261223i"');
       fs.writeFileSync(file, html);
     }
   }

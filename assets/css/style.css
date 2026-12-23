@@ -7755,3 +7755,14 @@ body { padding-bottom: 0 !important; }
 body { display: flex; flex-direction: column; min-height: 100dvh; }
 body > main { flex: 1 0 auto; width: 100%; }
 .site-foot { flex: none; }
+
+/* Route Back row + footer flush on iOS Safari.
+   100dvh can extend behind Safari's collapsing toolbar, leaving a
+   background band under the footer on short pages. 100svh is the
+   small (toolbar-visible) viewport, so the sticky footer lands flush
+   with the visible bottom; long pages simply grow past it. */
+html, body { margin: 0; }
+body { min-height: 100vh; min-height: 100svh; }
+body > .site-foot { margin-bottom: 0; }
+.route-back-row { display: flex; align-items: center; padding-top: 16px; margin-bottom: 4px; }
+.route-back-row .back-btn { min-height: 36px; }

@@ -95,3 +95,14 @@ test('footer is full width and flush with page bottom', () => {
   assert.match(css, /body \{ padding-bottom: 0 !important; \}/);
   assert.match(css, /\.site-foot \{[\s\S]*?width: 100vw;[\s\S]*?margin: 20px calc\(50% - 50vw\) 0;/);
 });
+
+test('every routed page gets previous-page Back and footer flushes via svh', () => {
+  const theme = read('assets/js/theme.js');
+  const css = read('assets/css/style.css');
+  assert.match(theme, /function initRouteBack\(\)/);
+  assert.match(theme, /querySelector\('\.back-btn, \.back-button'\)/);
+  assert.match(theme, /window\.history\.back\(\)/);
+  assert.match(theme, /document\.referrer/);
+  assert.match(css, /body \{ min-height: 100vh; min-height: 100svh; \}/);
+  assert.match(css, /\.route-back-row \{/);
+});

@@ -110,11 +110,53 @@ media.addEventListener?.('change', (event) => {
   if (!savedTheme()) applyTheme(event.matches ? 'light' : 'dark');
 });
 
+/* Back on every routed page: goes to the actual previous page when the
+   visitor arrived from this site, otherwise falls back to the parent
+   route (detail pages keep their existing parent href). Homepage has
+   no Back. Existing .back-btn/.back-button controls are reused, never
+   duplicated; routes without one get the same pill at the top of main. */
+function initRouteBack() {
+  const path = window.location.pathname;
+  if (path === '/' || path === '/index.html') return;
+  const main = document.querySelector('main');
+  if (!main) return;
+  let back = main.querySelector('.back-btn, .back-button');
+  if (!back) {
+    const parts = path.split('/').filter(Boolean);
+    const parent = parts.length > 1 ? `/${parts.slice(0, -1).join('/')}/` : '/';
+    const row = document.createElement('div');
+    row.className = 'route-back-row';
+    back = document.createElement('a');
+    back.className = 'back-btn';
+    back.href = parent;
+    back.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>';
+    const label = document.createElement('span');
+    label.textContent = t('common.back', 'Back');
+    back.append(label);
+    row.append(back);
+    main.prepend(row);
+  }
+  back.dataset.routeBack = '';
+  back.setAttribute('aria-label', t('common.back', 'Back'));
+}
+
+document.addEventListener('click', (event) => {
+  const back = event.target.closest?.('[data-route-back]');
+  if (!back || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  let sameSite = false;
+  try { sameSite = !!document.referrer && new URL(document.referrer).origin === window.location.origin; } catch { /* keep fallback */ }
+  if (sameSite && window.history.length > 1) {
+    event.preventDefault();
+    window.history.back();
+  }
+});
+
 function initSharedUi() {
   ensureThemeIcons();
   applyTheme(root.dataset.theme || 'dark');
   initI18n();
   initAppShell();
+  initRouteBack();
   hydrateSourceLinks();
   initMotion();
   initUiUpgrades();
