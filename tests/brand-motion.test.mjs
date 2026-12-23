@@ -18,14 +18,17 @@ test('Logo Matrix wave is diagonal and starts mid-cycle', () => {
     .map((match) => Number(match[2]));
   assert.deepEqual(delays, [0, -90, -180, -90, -180, -270, -180, -270, -360]);
   assert.match(css, /aspect-ratio: 816 \/ 1060/);
-  assert.match(css, /html\.cb-route-pending body > \*:not\(\.cb-route-loader\) \{\s*visibility: hidden !important;/);
-  assert.match(css, /\.cb-route-loader \{[\s\S]*?inset: 0;[\s\S]*?background: var\(--plane/);
+  assert.match(css, /html\.cb-route-pending main,[\s\S]*?visibility: hidden !important;/);
+  assert.doesNotMatch(css, /cb-route-pending body > \*/);
+  assert.match(css, /\.cb-route-loader \{[\s\S]*?top: var\(--head-h/);
+  assert.match(css, /\.cb-route-bar \{[\s\S]*?height: 2px;/);
+  assert.match(css, /\.cb-skel-card/);
 });
 
 test('route loader lifecycle cannot trap or flash the destination', () => {
   const transitions = read('assets/js/page-transitions.js');
   const brand = read('assets/js/brand-motion.js');
-  assert.match(transitions, /ROUTE_LOADER_MIN_MS = 560/);
+  assert.match(transitions, /ROUTE_LOADER_MIN_MS = 0/);
   assert.match(transitions, /ROUTE_LOADER_MAX_MS = 1800/);
   assert.match(transitions, /DOMContentLoaded/);
   assert.doesNotMatch(transitions, /addEventListener\('load', hideRouteLoader/);
@@ -125,4 +128,16 @@ test('copy actions carry icons and animated Copied/Disalin state', () => {
     assert.match(page, /Disalin/); assert.match(page, /copy-check/); assert.match(page, /is-copied/);
   }
   assert.doesNotMatch(read('upcoming-project/index.html'), /Back to Dashboard/);
+});
+
+test('route loading scoped: navbar stays, drawer closes instantly, launchpad null guard', () => {
+  const transitions = read('assets/js/page-transitions.js');
+  const brand = read('assets/js/brand-motion.js');
+  const launchpads = read('assets/js/launchpads-page.js');
+  const style = read('assets/css/style.css');
+  assert.match(brand, /cb-route-skeleton/);
+  assert.match(brand, /cb-route-bar/);
+  assert.match(transitions, /removeAttribute\('data-nav-open'\)/);
+  assert.match(style, /html\.pt-enter main \{ animation: page-enter 240ms/);
+  assert.match(launchpads, /replaceChildren\(\.\.\.\[[\s\S]*?\]\.filter\(Boolean\)\)/);
 });

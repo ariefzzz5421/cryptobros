@@ -1,7 +1,7 @@
 const INTRO_KEY = 'cryptobros-intro-seen';
 const INTRO_MS = 1300;
 const FAILSAFE_MS = 2200;
-const BRAND_MOTION_CSS = '/assets/css/brand-motion.css?v=20261223f';
+const BRAND_MOTION_CSS = '/assets/css/brand-motion.css?v=20261223l';
 
 let routeLoaderHideTimer = null;
 
@@ -32,7 +32,7 @@ export function ensureBrandMotionStyles() {
 
 export function showRouteLoader({ arrival = false } = {}) {
   ensureBrandMotionStyles();
-  /* Hide header/main/footer immediately; only the loader may paint. */
+  /* Content area only: navbar/header stays visible and anchored. */
   document.documentElement.classList.add('cb-route-pending');
   if (routeLoaderHideTimer) {
     window.clearTimeout(routeLoaderHideTimer);
@@ -43,7 +43,17 @@ export function showRouteLoader({ arrival = false } = {}) {
   if (!loader) {
     loader = document.createElement('div');
     loader.className = 'cb-route-loader';
-    loader.innerHTML = logoMatrixMarkup('Loading');
+    loader.setAttribute('aria-hidden', 'true');
+    /* Scoped route loading: hairline + layout-matched skeleton in the
+       content area only. The navbar stays mounted and visible; this is
+       never a full-screen splash (that is the once-per-session intro). */
+    loader.innerHTML = '<span class="cb-route-bar"></span>'
+      + '<div class="cb-route-skeleton">'
+      + '<span class="cb-skel cb-skel-title"></span>'
+      + '<span class="cb-skel cb-skel-line"></span>'
+      + '<div class="cb-skel-grid">'
+      + '<span class="cb-skel cb-skel-card"></span>'.repeat(4)
+      + '</div><span class="cb-skel cb-skel-panel"></span></div>';
     document.body.append(loader);
   }
 

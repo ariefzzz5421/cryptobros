@@ -29,14 +29,14 @@ import {
   showRouteLoader,
   hideRouteLoader,
   removeRouteLoader,
-} from './brand-motion.js?v=20261223f';
+} from './brand-motion.js?v=20261223l';
 
 const root = document.documentElement;
-const EXIT_MS = 140;
+const EXIT_MS = 240;
 const HARD_GUARD_MS = 800;
 const NAV_FLAG_KEY = 'cb-pt';
 const ROUTE_LOADER_KEY = 'cb-route-loading';
-const ROUTE_LOADER_MIN_MS = 560;
+const ROUTE_LOADER_MIN_MS = 0;
 const ROUTE_LOADER_MAX_MS = 1800;
 const ROUTE_LOADER_SOURCE_FAILSAFE_MS = 6000;
 
@@ -203,6 +203,9 @@ export function initPageTransitions() {
     if (!url) return;
 
     event.preventDefault();
+    /* Drawer closes instantly on navigation click (no slide-out lag). */
+    document.body.removeAttribute('data-nav-open');
+    document.querySelector('.nav-backdrop')?.setAttribute('hidden', '');
     let navigated = false;
     const go = () => {
       if (navigated) return;

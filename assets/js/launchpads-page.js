@@ -114,7 +114,8 @@ function launchpadChart(payloadById) {
     const row = rows[index];
     const volume = launchpadVolume(row.id);
     setSpeedValue(cumulativeValueEl, fmtUsd(row.cumulative.revenueAllTime));
-    header.replaceChildren(
+    /* Filter null children: replaceChildren(null) prints literal "null". */
+    header.replaceChildren(...[
       el('div', { class: 'lp-head-id' },
         launchpadMark(row.company, 'lp-head-mark'),
         el('strong', { class: 'lp-head-name' }, row.company.name)),
@@ -131,7 +132,7 @@ function launchpadChart(payloadById) {
           readoutStat(t('lp.volume30d'), volume ? fmtUsd(volume.volume30dUsd) : '—'),
           readoutStat(t('projects.revenue30d'), fmtUsd(row.payload.metrics.revenue30d)))
         : null,
-    );
+      ].filter(Boolean));
   };
 
   /* --- Pan + zoom state, the /projects/ chart's band model. The

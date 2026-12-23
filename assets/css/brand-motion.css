@@ -127,34 +127,81 @@ html.cb-intro-pending .cb-intro.is-leaving {
   color: var(--ink-2);
 }
 
-/* Route loading shows the loader only. The pre-paint gate hides every
-   page child (header, main, footer) before the loader element exists;
-   the loader itself is a full-screen opaque overlay, so no page chrome
-   can show through on departure or arrival. */
-html.cb-route-pending {
-  background: var(--plane, #090B0E);
-}
-html.cb-route-pending body > *:not(.cb-route-loader) {
+/* Route loading is scoped to the content area: the navbar stays
+   anchored and visible, a 2px hairline runs at the very top, and a
+   layout-matched skeleton fills the area below the header. The
+   full-screen splash is the intro only, once per session. */
+html.cb-route-pending main,
+html.cb-route-pending footer {
   visibility: hidden !important;
 }
 .cb-route-loader {
   position: fixed;
-  inset: 0;
-  z-index: 990;
-  display: grid;
-  place-items: center;
+  top: var(--head-h, 58px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 190;
   visibility: visible;
-  pointer-events: auto;
+  pointer-events: none;
   background: var(--plane, #090B0E);
   color: var(--ink, #f4f6fb);
   opacity: 1;
 }
-.cb-route-loader .cb-logo-matrix { --cb-matrix-size: 54px; }
+.cb-route-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  z-index: 260;
+  background: #3B82F6;
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: cb-route-bar 900ms cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes cb-route-bar {
+  0% { transform: scaleX(0); }
+  60% { transform: scaleX(.62); }
+  100% { transform: scaleX(.85); }
+}
+.cb-route-skeleton {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 28px 20px;
+  display: grid;
+  gap: 14px;
+}
+.cb-skel {
+  display: block;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  background: rgba(255,255,255,.05);
+  animation: cb-skel-pulse 1.4s ease-in-out infinite;
+}
+html[data-theme="light"] .cb-skel {
+  border-color: rgba(0,0,0,.08);
+  background: rgba(0,0,0,.05);
+}
+.cb-skel-title { width: min(420px, 72%); height: 38px; }
+.cb-skel-line { width: min(640px, 92%); height: 16px; }
+.cb-skel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+@media (min-width: 760px) { .cb-skel-grid { grid-template-columns: repeat(4, 1fr); } }
+.cb-skel-card { height: 108px; }
+.cb-skel-panel { height: 260px; }
+@keyframes cb-skel-pulse {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html.cb-intro-pending .cb-intro { display: none !important; }
   .cb-logo-matrix > span { animation: none; opacity: 1; transform: none; will-change: auto; }
-  .cb-route-loader { transition: none; animation: none; }
+  .cb-route-loader, .cb-route-bar, .cb-skel { transition: none; animation: none; }
 }
 
 /* SpeedCounter global card typography: numerals inherit the host card's
