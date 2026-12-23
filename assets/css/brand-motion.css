@@ -84,44 +84,57 @@ html.cb-intro-pending .cb-intro.is-leaving {
   100% { opacity: 0; transform: translateY(-6px); }
 }
 
-/* Logo Matrix 3x3: nine tiles form the official Crypto Bros mark. */
+/* Logo Matrix 3x3: nine tiles form the official Crypto Bros mark.
+   Negative delays start the diagonal wave mid-cycle, so the first painted
+   frame is already moving instead of nine nearly invisible tiles waiting
+   for positive delays. Only transform and opacity animate. */
 .cb-logo-matrix {
   --cb-matrix-size: 54px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   width: var(--cb-matrix-size);
-  height: calc(var(--cb-matrix-size) * 1.3);
+  aspect-ratio: 816 / 1060;
   flex: none;
 }
 .cb-logo-matrix > span {
   background-image: url("/assets/img/brand/crypto-bros-hex.svg");
   background-repeat: no-repeat;
   background-size: 300% 300%;
-  opacity: .14;
-  transform: scale(.72);
-  animation: cb-matrix-tile 1.08s cubic-bezier(.65,0,.35,1) infinite;
+  opacity: .38;
+  transform: scale(.92);
+  transform-origin: center;
+  animation: cb-matrix-tile 1.26s cubic-bezier(.65,0,.35,1) infinite;
+  will-change: transform, opacity;
 }
 .cb-logo-matrix > span:nth-child(1) { background-position: 0 0; animation-delay: 0ms; }
-.cb-logo-matrix > span:nth-child(2) { background-position: 50% 0; animation-delay: 70ms; }
-.cb-logo-matrix > span:nth-child(3) { background-position: 100% 0; animation-delay: 140ms; }
-.cb-logo-matrix > span:nth-child(4) { background-position: 0 50%; animation-delay: 210ms; }
-.cb-logo-matrix > span:nth-child(5) { background-position: 50% 50%; animation-delay: 280ms; }
-.cb-logo-matrix > span:nth-child(6) { background-position: 100% 50%; animation-delay: 350ms; }
-.cb-logo-matrix > span:nth-child(7) { background-position: 0 100%; animation-delay: 420ms; }
-.cb-logo-matrix > span:nth-child(8) { background-position: 50% 100%; animation-delay: 490ms; }
-.cb-logo-matrix > span:nth-child(9) { background-position: 100% 100%; animation-delay: 560ms; }
+.cb-logo-matrix > span:nth-child(2) { background-position: 50% 0; animation-delay: -90ms; }
+.cb-logo-matrix > span:nth-child(3) { background-position: 100% 0; animation-delay: -180ms; }
+.cb-logo-matrix > span:nth-child(4) { background-position: 0 50%; animation-delay: -90ms; }
+.cb-logo-matrix > span:nth-child(5) { background-position: 50% 50%; animation-delay: -180ms; }
+.cb-logo-matrix > span:nth-child(6) { background-position: 100% 50%; animation-delay: -270ms; }
+.cb-logo-matrix > span:nth-child(7) { background-position: 0 100%; animation-delay: -180ms; }
+.cb-logo-matrix > span:nth-child(8) { background-position: 50% 100%; animation-delay: -270ms; }
+.cb-logo-matrix > span:nth-child(9) { background-position: 100% 100%; animation-delay: -360ms; }
 @keyframes cb-matrix-tile {
-  0%, 100% { opacity: .14; transform: scale(.72); }
-  38%, 62% { opacity: 1; transform: scale(1); }
+  0%, 100% { opacity: .38; transform: scale(.92); }
+  35%, 65% { opacity: 1; transform: scale(1); }
 }
 .cb-matrix-loader {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
   color: var(--ink-2);
-  font-size: 13px;
-  font-weight: 600;
+}
+
+/* The production build marks a routed arrival before first paint. Keeping
+   the page hidden until the loader is mounted prevents a destination flash;
+   the loader itself stays visible and the inline gate has a failsafe. */
+html.cb-route-pending {
+  background: var(--plane, #07090f);
+}
+html.cb-route-pending body {
+  visibility: hidden;
 }
 .cb-route-loader {
   position: fixed;
@@ -129,17 +142,23 @@ html.cb-intro-pending .cb-intro.is-leaving {
   z-index: 990;
   display: grid;
   place-items: center;
-  background: var(--plane);
-  color: var(--ink);
+  visibility: visible;
+  background: var(--plane, #07090f);
+  color: var(--ink, #f4f6fb);
   opacity: 1;
   transition: opacity 220ms cubic-bezier(.65,0,.35,1);
+  animation: cb-route-loader-in 160ms cubic-bezier(.65,0,.35,1) both;
 }
+.cb-route-loader.is-arrival { animation: none; }
 .cb-route-loader.is-leaving { opacity: 0; pointer-events: none; }
-.cb-route-loader .cb-matrix-loader { flex-direction: column; text-align: center; }
-.cb-route-loader .cb-logo-matrix { --cb-matrix-size: 66px; }
+.cb-route-loader .cb-logo-matrix { --cb-matrix-size: 72px; }
+@keyframes cb-route-loader-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html.cb-intro-pending .cb-intro { display: none !important; }
-  .cb-logo-matrix > span { animation: none; opacity: 1; transform: none; }
-  .cb-route-loader { transition: none; }
+  .cb-logo-matrix > span { animation: none; opacity: 1; transform: none; will-change: auto; }
+  .cb-route-loader { transition: none; animation: none; }
 }

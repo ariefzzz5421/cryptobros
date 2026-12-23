@@ -5,9 +5,9 @@
  * stylesheet's @view-transition opt-in, and this module deliberately
  * stays out of their way there.
  *
- * Everywhere else, eligible same-origin link clicks get a short fade-
- * out, a slim progress bar across the load gap, and a CSS enter
- * animation on the destination. The destination's enter state is set
+ * Eligible same-origin link clicks show the Logo Matrix route loader;
+ * everywhere else, the destination also gets a CSS enter animation.
+ * The destination's enter state is set
  * BEFORE first paint: the click handler flags the navigation in
  * sessionStorage, and a one-line inline script in every page's <head>
  * turns the flag into html.pt-enter while the document is still
@@ -24,13 +24,21 @@
  * that could throw, and navigation itself is wrapped so it happens
  * exactly once, fade or no fade. */
 
-import { showRouteLoader, hideRouteLoader } from './brand-motion.js';
+import {
+  ensureBrandMotionStyles,
+  showRouteLoader,
+  hideRouteLoader,
+  removeRouteLoader,
+} from './brand-motion.js';
 
 const root = document.documentElement;
 const EXIT_MS = 140;
 const HARD_GUARD_MS = 800;
 const NAV_FLAG_KEY = 'cb-pt';
 const ROUTE_LOADER_KEY = 'cb-route-loading';
+const ROUTE_LOADER_MIN_MS = 560;
+const ROUTE_LOADER_MAX_MS = 1800;
+const ROUTE_LOADER_SOURCE_FAILSAFE_MS = 6000;
 
 const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,17 +100,6 @@ function setBar(widthPercent, durationMs) {
   el.style.width = `${widthPercent}%`;
 }
 
-function startBar() {
-  clearBarTimers();
-  const el = ensureBar();
-  el.style.opacity = '1';
-  setBar(0, 0);
-  void el.offsetWidth; /* settle the 0% start before the trickle runs */
-  setBar(42, 180);
-  barTimers.push(setTimeout(() => setBar(68, 700), 190));
-  barTimers.push(setTimeout(() => setBar(84, 1600), 900));
-}
-
 function completeBar() {
   clearBarTimers();
   const el = ensureBar();
@@ -125,6 +122,59 @@ function removeBar() {
   }
 }
 
+function markRouteLoaderStart() {
+  const startedAt = Date.now();
+  try { window.sessionStorage.setItem(ROUTE_LOADER_KEY, String(startedAt)); } catch { /* ignore */ }
+  showRouteLoader();
+  /* If navigation is cancelled or the destination never commits, the source
+     page must not stay trapped behind the loader. A committed navigation
+     unloads this document and its timers with it. */
+  window.setTimeout(hideRouteLoader, ROUTE_LOADER_SOURCE_FAILSAFE_MS);
+  return startedAt;
+}
+
+function initArrivalRouteLoader() {
+  let raw = null;
+  try {
+    raw = window.sessionStorage.getItem(ROUTE_LOADER_KEY);
+    if (raw) window.sessionStorage.removeItem(ROUTE_LOADER_KEY);
+  } catch { /* storage can be disabled */ }
+
+  if (!raw || reducedMotion()) {
+    root.classList.remove('cb-route-pending');
+    return;
+  }
+
+  const parsed = Number(raw);
+  const startedAt = parsed === 1 ? Date.now() : parsed;
+  if (!Number.isFinite(startedAt) || Date.now() - startedAt > 10000) {
+    root.classList.remove('cb-route-pending');
+    return;
+  }
+
+  showRouteLoader({ arrival: true });
+
+  let hideScheduled = false;
+  const scheduleHide = () => {
+    if (hideScheduled) return;
+    hideScheduled = true;
+    const remaining = Math.max(0, ROUTE_LOADER_MIN_MS - (Date.now() - startedAt));
+    window.setTimeout(hideRouteLoader, remaining);
+  };
+
+  /* DOMContentLoaded is the right release point: the routed page is parsed
+     and usable even if a slow image or font keeps window load pending. The
+     old window-load gate could hold a black loader for up to four seconds. */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      window.requestAnimationFrame(scheduleHide);
+    }, { once: true });
+  } else {
+    window.requestAnimationFrame(scheduleHide);
+  }
+  window.setTimeout(hideRouteLoader, ROUTE_LOADER_MAX_MS);
+}
+
 function eligibleUrl(anchor) {
   if (!anchor || anchor.hasAttribute('download')) return null;
   if (anchor.target && anchor.target !== '_self') return null;
@@ -145,28 +195,23 @@ function eligibleUrl(anchor) {
 }
 
 export function initPageTransitions() {
-  /* A bfcache restore must never come back to a faded page or a stale
-     progress bar: both are dropped on the way out and again when a
-     persisted page is shown. */
+  ensureBrandMotionStyles();
+
+  /* A bfcache restore must never come back to a faded page, a stale
+     progress bar, or a route loader frozen over the restored document. */
   window.addEventListener('pagehide', () => {
     clearLeaveState();
     removeBar();
   });
-  try {
-    if (window.sessionStorage.getItem(ROUTE_LOADER_KEY)) {
-      window.sessionStorage.removeItem(ROUTE_LOADER_KEY);
-      showRouteLoader();
-      if (document.readyState === 'complete') hideRouteLoader();
-      else window.addEventListener('load', hideRouteLoader, { once: true });
-      window.setTimeout(hideRouteLoader, 4000);
-    }
-  } catch { /* storage can be disabled */ }
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted) {
-      clearLeaveState();
-      removeBar();
-    }
+    if (!event.persisted) return;
+    clearLeaveState();
+    removeBar();
+    removeRouteLoader();
+    try { window.sessionStorage.removeItem(ROUTE_LOADER_KEY); } catch { /* ignore */ }
   });
+
+  initArrivalRouteLoader();
 
   /* Arrived via the fallback: the inline head script has already put
      this page into its enter state (html.pt-enter) before first
@@ -180,8 +225,7 @@ export function initPageTransitions() {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reducedMotion()) return;
       const anchor = event.target?.closest?.('a[href]');
       if (!eligibleUrl(anchor)) return;
-      try { window.sessionStorage.setItem(ROUTE_LOADER_KEY, '1'); } catch { /* ignore */ }
-      showRouteLoader();
+      markRouteLoaderStart();
     });
     return;
   }
@@ -209,14 +253,11 @@ export function initPageTransitions() {
        navigation proceeds either way. */
     try {
       window.sessionStorage.setItem(NAV_FLAG_KEY, String(Date.now()));
-      window.sessionStorage.setItem(ROUTE_LOADER_KEY, '1');
     } catch {
       /* destination simply skips its enter animation */
     }
     try {
-      showRouteLoader();
-      startBar();
-      root.classList.add('page-leaving');
+      markRouteLoaderStart();
       setTimeout(go, EXIT_MS);
     } catch {
       go();

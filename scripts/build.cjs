@@ -20,6 +20,35 @@ for (const directory of ['assets', 'globe', 'heatmap', 'sentiment', 'projects', 
    The source file stays in the tree until it is deleted on GitHub, so
    the removal happens here, after the directory copy. */
 fs.rmSync(path.join(client, 'nft-2026', 'index.html'), { force: true });
+
+/* Every routed page needs the Logo Matrix stylesheet and the pre-paint
+   arrival gate before first paint. Only the homepage carried the stylesheet
+   in source, so the other 127 pages could flash an unstyled loader (or the
+   destination page) while brand-motion.css was injected late by JS. The
+   inline gate also supplies pt-enter on newer pages that missed the older
+   per-page script. It is idempotent and has its own 1.8s failsafe. */
+const ROUTE_MOTION_HEAD = `<link rel="stylesheet" href="/assets/css/brand-motion.css"><script>try{var cbRoute=+sessionStorage.getItem('cb-route-loading');var cbPt=+sessionStorage.getItem('cb-pt');var cbReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(cbPt){sessionStorage.removeItem('cb-pt');if(Date.now()-cbPt<10000&&!cbReduced){document.documentElement.classList.add('pt-enter')}}if(cbRoute&&(cbRoute===1||Date.now()-cbRoute<10000)&&!cbReduced){document.documentElement.classList.add('cb-route-pending');setTimeout(function(){document.documentElement.classList.remove('cb-route-pending')},1800)}}catch(e){}</script>`;
+
+function injectRouteMotion(directory) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      injectRouteMotion(file);
+    } else if (entry.name.endsWith('.html')) {
+      let html = fs.readFileSync(file, 'utf8');
+      if (!html.includes('cb-route-pending')) {
+        const head = html.includes('/assets/css/brand-motion.css')
+          ? ROUTE_MOTION_HEAD.replace('<link rel="stylesheet" href="/assets/css/brand-motion.css">', '')
+          : ROUTE_MOTION_HEAD;
+        html = html.replace('</head>', `${head}</head>`);
+        fs.writeFileSync(file, html);
+      }
+    }
+  }
+}
+
+injectRouteMotion(client);
+
 fs.copyFileSync(
   path.join(root, 'server', 'market-service.mjs'),
   path.join(server, 'market-service.mjs'),
