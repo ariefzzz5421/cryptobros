@@ -56,8 +56,42 @@ function commitTheme(theme, persist = false) {
   });
 }
 
-function applyTheme(theme, persist = false) {
-  commitTheme(theme, persist);
+let themeRevealBusy = false;
+function applyTheme(theme, persist = false, originButton = null) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!originButton || reduced || themeRevealBusy || theme === root.dataset.theme) {
+    commitTheme(theme, persist);
+    return;
+  }
+  const rect = originButton.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.style.setProperty('--theme-reveal-x', `${x}px`);
+  root.style.setProperty('--theme-reveal-y', `${y}px`);
+  root.style.setProperty('--theme-reveal-r', `${radius}px`);
+  themeRevealBusy = true;
+  const done = () => { themeRevealBusy = false; root.classList.remove('theme-circle-reveal'); };
+  if (document.startViewTransition) {
+    root.classList.add('theme-circle-reveal');
+    const transition = document.startViewTransition(() => commitTheme(theme, persist));
+    transition.finished.finally(done);
+    return;
+  }
+  // Fallback: expanding circle in the incoming canvas colour, then commit.
+  const veil = document.createElement('div');
+  veil.className = 'theme-reveal-veil';
+  veil.style.background = theme === 'light' ? '#F6F5F1' : '#090B10';
+  veil.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+  document.body.append(veil);
+  requestAnimationFrame(() => {
+    veil.style.clipPath = `circle(${radius}px at ${x}px ${y}px)`;
+    setTimeout(() => {
+      commitTheme(theme, persist);
+      veil.style.opacity = '0';
+      setTimeout(() => { veil.remove(); done(); }, 180);
+    }, 520);
+  });
 }
 
 applyTheme(savedTheme() || (media.matches ? 'light' : 'dark'));
@@ -69,7 +103,7 @@ initPageTransitions();
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-theme-toggle]');
   if (!button) return;
-  applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+  applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true, button);
 });
 
 media.addEventListener?.('change', (event) => {
