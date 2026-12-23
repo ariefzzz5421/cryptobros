@@ -117,3 +117,12 @@ test('regional geography icons and Full Data jurisdiction button', () => {
     assert.match(read(rel), /full-data-ico/);
   }
 });
+
+test('copy actions carry icons and animated Copied/Disalin state', () => {
+  for (const rel of ['developers/index.html','tokenomics/detail/index.html']) {
+    const page = read(rel);
+    assert.equal((page.match(/copy-action/g) || []).length >= 3, true, rel);
+    assert.match(page, /Disalin/); assert.match(page, /copy-check/); assert.match(page, /is-copied/);
+  }
+  assert.doesNotMatch(read('upcoming-project/index.html'), /Back to Dashboard/);
+});

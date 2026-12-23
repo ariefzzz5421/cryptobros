@@ -7780,3 +7780,14 @@ body > .site-foot { margin-bottom: 0; }
 .disclosure[open] .full-data-chev { transform: rotate(180deg); }
 .full-data-note { color: var(--muted); font-size: 12px; font-weight: 500; text-align: right; }
 @media (max-width: 420px) { .full-data-note { display: none; } }
+
+/* Copy actions with icons + animated Copied / Disalin confirmation */
+.copy-action { display: inline-flex !important; align-items: center; gap: 7px; }
+.copy-ico { width: 16px; height: 16px; flex: none; }
+.copy-check { width: 16px; height: 16px; flex: none; animation: copy-check-pop .45s cubic-bezier(.22,1.4,.36,1) both; }
+.copy-check path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: copy-check-draw .4s ease-out .05s forwards; }
+@keyframes copy-check-pop { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes copy-check-draw { to { stroke-dashoffset: 0; } }
+.is-copied { border-color: #22C55E !important; color: #4ADE80 !important; background: rgb(34 197 94 / .12) !important; }
+.is-copy-failed { border-color: #EF4444 !important; color: #F87171 !important; }
+@media (prefers-reduced-motion: reduce) { .copy-check, .copy-check path { animation: none; stroke-dashoffset: 0; } }
