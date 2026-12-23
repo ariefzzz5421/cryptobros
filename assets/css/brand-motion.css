@@ -135,7 +135,8 @@ html.cb-intro-pending .cb-intro.is-leaving {
    Official Logo Matrix fills the area below the header. The
    full-screen splash is the intro only, once per session. */
 html.cb-route-pending main,
-html.cb-route-pending footer {
+html.cb-route-pending footer,
+html.cb-route-pending .market-tape {
   visibility: hidden !important;
 }
 .cb-route-loader {

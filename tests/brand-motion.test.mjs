@@ -19,6 +19,7 @@ test('Logo Matrix wave is diagonal and starts mid-cycle', () => {
   assert.deepEqual(delays, [0, -90, -180, -90, -180, -270, -180, -270, -360]);
   assert.match(css, /aspect-ratio: 816 \/ 1060/);
   assert.match(css, /html\.cb-route-pending main,[\s\S]*?visibility: hidden !important;/);
+  assert.match(css, /html\.cb-route-pending \.market-tape \{/);
   assert.doesNotMatch(css, /cb-route-pending body > \*/);
   assert.match(css, /\.cb-route-loader \{[\s\S]*?top: var\(--head-h/);
   assert.match(css, /\.cb-route-bar \{[\s\S]*?height: 2px;/);
@@ -59,8 +60,10 @@ test('built footer is one compact brand/clock line without source copy', () => {
 
 test('tokenomics pie logos fit, selection does not navigate, endpoint button below', () => {
   const page = read('tokenomics/index.html');
-  assert.match(page, /maxSize = Math\.floor\(2 \* \(ring \* Math\.sin/);
-  assert.match(page, /if \(size < 22\) return;/);
+  assert.match(page, /wedge = Math\.floor\(2 \* \(ring \* Math\.sin/);
+  assert.match(page, /Every slice shows its token logo only/);
+  assert.match(page, /\.slice\.sel \{ fill: #F59E0B/);
+  assert.doesNotMatch(page, /<text x=/);
   assert.match(page, /Math\.hypot\(cand\.x - other\.x/);
   assert.match(page, /id="pie-open-endpoint"/);
   assert.match(page, /Selecting a slice\/chip only selects it/);

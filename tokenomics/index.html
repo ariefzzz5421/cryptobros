@@ -48,10 +48,12 @@
   #pie { display: grid; place-items: center; }
   #pie svg { width: min(100%, 440px); height: auto; display: block; }
   #pie .slice-logo { pointer-events: none; }
-  #pie text { fill: var(--ink-2); font-size: 13px; font-weight: 600; pointer-events: none; }
-  .slice { cursor: pointer; transition: opacity .15s ease, transform .15s ease; transform-origin: 200px 200px; }
-  .slice:hover, .slice:focus-visible { opacity: .82; }
-  .slice.sel { stroke: var(--ink); stroke-width: 2.5; }
+  .slice { cursor: pointer; transition: opacity .18s ease, fill .18s ease; transform-origin: 200px 200px; }
+  /* Selected slice switches to a high-contrast amber and every other
+     slice dims, so the active slice is unmistakable in both themes. */
+  #pie.has-sel .slice:not(.sel) { opacity: .32; }
+  .slice.sel { fill: #F59E0B; stroke: var(--ink); stroke-width: 3; opacity: 1; }
+  .slice:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
   #pie-readout { min-height: 24px; margin: 10px 0 0; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
   .pie-open { display:flex; justify-content:center; margin-top:10px; }
   .pie-open a { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:42px; padding:9px 16px; border:1px solid #3B82F6; border-radius:999px; background:#2563EB; color:#fff; font-weight:700; text-decoration:none; }
@@ -62,7 +64,8 @@
     border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink);
     font-size: 13px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums;
   }
-  .legend-chip:hover, .legend-chip.sel { border-color: #3B82F6; }
+  .legend-chip:hover { border-color: #F59E0B; }
+  .legend-chip.sel { background: #F59E0B; border-color: #F59E0B; color: #18181B; }
   .api-chip { min-height:38px; padding:7px 12px; text-decoration:none; }
   .api-chip svg { width:15px; height:15px; flex:none; }
   .legend-chip i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
@@ -169,27 +172,31 @@ function pie() {
   const others = TOKENS.slice(10).reduce((a, t) => a + t.shareOfTop100Pct, 0);
   PARTS = [...top.map(t => ({ label: t.symbol, pct: t.shareOfTop100Pct, t })), { label: 'Others', pct: others }];
   const R = 168, c = 200;
-  /* A logo is drawn only when its whole badge fits inside the slice
-     wedge (angular clearance from both edges) and does not collide
-     with a neighbouring logo. Small slices stay clean colour only. */
+  /* Every slice shows its token logo only — no text labels inside the
+     pie. Logo size scales with the slice share so small slices get a
+     small badge that fits the wedge, and small slices stagger across
+     three rings so neighbouring badges never collide. */
   const logoAt = new Map();
   {
-    let start = -Math.PI / 2;
+    let start = -Math.PI / 2, smallIdx = 0;
     const candidates = [];
     PARTS.forEach((p, i) => {
       const sweep = p.pct / 100 * Math.PI * 2, mid = start + sweep / 2; start += sweep;
-      if (!p.t?.image) return;
-      const ring = R * 0.72;
-      const maxSize = Math.floor(2 * (ring * Math.sin(Math.max(0, sweep / 2 - 0.035)) - 2));
-      const wanted = p.pct > 20 ? 46 : p.pct > 8 ? 38 : p.pct > 2.5 ? 30 : 22;
-      const size = Math.min(wanted, maxSize);
-      if (size < 22) return;
+      const ringFrac = p.pct > 2.5 ? 0.78 : [0.88, 0.66, 0.44][smallIdx++ % 3];
+      const ring = R * ringFrac;
+      const wanted = p.pct > 20 ? 46 : p.pct > 8 ? 38 : p.pct > 2.5 ? 30
+        : p.pct > 1.2 ? 24 : p.pct > 0.7 ? 19 : 16;
+      /* Cap by the wedge width at this ring, but keep a readable
+         minimum badge; the staggered ring keeps it clear of others. */
+      const wedge = Math.floor(2 * (ring * Math.sin(Math.max(0, sweep / 2 - 0.02)) - 1));
+      const size = Math.max(15, Math.min(wanted, wedge));
       candidates.push({ i, size, x: c + ring * Math.cos(mid), y: c + ring * Math.sin(mid) });
     });
     for (const cand of candidates.sort((x, y) => y.size - x.size)) {
-      const collides = [...logoAt.values()].some(other =>
-        Math.hypot(cand.x - other.x, cand.y - other.y) < (cand.size + other.size) / 2 + 6);
-      if (!collides) logoAt.set(cand.i, cand);
+      const collides = () => [...logoAt.values()].some(other =>
+        Math.hypot(cand.x - other.x, cand.y - other.y) < (cand.size + other.size) / 2 + 4);
+      while (collides() && cand.size > 13) cand.size -= 2;
+      logoAt.set(cand.i, cand);
     }
   }
   let a = -Math.PI / 2, s = '';
@@ -199,17 +206,17 @@ function pie() {
     const x1 = c + R * Math.cos(a), y1 = c + R * Math.sin(a);
     const x2 = c + R * Math.cos(a2), y2 = c + R * Math.sin(a2);
     s += `<path class="slice" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" d="M${c},${c} L${x1},${y1} A${R},${R} 0 ${large} 1 ${x2},${y2} Z" fill="${COLORS[i]}"><title>${p.label} ${p.pct.toFixed(2)}%</title></path>`;
-    const mid = (a + a2) / 2;
     const logo = logoAt.get(i);
-    if (logo) {
+    if (logo && p.t?.image) {
       const { size, x: lx, y: ly } = logo;
       s += `<clipPath id="logo-clip-${i}"><circle cx="${lx}" cy="${ly}" r="${size / 2}"></circle></clipPath>`
-        + `<circle class="slice-logo" cx="${lx}" cy="${ly}" r="${size / 2 + 2}" fill="#fff"></circle>`
+        + `<circle class="slice-logo" cx="${lx}" cy="${ly}" r="${size / 2 + 2}" fill="#fff" stroke="rgba(0,0,0,.18)"></circle>`
         + `<image class="slice-logo" href="${p.t.image}" x="${lx - size / 2}" y="${ly - size / 2}" width="${size}" height="${size}" clip-path="url(#logo-clip-${i})"></image>`;
-    }
-    if (p.pct > 2.5) {
-      const lr = logo ? 0.46 : 0.68;
-      s += `<text x="${c + (R * lr) * Math.cos(mid)}" y="${c + (R * lr) * Math.sin(mid)}" text-anchor="middle" dominant-baseline="middle">${p.label}</text>`;
+    } else if (logo) {
+      /* Others has no token logo: a three-dot badge instead of text. */
+      const { size, x: lx, y: ly } = logo, d = size * 0.24;
+      s += `<circle class="slice-logo" cx="${lx}" cy="${ly}" r="${size / 2 + 2}" fill="#fff" stroke="rgba(0,0,0,.18)"></circle>`
+        + [-d, 0, d].map(dx => `<circle class="slice-logo" cx="${lx + dx}" cy="${ly}" r="${Math.max(2, size * 0.09)}" fill="#52525B"></circle>`).join('');
     }
     a = a2;
   });
@@ -221,6 +228,7 @@ function pie() {
   const openBtn = document.getElementById('pie-open-endpoint');
   const pick = i => {
     const p = PARTS[i]; readout(p);
+    document.getElementById('pie').classList.add('has-sel');
     document.querySelectorAll('.slice').forEach((el, j) => el.classList.toggle('sel', i === j));
     document.querySelectorAll('#pie-legend .legend-chip').forEach((el, j) => {
       el.classList.toggle('sel', i === j);
