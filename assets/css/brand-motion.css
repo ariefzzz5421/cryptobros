@@ -144,7 +144,12 @@ html.cb-route-pending footer {
   z-index: 190;
   visibility: visible;
   pointer-events: none;
-  background: var(--plane, #090B0E);
+  /* Same ambient gradient as the page canvas in both themes, so the
+     loader never reads as a flat panel over the gradient. */
+  background:
+    radial-gradient(60rem 40rem at 0% 0%, var(--ambient-glow-1, rgb(30 64 175 / .2)), transparent 60%),
+    radial-gradient(60rem 40rem at 100% 100%, var(--ambient-glow-2, rgb(8 145 178 / .12)), transparent 60%),
+    linear-gradient(180deg, var(--ambient-a, #090B10), var(--ambient-b, #0F131B));
   color: var(--ink, #f4f6fb);
   opacity: 0;
   transition: opacity 140ms cubic-bezier(.22,1,.36,1);
