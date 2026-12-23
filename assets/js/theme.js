@@ -1,6 +1,6 @@
 import { refreshPalette } from './utils.js';
 import { initMotion } from './motion.js';
-import { initPageTransitions } from './page-transitions.js?v=20261223p';
+import { initPageTransitions } from './page-transitions.js?v=20261223q';
 import { initAppShell } from './app-shell.js';
 import { hydrateSourceLinks } from './source-brands.js';
 import { initI18n, t } from './i18n.js';

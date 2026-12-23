@@ -8126,3 +8126,29 @@ body { padding-inline: 0 !important; }
   color: var(--ink);
   border-color: var(--ambient-border);
 }
+
+
+/* Safari sequence audit: header/footer/transition share theme tokens.
+   Header uses the same fixed ambient canvas as body (opaque, so no
+   scrolling-data ghost, but no mismatched band either). Footer is
+   100% rather than 100vw, avoiding Safari toolbar/scrollbar overflow.
+   Route loader and pt-enter never animate the same frame twice. */
+.site-head {
+  background:
+    radial-gradient(60rem 40rem at 0% 0%, var(--ambient-glow-1), transparent 60%),
+    radial-gradient(60rem 40rem at 100% 100%, var(--ambient-glow-2), transparent 60%),
+    linear-gradient(180deg, var(--ambient-a), var(--ambient-b));
+  background-attachment: fixed;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.primary-nav { background: var(--surface) !important; }
+.site-foot {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  box-sizing: border-box;
+}
+.site-foot .foot-bar { width: 100%; max-width: 1248px; margin-inline: auto; }
+html.cb-route-pending.pt-enter main { animation: none; }

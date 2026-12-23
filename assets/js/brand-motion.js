@@ -1,7 +1,7 @@
 const INTRO_KEY = 'cryptobros-intro-seen';
 const INTRO_MS = 1300;
 const FAILSAFE_MS = 2200;
-const BRAND_MOTION_CSS = '/assets/css/brand-motion.css?v=20261223n';
+const BRAND_MOTION_CSS = '/assets/css/brand-motion.css?v=20261223q';
 
 let routeLoaderHideTimer = null;
 
