@@ -5698,6 +5698,30 @@ a.rank-card-title::after {
 .dom-sep { color: var(--muted); }
 .command-metric-rail .rail-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
 .command-metric-rail strong { font-weight: 800; }
+.btc-live {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 4px; padding: 6px 12px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: color-mix(in oklch, var(--surface) 82%, transparent);
+  font-size: 14px; font-weight: 700; color: var(--ink-2);
+  transition: border-color .3s ease, background-color .3s ease;
+}
+.btc-live img { border-radius: 50%; flex: none; }
+.btc-live-sym { font-weight: 800; letter-spacing: .04em; }
+.btc-live strong { font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.btc-live-change { font-variant-numeric: tabular-nums; font-weight: 700; }
+.btc-live-change.up { color: oklch(72% 0.17 150); }
+.btc-live-change.down { color: var(--down); }
+.btc-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
+.btc-live[data-state="live"] .btc-live-dot { background: oklch(72% 0.17 150); animation: btc-live-pulse 1.6s ease-in-out infinite; }
+.btc-live[data-state="fallback"] .btc-live-dot { background: #f59e0b; }
+@keyframes btc-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.btc-live.is-up { border-color: color-mix(in oklch, oklch(72% 0.17 150) 65%, var(--border)); background: color-mix(in oklch, oklch(72% 0.17 150) 14%, var(--surface)); }
+.btc-live.is-down { border-color: color-mix(in oklch, var(--down) 65%, var(--border)); background: color-mix(in oklch, var(--down) 12%, var(--surface)); }
+@media (prefers-reduced-motion: reduce) {
+  .btc-live { transition: none; }
+  .btc-live[data-state="live"] .btc-live-dot { animation: none; }
+}
 @media (max-width: 62rem) {
   .command-primary-metric { min-height: 0; }
 }

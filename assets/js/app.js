@@ -20,6 +20,7 @@ import { startAutoRefresh } from './autorefresh.js';
 import { setSpeedValue } from './speed-counter.js';
 import { flagImage } from './country-flags.js';
 import { localeTag, t } from './i18n.js';
+import { initBtcLiveTicker } from './btc-live-ticker.js';
 
 const $ = (id) => document.getElementById(id);
 const coverageLabel = (value) => {
@@ -557,6 +558,7 @@ function init() {
   });
   wireControls();
   renderGlobalDeck();
+  initBtcLiveTicker();
   renderCapSection();
   tickClock();
   setInterval(tickClock, 1000);
