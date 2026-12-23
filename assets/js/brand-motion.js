@@ -32,6 +32,8 @@ export function ensureBrandMotionStyles() {
 
 export function showRouteLoader({ arrival = false } = {}) {
   ensureBrandMotionStyles();
+  /* Hide header/main/footer immediately; only the loader may paint. */
+  document.documentElement.classList.add('cb-route-pending');
   if (routeLoaderHideTimer) {
     window.clearTimeout(routeLoaderHideTimer);
     routeLoaderHideTimer = null;

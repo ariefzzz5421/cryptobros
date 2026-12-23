@@ -76,7 +76,7 @@ function rollCell(state, digit, { instant = false, delay = 0 } = {}) {
   if (instant) {
     stack.style.transition = 'none';
     stack.style.transitionDelay = '0ms';
-    stack.style.transform = `translateY(${-digit}em)`;
+    stack.style.transform = `translateY(${-digit * 1.15}em)`;
     /* Restore the stylesheet transition on the next frame so later
        rolls animate again; the transform is already final, so the
        restore itself cannot start an animation. */
@@ -84,7 +84,7 @@ function rollCell(state, digit, { instant = false, delay = 0 } = {}) {
   } else {
     stack.style.transition = '';
     stack.style.transitionDelay = `${delay}ms`;
-    stack.style.transform = `translateY(${-digit}em)`;
+    stack.style.transform = `translateY(${-digit * 1.15}em)`;
   }
 }
 
@@ -172,7 +172,7 @@ export function setSpeedValue(el, formatted) {
         if (cellState.current !== digit) continue;
         cellState.stack.style.transition = '';
         cellState.stack.style.transitionDelay = `${delay}ms`;
-        cellState.stack.style.transform = `translateY(${-digit}em)`;
+        cellState.stack.style.transform = `translateY(${-digit * 1.15}em)`;
       }
     });
   }

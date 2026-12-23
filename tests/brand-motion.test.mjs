@@ -18,7 +18,8 @@ test('Logo Matrix wave is diagonal and starts mid-cycle', () => {
     .map((match) => Number(match[2]));
   assert.deepEqual(delays, [0, -90, -180, -90, -180, -270, -180, -270, -360]);
   assert.match(css, /aspect-ratio: 816 \/ 1060/);
-  assert.match(css, /html\.cb-route-pending body \{\s*visibility: visible;/);
+  assert.match(css, /html\.cb-route-pending body > \*:not\(\.cb-route-loader\) \{\s*visibility: hidden !important;/);
+  assert.match(css, /\.cb-route-loader \{[\s\S]*?inset: 0;[\s\S]*?background: var\(--plane/);
 });
 
 test('route loader lifecycle cannot trap or flash the destination', () => {

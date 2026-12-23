@@ -127,25 +127,25 @@ html.cb-intro-pending .cb-intro.is-leaving {
   color: var(--ink-2);
 }
 
-/* The production build marks a routed arrival before first paint. Keeping
-   the page hidden until the loader is mounted prevents a destination flash;
-   the loader itself stays visible and the inline gate has a failsafe. */
+/* Route loading shows the loader only. The pre-paint gate hides every
+   page child (header, main, footer) before the loader element exists;
+   the loader itself is a full-screen opaque overlay, so no page chrome
+   can show through on departure or arrival. */
 html.cb-route-pending {
-  background: var(--plane, #07090f);
+  background: var(--plane, #090B0E);
 }
-html.cb-route-pending body {
-  visibility: visible;
+html.cb-route-pending body > *:not(.cb-route-loader) {
+  visibility: hidden !important;
 }
 .cb-route-loader {
   position: fixed;
-  top: 0;
-  right: 16px;
+  inset: 0;
   z-index: 990;
   display: grid;
   place-items: center;
   visibility: visible;
-  pointer-events: none;
-  background: transparent;
+  pointer-events: auto;
+  background: var(--plane, #090B0E);
   color: var(--ink, #f4f6fb);
   opacity: 1;
   transition: opacity 220ms cubic-bezier(.65,0,.35,1);
@@ -153,8 +153,7 @@ html.cb-route-pending body {
 }
 .cb-route-loader.is-arrival { animation: none; }
 .cb-route-loader.is-leaving { opacity: 0; pointer-events: none; }
-.cb-route-loader .cb-logo-matrix { --cb-matrix-size: 34px; }
-.cb-route-loader::before{content:"";position:fixed;top:0;left:0;height:2px;width:72%;background:#3B82F6}
+.cb-route-loader .cb-logo-matrix { --cb-matrix-size: 54px; }
 @keyframes cb-route-loader-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -164,4 +163,24 @@ html.cb-route-pending body {
   html.cb-intro-pending .cb-intro { display: none !important; }
   .cb-logo-matrix > span { animation: none; opacity: 1; transform: none; will-change: auto; }
   .cb-route-loader { transition: none; animation: none; }
+}
+
+/* SpeedCounter global card typography: numerals inherit the host card's
+   font size/weight/colour, stay tabular and on one line, and each digit
+   reel is locked to 1.15em so rolling digits never overlap vertically. */
+.speed-counter {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: inherit;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.speed-counter .speed-digit {
+  flex: none;
+  height: 1.15em;
+  overflow: hidden;
+}
+.speed-counter .speed-line {
+  height: 1.15em;
+  line-height: 1.15;
 }
