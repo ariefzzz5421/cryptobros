@@ -7786,7 +7786,13 @@ body > main { flex: 1 0 auto; width: 100%; }
 html, body { margin: 0; }
 body { min-height: 100vh; min-height: 100svh; }
 body > .site-foot { margin-bottom: 0; }
-.route-back-row { display: flex; align-items: center; padding-top: 16px; margin-bottom: 4px; }
+.route-back-row { display: flex; align-items: center; gap: 12px; padding-top: 14px; margin-bottom: 10px; }
+.route-back-row.has-actions { justify-content: space-between; }
+.route-back-row .breadcrumb { margin: 0 !important; padding: 0 !important; }
+.route-bio { margin: 6px 0 0; max-width: 68ch; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+main:has(> .route-back-row) { padding-top: 0 !important; }
+main.page-container > .route-back-row { margin-inline: -4px; }
+@media (min-width: 1024px) { main.page-container > .route-back-row { margin-inline: -12px; } }
 .route-back-row .back-btn { min-height: 36px; }
 
 /* Regional geography icons + Full Data jurisdiction button */
@@ -8159,7 +8165,7 @@ body { padding-inline: 0 !important; }
 @media (max-width: 640px) {
   .site-head .head-inner { padding-inline: 16px; }
 }
-.route-back-row { padding-top: 10px; margin-bottom: 2px; }
+.route-back-row { padding-top: 14px; margin-bottom: 10px; }
 .back-btn, .back-button {
   min-height: 32px !important;
   padding: 5px 10px !important;

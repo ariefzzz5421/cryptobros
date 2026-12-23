@@ -30,3 +30,19 @@ test('pie logos sit at exact sector centroid, smaller and wedge-fitted', () => {
   assert.match(list, /const fit = 2 \* Math\.min\(ring \* Math\.sin\(half\), R - ring\) - 5/);
   assert.doesNotMatch(list, /smallIdx|ringFrac/);
 });
+
+test('back pill uses one standard row position on every route', () => {
+  const theme = fs.readFileSync(new URL('../assets/js/theme.js', import.meta.url), 'utf8');
+  const css = fs.readFileSync(new URL('../assets/css/style.css', import.meta.url), 'utf8');
+  assert.match(theme, /main\.querySelector\(':scope > \.route-back-row'\)/);
+  assert.match(theme, /row\.prepend\(back\)/);
+  assert.match(css, /main:has\(> \.route-back-row\) \{ padding-top: 0 !important; \}/);
+  assert.match(css, /\.route-back-row \{ display: flex; align-items: center; gap: 12px; padding-top: 14px; margin-bottom: 10px; \}/);
+});
+
+test('route bio fills only titles without a subtitle, from meta description', () => {
+  const theme = fs.readFileSync(new URL('../assets/js/theme.js', import.meta.url), 'utf8');
+  assert.match(theme, /function initRouteBio\(\)/);
+  assert.match(theme, /meta\[name="description"\]/);
+  assert.match(theme, /next\.tagName === 'P'/);
+});

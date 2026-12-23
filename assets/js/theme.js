@@ -131,40 +131,54 @@ function initRouteBack() {
   if (path === '/' || path === '/index.html') return;
   const main = document.querySelector('main');
   if (!main) return;
+  const label = path.startsWith('/2026-memecoins/') ? 'Back' : t('common.back', 'Back');
+  /* One standard row as the first child of main on every route, so the
+     Back pill lands at the exact same position everywhere. A page-owned
+     Back (detail-nav, token topbar, async render) is moved into this
+     row — with its breadcrumb / API action kept beside it — instead of
+     staying wherever that page's markup happened to put it. */
+  let row = main.querySelector(':scope > .route-back-row');
+  if (!row) {
+    row = document.createElement('div');
+    row.className = 'route-back-row';
+    main.prepend(row);
+  }
+  const adopt = (back) => {
+    const parent = back.parentElement;
+    const extras = parent && parent !== row
+      ? [...parent.querySelectorAll(':scope > .breadcrumb, :scope > .api-button')]
+      : [];
+    row.prepend(back);
+    extras.forEach((el) => row.append(el));
+    if (parent && parent !== row && !parent.children.length) parent.remove();
+    row.classList.toggle('has-actions', !!row.querySelector('.api-button'));
+    back.dataset.routeBack = '';
+    back.setAttribute('aria-label', label);
+    const span = back.querySelector('span');
+    if (span) span.textContent = label;
+    return back;
+  };
   let back = main.querySelector('.back-btn, .back-button');
   if (!back) {
     const parts = path.split('/').filter(Boolean);
     const parent = parts.length > 1 ? `/${parts.slice(0, -1).join('/')}/` : '/';
-    const row = document.createElement('div');
-    row.className = 'route-back-row';
     back = document.createElement('a');
     back.className = 'back-btn';
     back.href = parent;
-    back.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>';
-    const label = document.createElement('span');
-    label.textContent = path.startsWith('/2026-memecoins/') ? 'Back' : t('common.back', 'Back');
-    back.append(label);
+    back.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span></span>';
     row.append(back);
-    main.prepend(row);
   }
-  back.dataset.routeBack = '';
-  back.setAttribute('aria-label', path.startsWith('/2026-memecoins/') ? 'Back' : t('common.back', 'Back'));
+  adopt(back);
   /* Async detail pages (e.g. Tokenomics) render their own Back after
-     this runs. Keep exactly one: when a page-owned control appears,
-     retire the injected pill and hand the route-back behaviour to it. */
+     this runs. Keep exactly one, in the same standard row: the
+     page-owned control replaces the injected pill in place. */
   const dedupe = () => {
     const all = [...main.querySelectorAll('.back-btn, .back-button')];
     if (all.length < 2) return;
-    const injected = all.find((el) => el.closest('.route-back-row'));
+    const injected = all.find((el) => el.parentElement === row);
     const keep = all.find((el) => el !== injected) || all[0];
-    all.forEach((el) => {
-      if (el === keep) return;
-      (el.closest('.route-back-row') || el).remove();
-    });
-    keep.dataset.routeBack = '';
-    keep.setAttribute('aria-label', path.startsWith('/2026-memecoins/') ? 'Back' : t('common.back', 'Back'));
-    const span = keep.querySelector('span');
-    if (span && !path.startsWith('/2026-memecoins/')) span.textContent = t('common.back', 'Back');
+    all.forEach((el) => { if (el !== keep) el.remove(); });
+    adopt(keep);
   };
   dedupe();
   new MutationObserver(dedupe).observe(main, { childList: true, subtree: true });
@@ -181,12 +195,34 @@ document.addEventListener('click', (event) => {
   }
 });
 
+/* Simple bio under the page title on every route: pages that already
+   carry a subtitle keep it; where the title stands alone, the page's
+   own meta description (first sentence) fills the line — no invented
+   copy, and nothing is added when a page has no description. */
+function initRouteBio() {
+  const path = window.location.pathname;
+  if (path === '/' || path === '/index.html') return;
+  const main = document.querySelector('main');
+  if (!main || main.querySelector('.route-bio')) return;
+  const title = main.querySelector('.page-header h1, .hero h1, .compact-route-hero h1, .compact-route-hero h2, .route-hero h1, .route-hero h2, .panel-head h1, .panel-head h2, header h1, h1');
+  if (!title) return;
+  const next = title.nextElementSibling;
+  if (next && next.tagName === 'P' && next.textContent.trim() && next.textContent.trim() !== '—') return;
+  const desc = document.querySelector('meta[name="description"]')?.content?.trim();
+  if (!desc) return;
+  const bio = document.createElement('p');
+  bio.className = 'route-bio';
+  bio.textContent = desc.split(/(?<=[.!?])\s/)[0].slice(0, 160);
+  title.after(bio);
+}
+
 function initSharedUi() {
   ensureThemeIcons();
   applyTheme(root.dataset.theme || 'dark');
   initI18n();
   initAppShell();
   initRouteBack();
+  initRouteBio();
   hydrateSourceLinks();
   initMotion();
   initUiUpgrades();
