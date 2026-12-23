@@ -111,7 +111,9 @@ test('tokenomics chart legend shows the token logo', () => {
 test('token detail has simple price chart and interactive tokenomics pie', () => {
   const detail = fs.readFileSync(new URL('../tokenomics/detail/index.html', import.meta.url), 'utf8');
   assert.match(detail, /id="price-chart"/);
-  assert.match(detail, /id="price-days"/); assert.doesNotMatch(detail, /id="api-preview"|chart-tools|zoom-|export-svg/);
+  assert.match(detail, /id="price-days"/); assert.doesNotMatch(detail, /chart-tools|zoom-|export-svg/);
+  assert.match(detail, /id="api-preview"[^>]*aria-controls="preview"[^>]*>.*<svg[^>]*>.*<span>API<\/span>/s);
+  assert.match(detail, /getElementById\('api-preview'\)\.onclick = \(\) => openPreview\('\/api\/v1\/tokenomics\/' \+ encodeURIComponent\(t\.id\)\)/);
   assert.match(detail, /drawPrice\(t, one\.data\.priceHistory\)/);
   assert.match(detail, /id="pie-chart"/);
   assert.match(detail, /id="pie-legend"/);

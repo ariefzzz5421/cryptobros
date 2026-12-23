@@ -50,6 +50,8 @@
   
   .btn{min-height:38px;padding:8px 12px;border-radius:8px;border:1px solid rgb(63 63 70/.8);background:#090B0E;color:#F4F4F5;font-weight:650;cursor:pointer}
   .btn:hover{border-color:#3B82F6;color:#93C5FD}.badge{display:inline-flex;padding:2px 7px;border:1px solid rgb(63 63 70/.8);border-radius:999px;font-size:11px;color:#A1A1AA}
+  .api-button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 14px}
+  .api-button svg{width:16px;height:16px;flex:none}
   .about-text{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.about-text.open{display:block}
   .preview{position:fixed;inset:0;z-index:400;display:none}.preview.open{display:block}.preview-backdrop{position:absolute;inset:0;width:100%;background:rgb(0 0 0/.7);backdrop-filter:blur(4px);border:0}
   .preview-panel{position:absolute;top:0;right:0;height:100dvh;width:min(680px,100vw);background:#0B0D10;border-left:1px solid rgb(63 63 70/.8);padding:18px;overflow:auto}
@@ -135,6 +137,7 @@ async function main() {
       <div class="page-header"><div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Crypto Bros</a><span>/</span><a href="/tokenomics/">Tokenomics</a><span>/</span><span>${esc(t.symbol)}</span></nav>
       <h1><img src="${t.image}" width="40" height="40" alt="">${esc(t.name)} <span class="muted">${esc(t.symbol)} · #${t.rank}</span></h1>
       <p class="muted">Combined share ${pct(t.shareOfTop100Pct)} · updated ${stamp(one.asOf)}</p></div>
+      <div class="page-actions"><button class="btn api-button" id="api-preview" type="button" aria-haspopup="dialog" aria-controls="preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>API</span></button></div>
       </div>
       <section class="card">
         <div class="chart-head"><h2>Price</h2>
@@ -176,6 +179,7 @@ async function main() {
         ${prof?.descriptionEn ? `<h3>About</h3><p class="muted about-text" id="about-text">${esc(prof.descriptionEn)}</p><button class="btn" type="button" id="about-toggle">Read more</button>` : ''}
       </section>
       <nav class="nav">${navBtn(prev, '←')}${navBtn(next, '→')}</nav>`;
+    document.getElementById('api-preview').onclick = () => openPreview('/api/v1/tokenomics/' + encodeURIComponent(t.id));
     const aboutToggle = document.getElementById('about-toggle');
     if (aboutToggle) aboutToggle.onclick = () => { const box = document.getElementById('about-text'); const open = box.classList.toggle('open'); aboutToggle.textContent = open ? 'Show less' : 'Read more'; };
     drawPrice(t, one.data.priceHistory);
