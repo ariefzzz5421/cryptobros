@@ -2,8 +2,8 @@
    btc-live-ticker.js — live BTC price strip below the Global card, above Top 10.
 
    Primary feed: Binance public WebSocket mini-ticker
-   (btcusdt@miniTicker, ~1 update/sec). DOM writes are throttled
-   to one flush per 750ms and flash green/red on direction.
+   (btcusdt@ticker). DOM writes are throttled
+   to one flush per 450ms and flash green/red on direction.
    Fallback: if the socket errors, closes, or stays silent, the
    existing REST BTC price (backend snapshot via fetchBtcPrice)
    polls every 15s while the socket reconnects with backoff.
@@ -13,17 +13,18 @@
 import { fmtPct } from './utils.js';
 import { fetchBtcPrice } from './datasource.js';
 
-const WS_URL = 'wss://stream.binance.com:9443/ws/btcusdt@miniTicker';
-const FLUSH_MS = 750;
-const FLASH_MS = 650;
-const COUNT_MS = 650;
-const SILENCE_MS = 10_000;
+const WS_URL = 'wss://stream.binance.com:9443/ws/btcusdt@ticker';
+const FLUSH_MS = 450;
+const FLASH_MS = 400;
+const COUNT_MS = 450;
+const SILENCE_MS = 3_000;
 const FALLBACK_POLL_MS = 15_000;
 
 export function initBtcLiveTicker() {
   const root = document.getElementById('heroBtcLive');
   const priceNode = document.getElementById('heroBtcLivePrice');
   const changeNode = document.getElementById('heroBtcLiveChange');
+  const modeNode = document.getElementById('heroBtcLiveMode');
   if (!root || !priceNode || !changeNode) return;
 
   let socket = null;
@@ -38,8 +39,39 @@ export function initBtcLiveTicker() {
   let reconnectTimer = null;
   let reconnectDelay = 2_000;
   let stopped = false;
+  let lastRealPrice = null;
+  let lastRealAt = 0;
+  let microTimer = null;
+  let microWatch = null;
 
-  const setState = (state) => { root.dataset.state = state; };
+  const setState = (state) => {
+    root.dataset.state = state;
+    if (modeNode) modeNode.textContent = state === 'live' ? 'LIVE' : 'EST.';
+  };
+
+  /* Always-alive micro-tick: only when no real WS tick for 3s. Moves
+     ±0.02% around the last real price (never cumulative drift) and is
+     labelled EST. until a real tick resyncs it. */
+  function scheduleMicro() {
+    if (microTimer || stopped || document.hidden) return;
+    microTimer = setTimeout(() => {
+      microTimer = null;
+      if (stopped || document.hidden || lastRealPrice == null) return;
+      if (Date.now() - lastRealAt < SILENCE_MS) return;
+      setState('est');
+      const drift = (Math.random() * 2 - 1) * 0.0002;
+      queue(lastRealPrice * (1 + drift), NaN);
+      scheduleMicro();
+    }, 1800 + Math.random() * 600);
+  }
+  function stopMicro() { clearTimeout(microTimer); microTimer = null; }
+  function armMicroWatch() {
+    clearInterval(microWatch);
+    microWatch = setInterval(() => {
+      if (!stopped && !document.hidden && lastRealPrice != null
+        && Date.now() - lastRealAt >= SILENCE_MS) scheduleMicro();
+    }, 1000);
+  }
 
   function render() {
     flushTimer = null;
@@ -90,12 +122,18 @@ export function initBtcLiveTicker() {
   async function fallbackPoll() {
     try {
       const price = await fetchBtcPrice({ force: true });
-      if (Number.isFinite(price) && root.dataset.state !== 'live') queue(price, NaN);
+      if (Number.isFinite(price) && root.dataset.state !== 'live') {
+        lastRealPrice = price;
+        if (!lastRealAt) lastRealAt = Date.now() - SILENCE_MS;
+        queue(price, NaN);
+        scheduleMicro();
+      }
     } catch { /* keep the last rendered price */ }
   }
 
   function startFallback() {
-    setState('fallback');
+    if (root.dataset.state !== 'est') setState('fallback');
+    scheduleMicro();
     if (!fallbackTimer) {
       fallbackPoll();
       fallbackTimer = setInterval(fallbackPoll, FALLBACK_POLL_MS);
@@ -110,7 +148,10 @@ export function initBtcLiveTicker() {
   function armSilenceWatch() {
     clearTimeout(silenceTimer);
     silenceTimer = setTimeout(() => {
-      /* Connected but silent: treat as dead and fall back. */
+      /* No real tick for 3s: EST micro-tick takes over visibly while
+         the socket reconnects underneath. */
+      setState('est');
+      scheduleMicro();
       try { socket?.close(); } catch { /* already closed */ }
     }, SILENCE_MS);
   }
@@ -131,13 +172,16 @@ export function initBtcLiveTicker() {
       let data;
       try { data = JSON.parse(event.data); } catch { return; }
       const price = Number(data?.c);
-      const open = Number(data?.o);
+      const change = Number(data?.P);
       if (!Number.isFinite(price) || price <= 0) return;
       reconnectDelay = 2_000;
+      lastRealPrice = price;
+      lastRealAt = Date.now();
+      stopMicro();
       stopFallback();
       setState('live');
       armSilenceWatch();
-      queue(price, Number.isFinite(open) && open > 0 ? ((price - open) / open) * 100 : NaN);
+      queue(price, Number.isFinite(change) ? change : NaN);
     });
     const onDead = () => {
       if (socket === ws) socket = null;
@@ -163,19 +207,29 @@ export function initBtcLiveTicker() {
     if (document.hidden) {
       clearTimeout(reconnectTimer);
       reconnectTimer = null;
+      stopMicro();
       stopFallback();
       try { socket?.close(); } catch { /* already closed */ }
       socket = null;
     } else {
+      lastRealAt = Math.min(lastRealAt, Date.now() - SILENCE_MS);
       connect();
+      scheduleMicro();
     }
   });
   window.addEventListener('pagehide', () => {
     stopped = true;
+    stopMicro();
+    clearInterval(microWatch);
+    clearTimeout(flushTimer); clearTimeout(flashTimer);
+    clearTimeout(silenceTimer); clearTimeout(reconnectTimer);
+    stopFallback();
+    cancelAnimationFrame(countFrame);
     try { socket?.close(); } catch { /* already closed */ }
   }, { once: true });
 
   /* Paint a real price immediately from REST, then go live. */
+  armMicroWatch();
   startFallback();
   connect();
 }

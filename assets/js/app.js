@@ -352,10 +352,10 @@ function renderGlobalDeck() {
   const set = (id, text) => { const node = $(id); if (node) node.textContent = text; };
   /* v12 §6.3: the deck's five hero numerals roll as speed counters;
      the composed dominance sentence and the source stamp stay plain. */
-  const setSpeed = (id, text) => { const node = $(id); if (node) setSpeedValue(node, text); };
+  const setSpeed = (id, text) => { const node = $(id); if (node) setSpeedValue(node, text, { animateMount: true }); };
   setSpeed('heroGlobalMarketCap', fmtUsd(total));
-  set('heroBtcDominance', fmtDom(btcDom));
-  set('heroEthDominance', fmtDom(ethDom));
+  setSpeed('heroBtcDominance', fmtDom(btcDom));
+  setSpeed('heroEthDominance', fmtDom(ethDom));
   setSpeed('commandBtcDominance', fmtDom(btcDom));
   setSpeed('commandEthDominance', fmtDom(ethDom));
   setSpeed('commandTopTenShare', fmtDom(shareOf(ranked.slice(0, 10))));

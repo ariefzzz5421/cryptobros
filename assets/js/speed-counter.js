@@ -95,7 +95,7 @@ const states = new WeakMap();
  * Formatting is the caller's job (fmtUsd, fmtDom, fmtPrice, …) — this
  * only animates the string it is given.
  */
-export function setSpeedValue(el, formatted) {
+export function setSpeedValue(el, formatted, { animateMount = false } = {}) {
   if (!el) return;
   const value = String(formatted);
   el.classList.add('speed-counter');
@@ -150,7 +150,13 @@ export function setSpeedValue(el, formatted) {
     children.push(cellState.cell);
     nextCells.push(cellState);
     const delay = digitIndex * STAGGER_MS;
-    if (firstMount || isFresh || reduced) {
+    if (firstMount && animateMount && !reduced) {
+      /* Opt-in hero mount: reels start at 0 and roll to the real digit
+         next frame; aria-label already carries the exact final value. */
+      rollCell(cellState, 0, { instant: true });
+      placeText(cellState, token.digit);
+      pendingRolls.push({ cellState, digit: token.digit, delay });
+    } else if (firstMount || isFresh || reduced) {
       /* First paint is deterministic: the real value, never a rolling
          placeholder that can disagree with a neighbouring label. */
       /* A position that appears mid-life starts at its target. */
