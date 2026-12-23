@@ -27,7 +27,8 @@ fs.rmSync(path.join(client, 'nft-2026', 'index.html'), { force: true });
    destination page) while brand-motion.css was injected late by JS. The
    inline gate also supplies pt-enter on newer pages that missed the older
    per-page script. It is idempotent and has its own 1.8s failsafe. */
-const ROUTE_MOTION_HEAD = `<link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261223n"><script>try{var cbRoute=+sessionStorage.getItem('cb-route-loading');var cbPt=+sessionStorage.getItem('cb-pt');var cbReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(cbPt){sessionStorage.removeItem('cb-pt');if(Date.now()-cbPt<10000&&!cbReduced){document.documentElement.classList.add('pt-enter')}}if(cbRoute&&(cbRoute===1||Date.now()-cbRoute<10000)&&!cbReduced){document.documentElement.classList.add('cb-route-pending');setTimeout(function(){document.documentElement.classList.remove('cb-route-pending')},1800)}}catch(e){}</script>`;
+const THEME_HEAD = `<script>try{var cbTheme=localStorage.getItem('heatmap-volume-theme');if(cbTheme!=='light'&&cbTheme!=='dark')cbTheme=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=cbTheme;document.documentElement.style.colorScheme=cbTheme}catch(e){}</script>`;
+const ROUTE_MOTION_HEAD = `<link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261223p"><script>try{var cbRoute=+sessionStorage.getItem('cb-route-loading');var cbPt=+sessionStorage.getItem('cb-pt');var cbReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(cbPt){sessionStorage.removeItem('cb-pt');if(Date.now()-cbPt<10000&&!cbReduced){document.documentElement.classList.add('pt-enter')}}if(cbRoute&&(cbRoute===1||Date.now()-cbRoute<10000)&&!cbReduced){document.documentElement.classList.add('cb-route-pending');setTimeout(function(){document.documentElement.classList.remove('cb-route-pending')},1800)}}catch(e){}</script>`;
 
 function injectRouteMotion(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -36,13 +37,19 @@ function injectRouteMotion(directory) {
       injectRouteMotion(file);
     } else if (entry.name.endsWith('.html')) {
       let html = fs.readFileSync(file, 'utf8');
+      let changed = false;
+      if (!html.includes('heatmap-volume-theme')) {
+        html = html.replace('</head>', `${THEME_HEAD}</head>`);
+        changed = true;
+      }
       if (!html.includes('cb-route-pending')) {
-        const head = html.includes('/assets/css/brand-motion.css?v=20261223n')
-          ? ROUTE_MOTION_HEAD.replace('<link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261223n">', '')
+        const head = html.includes('/assets/css/brand-motion.css?v=20261223p')
+          ? ROUTE_MOTION_HEAD.replace('<link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261223p">', '')
           : ROUTE_MOTION_HEAD;
         html = html.replace('</head>', `${head}</head>`);
-        fs.writeFileSync(file, html);
+        changed = true;
       }
+      if (changed) fs.writeFileSync(file, html);
     }
   }
 }
@@ -56,8 +63,8 @@ injectRouteMotion(client);
     if (entry.isDirectory()) versionLoaderAssets(file);
     else if (entry.name.endsWith('.html')) {
       const html = fs.readFileSync(file, 'utf8')
-        .replaceAll('/assets/css/style.css"', '/assets/css/style.css?v=20261223n"')
-        .replaceAll('/assets/js/theme.js"', '/assets/js/theme.js?v=20261223n"');
+        .replaceAll('/assets/css/style.css"', '/assets/css/style.css?v=20261223p"')
+        .replaceAll('/assets/js/theme.js"', '/assets/js/theme.js?v=20261223p"');
       fs.writeFileSync(file, html);
     }
   }

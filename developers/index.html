@@ -8,25 +8,25 @@
 <link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
 <style>
-body{background:#090B0E;color:#F4F4F5;margin:0;font-family:Inter,system-ui,sans-serif}
-.page-main{padding-top:28px;padding-bottom:40px}.muted{color:#A1A1AA}a{color:#3B82F6}
-.card{background:#11141A;border:1px solid rgb(63 63 70/.8);border-radius:12px;padding:18px;margin-top:16px;min-width:0}
+body{color:var(--ink);margin:0;font-family:Inter,system-ui,sans-serif}
+.page-main{padding-top:28px;padding-bottom:40px}.muted{color:var(--muted)}a{color:#3B82F6}
+.card{background:var(--ambient-card);border:1px solid var(--ambient-border);color:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:12px;padding:18px;margin-top:16px;min-width:0}
 .card h2{margin:0 0 12px;font-size:18px}.actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn,.actions a,.actions button{min-height:38px;padding:8px 12px;border-radius:8px;border:1px solid rgb(63 63 70/.8);background:#090B0E;color:#F4F4F5;text-decoration:none;font-weight:650;cursor:pointer;font-size:13px}
-.btn:hover,.actions a:hover,.actions button:hover{border-color:#3B82F6;color:#93C5FD}
-.code-wrap{position:relative}.code-wrap pre{overflow-x:auto;font-size:12px;font-family:'JetBrains Mono',monospace;padding:12px;padding-right:76px;border-radius:8px;background:#090B0E;border:1px solid rgb(63 63 70/.8);white-space:pre}
+.btn,.actions a,.actions button{min-height:38px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:650;cursor:pointer;font-size:13px}
+.btn:hover,.actions a:hover,.actions button:hover{border-color:#3B82F6;color:var(--seq-mid)}
+.code-wrap{position:relative}.code-wrap pre{overflow-x:auto;font-size:12px;font-family:'JetBrains Mono',monospace;padding:12px;padding-right:76px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink);white-space:pre}
 .copy-code{position:absolute;top:8px;right:8px}
 details{margin-top:12px}summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
-.search{position:relative;margin-top:16px}.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#A1A1AA}
-.search input{width:100%;min-height:48px;padding:12px 14px 12px 42px;border-radius:10px;border:1px solid rgb(63 63 70/.8);background:#11141A;color:#fff;font-size:16px}
-.endpoint{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:11px 0;border-top:1px solid rgb(63 63 70/.55)}
+.search{position:relative;margin-top:16px}.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.search input{width:100%;min-height:48px;padding:12px 14px 12px 42px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:16px}
+.endpoint{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--border-2)}
 .endpoint:first-child{border-top:0}.method{width:44px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;color:#fff;background:#2563EB;border-radius:6px;padding:4px 0}
 .path{font-family:'JetBrains Mono',monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.desc{grid-column:2;color:#A1A1AA;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desc{grid-column:2;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .preview{position:fixed;inset:0;z-index:400;display:none}.preview.open{display:block}
 .preview-backdrop{position:absolute;inset:0;background:rgb(0 0 0/.7);backdrop-filter:blur(4px);border:0;width:100%}
-.preview-panel{position:absolute;top:0;right:0;height:100dvh;width:min(680px,100vw);background:#0B0D10;border-left:1px solid rgb(63 63 70/.8);padding:18px;overflow:auto}
-.preview-panel pre{overflow:auto;font-size:12px;line-height:1.55;background:#090B0E;border:1px solid rgb(63 63 70/.8);border-radius:8px;padding:12px;min-height:180px}
+.preview-panel{position:absolute;top:0;right:0;height:100dvh;width:min(680px,100vw);background:var(--overlay-tooltip);color:var(--ink);border-left:1px solid var(--border);padding:18px;overflow:auto}
+.preview-panel pre{overflow:auto;font-size:12px;line-height:1.55;background:var(--surface-2);border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:12px;min-height:180px}
 .preview-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.preview-head h2{margin:0;font-size:18px;overflow-wrap:anywhere}
 @media(max-width:640px){.endpoint{grid-template-columns:44px minmax(0,1fr)}.desc{grid-column:2}.actions{grid-column:2}.card{padding:14px}}
 </style></head><body>

@@ -16,26 +16,26 @@
   .page-main { padding-top: 28px; padding-bottom: 40px; }
   a { color: #3B82F6; }
 
-  .muted { color: #93a0b4; }
+  .muted { color: var(--muted); }
   
   h1 img { vertical-align: -6px; border-radius: 50%; margin-right: 8px; }
-  .card { background: #11141A; border: 1px solid rgb(63 63 70 / .8); border-radius: 16px; padding: 18px; margin-top: 20px; min-width: 0; }
+  .card { background: var(--ambient-card); border: 1px solid var(--ambient-border); color: var(--ink); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 16px; padding: 18px; margin-top: 20px; min-width: 0; }
   .card h2 { margin: 0 0 12px; }
-  .card h3 { margin: 18px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #93a0b4; }
+  .card h3 { margin: 18px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .card p { margin: 0 0 8px; line-height: 1.55; font-size: 14.5px; }
   .kv { display: grid; grid-template-columns: 1fr auto; gap: 9px 14px; font-size: 15px; }
   .kv b { font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
   .alloc-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-top: 8px; }
   .alloc-row b { font-variant-numeric: tabular-nums; }
-  .alloc-bar { height: 6px; border-radius: 999px; background: #1e2739; overflow: hidden; margin-top: 4px; }
+  .alloc-bar { height: 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border-2); overflow: hidden; margin-top: 4px; }
   .alloc-bar i { display: block; height: 100%; background: #3B82F6; border-radius: 999px; }
   .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
   .nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px;
-    border: 1px solid rgb(63 63 70 / .8); border-radius: 12px; background: #0e1320; color: #e8ecf3; text-decoration: none; font-weight: 600; }
+    border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; }
   .nav a:hover { border-color: #3B82F6; }
   .nav img { width: 22px; height: 22px; border-radius: 50%; }
   .chart-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-  .range-select select { min-height:38px; padding:7px 34px 7px 12px; border-radius:999px; border:1px solid rgb(63 63 70 / .8); background:#0e1320; color:#e8ecf3; font-weight:700; cursor:pointer; } .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .range-select select { min-height:38px; padding:7px 34px 7px 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-weight:700; cursor:pointer; } .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .readout { min-height:22px; font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; font-weight:700; overflow-wrap:anywhere; }
   .legend button { font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; }
   .price-wrap { position:relative; margin-inline:-6px; }
@@ -43,38 +43,38 @@
   .price-svg { width:100%; height:auto; display:block; touch-action:none; cursor:grab; outline:none; }
   .price-svg:focus-visible { outline:2px solid #3B82F6; outline-offset:2px; border-radius:8px; }
   .price-tip { position:absolute; z-index:5; pointer-events:none; transform:translate(-50%,calc(-100% - 14px));
-    background:#0B0D10; border:1px solid rgb(63 63 70 / .9); border-radius:10px; padding:7px 10px;
+    background:var(--overlay-tooltip); color:var(--ink); border:1px solid var(--border); border-radius:10px; padding:7px 10px;
     font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; font-size:12.5px;
     line-height:1.45; white-space:nowrap; opacity:0; transition:opacity .12s ease; box-shadow:0 8px 24px rgb(0 0 0 / .45); }
   .price-tip.on { opacity:1; }
   .price-tip b { display:block; font-size:13.5px; }
-  .price-tip span { color:#93a0b4; }
+  .price-tip span { color:var(--muted); }
   .pie-wrap { display:grid; grid-template-columns:minmax(0,300px) 1fr; gap:18px; align-items:center; }
   .pie-svg { width:100%; max-width:300px; height:auto; display:block; margin:auto; }
-  .pie-svg path { cursor:pointer; stroke:#121722; stroke-width:2; }
-  .pie-svg path:focus { outline:none; stroke:#fff; stroke-width:3; }
+  .pie-svg path { cursor:pointer; stroke:var(--ambient-a); stroke-width:2; }
+  .pie-svg path:focus { outline:none; stroke:var(--ink); stroke-width:3; }
   .legend { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:12px; }
-  .legend button { display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:7px 11px; border-radius:999px; border:1px solid rgb(63 63 70 / .8); background:#0e1320; color:#e8ecf3; cursor:pointer; font-weight:600; }
+  .legend button { display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:7px 11px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink); cursor:pointer; font-weight:600; }
   .legend button[aria-pressed="true"] { border-color:#3B82F6; }
   .legend i { width:10px; height:10px; border-radius:50%; flex:none; }
   
-  .btn{min-height:38px;padding:8px 12px;border-radius:8px;border:1px solid rgb(63 63 70/.8);background:#090B0E;color:#F4F4F5;font-weight:650;cursor:pointer}
-  .btn:hover{border-color:#3B82F6;color:#93C5FD}.badge{display:inline-flex;padding:2px 7px;border:1px solid rgb(63 63 70/.8);border-radius:999px;font-size:11px;color:#A1A1AA}
-  .api-button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 14px}
+  .btn{min-height:38px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-weight:650;cursor:pointer}
+  .btn:hover{border-color:#3B82F6;color:var(--seq-mid)}.badge{display:inline-flex;padding:2px 7px;border:1px solid rgb(63 63 70/.8);border-radius:999px;font-size:11px;color:var(--muted)}
+  .api-button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 12px}
   .api-button svg{width:16px;height:16px;flex:none}
   .token-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
   .token-meta{display:grid;gap:2px;margin:6px 0 0;line-height:1.45}
-  .back-button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 14px;border:1px solid rgb(63 63 70/.8);border-radius:999px;background:#0e1320;color:#e8ecf3;font-weight:700;text-decoration:none}
-  .back-button:hover{border-color:#3B82F6;color:#93C5FD}
-  .back-button svg{width:16px;height:16px;flex:none}
+  .back-button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:5px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:700;text-decoration:none}
+  .back-button:hover{border-color:#3B82F6;color:var(--seq-mid)}
+  .back-button svg{width:13px;height:13px;flex:none}
   .about-text{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.about-text.open{display:block}
   .preview{position:fixed;inset:0;z-index:400;display:none}.preview.open{display:block}.preview-backdrop{position:absolute;inset:0;width:100%;background:rgb(0 0 0/.7);backdrop-filter:blur(4px);border:0}
-  .preview-panel{position:absolute;top:0;right:0;height:100dvh;width:min(680px,100vw);background:#0B0D10;border-left:1px solid rgb(63 63 70/.8);padding:18px;overflow:auto}
-  .preview-panel pre{overflow:auto;font-size:12px;line-height:1.55;background:#090B0E;border:1px solid rgb(63 63 70/.8);border-radius:8px;padding:12px;min-height:180px}
+  .preview-panel{position:absolute;top:0;right:0;height:100dvh;width:min(680px,100vw);background:var(--overlay-tooltip);color:var(--ink);border-left:1px solid var(--border);padding:18px;overflow:auto}
+  .preview-panel pre{overflow:auto;font-size:12px;line-height:1.55;background:var(--surface-2);border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:12px;min-height:180px}
   .preview-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.preview-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-  .chart-empty{display:grid;place-items:center;min-height:180px;text-align:center;color:#A1A1AA}
+  .chart-empty{display:grid;place-items:center;min-height:180px;text-align:center;color:var(--muted)}
   @media (max-width: 640px) { .pie-wrap { grid-template-columns:1fr; } }
-  @media (max-width: 640px) { body { padding: 20px 12px 32px; } .card { padding: 14px; } .kv { font-size: 14px; } }
+  @media (max-width: 640px) { body { padding: 0; } .card { padding: 14px; } .kv { font-size: 14px; } }
 </style>
 </head>
 <body>
@@ -255,8 +255,8 @@ function drawPrice(t, hist) {
     return d.toLocaleDateString('en', { day: 'numeric', month: 'short' });
   };
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f);
-  let grid = yTicks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8ecf3" stroke-width="1" opacity="0.08"></line>
-    <text x="${L - 8}" y="${Y(v)}" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${price(v)}</text>`).join('');
+  let grid = yTicks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--ink)" stroke-width="1" opacity="0.08"></line>
+    <text x="${L - 8}" y="${Y(v)}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${price(v)}</text>`).join('');
   let xLabels = '';
   const render = () => {
   const visible = pts.filter(p => p[0] >= vx0 && p[0] <= vx1);
@@ -265,8 +265,8 @@ function drawPrice(t, hist) {
   const vPad = Math.max((y1 - y0) * 0.14, y1 * 0.002, 1e-9); y0 -= vPad; y1 += vPad;
   const xTicks = [0, 0.33, 0.66, 1].map(f => vx0 + (vx1 - vx0) * f);
   line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
-  grid = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f).map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8ecf3" stroke-width="1" opacity="0.08"></line><text x="${L - 8}" y="${Y(v)}" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${price(v)}</text>`).join('');
-  xLabels = xTicks.map((v, i) => `<text x="${X(v)}" y="${H - 12}" fill="#93a0b4" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === xTicks.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`).join('');
+  grid = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f).map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--ink)" stroke-width="1" opacity="0.08"></line><text x="${L - 8}" y="${Y(v)}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${price(v)}</text>`).join('');
+  xLabels = xTicks.map((v, i) => `<text x="${X(v)}" y="${H - 12}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === xTicks.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`).join('');
   box.innerHTML = `<div class="price-wrap">
     <svg class="price-svg" viewBox="0 0 ${W} ${H}" role="img" tabindex="0"
       aria-label="${esc(t.symbol)} price chart, ${label}. Scroll or pinch to zoom, drag to pan, tap to inspect.">
@@ -276,8 +276,8 @@ function drawPrice(t, hist) {
       <path d="${line} L${X(x1)} ${H - B} L${X(x0)} ${H - B} Z" fill="${color}" opacity="0.09"></path>
       <path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
       </g>
-      <line id="cross-v" y1="${T}" y2="${H - B}" stroke="#e8ecf3" stroke-width="1" opacity="0.5" x1="${X(x1)}" x2="${X(x1)}"></line>
-      <line id="cross-h" x1="${L}" x2="${W - R}" stroke="#e8ecf3" stroke-width="1" opacity="0.3" y1="${Y(ys[ys.length - 1])}" y2="${Y(ys[ys.length - 1])}"></line>
+      <line id="cross-v" y1="${T}" y2="${H - B}" style="stroke:var(--ink)" stroke-width="1" opacity="0.5" x1="${X(x1)}" x2="${X(x1)}"></line>
+      <line id="cross-h" x1="${L}" x2="${W - R}" style="stroke:var(--ink)" stroke-width="1" opacity="0.3" y1="${Y(ys[ys.length - 1])}" y2="${Y(ys[ys.length - 1])}"></line>
       <circle id="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5" cx="${X(x1)}" cy="${Y(ys[ys.length - 1])}"></circle>
     </svg>
     <div class="price-tip" id="price-tip" aria-hidden="true"></div>

@@ -10,7 +10,10 @@ html.cb-intro-pending .cb-intro {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: var(--plane);
+  background:
+    radial-gradient(60rem 40rem at 0% 0%, var(--ambient-glow-1, rgb(30 64 175 / .2)), transparent 60%),
+    radial-gradient(60rem 40rem at 100% 100%, var(--ambient-glow-2, rgb(8 145 178 / .12)), transparent 60%),
+    linear-gradient(180deg, var(--ambient-a, #090B10), var(--ambient-b, #0F131B));
   color: var(--ink);
   opacity: 1;
   clip-path: inset(0);
@@ -166,7 +169,7 @@ html.cb-route-pending footer {
   left: 0;
   height: 2px;
   z-index: 260;
-  background: #3B82F6;
+  background: var(--seq-mid, #3B82F6);
   transform-origin: left;
   transform: scaleX(0);
   animation: cb-route-bar 900ms cubic-bezier(.22,1,.36,1) forwards;
