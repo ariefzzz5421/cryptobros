@@ -215,9 +215,15 @@ test('token breakout: compact dossiers, milestone sort/filter, source hidden, En
   assert.match(css, /\.breakout-preview-facts \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); \}/);
   /* Verified 2025-launch records researched with dated threshold evidence. */
   const server = fs.readFileSync(new URL('../server/market-service.mjs', import.meta.url), 'utf8');
-  for (const id of ['official-trump', 'melania-meme', 'vine', 'libra', 'mubarak', 'useless-coin']) {
+  for (const id of ['official-trump', 'melania-meme', 'vine', 'libra', 'mubarak', 'useless-coin', 'test', 'czs-dog', 'binance-life']) {
     assert.match(server, new RegExp(`id: '${id}'`));
     assert.ok(fs.existsSync(new URL(`../2026-memecoins/${id}/index.html`, import.meta.url)), `${id} dossier`);
   }
   assert.match(server, /windowStart: '2025-01-01'/);
+  /* Chain filter is a logo dropdown; long chain names drop " Chain". */
+  assert.match(page, /chain-dropdown-btn/);
+  assert.match(js, /chainBadge\(chain, \{ size: 16 \}\)/);
+  const brands = fs.readFileSync(new URL('../assets/js/chain-brands.js', import.meta.url), 'utf8');
+  assert.match(brands, /name\.length > 10 && name\.endsWith\(' Chain'\)/);
+  assert.doesNotMatch(page, /Compact dossiers sorted by milestone/);
 });

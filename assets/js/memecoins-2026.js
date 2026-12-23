@@ -16,6 +16,9 @@ const TOKEN_LOGOS = {
   'the-black-bull': '/assets/img/coins/the-black-bull.jpg',
   'cash-cat': '/assets/img/coins/cash-cat.jpg',
   troll: '/assets/img/coins/troll.png',
+  test: 'https://coin-images.coingecko.com/coins/images/54274/large/Test.png',
+  'czs-dog': 'https://coin-images.coingecko.com/coins/images/54400/large/broccoli.jpg',
+  'binance-life': 'https://coin-images.coingecko.com/coins/images/69848/large/%E5%B8%81%E5%AE%89%E4%BA%BA%E7%94%9F.png',
 };
 
 /* This research page stays in English even when the site language is
@@ -33,6 +36,7 @@ const fmtPriceEn = (value) => new Intl.NumberFormat('en-US', {
 }).format(value);
 
 let records = [];
+let chainFilter = 'all';
 let researchData = null;
 
 async function fetchRecords() {
@@ -67,7 +71,7 @@ const launchBadge = (event) => {
 function visibleRecords() {
   const sort = $('breakoutSort')?.value || 'milestone-desc';
   const milestone = $('breakoutMilestoneFilter')?.value || 'all';
-  const chain = $('breakoutChainFilter')?.value || 'all';
+  const chain = chainFilter;
   const filtered = records.filter((event) => (
     (milestone === 'all' || milestoneKind(event) === milestone)
     && (chain === 'all' || event.chain === chain)
@@ -167,16 +171,56 @@ function renderList() {
 }
 
 function syncChainFilter() {
-  const select = $('breakoutChainFilter');
-  if (!select) return;
-  const selected = select.value || 'all';
+  const root = $('breakoutChainFilter');
+  if (!root) return;
   const chains = [...new Set(records.map((event) => event.chain).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, 'en'));
-  select.replaceChildren(
-    el('option', { value: 'all' }, 'All chains'),
-    ...chains.map((chain) => el('option', { value: chain }, chain)),
+  if (chainFilter !== 'all' && !chains.includes(chainFilter)) chainFilter = 'all';
+  const btn = root.querySelector('.chain-dropdown-btn');
+  const current = root.querySelector('.chain-dropdown-current');
+  const menu = root.querySelector('.chain-dropdown-menu');
+  current.replaceChildren(...(chainFilter === 'all'
+    ? [document.createTextNode('All chains')]
+    : [chainBadge(chainFilter, { size: 16 })]));
+  const item = (value, content) => {
+    const node = el('button', {
+      type: 'button', class: 'chain-dropdown-item', role: 'option',
+      'aria-selected': String(chainFilter === value),
+    }, content);
+    if (chainFilter === value) node.append(el('span', { class: 'chain-dropdown-check', 'aria-hidden': 'true' }, '✓'));
+    node.addEventListener('click', () => {
+      chainFilter = value;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      syncChainFilter();
+      renderList();
+    });
+    return node;
+  };
+  menu.replaceChildren(
+    item('all', document.createTextNode('All chains')),
+    ...chains.map((chain) => item(chain, chainBadge(chain, { size: 16 }))),
   );
-  select.value = chains.includes(selected) ? selected : 'all';
+  if (!root.dataset.bound) {
+    root.dataset.bound = '1';
+    btn.addEventListener('click', () => {
+      menu.hidden = !menu.hidden;
+      btn.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+    document.addEventListener('click', (event) => {
+      if (!root.contains(event.target)) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+  }
 }
 
 function render(data) {
@@ -199,7 +243,7 @@ function showError(error) {
 }
 
 function init() {
-  for (const id of ['breakoutSort', 'breakoutMilestoneFilter', 'breakoutChainFilter']) {
+  for (const id of ['breakoutSort', 'breakoutMilestoneFilter']) {
     $(id)?.addEventListener('change', renderList);
   }
   load().catch(showError);

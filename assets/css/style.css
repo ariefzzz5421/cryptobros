@@ -7962,6 +7962,33 @@ body > .site-foot { margin-bottom: 0; }
   cursor: pointer;
 }
 .breakout-control select:focus-visible { outline: 2px solid var(--seq-mid); outline-offset: 2px; }
+.chain-dropdown { position: relative; min-width: 0; }
+.chain-dropdown-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-width: 0; min-height: 42px; padding: 8px 11px;
+  color: var(--ink); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.chain-dropdown-btn:focus-visible { outline: 2px solid var(--seq-mid); outline-offset: 2px; }
+.chain-dropdown-btn svg { flex: none; color: var(--muted); transition: transform .18s ease; }
+.chain-dropdown-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.chain-dropdown-current { display: inline-flex; align-items: center; min-width: 0; }
+.chain-dropdown-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 40;
+  display: grid; gap: 2px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); box-shadow: 0 16px 40px rgb(0 0 0 / .22);
+}
+.chain-dropdown-menu[hidden] { display: none; }
+.chain-dropdown-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 38px; padding: 7px 9px; text-align: left;
+  color: var(--ink); background: transparent; border: 0; border-radius: 8px;
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.chain-dropdown-item:hover, .chain-dropdown-item:focus-visible { background: color-mix(in srgb, var(--seq-mid) 8%, var(--surface)); outline: none; }
+.chain-dropdown-check { color: var(--seq-mid); font-weight: 800; }
 .breakout-preview-card {
   display: block;
   padding: 0;
@@ -8054,7 +8081,7 @@ body > .site-foot { margin-bottom: 0; }
 @media (max-width: 640px) {
   .breakout-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .breakout-control:first-child { grid-column: 1 / -1; }
-  .breakout-control select { min-height: 44px; font-size: 12.5px; }
+  .breakout-control select, .chain-dropdown-btn { min-height: 44px; font-size: 12.5px; }
   .breakout-dossier-link { padding: 12px 4px 8px; }
   .breakout-card-sources { padding: 0 4px 12px 34px; }
   .breakout-source-link { min-height: 32px; }

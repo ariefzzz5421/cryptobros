@@ -166,6 +166,14 @@ export function canonicalChain(raw) {
   return { name: titleCase(key), logo: null, known: false };
 }
 
+/** Compact badge label: names longer than 10 characters drop a trailing
+ * " Chain" (Robinhood Chain -> Robinhood); short names keep it (BNB Chain). */
+export function chainShortLabel(raw) {
+  const name = canonicalChain(raw).name;
+  if (!name) return null;
+  return name.length > 10 && name.endsWith(' Chain') ? name.slice(0, -6) : name;
+}
+
 /** Display name only — capitalised, never a raw lower-case slug. */
 export function chainLabel(raw, fallback = 'Unavailable') {
   return canonicalChain(raw).name || fallback;
@@ -199,9 +207,10 @@ export function chainBadge(raw, { size = 18, className = '' } = {}) {
     img.addEventListener('error', () => img.remove(), { once: true });
     node.append(img);
   }
+  node.title = chain.name;
   node.append(Object.assign(document.createElement('span'), {
     className: 'chain-badge-name',
-    textContent: chain.name,
+    textContent: chainShortLabel(chain.name),
   }));
   return node;
 }

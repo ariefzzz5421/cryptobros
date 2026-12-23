@@ -31,7 +31,7 @@
     </div>
   </section>
   <section class="breakout-section" id="breakouts">
-    <div class="panel-head breakout-head-row"><div><h2>Verified records</h2><p class="panel-sub">Compact dossiers sorted by milestone. Open a token for its full evidence trail.</p></div><p class="breakout-result-count" id="breakoutResultCount" aria-live="polite">—</p></div>
+    <div class="panel-head breakout-head-row"><div><h2>Verified records</h2></div><p class="breakout-result-count" id="breakoutResultCount" aria-live="polite">—</p></div>
     <div class="breakout-controls" aria-label="Verified record controls">
       <label class="breakout-control"><span>Sort milestone</span><select id="breakoutSort">
         <option value="milestone-desc" selected>Newest to hit $100M</option>
@@ -46,9 +46,10 @@
         <option value="2025-launch">2025 launch</option>
         <option value="prior-launch">Prior launch · hit $100M in 2026</option>
       </select></label>
-      <label class="breakout-control"><span>Chain</span><select id="breakoutChainFilter">
-        <option value="all" selected>All chains</option>
-      </select></label>
+      <div class="breakout-control"><span>Chain</span><div class="chain-dropdown" id="breakoutChainFilter">
+        <button type="button" class="chain-dropdown-btn" aria-haspopup="listbox" aria-expanded="false"><span class="chain-dropdown-current">All chains</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="chain-dropdown-menu" role="listbox" aria-label="Chain" hidden></div>
+      </div></div>
     </div>
     <div class="breakout-list" id="breakoutList"><div class="panel-loading">Loading research data…</div></div>
   </section>
