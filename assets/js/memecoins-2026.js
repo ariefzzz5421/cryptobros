@@ -21,8 +21,9 @@ const fmtDate = (value) => new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 }).format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value));
 
+/* Short price: at most 5 significant digits so it never wraps the column. */
 const fmtPriceEn = (value) => new Intl.NumberFormat('en-US', {
-  style: 'currency', currency: 'USD', maximumSignificantDigits: 6,
+  style: 'currency', currency: 'USD', maximumSignificantDigits: 5,
 }).format(value);
 
 let records = [];
@@ -96,28 +97,29 @@ function renderCard(event, index) {
           loading: 'lazy',
         }),
         el('div', { class: 'breakout-preview-title' },
-          el('h3', {}, event.name),
+          el('div', { class: 'breakout-title-row' },
+            el('h3', {}, event.name),
+            /* Only the 2026-launch mark shows, right of the title. */
+            milestoneKind(event) === '2026-launch'
+              ? el('span', { class: 'breakout-milestone-chip' }, '2026 launch')
+              : null,
+          ),
           el('p', { class: 'chain-label' },
             el('span', {}, `${event.symbol} · `),
             chainBadge(event.chain),
           ),
-          el('span', { class: 'breakout-milestone-chip' }, event.launchCohort || 'Verified milestone'),
         ),
       ),
+      /* Order: Launch → Crossing → Launch→ATH → Price ATH → Peak. */
       el('div', { class: 'breakout-preview-facts', 'aria-label': 'Milestone facts' },
+        el('div', {},
+          el('span', {}, 'Launch'),
+          el('strong', {}, fmtDate(event.launchAt)),
+        ),
         el('div', {},
           el('span', {}, 'Crossing'),
           el('strong', {}, fmtDate(event.crossedAt)),
           Number.isFinite(crossingDays) ? el('small', {}, `${crossingDays}d after launch`) : null,
-        ),
-        el('div', {},
-          el('span', {}, 'Peak'),
-          el('strong', { class: 'num' }, fmtUsd(event.documentedPeak, 0)),
-        ),
-        el('div', {},
-          el('span', {}, 'Price ATH'),
-          el('strong', { class: 'num' }, priceAth ? fmtPriceEn(priceAth.price) : '—'),
-          el('small', {}, priceAth?.at ? fmtDate(priceAth.at) : 'No sourced ATH date'),
         ),
         el('div', {},
           el('span', {}, 'Launch → ATH'),
@@ -127,8 +129,13 @@ function renderCard(event, index) {
           el('small', {}, priceAth ? 'CoinGecko' : 'Unavailable'),
         ),
         el('div', {},
-          el('span', {}, 'Launch'),
-          el('strong', {}, fmtDate(event.launchAt)),
+          el('span', {}, 'Price ATH'),
+          el('strong', { class: 'num' }, priceAth ? fmtPriceEn(priceAth.price) : '—'),
+          el('small', {}, priceAth?.at ? fmtDate(priceAth.at) : 'No sourced ATH date'),
+        ),
+        el('div', {},
+          el('span', {}, 'Peak'),
+          el('strong', { class: 'num' }, fmtUsd(event.documentedPeak, 0)),
         ),
       ),
     ),

@@ -196,8 +196,17 @@ test('token breakout: compact dossiers, milestone sort/filter, sources bottom, E
   assert.match(js, /Intl\.DateTimeFormat\('en-US'/);
   assert.doesNotMatch(js, /breakout-card-sources/);
   assert.doesNotMatch(js, /Open dossier/);
-  assert.ok(js.indexOf("'Launch'") > js.indexOf("'Launch → ATH'"));
+  /* Fact order: Launch → Crossing → Launch→ATH → Price ATH → Peak. */
+  const factOrder = ["'Launch'", "'Crossing'", "'Launch → ATH'", "'Price ATH'", "'Peak'"]
+    .map((label) => js.indexOf(label, js.indexOf('breakout-preview-facts')));
+  assert.ok(factOrder.every((pos, i) => pos > 0 && (i === 0 || pos > factOrder[i - 1])));
+  /* Only the 2026-launch mark, right of the title; short 5-digit price. */
+  assert.match(js, /breakout-title-row/);
+  assert.match(js, /milestoneKind\(event\) === '2026-launch'/);
+  assert.doesNotMatch(js, /launchCohort/);
+  assert.match(js, /maximumSignificantDigits: 5/);
   assert.match(js, /milestone-desc/);
   assert.match(css, /\.breakout-controls/);
-  assert.match(css, /\.breakout-preview-facts \{ grid-template-columns: repeat\(5, minmax\(0, 1fr\)\); gap: 0; \}/);
+  /* Phone facts breathe in a 3+2 grid instead of five pressed columns. */
+  assert.match(css, /\.breakout-preview-facts \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); \}/);
 });

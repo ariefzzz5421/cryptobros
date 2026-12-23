@@ -8149,3 +8149,27 @@ body { padding-inline: 0 !important; }
 }
 .site-foot .foot-bar { width: 100%; max-width: 1248px; margin-inline: auto; }
 html.cb-route-pending.pt-enter main { animation: none; }
+
+/* Verified records: launch badge right of title; facts breathe on phone.
+   Five facts in one 390px row were pressed and wrapped dates/prices, so
+   phone uses a 3+2 grid (Launch/Crossing/Launch→ATH, then Price ATH/Peak
+   with Peak spanning the rest). Desktop keeps the single dossier row. */
+.breakout-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.breakout-title-row h3 { margin: 0; }
+.breakout-title-row .breakout-milestone-chip { margin-top: 0; flex: none; }
+@media (max-width: 640px) {
+  .breakout-preview-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .breakout-preview-facts > div { padding: 8px 10px; }
+  .breakout-preview-facts > div:first-child { padding-left: 10px; }
+  .breakout-preview-facts > div:nth-child(4) { border-left: 0; padding-left: 10px; }
+  .breakout-preview-facts > div:nth-child(n+4) { border-top: 1px solid var(--border-2); }
+  .breakout-preview-facts > div:last-child { grid-column: span 2; }
+  .breakout-preview-facts strong { font-size: 12.5px; white-space: nowrap; }
+  .breakout-preview-facts span { font-size: 9px; white-space: nowrap; }
+}
