@@ -32,18 +32,19 @@ const coverageLabel = (value) => {
 };
 
 
-/* Geography glyph per region for the Regional distribution list. */
+/* Real geographic silhouettes per region (simplified continent /
+   archipelago outlines, filled) for the Regional distribution list. */
 const REGION_ICONS = {
-  'Asia-Pacific': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>',
-  'Europe': '<path d="M4 21h16"/><path d="M6 21v-8"/><path d="M10 21v-8"/><path d="M14 21v-8"/><path d="M18 21v-8"/><path d="m3 13 9-8 9 8Z"/>',
-  'North America': '<path d="m3 20 6-11 4 6 3-4 5 9Z"/><circle cx="17.5" cy="5.5" r="2"/>',
-  'Latin America': '<path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7Z"/><path d="M12 13c0-4-3-7-8-7 0 5 3 8 8 7Z"/>',
-  'Middle East & Africa': '<path d="m12 4 9 16H3Z"/><path d="M12 4v16"/><path d="m12 12 4.5 8"/>',
-  'Offshore / islands': '<path d="M12 15c-2-1.6-4.5-2-7-1 1.6 2.4 4.2 3.4 7 3 2.8.4 5.4-.6 7-3-2.5-1-5-.6-7 1Z"/><path d="M12 15V7"/><path d="M12 7c1.8-2.4 4.4-3.4 7-3-.6 2.8-2.6 4.6-7 3Z"/><path d="M3 21c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/>',
+  'Asia-Pacific': '<path d="M2.5 8 4 5l3-1.5L10 3l4 .8 3 1.7 2 2.5-1.5 1.8-2.7-.3-1.3 2.3-2.5-1.8-1.5 1.3L7.8 9 5 10 3 9.5Z"/><path d="m7.6 10.6 2.6.4-1.4 4Z"/><path d="m12.8 12.8 2.2.4-.8 3.6-1.4-2Z"/><path d="m13.6 18.4 4.6-1.2 2.6 1.6-1.6 2.2h-4.4l-1.8-1.2Z"/><circle cx="19.6" cy="6.6" r="1"/><circle cx="21" cy="4.8" r=".8"/>',
+  'Europe': '<path d="m6.5 6 1.8-2.4L11 3l3.4.8L17 5.6l1.6 2.4-2 1.4 1.8 2.2-2.6.8-.8 2.6-2.2-1.6-1 3-1.8-2.8-2.6-.6L5.4 10l1.8-1.6Z"/><path d="m3.6 5.4 2-1.4.6 3-2 1.2Z"/><path d="m12.8 15 2.2.8-.8 3.4-1.8-2.2Z"/>',
+  'North America': '<path d="M2.4 7.4 4.4 4.6 8 3.4l4.6.4 3.8 1.8 2.2 2.8-2.4 1.6-.6 2.8-2.4-.8-.8 2.8-2-1.8-2.2.4-1-2.6-2.8-.6Z"/><path d="m10.4 15.8 2 .2-.6 2.8-1.6-1.4Z"/><path d="m17.8 3.2 3.4-.4-.8 3-2.6-1Z"/><path d="m2 5.2 2.4-1.2.2 2.8-2.4.2Z"/>',
+  'Latin America': '<path d="m2.6 5.4 4.8-1.2 2.4 2.6-2.6 2-3.4-.8Z"/><path d="m7.4 8.8 2.2.6-.8 2-2-.8Z"/><path d="m9.2 11.4 3.8-2 3.2 2.4-.6 3.8-2.8 5-2-3.8-1.2-3.4Z"/>',
+  'Middle East & Africa': '<path d="m14.8 3.8 4.4.8-1 4-3.4-1.2Z"/><path d="m7.4 8.2 4.8-1.4 4 1.8.4 3.4-2 4.4-2.4 4-2.6-4.2-2.8-4Z"/><path d="m17.4 14.8 1.8.8-1.6 3.6Z"/>',
+  'Offshore / islands': '<path d="m3.4 8.4 3.4-2.2 1.2 2.8-3.2 2Z"/><path d="m10.6 5.2 3.4-1.2 1 2.8-3.2 1.2Z"/><path d="m15.8 11 4-1.2 1 2.8-3.8 1.4Z"/><path d="m6.6 15.2 4-1.2 1.2 2.8-4 1.4Z"/><path d="m13.8 18.4 3.2-1.2 1 2.8-3.2 1.2Z"/>',
 };
 function regionIcon(region) {
   const span = el('span', { class: 'region-ico', 'aria-hidden': 'true' });
-  span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${REGION_ICONS[region] || REGION_ICONS['Asia-Pacific']}</svg>`;
+  span.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${REGION_ICONS[region] || REGION_ICONS['Asia-Pacific']}</svg>`;
   return span;
 }
 

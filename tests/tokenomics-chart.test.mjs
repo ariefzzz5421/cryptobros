@@ -54,3 +54,11 @@ test('BTC live ticker sits below Global card above Top 10, two decimals', () => 
   assert.ok(index.indexOf('id="heroBtcLive"') < index.indexOf('id="top10"'));
   assert.match(ticker, /minimumFractionDigits: 2, maximumFractionDigits: 2/);
 });
+
+test('regional icons are filled geographic silhouettes', () => {
+  const app = fs.readFileSync(new URL('../assets/js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /Real geographic silhouettes/);
+  assert.match(app, /fill="currentColor"/);
+  for (const r of ['Asia-Pacific', 'Europe', 'North America', 'Latin America', 'Middle East & Africa', 'Offshore / islands'])
+    assert.ok(app.includes(`'${r}':`), r);
+});

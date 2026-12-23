@@ -7799,8 +7799,8 @@ main.page-container > .route-back-row { margin-inline: -4px; }
 
 /* Regional geography icons + Full Data jurisdiction button */
 .region-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; }
-.region-ico { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 8px; color: var(--accent, #3B82F6); background: rgb(59 130 246 / .12); border: 1px solid rgb(59 130 246 / .28); }
-.region-ico svg { width: 16px; height: 16px; }
+.region-ico { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 8px; color: var(--accent, #3B82F6); background: rgb(59 130 246 / .12); border: 1px solid rgb(59 130 246 / .28); }
+.region-ico svg { width: 21px; height: 21px; }
 .disclosure summary.full-data-summary { justify-content: space-between; padding: 10px 12px; }
 .disclosure summary.full-data-summary::before { content: none; }
 .full-data-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 8px 14px; border-radius: 999px; background: #2563EB; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; box-shadow: 0 6px 18px rgb(37 99 235 / .35); transition: transform .15s ease, background .15s ease; }
