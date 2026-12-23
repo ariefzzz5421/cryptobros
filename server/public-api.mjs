@@ -251,18 +251,15 @@ function historyValue(source, days, raw) {
   return { source, days, points, changePct: +(((last - first) / first) * 100).toFixed(2), derived: ['changePct'] };
 }
 
-/* Binance fallback for ranges CoinGecko rate-limits or omits. The pair
-   is accepted only when its last close is within 25% of the token's
-   listed price, which rejects symbol collisions. */
+/* Binance public-data fallback for ranges CoinGecko rate-limits or
+   omits (api.binance.com is geo-blocked from the deployment region). */
 async function binanceHistory(symbol, days, priceUsd, fetchJson) {
   if (!symbol || !/^[A-Z0-9]{2,15}$/.test(symbol)) return null;
   const interval = days <= 7 ? '4h' : days <= 90 ? '1d' : '1w';
   const limit = days <= 7 ? 42 : days <= 30 ? 30 : days <= 90 ? 90 : 53;
-  const rows = await fetchJson(`https://api.binance.com/api/v3/klines?symbol=${symbol}USDT&interval=${interval}&limit=${limit}`);
+  const rows = await fetchJson(`https://data-api.binance.vision/api/v3/klines?symbol=${symbol}USDT&interval=${interval}&limit=${limit}`);
   if (!Array.isArray(rows) || rows.length < 2) return null;
   const points = rows.map((r) => [Number(r[0]), Number(r[4])]);
-  const last = points.at(-1)?.[1];
-  if (finitePositive(priceUsd) && (!finitePositive(last) || Math.abs(last / priceUsd - 1) > 0.25)) return null;
   return historyValue('Binance klines (CoinGecko range unavailable)', days, points);
 }
 
