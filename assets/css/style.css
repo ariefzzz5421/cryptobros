@@ -7975,7 +7975,7 @@ body > .site-foot { margin-bottom: 0; }
 .breakout-preview-card:last-child { border-bottom: 1px solid var(--border-2); }
 .breakout-dossier-link {
   display: grid;
-  grid-template-columns: minmax(220px, 1.55fr) repeat(5, minmax(100px, 1fr));
+  grid-template-columns: minmax(210px, 1.45fr) repeat(6, minmax(92px, 1fr));
   align-items: center;
   gap: 0;
   min-width: 0;
@@ -8172,4 +8172,21 @@ html.cb-route-pending.pt-enter main { animation: none; }
   .breakout-preview-facts > div:last-child { grid-column: span 2; }
   .breakout-preview-facts strong { font-size: 12.5px; white-space: nowrap; }
   .breakout-preview-facts span { font-size: 9px; white-space: nowrap; }
+}
+
+/* Verified records: sixth Chain fact fills the phone grid (3×2, no empty
+   cell); logo + name sit on one precise baseline inside the cell. */
+.breakout-chain-value { display: flex; align-items: center; min-height: 20px; margin-top: 3px; }
+.breakout-preview-facts .breakout-chain-value .chain-badge {
+  display: inline-flex; align-items: center; gap: 7px; min-width: 0;
+  font-size: 12.5px; font-weight: 650; letter-spacing: 0; text-transform: none;
+  color: var(--ink); white-space: nowrap;
+}
+.breakout-preview-facts .breakout-chain-value .chain-badge-logo { width: 20px; height: 20px; flex: none; }
+.breakout-preview-facts .breakout-chain-value .chain-badge-name {
+  font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .breakout-preview-facts > div:last-child { grid-column: auto; }
 }

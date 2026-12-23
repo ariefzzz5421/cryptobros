@@ -188,7 +188,7 @@ test('token breakout: compact dossiers, milestone sort/filter, sources bottom, E
   assert.match(page, /<main class="wrap breakout-page" data-no-i18n>/);
   assert.match(page, /Verified records/);
   assert.match(page, /id="breakoutSort"/);
-  assert.match(page, /Newest \$100M crossing/);
+  assert.match(page, /Newest to hit \$100M/);
   assert.match(page, /id="breakoutMilestoneFilter"/);
   assert.match(page, /id="breakoutChainFilter"/);
   assert.ok(page.indexOf('breakout-source-note') > page.indexOf('method-disclosure'));
@@ -196,8 +196,8 @@ test('token breakout: compact dossiers, milestone sort/filter, sources bottom, E
   assert.match(js, /Intl\.DateTimeFormat\('en-US'/);
   assert.doesNotMatch(js, /breakout-card-sources/);
   assert.doesNotMatch(js, /Open dossier/);
-  /* Fact order: Launch → Crossing → Launch→ATH → Price ATH → Peak. */
-  const factOrder = ["'Launch'", "'Crossing'", "'Launch → ATH'", "'Price ATH'", "'Peak'"]
+  /* Fact order: Launch → Hit $100M → Launch→ATH → Price ATH → Peak MCap → Chain. */
+  const factOrder = ["'Launch'", "'Hit $100M'", "'Launch → ATH'", "'Price ATH'", "'Peak MCap'", "'Chain'"]
     .map((label) => js.indexOf(label, js.indexOf('breakout-preview-facts')));
   assert.ok(factOrder.every((pos, i) => pos > 0 && (i === 0 || pos > factOrder[i - 1])));
   /* Only the 2026-launch mark, right of the title; short 5-digit price. */
