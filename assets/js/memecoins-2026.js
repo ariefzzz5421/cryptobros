@@ -19,6 +19,44 @@ const TOKEN_LOGOS = {
   test: 'https://coin-images.coingecko.com/coins/images/54274/large/Test.png',
   'czs-dog': 'https://coin-images.coingecko.com/coins/images/54400/large/broccoli.jpg',
   'binance-life': 'https://coin-images.coingecko.com/coins/images/69848/large/%E5%B8%81%E5%AE%89%E4%BA%BA%E7%94%9F.png',
+  "shiba-inu": "https://coin-images.coingecko.com/coins/images/11939/large/shiba.png",
+  "hoge-finance": "https://coin-images.coingecko.com/coins/images/14360/large/hoge.jpg",
+  "akita-inu": "https://coin-images.coingecko.com/coins/images/14115/large/akita.png",
+  "kishu-inu": "https://coin-images.coingecko.com/coins/images/14890/large/uVLzCoP.png",
+  "samoyedcoin": "https://coin-images.coingecko.com/coins/images/15051/large/IXeEj5e.png",
+  "dogelon-mars": "https://coin-images.coingecko.com/coins/images/14962/large/6GxcPRo3_400x400.jpg",
+  "catecoin": "https://coin-images.coingecko.com/coins/images/15364/large/logo.png",
+  "saitama-inu": "/assets/img/brand/crypto-bros-hex.svg",
+  "baby-doge-coin": "https://coin-images.coingecko.com/coins/images/16125/large/babydoge.jpg",
+  "floki": "https://coin-images.coingecko.com/coins/images/16746/large/PNG_image.png",
+  "evergrow-coin": "/assets/img/brand/crypto-bros-hex.svg",
+  "bonk": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg",
+  "pepe": "https://coin-images.coingecko.com/coins/images/29850/large/pepe-token.jpeg",
+  "arbdoge-ai": "https://coin-images.coingecko.com/coins/images/29852/large/photo_2023-04-18_14-25-28.jpg",
+  "turbo": "https://coin-images.coingecko.com/coins/images/30117/large/TurboMark-QL_200.png",
+  "bob-token": "https://coin-images.coingecko.com/coins/images/29929/large/bob.png",
+  "milady-meme-coin": "https://coin-images.coingecko.com/coins/images/30194/large/LADYS_Clean.png",
+  "harrypotterobamasonic10inu": "https://coin-images.coingecko.com/coins/images/30323/large/hpos10i_logo_casino_night-dexview.png",
+  "grok-2": "https://coin-images.coingecko.com/coins/images/32788/large/Design_ohne_Titel-4_Kopie_11.png",
+  "dogwifcoin": "https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg",
+  "coq-inu": "https://coin-images.coingecko.com/coins/images/33511/large/Coin_CoqInu_1200px.png",
+  "analos": "https://coin-images.coingecko.com/coins/images/33855/large/image_4_%286%29.png",
+  "silly-dragon": "https://coin-images.coingecko.com/coins/images/33698/large/image.png",
+  "popcat": "https://coin-images.coingecko.com/coins/images/33760/large/image.jpg",
+  "toshi": "https://coin-images.coingecko.com/coins/images/31126/large/Toshi_Logo_-_Circular.png",
+  "degen-base": "https://coin-images.coingecko.com/coins/images/34515/large/degen.png",
+  "based-brett": "https://coin-images.coingecko.com/coins/images/35529/large/1000050750.png",
+  "mog-coin": "https://coin-images.coingecko.com/coins/images/31059/large/MOG_LOGO_200x200.png",
+  "book-of-meme": "https://coin-images.coingecko.com/coins/images/36071/large/bome.png",
+  "cat-in-a-dogs-world": "https://coin-images.coingecko.com/coins/images/36440/large/MEW.png",
+  "gigachad-2": "https://coin-images.coingecko.com/coins/images/34755/large/IMG_0015.png",
+  "first-neiro-on-ethereum": "https://coin-images.coingecko.com/coins/images/39488/large/neiro.jpg",
+  "moo-deng": "https://coin-images.coingecko.com/coins/images/50264/large/MOODENG.jpg",
+  "spx6900": "https://coin-images.coingecko.com/coins/images/31401/large/centeredcoin_%281%29.png",
+  "goatseus-maximus": "https://coin-images.coingecko.com/coins/images/50717/large/GOAT_LOGO_NEW.jpg",
+  "fartcoin": "https://coin-images.coingecko.com/coins/images/50891/large/fart.jpg",
+  "peanut-the-squirrel": "https://coin-images.coingecko.com/coins/images/51301/large/Peanut_the_Squirrel.png",
+  "pudgy-penguins": "https://coin-images.coingecko.com/coins/images/52622/large/PUDGY_PENGUINS_PENGU_PFP.png",
 };
 
 /* This research page stays in English even when the site language is
@@ -61,12 +99,9 @@ const daysBetween = (start, end) => {
 };
 const milestoneKind = (event) => {
   const year = String(event.launchAt || '').slice(0, 4);
-  return year === '2026' || year === '2025' ? `${year}-launch` : 'prior-launch';
+  return /^20\d\d$/.test(year) ? `${year}-launch` : 'prior-launch';
 };
-const launchBadge = (event) => {
-  const kind = milestoneKind(event);
-  return kind === 'prior-launch' ? null : `${kind.slice(0, 4)} launch`;
-};
+const launchBadge = (event) => `${String(event.launchAt || '').slice(0, 4)} launch`;
 
 function visibleRecords() {
   const sort = $('breakoutSort')?.value || 'milestone-desc';
@@ -80,6 +115,7 @@ function visibleRecords() {
   return filtered.sort((a, b) => {
     if (sort === 'milestone-asc') return (timeOf(a.crossedAt) ?? Infinity) - (timeOf(b.crossedAt) ?? Infinity) || byName(a, b);
     if (sort === 'peak-desc') return (b.documentedPeak || 0) - (a.documentedPeak || 0) || byName(a, b);
+    if (sort === 'peak-fdv-desc') return (b.peakFdv?.value || 0) - (a.peakFdv?.value || 0) || byName(a, b);
     if (sort === 'crossing-fastest') return daysBetween(a.launchAt, a.crossedAt) - daysBetween(b.launchAt, b.crossedAt) || byName(a, b);
     if (sort === 'ath-fastest') {
       const aDays = Number.isFinite(a.priceAth?.daysFromLaunch) ? a.priceAth.daysFromLaunch : Infinity;
@@ -125,8 +161,9 @@ function renderCard(event, index) {
           ),
         ),
       ),
-      /* Order: Launch → Hit $100M → Launch→ATH → Price ATH → Peak MCap → Chain.
-         Six facts fill the phone 3×2 grid with no empty cell. */
+      /* Order: Launch → Hit $100M → Launch→ATH → Price ATH → Peak MCap → Peak FDV.
+         Six facts fill the phone 3×2 grid with no empty cell. Chain stays in
+         the title row (symbol · chain badge) and the chain filter. */
       el('div', { class: 'breakout-preview-facts', 'aria-label': 'Milestone facts' },
         el('div', {},
           el('span', {}, 'Launch'),
@@ -134,15 +171,17 @@ function renderCard(event, index) {
         ),
         el('div', {},
           el('span', {}, 'Hit $100M'),
-          el('strong', {}, fmtDate(event.crossedAt)),
-          Number.isFinite(crossingDays) ? el('small', {}, `${crossingDays}d after launch`) : null,
+          el('strong', {}, event.crossedExact === false ? `By ${fmtDate(event.crossedAt)}` : fmtDate(event.crossedAt)),
+          event.crossedExact === false
+            ? el('small', {}, 'Exact first crossing unavailable')
+            : Number.isFinite(crossingDays) ? el('small', {}, `${crossingDays}d after launch`) : null,
         ),
         el('div', {},
           el('span', {}, 'Launch → ATH'),
           el('strong', { class: 'num' }, Number.isFinite(priceAth?.daysFromLaunch)
             ? `${priceAth.daysFromLaunch} days`
             : '—'),
-          el('small', {}, priceAth ? 'CoinGecko' : 'Unavailable'),
+          el('small', {}, priceAth ? 'ATH record' : 'Unavailable'),
         ),
         el('div', {},
           el('span', {}, 'Price ATH'),
@@ -153,9 +192,10 @@ function renderCard(event, index) {
           el('span', {}, 'Peak MCap'),
           el('strong', { class: 'num' }, fmtUsd(event.documentedPeak, 0)),
         ),
-        el('div', { class: 'breakout-chain-fact' },
-          el('span', {}, 'Chain'),
-          el('strong', { class: 'breakout-chain-value' }, chainBadge(event.chain, { size: 20 })),
+        el('div', {},
+          el('span', {}, 'Peak FDV'),
+          el('strong', { class: 'num' }, event.peakFdv?.value ? fmtUsd(event.peakFdv.value, 0) : '—'),
+          el('small', {}, event.peakFdv ? 'ATH × total supply' : 'Unavailable'),
         ),
       ),
     ),

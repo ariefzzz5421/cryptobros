@@ -67,7 +67,12 @@ function renderCurrent(data) {
         el('strong', { class: 'num' }, Number.isFinite(ath?.daysFromLaunch)
           ? `${ath.daysFromLaunch} days`
           : 'Unavailable'),
-        el('small', {}, ath ? 'UTC calendar days · CoinGecko' : 'No sourced ATH date'),
+        el('small', {}, ath ? 'UTC calendar days · ATH record' : 'No sourced ATH date'),
+      ),
+      el('div', {},
+        el('span', {}, 'Peak FDV'),
+        el('strong', { class: 'num' }, record.peakFdv?.value ? fmtUsd(record.peakFdv.value) : 'Unavailable'),
+        el('small', {}, record.peakFdv ? 'Derived: ATH × total supply' : 'No sourced supply'),
       ),
     );
   }

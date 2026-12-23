@@ -199,8 +199,8 @@ test('token breakout: compact dossiers, milestone sort/filter, source hidden, En
   assert.match(js, /Intl\.DateTimeFormat\('en-US'/);
   assert.doesNotMatch(js, /breakout-card-sources/);
   assert.doesNotMatch(js, /Open dossier/);
-  /* Fact order: Launch → Hit $100M → Launch→ATH → Price ATH → Peak MCap → Chain. */
-  const factOrder = ["'Launch'", "'Hit $100M'", "'Launch → ATH'", "'Price ATH'", "'Peak MCap'", "'Chain'"]
+  /* Fact order: Launch → Hit $100M → Launch→ATH → Price ATH → Peak MCap → Peak FDV. */
+  const factOrder = ["'Launch'", "'Hit $100M'", "'Launch → ATH'", "'Price ATH'", "'Peak MCap'", "'Peak FDV'"]
     .map((label) => js.indexOf(label, js.indexOf('breakout-preview-facts')));
   assert.ok(factOrder.every((pos, i) => pos > 0 && (i === 0 || pos > factOrder[i - 1])));
   /* Only the 2026-launch mark, right of the title; short 5-digit price. */
@@ -219,7 +219,16 @@ test('token breakout: compact dossiers, milestone sort/filter, source hidden, En
     assert.match(server, new RegExp(`id: '${id}'`));
     assert.ok(fs.existsSync(new URL(`../2026-memecoins/${id}/index.html`, import.meta.url)), `${id} dossier`);
   }
-  assert.match(server, /windowStart: '2025-01-01'/);
+  assert.match(server, /windowStart: '2020-01-01'/);
+  assert.match(server, /peakFdv/);
+  assert.match(server, /dexFallbackCurrent/);
+  assert.match(js, /crossedExact/);
+  for (const id of ['shiba-inu', 'floki', 'bonk', 'pepe', 'dogwifcoin', 'popcat', 'book-of-meme', 'pudgy-penguins']) {
+    assert.match(server, new RegExp(`id: ['"]${id}['"]`));
+    assert.ok(fs.existsSync(new URL(`../2026-memecoins/${id}/index.html`, import.meta.url)), `${id} dossier`);
+  }
+  assert.match(page, /value="2020-launch">2020 launch/);
+  assert.match(page, /Tokens that hit \$100M in 2020–2026/);
   /* Chain filter is a logo dropdown; long chain names drop " Chain". */
   assert.match(page, /chain-dropdown-btn/);
   assert.match(js, /chainBadge\(chain, \{ size: 16 \}\)/);
