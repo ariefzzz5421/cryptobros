@@ -456,7 +456,8 @@ function decorateResearchCard(card) {
 }
 
 function decorateResearchCards(root = document) {
-  const selector = '.breakout-preview-card, .research-card, .nft-card';
+  /* Verified records rows carry no preview CTA: the whole row is the link. */
+  const selector = '.research-card, .nft-card';
   const cards = [
     ...(root.matches?.(selector) ? [root] : []),
     ...(root.querySelectorAll ? root.querySelectorAll(selector) : []),

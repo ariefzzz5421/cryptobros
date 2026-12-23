@@ -74,21 +74,6 @@ function visibleRecords() {
   });
 }
 
-function sourceRow(event) {
-  const evidence = Array.isArray(event.evidence) ? event.evidence.filter((item) => item?.label && item?.url) : [];
-  return el('div', { class: 'breakout-card-sources', 'aria-label': `Sources for ${event.name}` },
-    el('span', { class: 'breakout-source-label' }, 'Source'),
-    ...(evidence.length
-      ? evidence.map((item) => el('a', {
-        class: 'breakout-source-link',
-        href: item.url,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-      }, item.label, el('span', { 'aria-hidden': 'true' }, ' ↗')))
-      : [el('span', { class: 'breakout-source-empty' }, 'See dossier')]),
-  );
-}
-
 function renderCard(event, index) {
   const priceAth = event.priceAth;
   const registryToken = findToken({ id: event.marketId || event.id });
@@ -121,10 +106,6 @@ function renderCard(event, index) {
       ),
       el('div', { class: 'breakout-preview-facts', 'aria-label': 'Milestone facts' },
         el('div', {},
-          el('span', {}, 'Launch'),
-          el('strong', {}, fmtDate(event.launchAt)),
-        ),
-        el('div', {},
           el('span', {}, 'Crossing'),
           el('strong', {}, fmtDate(event.crossedAt)),
           Number.isFinite(crossingDays) ? el('small', {}, `${crossingDays}d after launch`) : null,
@@ -145,10 +126,12 @@ function renderCard(event, index) {
             : '—'),
           el('small', {}, priceAth ? 'CoinGecko' : 'Unavailable'),
         ),
+        el('div', {},
+          el('span', {}, 'Launch'),
+          el('strong', {}, fmtDate(event.launchAt)),
+        ),
       ),
-      el('span', { class: 'breakout-preview-cta', 'aria-hidden': 'true' }, 'Open dossier ↗'),
     ),
-    sourceRow(event),
   );
 }
 

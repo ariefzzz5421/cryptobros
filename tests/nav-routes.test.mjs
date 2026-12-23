@@ -194,9 +194,10 @@ test('token breakout: compact dossiers, milestone sort/filter, sources bottom, E
   assert.ok(page.indexOf('breakout-source-note') > page.indexOf('method-disclosure'));
   assert.doesNotMatch(page, /verified-line/);
   assert.match(js, /Intl\.DateTimeFormat\('en-US'/);
-  assert.match(js, /breakout-card-sources/);
-  assert.match(js, /event\.evidence/);
+  assert.doesNotMatch(js, /breakout-card-sources/);
+  assert.doesNotMatch(js, /Open dossier/);
+  assert.ok(js.indexOf("'Launch'") > js.indexOf("'Launch → ATH'"));
   assert.match(js, /milestone-desc/);
   assert.match(css, /\.breakout-controls/);
-  assert.match(css, /\.breakout-card-sources/);
+  assert.match(css, /\.breakout-preview-facts \{ grid-template-columns: repeat\(5, minmax\(0, 1fr\)\); gap: 0; \}/);
 });
