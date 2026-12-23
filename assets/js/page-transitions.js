@@ -29,7 +29,7 @@ import {
   showRouteLoader,
   hideRouteLoader,
   removeRouteLoader,
-} from './brand-motion.js?v=20261223l';
+} from './brand-motion.js?v=20261223m';
 
 const root = document.documentElement;
 const EXIT_MS = 240;

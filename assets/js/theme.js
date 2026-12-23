@@ -1,6 +1,6 @@
 import { refreshPalette } from './utils.js';
 import { initMotion } from './motion.js';
-import { initPageTransitions } from './page-transitions.js?v=20261223l';
+import { initPageTransitions } from './page-transitions.js?v=20261223m';
 import { initAppShell } from './app-shell.js';
 import { hydrateSourceLinks } from './source-brands.js';
 import { initI18n, t } from './i18n.js';
@@ -47,6 +47,12 @@ function commitTheme(theme, persist = false) {
     const label = t(next === 'light' ? 'theme.light' : 'theme.dark');
     button.setAttribute('aria-label', label);
     button.setAttribute('title', label);
+  });
+  /* Sidebar Light/Dark columns: exactly the active theme is pressed. */
+  document.querySelectorAll('[data-theme-choice]').forEach((button) => {
+    const active = button.dataset.themeChoice === theme;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
   });
 
   requestAnimationFrame(() => {
@@ -101,6 +107,11 @@ applyTheme(savedTheme() || (media.matches ? 'light' : 'dark'));
 initPageTransitions();
 
 document.addEventListener('click', (event) => {
+  const choice = event.target.closest('[data-theme-choice]');
+  if (choice) {
+    applyTheme(choice.dataset.themeChoice, true, choice);
+    return;
+  }
   const button = event.target.closest('[data-theme-toggle]');
   if (!button) return;
   applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true, button);
@@ -131,13 +142,13 @@ function initRouteBack() {
     back.href = parent;
     back.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>';
     const label = document.createElement('span');
-    label.textContent = t('common.back', 'Back');
+    label.textContent = path.startsWith('/2026-memecoins/') ? 'Back' : t('common.back', 'Back');
     back.append(label);
     row.append(back);
     main.prepend(row);
   }
   back.dataset.routeBack = '';
-  back.setAttribute('aria-label', t('common.back', 'Back'));
+  back.setAttribute('aria-label', path.startsWith('/2026-memecoins/') ? 'Back' : t('common.back', 'Back'));
 }
 
 document.addEventListener('click', (event) => {

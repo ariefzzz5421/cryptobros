@@ -2,9 +2,9 @@
    Navigation lives in a drawer opened by the three-line button that sits in
    the header. Every page keeps an empty <nav class="primary-nav">; the shell
    fills it from routes.js so a new route appears site-wide at once. The
-   drawer's last section is a Settings disclosure button: the theme
-   toggle and the language rows, which used to sit in the header, live
-   inside its collapsible panel. */
+   drawer foot has no Settings heading or disclosure: two full-width
+   theme columns (light/dark, icon centred) sit directly above a single
+   current-language row that opens the language popup. */
 
 import { ROUTE_COLUMNS, activeRoute } from './routes.js';
 import { t, mountLanguageSettings } from './i18n.js';
@@ -105,108 +105,49 @@ function buildColumns(nav, current, routeColumns = ROUTE_COLUMNS) {
   nav.replaceChildren(columns);
 }
 
-/* Gear + chevron for the settings disclosure button, stroked like the
-   route icons. */
-const SETTINGS_GEAR = `<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
-  <circle cx="12" cy="12" r="3"></circle>
-</svg>`;
-const SETTINGS_CHEVRON = `<svg class="nav-settings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>`;
+/* Separate sun and moon marks for the two theme columns. Unlike the
+   combined header glyph, each column always shows its own icon. */
+const THEME_CHOICE_ICONS = {
+  light: `<svg class="nav-theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>`,
+  dark: `<svg class="nav-theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path></svg>`,
+};
 
-/* One switch for the settings disclosure: flips the button's
-   aria-expanded, the section's open class (which the CSS animates) and
-   the panel's inert state, so a collapsed panel is unreachable by
-   keyboard or pointer. */
-function setSettingsOpen(section, open) {
-  const toggle = section.querySelector('.nav-settings-toggle');
-  const panel = section.querySelector('.nav-settings-panel');
-  if (!toggle || !panel) return;
-  toggle.setAttribute('aria-expanded', String(open));
-  section.classList.toggle('is-open', open);
-  if ('inert' in panel) panel.inert = !open;
-}
-
-/* The sun/moon glyph the theme toggle carries — the same artwork theme.js
-   paints into the static pages' toggles; the sidebar toggle is built after
-   theme.js has run its pass, so it brings its own copy. */
-const THEME_GLYPH = `<svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true">
-  <circle class="theme-glyph-sun" cx="12" cy="12" r="4"></circle>
-  <path class="theme-glyph-rays" d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
-  <path class="theme-glyph-moon" d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path>
-</svg>`;
-
-/* Settings section at the foot of the drawer: one disclosure button —
-   gear icon, the settings.title label, a chevron — over a collapsible
-   panel holding exactly what used to sit expanded here: a theme row (the
-   toggle is a plain [data-theme-toggle] button, so theme.js's delegated
-   click handler, icon pass and aria-label sync all keep working on it)
-   and the language rows mounted by i18n.js. The panel starts collapsed
-   on every build — page load and the localechange rebuild alike — and
-   closing the drawer collapses it again (see setOpen), so the drawer
-   always opens tidy. Rebuilt on localechange like the columns. */
-function buildSettings(nav) {
-  nav.querySelector('.nav-settings')?.remove();
+/* Drawer foot, shown directly with no Pengaturan/Settings heading:
+   1. Light | Dark as two equal full columns, icon only and centred.
+      theme.js owns the click (circle reveal from the tapped column),
+      persistence and aria-pressed sync via [data-theme-choice].
+   2. Below it, only the current language. i18n.js mounts that row and
+      owns the popup list plus the switch-confirmation popup.
+   Rebuilt on localechange like the route columns. */
+function buildPreferences(nav) {
+  nav.querySelector('.nav-preferences')?.remove();
   const section = document.createElement('section');
-  section.className = 'nav-settings';
+  section.className = 'nav-preferences';
 
-  const toggle = document.createElement('button');
-  toggle.className = 'nav-settings-toggle';
-  toggle.type = 'button';
-  toggle.id = 'navSettingsToggle';
-  toggle.setAttribute('aria-expanded', 'false');
-  toggle.setAttribute('aria-controls', 'navSettingsPanel');
-  toggle.innerHTML = SETTINGS_GEAR;
-  const toggleLabel = document.createElement('span');
-  toggleLabel.className = 'nav-settings-toggle-label';
-  toggleLabel.textContent = t('settings.title');
-  toggle.append(toggleLabel);
-  toggle.insertAdjacentHTML('beforeend', SETTINGS_CHEVRON);
-  section.append(toggle);
+  const themeGrid = document.createElement('div');
+  themeGrid.className = 'nav-theme-columns';
+  themeGrid.setAttribute('role', 'group');
+  themeGrid.setAttribute('aria-label', t('settings.theme'));
+  for (const choice of ['light', 'dark']) {
+    const button = document.createElement('button');
+    button.className = 'nav-theme-choice';
+    button.type = 'button';
+    button.dataset.themeChoice = choice;
+    const active = document.documentElement.dataset.theme === choice;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+    const label = t(choice === 'light' ? 'theme.lightName' : 'theme.darkName');
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+    button.innerHTML = THEME_CHOICE_ICONS[choice];
+    themeGrid.append(button);
+  }
+  section.append(themeGrid);
 
-  const panel = document.createElement('div');
-  panel.className = 'nav-settings-panel';
-  panel.id = 'navSettingsPanel';
-  panel.setAttribute('role', 'region');
-  panel.setAttribute('aria-labelledby', 'navSettingsToggle');
-  const inner = document.createElement('div');
-  inner.className = 'nav-settings-panel-inner';
-  panel.append(inner);
-  section.append(panel);
-
-  const themeRow = document.createElement('div');
-  themeRow.className = 'nav-setting-row';
-  const themeLabel = document.createElement('span');
-  themeLabel.className = 'nav-setting-label';
-  themeLabel.textContent = t('settings.theme');
-  const themeToggle = document.createElement('button');
-  themeToggle.className = 'theme-toggle';
-  themeToggle.type = 'button';
-  themeToggle.dataset.themeToggle = '';
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  const themeToggleLabel = t(next === 'light' ? 'theme.light' : 'theme.dark');
-  themeToggle.setAttribute('aria-label', themeToggleLabel);
-  themeToggle.setAttribute('title', themeToggleLabel);
-  themeToggle.innerHTML = THEME_GLYPH;
-  themeRow.append(themeLabel, themeToggle);
-  inner.append(themeRow);
-
-  const languageRow = document.createElement('div');
-  languageRow.className = 'nav-setting-row';
-  const languageLabel = document.createElement('span');
-  languageLabel.className = 'nav-setting-label';
-  languageLabel.textContent = t('language.label');
-  languageRow.append(languageLabel);
-  inner.append(languageRow);
-
-  const options = document.createElement('div');
-  options.className = 'nav-language-options';
-  inner.append(options);
-  mountLanguageSettings(options);
-
-  toggle.addEventListener('click', () => {
-    setSettingsOpen(section, toggle.getAttribute('aria-expanded') !== 'true');
-  });
-  setSettingsOpen(section, false);
+  const language = document.createElement('div');
+  language.className = 'nav-language-current';
+  section.append(language);
+  mountLanguageSettings(language);
 
   nav.append(section);
 }
@@ -218,7 +159,7 @@ export function initAppShell() {
   nav.id ||= 'primaryNavigation';
   nav.setAttribute('aria-label', t('nav.primary'));
   buildColumns(nav, activeRoute());
-  buildSettings(nav);
+  buildPreferences(nav);
   const brand = document.querySelector('.brand');
   const brandTitle = brand?.querySelector('h1');
   const brandMark = brand?.querySelector('.brand-mark');
@@ -254,12 +195,6 @@ export function initAppShell() {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? t('nav.close') : t('nav.open'));
     backdrop.hidden = !open;
-    /* The settings panel never outlives the drawer: closing the drawer
-       collapses it, so the next open starts tidy. */
-    if (!open) {
-      const settings = nav.querySelector('.nav-settings');
-      if (settings) setSettingsOpen(settings, false);
-    }
     if (open) {
       requestAnimationFrame(() => (nav.querySelector('[aria-current="page"]') || nav.querySelector('a'))?.focus());
     } else if (returnFocus) {
@@ -287,12 +222,12 @@ export function initAppShell() {
     try {
       const fresh = await import(`./routes.js?v=${Date.now()}`);
       buildColumns(nav, fresh.activeRoute(), fresh.ROUTE_COLUMNS);
-      buildSettings(nav);
+      buildPreferences(nav);
     } catch { /* keep the restored drawer rather than blanking it */ }
   });
   window.addEventListener('localechange', () => {
     buildColumns(nav, activeRoute());
-    buildSettings(nav);
+    buildPreferences(nav);
     nav.setAttribute('aria-label', t('nav.primary'));
     backdrop.setAttribute('aria-label', t('nav.dismiss'));
     toggle.setAttribute('aria-label', document.body.hasAttribute('data-nav-open') ? t('nav.close') : t('nav.open'));

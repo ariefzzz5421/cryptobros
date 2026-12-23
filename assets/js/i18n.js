@@ -19,7 +19,7 @@ const COPY = {
     'brand.nftSub': 'Sourced NFT floor research', 'brand.launchpadSub': 'Contract-first launchpad research',
     'brand.sentimentSub': 'Platform volume, revenue, and momentum', 'brand.breakoutSub': '2026 threshold-event research',
     'brand.nft2026Sub': 'Sourced NFT floor research',
-    'theme.light': 'Switch to light theme', 'theme.dark': 'Switch to dark theme',
+    'theme.light': 'Switch to light theme', 'theme.dark': 'Switch to dark theme', 'theme.lightName': 'Light theme', 'theme.darkName': 'Dark theme',
     'language.label': 'Language', 'language.choose': 'Choose language', 'language.current': 'Current language: {language}',
     'language.switchPrompt': 'Switch language to {name}?', 'language.switchConfirm': 'Switch', 'language.cancel': 'Cancel',
     'settings.title': 'Settings', 'settings.theme': 'Theme',
@@ -541,7 +541,7 @@ const COPY = {
     'brand.nftSub': 'Riset floor NFT bersumber', 'brand.launchpadSub': 'Riset launchpad berbasis kontrak',
     'brand.sentimentSub': 'Volume, pendapatan, dan momentum platform', 'brand.breakoutSub': 'Riset peristiwa ambang 2026',
     'brand.nft2026Sub': 'Riset floor NFT bersumber',
-    'theme.light': 'Ganti ke tema terang', 'theme.dark': 'Ganti ke tema gelap',
+    'theme.light': 'Ganti ke tema terang', 'theme.dark': 'Ganti ke tema gelap', 'theme.lightName': 'Tema terang', 'theme.darkName': 'Tema gelap',
     'language.label': 'Bahasa', 'language.choose': 'Pilih bahasa', 'language.current': 'Bahasa saat ini: {language}',
     'language.switchPrompt': 'Ganti bahasa ke {name}?', 'language.switchConfirm': 'Ganti', 'language.cancel': 'Batal',
     'settings.title': 'Pengaturan', 'settings.theme': 'Tema',
@@ -1063,7 +1063,7 @@ const COPY = {
     'brand.nftSub': '有来源的 NFT 地板价研究', 'brand.launchpadSub': '合约优先的发射平台研究',
     'brand.sentimentSub': '平台成交量、收入与动能', 'brand.breakoutSub': '2026 年阈值事件研究',
     'brand.nft2026Sub': '有来源支撑的 NFT 地板价研究',
-    'theme.light': '切换到浅色主题', 'theme.dark': '切换到深色主题',
+    'theme.light': '切换到浅色主题', 'theme.dark': '切换到深色主题', 'theme.lightName': '浅色主题', 'theme.darkName': '深色主题',
     'language.label': '语言', 'language.choose': '选择语言', 'language.current': '当前语言：{language}',
     'language.switchPrompt': '将语言切换为{name}？', 'language.switchConfirm': '切换', 'language.cancel': '取消',
     'settings.title': '设置', 'settings.theme': '主题',
@@ -1585,7 +1585,7 @@ const COPY = {
     'brand.nftSub': '出典付き NFT フロア調査', 'brand.launchpadSub': 'コントラクト優先のローンチパッド調査',
     'brand.sentimentSub': 'プラットフォームの出来高・収益・動向', 'brand.breakoutSub': '2026 年の閾値イベント調査',
     'brand.nft2026Sub': '出典付き NFT フロア調査',
-    'theme.light': 'ライトテーマに切り替え', 'theme.dark': 'ダークテーマに切り替え',
+    'theme.light': 'ライトテーマに切り替え', 'theme.dark': 'ダークテーマに切り替え', 'theme.lightName': 'ライトテーマ', 'theme.darkName': 'ダークテーマ',
     'language.label': '言語', 'language.choose': '言語を選択', 'language.current': '現在の言語: {language}',
     'language.switchPrompt': '言語を{name}に切り替えますか？', 'language.switchConfirm': '切り替える', 'language.cancel': 'キャンセル',
     'settings.title': '設定', 'settings.theme': 'テーマ',
@@ -2256,16 +2256,103 @@ function openLangConfirm(code, option) {
   state.cancel.focus({ preventScroll: true });
 }
 
-/* The language control lives in the sidebar's settings section (built by
-   app-shell.js), not in the header. This mounts the four locale rows —
-   flag + native name, the active one checked — into the container the
-   shell provides, with the same radio-menu semantics, persistence and
-   keyboard handling the old header menu had. */
-export function mountLanguageSettings(container) {
-  if (!container) return;
-  container.replaceChildren();
-  container.setAttribute('role', 'menu');
-  container.setAttribute('aria-label', t('language.choose'));
+/* The language control lives at the drawer foot (built by app-shell.js),
+   not in the header. The sidebar shows ONLY the current language; tapping
+   it opens this popup list. Picking a different language closes the list
+   and opens the confirmation popup above — the switch itself only runs
+   from that confirmation. The popup is a module singleton on <body>,
+   marked data-no-i18n, with every label re-read from t() on each open. */
+let langPicker = null;
+
+function buildLangPicker() {
+  const overlay = document.createElement('div');
+  overlay.className = 'lang-picker-overlay';
+  overlay.hidden = true;
+  overlay.dataset.noI18n = '';
+  const panel = document.createElement('div');
+  panel.className = 'lang-picker';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-modal', 'true');
+  const head = document.createElement('div');
+  head.className = 'lang-picker-head';
+  const title = document.createElement('span');
+  title.className = 'lang-picker-title';
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.className = 'lang-picker-close';
+  closeButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>';
+  head.append(title, closeButton);
+  const list = document.createElement('div');
+  list.className = 'lang-picker-list';
+  list.setAttribute('role', 'menu');
+  panel.append(head, list);
+  overlay.append(panel);
+  document.body.append(overlay);
+
+  const state = { overlay, panel, title, closeButton, list, returnTo: null };
+  const close = ({ restoreFocus = true } = {}) => {
+    overlay.hidden = true;
+    state.returnTo?.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && state.returnTo?.isConnected) state.returnTo.focus({ preventScroll: true });
+    state.returnTo = null;
+  };
+  state.close = close;
+  closeButton.addEventListener('click', () => close());
+  overlay.addEventListener('click', (event) => {
+    if (event.target === overlay) close();
+  });
+  list.addEventListener('click', (event) => {
+    const option = event.target.closest('[data-language-option]');
+    if (!option) return;
+    const code = option.dataset.languageOption;
+    const returnTo = state.returnTo;
+    if (code === locale) {
+      close();
+      return;
+    }
+    close({ restoreFocus: false });
+    openLangConfirm(code, returnTo);
+  });
+  overlay.addEventListener('keydown', (event) => {
+    const options = [...list.querySelectorAll('[data-language-option]')];
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+      return;
+    }
+    if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key) && options.length) {
+      event.preventDefault();
+      const current = Math.max(0, options.indexOf(document.activeElement));
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1
+        : (current + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+      options[next]?.focus();
+      return;
+    }
+    if (event.key === 'Tab') {
+      const focusable = [closeButton, ...options];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+  return state;
+}
+
+function openLangPicker(returnTo) {
+  if (!langPicker) langPicker = buildLangPicker();
+  const state = langPicker;
+  state.returnTo = returnTo || null;
+  state.title.textContent = t('language.choose');
+  state.panel.setAttribute('aria-label', t('language.choose'));
+  state.closeButton.setAttribute('aria-label', t('language.cancel'));
+  state.list.setAttribute('aria-label', t('language.choose'));
+  state.list.replaceChildren();
   for (const code of SUPPORTED_LOCALES) {
     const option = document.createElement('button');
     option.className = 'language-option';
@@ -2280,29 +2367,37 @@ export function mountLanguageSettings(container) {
     label.className = 'language-option-label';
     label.textContent = LANGUAGE_NAMES[code];
     option.append(label);
-    container.append(option);
+    state.list.append(option);
   }
-  container.addEventListener('click', (event) => {
-    const option = event.target.closest('[data-language-option]');
-    if (!option) return;
-    const code = option.dataset.languageOption;
-    if (code === locale) return;
-    openLangConfirm(code, option);
-  });
-  container.addEventListener('keydown', (event) => {
-    const options = [...container.querySelectorAll('[data-language-option]')];
-    const current = Math.max(0, options.indexOf(document.activeElement));
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      document.querySelector('.nav-launcher')?.focus({ preventScroll: true });
-    }
-    if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
-      event.preventDefault();
-      const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1
-        : (current + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
-      options[next]?.focus();
-    }
-  });
+  returnTo?.setAttribute('aria-expanded', 'true');
+  state.overlay.hidden = false;
+  (state.list.querySelector('.is-active') || state.list.querySelector('[data-language-option]'))
+    ?.focus({ preventScroll: true });
+}
+
+/* Mounts the single current-language row into the container the shell
+   provides: flag + native name + chevron, nothing else. */
+export function mountLanguageSettings(container) {
+  if (!container) return;
+  container.replaceChildren();
+  const button = document.createElement('button');
+  button.className = 'language-current-button';
+  button.type = 'button';
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-label', `${t('language.label')}: ${LANGUAGE_NAMES[locale]}`);
+  const flag = localeFlagImage(locale);
+  if (flag) button.append(flag);
+  const label = document.createElement('span');
+  label.className = 'language-option-label';
+  label.textContent = LANGUAGE_NAMES[locale];
+  const chevron = document.createElement('span');
+  chevron.className = 'language-current-chevron';
+  chevron.setAttribute('aria-hidden', 'true');
+  chevron.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>';
+  button.append(label, chevron);
+  button.addEventListener('click', () => openLangPicker(button));
+  container.append(button);
 }
 
 export function setLocale(next) {

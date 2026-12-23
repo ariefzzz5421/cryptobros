@@ -162,3 +162,41 @@ test('tokenomics and API pages use the main shell, favicon and nav', () => {
     assert.match(page, /assets\/js\/theme\.js/, rel);
   }
 });
+
+test('drawer foot: no Settings disclosure, two theme columns, current language only', () => {
+  const shell = fs.readFileSync(new URL('../assets/js/app-shell.js', import.meta.url), 'utf8');
+  const i18n = fs.readFileSync(new URL('../assets/js/i18n.js', import.meta.url), 'utf8');
+  const theme = fs.readFileSync(new URL('../assets/js/theme.js', import.meta.url), 'utf8');
+  const css = fs.readFileSync(new URL('../assets/css/style.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(shell, /nav-settings-toggle|navSettingsPanel|settings\.title/);
+  assert.match(shell, /nav-theme-columns/);
+  assert.match(shell, /\['light', 'dark'\]/);
+  assert.match(shell, /dataset\.themeChoice = choice/);
+  assert.match(theme, /data-theme-choice/);
+  assert.match(theme, /aria-pressed/);
+  assert.match(css, /\.nav-theme-columns\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\)/s);
+  assert.match(css, /\.nav-theme-choice\s*\{[^}]*place-items: center;[^}]*width: 100%/s);
+  assert.match(i18n, /language-current-button/);
+  assert.match(i18n, /lang-picker-overlay/);
+  assert.match(i18n, /openLangConfirm\(code, returnTo\)/);
+});
+
+test('token breakout: compact dossiers, milestone sort/filter, sources bottom, English', () => {
+  const page = fs.readFileSync(new URL('../2026-memecoins/index.html', import.meta.url), 'utf8');
+  const js = fs.readFileSync(new URL('../assets/js/memecoins-2026.js', import.meta.url), 'utf8');
+  const css = fs.readFileSync(new URL('../assets/css/style.css', import.meta.url), 'utf8');
+  assert.match(page, /<main class="wrap breakout-page" data-no-i18n>/);
+  assert.match(page, /Verified records/);
+  assert.match(page, /id="breakoutSort"/);
+  assert.match(page, /Newest \$100M crossing/);
+  assert.match(page, /id="breakoutMilestoneFilter"/);
+  assert.match(page, /id="breakoutChainFilter"/);
+  assert.ok(page.indexOf('breakout-source-note') > page.indexOf('method-disclosure'));
+  assert.doesNotMatch(page, /verified-line/);
+  assert.match(js, /Intl\.DateTimeFormat\('en-US'/);
+  assert.match(js, /breakout-card-sources/);
+  assert.match(js, /event\.evidence/);
+  assert.match(js, /milestone-desc/);
+  assert.match(css, /\.breakout-controls/);
+  assert.match(css, /\.breakout-card-sources/);
+});

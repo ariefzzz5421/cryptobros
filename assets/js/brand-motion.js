@@ -1,7 +1,7 @@
 const INTRO_KEY = 'cryptobros-intro-seen';
 const INTRO_MS = 1300;
 const FAILSAFE_MS = 2200;
-const BRAND_MOTION_CSS = '/assets/css/brand-motion.css?v=20261223l';
+const BRAND_MOTION_CSS = '/assets/css/brand-motion.css?v=20261223m';
 
 let routeLoaderHideTimer = null;
 
@@ -44,16 +44,11 @@ export function showRouteLoader({ arrival = false } = {}) {
     loader = document.createElement('div');
     loader.className = 'cb-route-loader';
     loader.setAttribute('aria-hidden', 'true');
-    /* Scoped route loading: hairline + layout-matched skeleton in the
+    /* Scoped route loading: hairline + Official Logo Matrix 3x3 in the
        content area only. The navbar stays mounted and visible; this is
        never a full-screen splash (that is the once-per-session intro). */
     loader.innerHTML = '<span class="cb-route-bar"></span>'
-      + '<div class="cb-route-skeleton">'
-      + '<span class="cb-skel cb-skel-title"></span>'
-      + '<span class="cb-skel cb-skel-line"></span>'
-      + '<div class="cb-skel-grid">'
-      + '<span class="cb-skel cb-skel-card"></span>'.repeat(4)
-      + '</div><span class="cb-skel cb-skel-panel"></span></div>';
+      + '<div class="cb-route-matrix">' + logoMatrixMarkup('Loading page') + '</div>';
     document.body.append(loader);
   }
 

@@ -22,7 +22,7 @@
     <div class="head-actions"></div>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap breakout-page" data-no-i18n>
   <section class="route-hero compact-route-hero">
     <div>
       <h2 data-i18n="meme2026.title">$100M crossings in 2026</h2>
@@ -30,9 +30,25 @@
       <p class="hero-meta"><strong id="verifiedCount">—</strong> <span>verified events · research cutoff 11 Aug 2026</span></p>
     </div>
   </section>
-  <p class="verified-line"><span class="dot"></span><span id="researchState">Checking live CoinGecko snapshots while preserving documented threshold evidence.</span></p>
   <section class="breakout-section" id="breakouts">
-    <div class="panel-head"><div><h2>Verified records</h2><p class="panel-sub">Only the decision-useful facts are shown here. Open a token for its full evidence trail.</p></div></div>
+    <div class="panel-head breakout-head-row"><div><h2>Verified records</h2><p class="panel-sub">Compact dossiers sorted by milestone. Open a token for its full evidence trail.</p></div><p class="breakout-result-count" id="breakoutResultCount" aria-live="polite">—</p></div>
+    <div class="breakout-controls" aria-label="Verified record controls">
+      <label class="breakout-control"><span>Sort milestone</span><select id="breakoutSort">
+        <option value="milestone-desc" selected>Newest $100M crossing</option>
+        <option value="milestone-asc">Oldest $100M crossing</option>
+        <option value="peak-desc">Highest peak market cap</option>
+        <option value="crossing-fastest">Fastest launch → $100M</option>
+        <option value="ath-fastest">Fastest launch → ATH</option>
+      </select></label>
+      <label class="breakout-control"><span>Milestone</span><select id="breakoutMilestoneFilter">
+        <option value="all" selected>All milestones</option>
+        <option value="2026-launch">2026 launch</option>
+        <option value="prior-launch">Prior launch · crossed in 2026</option>
+      </select></label>
+      <label class="breakout-control"><span>Chain</span><select id="breakoutChainFilter">
+        <option value="all" selected>All chains</option>
+      </select></label>
+    </div>
     <div class="breakout-list" id="breakoutList"><div class="panel-loading">Loading research data…</div></div>
   </section>
   <details class="panel method-disclosure">
@@ -44,6 +60,7 @@
       <li>Conflicting or single-source claims remain excluded until corroborated.</li>
     </ol>
   </details>
+  <p class="breakout-source-note"><span class="dot" aria-hidden="true"></span><span><strong>Source:</strong> <span id="researchState">Checking live CoinGecko snapshots while preserving documented threshold evidence.</span> Evidence for each record is linked at the bottom of its dossier.</span></p>
 </main>
 <footer class="site-foot wrap"><p>Live snapshots: CoinGecko · threshold evidence is linked per token</p><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="module" src="/assets/js/theme.js"></script>

@@ -22,7 +22,7 @@ test('Logo Matrix wave is diagonal and starts mid-cycle', () => {
   assert.doesNotMatch(css, /cb-route-pending body > \*/);
   assert.match(css, /\.cb-route-loader \{[\s\S]*?top: var\(--head-h/);
   assert.match(css, /\.cb-route-bar \{[\s\S]*?height: 2px;/);
-  assert.match(css, /\.cb-skel-card/);
+  assert.doesNotMatch(css, /\.cb-skel/);
 });
 
 test('route loader lifecycle cannot trap or flash the destination', () => {
@@ -135,7 +135,8 @@ test('route loading scoped: navbar stays, drawer closes instantly, launchpad nul
   const brand = read('assets/js/brand-motion.js');
   const launchpads = read('assets/js/launchpads-page.js');
   const style = read('assets/css/style.css');
-  assert.match(brand, /cb-route-skeleton/);
+  assert.match(brand, /cb-route-matrix/);
+  assert.doesNotMatch(brand, /cb-route-skeleton|cb-skel/);
   assert.match(brand, /cb-route-bar/);
   assert.match(transitions, /removeAttribute\('data-nav-open'\)/);
   assert.match(style, /html\.pt-enter main \{ animation: page-enter 240ms/);

@@ -129,7 +129,7 @@ html.cb-intro-pending .cb-intro.is-leaving {
 
 /* Route loading is scoped to the content area: the navbar stays
    anchored and visible, a 2px hairline runs at the very top, and a
-   layout-matched skeleton fills the area below the header. The
+   Official Logo Matrix fills the area below the header. The
    full-screen splash is the intro only, once per session. */
 html.cb-route-pending main,
 html.cb-route-pending footer {
@@ -165,43 +165,19 @@ html.cb-route-pending footer {
   60% { transform: scaleX(.62); }
   100% { transform: scaleX(.85); }
 }
-.cb-route-skeleton {
-  width: min(1280px, 100%);
-  margin: 0 auto;
-  padding: 28px 20px;
-  display: grid;
-  gap: 14px;
+.cb-route-matrix {
+  min-height: min(65vh, calc(100svh - var(--head-h, 58px)));
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.cb-skel {
-  display: block;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 12px;
-  background: rgba(255,255,255,.05);
-  animation: cb-skel-pulse 1.4s ease-in-out infinite;
-}
-html[data-theme="light"] .cb-skel {
-  border-color: rgba(0,0,0,.08);
-  background: rgba(0,0,0,.05);
-}
-.cb-skel-title { width: min(420px, 72%); height: 38px; }
-.cb-skel-line { width: min(640px, 92%); height: 16px; }
-.cb-skel-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-@media (min-width: 760px) { .cb-skel-grid { grid-template-columns: repeat(4, 1fr); } }
-.cb-skel-card { height: 108px; }
-.cb-skel-panel { height: 260px; }
-@keyframes cb-skel-pulse {
-  0%, 100% { opacity: .55; }
-  50% { opacity: 1; }
-}
+.cb-route-matrix .cb-logo-matrix { --cb-matrix-size: 56px; gap: 3px; }
+.cb-route-matrix .cb-logo-matrix > span { border-radius: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   html.cb-intro-pending .cb-intro { display: none !important; }
   .cb-logo-matrix > span { animation: none; opacity: 1; transform: none; will-change: auto; }
-  .cb-route-loader, .cb-route-bar, .cb-skel { transition: none; animation: none; }
+  .cb-route-loader, .cb-route-bar { transition: none; animation: none; }
 }
 
 /* SpeedCounter global card typography: numerals inherit the host card's
