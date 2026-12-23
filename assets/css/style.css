@@ -8263,3 +8263,40 @@ html.cb-route-pending.pt-enter main { animation: none; }
 .btc-live[data-state="est"] .btc-live-dot,.btc-live[data-state="fallback"] .btc-live-dot{background:#f59e0b;animation:btc-live-pulse 1.6s ease-in-out infinite}
 .btc-live strong{font-family:var(--font-mono,ui-monospace,monospace)}
 @media (prefers-reduced-motion:reduce){.btc-live[data-state="est"] .btc-live-dot{animation:none}}
+
+/* Project detail metrics: every card the same size, bold headers, and
+   one value style across all six metrics. The speed-counter spans
+   inside Cumulative revenue must inherit the strong value style —
+   the shared .hero-kpis span rule otherwise shrinks them to the
+   11px label style. */
+.project-kpis {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+.project-kpis article {
+  height: 100%;
+  min-width: 0;
+}
+.project-kpis article > span {
+  display: block;
+  min-height: 2.5em;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink-2);
+}
+.project-kpis article > strong {
+  display: block;
+  min-height: 1.15em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.project-kpis article > strong span {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+.project-kpis article > small {
+  line-height: 1.45;
+}
