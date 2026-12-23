@@ -42,6 +42,10 @@
     {
       "source": "/tokenomics/:id/",
       "destination": "/tokenomics/detail/?id=:id"
+    },
+    {
+      "source": "/tokenomics/:id",
+      "destination": "/tokenomics/detail/?id=:id"
     }
   ]
 }
