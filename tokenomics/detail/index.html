@@ -63,6 +63,7 @@
   .api-button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 14px}
   .api-button svg{width:16px;height:16px;flex:none}
   .token-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .token-meta{display:grid;gap:2px;margin:6px 0 0;line-height:1.45}
   .back-button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 14px;border:1px solid rgb(63 63 70/.8);border-radius:999px;background:#0e1320;color:#e8ecf3;font-weight:700;text-decoration:none}
   .back-button:hover{border-color:#3B82F6;color:#93C5FD}
   .back-button svg{width:16px;height:16px;flex:none}
@@ -152,9 +153,9 @@ async function main() {
         <a class="back-button" href="/tokenomics/" aria-label="Back to Tokenomics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Back</span></a>
         <button class="btn api-button" id="api-preview" type="button" aria-haspopup="dialog" aria-controls="preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>API</span></button>
       </div>
-      <div class="page-header"><div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Crypto Bros</a><span>/</span><a href="/tokenomics/">Tokenomics</a><span>/</span><span>${esc(t.symbol)}</span></nav>
+      <div class="page-header"><div>
       <h1><img src="${t.image}" width="40" height="40" alt="">${esc(t.name)} <span class="muted">${esc(t.symbol)} · #${t.rank}</span></h1>
-      <p class="muted">Combined share ${pct(t.shareOfTop100Pct)} · updated ${stamp(one.asOf)}</p></div>
+      <p class="muted token-meta"><span>Combined share ${pct(t.shareOfTop100Pct)}</span><span>Updated ${stamp(one.asOf)}</span></p></div>
       </div>
       <section class="card">
         <div class="chart-head"><h2>Price</h2>

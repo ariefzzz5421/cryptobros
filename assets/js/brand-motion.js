@@ -1,7 +1,7 @@
 const INTRO_KEY = 'cryptobros-intro-seen';
 const INTRO_MS = 1300;
 const FAILSAFE_MS = 2200;
-const BRAND_MOTION_CSS = '/assets/css/brand-motion.css?v=20261223m';
+const BRAND_MOTION_CSS = '/assets/css/brand-motion.css?v=20261223n';
 
 let routeLoaderHideTimer = null;
 
@@ -54,13 +54,22 @@ export function showRouteLoader({ arrival = false } = {}) {
 
   loader.classList.toggle('is-arrival', arrival);
   loader.classList.remove('is-leaving');
+  requestAnimationFrame(() => loader.classList.add('is-visible'));
   return loader;
 }
 
 export function hideRouteLoader() {
   if (routeLoaderHideTimer) { window.clearTimeout(routeLoaderHideTimer); routeLoaderHideTimer = null; }
-  document.querySelector('.cb-route-loader')?.remove();
+  const loader = document.querySelector('.cb-route-loader');
+  /* Reveal the page first, then crossfade the loader out over it so
+     route changes never pop or flash a blank frame. */
   document.documentElement.classList.remove('cb-route-pending');
+  if (!loader) return;
+  loader.classList.add('is-leaving');
+  routeLoaderHideTimer = window.setTimeout(() => {
+    loader.remove();
+    routeLoaderHideTimer = null;
+  }, 240);
 }
 
 export function removeRouteLoader() {

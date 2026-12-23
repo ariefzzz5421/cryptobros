@@ -146,8 +146,14 @@ html.cb-route-pending footer {
   pointer-events: none;
   background: var(--plane, #090B0E);
   color: var(--ink, #f4f6fb);
-  opacity: 1;
+  opacity: 0;
+  transition: opacity 140ms cubic-bezier(.22,1,.36,1);
+  will-change: opacity;
 }
+.cb-route-loader.is-visible { opacity: 1; }
+.cb-route-loader.is-leaving { opacity: 0; }
+.cb-route-loader.is-arrival { opacity: 1; transition: none; }
+.cb-route-loader.is-arrival.is-leaving { opacity: 0; transition: opacity 240ms cubic-bezier(.22,1,.36,1); }
 .cb-route-bar {
   position: fixed;
   top: 0;

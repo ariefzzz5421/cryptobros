@@ -1,6 +1,6 @@
 import { refreshPalette } from './utils.js';
 import { initMotion } from './motion.js';
-import { initPageTransitions } from './page-transitions.js?v=20261223m';
+import { initPageTransitions } from './page-transitions.js?v=20261223n';
 import { initAppShell } from './app-shell.js';
 import { hydrateSourceLinks } from './source-brands.js';
 import { initI18n, t } from './i18n.js';
@@ -149,6 +149,25 @@ function initRouteBack() {
   }
   back.dataset.routeBack = '';
   back.setAttribute('aria-label', path.startsWith('/2026-memecoins/') ? 'Back' : t('common.back', 'Back'));
+  /* Async detail pages (e.g. Tokenomics) render their own Back after
+     this runs. Keep exactly one: when a page-owned control appears,
+     retire the injected pill and hand the route-back behaviour to it. */
+  const dedupe = () => {
+    const all = [...main.querySelectorAll('.back-btn, .back-button')];
+    if (all.length < 2) return;
+    const injected = all.find((el) => el.closest('.route-back-row'));
+    const keep = all.find((el) => el !== injected) || all[0];
+    all.forEach((el) => {
+      if (el === keep) return;
+      (el.closest('.route-back-row') || el).remove();
+    });
+    keep.dataset.routeBack = '';
+    keep.setAttribute('aria-label', path.startsWith('/2026-memecoins/') ? 'Back' : t('common.back', 'Back'));
+    const span = keep.querySelector('span');
+    if (span && !path.startsWith('/2026-memecoins/')) span.textContent = t('common.back', 'Back');
+  };
+  dedupe();
+  new MutationObserver(dedupe).observe(main, { childList: true, subtree: true });
 }
 
 document.addEventListener('click', (event) => {

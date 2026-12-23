@@ -29,14 +29,14 @@ import {
   showRouteLoader,
   hideRouteLoader,
   removeRouteLoader,
-} from './brand-motion.js?v=20261223m';
+} from './brand-motion.js?v=20261223n';
 
 const root = document.documentElement;
-const EXIT_MS = 240;
+const EXIT_MS = 140;
 const HARD_GUARD_MS = 800;
 const NAV_FLAG_KEY = 'cb-pt';
 const ROUTE_LOADER_KEY = 'cb-route-loading';
-const ROUTE_LOADER_MIN_MS = 0;
+const ROUTE_LOADER_MIN_MS = 340;
 const ROUTE_LOADER_MAX_MS = 1800;
 const ROUTE_LOADER_SOURCE_FAILSAFE_MS = 6000;
 

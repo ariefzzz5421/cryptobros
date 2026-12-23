@@ -28,7 +28,7 @@ test('Logo Matrix wave is diagonal and starts mid-cycle', () => {
 test('route loader lifecycle cannot trap or flash the destination', () => {
   const transitions = read('assets/js/page-transitions.js');
   const brand = read('assets/js/brand-motion.js');
-  assert.match(transitions, /ROUTE_LOADER_MIN_MS = 0/);
+  assert.match(transitions, /ROUTE_LOADER_MIN_MS = 340/);
   assert.match(transitions, /ROUTE_LOADER_MAX_MS = 1800/);
   assert.match(transitions, /DOMContentLoaded/);
   assert.doesNotMatch(transitions, /addEventListener\('load', hideRouteLoader/);
@@ -73,6 +73,8 @@ test('tokenomics detail topbar has Back left and API icon right', () => {
   assert.match(page, /class="token-topbar"[\s\S]*class="back-button" href="\/tokenomics\/"/);
   assert.match(page, /back-button[\s\S]*id="api-preview"/);
   assert.match(page, /\.token-topbar\{display:flex;align-items:center;justify-content:space-between/);
+  assert.doesNotMatch(page, /class="breadcrumb"/);
+  assert.match(page, /Combined share[\s\S]*<span>Updated/);
 });
 
 
@@ -108,6 +110,8 @@ test('every routed page gets previous-page Back and footer flushes via svh', () 
   assert.match(theme, /document\.referrer/);
   assert.match(css, /body \{ min-height: 100vh; min-height: 100svh; \}/);
   assert.match(css, /\.route-back-row \{/);
+  assert.match(theme, /MutationObserver\(dedupe\)/);
+  assert.match(theme, /route-back-row/);
 });
 
 test('regional geography icons and Full Data jurisdiction button', () => {
