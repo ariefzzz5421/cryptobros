@@ -6,6 +6,12 @@ import { findToken } from './token-registry.js';
 const $ = (id) => document.getElementById(id);
 const TOKEN_LOGOS = {
   'the-white-whale': '/assets/img/coins/the-white-whale.jpg',
+  'official-trump': '/assets/img/coins/trump.png',
+  'melania-meme': 'https://coin-images.coingecko.com/coins/images/53775/large/melania-meme.png',
+  vine: 'https://coin-images.coingecko.com/coins/images/53859/large/vine.jpg',
+  libra: 'https://coin-images.coingecko.com/coins/images/54433/large/libra-logo.png',
+  mubarak: 'https://coin-images.coingecko.com/coins/images/54857/large/DKjv3dc6_400x400.jpg',
+  'useless-coin': 'https://coin-images.coingecko.com/coins/images/55684/large/coingeckoupdate.png',
   'nietzschean-penguin': '/assets/img/coins/nietzschean-penguin.png',
   'the-black-bull': '/assets/img/coins/the-black-bull.jpg',
   'cash-cat': '/assets/img/coins/cash-cat.jpg',
@@ -177,9 +183,7 @@ function render(data) {
   researchData = data;
   records = Array.isArray(data.events) ? data.events : [];
   $('verifiedCount').textContent = String(records.length);
-  $('researchState').textContent = data.warning
-    ? `${data.warning}. Historical evidence remains available in each dossier.`
-    : `CoinGecko live snapshots + linked threshold evidence · ${records.length} threshold events meet the stated public-source method.`;
+  if (data.warning) console.warn(data.warning);
   syncChainFilter();
   renderList();
 }
@@ -191,7 +195,6 @@ async function load() {
 function showError(error) {
   console.error(error);
   $('breakoutResultCount').textContent = 'Unavailable';
-  $('researchState').textContent = 'Research records could not load. Historical dossiers remain linked from each token page.';
   $('breakoutList').replaceChildren(el('p', { class: 'error' }, error.message));
 }
 

@@ -249,6 +249,204 @@ const events = [
       ['Contract explorer', 'https://solscan.io/token/5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2'],
     ],
   },
+  {
+    id: 'official-trump', name: 'Official Trump', symbol: 'TRUMP', chain: 'Solana', cohort: '2025 launch',
+    launchAt: '2025-01-17', crossedAt: '2025-01-17', peak: '$14.5B', logo: '/assets/img/coins/trump.png',
+    creator: 'CIC Digital LLC / Fight Fight Fight LLC (Trump-affiliated entities)',
+    contract: '6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN',
+    explorer: 'https://solscan.io/token/6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN',
+    narrative: 'A sitting president-elect launched his own ticker',
+    thesis: 'TRUMP priced political identity itself: the announcement account was the distribution, and the market treated the token as a collectible tied to the incoming administration.',
+    reason: 'The Block documented a market cap near $9B within about three hours of the January 17 announcement; CoinGecko research records a $14.5B peak market cap. Fully diluted figures quoted elsewhere are a different basis and are not used here.',
+    success: { claim: 'Success here is raw distribution: no memecoin before it had a head of state as its launch channel.', markers: ['Crossed $100M on launch day, January 17, 2025.', 'Reached roughly $9B market cap within hours (The Block).', 'CoinGecko research records a $14.5B peak market cap.', 'The counterweight: 80% of supply was allocated to affiliated entities, so float and valuation were never the same thing.'] },
+    factors: [
+      { label: 'The announcement was the marketing', detail: 'Posts on Truth Social and X put the contract in front of a mass audience instantly.' },
+      { label: 'Inauguration timing', detail: 'Launching three days before the inauguration concentrated global media attention on one ticker.' },
+      { label: 'Small float, huge headline', detail: 'Only 200M of 1B tokens circulated at launch, so price discovery happened on a thin float.' },
+      { label: 'Attribution is explicit', detail: 'Affiliated entities CIC Digital and Fight Fight Fight LLC are named, unlike anonymous launches.' },
+    ],
+    triggers: [
+      { d: '2025-01-17', t: 'TRUMP launches on Solana, announced on Truth Social and X; crosses $100M the same day.' },
+      { d: '2025-01-18', t: 'The Block reports a market cap near $9B within hours of launch.' },
+      { d: '2025-01-19', t: 'CoinGecko records the all-time-high price; peak market cap about $14.5B.' },
+    ],
+    article: [
+      'Official Trump launched on Solana on January 17, 2025, announced by Donald Trump himself days before his inauguration. It crossed $100M the same day and reached a market cap near $9B within hours.',
+      'CoinGecko research puts the peak market cap at $14.5B, with a far higher fully diluted valuation because only 200M of the 1B supply circulated at launch. This record uses the circulating figure and flags the basis.',
+      'The token is the clearest case of identity as distribution: the issuer, the audience, and the narrative were the same person. It is also a case study in float — headline valuation and exit capacity were very different numbers.',
+    ],
+    sources: [
+      ['CoinGecko market record', 'https://www.coingecko.com/en/coins/official-trump'],
+      ['The Block · $9B within hours', 'https://www.theblock.co/news/ecosystems/2025-01-18-trump-posts-send-official-trump-memecoin-to-9-billion-market-cap-335528'],
+      ['CoinGecko research · $14.5B peak', 'https://www.coingecko.com/research/publications/bobbys-crypto-aggregate-2025-01'],
+      ['Contract explorer', 'https://solscan.io/token/6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN'],
+    ],
+  },
+  {
+    id: 'melania-meme', name: 'Melania Meme', symbol: 'MELANIA', chain: 'Solana', cohort: '2025 launch',
+    launchAt: '2025-01-19', crossedAt: '2025-01-19', peak: '$2.2B', logo: 'https://coin-images.coingecko.com/coins/images/53775/large/melania-meme.png',
+    creator: 'Melania Trump / MKT World LLC',
+    contract: 'FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P',
+    explorer: 'https://solscan.io/token/FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P',
+    narrative: 'The second presidential-family ticker in 48 hours',
+    thesis: 'MELANIA showed the TRUMP playbook could be repeated by association alone — and that the second launch cannibalised the first.',
+    reason: 'Cointelegraph documented the token reaching multi-billion fully diluted value within two hours of the January 19 announcement. This record uses the reported ~$2.2B circulating peak and flags that launch-day reports mixed the two bases.',
+    success: { claim: 'Success here is borrowed distribution: a surname and a post were enough for a nine-figure market in hours.', markers: ['Crossed $100M on launch day, January 19, 2025.', 'Reported circulating peak around $2.2B.', 'Its launch knocked roughly 40% off TRUMP the same weekend.', 'The counterweight: peak figures in launch coverage mixed circulating cap and FDV.'] },
+    factors: [
+      { label: 'Association as narrative', detail: 'The token traded on proximity to the TRUMP launch two days earlier.' },
+      { label: 'Inauguration-week attention', detail: 'Global media was already watching presidential memecoins when MELANIA appeared.' },
+      { label: 'Basis confusion', detail: 'Reports quoted $6B+ fully diluted value beside ~$2.2B circulating cap; the record separates them.' },
+      { label: 'Cannibalisation', detail: 'Liquidity rotated from TRUMP into MELANIA within the same weekend.' },
+    ],
+    triggers: [
+      { d: '2025-01-19', t: 'MELANIA launches on Solana, announced by Melania Trump; crosses $100M within hours.' },
+      { d: '2025-01-19', t: 'Cointelegraph documents multi-billion fully diluted value under two hours after launch.' },
+      { d: '2025-01-20', t: 'Inauguration day; price remains near its all-time high before retracing.' },
+    ],
+    article: [
+      'Melania Meme launched on Solana on January 19, 2025, two days after Official Trump and one day before the inauguration. It crossed $100M within hours.',
+      'Launch coverage quoted figures from about $2.2B circulating market cap to over $6B fully diluted value. This record uses the circulating peak and names the basis instead of blending them.',
+      'MELANIA is the repeatability test of the presidential ticker: the second launch worked, but it pulled liquidity directly out of the first.',
+    ],
+    sources: [
+      ['CoinGecko market record', 'https://www.coingecko.com/en/coins/melania-meme'],
+      ['Cointelegraph · launch-day surge', 'https://cointelegraph.com/news/melania-trump-memecoin-launches-notches-4-b-market-cap'],
+      ['CoinPaprika · ATH record', 'https://Coinpaprika.com/coin/melania-melania-meme'],
+      ['Contract explorer', 'https://solscan.io/token/FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P'],
+    ],
+  },
+  {
+    id: 'vine', name: 'Vine Coin', symbol: 'VINE', chain: 'Solana', cohort: '2025 launch',
+    launchAt: '2025-01-23', crossedAt: '2025-01-23', peak: '$470M', logo: 'https://coin-images.coingecko.com/coins/images/53859/large/vine.jpg',
+    creator: 'Rus Yusupov, Vine co-founder',
+    contract: '6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump',
+    explorer: 'https://solscan.io/token/6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump',
+    narrative: 'Nostalgia for a dead platform, issued by its co-founder',
+    thesis: 'VINE priced a revival that had not happened: a beloved brand, its co-founder, and speculation that Elon Musk might bring Vine back.',
+    reason: 'HTX’s 2025 memecoin ranking records a January 23 creation and a peak market cap in the hundreds of millions; the $470M figure here is the CoinGecko ATH price against the 1B supply, and some trackers recorded higher intraday prints.',
+    success: { claim: 'Success here is brand resurrection as a ticker: a shut-down app out-traded most live products for a weekend.', markers: ['Crossed $100M on launch day, January 23, 2025.', 'All-time-high price January 26, 2025 (CoinGecko).', 'Issued and publicly verified by Vine co-founder Rus Yusupov.', 'The counterweight: the revival being priced was speculation, not a product.'] },
+    factors: [
+      { label: 'A brand people already loved', detail: 'Vine’s six-second format left a large nostalgic audience with no token to buy until this launch.' },
+      { label: 'Founder verification', detail: 'Yusupov publicly confirmed the token, separating it from impersonator launches.' },
+      { label: 'Revival speculation', detail: 'Musk comments about bringing Vine back turned nostalgia into a trade.' },
+      { label: 'Pump.fun speed', detail: 'The launchpad took it from creation to $100M inside a day.' },
+    ],
+    triggers: [
+      { d: '2025-01-23', t: 'VINE launches on Pump.fun; Rus Yusupov verifies it publicly and it crosses $100M the same day.' },
+      { d: '2025-01-26', t: 'CoinGecko records the all-time-high price.' },
+    ],
+    article: [
+      'Vine Coin launched on Pump.fun on January 23, 2025, issued by Vine co-founder Rus Yusupov amid speculation that Elon Musk might revive the video app. It crossed $100M the same day.',
+      'The peak in this record, about $470M, is the CoinGecko all-time-high price against the 1B supply; some trackers recorded higher intraday prints, so the basis is stated rather than blended.',
+      'VINE is a nostalgia trade with a verified issuer: the asset being priced was a memory and a possible revival, not a running product.',
+    ],
+    sources: [
+      ['CoinGecko market record', 'https://www.coingecko.com/en/coins/vine'],
+      ['HTX · 2025 memecoin rankings', 'https://www.htx.com/news/2025-meme-coin-rankings-from-banger-to-trash-QRwkzHq2/'],
+      ['CoinMarketCap · market record', 'https://coinmarketcap.com/currencies/vine-coin/'],
+      ['Contract explorer', 'https://solscan.io/token/6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump'],
+    ],
+  },
+  {
+    id: 'libra', name: 'Libra', symbol: 'LIBRA', chain: 'Solana', cohort: '2025 launch',
+    launchAt: '2025-02-14', crossedAt: '2025-02-14', peak: '$4.56B', logo: 'https://coin-images.coingecko.com/coins/images/54433/large/libra-logo.png',
+    creator: 'Kelsier Ventures (Hayden Davis); promoted by Javier Milei',
+    contract: 'Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU',
+    explorer: 'https://solscan.io/token/Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU',
+    narrative: 'A presidential post, a $4.5B peak, and a collapse in hours',
+    thesis: 'LIBRA is the cautionary record in this register: endorsement-scale distribution meeting insider-controlled supply.',
+    reason: 'CoinDesk documented a market cap as high as $4.5B on February 14 followed by a fall of more than 80% within hours as insiders cashed out; TRM Labs tracked the launch wallets and contract.',
+    success: { claim: 'This is not a winner case; it is included because the threshold event is documented and its failure mode matters.', markers: ['Crossed $100M and peaked near $4.56B on launch day, February 14, 2025.', 'Lost most of its value within hours (CoinDesk, TRM Labs).', 'Promoted in a since-deleted post by Argentine president Javier Milei.', 'Insider-linked wallets extracted over $100M according to on-chain analysts.'] },
+    factors: [
+      { label: 'Endorsement distribution', detail: 'A presidential post with the contract address created instant global demand.' },
+      { label: 'Concentrated supply', detail: 'Analysts found most supply unlocked and insider-controlled from the start.' },
+      { label: 'Speed of extraction', detail: 'Liquidity was removed within hours of the peak, before most buyers could exit.' },
+      { label: 'Attribution after the fact', detail: 'Kelsier Ventures and Hayden Davis were identified through reporting and on-chain tracking.' },
+    ],
+    triggers: [
+      { d: '2025-02-14', t: 'LIBRA launches on Solana; Javier Milei promotes it in a post that is later deleted. Peak near $4.56B the same day.' },
+      { d: '2025-02-14', t: 'Insider-linked wallets cash out; the token loses most of its value within hours.' },
+      { d: '2025-02-17', t: 'TRM Labs publishes its tracking of the launch and consolidation wallets.' },
+    ],
+    article: [
+      'Libra launched on Solana on February 14, 2025 and was promoted by Argentine president Javier Milei in a post he later deleted. It peaked near $4.56B the same day.',
+      'Within hours, insider-linked wallets extracted over $100M and the token lost most of its value. CoinDesk and TRM Labs documented the launch, the contract, and the cash-out trail.',
+      'LIBRA stays in this register as the documented downside of endorsement distribution: the same mechanism that creates a $100M market in minutes can remove it just as fast.',
+    ],
+    sources: [
+      ['CoinGecko market record', 'https://www.coingecko.com/en/coins/libra-5'],
+      ['CoinDesk · LIBRA fiasco', 'https://www.coindesk.com/business/2025/02/18/will-argentina-president-milei-s-crypto-fisco-be-a-deathblow-for-memecoin-craze?rand=6792'],
+      ['TRM Labs · launch tracking', 'https://www.trmlabs.com/resources/blog/the-libra-affair-tracking-the-memecoin-that-launched-a-scandal-in-argentina'],
+      ['Contract explorer', 'https://solscan.io/token/Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU'],
+    ],
+  },
+  {
+    id: 'mubarak', name: 'Mubarak', symbol: 'MUBARAK', chain: 'BNB Chain', cohort: '2025 launch',
+    launchAt: '2025-03-14', crossedAt: '2025-03-15', peak: '$211M', logo: 'https://coin-images.coingecko.com/coins/images/54857/large/DKjv3dc6_400x400.jpg',
+    creator: 'Anonymous Four.meme deployer; community-led token',
+    contract: '0x5c85d6c6825ab4032337f11ee92a72df936b46f6',
+    explorer: 'https://bscscan.com/token/0x5c85d6c6825ab4032337f11ee92a72df936b46f6',
+    narrative: 'One BNB from CZ repriced a launchpad token',
+    thesis: 'MUBARAK shows how a tiny, public purchase by a famous founder can act as a coordination signal for an entire chain’s memecoin rotation.',
+    reason: 'Coinspeaker documented the surge after CZ bought about $600 of MUBARAK; GlobeNewswire records market cap jumping to about $140M after the March 15 purchase, with the ATH near $211M on March 17.',
+    success: { claim: 'Success here is signal leverage: a $600 purchase moved a market past $100M.', markers: ['Launched on Four.meme in March 2025.', 'Crossed $100M after CZ’s public 1 BNB purchase on March 15, 2025.', 'All-time-high price March 17, 2025, near $211M market cap.', 'The counterweight: the signal was attention, not endorsement of the token.'] },
+    factors: [
+      { label: 'A public founder purchase', detail: 'CZ buying 1 BNB worth was small in size and enormous as a signal.' },
+      { label: 'BNB Chain rotation', detail: 'The token rode an aggressive push for memecoin activity on BNB Chain.' },
+      { label: 'Launchpad distribution', detail: 'Four.meme gave the token instant tradability and visibility.' },
+      { label: 'Listing follow-through', detail: 'Binance Alpha and later spot listing widened access after the breakout.' },
+    ],
+    triggers: [
+      { d: '2025-03-14', t: 'MUBARAK launches on Four.meme (BNB Chain).' },
+      { d: '2025-03-15', t: 'CZ publicly buys 1 BNB worth; reported market cap jumps to about $140M, crossing $100M.' },
+      { d: '2025-03-17', t: 'CoinGecko records the all-time-high price, near $211M market cap.' },
+    ],
+    article: [
+      'Mubarak launched on Four.meme on BNB Chain in March 2025, themed around Abu Dhabi’s investment in Binance. It crossed $100M after Binance founder CZ publicly bought 1 BNB worth on March 15.',
+      'Reported market cap jumped to about $140M after that purchase and peaked near $211M at the March 17 all-time-high price.',
+      'The record is a signal-leverage case: the purchase was tiny, but in a market hunting for coordination cues it repriced the token and the chain’s whole memecoin rotation.',
+    ],
+    sources: [
+      ['CoinGecko market record', 'https://www.coingecko.com/en/coins/mubarak'],
+      ['Coinspeaker · CZ purchase surge', 'https://www.coinspeaker.com/auto-binance-based-mubarak-meme-coin-soars-325-after-changpeng-zhao-purchase/'],
+      ['GlobeNewswire · $140M after CZ buy', 'https://rss.globenewswire.com/news-release/2025/03/20/3046142/0/en/mubarak-and-mubarakah-now-available-for-trading-on-bydfi.html'],
+      ['Contract explorer', 'https://bscscan.com/token/0x5c85d6c6825ab4032337f11ee92a72df936b46f6'],
+    ],
+  },
+  {
+    id: 'useless-coin', name: 'Useless Coin', symbol: 'USELESS', chain: 'Solana', cohort: '2025 launch',
+    launchAt: '2025-05-10', crossedAt: '2025-06-15', peak: '$435M', logo: 'https://coin-images.coingecko.com/coins/images/55684/large/coingeckoupdate.png',
+    creator: 'Anonymous LetsBONK.fun deployer; community-led token',
+    contract: 'Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk',
+    explorer: 'https://solscan.io/token/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk',
+    narrative: 'No utility, stated plainly, as the whole pitch',
+    thesis: 'USELESS turned the absence of a roadmap into the narrative itself, and the market rewarded the honesty of the joke.',
+    reason: 'BeInCrypto documented the first move above $100M ($101.9M) on June 15, 2025 after a quadruple-digit rally from early June; CoinDesk profiled the cult following days later. Peak is the CoinGecko ATH price against the ~1B supply.',
+    success: { claim: 'Success here is narrative purity: the token promised nothing and the market priced exactly that.', markers: ['Launched May 10, 2025 via LetsBONK.fun.', 'Documented $100M crossing on June 15, 2025 (BeInCrypto).', 'All-time-high price October 14, 2025, near $435M market cap.', 'The counterweight: a joke narrative has no floor when attention rotates.'] },
+    factors: [
+      { label: 'The joke was the product', detail: 'No utility, no roadmap, no whitepaper — stated upfront, so there was nothing to disappoint.' },
+      { label: 'BONK ecosystem distribution', detail: 'LetsBONK.fun launch plus BONK-community attention gave it a ready audience.' },
+      { label: 'A visible champion', detail: 'Large holders publicly backing the token coordinated the June rally.' },
+      { label: 'Survived its first drawdown', detail: 'The June crossing held through later volatility to a higher October peak.' },
+    ],
+    triggers: [
+      { d: '2025-05-10', t: 'USELESS launches via LetsBONK.fun on Solana.' },
+      { d: '2025-06-15', t: 'BeInCrypto documents the first move above $100M market cap ($101.9M).' },
+      { d: '2025-10-14', t: 'CoinGecko records the all-time-high price, near $435M market cap.' },
+    ],
+    article: [
+      'Useless Coin launched via LetsBONK.fun on May 10, 2025 with no utility, roadmap, or whitepaper — the absence was the pitch. BeInCrypto documented its first move above $100M on June 15, 2025.',
+      'CoinDesk profiled the following as a meme cult built on irony, with about 12,000 holders at the crossing. The token later peaked near $435M at its October 2025 all-time-high price.',
+      'USELESS is the narrative-purity case in this register: when every token claims utility, the one that claims none becomes the memorable ticker.',
+    ],
+    sources: [
+      ['CoinGecko market record', 'https://www.coingecko.com/en/coins/useless-3'],
+      ['BeInCrypto · $100M crossing', 'https://beincrypto.com/useless-coin-memecoin-solana-letsbonk/'],
+      ['CoinDesk · meme cult profile', 'https://www.coindesk.com/markets/2025/06/18/token-that-s-literally-useless-is-crypto-s-latest-meme-cult'],
+      ['Contract explorer', 'https://solscan.io/token/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk'],
+    ],
+  },
+
 ];
 
 function date(value) {
@@ -296,7 +494,7 @@ function template(item) {
 <meta charset="utf-8">
 <script>try{var cbPt=+sessionStorage.getItem('cb-pt');sessionStorage.removeItem('cb-pt');if(cbPt&&Date.now()-cbPt<10000&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${item.name} (${item.symbol}) — 2026 Memecoin Research</title>
+<title>${item.name} (${item.symbol}) — Memecoin Research</title>
 <meta name="description" content="${item.name} research dossier: launch, $100M crossing, thesis, dated triggers, contract attribution, live market facts, and exact-pair DEX data.">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -382,7 +580,7 @@ function template(item) {
   </section>
 
 </main>
-<footer class="site-foot wrap"><p>Research cutoff: 11 Aug 2026 · live snapshots: CoinGecko</p><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
+<footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/memecoin-2026-detail.js"></script>
 </body>

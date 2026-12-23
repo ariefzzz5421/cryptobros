@@ -181,7 +181,7 @@ test('drawer foot: no Settings disclosure, two theme columns, current language o
   assert.match(i18n, /openLangConfirm\(code, returnTo\)/);
 });
 
-test('token breakout: compact dossiers, milestone sort/filter, sources bottom, English', () => {
+test('token breakout: compact dossiers, milestone sort/filter, source hidden, English', () => {
   const page = fs.readFileSync(new URL('../2026-memecoins/index.html', import.meta.url), 'utf8');
   const js = fs.readFileSync(new URL('../assets/js/memecoins-2026.js', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../assets/css/style.css', import.meta.url), 'utf8');
@@ -191,7 +191,10 @@ test('token breakout: compact dossiers, milestone sort/filter, sources bottom, E
   assert.match(page, /Newest to hit \$100M/);
   assert.match(page, /id="breakoutMilestoneFilter"/);
   assert.match(page, /id="breakoutChainFilter"/);
-  assert.ok(page.indexOf('breakout-source-note') > page.indexOf('method-disclosure'));
+  /* Source/provenance lives in the backend payload only — no source line
+     at the bottom of the frontend page. */
+  assert.doesNotMatch(page, /breakout-source-note|researchState/);
+  assert.doesNotMatch(js, /researchState/);
   assert.doesNotMatch(page, /verified-line/);
   assert.match(js, /Intl\.DateTimeFormat\('en-US'/);
   assert.doesNotMatch(js, /breakout-card-sources/);
@@ -210,4 +213,11 @@ test('token breakout: compact dossiers, milestone sort/filter, sources bottom, E
   assert.match(css, /\.breakout-controls/);
   /* Phone facts breathe in a 3+2 grid instead of five pressed columns. */
   assert.match(css, /\.breakout-preview-facts \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); \}/);
+  /* Verified 2025-launch records researched with dated threshold evidence. */
+  const server = fs.readFileSync(new URL('../server/market-service.mjs', import.meta.url), 'utf8');
+  for (const id of ['official-trump', 'melania-meme', 'vine', 'libra', 'mubarak', 'useless-coin']) {
+    assert.match(server, new RegExp(`id: '${id}'`));
+    assert.ok(fs.existsSync(new URL(`../2026-memecoins/${id}/index.html`, import.meta.url)), `${id} dossier`);
+  }
+  assert.match(server, /windowStart: '2025-01-01'/);
 });
