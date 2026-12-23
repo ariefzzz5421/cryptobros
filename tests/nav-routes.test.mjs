@@ -111,7 +111,7 @@ test('tokenomics chart legend shows the token logo', () => {
 test('token detail has simple price chart and interactive tokenomics pie', () => {
   const detail = fs.readFileSync(new URL('../tokenomics/detail/index.html', import.meta.url), 'utf8');
   assert.match(detail, /id="price-chart"/);
-  assert.match(detail, /data-days=/);
+  assert.match(detail, /id="price-days"/); assert.doesNotMatch(detail, /id="api-preview"|chart-tools|zoom-|export-svg/);
   assert.match(detail, /drawPrice\(t, one\.data\.priceHistory\)/);
   assert.match(detail, /id="pie-chart"/);
   assert.match(detail, /id="pie-legend"/);
@@ -140,12 +140,10 @@ test('API has shared header and preview drawer', () => {
   }
 });
 
-test('detail charts follow v24: crosshair, zoom/pan, endpoint label, export', () => {
+test('detail chart crosshair and endpoint label, no zoom/export row', () => {
   const detail = fs.readFileSync(new URL('../tokenomics/detail/index.html', import.meta.url), 'utf8');
   assert.match(detail, /id="crosshair"/);
-  assert.match(detail, /id="zoom-in"/);
-  assert.match(detail, /id="zoom-reset"/);
-  assert.match(detail, /id="export-svg"/);
+  assert.doesNotMatch(detail, /id="zoom-in"|id="zoom-reset"|id="export-svg"/);
   assert.doesNotMatch(detail, /Drag to pan, hover\/tap to scrub/);
   assert.match(detail, /tabular-nums/);
 });

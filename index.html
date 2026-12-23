@@ -8,13 +8,13 @@
 <title>Crypto Bros — Global Volume & Trading Hours</title>
 <meta name="description" content="Interactive global crypto volume map, memecoin heatmap, live leaderboard, and active trading-hour analysis in WIB and UTC.">
 <link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/brand-motion.css">
+<link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261223f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
-</head>
+<script>try{var cbRoute=+sessionStorage.getItem('cb-route-loading');var cbPt=+sessionStorage.getItem('cb-pt');var cbReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(cbPt){sessionStorage.removeItem('cb-pt');if(Date.now()-cbPt<10000&&!cbReduced){document.documentElement.classList.add('pt-enter')}}if(cbRoute&&(cbRoute===1||Date.now()-cbRoute<10000)&&!cbReduced){document.documentElement.classList.add('cb-route-pending');setTimeout(function(){document.documentElement.classList.remove('cb-route-pending')},1800)}}catch(e){}</script></head>
 <body>
 <div class="cb-intro" aria-hidden="true"><div class="cb-intro-stage"><div class="cb-intro-rings"><span class="cb-intro-ring"></span><span class="cb-intro-ring"></span><span class="cb-intro-ring"></span></div><img class="cb-intro-logo" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="72" height="94" fetchpriority="high"><div class="cb-intro-wordmark">Crypto Bros</div></div></div>
 <a class="skip" href="#map">Skip to the map</a>
@@ -59,11 +59,10 @@
         </div>
       </div>
       <article class="command-primary-metric" aria-label="Global crypto market capitalization">
-        <div class="command-primary-head">
-          <span>Global market cap</span>
-          <p id="heroGlobalSource">Snapshot · CoinGecko</p>
-        </div>
+        <span>Global market cap</span>
         <strong class="num" id="heroGlobalMarketCap">—</strong>
+        <small class="num" id="heroGlobalDominance">—</small>
+        <p id="heroGlobalSource">Snapshot · CoinGecko</p>
       </article>
     </div>
 
@@ -172,7 +171,7 @@
   <p class="source-line"><span class="source-label">Source</span><span class="source-chips"><a class="source-chip" href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer"><img class="source-ico" src="/assets/img/sources/coingecko.svg" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="this.remove()">CoinGecko</a><a class="source-chip" href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer"><img class="source-ico" src="/assets/img/sources/yahoo.ico" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="this.remove()">Yahoo Finance</a><a class="source-chip" href="https://coinpaprika.com/" target="_blank" rel="noopener noreferrer"><img class="source-ico" src="/assets/img/sources/coinpaprika.png" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="this.remove()">CoinPaprika</a><a class="source-chip" href="https://www.binance.com/" target="_blank" rel="noopener noreferrer"><img class="source-ico" src="https://cdn.simpleicons.org/binance" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="this.remove()">Binance</a><a class="source-chip" href="https://www.okx.com/" target="_blank" rel="noopener noreferrer"><img class="source-ico is-tile" src="https://cdn.simpleicons.org/okx" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="this.remove()">OKX</a><a class="source-chip" href="https://www.kraken.com/" target="_blank" rel="noopener noreferrer"><img class="source-ico" src="https://www.kraken.com/favicon.ico" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="this.remove()">Kraken</a><a class="source-chip" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></span></p>
 <div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
 <div class="toast" id="toast" hidden></div>
-<script type="module" src="/assets/js/brand-motion.js"></script>
+<script type="module" src="/assets/js/brand-motion.js?v=20261223f"></script>
 <script type="module" src="/assets/js/theme.js"></script>
 <script type="module" src="/assets/js/market-ticker.js"></script>
 <script type="module" src="/assets/js/app.js"></script>

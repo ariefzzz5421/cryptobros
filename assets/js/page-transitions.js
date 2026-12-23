@@ -29,7 +29,7 @@ import {
   showRouteLoader,
   hideRouteLoader,
   removeRouteLoader,
-} from './brand-motion.js';
+} from './brand-motion.js?v=20261223f';
 
 const root = document.documentElement;
 const EXIT_MS = 140;
@@ -83,36 +83,11 @@ function clearBarTimers() {
   barTimers = [];
 }
 
-function ensureBar() {
-  if (bar && bar.isConnected) return bar;
-  bar = document.createElement('div');
-  bar.className = 'pt-bar';
-  bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
-  return bar;
-}
+function ensureBar() { return null; }
 
-function setBar(widthPercent, durationMs) {
-  const el = ensureBar();
-  el.style.transition = durationMs > 0
-    ? `width ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease`
-    : 'none';
-  el.style.width = `${widthPercent}%`;
-}
+function setBar() {}
 
-function completeBar() {
-  clearBarTimers();
-  const el = ensureBar();
-  el.style.opacity = '1';
-  setBar(84, 0);
-  void el.offsetWidth;
-  setBar(100, 240);
-  barTimers.push(setTimeout(() => { el.style.opacity = '0'; }, 280));
-  barTimers.push(setTimeout(() => {
-    el.remove();
-    if (bar === el) bar = null;
-  }, 560));
-}
+function completeBar() { removeBar(); }
 
 function removeBar() {
   clearBarTimers();
@@ -216,19 +191,7 @@ export function initPageTransitions() {
   /* Arrived via the fallback: the inline head script has already put
      this page into its enter state (html.pt-enter) before first
      paint, so all that remains is the progress bar's completion leg. */
-  if (root.classList.contains('pt-enter') && !reducedMotion()) {
-    completeBar();
-  }
 
-  if (crossDocumentVTSupported()) {
-    document.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reducedMotion()) return;
-      const anchor = event.target?.closest?.('a[href]');
-      if (!eligibleUrl(anchor)) return;
-      markRouteLoaderStart();
-    });
-    return;
-  }
 
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented) return;

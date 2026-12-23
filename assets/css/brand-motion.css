@@ -148,16 +148,8 @@ html.cb-route-pending body > *:not(.cb-route-loader) {
   background: var(--plane, #090B0E);
   color: var(--ink, #f4f6fb);
   opacity: 1;
-  transition: opacity 220ms cubic-bezier(.65,0,.35,1);
-  animation: cb-route-loader-in 160ms cubic-bezier(.65,0,.35,1) both;
 }
-.cb-route-loader.is-arrival { animation: none; }
-.cb-route-loader.is-leaving { opacity: 0; pointer-events: none; }
 .cb-route-loader .cb-logo-matrix { --cb-matrix-size: 54px; }
-@keyframes cb-route-loader-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html.cb-intro-pending .cb-intro { display: none !important; }
@@ -165,10 +157,22 @@ html.cb-route-pending body > *:not(.cb-route-loader) {
   .cb-route-loader { transition: none; animation: none; }
 }
 
-/* SpeedCounter is one flat tabular span; keep it on one line. */
-.speed-counter,
-.speed-value {
+/* SpeedCounter global card typography: numerals inherit the host card's
+   font size/weight/colour, stay tabular and on one line, and each digit
+   reel is locked to 1.15em so rolling digits never overlap vertically. */
+.speed-counter {
+  font: inherit;
   font-variant-numeric: tabular-nums;
+  letter-spacing: inherit;
   line-height: 1.15;
   white-space: nowrap;
+}
+.speed-counter .speed-digit {
+  flex: none;
+  height: 1.15em;
+  overflow: hidden;
+}
+.speed-counter .speed-line {
+  height: 1.15em;
+  line-height: 1.15;
 }

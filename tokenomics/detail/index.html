@@ -35,13 +35,8 @@
   .nav a:hover { border-color: #3B82F6; }
   .nav img { width: 22px; height: 22px; border-radius: 50%; }
   .chart-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-  .range { display:flex; gap:6px; }
-  .range button { min-height:36px; padding:6px 12px; border-radius:999px; border:1px solid rgb(63 63 70 / .8); background:#0e1320; color:#93a0b4; font-weight:700; cursor:pointer; }
-  .range button[aria-pressed="true"] { background:#3B82F6; border-color:#3B82F6; color:#111; }
+  .range-select select { min-height:38px; padding:7px 34px 7px 12px; border-radius:999px; border:1px solid rgb(63 63 70 / .8); background:#0e1320; color:#e8ecf3; font-weight:700; cursor:pointer; } .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .readout { min-height:22px; font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; font-weight:700; }
-  .chart-tools { display:flex; gap:6px; flex-wrap:wrap; }
-  .chart-tools button { min-width:38px; min-height:36px; padding:6px 10px; border-radius:999px; border:1px solid rgb(63 63 70 / .8); background:#0e1320; color:#93a0b4; font-weight:700; cursor:pointer; }
-  .chart-tools button:hover { border-color:#3B82F6; color:#3B82F6; }
   .legend button { font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; }
   .price-svg { width:100%; height:auto; display:block; touch-action:pan-y; }
   .pie-wrap { display:grid; grid-template-columns:minmax(0,300px) 1fr; gap:18px; align-items:center; }
@@ -140,19 +135,11 @@ async function main() {
       <div class="page-header"><div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Crypto Bros</a><span>/</span><a href="/tokenomics/">Tokenomics</a><span>/</span><span>${esc(t.symbol)}</span></nav>
       <h1><img src="${t.image}" width="40" height="40" alt="">${esc(t.name)} <span class="muted">${esc(t.symbol)} · #${t.rank}</span></h1>
       <p class="muted">Combined share ${pct(t.shareOfTop100Pct)} · updated ${stamp(one.asOf)}</p></div>
-      <div class="page-actions"><button class="btn" type="button" id="api-preview">API</button></div></div>
+      </div>
       <section class="card">
         <div class="chart-head"><h2>Price</h2>
-          <div class="range" role="group" aria-label="Price range">
-            ${[7,30,90,365].map(d=>`<button type="button" data-days="${d}" aria-pressed="${d===30}">${d===365?'1Y':d+'D'}</button>`).join('')}
-          </div></div>
+          <label class="range-select"><span class="sr-only">Price timeframe</span><select id="price-days" aria-label="Price timeframe"><option value="7">7D</option><option value="30" selected>30D</option><option value="90">90D</option><option value="365">1Y</option></select></label></div>
         <p class="readout" id="price-readout">—</p>
-        <div class="chart-tools" role="group" aria-label="Chart tools">
-          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-          <button type="button" id="zoom-reset">Reset view</button>
-          <button type="button" id="export-svg">Export SVG</button>
-        </div>
         <div id="price-chart"><div class="inline-brand-loader" role="status" aria-label="Loading price history"><span class="cb-logo-matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div></div>
         <p class="muted" id="price-source"></p>
       </section>
@@ -191,17 +178,15 @@ async function main() {
       <nav class="nav">${navBtn(prev, '←')}${navBtn(next, '→')}</nav>`;
     const aboutToggle = document.getElementById('about-toggle');
     if (aboutToggle) aboutToggle.onclick = () => { const box = document.getElementById('about-text'); const open = box.classList.toggle('open'); aboutToggle.textContent = open ? 'Show less' : 'Read more'; };
-    document.getElementById('api-preview').onclick = () => openPreview('/api/v1/tokenomics/' + encodeURIComponent(t.id));
     drawPrice(t, one.data.priceHistory);
     drawPie(t);
-    document.querySelectorAll('[data-days]').forEach(btn => btn.addEventListener('click', async () => {
-      document.querySelectorAll('[data-days]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.getElementById('price-days').addEventListener('change', async (event) => {
       document.getElementById('price-readout').textContent = '—';
       try {
-        const r = await fetch('/api/v1/tokenomics/' + encodeURIComponent(t.id) + '?days=' + btn.dataset.days).then(x => x.json());
+        const r = await fetch('/api/v1/tokenomics/' + encodeURIComponent(t.id) + '?days=' + event.target.value).then(x => x.json());
         drawPrice(t, r.data?.priceHistory);
       } catch { drawPrice(t, null); }
-    }));
+    });
   } catch (e) {
     app.innerHTML = `<p class="muted">Data unavailable: ${esc(e.message)}</p>`;
   }
@@ -211,7 +196,6 @@ function drawPrice(t, hist) {
   const box = document.getElementById('price-chart'), out = document.getElementById('price-readout'), src = document.getElementById('price-source');
   if (!box) return;
   const all = hist?.points || [];
-  const tools = document.querySelector('.chart-tools'); if (tools) tools.hidden = all.length < 2;
   if (all.length < 2) { box.innerHTML = '<div class="chart-empty">No price history for this range.</div>'; out.textContent = '—'; src.innerHTML = 'Source: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>'; return; }
   // v24 chart suite: hairline crosshair scrubber, zoom/pan viewport,
   // right-edge endpoint label, tabular-mono readout, SVG export.
@@ -258,18 +242,6 @@ function drawPrice(t, hist) {
     svg.addEventListener('pointercancel', () => drag = null);
   };
   src.innerHTML = 'Source: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>';
-  const zoom = f => { const size = hi - lo, mid = (lo + hi) / 2;
-    const ns = Math.max(8, Math.min(all.length - 1, Math.round(size * f)));
-    lo = Math.max(0, Math.min(all.length - 1 - ns, Math.round(mid - ns / 2))); hi = lo + ns; render(); };
-  document.getElementById('zoom-in').onclick = () => zoom(0.6);
-  document.getElementById('zoom-out').onclick = () => zoom(1.7);
-  document.getElementById('zoom-reset').onclick = () => { lo = 0; hi = all.length - 1; render(); };
-  document.getElementById('export-svg').onclick = () => {
-    const svg = box.querySelector('svg'); if (!svg) return;
-    const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + svg.outerHTML], { type: 'image/svg+xml' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = t.id + '-price.svg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
   render();
 }
 function pieSlices(t) {

@@ -8,7 +8,7 @@ import { t } from './i18n.js';
 import { ROUTES } from './routes.js';
 import { attachFullscreenToggle } from './globe-map.js';
 import { canonicalChain } from './chain-brands.js';
-import { logoMatrixMarkup } from './brand-motion.js';
+import { logoMatrixMarkup } from './brand-motion.js?v=20261223f';
 
 const STYLE_ID = 'crypto-bros-ui-upgrades';
 const GLOBE_STYLE_ID = 'crypto-bros-dashboard-globe';

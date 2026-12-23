@@ -1,7 +1,7 @@
 const INTRO_KEY = 'cryptobros-intro-seen';
 const INTRO_MS = 1300;
 const FAILSAFE_MS = 2200;
-const BRAND_MOTION_CSS = '/assets/css/brand-motion.css';
+const BRAND_MOTION_CSS = '/assets/css/brand-motion.css?v=20261223f';
 
 let routeLoaderHideTimer = null;
 
@@ -23,7 +23,7 @@ export function logoMatrixMarkup(label = 'Loading') {
    as soon as page transitions initialise also covers source/dev pages, so
    the first route click never paints an unstyled loader while CSS arrives. */
 export function ensureBrandMotionStyles() {
-  if (document.querySelector(`link[href="${BRAND_MOTION_CSS}"]`)) return;
+  if (document.querySelector('link[href*="/assets/css/brand-motion.css"]')) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = BRAND_MOTION_CSS;
@@ -53,16 +53,9 @@ export function showRouteLoader({ arrival = false } = {}) {
 }
 
 export function hideRouteLoader() {
-  const loader = document.querySelector('.cb-route-loader');
+  if (routeLoaderHideTimer) { window.clearTimeout(routeLoaderHideTimer); routeLoaderHideTimer = null; }
+  document.querySelector('.cb-route-loader')?.remove();
   document.documentElement.classList.remove('cb-route-pending');
-  if (!loader || loader.classList.contains('is-leaving')) return;
-
-  loader.classList.add('is-leaving');
-  if (routeLoaderHideTimer) window.clearTimeout(routeLoaderHideTimer);
-  routeLoaderHideTimer = window.setTimeout(() => {
-    loader.remove();
-    routeLoaderHideTimer = null;
-  }, 240);
 }
 
 export function removeRouteLoader() {

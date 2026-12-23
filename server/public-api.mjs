@@ -59,7 +59,7 @@ export async function getPublicApiPayload(urlLike, deps = {}) {
     if (resource === 'routes') return ok(API_ROUTES.map((r) => ({ ...r, endpoint: origin + r.path, pageUrl: origin + r.page })));
     if (resource === 'openapi.json') return ok(openApi(origin));
     if (resource === 'tokenomics') {
-      const data = await loadTokenomics(fetchJson);
+      const data = await loadTokenomics(fetchJson, deps.fetchImpl);
       const withEndpoint = (t) => ({ ...t, endpoint: `${origin}/api/v1/tokenomics/${t.id}`, page: `${origin}/tokenomics/${t.id}/`, hasResearch: Boolean(TOKENOMICS_RESEARCH[t.id]) });
       if (slug) {
         const key = decodeURIComponent(slug).toLowerCase();
@@ -69,7 +69,7 @@ export async function getPublicApiPayload(urlLike, deps = {}) {
           ? Number(url.searchParams.get('days')) : 30;
         const [profile, priceHistory] = await Promise.all([
           loadCoinProfile(t.id, fetchJson).catch(() => null),
-          loadPriceHistory(t.id, days, fetchJson).catch(() => null),
+          loadPriceHistory(t.id, days, fetchJson, { symbol: t.symbol, priceUsd: t.priceUsd, fetchImpl: deps.fetchImpl }).catch(() => null),
         ]);
         return ok(
           { ...withEndpoint(t), profile, priceHistory, research: TOKENOMICS_RESEARCH[t.id] || null },
@@ -120,88 +120,183 @@ export const CORS_HEADERS = {
   'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400',
 };
 
-let tokenomicsCache = null;
-export async function loadTokenomics(fetchJson) {
-  if (tokenomicsCache && Date.now() - tokenomicsCache.at < 300000) return tokenomicsCache.value;
-  const cg = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&sparkline=false';
-  const [markets, stables] = await Promise.all([fetchJson(cg), fetchJson(cg + '&category=stablecoins').catch(() => [])]);
-  const stableIds = new Set((Array.isArray(stables) ? stables : []).map((c) => c.id));
-  const excluded = markets.filter((c) => stableIds.has(c.id)).map((c) => c.symbol.toUpperCase());
-  const top = markets.filter((c) => !stableIds.has(c.id) && c.market_cap > 0).slice(0, 100);
-  const total = top.reduce((a, c) => a + c.market_cap, 0);
-  const tokens = top.map((c, i) => ({ rank: i + 1, id: c.id, symbol: c.symbol.toUpperCase(), name: c.name, image: c.image,
-    priceUsd: c.current_price, marketCapUsd: c.market_cap, shareOfTop100Pct: +(c.market_cap / total * 100).toFixed(4),
-    volume24hUsd: c.total_volume, volumeToMarketCapPct: c.market_cap ? +(c.total_volume / c.market_cap * 100).toFixed(3) : null,
-    change24hPct: c.price_change_percentage_24h, circulatingSupply: c.circulating_supply, totalSupply: c.total_supply, maxSupply: c.max_supply,
-    circulatingOfMaxPct: c.max_supply ? +(c.circulating_supply / c.max_supply * 100).toFixed(2) : null,
-    fullyDilutedValuationUsd: c.fully_diluted_valuation, fdvToMarketCap: c.fully_diluted_valuation && c.market_cap ? +(c.fully_diluted_valuation / c.market_cap).toFixed(3) : null,
-    athUsd: c.ath, athChangePct: c.ath_change_percentage, lastUpdated: c.last_updated, derived: ['shareOfTop100Pct','volumeToMarketCapPct','circulatingOfMaxPct','fdvToMarketCap'] }));
-  const value = { asOf: new Date().toISOString(), source: 'CoinGecko coins/markets + stablecoins category exclusion', totalMarketCapUsd: total, excludedStablecoins: excluded, tokens };
-  tokenomicsCache = { at: Date.now(), value }; return value;
+/* Lightweight in-process cache: TTL + in-flight dedupe + stale-on-error.
+   Serverless instances are ephemeral, so this only avoids duplicate
+   upstream calls inside a warm instance; HTTP s-maxage remains the
+   shared cache. Bounded to keep memory flat. */
+const ttlCache = new Map();
+async function cached(key, ttlMs, loader, staleMs = ttlMs * 12) {
+  const now = Date.now();
+  const hit = ttlCache.get(key);
+  if (hit?.value !== undefined && now - hit.at < ttlMs) return hit.value;
+  if (hit?.promise) return hit.promise;
+  const promise = (async () => {
+    try {
+      const value = await loader();
+      ttlCache.set(key, { at: Date.now(), value });
+      if (ttlCache.size > 256) ttlCache.delete(ttlCache.keys().next().value);
+      return value;
+    } catch (error) {
+      if (hit?.value !== undefined && Date.now() - hit.at < staleMs) {
+        ttlCache.set(key, hit);
+        return hit.value;
+      }
+      ttlCache.delete(key);
+      throw error;
+    }
+  })();
+  ttlCache.set(key, { ...hit, promise });
+  return promise;
+}
+const finitePositive = (n) => typeof n === 'number' && Number.isFinite(n) && n > 0;
+
+/* Official Hyperliquid spot price for HYPE. Used only when CoinGecko
+   omits HYPE or its price, so the token never renders a missing price
+   while its own venue is reachable. */
+export async function hyperliquidSpotPrice(fetchImpl = fetch) {
+  const response = await fetchImpl('https://api.hyperliquid.xyz/info', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ type: 'spotMetaAndAssetCtxs' }),
+  });
+  if (!response.ok) throw new Error(`Hyperliquid ${response.status}`);
+  const [meta, contexts] = await response.json();
+  const hype = meta?.tokens?.find((t) => t.name === 'HYPE');
+  const usdc = meta?.tokens?.find((t) => t.name === 'USDC');
+  const pair = meta?.universe?.find((u) => u?.tokens?.[0] === hype?.index && u?.tokens?.[1] === usdc?.index);
+  const pairIndex = pair?.index;
+  const price = Number(contexts?.[pairIndex]?.midPx ?? contexts?.[pairIndex]?.markPx);
+  if (!finitePositive(price)) throw new Error('Hyperliquid HYPE price unavailable');
+  return price;
 }
 
-/* Per-token CoinGecko profile (description, links, genesis, categories).
-   Cached for an hour; any failure returns null so the endpoint still
-   serves the live breakdown and curated research. */
-const profileCache = new Map();
+export async function loadTokenomics(fetchJson, fetchImpl = fetch) {
+  return cached('tokenomics:list', 300000, async () => {
+    const cg = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&sparkline=false';
+    const [markets, stables] = await Promise.all([fetchJson(cg), fetchJson(cg + '&category=stablecoins').catch(() => [])]);
+    const stableIds = new Set((Array.isArray(stables) ? stables : []).map((c) => c.id));
+    const excluded = markets.filter((c) => stableIds.has(c.id)).map((c) => c.symbol.toUpperCase());
+    let candidates = markets.filter((c) => !stableIds.has(c.id) && c.market_cap > 0);
+    /* Pin HYPE: if it ever drops out of the fetched window, fetch it
+       directly and let market cap decide its place in the top 100. */
+    if (!candidates.some((c) => c.id === 'hyperliquid')) {
+      const hype = await fetchJson('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=hyperliquid&sparkline=false').catch(() => []);
+      if (Array.isArray(hype) && hype[0]?.id === 'hyperliquid' && hype[0]?.market_cap > 0) candidates = [...candidates, hype[0]].sort((a, b) => b.market_cap - a.market_cap);
+    }
+    const top = candidates.slice(0, 100);
+    const total = top.reduce((a, c) => a + c.market_cap, 0);
+    const tokens = top.map((c, i) => {
+      /* Audit missing prices: derive only from same-row mcap/supply and
+         flag it; otherwise leave null so the UI honestly shows —. */
+      const derivedPrice = !finitePositive(c.current_price) && finitePositive(c.market_cap) && finitePositive(c.circulating_supply)
+        ? c.market_cap / c.circulating_supply : null;
+      return { rank: i + 1, id: c.id, symbol: c.symbol.toUpperCase(), name: c.name, image: c.image,
+        priceUsd: finitePositive(c.current_price) ? c.current_price : derivedPrice,
+        priceSource: finitePositive(c.current_price) ? 'CoinGecko' : derivedPrice ? 'Derived: market cap / circulating supply' : null,
+        marketCapUsd: c.market_cap, shareOfTop100Pct: +(c.market_cap / total * 100).toFixed(4),
+        volume24hUsd: c.total_volume, volumeToMarketCapPct: c.market_cap ? +(c.total_volume / c.market_cap * 100).toFixed(3) : null,
+        change24hPct: c.price_change_percentage_24h, circulatingSupply: c.circulating_supply, totalSupply: c.total_supply, maxSupply: c.max_supply,
+        circulatingOfMaxPct: c.max_supply ? +(c.circulating_supply / c.max_supply * 100).toFixed(2) : null,
+        fullyDilutedValuationUsd: c.fully_diluted_valuation, fdvToMarketCap: c.fully_diluted_valuation && c.market_cap ? +(c.fully_diluted_valuation / c.market_cap).toFixed(3) : null,
+        athUsd: c.ath, athChangePct: c.ath_change_percentage, lastUpdated: c.last_updated,
+        derived: ['shareOfTop100Pct','volumeToMarketCapPct','circulatingOfMaxPct','fdvToMarketCap', ...(derivedPrice ? ['priceUsd'] : [])] };
+    });
+    const hype = tokens.find((t) => t.id === 'hyperliquid');
+    if (hype && !finitePositive(hype.priceUsd)) {
+      const price = await hyperliquidSpotPrice(fetchImpl).catch(() => null);
+      if (finitePositive(price)) { hype.priceUsd = price; hype.priceSource = 'Hyperliquid API'; }
+    }
+    return { asOf: new Date().toISOString(), source: 'CoinGecko coins/markets + stablecoins category exclusion', totalMarketCapUsd: total, excludedStablecoins: excluded, tokens };
+  }, 86400000);
+}
+
+/* Per-token CoinGecko profile, cached 1h with dedupe + stale fallback. */
 export async function loadCoinProfile(id, fetchJson) {
-  const hit = profileCache.get(id);
-  if (hit && Date.now() - hit.at < 3600000) return hit.value;
-  const c = await fetchJson(
-    `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false`,
-  );
-  const strip = (html) => (html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || null;
-  const md = c.market_data || {};
-  const value = {
-    source: 'CoinGecko coins/{id}',
-    descriptionEn: strip(c.description?.en),
-    genesisDate: c.genesis_date || null,
-    categories: c.categories || [],
-    hashingAlgorithm: c.hashing_algorithm || null,
-    links: {
-      homepage: (c.links?.homepage || []).filter(Boolean),
-      blockchainSites: (c.links?.blockchain_site || []).filter(Boolean).slice(0, 5),
-      officialForum: (c.links?.official_forum_url || []).filter(Boolean),
-      subreddit: c.links?.subreddit_url || null,
-    },
-    athDate: md.ath_date?.usd || null,
-    atlUsd: md.atl?.usd ?? null,
-    atlDate: md.atl_date?.usd || null,
-    priceChangePct: {
-      '7d': md.price_change_percentage_7d ?? null,
-      '30d': md.price_change_percentage_30d ?? null,
-      '1y': md.price_change_percentage_1y ?? null,
-    },
-  };
-  profileCache.set(id, { at: Date.now(), value });
-  return value;
+  return cached(`profile:${id}`, 3600000, async () => {
+    const c = await fetchJson(
+      `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false`,
+    );
+    const strip = (html) => (html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || null;
+    const md = c.market_data || {};
+    return {
+      source: 'CoinGecko coins/{id}',
+      descriptionEn: strip(c.description?.en),
+      genesisDate: c.genesis_date || null,
+      categories: c.categories || [],
+      hashingAlgorithm: c.hashing_algorithm || null,
+      links: {
+        homepage: (c.links?.homepage || []).filter(Boolean),
+        blockchainSites: (c.links?.blockchain_site || []).filter(Boolean).slice(0, 5),
+        officialForum: (c.links?.official_forum_url || []).filter(Boolean),
+        subreddit: c.links?.subreddit_url || null,
+      },
+      athDate: md.ath_date?.usd || null,
+      atlUsd: md.atl?.usd ?? null,
+      atlDate: md.atl_date?.usd || null,
+      priceChangePct: {
+        '7d': md.price_change_percentage_7d ?? null,
+        '30d': md.price_change_percentage_30d ?? null,
+        '1y': md.price_change_percentage_1y ?? null,
+      },
+    };
+  }, 86400000);
 }
 
-/* Real price history from CoinGecko market_chart, cached 1h per
-   token+range. Points are [timestampMs, priceUsd]; downsampled to at
-   most ~180 points so the simple chart stays light. Failure -> null,
-   the endpoint still serves breakdown + research. */
-const historyCache = new Map();
-export async function loadPriceHistory(id, days, fetchJson) {
-  const key = `${id}:${days}`;
-  const hit = historyCache.get(key);
-  if (hit && Date.now() - hit.at < 3600000) return hit.value;
-  const c = await fetchJson(
-    `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}/market_chart?vs_currency=usd&days=${days}`,
-  );
-  const raw = (Array.isArray(c?.prices) ? c.prices : [])
-    .filter((p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && p[1] > 0);
-  if (!raw.length) return null;
-  const step = Math.max(1, Math.ceil(raw.length / 180));
-  const points = raw.filter((_, i) => i % step === 0 || i === raw.length - 1);
+function historyValue(source, days, raw) {
+  const pointsAll = raw.filter((p) => Array.isArray(p) && Number.isFinite(p[0]) && finitePositive(p[1]))
+    .sort((a, b) => a[0] - b[0]);
+  if (pointsAll.length < 2) return null;
+  const step = Math.max(1, Math.ceil(pointsAll.length / 180));
+  const points = pointsAll.filter((_, i) => i % step === 0 || i === pointsAll.length - 1);
   const first = points[0][1], last = points[points.length - 1][1];
-  const value = {
-    source: 'CoinGecko coins/{id}/market_chart',
-    days,
-    points,
-    changePct: first ? +(((last - first) / first) * 100).toFixed(2) : null,
-    derived: ['changePct'],
-  };
-  historyCache.set(key, { at: Date.now(), value });
-  return value;
+  return { source, days, points, changePct: +(((last - first) / first) * 100).toFixed(2), derived: ['changePct'] };
+}
+
+/* Binance fallback for ranges CoinGecko rate-limits or omits. The pair
+   is accepted only when its last close is within 25% of the token's
+   listed price, which rejects symbol collisions. */
+async function binanceHistory(symbol, days, priceUsd, fetchJson) {
+  if (!symbol || !/^[A-Z0-9]{2,15}$/.test(symbol)) return null;
+  const interval = days <= 7 ? '4h' : days <= 90 ? '1d' : '1w';
+  const limit = days <= 7 ? 42 : days <= 30 ? 30 : days <= 90 ? 90 : 53;
+  const rows = await fetchJson(`https://api.binance.com/api/v3/klines?symbol=${symbol}USDT&interval=${interval}&limit=${limit}`);
+  if (!Array.isArray(rows) || rows.length < 2) return null;
+  const points = rows.map((r) => [Number(r[0]), Number(r[4])]);
+  const last = points.at(-1)?.[1];
+  if (finitePositive(priceUsd) && (!finitePositive(last) || Math.abs(last / priceUsd - 1) > 0.25)) return null;
+  return historyValue('Binance klines (CoinGecko range unavailable)', days, points);
+}
+
+/* Official Hyperliquid candles for HYPE ranges. */
+async function hyperliquidHistory(days, fetchImpl = fetch) {
+  const endTime = Date.now();
+  const interval = days <= 7 ? '4h' : '1d';
+  const response = await fetchImpl('https://api.hyperliquid.xyz/info', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ type: 'candleSnapshot', req: { coin: '@107', interval, startTime: endTime - days * 86400000, endTime } }),
+  });
+  if (!response.ok) return null;
+  const rows = await response.json();
+  if (!Array.isArray(rows)) return null;
+  return historyValue('Hyperliquid candleSnapshot', days, rows.map((r) => [Number(r.t), Number(r.c)]));
+}
+
+/* Price history cached 1h per token+range (empty results 5m, stale up
+   to 24h on upstream failure). CoinGecko first; HYPE falls back to
+   Hyperliquid, other tokens to a price-validated Binance pair. */
+export async function loadPriceHistory(id, days, fetchJson, { symbol = null, priceUsd = null, fetchImpl = fetch } = {}) {
+  const key = `history:${id}:${days}`;
+  const hit = ttlCache.get(key);
+  if (hit?.value === null && Date.now() - hit.at < 300000) return null;
+  return cached(key, 3600000, async () => {
+    const cg = await fetchJson(
+      `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}/market_chart?vs_currency=usd&days=${days}`,
+    ).catch(() => null);
+    const fromCg = historyValue('CoinGecko coins/{id}/market_chart', days, Array.isArray(cg?.prices) ? cg.prices : []);
+    if (fromCg) return fromCg;
+    if (id === 'hyperliquid') {
+      const fromHl = await hyperliquidHistory(days, fetchImpl).catch(() => null);
+      if (fromHl) return fromHl;
+    }
+    return binanceHistory(symbol, days, priceUsd, fetchJson).catch(() => null);
+  }, 86400000);
 }

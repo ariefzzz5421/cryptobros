@@ -2653,18 +2653,36 @@ div.detail-nav .breadcrumb { margin: 0; padding-top: 0; }
 }
 .chart-selection span { color: var(--seq-hi); }
 
-/* ---------------- Speed counter ----------------
-   One flat span, animated by requestAnimationFrame in
-   speed-counter.js. No per-digit reels or absolute positioning:
-   Safari cannot stack digits that do not exist. */
-.speed-counter,
-.speed-value {
-  font-family: var(--font-outlier);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+/* ---------------- Speed counter (v12 §6.3) ----------------
+   Kinetic numerals for hero metrics only: each digit is a 0.62em
+   clipped reel whose 0–9 stack rolls to its target over 0.7s of the
+   §4 house easing; non-digit characters stay static spans, so the
+   assembled width is set by the final string and never shifts.
+   Font size, weight and colour inherit from the host element. */
+.speed-counter { display: inline-flex; align-items: baseline; }
+.speed-cells { display: inline-flex; align-items: baseline; }
+.speed-digit {
+  display: inline-block;
+  width: 0.62em;
+  height: 1em;
+  overflow: hidden;
 }
-.speed-counter { display: inline-block; line-height: 1.15; }
-.speed-value { display: inline; }
+.speed-stack {
+  display: block;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.speed-line {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+.speed-line::before { content: attr(data-n); }
+.speed-line.has-text::before { content: none; }
+@media (prefers-reduced-motion: reduce) {
+  .speed-stack { transition: none; }
+}
 .chart-milestones {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -6239,9 +6257,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
    fade; the 320ms enter carries the motion.
    ============================================================ */
 
-@view-transition { navigation: auto; }
+/* Cross-document view transitions intentionally disabled: anchored header snapshots showed chrome over the route loader. */
 
-.site-head { view-transition-name: site-head; }
+
 
 ::view-transition-old(root) { animation: page-vt-out 150ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 ::view-transition-new(root) { animation: page-vt-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -6274,16 +6292,7 @@ html.pt-enter main { animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) 
    by page-transitions.js (width/opacity set inline). Above the
    sticky layers (--z-sticky: 200), below the drawer backdrop
    (--z-backdrop: 220) and the modal layer (--z-modal: 300). */
-.pt-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 210;
-  width: 0;
-  height: 2px;
-  background: var(--chart-1);
-  pointer-events: none;
-}
+.pt-bar { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
@@ -7615,7 +7624,10 @@ a.club-address-chip:hover { border-color: var(--accent-55); }
 .primary-nav{background:#0B0D10!important}
 :root[data-theme="light"] .primary-nav{background:#fff!important}
 .nav-backdrop{background:rgb(0 0 0/.7)!important;backdrop-filter:blur(4px)}
-.inline-brand-loader{display:grid;place-items:center;min-height:180px;height:180px;border-top:2px solid var(--seq-mid)}
+.speed-digit{height:1.15em!important;line-height:1.15em!important;overflow:hidden!important;font-variant-numeric:tabular-nums}
+.speed-stack,.speed-line{line-height:1.15em!important}
+.speed-line{height:1.15em!important}
+.inline-brand-loader{position:fixed;inset:0;z-index:990;display:grid;place-items:center;background:#090B0E}
 .inline-brand-loader .cb-logo-matrix{--cb-matrix-size:42px}
 .chart-loading,.panel-loading{min-height:180px}
 .study-board-wrap,.table-scroll{width:100%;max-width:100%;overflow-x:auto}
@@ -7629,93 +7641,4 @@ a.club-address-chip:hover { border-color: var(--accent-55); }
  .sector-compare-row .sector-player-value{grid-area:value}
  .study-filters{display:grid;grid-template-columns:1fr 1fr}
  .study-search{grid-column:1/-1;width:100%}
-}
-
-
-/* Homepage KPI compaction: content-height card, no duplicate dominance
-   sentence, sans Top 10 title, and Safari safe-area clearance. */
-main.wrap { padding-bottom: 96px; }
-@media (min-width: 640px) { main.wrap { padding-bottom: 40px; } }
-.command-primary-metric {
-  height: auto;
-  min-height: 0;
-  align-content: start;
-  padding: 16px 16px 16px;
-}
-.command-primary-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-width: 0;
-}
-.command-primary-head > span {
-  color: var(--muted);
-  font-family: var(--font-outlier);
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.command-primary-head > p {
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.command-primary-metric strong {
-  margin-top: 4px;
-  font-family: var(--font-outlier);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -.025em;
-  overflow-wrap: normal;
-  white-space: nowrap;
-}
-@media (min-width: 640px) {
-  .command-primary-metric strong { font-size: 36px; }
-}
-.command-metric-rail article {
-  gap: 0;
-  padding: 12px 16px;
-}
-.command-metric-rail span {
-  font-family: var(--font-outlier);
-  font-size: 10px;
-  letter-spacing: .04em;
-}
-.command-metric-rail strong {
-  margin-top: 4px;
-  font-family: var(--font-outlier);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.15;
-  overflow-wrap: normal;
-  white-space: nowrap;
-}
-@media (min-width: 640px) {
-  .command-metric-rail strong { font-size: 20px; }
-}
-#top10 .panel-head h2 {
-  font-family: var(--font);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -.02em;
-}
-@media (min-width: 640px) {
-  #top10 .panel-head h2 { font-size: 20px; }
-}
-@media (max-width: 62rem) {
-  .command-primary-metric { min-height: 0; }
-}
-@media (max-width: 46rem) {
-  .command-copy { padding-bottom: 20px; }
-  .command-links { margin-top: 20px; }
-  .command-primary-metric { padding: 16px; }
-  .command-metric-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
