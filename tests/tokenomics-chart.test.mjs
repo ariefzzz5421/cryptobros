@@ -55,6 +55,8 @@ test('BTC ticker is boxless centered huge counting below Global above Top 10', (
   assert.match(ticker, /minimumFractionDigits: 2, maximumFractionDigits: 2/);
   assert.match(ticker, /Count smoothly between the previous and latest real tick/);
   assert.doesNotMatch(index.slice(index.indexOf('id="heroBtcLive"'), index.indexOf('id="top10"')), />LIVE</);
+  assert.doesNotMatch(index.slice(index.indexOf('id="heroBtcLive"'), index.indexOf('id="top10"')), /EST\.|heroBtcLiveMode|btc-live-change">—/);
+  assert.doesNotMatch(ticker, /heroBtcLiveMode|'EST\.'|'LIVE'/);
   const css = fs.readFileSync(new URL('../assets/css/style.css', import.meta.url), 'utf8');
   assert.match(css, /\.btc-live \{[\s\S]*?border: 0; border-radius: 0; background: transparent;/);
   assert.match(css, /\.btc-live strong \{[\s\S]*?font-size: clamp\(46px, 13\.5vw, 82px\)/);

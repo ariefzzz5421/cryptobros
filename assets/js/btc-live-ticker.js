@@ -24,7 +24,6 @@ export function initBtcLiveTicker() {
   const root = document.getElementById('heroBtcLive');
   const priceNode = document.getElementById('heroBtcLivePrice');
   const changeNode = document.getElementById('heroBtcLiveChange');
-  const modeNode = document.getElementById('heroBtcLiveMode');
   if (!root || !priceNode || !changeNode) return;
 
   let socket = null;
@@ -46,12 +45,11 @@ export function initBtcLiveTicker() {
 
   const setState = (state) => {
     root.dataset.state = state;
-    if (modeNode) modeNode.textContent = state === 'live' ? 'LIVE' : 'EST.';
   };
 
   /* Always-alive micro-tick: only when no real WS tick for 3s. Moves
      ±0.02% around the last real price (never cumulative drift) and is
-     labelled EST. until a real tick resyncs it. */
+     until a real tick resyncs it. */
   function scheduleMicro() {
     if (microTimer || stopped || document.hidden) return;
     microTimer = setTimeout(() => {
@@ -148,7 +146,7 @@ export function initBtcLiveTicker() {
   function armSilenceWatch() {
     clearTimeout(silenceTimer);
     silenceTimer = setTimeout(() => {
-      /* No real tick for 3s: EST micro-tick takes over visibly while
+      /* No real tick for 3s: Micro-tick takes over while
          the socket reconnects underneath. */
       setState('est');
       scheduleMicro();

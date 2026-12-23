@@ -199,8 +199,8 @@ test('token breakout: compact dossiers, milestone sort/filter, source hidden, En
   assert.match(js, /Intl\.DateTimeFormat\('en-US'/);
   assert.doesNotMatch(js, /breakout-card-sources/);
   assert.doesNotMatch(js, /Open dossier/);
-  /* Fact order: Launch → Hit $100M → Launch→ATH → Price ATH → Peak MCap → Peak FDV. */
-  const factOrder = ["'Launch'", "'Hit $100M'", "'Launch → ATH'", "'Price ATH'", "'Peak MCap'", "'Peak FDV'"]
+  /* Fact order: Launch → Hit $100M MCap → Launch→ATH → Price ATH → Peak MCap → Peak FDV. */
+  const factOrder = ["'Launch'", "'Hit $100M MCap'", "'Launch → ATH'", "'Price ATH'", "'Peak MCap'", "'Peak FDV'"]
     .map((label) => js.indexOf(label, js.indexOf('breakout-preview-facts')));
   assert.ok(factOrder.every((pos, i) => pos > 0 && (i === 0 || pos > factOrder[i - 1])));
   /* Only the 2026-launch mark, right of the title; short 5-digit price. */
@@ -209,6 +209,11 @@ test('token breakout: compact dossiers, milestone sort/filter, source hidden, En
   assert.match(page, /value="2025-launch">2025 launch/);
   assert.doesNotMatch(js, /launchCohort/);
   assert.match(js, /maximumSignificantDigits: 5/);
+  assert.match(js, /since launch/);
+  assert.doesNotMatch(js, /Exact first crossing unavailable/);
+  assert.match(js, /saitama-inu.*trustwallet/);
+  assert.match(js, /evergrow-coin.*prnewswire/);
+  assert.doesNotMatch(js, /"(?:saitama-inu|evergrow-coin)": "\/assets\/img\/brand/);
   assert.match(js, /milestone-desc/);
   assert.match(css, /\.breakout-controls/);
   /* Phone facts breathe in a 3+2 grid instead of five pressed columns. */

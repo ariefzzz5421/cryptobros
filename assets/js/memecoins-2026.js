@@ -26,10 +26,10 @@ const TOKEN_LOGOS = {
   "samoyedcoin": "https://coin-images.coingecko.com/coins/images/15051/large/IXeEj5e.png",
   "dogelon-mars": "https://coin-images.coingecko.com/coins/images/14962/large/6GxcPRo3_400x400.jpg",
   "catecoin": "https://coin-images.coingecko.com/coins/images/15364/large/logo.png",
-  "saitama-inu": "/assets/img/brand/crypto-bros-hex.svg",
+  "saitama-inu": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0x8B3192f5eEBD8579568A2Ed41E6FEB402f93f73F/logo.png",
   "baby-doge-coin": "https://coin-images.coingecko.com/coins/images/16125/large/babydoge.jpg",
   "floki": "https://coin-images.coingecko.com/coins/images/16746/large/PNG_image.png",
-  "evergrow-coin": "/assets/img/brand/crypto-bros-hex.svg",
+  "evergrow-coin": "https://mma.prnewswire.com/media/1717493/Evergrow_Coin_Logo.jpg",
   "bonk": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg",
   "pepe": "https://coin-images.coingecko.com/coins/images/29850/large/pepe-token.jpeg",
   "arbdoge-ai": "https://coin-images.coingecko.com/coins/images/29852/large/photo_2023-04-18_14-25-28.jpg",
@@ -68,10 +68,19 @@ const fmtDate = (value) => new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 }).format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value));
 
-/* Short price: at most 5 significant digits so it never wraps the column. */
-const fmtPriceEn = (value) => new Intl.NumberFormat('en-US', {
-  style: 'currency', currency: 'USD', maximumSignificantDigits: 5,
-}).format(value);
+/* Short price: 5 significant digits normally; tiny prices use subscript
+   zero-count notation ($0.0\u20851707) so long decimals never wrap. */
+const SUBSCRIPT = { 0: '\u2080', 1: '\u2081', 2: '\u2082', 3: '\u2083', 4: '\u2084', 5: '\u2085', 6: '\u2086', 7: '\u2087', 8: '\u2088', 9: '\u2089' };
+const fmtPriceEn = (value) => {
+  if (!Number.isFinite(value) || value <= 0) return '\u2014';
+  if (value >= 0.01) return new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD', maximumSignificantDigits: 5,
+  }).format(value);
+  const zeros = Math.max(0, Math.ceil(-Math.log10(value)) - 1);
+  const digits = String(Math.round(value * 10 ** (zeros + 4))).padStart(4, '0').replace(/0+$/, '') || '0';
+  const sub = String(zeros).split('').map((d) => SUBSCRIPT[d]).join('');
+  return `$0.0${sub}${digits}`;
+};
 
 let records = [];
 let chainFilter = 'all';
@@ -141,7 +150,8 @@ function renderCard(event, index) {
         el('span', { class: 'breakout-preview-rank', 'aria-hidden': 'true' }, String(index + 1).padStart(2, '0')),
         el('img', {
           class: 'breakout-preview-logo',
-          src: event.current?.image || TOKEN_LOGOS[event.id] || '/assets/img/brand/crypto-bros-hex.svg',
+          src: TOKEN_LOGOS[event.id] || event.current?.image || '/assets/img/brand/crypto-bros-hex.svg',
+          onerror: "this.onerror=null;this.src='/assets/img/brand/crypto-bros-hex.svg'",
           alt: `${event.name} logo`,
           width: '40',
           height: '40',
@@ -161,7 +171,7 @@ function renderCard(event, index) {
           ),
         ),
       ),
-      /* Order: Launch → Hit $100M → Launch→ATH → Price ATH → Peak MCap → Peak FDV.
+      /* Order: Launch → Hit $100M MCap → Launch→ATH → Price ATH → Peak MCap → Peak FDV.
          Six facts fill the phone 3×2 grid with no empty cell. Chain stays in
          the title row (symbol · chain badge) and the chain filter. */
       el('div', { class: 'breakout-preview-facts', 'aria-label': 'Milestone facts' },
@@ -170,11 +180,11 @@ function renderCard(event, index) {
           el('strong', {}, fmtDate(event.launchAt)),
         ),
         el('div', {},
-          el('span', {}, 'Hit $100M'),
+          el('span', {}, 'Hit $100M MCap'),
           el('strong', {}, event.crossedExact === false ? `By ${fmtDate(event.crossedAt)}` : fmtDate(event.crossedAt)),
-          event.crossedExact === false
-            ? el('small', {}, 'Exact first crossing unavailable')
-            : Number.isFinite(crossingDays) ? el('small', {}, `${crossingDays}d after launch`) : null,
+          Number.isFinite(crossingDays)
+            ? el('small', {}, `${event.crossedExact === false ? '~' : ''}${crossingDays} day${crossingDays === 1 ? '' : 's'} since launch`)
+            : null,
         ),
         el('div', {},
           el('span', {}, 'Launch → ATH'),
