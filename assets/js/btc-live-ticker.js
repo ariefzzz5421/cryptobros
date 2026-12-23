@@ -16,6 +16,7 @@ import { fetchBtcPrice } from './datasource.js';
 const WS_URL = 'wss://stream.binance.com:9443/ws/btcusdt@miniTicker';
 const FLUSH_MS = 750;
 const FLASH_MS = 650;
+const COUNT_MS = 650;
 const SILENCE_MS = 10_000;
 const FALLBACK_POLL_MS = 15_000;
 
@@ -28,6 +29,8 @@ export function initBtcLiveTicker() {
   let socket = null;
   let latest = null; // { price, change24h }
   let renderedPrice = null;
+  let displayedPrice = null;
+  let countFrame = null;
   let flushTimer = null;
   let flashTimer = null;
   let silenceTimer = null;
@@ -42,7 +45,26 @@ export function initBtcLiveTicker() {
     flushTimer = null;
     if (!latest || !Number.isFinite(latest.price)) return;
     const { price, change24h } = latest;
-    priceNode.textContent = '$' + price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const formatPrice = (value) => '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cancelAnimationFrame(countFrame);
+    if (displayedPrice == null || reduceMotion || displayedPrice === price) {
+      displayedPrice = price;
+      priceNode.textContent = formatPrice(price);
+    } else {
+      /* Count smoothly between the previous and latest real tick; never beyond it. */
+      const from = displayedPrice;
+      const started = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - started) / COUNT_MS);
+        const eased = 1 - Math.pow(1 - t, 3);
+        displayedPrice = from + (price - from) * eased;
+        priceNode.textContent = formatPrice(displayedPrice);
+        if (t < 1) countFrame = requestAnimationFrame(step);
+        else { displayedPrice = price; priceNode.textContent = formatPrice(price); }
+      };
+      countFrame = requestAnimationFrame(step);
+    }
     if (Number.isFinite(change24h)) {
       changeNode.textContent = fmtPct(change24h, 2);
       changeNode.classList.toggle('up', change24h >= 0);
