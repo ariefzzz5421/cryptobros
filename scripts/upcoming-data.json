@@ -306,7 +306,7 @@
     "pct": 50
    }
   ],
-  "tokenomicsSource": "https://docs.variational.io/token/usdvar"
+  "tokenomicsSource": "https://www.variational.io/blog/var-tokenomics-and-tge-timing"
  },
  {
   "slug": "re-protocol-season-3",
@@ -508,7 +508,8 @@
   "estimatedValue": {
    "label": "Unverified in USD — at least 240M REYA (≥3% of 8B); no TGE price or conversion rate published.",
    "basis": "unverified"
-  }
+  },
+  "tokenomicsSource": "https://docs.reya.xyz/reya-token/allocation-and-release-schedule"
  },
  {
   "slug": "axis-robotics-season-2",
@@ -744,7 +745,7 @@
     "pct": 24
    }
   ],
-  "tokenomicsSource": "https://docs.lighter.xyz"
+  "tokenomicsSource": "https://docs.lighter.xyz/about-lighter/lit-utility"
  },
  {
   "slug": "predict-fun-season-2",
