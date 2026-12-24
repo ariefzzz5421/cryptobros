@@ -180,6 +180,47 @@ a.creator-address-link:focus-visible code {
   font-size: 12px;
 }
 
+/* Anonymous creator inline: icon + word only, no box, small text. */
+.creator-anon-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.creator-anon-inline img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.creator-anon-inline strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Creator social chips (e.g. Etherscan/X below) stay compact. */
+.token-lore-creator-socials .creator-social-chip {
+  min-height: 30px;
+  padding: 4px 9px;
+  gap: 6px;
+}
+
+.token-lore-creator-socials .creator-social-chip .source-logo-wrap {
+  width: 16px;
+  height: 16px;
+}
+
+.token-lore-creator-socials .creator-social-chip .source-logo {
+  width: 15px;
+  height: 15px;
+}
+
+.token-lore-creator-socials .creator-social-chip .source-copy strong {
+  font-size: 11px;
+}
+
 .contract-identity-stat {
   min-width: 0;
 }
@@ -262,3 +303,25 @@ a.creator-address-link:focus-visible code {
   }
 }
 
+
+/* Lore source chips (explorer/CoinGecko below creator): compact. */
+.token-lore-sources .lore-source-chip {
+  min-height: 28px;
+  padding: 3px 7px;
+  gap: 5px;
+  border-radius: 7px;
+}
+
+.token-lore-sources .lore-source-chip .source-logo-wrap {
+  width: 15px;
+  height: 15px;
+}
+
+.token-lore-sources .lore-source-chip .source-logo {
+  max-width: 15px;
+  max-height: 15px;
+}
+
+.token-lore-sources .lore-source-chip .source-copy strong {
+  font-size: 11px;
+}

@@ -160,31 +160,38 @@ function creatorAddressRow(creator) {
 
 function creatorBlock(token) {
   const creator = creatorInfo(token);
-  const socials = creator.profiles.length
-    ? creator.profiles.map((profile) => brandedSourceLink({
-      label: profile.label || sourceLabel(profile.url),
-      url: profile.url,
-      className: 'creator-social-chip',
-    }))
-    : [el('span', { class: 'creator-anon-chip', title: t('lore.noCreatorProfile') },
+  const anonymous = creator.label === 'Anon';
+  const socials = creator.profiles.map((profile) => brandedSourceLink({
+    label: profile.label || sourceLabel(profile.url),
+    url: profile.url,
+    className: 'creator-social-chip',
+  }));
+
+  /* Anonymous creator: one small icon + "Anon" inline, no boxed chip
+     and no duplicate label row. */
+  const identity = anonymous
+    ? el('span', { class: 'creator-anon-inline', title: t('lore.noCreatorProfile') },
       el('img', {
         src: '/assets/img/sources/anon.svg',
         alt: '',
-        width: '22',
-        height: '22',
+        width: '16',
+        height: '16',
         'aria-hidden': 'true',
       }),
       el('strong', {}, 'Anon'),
-    )];
+    )
+    : el('strong', {}, creator.label);
 
   return el('div', { class: 'token-lore-creator' },
     el('div', { class: 'token-lore-creator-copy' },
       el('span', {}, t('lore.creator')),
-      el('strong', {}, creator.label),
+      identity,
       creator.note ? el('small', {}, creator.note) : null,
       creatorAddressRow(creator),
     ),
-    el('div', { class: 'token-lore-creator-socials', 'aria-label': t('lore.creatorSocial') }, ...socials),
+    socials.length
+      ? el('div', { class: 'token-lore-creator-socials', 'aria-label': t('lore.creatorSocial') }, ...socials)
+      : null,
   );
 }
 
