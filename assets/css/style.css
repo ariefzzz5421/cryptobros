@@ -8378,3 +8378,10 @@ html.cb-route-pending.pt-enter main { animation: none; }
   text-align: center;
 }
 .breakout-preview-facts .breakout-chain-value { justify-content: center; }
+
+/* Evidence/source chips: smaller brand icons (incl. Etherscan), tidy. */
+.source-button { gap: 6px; min-height: 30px; padding: 4px 9px; }
+.source-button .source-logo-wrap { flex: 0 0 16px; width: 16px; height: 16px; }
+.source-button .source-logo-wrap.is-wide { width: 18px; flex-basis: 18px; }
+.source-button .source-logo { width: 14px; height: 14px; }
+.source-button .source-logo-wrap.is-wide .source-logo { width: 16px; height: 14px; }
