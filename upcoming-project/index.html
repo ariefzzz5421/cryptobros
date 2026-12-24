@@ -27,10 +27,41 @@ details{border:1px solid var(--ambient-border);background:var(--ambient-card);bo
 .sticky{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--border);z-index:50}.sticky .primary{flex:1}
 @media(min-width:900px){.sticky{display:none}.page-main{padding-bottom:56px}}
 .red li{margin:8px 0;line-height:1.6}.empty{color:var(--muted);padding:20px 0}
+
+/* Two-folder entry */
+#folders{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 6px}
+body.folder-mode .filters,body.folder-mode #grid,body.folder-mode #empty,body.folder-mode #redzone{display:none!important}
+body:not(.folder-mode) #folders{display:none}
+.folder{position:relative;text-align:left;border:0;cursor:pointer;color:#fff;border-radius:8px 22px 22px 22px;padding:30px 22px 22px;min-height:230px;overflow:hidden;font-family:inherit;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;animation:foldIn .6s cubic-bezier(.22,1,.36,1) both}
+.folder:nth-child(2){animation-delay:.08s}
+@keyframes foldIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.folder::before{content:"";position:absolute;top:0;left:0;width:46%;height:22px;border-radius:8px 18px 0 0;background:rgba(255,255,255,.28)}
+.folder::after{content:"";position:absolute;inset:auto -30% -55% auto;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.16)}
+.folder:hover{transform:translateY(-5px) rotate(-.4deg)}
+.folder:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.folder.projects{background:linear-gradient(150deg,#2563eb,#0ea5a4);box-shadow:0 22px 44px -18px rgba(37,99,235,.65)}
+.folder.nft{background:linear-gradient(150deg,#7c3aed,#db2777);box-shadow:0 22px 44px -18px rgba(219,39,119,.6)}
+.folder .ficon{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.folder .fcount{display:block;font-size:clamp(52px,9vw,84px);font-weight:900;line-height:1;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.folder .fname{display:block;font-size:clamp(22px,4vw,30px);font-weight:900;letter-spacing:-.02em}
+.folder .fsub{display:block;margin-top:6px;color:rgba(255,255,255,.88);line-height:1.5;font-size:14px;max-width:26ch}
+.folder .peek{display:flex;margin-top:16px}
+.folder .peek img{width:34px;height:34px;border-radius:10px;background:#fff;padding:4px;margin-right:-8px;border:2px solid rgba(255,255,255,.65);object-fit:contain}
+.folder .fopen{display:inline-flex;margin-top:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#111827;font-weight:800;font-size:13px}
+#folderBack{margin:16px 0 0}
+#folderBack[hidden]{display:none}
+.card[hidden]{display:none!important}
+@media(max-width:640px){#folders{gap:12px}.folder{min-height:205px;padding:26px 16px 18px}.folder .fsub{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.folder{animation:none;transition:none}}
 </style></head><body><header class="site-head"><div class="wrap head-inner"><a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44"><div><h1>Crypto Bros</h1><p class="brand-sub">Crypto market research</p></div></a><nav class="primary-nav"></nav><div class="head-actions"><div class="site-search" data-site-search><button class="site-search-trigger" type="button" aria-label="Search Crypto Bros" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg></button></div><button class="nav-launcher" type="button" data-nav-toggle aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation"><span class="nav-launcher-bars" aria-hidden="true"><span></span><span></span><span></span></span></button></div></div></header>
 <main class="page-main"><nav class="crumb"><a href="/">Crypto Bros</a><span>/</span><span>Upcoming Project</span></nav>
 <h1>Upcoming Project</h1><p class="muted">8 project dossiers · 1 NFT · checked 24 Dec 2026 · deadlines WIB · research, not financial advice. No fixed quota — only candidates meeting the criteria are listed.</p>
 <div class="bar"><span aria-hidden="true">◆</span><b>Methodology · SKILL v1.0.0</b><button class="btn" id="readSkill">Read Skill</button><button class="btn" id="copySkill">Copy .md</button><button class="btn" id="dlSkill">Download .md</button></div>
+<section id="folders" aria-label="Choose a folder">
+<button class="folder projects" data-folder="projects"><span class="ficon">📁 Folder 01</span><span class="fcount" data-count="projects">8</span><span class="fname">Projects</span><span class="fsub">Farm / airdrop &amp; claim-only dossiers, separated from NFT.</span><span class="peek" data-peek="projects"></span><span class="fopen">Open folder →</span></button>
+<button class="folder nft" data-folder="nft"><span class="ficon">📁 Folder 02</span><span class="fcount" data-count="nft">1</span><span class="fname">NFT</span><span class="fsub">Collectible mints only. No token, burner wallet first.</span><span class="peek" data-peek="nft"></span><span class="fopen">Open folder →</span></button>
+</section>
+<button class="btn" id="folderBack" hidden>← All folders</button>
 <div class="filters"><div class="frow"><input id="q" type="search" placeholder="Search projects…" aria-label="Search projects"></div>
 <div class="tabs" id="tabs"><button class="tab" data-cat="all" aria-pressed="true">All</button><button class="tab" data-cat="farm" aria-pressed="false">Farm / Airdrop</button><button class="tab" data-cat="claim" aria-pressed="false">Claim Only</button><button class="tab" data-cat="nft" aria-pressed="false">NFT</button><button class="tab" data-cat="sale" aria-pressed="false">Public Sale</button><button class="tab" data-cat="red" aria-pressed="false">Red Zone</button></div>
 <div class="frow">
@@ -126,7 +157,7 @@ function apply(push=true){const q=$('q').value.toLowerCase();let vis=[];
 for(const c of cards){const dl=c.dataset.deadline?new Date(c.dataset.deadline+'T00:00:00+07:00'):null,days=dl?(dl-today)/864e5:null;
 const st=$('status').value,stOk=st==='all'||(st==='active'&&(days===null||days>=0))||(st==='ending'&&days!==null&&days>=0&&days<=7)||(st==='ongoing'&&days===null)||(st==='expired'&&days!==null&&days<0);
 const y=$('year').value,m=$('month').value,ymOk=(y==='all'||(y==='none'?!dl:dl&&dl.getFullYear()==y))&&(m==='all'||(m==='none'?!dl:dl&&String(dl.getMonth()+1).padStart(2,'0')===m));
-const ok=(cat==='all'||c.dataset.cat===cat)&&c.dataset.name.includes(q)&&($('cap').value==='all'||c.dataset.cap===$('cap').value)&&($('verdict').value==='all'||c.dataset.verdict===$('verdict').value)&&stOk&&ymOk;
+const ok=(cat==='all'||(cat==='projects'&&c.dataset.cat!=='nft')||c.dataset.cat===cat)&&c.dataset.name.includes(q)&&($('cap').value==='all'||c.dataset.cap===$('cap').value)&&($('verdict').value==='all'||c.dataset.verdict===$('verdict').value)&&stOk&&ymOk;
 c.hidden=!ok;if(ok)vis.push(c)}
 const s=$('sort').value;vis.sort((a,b)=>s==='capital'?capRank[a.dataset.cap]-capRank[b.dataset.cap]:s==='conviction'?(a.dataset.verdict==='cook'?0:1)-(b.dataset.verdict==='cook'?0:1):(a.dataset.deadline||'9999').localeCompare(b.dataset.deadline||'9999'));
 vis.forEach(c=>$('grid').appendChild(c));$('empty').hidden=vis.length>0;$('redzone').hidden=!(cat==='all'||cat==='red');
@@ -136,4 +167,16 @@ $('tabs').onclick=e=>{if(!e.target.dataset.cat)return;cat=e.target.dataset.cat;d
 $('moreFilters').onclick=e=>{const h=$('ym').hidden;$('ym').hidden=!h;e.target.setAttribute('aria-expanded',h)};
 const init=new URLSearchParams(location.search);for(const k of['cap','status','verdict','sort','year','month'])if(init.get(k))$(k).value=init.get(k);
 if(init.get('cat')){cat=init.get('cat');document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.cat===cat))}apply(false);
+/* Two-folder entry: first open shows Projects / NFT folders; ?cat= deep link skips it. */
+(function(){const cards=[...document.querySelectorAll('.card')];
+document.querySelector('[data-count="projects"]').textContent=cards.filter(c=>c.dataset.cat!=='nft').length;
+document.querySelector('[data-count="nft"]').textContent=cards.filter(c=>c.dataset.cat==='nft').length;
+for(const k of['projects','nft']){const peek=document.querySelector('[data-peek="'+k+'"]');cards.filter(c=>k==='nft'?c.dataset.cat==='nft':c.dataset.cat!=='nft').slice(0,4).forEach(c=>{const img=c.querySelector('img.logo');if(img){const i=document.createElement('img');i.src=img.src;i.alt='';i.loading='lazy';i.onerror=()=>i.remove();peek.appendChild(i)}})}
+const back=$('folderBack');
+if(!new URLSearchParams(location.search).get('cat'))document.body.classList.add('folder-mode');else back.hidden=false;
+document.querySelectorAll('.folder').forEach(f=>f.onclick=()=>{cat=f.dataset.folder;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.cat===cat));document.body.classList.remove('folder-mode');back.hidden=false;apply();window.scrollTo({top:0,behavior:'smooth'})});
+back.onclick=()=>{document.body.classList.add('folder-mode');back.hidden=true;history.replaceState(null,'',location.pathname);window.scrollTo({top:0,behavior:'smooth'})};
+$('tabs').addEventListener('click',()=>{document.body.classList.remove('folder-mode');back.hidden=false});
+})();
+
 </script><footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer><script type="module" src="/assets/js/theme.js?v=20261224a"></script><div class="cb-route-loader is-arrival" data-route-loader-static aria-hidden="true"><span class="cb-route-bar"></span><div class="cb-route-matrix"><span class="cb-matrix-loader" role="status" aria-label="Loading page"><span class="cb-logo-matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div></body></html>
