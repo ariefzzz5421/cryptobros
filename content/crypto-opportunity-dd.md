@@ -1,99 +1,168 @@
 ---
 name: crypto-upcoming-research
-version: 1.0.0
+version: 1.1.0
 description: >
-  Research, audit, filter, and curate upcoming crypto opportunities (Pre-TGE airdrops, Post-TGE
-  Season 2/3+ farms with real revenue & active users, NFT mints, and claim windows) for the
-  Crypto Bros Upcoming Project radar. Evaluates founder track record, how the project works with
-  a visual flow diagram, revenue vs. token value accrual, VC/tokenomics deal-breakers, First-Mover
-  Advantage verdict, and active deadline gating. Do NOT use for price predictions, financial advice,
-  leverage trading signals (pair with `gcr-crypto-rules` or `ai-trading-system` instead).
+  Research, audit, filter, and curate upcoming crypto opportunities (Pre-TGE, Post-TGE Season 2/3+,
+  high-revenue Post-TGE protocols, NFT mints without tokens, and active claims) for Crypto Bros
+  `/upcoming`. Enforces strict word caps (zero slop), granular capital tiers (`free` to `$1,000+`),
+  verified `officialLinks` & typed `sources`, a 5-pillar due diligence scorecard, visual flow steps,
+  and First-Mover verdict. Do NOT use for price predictions, financial advice, or leverage trading
+  signals (pair with `gcr-crypto-rules` or `ai-trading-system` instead).
 ---
 
-# Crypto Upcoming Project Research & Due Diligence Skill
+# Crypto Upcoming Project Research & Due Diligence (`v1.1.0`)
 
-> **Core Mandate:** Curate **high-signal, still-actionable** opportunities for **Crypto Bros / Upcoming Project**. Prioritize real revenue, verified users, transparent token value accrual, and active deadlines—whether **Pre-TGE (never launched a token)** or **Post-TGE (Season 2, 3+)** if the fundamentals are genuinely strong.
-
----
-
-## 0. Eligibility & Deadline Gate (Run First)
-
-Before doing a deep dive, verify the project passes these three gates against the current date (`WIB / UTC+7`):
-
-1. **Lifecycle Fit (Allowed):**
-   - **Pre-TGE:** Has never launched a token; confirmed or credible points/airdrop/testnet/early mint.
-   - **Post-TGE (Season 2, 3+):** Already has a token **ONLY IF** it proves real protocol revenue, sticky active users, and ongoing meaningful rewards (not dead emission farming).
-2. **Deadline Status (Auto-Classify):**
-   - `ending_soon`: Closes within `<= 7` days (prioritize at the top).
-   - `active`: Open now, ongoing season, or `> 7` days left.
-   - `upcoming`: Announced start date in the future.
-   - `expired`: Snapshot passed or deadline closed $\rightarrow$ **Archive to `Expired`; never list as actionable.**
-3. **Safety & Wallet Hygiene:**
-   - Verify HTTPS official links only (flag unverified X/Telegram links).
-   - Tag speculative/free NFT mints with **`Burner Wallet`**.
-   - Move shutting-down, limited-mode, or exploit-hit protocols to **`Red Zone / Skip`**.
+> **Core Mandate:** Curate **high-signal, still-actionable** opportunities with **zero word slop**. Keep research data strictly separated from UI meta-commentary so every entry renders cleanly inside the **Crypto Bros** card & dossier layout.
 
 ---
 
-## 1. The 5-Pillar Due Diligence Scorecard
+## 0. Hard Data Hygiene & Anti-Slop Rules
 
-Score every candidate project `PASS` (🟢), `WARN` (🟡), or `FAIL` (🔴) with a 1-line evidence-backed reason:
+1. **Output Language Lock:** Always emit UI-facing fields in **English** (`Skipped / Red Zone`, never mixed ID/EN).
+2. **Zero-Slop Word Caps:**
+   - `summary`: **max 14 words** (1 crisp sentence, no hype adjectives).
+   - `scores[pillar].note`: **max 10 words** (evidence only).
+   - `chain`: short canonical name (`Arbitrum`, `Base`, `Ethereum`, `Arc`). Put migration notes inside the dossier, never in card chips.
+   - `riskFlags`: short 2–4 word chips (e.g., `Burner wallet`, `Snapshot closed`, `Unverified tokenomics`).
+3. **No Fabricated Data:** Never invent URLs, X handles, FDV, minimum capital, or allocation percentages. Use `null` or `"Unverified"` when unavailable.
+4. **No Contradictory Labels:** Collections without a token (e.g., commemorative NFTs) **MUST** use `lifecycle: "no_token"` — **never** label them `pre_tge`.
+5. **Single Source of Truth:** Publish this skill file directly from one source file (`src/content/crypto-opportunity-dd.md`) so the `/upcoming` **"Read Skill"** drawer always matches the active rules.
+
+---
+
+## 1. Eligibility, Lifecycle & Capital Tier Gates
+
+Run these checks against the current date (**WIB `UTC+7`**) before scoring:
+
+### Lifecycle Classification
+- `pre_tge` — Has never launched a token; confirmed or credible points/airdrop/testnet.
+- `multi_season` — Post-TGE protocol running Season 2, 3+ with active incentives.
+- `post_tge_rev` — Post-TGE protocol with verified real revenue and sticky organic users.
+- `no_token` — Collectible/NFT mint or utility with **no token planned**.
+
+### Deadline Status (Auto-Computed)
+- `ending_soon`: `deadlineIso` valid and `<= 7` days from now.
+- `active`: Open now, `> 7` days left.
+- `ongoing`: Open season with no published end date (`deadlineIso: null`).
+- `upcoming`: `startIso` in the future.
+- `expired`: Snapshot/deadline passed $\rightarrow$ **Move to `Expired`; never list as active.**
+
+### Capital Tier (`capitalTier`)
+Always assign one exact tier (if no hard minimum exists, set `capitalEstimated: true`):
+- `free` — `$0` cost and no gas required (social/claim/testnet faucet).
+- `gas_only` — Free mint/claim, gas `< $10` (e.g., Base L2 gas).
+- `under_100` — `$10 – $99`.
+- `100_499` — `$100+` (`$100 – $499`).
+- `500_999` — `$500+` (`$500 – $999`).
+- `1000_plus` — `$1,000+` liquidity/volume farming.
+- `compute` — Hardware/GPU/agent resources instead of cash deposit.
+
+---
+
+## 2. The 5-Pillar Due Diligence Scorecard
+
+Score every candidate `pass` (🟢), `warn` (🟡), or `fail` (🔴) with a **max 10-word** evidence note:
 
 | Pillar | What to Audit | Deal-Breaker Trigger |
 | :--- | :--- | :--- |
-| **1. Product & Mechanics** | Core problem solved, B2B vs. B2C, architecture (CLOB, AMM, RFQ, L2 rollup, AI/compute, NFT), external dependencies. | Vaporware with no working product/demo or pure ponzi loop. |
-| **2. Revenue & Value Accrual** | Real cash flow source (fees, spread, mint, royalties, SaaS), net margin, **Equity vs. Token split**, buyback/burn, real yield, or fee sharing. | **HARD FAIL** if all revenue stays in private equity with zero value accrual to the token. |
-| **3. Founder & Track Record** | Education, prior exits/roles (HFT, Big Tech, Tier-1 DeFi), `doxxed` vs. `pseudonymous`, past rug pulls/exploits, **engineer vs. marketing ratio**. | History of abandoned NFTs, unexplained exploits, or anonymous team asking for high TVL. |
-| **4. First-Mover & PMF** | Ground-up innovation vs. fork/copy-cat, organic users/volume **before** points/incentives, retention once subsidies stop, moat (liquidity, switching cost). | Pure copy-cat losing all TVL/volume the moment points end. |
-| **5. Tokenomics & VC Structure** | Backers, raise valuation/FDV, community allocation (`>= 25–30%` healthy) vs. VC + team (`> 40–50%` risk), cliff/vesting, **Low Float / High FDV**. | **HARD FAIL** on predatory unlock schedules or extreme Low Float / High FDV dilution. |
+| **`product`** | Core problem, B2B/B2C, architecture (CLOB, AMM, RFQ, L2, NFT, AI). | Vaporware / no working product. |
+| **`revenue`** | Real fees/mint/royalties, net margin, **Equity vs. Token value accrual**. | **HARD FAIL** if 100% revenue stays in equity. |
+| **`founder`** | Background, exits, `doxxed` vs. `pseudonymous`, past rugs/exploits. | History of abandoned projects or exploits. |
+| **`originality`** | First-mover innovation vs. fork, organic PMF before points/subsidies. | Pure copy-cat losing all users post-points. |
+| **`tokenomics`** | Backers, valuation/FDV, community share (`>= 25%`), unlock/vesting risk. | **HARD FAIL** on predatory Low Float / High FDV. |
 
 ### Final Verdict Logic
-- **`COOK` (High Conviction):** Strong fundamentals + active deadline + `0` hard fails (Pre-TGE or high-revenue Post-TGE S2/S3+).
-- **`WATCHLIST`:** Promising early tech or founder, but missing tokenomics/revenue clarity or unconfirmed reward mechanics.
-- **`SKIP` (Deal-Breaker):** Fails **Pillar 2 (Revenue/Value Accrual)** AND **Pillar 5 (Tokenomics/VC)**—do **not** allocate serious capital or long-term farming time regardless of hype.
+- **`cook`** — Strong fundamentals, active deadline, `0` hard fails.
+- **`watchlist`** — Promising setup/founder, but missing tokenomics, revenue, or confirmation.
+- **`skip`** — Fails **both `revenue` AND `tokenomics`**, shutting down, or expired/low-signal.
 
 ---
 
-## 2. Mandatory Breakdown Structure (Per Project Dossier)
+## 3. Structured Links & Verification Sources (No `Sources: [1]`)
 
-For every researched project, output all 7 blocks concisely (no filler prose):
+Never output anonymous footnote numbers (`[1]`). Always split into two structured blocks:
 
-1. **Executive Summary (1–2 Sentences):** What it is, lifecycle (`Pre-TGE` vs. `Post-TGE S2/S3+`), chain, cost (`Free` / `Capital` / `Compute`), and exact deadline (`WIB`).
-2. **Founder & Team Track Record:** Doxxed status, notable background, past shipped products (or failed/abandoned ones), and engineering credibility.
-3. **Visual Flow Diagram (How It Works & Money Flow):** Always include a clean Mermaid or ASCII flow diagram showing:
-   ```text
-   [User / LP] ──(Action/Capital)──► [Core Protocol] ──(Fees/Yield)──► [Revenue Pool / Treasury]
-                                            │                                     │
-                                     (Points / Token / NFT)             (Buyback / Yield / Equity)
-                                            ▼                                     ▼
-                                     [Reward Distribution]             [Token Holder vs. Equity]
-   ```
-4. **How They Make Money (Monetization & Funding):** Revenue sources, latest verified TVL/volume/users, backers/raises, and clear answer to: *"Does protocol revenue benefit token holders or only equity shareholders?"*
-5. **First-Mover Advantage (FMA) Verdict:** Classify strictly as:
-   - **`First-Mover`** (genuinely new primitive/market with moat),
-   - **`Fast Follower`** (improved UX/architecture over an existing leader), or
-   - **`Fork / Copy-Cat`** (minimal differentiation).
-   Add 1–2 sentences explaining why (network effect, liquidity, tech edge, or pure incentive farming).
-6. **5-Pillar Scorecard Table:** `🟢 PASS` / `🟡 WARN` / `🔴 FAIL` + 1-line proof per pillar + final verdict (`COOK` / `WATCHLIST` / `SKIP`).
-7. **Action Checklist & Risk Flags:** Step-by-step tasks that can still be done **before the deadline**, estimated cost, Sybil/dilution note, `Burner Wallet` warning (if speculative NFT/new site), and clickable `Source:` links with `asOf` date.
+- **`officialLinks`:** `{ website, app, x, discord, telegram, docs, github, explorer, contract }` (each HTTPS URL or `null`).
+- **`sources`:** array of `{ label, type: "official" | "analytics" | "explorer" | "audit" | "news", url, checkedAt }`.
+  - Preferred verification sources: Official Docs, **DefiLlama**, **Tokenomist**, **CryptoRank**, **Token Terminal**, **Dune**, and on-chain explorers.
+- **`Skipped / Red Zone` entries:** Always include `name`, `reason` (max 10 words), `checkedAt`, and `evidenceUrl`.
 
 ---
 
-## 3. Research & Data Hygiene Rules
+## 4. Output Schema (JSON Contract for Crypto Bros `/upcoming`)
 
-- **Never fabricate numbers or URLs:** If FDV, allocation %, revenue, or official links are unavailable, mark them explicitly as `Not disclosed` / `Unverified`.
-- **Always stamp `asOf`:** Include the exact research date (`YYYY-MM-DD`) so deadlines and Season 2/3+ metrics stay auditable.
-- **Anti-Sybil & Capital Efficiency:** Note whether farming rewards capital volume, unique transactions, compute, or social/builder contribution.
-- **One-Paragraph Summary Cap:** Keep card summaries strictly 1 sentence and move deep tables/founder bios into collapsible dossier sections for mobile (`360px+`) readability.
+```json
+{
+  "slug": "kebab-case-id",
+  "name": "Project Name",
+  "category": "airdrop | claim | nft | public_sale | red_zone",
+  "lifecycle": "pre_tge | multi_season | post_tge_rev | no_token",
+  "chain": "Arbitrum",
+  "summary": "Max 14 words explaining what it is and the current action.",
+  "capitalTier": "free | gas_only | under_100 | 100_499 | 500_999 | 1000_plus | compute",
+  "capitalLabel": "Est. $100+",
+  "capitalEstimated": true,
+  "startIso": null,
+  "deadlineIso": "2027-02-27T00:00:00Z",
+  "deadlineLabel": "Feb 27, 2027 · 07:00 WIB",
+  "verdict": "cook | watchlist | skip",
+  "firstMoverVerdict": "first_mover | fast_follower | fork",
+  "firstMoverReason": "1 concise sentence.",
+  "estimatedValue": {
+    "label": "$320M–$960M pool",
+    "basis": "derived | verified | unverified"
+  },
+  "flowSteps": [
+    { "actor": "User", "action": "Deposits USDC", "valueFlow": "Liquidity" }
+  ],
+  "founder": {
+    "name": "Team / Founder",
+    "status": "doxxed | pseudonymous | undisclosed",
+    "trackRecord": ["1 crisp bullet"]
+  },
+  "revenueModel": {
+    "source": "Trading fees / mint",
+    "tokenVsEquity": "Clear accrual split",
+    "marginNote": "Unverified"
+  },
+  "tokenomics": {
+    "communityPct": "32%",
+    "insiderPct": "50%",
+    "unlockRisk": "12m cliff, 36m vesting"
+  },
+  "scores": {
+    "product": { "status": "pass", "note": "Max 10 words." },
+    "revenue": { "status": "pass", "note": "Max 10 words." },
+    "founder": { "status": "warn", "note": "Max 10 words." },
+    "originality": { "status": "pass", "note": "Max 10 words." },
+    "tokenomics": { "status": "warn", "note": "Max 10 words." }
+  },
+  "actionChecklist": ["Concrete step before deadline"],
+  "riskFlags": ["Burner wallet"],
+  "officialLinks": {
+    "website": "https://...",
+    "app": "https://...",
+    "x": "https://x.com/...",
+    "discord": null,
+    "telegram": null,
+    "docs": "https://...",
+    "github": null,
+    "explorer": null,
+    "contract": null
+  },
+  "sources": [
+    { "label": "Official Docs", "type": "official", "url": "https://...", "checkedAt": "2026-12-24" }
+  ],
+  "asOf": "2026-12-24"
+}
+```
 
 ---
 
-## 4. Integration Contract (For Crypto Bros `/upcoming`)
-
-When formatting output for the **Crypto Bros** codebase, map each project into these fields:
-- `slug`, `name`, `category` (`airdrop | claim | nft | public_sale | red_zone`), `lifecycle` (`pre_tge | post_tge_season`)
-- `chain`, `costType` (`free | capital | compute`), `startIso`, `deadlineIso`, `deadlineLabel`, `officialUrl`
-- `firstMoverVerdict` (`first_mover | fast_follower | fork`), `firstMoverReason`
-- `founder`, `revenueModel`, `tokenomics`, `flowSteps[]`
-- `scores` (`product | revenue | founder | originality | tokenomics`), `verdict` (`cook | watchlist | skip`)
-- `actionChecklist[]`, `riskFlags[]`, `asOf`, `sources[]`
+## Changelog
+- **`v1.1.0`:**
+  - Added granular `capitalTier` (`free` to `1000_plus` + `compute`) and `capitalEstimated`.
+  - Added `lifecycle: "no_token"` to prevent mislabeling non-token NFTs as `PRE TGE`.
+  - Enforced strict **English** output and **Zero-Slop Word Caps** (`summary <= 14 words`, `score note <= 10 words`, short `chain`).
+  - Split `officialLinks` (X, Discord, Telegram, Docs, Explorer) from typed `sources` (removing anonymous `Sources: [1]`).
+  - Added `checkedAt` + `evidenceUrl` requirement for `Skipped / Red Zone` items.
