@@ -208,7 +208,57 @@
     "marketCap": "$53.7M",
     "fdv": "$177M",
     "vcBackers": "eToro · Jump Crypto",
-    "marketAsOf": "2026-12-24"
+    "marketAsOf": "2026-12-24",
+    "funding": {
+      "totalRaised": "$19M",
+      "rounds": 2,
+      "latestRound": "Strategic",
+      "latestDate": "Jul 2026",
+      "rows": [
+        {
+          "round": "Seed",
+          "date": "Apr 2024",
+          "amount": "$6.5M",
+          "backers": [
+            {
+              "name": "Tioga Capital",
+              "lead": true
+            },
+            {
+              "name": "Semantic Ventures",
+              "lead": false
+            },
+            {
+              "name": "Cherry Ventures",
+              "lead": false
+            },
+            {
+              "name": "StarkWare",
+              "lead": false
+            },
+            {
+              "name": "Cyber Fund",
+              "lead": false
+            }
+          ]
+        },
+        {
+          "round": "Strategic",
+          "date": "Jul 2026",
+          "amount": "$12.5M",
+          "backers": [
+            {
+              "name": "eToro",
+              "lead": true
+            },
+            {
+              "name": "Jump Crypto",
+              "lead": false
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "variational-var",
@@ -324,7 +374,99 @@
     "marketCap": "—",
     "fdv": "—",
     "vcBackers": "Bain Capital Crypto · Dragonfly · Coinbase Ventures · Peak XV",
-    "marketAsOf": "2026-12-24"
+    "marketAsOf": "2026-12-24",
+    "funding": {
+      "totalRaised": "$171.8M",
+      "rounds": 4,
+      "latestRound": "Series B",
+      "latestDate": "Nov 2026",
+      "rows": [
+        {
+          "round": "Seed",
+          "date": "Oct 2024",
+          "amount": "$10.3M",
+          "backers": [
+            {
+              "name": "Bain Capital Crypto",
+              "lead": true
+            },
+            {
+              "name": "Peak XV Partners",
+              "lead": true
+            },
+            {
+              "name": "Coinbase Ventures",
+              "lead": false
+            },
+            {
+              "name": "Dragonfly",
+              "lead": false
+            }
+          ]
+        },
+        {
+          "round": "Strategic",
+          "date": "Jun 2025",
+          "amount": "$1.5M",
+          "backers": [
+            {
+              "name": "Mirana Ventures",
+              "lead": false
+            },
+            {
+              "name": "Caladan",
+              "lead": false
+            }
+          ]
+        },
+        {
+          "round": "Series A",
+          "date": "May 2026",
+          "amount": "$50M",
+          "backers": [
+            {
+              "name": "Dragonfly",
+              "lead": true
+            },
+            {
+              "name": "Bain Capital Crypto",
+              "lead": false
+            },
+            {
+              "name": "Coinbase Ventures",
+              "lead": false
+            }
+          ]
+        },
+        {
+          "round": "Series B",
+          "date": "Nov 2026",
+          "amount": "$110M",
+          "backers": [
+            {
+              "name": "Bain Capital Crypto",
+              "lead": true
+            },
+            {
+              "name": "Dragonfly",
+              "lead": false
+            },
+            {
+              "name": "HSG",
+              "lead": false
+            },
+            {
+              "name": "Peak XV Partners",
+              "lead": false
+            },
+            {
+              "name": "50T Funds",
+              "lead": false
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "re-protocol-season-3",
@@ -443,7 +585,61 @@
     "marketCap": "$23.0M",
     "fdv": "$144M",
     "vcBackers": "Tribe Capital · Framework Ventures · Coinbase Ventures",
-    "marketAsOf": "2026-12-24"
+    "marketAsOf": "2026-12-24",
+    "funding": {
+      "totalRaised": "$14M+",
+      "rounds": 2,
+      "latestRound": "Strategic",
+      "latestDate": "Jun 2026",
+      "rows": [
+        {
+          "round": "Seed",
+          "date": "Sep 2022",
+          "amount": "$14M",
+          "backers": [
+            {
+              "name": "Tribe Capital",
+              "lead": false
+            },
+            {
+              "name": "Defy",
+              "lead": false
+            },
+            {
+              "name": "Exor",
+              "lead": false
+            },
+            {
+              "name": "Stratos",
+              "lead": false
+            },
+            {
+              "name": "Framework Ventures",
+              "lead": false
+            },
+            {
+              "name": "Morgan Creek Digital",
+              "lead": false
+            },
+            {
+              "name": "SiriusPoint",
+              "lead": false
+            }
+          ]
+        },
+        {
+          "round": "Strategic",
+          "date": "Jun 2026",
+          "amount": "—",
+          "backers": [
+            {
+              "name": "Coinbase Ventures",
+              "lead": false
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "reya-rcp-season-2",
@@ -543,7 +739,72 @@
     "marketCap": "—",
     "fdv": "$150M sale valuation",
     "vcBackers": "Framework Ventures · Coinbase Ventures · Wintermute · Amber Group",
-    "marketAsOf": "2026-12-24"
+    "marketAsOf": "2026-12-24",
+    "funding": {
+      "totalRaised": "$19M",
+      "rounds": 3,
+      "latestRound": "Community Sale",
+      "latestDate": "Dec 2025",
+      "rows": [
+        {
+          "round": "Seed",
+          "date": "Jan 2022",
+          "amount": "$6M",
+          "backers": [
+            {
+              "name": "Framework Ventures",
+              "lead": true
+            }
+          ]
+        },
+        {
+          "round": "Seed",
+          "date": "Mar 2024",
+          "amount": "$10M",
+          "backers": [
+            {
+              "name": "Coinbase Ventures",
+              "lead": false
+            },
+            {
+              "name": "Framework Ventures",
+              "lead": false
+            },
+            {
+              "name": "Wintermute",
+              "lead": false
+            },
+            {
+              "name": "Amber Group",
+              "lead": false
+            },
+            {
+              "name": "Brevan Howard Digital",
+              "lead": false
+            },
+            {
+              "name": "Fabric Ventures",
+              "lead": false
+            },
+            {
+              "name": "Robot Ventures",
+              "lead": false
+            }
+          ]
+        },
+        {
+          "round": "Community Sale",
+          "date": "Dec 2025",
+          "amount": "$3M",
+          "backers": [
+            {
+              "name": "CoinList",
+              "lead": false
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "axis-robotics-season-2",
@@ -676,8 +937,39 @@
     "listedPrice": "$0.067",
     "marketCap": "$11.1M",
     "fdv": "$67M",
-    "vcBackers": "Hack VC · Fenbushi Capital · Nomad Capital · 10K Ventures",
-    "marketAsOf": "2026-12-24"
+    "vcBackers": "Hack VC · Nomad Capital · Pi Network Ventures · 10K Ventures",
+    "marketAsOf": "2026-12-24",
+    "funding": {
+      "totalRaised": "$12M",
+      "rounds": 1,
+      "latestRound": "Seed",
+      "latestDate": "Jul 2026",
+      "rows": [
+        {
+          "round": "Seed",
+          "date": "Jul 2026",
+          "amount": "$12M",
+          "backers": [
+            {
+              "name": "Hack VC",
+              "lead": true
+            },
+            {
+              "name": "Nomad Capital",
+              "lead": false
+            },
+            {
+              "name": "Pi Network Ventures",
+              "lead": false
+            },
+            {
+              "name": "10K Ventures",
+              "lead": false
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "lighter-robinhood-points",
@@ -795,7 +1087,61 @@
     "marketCap": "$630M",
     "fdv": "$2.52B",
     "vcBackers": "Founders Fund · Ribbit Capital · Haun Ventures · Robinhood",
-    "marketAsOf": "2026-12-24"
+    "marketAsOf": "2026-12-24",
+    "funding": {
+      "totalRaised": "$89M",
+      "rounds": 2,
+      "latestRound": "Undisclosed",
+      "latestDate": "Nov 2025",
+      "rows": [
+        {
+          "round": "Undisclosed",
+          "date": "2024",
+          "amount": "$21M",
+          "backers": [
+            {
+              "name": "Haun Ventures",
+              "lead": true
+            },
+            {
+              "name": "Craft Ventures",
+              "lead": true
+            },
+            {
+              "name": "Dragonfly",
+              "lead": false
+            },
+            {
+              "name": "Robot Ventures",
+              "lead": false
+            }
+          ]
+        },
+        {
+          "round": "Undisclosed",
+          "date": "Nov 2025",
+          "amount": "$68M",
+          "backers": [
+            {
+              "name": "Founders Fund",
+              "lead": true
+            },
+            {
+              "name": "Ribbit Capital",
+              "lead": true
+            },
+            {
+              "name": "Haun Ventures",
+              "lead": false
+            },
+            {
+              "name": "Robinhood",
+              "lead": false
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "predict-fun-season-2",
@@ -915,8 +1261,31 @@
     "listedPrice": "$0.72",
     "marketCap": "$115M",
     "fdv": "$722M",
-    "vcBackers": "YZi Labs",
-    "marketAsOf": "2026-12-24"
+    "vcBackers": "YZi Labs · Susquehanna Crypto",
+    "marketAsOf": "2026-12-24",
+    "funding": {
+      "totalRaised": "Undisclosed",
+      "rounds": 1,
+      "latestRound": "Strategic",
+      "latestDate": "Mar 2026",
+      "rows": [
+        {
+          "round": "Strategic",
+          "date": "Mar 2026",
+          "amount": "—",
+          "backers": [
+            {
+              "name": "YZi Labs",
+              "lead": true
+            },
+            {
+              "name": "Susquehanna Crypto",
+              "lead": false
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "santa-nft-2026",
