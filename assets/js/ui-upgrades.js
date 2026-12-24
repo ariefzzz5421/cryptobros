@@ -8,7 +8,7 @@ import { t } from './i18n.js';
 import { ROUTES } from './routes.js';
 import { attachFullscreenToggle } from './globe-map.js';
 import { canonicalChain } from './chain-brands.js';
-import { logoMatrixMarkup } from './brand-motion.js?v=20261223n';
+import { logoMatrixMarkup } from './brand-motion.js?v=20261224a';
 
 const STYLE_ID = 'crypto-bros-ui-upgrades';
 const GLOBE_STYLE_ID = 'crypto-bros-dashboard-globe';
@@ -43,7 +43,9 @@ const SEARCH_SEED = [
 ];
 
 function ensureStylesheet(id, href) {
-  if (document.getElementById(id) || document.querySelector(`link[href="${href}"]`)) return;
+  /* Built pages ship this stylesheet in <head> (versioned) so the static
+     search trigger is styled on first paint; never load it twice. */
+  if (document.getElementById(id) || document.querySelector(`link[href*="${href}"]`)) return;
   const link = document.createElement('link');
   link.id = id;
   link.rel = 'stylesheet';
@@ -335,15 +337,24 @@ function createSearchResult(entry) {
 
 function installSiteSearch() {
   const actions = document.querySelector('.head-actions');
-  if (!actions || actions.querySelector('[data-site-search]')) return;
-
-  const shell = document.createElement('div');
-  shell.className = 'site-search';
-  shell.dataset.siteSearch = '';
-  shell.innerHTML = `
+  if (!actions) return;
+  /* Built pages ship the trigger statically so the header never paints
+     without its Search icon; adopt that shell and add only the panel. */
+  let shell = actions.querySelector('[data-site-search]');
+  if (shell?.querySelector('.site-search-panel')) return;
+  if (!shell) {
+    shell = document.createElement('div');
+    shell.className = 'site-search';
+    shell.dataset.siteSearch = '';
+    shell.innerHTML = `
     <button class="site-search-trigger" type="button" aria-label="Search Crypto Bros" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
-    </button>
+    </button>`;
+    const theme = actions.querySelector('[data-theme-toggle]');
+    if (theme) theme.before(shell);
+    else actions.prepend(shell);
+  }
+  shell.insertAdjacentHTML('beforeend', `
     <div class="site-search-panel" hidden>
       <div class="site-search-input-wrap">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
@@ -351,11 +362,7 @@ function installSiteSearch() {
         <kbd>Esc</kbd>
       </div>
       <div class="site-search-results" role="listbox" aria-label="Search results"></div>
-    </div>`;
-
-  const theme = actions.querySelector('[data-theme-toggle]');
-  if (theme) theme.before(shell);
-  else actions.prepend(shell);
+    </div>`);
 
   const trigger = shell.querySelector('.site-search-trigger');
   const panel = shell.querySelector('.site-search-panel');

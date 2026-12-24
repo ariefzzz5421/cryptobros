@@ -175,6 +175,12 @@ export function initAppShell() {
 
   document.querySelectorAll('.nav-toggle').forEach((old) => old.remove());
   const toggle = document.querySelector('.nav-launcher') || buildLauncher(nav.id);
+  /* Static launcher shipped in the built HTML (no icon pop-in on arrival)
+     is adopted here; make sure its aria wiring matches a built one. */
+  toggle.dataset.navToggle = '';
+  toggle.setAttribute('aria-controls', nav.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', t('nav.open'));
   /* Sits inside the header's actions group, falling back to the body on any
      page that somehow lacks one. */
   if (!toggle.isConnected) (document.querySelector('.head-actions') || document.body).append(toggle);

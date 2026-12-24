@@ -28,7 +28,49 @@ fs.rmSync(path.join(client, 'nft-2026', 'index.html'), { force: true });
    inline gate also supplies pt-enter on newer pages that missed the older
    per-page script. It is idempotent and has its own 1.8s failsafe. */
 const THEME_HEAD = `<script>try{var cbTheme=localStorage.getItem('heatmap-volume-theme');if(cbTheme!=='light'&&cbTheme!=='dark')cbTheme=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=cbTheme;document.documentElement.style.colorScheme=cbTheme}catch(e){}</script>`;
-const ROUTE_MOTION_HEAD = `<link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261223q"><script>try{var cbRoute=+sessionStorage.getItem('cb-route-loading');var cbPt=+sessionStorage.getItem('cb-pt');var cbReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(cbPt){sessionStorage.removeItem('cb-pt');if(Date.now()-cbPt<10000&&!cbReduced){document.documentElement.classList.add('pt-enter')}}if(cbRoute&&(cbRoute===1||Date.now()-cbRoute<10000)&&!cbReduced){document.documentElement.classList.add('cb-route-pending');setTimeout(function(){document.documentElement.classList.remove('cb-route-pending')},1800)}}catch(e){}</script>`;
+const ROUTE_MOTION_HEAD = `<link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261224a"><script>try{var cbRoute=+sessionStorage.getItem('cb-route-loading');var cbPt=+sessionStorage.getItem('cb-pt');var cbReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(cbPt){sessionStorage.removeItem('cb-pt');if(Date.now()-cbPt<10000&&!cbReduced){document.documentElement.classList.add('pt-enter')}}if(cbRoute&&(cbRoute===1||Date.now()-cbRoute<10000)&&!cbReduced){document.documentElement.classList.add('cb-route-pending');setTimeout(function(){document.documentElement.classList.remove('cb-route-pending')},1800)}}catch(e){}</script>`;
+
+/* Static header controls + static route loader, shipped in the HTML of
+   every built page. Search/Menu used to be injected by JS after first
+   paint, so on arrival the header painted without its icons and they
+   popped in; the loader element likewise only existed once the JS
+   bundle ran, leaving a blank content area on slow loads. The shell
+   and search modules adopt these nodes instead of creating their own. */
+const STATIC_SEARCH = '<div class="site-search" data-site-search><button class="site-search-trigger" type="button" aria-label="Search Crypto Bros" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg></button></div>';
+const STATIC_LAUNCHER = '<button class="nav-launcher" type="button" data-nav-toggle aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation"><span class="nav-launcher-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>';
+const STATIC_ROUTE_LOADER = '<div class="cb-route-loader is-arrival" data-route-loader-static aria-hidden="true"><span class="cb-route-bar"></span><div class="cb-route-matrix"><span class="cb-matrix-loader" role="status" aria-label="Loading page"><span class="cb-logo-matrix" aria-hidden="true">' + '<span></span>'.repeat(9) + '</span></span></div></div>';
+
+function injectStaticChrome(html) {
+  let changed = false;
+  if (!html.includes('/assets/css/ui-upgrades.css')) {
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/ui-upgrades.css?v=20261224a"></head>');
+    changed = true;
+  }
+  const actions = html.match(/<div class="head-actions"[^>]*>/);
+  if (actions && !html.includes('data-site-search')) {
+    /* Search first inside head-actions, launcher last (after any clock),
+       matching the order the JS shell used to build. */
+    const start = actions.index + actions[0].length;
+    let depth = 1;
+    let end = -1;
+    const tag = /<div\b[^>]*>|<\/div>/g;
+    tag.lastIndex = start;
+    let match;
+    while ((match = tag.exec(html))) {
+      depth += match[0].startsWith('</') ? -1 : 1;
+      if (depth === 0) { end = match.index; break; }
+    }
+    if (end > -1) {
+      html = html.slice(0, start) + STATIC_SEARCH + html.slice(start, end) + STATIC_LAUNCHER + html.slice(end);
+      changed = true;
+    }
+  }
+  if (!html.includes('data-route-loader-static') && html.includes('</body>')) {
+    html = html.replace('</body>', STATIC_ROUTE_LOADER + '</body>');
+    changed = true;
+  }
+  return { html, changed };
+}
 
 function injectRouteMotion(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -43,12 +85,14 @@ function injectRouteMotion(directory) {
         changed = true;
       }
       if (!html.includes('cb-route-pending')) {
-        const head = html.includes('/assets/css/brand-motion.css?v=20261223q')
-          ? ROUTE_MOTION_HEAD.replace('<link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261223q">', '')
+        const head = html.includes('/assets/css/brand-motion.css')
+          ? ROUTE_MOTION_HEAD.replace('<link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261224a">', '')
           : ROUTE_MOTION_HEAD;
         html = html.replace('</head>', `${head}</head>`);
         changed = true;
       }
+      const chrome = injectStaticChrome(html);
+      if (chrome.changed) { html = chrome.html; changed = true; }
       if (changed) fs.writeFileSync(file, html);
     }
   }
@@ -63,8 +107,8 @@ injectRouteMotion(client);
     if (entry.isDirectory()) versionLoaderAssets(file);
     else if (entry.name.endsWith('.html')) {
       const html = fs.readFileSync(file, 'utf8')
-        .replaceAll('/assets/css/style.css"', '/assets/css/style.css?v=20261223q"')
-        .replaceAll('/assets/js/theme.js"', '/assets/js/theme.js?v=20261223q"');
+        .replaceAll('/assets/css/style.css"', '/assets/css/style.css?v=20261224a"')
+        .replaceAll('/assets/js/theme.js"', '/assets/js/theme.js?v=20261224a"');
       fs.writeFileSync(file, html);
     }
   }

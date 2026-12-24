@@ -163,11 +163,32 @@ html.cb-route-pending .market-tape {
     linear-gradient(180deg, var(--ambient-a, #090B10), var(--ambient-b, #0F131B));
   color: var(--ink, #f4f6fb);
   opacity: 0;
-  transition: opacity 140ms cubic-bezier(.22,1,.36,1);
+  /* No fade-in: the loader must cover the content in the same frame it
+     hides, or one blank ambient frame paints between click and loader.
+     Only the exit crossfades, over the already-revealed page. */
+  transition: none;
   will-change: opacity;
 }
 .cb-route-loader.is-visible { opacity: 1; }
-.cb-route-loader.is-leaving { opacity: 0; }
+.cb-route-loader.is-leaving { opacity: 0; transition: opacity 240ms cubic-bezier(.22,1,.36,1); }
+/* Static loader shipped in every built page: visible pre-paint on arrival
+   (html.cb-route-pending from the head gate) before any JS module runs,
+   so a slow bundle never leaves a blank content area. JS adopts and
+   removes it; the head gate's 1.8s failsafe hides it if JS never runs. */
+html:not(.cb-route-pending) .cb-route-loader[data-route-loader-static] { display: none; }
+html.cb-route-pending .cb-route-loader[data-route-loader-static] { opacity: 1; transition: none; }
+/* Header lock during route loading: brand, Search and Menu stay fully
+   visible above the loader (header z 200 > loader 190); the drawer and
+   search panel close instantly with no fade ghosting behind it. */
+html.cb-route-pending .site-head,
+html.cb-route-pending .head-actions { visibility: visible !important; opacity: 1 !important; }
+html.cb-route-pending .primary-nav,
+html.cb-route-pending .nav-backdrop {
+  transition: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+html.cb-route-pending .site-search-panel { display: none !important; }
 .cb-route-loader.is-arrival { opacity: 1; transition: none; }
 .cb-route-loader.is-arrival.is-leaving { opacity: 0; transition: opacity 240ms cubic-bezier(.22,1,.36,1); }
 .cb-route-bar {

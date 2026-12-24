@@ -148,6 +148,35 @@ test('route loading scoped: navbar stays, drawer closes instantly, launchpad nul
   assert.doesNotMatch(brand, /cb-route-skeleton|cb-skel/);
   assert.match(brand, /cb-route-bar/);
   assert.match(transitions, /removeAttribute\('data-nav-open'\)/);
-  assert.match(style, /html\.pt-enter main \{ animation: page-enter 240ms/);
+  assert.match(style, /html\.pt-enter main \{ animation: page-enter 220ms/);
   assert.match(launchpads, /replaceChildren\(\.\.\.\[[\s\S]*?\]\.filter\(Boolean\)\)/);
+});
+
+test('header icons and route loader ship statically, drawer closes instantly', () => {
+  const build = read('scripts/build.cjs');
+  const brandCss = read('assets/css/brand-motion.css');
+  const brand = read('assets/js/brand-motion.js');
+  const transitions = read('assets/js/page-transitions.js');
+  const shell = read('assets/js/app-shell.js');
+  const upgrades = read('assets/js/ui-upgrades.js');
+  /* Static Search + Menu in built HTML, adopted by the JS shell. */
+  assert.match(build, /STATIC_SEARCH/);
+  assert.match(build, /STATIC_LAUNCHER/);
+  assert.match(build, /injectStaticChrome/);
+  assert.match(build, /ui-upgrades\.css\?v=20261224a/);
+  assert.match(shell, /querySelector\('\.nav-launcher'\) \|\| buildLauncher/);
+  assert.match(upgrades, /actions\.querySelector\('\[data-site-search\]'\)/);
+  /* Static loader visible pre-paint on arrival, hidden otherwise. */
+  assert.match(build, /data-route-loader-static/);
+  assert.match(brandCss, /html:not\(\.cb-route-pending\) \.cb-route-loader\[data-route-loader-static\] \{ display: none; \}/);
+  assert.match(brandCss, /html\.cb-route-pending \.cb-route-loader\[data-route-loader-static\] \{ opacity: 1;/);
+  /* No fade-in blank frame; exit crossfade only. */
+  assert.match(brand, /loader\.classList\.add\('is-visible'\);/);
+  assert.doesNotMatch(brand, /requestAnimationFrame\(\(\) => loader\.classList\.add\('is-visible'\)\)/);
+  assert.match(brandCss, /\.cb-route-loader\.is-leaving \{ opacity: 0; transition: opacity 240ms/);
+  /* Drawer + search panel instant-close, header locked visible. */
+  assert.match(brandCss, /html\.cb-route-pending \.primary-nav,[\s\S]*?transition: none !important;[\s\S]*?visibility: hidden !important;/);
+  assert.match(brandCss, /html\.cb-route-pending \.site-search-panel \{ display: none !important; \}/);
+  assert.match(brandCss, /html\.cb-route-pending \.site-head,[\s\S]*?visibility: visible !important;/);
+  assert.match(transitions, /site-search-panel'\)\?\.setAttribute\('hidden', ''\)/);
 });

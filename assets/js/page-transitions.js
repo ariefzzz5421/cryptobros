@@ -29,10 +29,10 @@ import {
   showRouteLoader,
   hideRouteLoader,
   removeRouteLoader,
-} from './brand-motion.js?v=20261223q';
+} from './brand-motion.js?v=20261224a';
 
 const root = document.documentElement;
-const EXIT_MS = 140;
+const EXIT_MS = 80;
 const HARD_GUARD_MS = 800;
 const NAV_FLAG_KEY = 'cb-pt';
 const ROUTE_LOADER_KEY = 'cb-route-loading';
@@ -206,6 +206,10 @@ export function initPageTransitions() {
     /* Drawer closes instantly on navigation click (no slide-out lag). */
     document.body.removeAttribute('data-nav-open');
     document.querySelector('.nav-backdrop')?.setAttribute('hidden', '');
+    /* Search panel closes in the same frame, never ghosting over the loader. */
+    document.querySelector('.site-search-panel')?.setAttribute('hidden', '');
+    document.querySelector('.site-search')?.classList.remove('is-open');
+    document.querySelector('.site-search-trigger')?.setAttribute('aria-expanded', 'false');
     let navigated = false;
     const go = () => {
       if (navigated) return;

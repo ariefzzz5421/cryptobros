@@ -1,10 +1,10 @@
 import { refreshPalette } from './utils.js';
 import { initMotion } from './motion.js';
-import { initPageTransitions } from './page-transitions.js?v=20261223q';
-import { initAppShell } from './app-shell.js';
+import { initPageTransitions } from './page-transitions.js?v=20261224a';
+import { initAppShell } from './app-shell.js?v=20261224a';
 import { hydrateSourceLinks } from './source-brands.js';
 import { initI18n, t } from './i18n.js';
-import { initUiUpgrades } from './ui-upgrades.js';
+import { initUiUpgrades } from './ui-upgrades.js?v=20261224a';
 import { initFootClock } from './foot-clock.js';
 
 const STORAGE_KEY = 'heatmap-volume-theme';

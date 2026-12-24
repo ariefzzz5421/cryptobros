@@ -1,7 +1,7 @@
 const INTRO_KEY = 'cryptobros-intro-seen';
 const INTRO_MS = 1300;
 const FAILSAFE_MS = 2200;
-const BRAND_MOTION_CSS = '/assets/css/brand-motion.css?v=20261223q';
+const BRAND_MOTION_CSS = '/assets/css/brand-motion.css?v=20261224a';
 
 let routeLoaderHideTimer = null;
 
@@ -54,7 +54,9 @@ export function showRouteLoader({ arrival = false } = {}) {
 
   loader.classList.toggle('is-arrival', arrival);
   loader.classList.remove('is-leaving');
-  requestAnimationFrame(() => loader.classList.add('is-visible'));
+  /* Visible in the same frame the content hides: a rAF-deferred fade-in
+     painted one blank ambient frame between click and loader. */
+  loader.classList.add('is-visible');
   return loader;
 }
 
@@ -62,7 +64,10 @@ export function hideRouteLoader() {
   if (routeLoaderHideTimer) { window.clearTimeout(routeLoaderHideTimer); routeLoaderHideTimer = null; }
   const loader = document.querySelector('.cb-route-loader');
   /* Reveal the page first, then crossfade the loader out over it so
-     route changes never pop or flash a blank frame. */
+     route changes never pop or flash a blank frame. The static loader
+     is display:none without cb-route-pending, so unmark it first or it
+     would vanish instantly instead of crossfading. */
+  loader?.removeAttribute('data-route-loader-static');
   document.documentElement.classList.remove('cb-route-pending');
   if (!loader) return;
   loader.classList.add('is-leaving');
