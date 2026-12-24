@@ -8354,3 +8354,27 @@ html.cb-route-pending.pt-enter main { animation: none; }
   font-variant-numeric: tabular-nums;
   color: var(--ink, inherit);
 }
+
+/* Dossier metric cards: label, value, note exact center, tidy rows. */
+.dossier-stat,
+.breakout-metric,
+.breakout-preview-facts > div,
+.fact-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.dossier-stat > span,
+.dossier-stat strong,
+.dossier-stat small,
+.breakout-metric span,
+.breakout-metric strong,
+.breakout-preview-facts span,
+.breakout-preview-facts strong,
+.breakout-preview-facts small {
+  width: 100%;
+  text-align: center;
+}
+.breakout-preview-facts .breakout-chain-value { justify-content: center; }
