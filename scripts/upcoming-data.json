@@ -202,7 +202,13 @@
     ],
     "tokenomicsSource": "https://docs.extended.exchange/xten/tokenomics.md",
     "score100": 80,
-    "tier": "A"
+    "tier": "A",
+    "totalSupply": "1,000,000,000 XTEN",
+    "listedPrice": "$0.177",
+    "marketCap": "$53.7M",
+    "fdv": "$177M",
+    "vcBackers": "eToro · Jump Crypto",
+    "marketAsOf": "2026-12-24"
   },
   {
     "slug": "variational-var",
@@ -312,7 +318,13 @@
     ],
     "tokenomicsSource": "https://www.variational.io/blog/var-tokenomics-and-tge-timing",
     "score100": 80,
-    "tier": "A"
+    "tier": "A",
+    "totalSupply": "Undisclosed",
+    "listedPrice": "Not listed",
+    "marketCap": "—",
+    "fdv": "—",
+    "vcBackers": "Bain Capital Crypto · Dragonfly · Coinbase Ventures · Peak XV",
+    "marketAsOf": "2026-12-24"
   },
   {
     "slug": "re-protocol-season-3",
@@ -425,7 +437,13 @@
     ],
     "tokenomicsSource": "https://re.xyz/insights/re-tge-launch",
     "score100": 70,
-    "tier": "B"
+    "tier": "B",
+    "totalSupply": "1,000,000,000 RE",
+    "listedPrice": "$0.144",
+    "marketCap": "$23.0M",
+    "fdv": "$144M",
+    "vcBackers": "Tribe Capital · Framework Ventures · Coinbase Ventures",
+    "marketAsOf": "2026-12-24"
   },
   {
     "slug": "reya-rcp-season-2",
@@ -519,7 +537,13 @@
     },
     "tokenomicsSource": "https://docs.reya.xyz/reya-token/allocation-and-release-schedule",
     "score100": 60,
-    "tier": "B"
+    "tier": "B",
+    "totalSupply": "8,000,000,000 REYA",
+    "listedPrice": "Not listed",
+    "marketCap": "—",
+    "fdv": "$150M sale valuation",
+    "vcBackers": "Framework Ventures · Coinbase Ventures · Wintermute · Amber Group",
+    "marketAsOf": "2026-12-24"
   },
   {
     "slug": "axis-robotics-season-2",
@@ -647,7 +671,13 @@
     ],
     "tokenomicsSource": "https://docs.axisrobotics.ai/economics-and-provenance/tokenomics.md",
     "score100": 90,
-    "tier": "S"
+    "tier": "S",
+    "totalSupply": "1,000,000,000 AXIS",
+    "listedPrice": "$0.067",
+    "marketCap": "$11.1M",
+    "fdv": "$67M",
+    "vcBackers": "Hack VC · Fenbushi Capital · Nomad Capital · 10K Ventures",
+    "marketAsOf": "2026-12-24"
   },
   {
     "slug": "lighter-robinhood-points",
@@ -759,7 +789,13 @@
     ],
     "tokenomicsSource": "https://docs.lighter.xyz/about-lighter/lit-utility",
     "score100": 70,
-    "tier": "B"
+    "tier": "B",
+    "totalSupply": "1,000,000,000 LIT",
+    "listedPrice": "$2.52",
+    "marketCap": "$630M",
+    "fdv": "$2.52B",
+    "vcBackers": "Founders Fund · Ribbit Capital · Haun Ventures · Robinhood",
+    "marketAsOf": "2026-12-24"
   },
   {
     "slug": "predict-fun-season-2",
@@ -874,7 +910,13 @@
     ],
     "tokenomicsSource": "https://docs.predict.fun",
     "score100": 60,
-    "tier": "B"
+    "tier": "B",
+    "totalSupply": "1,000,000,000 PREDICT",
+    "listedPrice": "$0.72",
+    "marketCap": "$115M",
+    "fdv": "$722M",
+    "vcBackers": "YZi Labs",
+    "marketAsOf": "2026-12-24"
   },
   {
     "slug": "santa-nft-2026",
