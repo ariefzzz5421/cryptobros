@@ -325,3 +325,36 @@ a.creator-address-link:focus-visible code {
 .token-lore-sources .lore-source-chip .source-copy strong {
   font-size: 11px;
 }
+
+/* Source icons: bare logos, no boxes. */
+.lore-source-chip.is-icon-only,
+.token-lore-creator-socials .creator-social-chip {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.lore-source-chip.is-icon-only { width: 36px; min-width: 36px; height: 36px; min-height: 36px; }
+.lore-source-chip.is-icon-only:hover,
+.lore-source-chip.is-icon-only:focus-visible,
+.token-lore-creator-socials .creator-social-chip:hover,
+.token-lore-creator-socials .creator-social-chip:focus-visible {
+  border: 0;
+  background: transparent;
+  opacity: .75;
+}
+.token-lore-sources { gap: 4px; }
+
+/* No Source-backed heading; verified state only, tight Anon spacing. */
+.token-lore-head.is-state-only {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 8px;
+}
+.token-lore-creator {
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.token-lore-creator-copy { gap: 4px; }
+.creator-anon-inline { gap: 5px; line-height: 1.2; }

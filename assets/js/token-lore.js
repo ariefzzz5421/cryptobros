@@ -228,11 +228,7 @@ export function renderTokenLore(holder, token) {
   ].filter(Boolean))].slice(0, 5);
 
   const card = el('article', { class: `token-lore-card${token?.lore ? ' is-verified' : ' is-pending'}` },
-    el('header', { class: 'token-lore-head' },
-      el('span', { class: 'token-lore-prompt', 'aria-hidden': 'true' }, '›_'),
-      el('div', {},
-        el('h2', {}, token?.lore ? t('lore.origin') : t('lore.pending')),
-      ),
+    el('header', { class: 'token-lore-head is-state-only' },
       el('span', { class: 'token-lore-state' }, token?.lore ? t('lore.verified') : t('lore.unverifiedStatus')),
     ),
     el('p', { class: 'token-lore-copy' }, lore),
