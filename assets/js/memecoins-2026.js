@@ -214,7 +214,6 @@ function renderCard(event, index) {
 
 function renderList() {
   const visible = visibleRecords();
-  $('breakoutResultCount').textContent = `${visible.length} of ${records.length} records`;
   $('breakoutList').replaceChildren(...(visible.length
     ? visible.map(renderCard)
     : [el('p', { class: 'breakout-empty' }, 'No verified records match these filters.')]));
@@ -288,7 +287,7 @@ async function load() {
 
 function showError(error) {
   console.error(error);
-  $('breakoutResultCount').textContent = 'Unavailable';
+  $('verifiedCount').textContent = '—';
   $('breakoutList').replaceChildren(el('p', { class: 'error' }, error.message));
 }
 

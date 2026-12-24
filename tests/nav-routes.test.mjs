@@ -186,7 +186,9 @@ test('token breakout: compact dossiers, milestone sort/filter, source hidden, En
   const js = fs.readFileSync(new URL('../assets/js/memecoins-2026.js', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../assets/css/style.css', import.meta.url), 'utf8');
   assert.match(page, /<main class="wrap breakout-page" data-no-i18n>/);
-  assert.match(page, /Verified records/);
+  assert.match(page, /Verified Records/);
+  assert.doesNotMatch(page, /verified events · research cutoff/);
+  assert.doesNotMatch(page, /breakoutResultCount/);
   assert.match(page, /id="breakoutSort"/);
   assert.match(page, /Newest to hit \$100M/);
   assert.match(page, /id="breakoutMilestoneFilter"/);

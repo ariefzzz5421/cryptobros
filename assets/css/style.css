@@ -8328,3 +8328,29 @@ html.cb-route-pending.pt-enter main { animation: none; }
   letter-spacing: 0;
   margin-right: .08em;
 }
+
+/* Verified Records: one cool number, exact center. */
+.verified-records-hero {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  width: 100%;
+  margin: 6px 0 18px;
+}
+.verified-records-hero h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.verified-records-number {
+  margin: 2px 0 0;
+  font-size: clamp(72px, 20vw, 110px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink, inherit);
+}
