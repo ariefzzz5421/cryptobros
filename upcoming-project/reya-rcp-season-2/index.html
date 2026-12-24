@@ -27,23 +27,54 @@ details{border:1px solid var(--ambient-border);background:var(--ambient-card);bo
 .sticky{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--border);z-index:50}.sticky .primary{flex:1}
 @media(min-width:900px){.sticky{display:none}.page-main{padding-bottom:56px}}
 .red li{margin:8px 0;line-height:1.6}.empty{color:var(--muted);padding:20px 0}
+
+/* Socials / sources / pie / flow3d */
+.socials{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.soc{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:13.5px;text-decoration:none;transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s}
+.soc:hover{transform:translateY(-2px);border-color:var(--ink)}
+.soc svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soc svg.fill{fill:currentColor;stroke:none}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.src{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:7px 13px 7px 9px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:13px;text-decoration:none;transition:transform .2s,border-color .2s}
+.src:hover{transform:translateY(-2px);border-color:var(--ink)}
+.src img{width:20px;height:20px;border-radius:6px;object-fit:contain;background:#fff;padding:2px;flex:none}
+.src small{color:var(--muted);font-weight:600}
+.pie-wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:14px 0 6px}
+.pie{width:min(230px,72vw);height:auto;flex:none}
+.pie path{cursor:pointer;transition:opacity .25s,transform .25s;transform-origin:center}
+.pie path.dim{opacity:.28}
+.pie-legend{display:grid;gap:7px;flex:1 1 210px;min-width:min(210px,100%)}
+.pie-leg{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 12px;font:600 13.5px Inter,sans-serif;cursor:pointer}
+.pie-leg i{width:12px;height:12px;border-radius:4px;flex:none}
+.pie-leg b{margin-left:auto;font-variant-numeric:tabular-nums}
+.pie-leg[aria-pressed=true]{border-color:var(--ink)}
+.flow3d{display:none;border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:18px;padding:8px 10px 12px;margin:12px 0}
+.flow3d.ready{display:block}
+.flow3d canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.flow3d canvas:active{cursor:grabbing}
+.f3row{display:flex;align-items:center;gap:10px}
+.f3cap{flex:1;text-align:center;font-size:14.5px;line-height:1.45}
+.f3cap b{color:#f59e0b;font-variant-numeric:tabular-nums}
+.f3nav{width:40px;height:40px;flex:none;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font-size:17px;cursor:pointer}
+.f3hint{text-align:center;color:var(--muted);font-size:12px;margin:6px 0 0}
+.flow.flow-hidden{display:none}
 </style></head><body><header class="site-head"><div class="wrap head-inner"><a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44"><div><h1>Crypto Bros</h1><p class="brand-sub">Crypto market research</p></div></a><nav class="primary-nav"></nav><div class="head-actions"><div class="site-search" data-site-search><button class="site-search-trigger" type="button" aria-label="Search Crypto Bros" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg></button></div><button class="nav-launcher" type="button" data-nav-toggle aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation"><span class="nav-launcher-bars" aria-hidden="true"><span></span><span></span><span></span></span></button></div></div></header>
 <main class="page-main"><nav class="crumb"><a href="/">Crypto Bros</a><span>/</span><a href="/upcoming-project/">Upcoming Project</a><span>/</span><span>Reya — RCP Season 2</span></nav>
 <div class="chead" style="margin-top:16px"><img class="logo" src="https://www.google.com/s2/favicons?domain=reya.xyz&amp;sz=128" alt=""><div style="min-width:0"><h1 style="font-size:clamp(26px,6vw,40px)">Reya — RCP Season 2</h1><p class="muted">Final pre-TGE points season; ≥3% REYA for trading, OI, RLP staking.</p></div><span class="count watchlist">WATCHLIST<br>ONGOING</span></div>
 <div class="chips" style="margin:14px 0"><span class="chip">Active Farm</span><span class="chip">Reya Network</span><span class="chip">Est. $100+ (flexible)</span><span class="chip">PRE TGE</span><span class="chip">⏰ No end date published</span></div>
 <h2>5-Pillar Scorecard</h2><section class="score"><div class="pillar"><b>🟡 Product</b> <span class="chip">WARN</span><p>Final pre-TGE points season; ≥3% REYA for trading, OI, RLP staking.</p></div><div class="pillar"><b>🟡 Revenue</b> <span class="chip">WARN</span><p>Perp taker fees; token-holder fee accrual not disclosed in sources checked.</p></div><div class="pillar"><b>🟡 Founder</b> <span class="chip">WARN</span><p>Not disclosed in sources checked; backed by Coinbase Ventures among others.</p></div><div class="pillar"><b>🟡 Originality</b> <span class="chip">WARN</span><p>Own-network order-book perps plus spot/RWA margin; strong category competition from established perp venues.</p></div><div class="pillar"><b>🟢 Tokenomics</b> <span class="chip">PASS</span><p>8B REYA; 45% community, Season 2 at least 3%; team/investor lock and vesting reported as 1 year then 3 years.</p></div></section>
-<h2>Visual Flow</h2><p class="muted">valueFlow</p><div class="flow"><div class="fstep">Trader or RLP staker</div><div class="farr">↓</div><div class="fstep">Volume / open interest / USDC stake</div><div class="farr">↓</div><div class="fstep">Weekly RCP budget</div><div class="farr">↓</div><div class="fstep">Sybil review</div><div class="farr">↓</div><div class="fstep">REYA airdrop at TGE</div></div>
+<h2>Visual Flow</h2><p class="muted">valueFlow</p><div class="flow3d" data-flow3d><canvas aria-label="Interactive 3D value flow"></canvas><div class="f3row"><button class="f3nav" data-f3prev aria-label="Previous step">‹</button><p class="f3cap"></p><button class="f3nav" data-f3next aria-label="Next step">›</button></div><p class="f3hint">Drag to rotate · tap a node</p></div><div class="flow"><div class="fstep">Trader or RLP staker</div><div class="farr">↓</div><div class="fstep">Volume / open interest / USDC stake</div><div class="farr">↓</div><div class="fstep">Weekly RCP budget</div><div class="farr">↓</div><div class="fstep">Sybil review</div><div class="farr">↓</div><div class="fstep">REYA airdrop at TGE</div></div>
 <details open><summary aria-expanded="true">Founder &amp; Track Record</summary><p>Not disclosed in sources checked; backed by Coinbase Ventures among others.</p></details>
 <details><summary aria-expanded="false">Revenue vs. Equity</summary><p>Perp taker fees; token-holder fee accrual not disclosed in sources checked.</p></details>
-<details><summary aria-expanded="false">Tokenomics &amp; Unlocks</summary><p>8B REYA; 45% community, Season 2 at least 3%; team/investor lock and vesting reported as 1 year then 3 years.</p><p class="est"><b>Est. Value:</b> Unverified in USD — at least 240M REYA (≥3% of 8B); no TGE price or conversion rate published.</p></details>
+<details><summary aria-expanded="false">Tokenomics &amp; Unlocks</summary><p>8B REYA; 45% community, Season 2 at least 3%; team/investor lock and vesting reported as 1 year then 3 years.</p><p class="muted">Allocation chart is image-only in the official docs, so percentages are not shown here until text-verified. <a href="https://docs.reya.xyz/reya-token/allocation-and-release-schedule" target="_blank" rel="noopener">Official allocation page ↗</a></p><p class="est"><b>Est. Value:</b> Unverified in USD — at least 240M REYA (≥3% of 8B); no TGE price or conversion rate published.</p></details>
 <details><summary aria-expanded="false">First-Mover Analysis</summary><p><b>Fast_Follower</b> — Own-network order-book perps plus spot/RWA margin; strong category competition from established perp venues.</p></details>
 <details><summary aria-expanded="false">Action Checklist &amp; Risks </summary><ul><li>Join official waitlist if trading access is gated</li><li>Stake RLP only with lending-risk sizing</li><li>Trade only within liquidation limits</li><li>Ignore any REYA token trading before official TGE</li></ul><h3>Risks</h3><ul><li>Private beta / waitlist access</li><li>No TGE date or points conversion rate</li><li>Leverage liquidation and pool risk</li></ul></details>
-<h2>Official Socials</h2><div class="chips"><a class="btn" href="https://app.reya.xyz" target="_blank" rel="noopener">Official App ↗</a><span class="chip">X · Unverified</span><span class="chip">Discord · Unverified</span><span class="chip">Docs · Unverified</span></div>
+<h2>Official Socials</h2><div class="socials"><a class="soc" href="https://app.reya.xyz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>App</a><a class="soc" href="https://reya.xyz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>Website</a><a class="soc" href="https://x.com/reya_xyz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a><a class="soc" href="https://discord.com/invite/reyaxyz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4a18 18 0 0 1 4.6 2.3 15.6 15.6 0 0 0-13.6 0A18 18 0 0 1 10.8 3.4L10.6 3a19.8 19.8 0 0 0-4.9 1.5A20.4 20.4 0 0 0 2.2 18a19.9 19.9 0 0 0 6 3l.5-.7a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l.5.7a19.8 19.8 0 0 0 6-3 20.3 20.3 0 0 0-3.6-13.6ZM8.7 15.3c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Zm6.6 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Z"/></svg>Discord</a><a class="soc" href="https://t.me/reya_api_updates" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18.4 7c.4-.3-.1-.5-.6-.2L7.3 13.4 2.8 12c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.6.2 1.3.8Z"/></svg>Telegram</a><a class="soc" href="https://docs.reya.xyz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Docs</a></div>
 <p class="muted">Verify domain before connecting wallet.</p>
-<h2>Verification Sources</h2><div class="chips"><a class="chip" href="https://www.airdropsea.app/reya/reya-rcp-season-2" target="_blank" rel="noopener">AirdropSea · news · 2026-12-24</a><a class="chip" href="https://caawnews.com/airdrops/reya-airdrop-earn-rcp-points-season-2/" target="_blank" rel="noopener">CAAW News · news · 2026-12-24</a></div><p class="muted">Checked 2026-12-24 · asOf 2026-12-24</p>
+<h2>Verification Sources</h2><div class="srcs"><a class="src" href="https://www.airdropsea.app/reya/reya-rcp-season-2" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=www.airdropsea.app&amp;sz=64" alt="" loading="lazy" onerror="this.remove()">AirdropSea <small>news · 2026-12-24</small></a><a class="src" href="https://caawnews.com/airdrops/reya-airdrop-earn-rcp-points-season-2/" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=caawnews.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()">CAAW News <small>news · 2026-12-24</small></a></div><p class="muted">Checked 2026-12-24 · asOf 2026-12-24</p>
 <details id="api-json"><summary aria-expanded="false">API JSON</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
  &quot;slug&quot;: &quot;reya-rcp-season-2&quot;,
- &quot;name&quot;: &quot;Reya \u2014 RCP Season 2&quot;,
+ &quot;name&quot;: &quot;Reya — RCP Season 2&quot;,
  &quot;category&quot;: &quot;farm&quot;,
  &quot;lifecycle&quot;: &quot;pre_tge&quot;,
  &quot;chain&quot;: &quot;Reya Network&quot;,
@@ -100,25 +131,98 @@ details{border:1px solid var(--ambient-border);background:var(--ambient-card);bo
   }
  ],
  &quot;logoUrl&quot;: &quot;https://www.google.com/s2/favicons?domain=reya.xyz&amp;sz=128&quot;,
- &quot;rewardEstimate&quot;: &quot;Unverified in USD \u2014 at least 240M REYA (\u22653% of 8B); no TGE price or conversion rate published.&quot;,
+ &quot;rewardEstimate&quot;: &quot;Unverified in USD — at least 240M REYA (≥3% of 8B); no TGE price or conversion rate published.&quot;,
  &quot;endpoint&quot;: &quot;/upcoming-project/reya-rcp-season-2/&quot;,
  &quot;deadlineDate&quot;: null,
  &quot;capitalTier&quot;: &quot;100_499&quot;,
  &quot;capitalEstimate&quot;: &quot;Est. $100+ (flexible)&quot;,
  &quot;capitalIsEstimated&quot;: true,
  &quot;officialLinks&quot;: {
-  &quot;website&quot;: null,
+  &quot;website&quot;: &quot;https://reya.xyz&quot;,
   &quot;app&quot;: &quot;https://app.reya.xyz&quot;,
-  &quot;x&quot;: null,
-  &quot;discord&quot;: null,
-  &quot;telegram&quot;: null,
-  &quot;docs&quot;: null,
+  &quot;x&quot;: &quot;https://x.com/reya_xyz&quot;,
+  &quot;discord&quot;: &quot;https://discord.com/invite/reyaxyz&quot;,
+  &quot;telegram&quot;: &quot;https://t.me/reya_api_updates&quot;,
+  &quot;docs&quot;: &quot;https://docs.reya.xyz&quot;,
   &quot;github&quot;: null,
   &quot;contract&quot;: null,
   &quot;explorer&quot;: null
  },
  &quot;checkedAt&quot;: &quot;2026-12-24&quot;
 }</pre></details>
-<p><a class="btn" href="/upcoming-project/">← All upcoming</a></p></main>
-<div class="sticky"><a class="btn primary" href="https://app.reya.xyz" target="_blank" rel="noopener">Official App ↗</a><span class="btn" aria-label="X socials unverified">X · Unverified</span><a class="btn icon" href="#api-json" title="API JSON">&lt;/&gt;</a></div>
+<p><a class="btn" href="/upcoming-project/">← All upcoming</a></p><script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><script>(function(){
+var host=document.querySelector('[data-flow3d]');if(!host)return;
+var steps=[].map.call(document.querySelectorAll('.flow .fstep'),function(e){return e.textContent.trim()});
+if(!steps.length||typeof THREE==='undefined')return;
+var cap=host.querySelector('.f3cap'),canvas=host.querySelector('canvas');
+var renderer;try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true})}catch(e){return}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,1.4,8.9);
+scene.add(new THREE.AmbientLight(0xffffff,.85));
+var key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,6,6);scene.add(key);
+var rim=new THREE.PointLight(0x2dd4bf,18,30);rim.position.set(-5,-2,4);scene.add(rim);
+var group=new THREE.Group();scene.add(group);
+var n=steps.length,pts=[];
+for(var i=0;i<n;i++){var t=n===1?.5:i/(n-1);
+  pts.push(new THREE.Vector3((t-.5)*7.1,Math.sin(t*Math.PI*1.15)*1.45-.45,Math.cos(t*Math.PI*2)*.55));}
+var curve=new THREE.CatmullRomCurve3(pts);
+var tube=new THREE.Mesh(new THREE.TubeGeometry(curve,72,.035,8,false),
+  new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.55}));
+group.add(tube);
+function numSprite(txt){var c=document.createElement('canvas');c.width=c.height=128;
+  var x=c.getContext('2d');x.fillStyle='#fff';x.font='900 64px Inter,system-ui,sans-serif';
+  x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,68);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+  sp.scale.set(.74,.74,1);return sp}
+var cA=new THREE.Color(0x2563eb),cB=new THREE.Color(0x14b8a6),nodes=[];
+pts.forEach(function(p,i){
+  var col=cA.clone().lerp(cB,n===1?0:i/(n-1));
+  var m=new THREE.Mesh(new THREE.SphereGeometry(.52,40,28),
+    new THREE.MeshStandardMaterial({color:col,roughness:.28,metalness:.15,emissive:col,emissiveIntensity:.18}));
+  m.position.copy(p);m.userData.i=i;group.add(m);nodes.push(m);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(.7,.026,10,48),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.35}));
+  ring.position.copy(p);ring.rotation.x=Math.PI/2.6;group.add(ring);m.userData.ring=ring;
+  var sp=numSprite(String(i+1));sp.position.copy(p);sp.position.z+=.56;group.add(sp);});
+var pulses=[];
+for(var k=0;k<3;k++){var pu=new THREE.Mesh(new THREE.SphereGeometry(.11,18,14),
+  new THREE.MeshBasicMaterial({color:0xfbbf24}));group.add(pu);pulses.push(pu)}
+var sel=0;
+function select(i){sel=(i+n)%n;nodes.forEach(function(m,j){
+  var on=j===sel;m.scale.setScalar(on?1.28:1);
+  m.material.emissiveIntensity=on?.65:.18;
+  m.userData.ring.material.opacity=on?.95:.35;
+  m.userData.ring.material.color.set(on?0xf59e0b:0xffffff);});
+  cap.innerHTML='<b>'+(sel+1)+' / '+n+'</b> '+steps[sel].replace(/</g,'&lt;');}
+select(0);
+host.querySelector('[data-f3prev]').onclick=function(){select(sel-1)};
+host.querySelector('[data-f3next]').onclick=function(){select(sel+1)};
+var rotY=-.12,rotX=.08,tRotY=rotY,tRotX=rotX,drag=false,lx=0,ly=0,moved=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+canvas.addEventListener('pointerdown',function(e){drag=true;moved=0;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly;
+  moved+=Math.abs(dx)+Math.abs(dy);tRotY+=dx*.008;tRotX=Math.max(-.55,Math.min(.55,tRotX+dy*.005));lx=e.clientX;ly=e.clientY});
+canvas.addEventListener('pointerup',function(e){drag=false;if(moved>6)return;
+  var r=canvas.getBoundingClientRect();
+  var v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  var ray=new THREE.Raycaster();ray.setFromCamera(v,camera);
+  var hit=ray.intersectObjects(nodes)[0];if(hit)select(hit.object.userData.i)});
+function size(){var w=host.clientWidth,h=Math.max(220,Math.min(340,w*.74));
+  renderer.setSize(w,h,false);canvas.style.height=h+'px';camera.aspect=w/h;camera.updateProjectionMatrix()}
+host.classList.add('ready');size();addEventListener('resize',size);
+var visible=true;new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(host);
+document.querySelector('.flow').classList.add('flow-hidden');
+var t0=performance.now();
+(function loop(now){requestAnimationFrame(loop);if(!visible)return;
+  var t=Math.max(0,(now-t0)/1000);
+  if(auto&&!drag)tRotY+=.0016;
+  rotY+=(tRotY-rotY)*.08;rotX+=(tRotX-rotX)*.08;
+  group.rotation.y=rotY;group.rotation.x=rotX;
+  group.position.y=Math.sin(t*1.1)*.06;
+  pulses.forEach(function(pu,k){var u=(((t*.14)+k/3)%1+1)%1;pu.position.copy(curve.getPoint(u))});
+  nodes.forEach(function(m,j){m.userData.ring.rotation.z=t*.7+j});
+  renderer.render(scene,camera)})(t0);
+})();
+</script></main>
+<div class="sticky"><a class="btn primary" href="https://app.reya.xyz" target="_blank" rel="noopener">Official App ↗</a><a class="btn" href="https://x.com/reya_xyz" target="_blank" rel="noopener" aria-label="Official X">X ↗</a><a class="btn icon" href="#api-json" title="API JSON">&lt;/&gt;</a></div>
 <script>document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>d.querySelector('summary').setAttribute('aria-expanded',d.open)))</script><footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer><script type="module" src="/assets/js/theme.js?v=20261224a"></script><div class="cb-route-loader is-arrival" data-route-loader-static aria-hidden="true"><span class="cb-route-bar"></span><div class="cb-route-matrix"><span class="cb-matrix-loader" role="status" aria-label="Loading page"><span class="cb-logo-matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div></body></html>

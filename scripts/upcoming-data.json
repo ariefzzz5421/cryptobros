@@ -65,12 +65,12 @@
   "capitalEstimate": "Free ($0) · claim only",
   "capitalIsEstimated": false,
   "officialLinks": {
-   "website": null,
+   "website": "https://ondo.foundation",
    "app": "https://ondo.foundation/points/campaigns",
-   "x": null,
-   "discord": null,
-   "telegram": null,
-   "docs": null,
+   "x": "https://x.com/OndoPerps",
+   "discord": "https://discord.ondo.foundation",
+   "telegram": "https://t.me/ondocommunity",
+   "docs": "https://docs.ondoperps.xyz/",
    "github": null,
    "contract": null,
    "explorer": null
@@ -156,12 +156,12 @@
   "capitalEstimate": "Free ($0) · claim only",
   "capitalIsEstimated": false,
   "officialLinks": {
-   "website": null,
+   "website": "https://extended.exchange",
    "app": "https://app.extended.exchange",
-   "x": null,
-   "discord": null,
-   "telegram": null,
-   "docs": null,
+   "x": "https://x.com/extendedapp",
+   "discord": "https://discord.gg/extendedapp",
+   "telegram": "https://t.me/extended_updates",
+   "docs": "https://docs.extended.exchange/",
    "github": null,
    "contract": null,
    "explorer": null
@@ -179,7 +179,26 @@
   "estimatedValue": {
    "label": "Derived: ~4.29 XTEN/point (300M / 70M points) × $0.14–$0.19 recent price range ≈ $0.60–$0.82 per point.",
    "basis": "derived"
-  }
+  },
+  "tokenomicsAllocations": [
+   {
+    "label": "Community",
+    "pct": 30
+   },
+   {
+    "label": "Emissions Reserve",
+    "pct": 15
+   },
+   {
+    "label": "Ecosystem Fund",
+    "pct": 5
+   },
+   {
+    "label": "Founders, Team & Investors",
+    "pct": 50
+   }
+  ],
+  "tokenomicsSource": "https://docs.extended.exchange/xten/tokenomics.md"
  },
  {
   "slug": "variational-var",
@@ -248,12 +267,12 @@
   "capitalEstimate": "Est. $100+ (flexible)",
   "capitalIsEstimated": true,
   "officialLinks": {
-   "website": null,
+   "website": "https://variational.io",
    "app": "https://omni.variational.io",
-   "x": null,
-   "discord": null,
-   "telegram": null,
-   "docs": null,
+   "x": "https://x.com/variational_io",
+   "discord": "https://discord.gg/variational",
+   "telegram": "https://t.me/variational_io",
+   "docs": "https://docs.variational.io/",
    "github": null,
    "contract": null,
    "explorer": null
@@ -272,7 +291,22 @@
   "estimatedValue": {
    "label": "Derived scenario: 32% of supply; at $1.0–$3.0B FDV the genesis pool implies $320M–$960M total (per-user share pro-rata to points, unverified).",
    "basis": "derived"
-  }
+  },
+  "tokenomicsAllocations": [
+   {
+    "label": "Genesis Distribution",
+    "pct": 32
+   },
+   {
+    "label": "Ecosystem Reserve",
+    "pct": 18
+   },
+   {
+    "label": "Team & Investors",
+    "pct": 50
+   }
+  ],
+  "tokenomicsSource": "https://docs.variational.io/token/usdvar"
  },
  {
   "slug": "re-protocol-season-3",
@@ -340,12 +374,12 @@
   "capitalEstimate": "Est. $100+ (flexible)",
   "capitalIsEstimated": true,
   "officialLinks": {
-   "website": null,
+   "website": "https://re.xyz",
    "app": "https://app.re.xyz/points",
-   "x": null,
-   "discord": null,
-   "telegram": null,
-   "docs": null,
+   "x": "https://x.com/re",
+   "discord": "https://discord.gg/reprotocol",
+   "telegram": "https://t.me/re_protocol",
+   "docs": "https://docs.re.xyz",
    "github": null,
    "contract": null,
    "explorer": null
@@ -364,7 +398,26 @@
   "estimatedValue": {
    "label": "Derived: 27.5M RE pool × $0.14–$0.17 recent price range ≈ $3.9M–$4.7M total pool, vested Dec 2027–Jun 2029.",
    "basis": "derived"
-  }
+  },
+  "tokenomicsAllocations": [
+   {
+    "label": "Ecosystem",
+    "pct": 50
+   },
+   {
+    "label": "Ecosystem Development Reserve",
+    "pct": 13
+   },
+   {
+    "label": "Core Contributors",
+    "pct": 20
+   },
+   {
+    "label": "Investors",
+    "pct": 17
+   }
+  ],
+  "tokenomicsSource": "https://re.xyz/insights/re-tge-launch"
  },
  {
   "slug": "reya-rcp-season-2",
@@ -432,12 +485,12 @@
   "capitalEstimate": "Est. $100+ (flexible)",
   "capitalIsEstimated": true,
   "officialLinks": {
-   "website": null,
+   "website": "https://reya.xyz",
    "app": "https://app.reya.xyz",
-   "x": null,
-   "discord": null,
-   "telegram": null,
-   "docs": null,
+   "x": "https://x.com/reya_xyz",
+   "discord": "https://discord.com/invite/reyaxyz",
+   "telegram": "https://t.me/reya_api_updates",
+   "docs": "https://docs.reya.xyz",
    "github": null,
    "contract": null,
    "explorer": null
@@ -523,12 +576,12 @@
   "capitalEstimate": "Compute / time",
   "capitalIsEstimated": true,
   "officialLinks": {
-   "website": null,
+   "website": "https://axisrobotics.ai",
    "app": "https://hub.axisrobotics.ai",
-   "x": null,
-   "discord": null,
+   "x": "https://x.com/axisrobotics",
+   "discord": "https://discord.gg/axisrobotics",
    "telegram": null,
-   "docs": null,
+   "docs": "https://docs.axisrobotics.ai",
    "github": null,
    "contract": null,
    "explorer": null
@@ -546,7 +599,42 @@
   "estimatedValue": {
    "label": "Derived: 60M AXIS pool × $0.07–$0.10 reference range (market vs community-sale price) ≈ $4.2M–$6.0M total pool.",
    "basis": "derived"
-  }
+  },
+  "tokenomicsAllocations": [
+   {
+    "label": "Ecosystem",
+    "pct": 51.08
+   },
+   {
+    "label": "Contributor Rewards",
+    "pct": 10
+   },
+   {
+    "label": "Core Team",
+    "pct": 15.2
+   },
+   {
+    "label": "Private A",
+    "pct": 9.8
+   },
+   {
+    "label": "Private B",
+    "pct": 6.67
+   },
+   {
+    "label": "Liquidity",
+    "pct": 6
+   },
+   {
+    "label": "Sonar",
+    "pct": 1
+   },
+   {
+    "label": "Kaito Reward Pool",
+    "pct": 0.25
+   }
+  ],
+  "tokenomicsSource": "https://docs.axisrobotics.ai/economics-and-provenance/tokenomics.md"
  },
  {
   "slug": "lighter-robinhood-points",
@@ -614,12 +702,12 @@
   "capitalEstimate": "Est. $100+ (flexible)",
   "capitalIsEstimated": true,
   "officialLinks": {
-   "website": null,
+   "website": "https://lighter.xyz",
    "app": "https://robinhoodchain.lighter.xyz",
-   "x": null,
-   "discord": null,
-   "telegram": null,
-   "docs": null,
+   "x": "https://x.com/Lighter_xyz",
+   "discord": "https://discord.gg/lighterxyz",
+   "telegram": "https://t.me/lighter_announcements",
+   "docs": "https://docs.lighter.xyz",
    "github": null,
    "contract": null,
    "explorer": null
@@ -637,7 +725,26 @@
   "estimatedValue": {
    "label": "Derived: 11M LIT pool ≈ $21.7M at $1.98 (15 Dec); rebuilt estimate $6.61–$7.09 per point, conversion unpublished.",
    "basis": "derived"
-  }
+  },
+  "tokenomicsAllocations": [
+   {
+    "label": "Ecosystem — S1 & S2 airdrop",
+    "pct": 25
+   },
+   {
+    "label": "Ecosystem — remaining",
+    "pct": 25
+   },
+   {
+    "label": "Team",
+    "pct": 26
+   },
+   {
+    "label": "Investors",
+    "pct": 24
+   }
+  ],
+  "tokenomicsSource": "https://docs.lighter.xyz"
  },
  {
   "slug": "predict-fun-season-2",
@@ -704,12 +811,12 @@
   "capitalEstimate": "Est. $100+ (flexible)",
   "capitalIsEstimated": true,
   "officialLinks": {
-   "website": null,
+   "website": "https://predict.fun",
    "app": "https://predict.fun",
-   "x": null,
-   "discord": null,
+   "x": "https://x.com/predictdotfun",
+   "discord": "https://discord.gg/predictdotfun",
    "telegram": null,
-   "docs": null,
+   "docs": "https://docs.predict.fun",
    "github": null,
    "contract": null,
    "explorer": null
@@ -727,7 +834,30 @@
   "estimatedValue": {
    "label": "Derived scenario only: if S2 were 5–10% of supply at ~$730M FDV, pool ≈ $36M–$73M; actual S2 share unpublished.",
    "basis": "derived"
-  }
+  },
+  "tokenomicsAllocations": [
+   {
+    "label": "Ecosystem & Community",
+    "pct": 51.95
+   },
+   {
+    "label": "Early Backers",
+    "pct": 26.05
+   },
+   {
+    "label": "Core Contributors",
+    "pct": 10
+   },
+   {
+    "label": "Treasury",
+    "pct": 8
+   },
+   {
+    "label": "Liquidity",
+    "pct": 4
+   }
+  ],
+  "tokenomicsSource": "https://docs.predict.fun"
  },
  {
   "slug": "santa-nft-2026",
@@ -788,7 +918,7 @@
   "capitalEstimate": "Gas only (<$10)",
   "capitalIsEstimated": true,
   "officialLinks": {
-   "website": null,
+   "website": "https://www.santanft.com/",
    "app": "https://www.santanft.com/",
    "x": null,
    "discord": null,
