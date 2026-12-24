@@ -1,947 +1,965 @@
 [
- {
-  "slug": "ondo-perps-season-1",
-  "name": "Ondo Perps — Season 1 Claim",
-  "category": "claim",
-  "lifecycle": "multi_season",
-  "chain": "Ethereum",
-  "costType": "free",
-  "startIso": "2026-12-07T13:30:00Z",
-  "deadlineIso": "2026-12-28T13:30:00Z",
-  "deadlineLabel": "28 Dec 2026 · 20:30 WIB",
-  "officialUrl": "https://ondo.foundation/points/campaigns",
-  "summary": "Claim-only Season 1 reward for eligible non-US traders; snapshot already closed.",
-  "firstMoverVerdict": "fast_follower",
-  "firstMoverReason": "Tokenized equity/private-market perps differentiate Ondo from crypto-only perp venues.",
-  "founder": "Ondo Foundation / Ondo Finance team; individual Perps founder not disclosed in sources checked.",
-  "revenueModel": "Perp trading fees; Season 1 pays USDC or OPAIPon reference-linked notes, not a new token or ONDO.",
-  "tokenomics": "No new token. Allocation formula and total reward pool not disclosed in sources checked.",
-  "flowSteps": [
-   "Season 1 trader",
-   "Trading / OI / referrals",
-   "Points snapshot 30 Nov",
-   "Claim on Ondo Foundation",
-   "USDC or OPAIPon on 7 Jan 2027"
-  ],
-  "scores": {
-   "product": "pass",
-   "revenue": "warn",
-   "founder": "pass",
-   "originality": "warn",
-   "tokenomics": "warn"
+  {
+    "slug": "ondo-perps-season-1",
+    "name": "Ondo Perps — Season 1 Claim",
+    "category": "claim",
+    "lifecycle": "multi_season",
+    "chain": "Ethereum",
+    "costType": "free",
+    "startIso": "2026-12-07T13:30:00Z",
+    "deadlineIso": "2026-12-28T13:30:00Z",
+    "deadlineLabel": "28 Dec 2026 · 20:30 WIB",
+    "officialUrl": "https://ondo.foundation/points/campaigns",
+    "summary": "Claim-only Season 1 reward for eligible non-US traders; snapshot already closed.",
+    "firstMoverVerdict": "fast_follower",
+    "firstMoverReason": "Tokenized equity/private-market perps differentiate Ondo from crypto-only perp venues.",
+    "founder": "Ondo Foundation / Ondo Finance team; individual Perps founder not disclosed in sources checked.",
+    "revenueModel": "Perp trading fees; Season 1 pays USDC or OPAIPon reference-linked notes, not a new token or ONDO.",
+    "tokenomics": "No new token. Allocation formula and total reward pool not disclosed in sources checked.",
+    "flowSteps": [
+      "Season 1 trader",
+      "Trading / OI / referrals",
+      "Points snapshot 30 Nov",
+      "Claim on Ondo Foundation",
+      "USDC or OPAIPon on 7 Jan 2027"
+    ],
+    "scores": {
+      "product": "pass",
+      "revenue": "warn",
+      "founder": "pass",
+      "originality": "warn",
+      "tokenomics": "warn"
+    },
+    "verdict": "cook",
+    "actionChecklist": [
+      "Open official Ondo Foundation portal only",
+      "Sign in with the Season 1 account",
+      "Complete eligibility certification",
+      "Choose destination and accept terms before deadline"
+    ],
+    "riskFlags": [
+      "Claim-only: new trading cannot create Season 1 eligibility",
+      "Non-US and jurisdiction restrictions",
+      "OPAIPon may have limited or no liquidity"
+    ],
+    "asOf": "2026-12-24",
+    "sources": [
+      {
+        "label": "Coindaro",
+        "type": "news",
+        "url": "https://www.coindaro.com/airdrops/ondo-perps-airdrop/",
+        "checkedAt": "2026-12-24"
+      },
+      {
+        "label": "CoinUnfold",
+        "type": "news",
+        "url": "https://coinunfold.com/ondo-perps-season-1-claim-deadline-eligibility/",
+        "checkedAt": "2026-12-24"
+      }
+    ],
+    "logoUrl": "https://www.google.com/s2/favicons?domain=ondo.foundation&sz=128",
+    "rewardEstimate": "Unverified — total pool and formula not disclosed; claim value is account-specific.",
+    "endpoint": "/upcoming-project/ondo-perps-season-1/",
+    "deadlineDate": "2026-12-28",
+    "capitalTier": "free",
+    "capitalEstimate": "Free ($0) · claim only",
+    "capitalIsEstimated": false,
+    "officialLinks": {
+      "website": "https://ondo.foundation",
+      "app": "https://ondo.foundation/points/campaigns",
+      "x": "https://x.com/OndoPerps",
+      "discord": "https://discord.ondo.foundation",
+      "telegram": "https://t.me/ondocommunity",
+      "docs": "https://docs.ondoperps.xyz/",
+      "github": null,
+      "contract": null,
+      "explorer": null
+    },
+    "checkedAt": "2026-12-24",
+    "capitalLabel": "Free ($0) · claim only",
+    "capitalEstimated": false,
+    "scoreNotes": {
+      "product": "Live perps venue; Season 1 snapshot closed",
+      "revenue": "Perp fees; reward pool undisclosed",
+      "founder": "Ondo Finance team; Perps founder undisclosed",
+      "originality": "Tokenized equity perps differentiate venue",
+      "tokenomics": "No new token; formula undisclosed"
+    },
+    "estimatedValue": {
+      "label": "Unverified — total pool and formula not disclosed; claim value is account-specific.",
+      "basis": "unverified"
+    },
+    "score100": 70,
+    "tier": "B"
   },
-  "verdict": "cook",
-  "actionChecklist": [
-   "Open official Ondo Foundation portal only",
-   "Sign in with the Season 1 account",
-   "Complete eligibility certification",
-   "Choose destination and accept terms before deadline"
-  ],
-  "riskFlags": [
-   "Claim-only: new trading cannot create Season 1 eligibility",
-   "Non-US and jurisdiction restrictions",
-   "OPAIPon may have limited or no liquidity"
-  ],
-  "asOf": "2026-12-24",
-  "sources": [
-   {
-    "label": "Coindaro",
-    "type": "news",
-    "url": "https://www.coindaro.com/airdrops/ondo-perps-airdrop/",
-    "checkedAt": "2026-12-24"
-   },
-   {
-    "label": "CoinUnfold",
-    "type": "news",
-    "url": "https://coinunfold.com/ondo-perps-season-1-claim-deadline-eligibility/",
-    "checkedAt": "2026-12-24"
-   }
-  ],
-  "logoUrl": "https://www.google.com/s2/favicons?domain=ondo.foundation&sz=128",
-  "rewardEstimate": "Unverified — total pool and formula not disclosed; claim value is account-specific.",
-  "endpoint": "/upcoming-project/ondo-perps-season-1/",
-  "deadlineDate": "2026-12-28",
-  "capitalTier": "free",
-  "capitalEstimate": "Free ($0) · claim only",
-  "capitalIsEstimated": false,
-  "officialLinks": {
-   "website": "https://ondo.foundation",
-   "app": "https://ondo.foundation/points/campaigns",
-   "x": "https://x.com/OndoPerps",
-   "discord": "https://discord.ondo.foundation",
-   "telegram": "https://t.me/ondocommunity",
-   "docs": "https://docs.ondoperps.xyz/",
-   "github": null,
-   "contract": null,
-   "explorer": null
+  {
+    "slug": "extended-xten",
+    "name": "Extended — XTEN Terms",
+    "category": "claim",
+    "lifecycle": "multi_season",
+    "chain": "Arc",
+    "costType": "free",
+    "startIso": "2026-11-11T00:00:00Z",
+    "deadlineIso": "2026-12-31T23:59:00Z",
+    "deadlineLabel": "1 Jan 2027 · 06:59 WIB",
+    "officialUrl": "https://app.extended.exchange",
+    "summary": "Accept distribution terms if your account held Points at the 6 Nov snapshot.",
+    "firstMoverVerdict": "fast_follower",
+    "firstMoverReason": "Unified-margin crypto and RWA perps, competing in a crowded perp market.",
+    "founder": "Not disclosed in sources checked.",
+    "revenueModel": "Perp trading fees; reported weekly XTEN buyback-burn and delegated staking rewards.",
+    "tokenomics": "1B XTEN; 300M (30%) community, fully unlocked at TGE; team/investors about 50% with 12-month cliff then 36-month release.",
+    "flowSteps": [
+      "Points holder at snapshot",
+      "Accept terms in app",
+      "Compliance checks",
+      "Rolling XTEN delivery",
+      "Stake/delegate or trade"
+    ],
+    "scores": {
+      "product": "pass",
+      "revenue": "pass",
+      "founder": "warn",
+      "originality": "warn",
+      "tokenomics": "pass"
+    },
+    "verdict": "cook",
+    "actionChecklist": [
+      "Open official Extended app only",
+      "Log in with snapshot account",
+      "Accept XTEN Community Distribution Terms",
+      "Confirm self-custody EVM wallet"
+    ],
+    "riskFlags": [
+      "Claim-only for snapshot holders",
+      "Excluded jurisdictions include US, UK and Canada",
+      "Unsigned allocation moves to Ecosystem Fund"
+    ],
+    "asOf": "2026-12-24",
+    "sources": [
+      {
+        "label": "CoinHeadsUp",
+        "type": "news",
+        "url": "https://coinheadsup.com/airdrops/extended-xten-airdrop",
+        "checkedAt": "2026-12-24"
+      },
+      {
+        "label": "Coindaro",
+        "type": "news",
+        "url": "https://www.coindaro.com/airdrops/extended-exchange-airdrop-xten/",
+        "checkedAt": "2026-12-24"
+      }
+    ],
+    "logoUrl": "https://coin-images.coingecko.com/coins/images/102179927/large/extended.png",
+    "rewardEstimate": "Derived: ~4.29 XTEN/point (300M / 70M points) × $0.14–$0.19 recent price range ≈ $0.60–$0.82 per point.",
+    "endpoint": "/upcoming-project/extended-xten/",
+    "deadlineDate": "2027-01-01",
+    "capitalTier": "free",
+    "capitalEstimate": "Free ($0) · claim only",
+    "capitalIsEstimated": false,
+    "officialLinks": {
+      "website": "https://extended.exchange",
+      "app": "https://app.extended.exchange",
+      "x": "https://x.com/extendedapp",
+      "discord": "https://discord.gg/extendedapp",
+      "telegram": "https://t.me/extended_updates",
+      "docs": "https://docs.extended.exchange/",
+      "github": null,
+      "contract": null,
+      "explorer": null
+    },
+    "checkedAt": "2026-12-24",
+    "capitalLabel": "Free ($0) · claim only",
+    "capitalEstimated": false,
+    "scoreNotes": {
+      "product": "Live perps exchange; distribution terms open",
+      "revenue": "Trading fees; accrual split unverified",
+      "founder": "Team track record partially verified",
+      "originality": "Fast follower in crowded perps",
+      "tokenomics": "XTEN terms; allocation details checked"
+    },
+    "estimatedValue": {
+      "label": "Derived: ~4.29 XTEN/point (300M / 70M points) × $0.14–$0.19 recent price range ≈ $0.60–$0.82 per point.",
+      "basis": "derived"
+    },
+    "tokenomicsAllocations": [
+      {
+        "label": "Community",
+        "pct": 30
+      },
+      {
+        "label": "Emissions Reserve",
+        "pct": 15
+      },
+      {
+        "label": "Ecosystem Fund",
+        "pct": 5
+      },
+      {
+        "label": "Founders, Team & Investors",
+        "pct": 50
+      }
+    ],
+    "tokenomicsSource": "https://docs.extended.exchange/xten/tokenomics.md",
+    "score100": 80,
+    "tier": "A"
   },
-  "checkedAt": "2026-12-24",
-  "capitalLabel": "Free ($0) · claim only",
-  "capitalEstimated": false,
-  "scoreNotes": {
-   "product": "Live perps venue; Season 1 snapshot closed",
-   "revenue": "Perp fees; reward pool undisclosed",
-   "founder": "Ondo Finance team; Perps founder undisclosed",
-   "originality": "Tokenized equity perps differentiate venue",
-   "tokenomics": "No new token; formula undisclosed"
+  {
+    "slug": "variational-var",
+    "name": "Variational — VAR Genesis",
+    "category": "farm",
+    "lifecycle": "pre_tge",
+    "chain": "Arbitrum",
+    "costType": "capital",
+    "startIso": "2026-12-01T00:00:00Z",
+    "deadlineIso": "2027-02-27T00:00:00Z",
+    "deadlineLabel": "27 Feb 2027 · 07:00 WIB",
+    "officialUrl": "https://omni.variational.io",
+    "summary": "Pre-TGE RFQ derivatives venue; register points for 32% genesis distribution.",
+    "firstMoverVerdict": "fast_follower",
+    "firstMoverReason": "Peer-to-peer RFQ and zero-commission model differ from CLOB perp leaders; liquidity and volume already material.",
+    "founder": "Lucas Schuermann and Edward Yu; Columbia engineering, Qu Capital sold to DCG, former Genesis Trading roles.",
+    "revenueModel": "Spread share to treasury; stated plan directs 100% of treasury revenue to VAR buyback and burn.",
+    "tokenomics": "32% genesis airdrop fully unlocked, 18% ecosystem reserve, 50% team/investors locked 12 months then vesting at least 3 years; total supply not disclosed.",
+    "flowSteps": [
+      "Trader",
+      "RFQ derivatives trade",
+      "Spread to treasury",
+      "Points",
+      "Register and sign terms",
+      "VAR genesis distribution"
+    ],
+    "scores": {
+      "product": "pass",
+      "revenue": "pass",
+      "founder": "pass",
+      "originality": "warn",
+      "tokenomics": "warn"
+    },
+    "verdict": "cook",
+    "actionChecklist": [
+      "Use official Omni app only",
+      "Earn at least 1 point if eligible",
+      "Register receiving wallet",
+      "Sign airdrop terms before deadline"
+    ],
+    "riskFlags": [
+      "Trading capital and liquidation risk",
+      "50% team/investor allocation",
+      "Exact TGE date and total supply not disclosed"
+    ],
+    "asOf": "2026-12-24",
+    "sources": [
+      {
+        "label": "Coindaro",
+        "type": "news",
+        "url": "https://www.coindaro.com/projects/variational-omni-perps-var/",
+        "checkedAt": "2026-12-24"
+      },
+      {
+        "label": "Gate Learn",
+        "type": "news",
+        "url": "https://www.gate.com/learn/articles/variational-var-airdrop-tokenomics",
+        "checkedAt": "2026-12-24"
+      }
+    ],
+    "logoUrl": "https://www.google.com/s2/favicons?domain=variational.io&sz=128",
+    "rewardEstimate": "Derived scenario: 32% of supply; at $1.0–$3.0B FDV the genesis pool implies $320M–$960M total (per-user share pro-rata to points, unverified).",
+    "endpoint": "/upcoming-project/variational-var/",
+    "deadlineDate": "2027-02-27",
+    "capitalTier": "100_499",
+    "capitalEstimate": "Est. $100+ (flexible)",
+    "capitalIsEstimated": true,
+    "officialLinks": {
+      "website": "https://variational.io",
+      "app": "https://omni.variational.io",
+      "x": "https://x.com/variational_io",
+      "discord": "https://discord.gg/variational",
+      "telegram": "https://t.me/variational_io",
+      "docs": "https://docs.variational.io/",
+      "github": null,
+      "contract": null,
+      "explorer": null
+    },
+    "checkedAt": "2026-12-24",
+    "chainNote": "Arc migration announced",
+    "capitalLabel": "Est. $100+ (flexible)",
+    "capitalEstimated": true,
+    "scoreNotes": {
+      "product": "Live RFQ derivatives venue",
+      "revenue": "Trading fees; token accrual unverified",
+      "founder": "Founder track record checked in dossier",
+      "originality": "RFQ model differs from CLOB perps",
+      "tokenomics": "32% genesis community distribution stated"
+    },
+    "estimatedValue": {
+      "label": "Derived scenario: 32% of supply; at $1.0–$3.0B FDV the genesis pool implies $320M–$960M total (per-user share pro-rata to points, unverified).",
+      "basis": "derived"
+    },
+    "tokenomicsAllocations": [
+      {
+        "label": "Genesis Distribution",
+        "pct": 32
+      },
+      {
+        "label": "Ecosystem Reserve",
+        "pct": 18
+      },
+      {
+        "label": "Team & Investors",
+        "pct": 50
+      }
+    ],
+    "tokenomicsSource": "https://www.variational.io/blog/var-tokenomics-and-tge-timing",
+    "score100": 80,
+    "tier": "A"
   },
-  "estimatedValue": {
-   "label": "Unverified — total pool and formula not disclosed; claim value is account-specific.",
-   "basis": "unverified"
+  {
+    "slug": "re-protocol-season-3",
+    "name": "Re Protocol — Season 3",
+    "category": "farm",
+    "lifecycle": "multi_season",
+    "chain": "Ethereum",
+    "costType": "capital",
+    "startIso": "2026-12-11T00:00:00Z",
+    "deadlineIso": "2027-06-09T00:00:00Z",
+    "deadlineLabel": "9 Jun 2027 · 07:00 WIB",
+    "officialUrl": "https://app.re.xyz/points",
+    "summary": "Post-TGE Season 3 points for reUSD/reUSDe capital; 2.75% of RE supply.",
+    "firstMoverVerdict": "first_mover",
+    "firstMoverReason": "Onchain reinsurance collateral is a distinct RWA primitive versus generic stablecoin yield.",
+    "founder": "Operated by Resilience Foundation entities; individual founder track record not disclosed in sources checked.",
+    "revenueModel": "Reinsurance yield on stablecoin collateral; RE is governance and sources checked do not establish a direct claim on insurance profits.",
+    "tokenomics": "1B RE cap; Season 3 base pool 27.5M RE (2.75%), vesting in four payouts from Dec 2027 to Jun 2029.",
+    "flowSteps": [
+      "Stablecoin depositor",
+      "reUSD senior or reUSDe junior",
+      "Reinsurance collateral",
+      "Yield plus points",
+      "RE vesting payouts"
+    ],
+    "scores": {
+      "product": "pass",
+      "revenue": "warn",
+      "founder": "warn",
+      "originality": "pass",
+      "tokenomics": "warn"
+    },
+    "verdict": "watchlist",
+    "actionChecklist": [
+      "Review reUSD versus reUSDe loss order",
+      "Deposit only capital sized for insurance tail risk",
+      "Track points in official app",
+      "Season 2 holders claim by 10 Feb 2027"
+    ],
+    "riskFlags": [
+      "Insurance losses can hit junior capital first",
+      "Long vesting",
+      "Governance token value accrual unclear"
+    ],
+    "asOf": "2026-12-24",
+    "sources": [
+      {
+        "label": "Tree News",
+        "type": "news",
+        "url": "https://tree.news/news/re-points-season-3-no-tvl-requirement-season-3-begins-on-december-11-2026-at-00-g6uwgafr7vf4",
+        "checkedAt": "2026-12-24"
+      },
+      {
+        "label": "CAAW News",
+        "type": "news",
+        "url": "https://caawnews.com/airdrops/re-airdrop-claim-season-2-re-by-feb-10/",
+        "checkedAt": "2026-12-24"
+      }
+    ],
+    "logoUrl": "https://www.google.com/s2/favicons?domain=re.xyz&sz=128",
+    "rewardEstimate": "Derived: 27.5M RE pool × $0.14–$0.17 recent price range ≈ $3.9M–$4.7M total pool, vested Dec 2027–Jun 2029.",
+    "endpoint": "/upcoming-project/re-protocol-season-3/",
+    "deadlineDate": "2027-06-09",
+    "capitalTier": "100_499",
+    "capitalEstimate": "Est. $100+ (flexible)",
+    "capitalIsEstimated": true,
+    "officialLinks": {
+      "website": "https://re.xyz",
+      "app": "https://app.re.xyz/points",
+      "x": "https://x.com/re",
+      "discord": "https://discord.gg/reprotocol",
+      "telegram": "https://t.me/re_protocol",
+      "docs": "https://docs.re.xyz",
+      "github": null,
+      "contract": null,
+      "explorer": null
+    },
+    "checkedAt": "2026-12-24",
+    "chainNote": "Solana integrations",
+    "capitalLabel": "Est. $100+ (flexible)",
+    "capitalEstimated": true,
+    "scoreNotes": {
+      "product": "Live reinsurance-backed yield protocol",
+      "revenue": "Real yield source; accrual checked",
+      "founder": "Team track record checked in dossier",
+      "originality": "First-mover reinsurance DeFi niche",
+      "tokenomics": "2.75% RE Season 3; vesting long"
+    },
+    "estimatedValue": {
+      "label": "Derived: 27.5M RE pool × $0.14–$0.17 recent price range ≈ $3.9M–$4.7M total pool, vested Dec 2027–Jun 2029.",
+      "basis": "derived"
+    },
+    "tokenomicsAllocations": [
+      {
+        "label": "Ecosystem",
+        "pct": 50
+      },
+      {
+        "label": "Ecosystem Development Reserve",
+        "pct": 13
+      },
+      {
+        "label": "Core Contributors",
+        "pct": 20
+      },
+      {
+        "label": "Investors",
+        "pct": 17
+      }
+    ],
+    "tokenomicsSource": "https://re.xyz/insights/re-tge-launch",
+    "score100": 70,
+    "tier": "B"
+  },
+  {
+    "slug": "reya-rcp-season-2",
+    "name": "Reya — RCP Season 2",
+    "category": "farm",
+    "lifecycle": "pre_tge",
+    "chain": "Reya Network",
+    "costType": "capital",
+    "startIso": "2026-09-28T00:00:00Z",
+    "deadlineIso": null,
+    "deadlineLabel": "No end date published",
+    "officialUrl": "https://app.reya.xyz",
+    "summary": "Final pre-TGE points season; ≥3% REYA for trading, OI, RLP staking.",
+    "firstMoverVerdict": "fast_follower",
+    "firstMoverReason": "Own-network order-book perps plus spot/RWA margin; strong category competition from established perp venues.",
+    "founder": "Not disclosed in sources checked; backed by Coinbase Ventures among others.",
+    "revenueModel": "Perp taker fees; token-holder fee accrual not disclosed in sources checked.",
+    "tokenomics": "8B REYA; 45% community, Season 2 at least 3%; team/investor lock and vesting reported as 1 year then 3 years.",
+    "flowSteps": [
+      "Trader or RLP staker",
+      "Volume / open interest / USDC stake",
+      "Weekly RCP budget",
+      "Sybil review",
+      "REYA airdrop at TGE"
+    ],
+    "scores": {
+      "product": "warn",
+      "revenue": "warn",
+      "founder": "warn",
+      "originality": "warn",
+      "tokenomics": "pass"
+    },
+    "verdict": "watchlist",
+    "actionChecklist": [
+      "Join official waitlist if trading access is gated",
+      "Stake RLP only with lending-risk sizing",
+      "Trade only within liquidation limits",
+      "Ignore any REYA token trading before official TGE"
+    ],
+    "riskFlags": [
+      "Private beta / waitlist access",
+      "No TGE date or points conversion rate",
+      "Leverage liquidation and pool risk"
+    ],
+    "asOf": "2026-12-24",
+    "sources": [
+      {
+        "label": "AirdropSea",
+        "type": "news",
+        "url": "https://www.airdropsea.app/reya/reya-rcp-season-2",
+        "checkedAt": "2026-12-24"
+      },
+      {
+        "label": "CAAW News",
+        "type": "news",
+        "url": "https://caawnews.com/airdrops/reya-airdrop-earn-rcp-points-season-2/",
+        "checkedAt": "2026-12-24"
+      }
+    ],
+    "logoUrl": "https://www.google.com/s2/favicons?domain=reya.xyz&sz=128",
+    "rewardEstimate": "Unverified in USD — at least 240M REYA (≥3% of 8B); no TGE price or conversion rate published.",
+    "endpoint": "/upcoming-project/reya-rcp-season-2/",
+    "deadlineDate": null,
+    "capitalTier": "100_499",
+    "capitalEstimate": "Est. $100+ (flexible)",
+    "capitalIsEstimated": true,
+    "officialLinks": {
+      "website": "https://reya.xyz",
+      "app": "https://app.reya.xyz",
+      "x": "https://x.com/reya_xyz",
+      "discord": "https://discord.com/invite/reyaxyz",
+      "telegram": "https://t.me/reya_api_updates",
+      "docs": "https://docs.reya.xyz",
+      "github": null,
+      "contract": null,
+      "explorer": null
+    },
+    "checkedAt": "2026-12-24",
+    "capitalLabel": "Est. $100+ (flexible)",
+    "capitalEstimated": true,
+    "scoreNotes": {
+      "product": "Live perps chain, final points season",
+      "revenue": "Trading fees; accrual split unverified",
+      "founder": "Founder track record checked in dossier",
+      "originality": "Fast follower perps chain",
+      "tokenomics": "At least 3% REYA stated"
+    },
+    "estimatedValue": {
+      "label": "Unverified in USD — at least 240M REYA (≥3% of 8B); no TGE price or conversion rate published.",
+      "basis": "unverified"
+    },
+    "tokenomicsSource": "https://docs.reya.xyz/reya-token/allocation-and-release-schedule",
+    "score100": 60,
+    "tier": "B"
+  },
+  {
+    "slug": "axis-robotics-season-2",
+    "name": "Axis Robotics — Season 2",
+    "category": "farm",
+    "lifecycle": "multi_season",
+    "chain": "Base",
+    "costType": "compute",
+    "startIso": "2026-10-23T02:00:00Z",
+    "deadlineIso": null,
+    "deadlineLabel": "No end date published",
+    "officialUrl": "https://hub.axisrobotics.ai",
+    "summary": "Post-TGE sim-to-real robot-data tasks paying from a 60M AXIS pool.",
+    "firstMoverVerdict": "first_mover",
+    "firstMoverReason": "Crowdsourced verified robot trajectories with onchain provenance versus lab-only data collection.",
+    "founder": "Chris Feng, co-founder/CEO; team reported from UC Berkeley, CMU, UCLA, NTU and SJTU.",
+    "revenueModel": "Robotics data sales are the stated model; verified revenue not disclosed in sources checked (revenue target is not revenue).",
+    "tokenomics": "1B AXIS fixed; contributor pool 100M (10%): S1 40M, S2 60M (6%); 165M circulating at TGE; team/private 12-month cliff then vesting to month 35.",
+    "flowSteps": [
+      "Contributor",
+      "Browser sim-to-real task",
+      "Sign trajectory on Base",
+      "Quality scoring",
+      "Weekly AXIS settlement"
+    ],
+    "scores": {
+      "product": "pass",
+      "revenue": "warn",
+      "founder": "pass",
+      "originality": "pass",
+      "tokenomics": "pass"
+    },
+    "verdict": "watchlist",
+    "actionChecklist": [
+      "Use official Axis Hub only",
+      "Sign every completed trajectory on Base",
+      "Check task payout before spending hours",
+      "Track weekly settlement"
+    ],
+    "riskFlags": [
+      "Time-for-token rate can dilute as participants grow",
+      "Verified revenue not disclosed",
+      "Task eligibility regions not published"
+    ],
+    "asOf": "2026-12-24",
+    "sources": [
+      {
+        "label": "Coindaro",
+        "type": "news",
+        "url": "https://www.coindaro.com/airdrops/axis-robotics-airdrop/",
+        "checkedAt": "2026-12-24"
+      },
+      {
+        "label": "RootData",
+        "type": "news",
+        "url": "https://www.rootdata.com/projects/detail/Axis%20AI?k=MjI5NDU%3D",
+        "checkedAt": "2026-12-24"
+      }
+    ],
+    "logoUrl": "https://www.google.com/s2/favicons?domain=axisrobotics.ai&sz=128",
+    "rewardEstimate": "Derived: 60M AXIS pool × $0.07–$0.10 reference range (market vs community-sale price) ≈ $4.2M–$6.0M total pool.",
+    "endpoint": "/upcoming-project/axis-robotics-season-2/",
+    "deadlineDate": null,
+    "capitalTier": "compute",
+    "capitalEstimate": "Compute / time",
+    "capitalIsEstimated": true,
+    "officialLinks": {
+      "website": "https://axisrobotics.ai",
+      "app": "https://hub.axisrobotics.ai",
+      "x": "https://x.com/axisrobotics",
+      "discord": "https://discord.gg/axisrobotics",
+      "telegram": null,
+      "docs": "https://docs.axisrobotics.ai",
+      "github": null,
+      "contract": null,
+      "explorer": null
+    },
+    "checkedAt": "2026-12-24",
+    "capitalLabel": "Compute / time",
+    "capitalEstimated": true,
+    "scoreNotes": {
+      "product": "Sim-to-real robot data tasks live",
+      "revenue": "Data marketplace revenue unverified",
+      "founder": "Team track record checked in dossier",
+      "originality": "First-mover robot data network",
+      "tokenomics": "60M AXIS Season 2 pool"
+    },
+    "estimatedValue": {
+      "label": "Derived: 60M AXIS pool × $0.07–$0.10 reference range (market vs community-sale price) ≈ $4.2M–$6.0M total pool.",
+      "basis": "derived"
+    },
+    "tokenomicsAllocations": [
+      {
+        "label": "Ecosystem",
+        "pct": 51.08
+      },
+      {
+        "label": "Contributor Rewards",
+        "pct": 10
+      },
+      {
+        "label": "Core Team",
+        "pct": 15.2
+      },
+      {
+        "label": "Private A",
+        "pct": 9.8
+      },
+      {
+        "label": "Private B",
+        "pct": 6.67
+      },
+      {
+        "label": "Liquidity",
+        "pct": 6
+      },
+      {
+        "label": "Sonar",
+        "pct": 1
+      },
+      {
+        "label": "Kaito Reward Pool",
+        "pct": 0.25
+      }
+    ],
+    "tokenomicsSource": "https://docs.axisrobotics.ai/economics-and-provenance/tokenomics.md",
+    "score100": 90,
+    "tier": "S"
+  },
+  {
+    "slug": "lighter-robinhood-points",
+    "name": "Lighter — Robinhood Chain Points",
+    "category": "farm",
+    "lifecycle": "multi_season",
+    "chain": "Robinhood Chain",
+    "costType": "capital",
+    "startIso": "2026-08-10T00:00:00Z",
+    "deadlineIso": null,
+    "deadlineLabel": "No end date published",
+    "officialUrl": "https://robinhoodchain.lighter.xyz",
+    "summary": "Separate Robinhood Chain exchange; weekly points convert into an 11M LIT pool.",
+    "firstMoverVerdict": "fast_follower",
+    "firstMoverReason": "Proven ZK perp venue extending into Robinhood distribution and stock-token collateral.",
+    "founder": "Lighter team; individual founder track record not disclosed in sources checked.",
+    "revenueModel": "Trading fees; DeFiLlama-cited retained revenue $45.1M trailing 365d to 16 Dec 2026, funding LIT buyback-burn and staker credits.",
+    "tokenomics": "1B LIT cap; Robinhood community pool 11M LIT; insiders 50% with vesting unlocks from late Dec 2026.",
+    "flowSteps": [
+      "Trader",
+      "Volume / OI / fees",
+      "Weekly Friday points",
+      "Conversion unpublished",
+      "LIT from 11M pool"
+    ],
+    "scores": {
+      "product": "pass",
+      "revenue": "pass",
+      "founder": "warn",
+      "originality": "warn",
+      "tokenomics": "warn"
+    },
+    "verdict": "cook",
+    "actionChecklist": [
+      "Use robinhoodchain.lighter.xyz only",
+      "Deposit USDG on Robinhood Chain only",
+      "Prefer fee-paying account types that earn points",
+      "Hedge direction changes hourly"
+    ],
+    "riskFlags": [
+      "Conversion rate and end date unpublished",
+      "Insider unlocks can swamp buybacks",
+      "Leverage liquidation risk"
+    ],
+    "asOf": "2026-12-24",
+    "sources": [
+      {
+        "label": "AirdropSea",
+        "type": "news",
+        "url": "https://www.airdropsea.app/robinhood-lighter",
+        "checkedAt": "2026-12-24"
+      },
+      {
+        "label": "AirdropSea",
+        "type": "news",
+        "url": "https://www.airdropsea.app/atoma/twelve-dollar-point",
+        "checkedAt": "2026-12-24"
+      }
+    ],
+    "logoUrl": "https://www.google.com/s2/favicons?domain=lighter.xyz&sz=128",
+    "rewardEstimate": "Derived: 11M LIT pool ≈ $21.7M at $1.98 (15 Dec); rebuilt estimate $6.61–$7.09 per point, conversion unpublished.",
+    "endpoint": "/upcoming-project/lighter-robinhood-points/",
+    "deadlineDate": null,
+    "capitalTier": "100_499",
+    "capitalEstimate": "Est. $100+ (flexible)",
+    "capitalIsEstimated": true,
+    "officialLinks": {
+      "website": "https://lighter.xyz",
+      "app": "https://robinhoodchain.lighter.xyz",
+      "x": "https://x.com/Lighter_xyz",
+      "discord": "https://discord.gg/lighterxyz",
+      "telegram": "https://t.me/lighter_announcements",
+      "docs": "https://docs.lighter.xyz",
+      "github": null,
+      "contract": null,
+      "explorer": null
+    },
+    "checkedAt": "2026-12-24",
+    "capitalLabel": "Est. $100+ (flexible)",
+    "capitalEstimated": true,
+    "scoreNotes": {
+      "product": "Separate Robinhood Chain exchange live",
+      "revenue": "Trading fees; accrual split unverified",
+      "founder": "Lighter team track record known",
+      "originality": "Fast follower; Robinhood distribution edge",
+      "tokenomics": "11M LIT weekly points pool"
+    },
+    "estimatedValue": {
+      "label": "Derived: 11M LIT pool ≈ $21.7M at $1.98 (15 Dec); rebuilt estimate $6.61–$7.09 per point, conversion unpublished.",
+      "basis": "derived"
+    },
+    "tokenomicsAllocations": [
+      {
+        "label": "Ecosystem — S1 & S2 airdrop",
+        "pct": 25
+      },
+      {
+        "label": "Ecosystem — remaining",
+        "pct": 25
+      },
+      {
+        "label": "Team",
+        "pct": 26
+      },
+      {
+        "label": "Investors",
+        "pct": 24
+      }
+    ],
+    "tokenomicsSource": "https://docs.lighter.xyz/about-lighter/lit-utility",
+    "score100": 70,
+    "tier": "B"
+  },
+  {
+    "slug": "predict-fun-season-2",
+    "name": "Predict.fun — Season 2 Points",
+    "category": "farm",
+    "lifecycle": "multi_season",
+    "chain": "BNB Chain",
+    "costType": "capital",
+    "startIso": "2026-11-01T00:00:00Z",
+    "deadlineIso": null,
+    "deadlineLabel": "No end date published",
+    "officialUrl": "https://predict.fun",
+    "summary": "Post-TGE Season 2 Predict Points; reward share not yet published.",
+    "firstMoverVerdict": "fast_follower",
+    "firstMoverReason": "Yield-bearing prediction market on BNB Chain versus Polymarket-led category.",
+    "founder": "Pseudonymous founder 'dingaling'; backed by YZi Labs.",
+    "revenueModel": "Taker fees up to 2% plus Venus interest share; reported $2.37M net revenue in 30d to 11 Dec 2026, but none accrues to PREDICT holders.",
+    "tokenomics": "1B PREDICT fixed; ecosystem/community 51.95%, early backers 26.05%, core 10%, treasury 8%, liquidity 4%; S1 airdrop 70M (7%); insiders 24-month cliff then 36-month vesting.",
+    "flowSteps": [
+      "Trader / maker",
+      "Volume + maker liquidity",
+      "Weekly Predict Points",
+      "S2 conversion unpublished",
+      "PREDICT reward (unconfirmed)"
+    ],
+    "scores": {
+      "product": "pass",
+      "revenue": "fail",
+      "founder": "warn",
+      "originality": "warn",
+      "tokenomics": "pass"
+    },
+    "verdict": "watchlist",
+    "actionChecklist": [
+      "Trade only on predict.fun",
+      "Maker liquidity near mid earns most",
+      "Size small until S2 share is published"
+    ],
+    "riskFlags": [
+      "Zero revenue accrual to token",
+      "S2 reward share unconfirmed",
+      "Points-driven volume may not retain"
+    ],
+    "asOf": "2026-12-24",
+    "sources": [
+      {
+        "label": "Cryptensive",
+        "type": "news",
+        "url": "https://www.cryptensive.com/projects/reviews/predict-fun/",
+        "checkedAt": "2026-12-24"
+      },
+      {
+        "label": "Airdrops.io",
+        "type": "news",
+        "url": "https://airdrops.io/predict-fun/",
+        "checkedAt": "2026-12-24"
+      }
+    ],
+    "logoUrl": "https://www.google.com/s2/favicons?domain=predict.fun&sz=128",
+    "rewardEstimate": "Derived scenario only: if S2 were 5–10% of supply at ~$730M FDV, pool ≈ $36M–$73M; actual S2 share unpublished.",
+    "endpoint": "/upcoming-project/predict-fun-season-2/",
+    "deadlineDate": null,
+    "capitalTier": "100_499",
+    "capitalEstimate": "Est. $100+ (flexible)",
+    "capitalIsEstimated": true,
+    "officialLinks": {
+      "website": "https://predict.fun",
+      "app": "https://predict.fun",
+      "x": "https://x.com/predictdotfun",
+      "discord": "https://discord.gg/predictdotfun",
+      "telegram": null,
+      "docs": "https://docs.predict.fun",
+      "github": null,
+      "contract": null,
+      "explorer": null
+    },
+    "checkedAt": "2026-12-24",
+    "capitalLabel": "Est. $100+ (flexible)",
+    "capitalEstimated": true,
+    "scoreNotes": {
+      "product": "Live prediction market, Season 2 points",
+      "revenue": "Market fees; accrual split unverified",
+      "founder": "Team track record checked in dossier",
+      "originality": "Fast follower prediction market",
+      "tokenomics": "Reward share not yet published"
+    },
+    "estimatedValue": {
+      "label": "Derived scenario only: if S2 were 5–10% of supply at ~$730M FDV, pool ≈ $36M–$73M; actual S2 share unpublished.",
+      "basis": "derived"
+    },
+    "tokenomicsAllocations": [
+      {
+        "label": "Ecosystem & Community",
+        "pct": 51.95
+      },
+      {
+        "label": "Early Backers",
+        "pct": 26.05
+      },
+      {
+        "label": "Core Contributors",
+        "pct": 10
+      },
+      {
+        "label": "Treasury",
+        "pct": 8
+      },
+      {
+        "label": "Liquidity",
+        "pct": 4
+      }
+    ],
+    "tokenomicsSource": "https://docs.predict.fun",
+    "score100": 60,
+    "tier": "B"
+  },
+  {
+    "slug": "santa-nft-2026",
+    "name": "Santa NFT — Christmas 2026",
+    "category": "nft",
+    "lifecycle": "no_token",
+    "chain": "Base",
+    "costType": "free",
+    "startIso": "2026-12-25T00:00:00Z",
+    "deadlineIso": null,
+    "deadlineLabel": "25 Dec 2026 · while supplies last",
+    "officialUrl": "https://www.santanft.com/",
+    "summary": "Free 10,000-piece Christmas keepsake mint on Base; gas only.",
+    "firstMoverVerdict": "fork",
+    "firstMoverReason": "Seasonal collectible with no disclosed utility, revenue, or team track record.",
+    "founder": "Not disclosed on official page checked.",
+    "revenueModel": "Complimentary mint; no revenue or royalty model disclosed.",
+    "tokenomics": "10,000 ERC-721A max supply on Base; no token.",
+    "flowSteps": [
+      "Collector",
+      "Connect burner wallet",
+      "Free mint + Base gas",
+      "Keepsake NFT",
+      "Resale unverified"
+    ],
+    "scores": {
+      "product": "warn",
+      "revenue": "warn",
+      "founder": "warn",
+      "originality": "fail",
+      "tokenomics": "warn"
+    },
+    "verdict": "watchlist",
+    "actionChecklist": [
+      "Burner Wallet only",
+      "Verify contract on official page at launch",
+      "Mint only if gas is trivial"
+    ],
+    "riskFlags": [
+      "Burner Wallet",
+      "Anonymous team, no utility disclosed",
+      "Resale value unverified"
+    ],
+    "asOf": "2026-12-24",
+    "sources": [
+      {
+        "label": "Official Site",
+        "type": "official",
+        "url": "https://www.santanft.com/",
+        "checkedAt": "2026-12-24"
+      }
+    ],
+    "logoUrl": "https://www.google.com/s2/favicons?domain=santanft.com&sz=128",
+    "rewardEstimate": "Free mint (gas only); resale/reward value Unverified.",
+    "endpoint": "/upcoming-project/santa-nft-2026/",
+    "deadlineDate": "2026-12-25",
+    "capitalTier": "gas_only",
+    "capitalEstimate": "Gas only (<$10)",
+    "capitalIsEstimated": true,
+    "officialLinks": {
+      "website": "https://www.santanft.com/",
+      "app": "https://www.santanft.com/",
+      "x": null,
+      "discord": null,
+      "telegram": null,
+      "docs": null,
+      "github": null,
+      "contract": null,
+      "explorer": null
+    },
+    "checkedAt": "2026-12-24",
+    "capitalLabel": "Gas only (<$10)",
+    "capitalEstimated": true,
+    "scoreNotes": {
+      "product": "Free Christmas collectible mint live",
+      "revenue": "No revenue model; keepsake only",
+      "founder": "Issuer track record unverified",
+      "originality": "Seasonal collectible; no utility claim",
+      "tokenomics": "No token planned; collectible only"
+    },
+    "estimatedValue": {
+      "label": "Free mint (gas only); resale/reward value Unverified.",
+      "basis": "derived"
+    },
+    "score100": 40,
+    "tier": "C"
   }
- },
- {
-  "slug": "extended-xten",
-  "name": "Extended — XTEN Terms",
-  "category": "claim",
-  "lifecycle": "multi_season",
-  "chain": "Arc",
-  "costType": "free",
-  "startIso": "2026-11-11T00:00:00Z",
-  "deadlineIso": "2026-12-31T23:59:00Z",
-  "deadlineLabel": "1 Jan 2027 · 06:59 WIB",
-  "officialUrl": "https://app.extended.exchange",
-  "summary": "Accept distribution terms if your account held Points at the 6 Nov snapshot.",
-  "firstMoverVerdict": "fast_follower",
-  "firstMoverReason": "Unified-margin crypto and RWA perps, competing in a crowded perp market.",
-  "founder": "Not disclosed in sources checked.",
-  "revenueModel": "Perp trading fees; reported weekly XTEN buyback-burn and delegated staking rewards.",
-  "tokenomics": "1B XTEN; 300M (30%) community, fully unlocked at TGE; team/investors about 50% with 12-month cliff then 36-month release.",
-  "flowSteps": [
-   "Points holder at snapshot",
-   "Accept terms in app",
-   "Compliance checks",
-   "Rolling XTEN delivery",
-   "Stake/delegate or trade"
-  ],
-  "scores": {
-   "product": "pass",
-   "revenue": "pass",
-   "founder": "warn",
-   "originality": "warn",
-   "tokenomics": "pass"
-  },
-  "verdict": "cook",
-  "actionChecklist": [
-   "Open official Extended app only",
-   "Log in with snapshot account",
-   "Accept XTEN Community Distribution Terms",
-   "Confirm self-custody EVM wallet"
-  ],
-  "riskFlags": [
-   "Claim-only for snapshot holders",
-   "Excluded jurisdictions include US, UK and Canada",
-   "Unsigned allocation moves to Ecosystem Fund"
-  ],
-  "asOf": "2026-12-24",
-  "sources": [
-   {
-    "label": "CoinHeadsUp",
-    "type": "news",
-    "url": "https://coinheadsup.com/airdrops/extended-xten-airdrop",
-    "checkedAt": "2026-12-24"
-   },
-   {
-    "label": "Coindaro",
-    "type": "news",
-    "url": "https://www.coindaro.com/airdrops/extended-exchange-airdrop-xten/",
-    "checkedAt": "2026-12-24"
-   }
-  ],
-  "logoUrl": "https://coin-images.coingecko.com/coins/images/102179927/large/extended.png",
-  "rewardEstimate": "Derived: ~4.29 XTEN/point (300M / 70M points) × $0.14–$0.19 recent price range ≈ $0.60–$0.82 per point.",
-  "endpoint": "/upcoming-project/extended-xten/",
-  "deadlineDate": "2027-01-01",
-  "capitalTier": "free",
-  "capitalEstimate": "Free ($0) · claim only",
-  "capitalIsEstimated": false,
-  "officialLinks": {
-   "website": "https://extended.exchange",
-   "app": "https://app.extended.exchange",
-   "x": "https://x.com/extendedapp",
-   "discord": "https://discord.gg/extendedapp",
-   "telegram": "https://t.me/extended_updates",
-   "docs": "https://docs.extended.exchange/",
-   "github": null,
-   "contract": null,
-   "explorer": null
-  },
-  "checkedAt": "2026-12-24",
-  "capitalLabel": "Free ($0) · claim only",
-  "capitalEstimated": false,
-  "scoreNotes": {
-   "product": "Live perps exchange; distribution terms open",
-   "revenue": "Trading fees; accrual split unverified",
-   "founder": "Team track record partially verified",
-   "originality": "Fast follower in crowded perps",
-   "tokenomics": "XTEN terms; allocation details checked"
-  },
-  "estimatedValue": {
-   "label": "Derived: ~4.29 XTEN/point (300M / 70M points) × $0.14–$0.19 recent price range ≈ $0.60–$0.82 per point.",
-   "basis": "derived"
-  },
-  "tokenomicsAllocations": [
-   {
-    "label": "Community",
-    "pct": 30
-   },
-   {
-    "label": "Emissions Reserve",
-    "pct": 15
-   },
-   {
-    "label": "Ecosystem Fund",
-    "pct": 5
-   },
-   {
-    "label": "Founders, Team & Investors",
-    "pct": 50
-   }
-  ],
-  "tokenomicsSource": "https://docs.extended.exchange/xten/tokenomics.md"
- },
- {
-  "slug": "variational-var",
-  "name": "Variational — VAR Genesis",
-  "category": "farm",
-  "lifecycle": "pre_tge",
-  "chain": "Arbitrum",
-  "costType": "capital",
-  "startIso": "2026-12-01T00:00:00Z",
-  "deadlineIso": "2027-02-27T00:00:00Z",
-  "deadlineLabel": "27 Feb 2027 · 07:00 WIB",
-  "officialUrl": "https://omni.variational.io",
-  "summary": "Pre-TGE RFQ derivatives venue; register points for 32% genesis distribution.",
-  "firstMoverVerdict": "fast_follower",
-  "firstMoverReason": "Peer-to-peer RFQ and zero-commission model differ from CLOB perp leaders; liquidity and volume already material.",
-  "founder": "Lucas Schuermann and Edward Yu; Columbia engineering, Qu Capital sold to DCG, former Genesis Trading roles.",
-  "revenueModel": "Spread share to treasury; stated plan directs 100% of treasury revenue to VAR buyback and burn.",
-  "tokenomics": "32% genesis airdrop fully unlocked, 18% ecosystem reserve, 50% team/investors locked 12 months then vesting at least 3 years; total supply not disclosed.",
-  "flowSteps": [
-   "Trader",
-   "RFQ derivatives trade",
-   "Spread to treasury",
-   "Points",
-   "Register and sign terms",
-   "VAR genesis distribution"
-  ],
-  "scores": {
-   "product": "pass",
-   "revenue": "pass",
-   "founder": "pass",
-   "originality": "warn",
-   "tokenomics": "warn"
-  },
-  "verdict": "cook",
-  "actionChecklist": [
-   "Use official Omni app only",
-   "Earn at least 1 point if eligible",
-   "Register receiving wallet",
-   "Sign airdrop terms before deadline"
-  ],
-  "riskFlags": [
-   "Trading capital and liquidation risk",
-   "50% team/investor allocation",
-   "Exact TGE date and total supply not disclosed"
-  ],
-  "asOf": "2026-12-24",
-  "sources": [
-   {
-    "label": "Coindaro",
-    "type": "news",
-    "url": "https://www.coindaro.com/projects/variational-omni-perps-var/",
-    "checkedAt": "2026-12-24"
-   },
-   {
-    "label": "Gate Learn",
-    "type": "news",
-    "url": "https://www.gate.com/learn/articles/variational-var-airdrop-tokenomics",
-    "checkedAt": "2026-12-24"
-   }
-  ],
-  "logoUrl": "https://www.google.com/s2/favicons?domain=variational.io&sz=128",
-  "rewardEstimate": "Derived scenario: 32% of supply; at $1.0–$3.0B FDV the genesis pool implies $320M–$960M total (per-user share pro-rata to points, unverified).",
-  "endpoint": "/upcoming-project/variational-var/",
-  "deadlineDate": "2027-02-27",
-  "capitalTier": "100_499",
-  "capitalEstimate": "Est. $100+ (flexible)",
-  "capitalIsEstimated": true,
-  "officialLinks": {
-   "website": "https://variational.io",
-   "app": "https://omni.variational.io",
-   "x": "https://x.com/variational_io",
-   "discord": "https://discord.gg/variational",
-   "telegram": "https://t.me/variational_io",
-   "docs": "https://docs.variational.io/",
-   "github": null,
-   "contract": null,
-   "explorer": null
-  },
-  "checkedAt": "2026-12-24",
-  "chainNote": "Arc migration announced",
-  "capitalLabel": "Est. $100+ (flexible)",
-  "capitalEstimated": true,
-  "scoreNotes": {
-   "product": "Live RFQ derivatives venue",
-   "revenue": "Trading fees; token accrual unverified",
-   "founder": "Founder track record checked in dossier",
-   "originality": "RFQ model differs from CLOB perps",
-   "tokenomics": "32% genesis community distribution stated"
-  },
-  "estimatedValue": {
-   "label": "Derived scenario: 32% of supply; at $1.0–$3.0B FDV the genesis pool implies $320M–$960M total (per-user share pro-rata to points, unverified).",
-   "basis": "derived"
-  },
-  "tokenomicsAllocations": [
-   {
-    "label": "Genesis Distribution",
-    "pct": 32
-   },
-   {
-    "label": "Ecosystem Reserve",
-    "pct": 18
-   },
-   {
-    "label": "Team & Investors",
-    "pct": 50
-   }
-  ],
-  "tokenomicsSource": "https://www.variational.io/blog/var-tokenomics-and-tge-timing"
- },
- {
-  "slug": "re-protocol-season-3",
-  "name": "Re Protocol — Season 3",
-  "category": "farm",
-  "lifecycle": "multi_season",
-  "chain": "Ethereum",
-  "costType": "capital",
-  "startIso": "2026-12-11T00:00:00Z",
-  "deadlineIso": "2027-06-09T00:00:00Z",
-  "deadlineLabel": "9 Jun 2027 · 07:00 WIB",
-  "officialUrl": "https://app.re.xyz/points",
-  "summary": "Post-TGE Season 3 points for reUSD/reUSDe capital; 2.75% of RE supply.",
-  "firstMoverVerdict": "first_mover",
-  "firstMoverReason": "Onchain reinsurance collateral is a distinct RWA primitive versus generic stablecoin yield.",
-  "founder": "Operated by Resilience Foundation entities; individual founder track record not disclosed in sources checked.",
-  "revenueModel": "Reinsurance yield on stablecoin collateral; RE is governance and sources checked do not establish a direct claim on insurance profits.",
-  "tokenomics": "1B RE cap; Season 3 base pool 27.5M RE (2.75%), vesting in four payouts from Dec 2027 to Jun 2029.",
-  "flowSteps": [
-   "Stablecoin depositor",
-   "reUSD senior or reUSDe junior",
-   "Reinsurance collateral",
-   "Yield plus points",
-   "RE vesting payouts"
-  ],
-  "scores": {
-   "product": "pass",
-   "revenue": "warn",
-   "founder": "warn",
-   "originality": "pass",
-   "tokenomics": "warn"
-  },
-  "verdict": "watchlist",
-  "actionChecklist": [
-   "Review reUSD versus reUSDe loss order",
-   "Deposit only capital sized for insurance tail risk",
-   "Track points in official app",
-   "Season 2 holders claim by 10 Feb 2027"
-  ],
-  "riskFlags": [
-   "Insurance losses can hit junior capital first",
-   "Long vesting",
-   "Governance token value accrual unclear"
-  ],
-  "asOf": "2026-12-24",
-  "sources": [
-   {
-    "label": "Tree News",
-    "type": "news",
-    "url": "https://tree.news/news/re-points-season-3-no-tvl-requirement-season-3-begins-on-december-11-2026-at-00-g6uwgafr7vf4",
-    "checkedAt": "2026-12-24"
-   },
-   {
-    "label": "CAAW News",
-    "type": "news",
-    "url": "https://caawnews.com/airdrops/re-airdrop-claim-season-2-re-by-feb-10/",
-    "checkedAt": "2026-12-24"
-   }
-  ],
-  "logoUrl": "https://www.google.com/s2/favicons?domain=re.xyz&sz=128",
-  "rewardEstimate": "Derived: 27.5M RE pool × $0.14–$0.17 recent price range ≈ $3.9M–$4.7M total pool, vested Dec 2027–Jun 2029.",
-  "endpoint": "/upcoming-project/re-protocol-season-3/",
-  "deadlineDate": "2027-06-09",
-  "capitalTier": "100_499",
-  "capitalEstimate": "Est. $100+ (flexible)",
-  "capitalIsEstimated": true,
-  "officialLinks": {
-   "website": "https://re.xyz",
-   "app": "https://app.re.xyz/points",
-   "x": "https://x.com/re",
-   "discord": "https://discord.gg/reprotocol",
-   "telegram": "https://t.me/re_protocol",
-   "docs": "https://docs.re.xyz",
-   "github": null,
-   "contract": null,
-   "explorer": null
-  },
-  "checkedAt": "2026-12-24",
-  "chainNote": "Solana integrations",
-  "capitalLabel": "Est. $100+ (flexible)",
-  "capitalEstimated": true,
-  "scoreNotes": {
-   "product": "Live reinsurance-backed yield protocol",
-   "revenue": "Real yield source; accrual checked",
-   "founder": "Team track record checked in dossier",
-   "originality": "First-mover reinsurance DeFi niche",
-   "tokenomics": "2.75% RE Season 3; vesting long"
-  },
-  "estimatedValue": {
-   "label": "Derived: 27.5M RE pool × $0.14–$0.17 recent price range ≈ $3.9M–$4.7M total pool, vested Dec 2027–Jun 2029.",
-   "basis": "derived"
-  },
-  "tokenomicsAllocations": [
-   {
-    "label": "Ecosystem",
-    "pct": 50
-   },
-   {
-    "label": "Ecosystem Development Reserve",
-    "pct": 13
-   },
-   {
-    "label": "Core Contributors",
-    "pct": 20
-   },
-   {
-    "label": "Investors",
-    "pct": 17
-   }
-  ],
-  "tokenomicsSource": "https://re.xyz/insights/re-tge-launch"
- },
- {
-  "slug": "reya-rcp-season-2",
-  "name": "Reya — RCP Season 2",
-  "category": "farm",
-  "lifecycle": "pre_tge",
-  "chain": "Reya Network",
-  "costType": "capital",
-  "startIso": "2026-09-28T00:00:00Z",
-  "deadlineIso": null,
-  "deadlineLabel": "No end date published",
-  "officialUrl": "https://app.reya.xyz",
-  "summary": "Final pre-TGE points season; ≥3% REYA for trading, OI, RLP staking.",
-  "firstMoverVerdict": "fast_follower",
-  "firstMoverReason": "Own-network order-book perps plus spot/RWA margin; strong category competition from established perp venues.",
-  "founder": "Not disclosed in sources checked; backed by Coinbase Ventures among others.",
-  "revenueModel": "Perp taker fees; token-holder fee accrual not disclosed in sources checked.",
-  "tokenomics": "8B REYA; 45% community, Season 2 at least 3%; team/investor lock and vesting reported as 1 year then 3 years.",
-  "flowSteps": [
-   "Trader or RLP staker",
-   "Volume / open interest / USDC stake",
-   "Weekly RCP budget",
-   "Sybil review",
-   "REYA airdrop at TGE"
-  ],
-  "scores": {
-   "product": "warn",
-   "revenue": "warn",
-   "founder": "warn",
-   "originality": "warn",
-   "tokenomics": "pass"
-  },
-  "verdict": "watchlist",
-  "actionChecklist": [
-   "Join official waitlist if trading access is gated",
-   "Stake RLP only with lending-risk sizing",
-   "Trade only within liquidation limits",
-   "Ignore any REYA token trading before official TGE"
-  ],
-  "riskFlags": [
-   "Private beta / waitlist access",
-   "No TGE date or points conversion rate",
-   "Leverage liquidation and pool risk"
-  ],
-  "asOf": "2026-12-24",
-  "sources": [
-   {
-    "label": "AirdropSea",
-    "type": "news",
-    "url": "https://www.airdropsea.app/reya/reya-rcp-season-2",
-    "checkedAt": "2026-12-24"
-   },
-   {
-    "label": "CAAW News",
-    "type": "news",
-    "url": "https://caawnews.com/airdrops/reya-airdrop-earn-rcp-points-season-2/",
-    "checkedAt": "2026-12-24"
-   }
-  ],
-  "logoUrl": "https://www.google.com/s2/favicons?domain=reya.xyz&sz=128",
-  "rewardEstimate": "Unverified in USD — at least 240M REYA (≥3% of 8B); no TGE price or conversion rate published.",
-  "endpoint": "/upcoming-project/reya-rcp-season-2/",
-  "deadlineDate": null,
-  "capitalTier": "100_499",
-  "capitalEstimate": "Est. $100+ (flexible)",
-  "capitalIsEstimated": true,
-  "officialLinks": {
-   "website": "https://reya.xyz",
-   "app": "https://app.reya.xyz",
-   "x": "https://x.com/reya_xyz",
-   "discord": "https://discord.com/invite/reyaxyz",
-   "telegram": "https://t.me/reya_api_updates",
-   "docs": "https://docs.reya.xyz",
-   "github": null,
-   "contract": null,
-   "explorer": null
-  },
-  "checkedAt": "2026-12-24",
-  "capitalLabel": "Est. $100+ (flexible)",
-  "capitalEstimated": true,
-  "scoreNotes": {
-   "product": "Live perps chain, final points season",
-   "revenue": "Trading fees; accrual split unverified",
-   "founder": "Founder track record checked in dossier",
-   "originality": "Fast follower perps chain",
-   "tokenomics": "At least 3% REYA stated"
-  },
-  "estimatedValue": {
-   "label": "Unverified in USD — at least 240M REYA (≥3% of 8B); no TGE price or conversion rate published.",
-   "basis": "unverified"
-  },
-  "tokenomicsSource": "https://docs.reya.xyz/reya-token/allocation-and-release-schedule"
- },
- {
-  "slug": "axis-robotics-season-2",
-  "name": "Axis Robotics — Season 2",
-  "category": "farm",
-  "lifecycle": "multi_season",
-  "chain": "Base",
-  "costType": "compute",
-  "startIso": "2026-10-23T02:00:00Z",
-  "deadlineIso": null,
-  "deadlineLabel": "No end date published",
-  "officialUrl": "https://hub.axisrobotics.ai",
-  "summary": "Post-TGE sim-to-real robot-data tasks paying from a 60M AXIS pool.",
-  "firstMoverVerdict": "first_mover",
-  "firstMoverReason": "Crowdsourced verified robot trajectories with onchain provenance versus lab-only data collection.",
-  "founder": "Chris Feng, co-founder/CEO; team reported from UC Berkeley, CMU, UCLA, NTU and SJTU.",
-  "revenueModel": "Robotics data sales are the stated model; verified revenue not disclosed in sources checked (revenue target is not revenue).",
-  "tokenomics": "1B AXIS fixed; contributor pool 100M (10%): S1 40M, S2 60M (6%); 165M circulating at TGE; team/private 12-month cliff then vesting to month 35.",
-  "flowSteps": [
-   "Contributor",
-   "Browser sim-to-real task",
-   "Sign trajectory on Base",
-   "Quality scoring",
-   "Weekly AXIS settlement"
-  ],
-  "scores": {
-   "product": "pass",
-   "revenue": "warn",
-   "founder": "pass",
-   "originality": "pass",
-   "tokenomics": "pass"
-  },
-  "verdict": "watchlist",
-  "actionChecklist": [
-   "Use official Axis Hub only",
-   "Sign every completed trajectory on Base",
-   "Check task payout before spending hours",
-   "Track weekly settlement"
-  ],
-  "riskFlags": [
-   "Time-for-token rate can dilute as participants grow",
-   "Verified revenue not disclosed",
-   "Task eligibility regions not published"
-  ],
-  "asOf": "2026-12-24",
-  "sources": [
-   {
-    "label": "Coindaro",
-    "type": "news",
-    "url": "https://www.coindaro.com/airdrops/axis-robotics-airdrop/",
-    "checkedAt": "2026-12-24"
-   },
-   {
-    "label": "RootData",
-    "type": "news",
-    "url": "https://www.rootdata.com/projects/detail/Axis%20AI?k=MjI5NDU%3D",
-    "checkedAt": "2026-12-24"
-   }
-  ],
-  "logoUrl": "https://www.google.com/s2/favicons?domain=axisrobotics.ai&sz=128",
-  "rewardEstimate": "Derived: 60M AXIS pool × $0.07–$0.10 reference range (market vs community-sale price) ≈ $4.2M–$6.0M total pool.",
-  "endpoint": "/upcoming-project/axis-robotics-season-2/",
-  "deadlineDate": null,
-  "capitalTier": "compute",
-  "capitalEstimate": "Compute / time",
-  "capitalIsEstimated": true,
-  "officialLinks": {
-   "website": "https://axisrobotics.ai",
-   "app": "https://hub.axisrobotics.ai",
-   "x": "https://x.com/axisrobotics",
-   "discord": "https://discord.gg/axisrobotics",
-   "telegram": null,
-   "docs": "https://docs.axisrobotics.ai",
-   "github": null,
-   "contract": null,
-   "explorer": null
-  },
-  "checkedAt": "2026-12-24",
-  "capitalLabel": "Compute / time",
-  "capitalEstimated": true,
-  "scoreNotes": {
-   "product": "Sim-to-real robot data tasks live",
-   "revenue": "Data marketplace revenue unverified",
-   "founder": "Team track record checked in dossier",
-   "originality": "First-mover robot data network",
-   "tokenomics": "60M AXIS Season 2 pool"
-  },
-  "estimatedValue": {
-   "label": "Derived: 60M AXIS pool × $0.07–$0.10 reference range (market vs community-sale price) ≈ $4.2M–$6.0M total pool.",
-   "basis": "derived"
-  },
-  "tokenomicsAllocations": [
-   {
-    "label": "Ecosystem",
-    "pct": 51.08
-   },
-   {
-    "label": "Contributor Rewards",
-    "pct": 10
-   },
-   {
-    "label": "Core Team",
-    "pct": 15.2
-   },
-   {
-    "label": "Private A",
-    "pct": 9.8
-   },
-   {
-    "label": "Private B",
-    "pct": 6.67
-   },
-   {
-    "label": "Liquidity",
-    "pct": 6
-   },
-   {
-    "label": "Sonar",
-    "pct": 1
-   },
-   {
-    "label": "Kaito Reward Pool",
-    "pct": 0.25
-   }
-  ],
-  "tokenomicsSource": "https://docs.axisrobotics.ai/economics-and-provenance/tokenomics.md"
- },
- {
-  "slug": "lighter-robinhood-points",
-  "name": "Lighter — Robinhood Chain Points",
-  "category": "farm",
-  "lifecycle": "multi_season",
-  "chain": "Robinhood Chain",
-  "costType": "capital",
-  "startIso": "2026-08-10T00:00:00Z",
-  "deadlineIso": null,
-  "deadlineLabel": "No end date published",
-  "officialUrl": "https://robinhoodchain.lighter.xyz",
-  "summary": "Separate Robinhood Chain exchange; weekly points convert into an 11M LIT pool.",
-  "firstMoverVerdict": "fast_follower",
-  "firstMoverReason": "Proven ZK perp venue extending into Robinhood distribution and stock-token collateral.",
-  "founder": "Lighter team; individual founder track record not disclosed in sources checked.",
-  "revenueModel": "Trading fees; DeFiLlama-cited retained revenue $45.1M trailing 365d to 16 Dec 2026, funding LIT buyback-burn and staker credits.",
-  "tokenomics": "1B LIT cap; Robinhood community pool 11M LIT; insiders 50% with vesting unlocks from late Dec 2026.",
-  "flowSteps": [
-   "Trader",
-   "Volume / OI / fees",
-   "Weekly Friday points",
-   "Conversion unpublished",
-   "LIT from 11M pool"
-  ],
-  "scores": {
-   "product": "pass",
-   "revenue": "pass",
-   "founder": "warn",
-   "originality": "warn",
-   "tokenomics": "warn"
-  },
-  "verdict": "cook",
-  "actionChecklist": [
-   "Use robinhoodchain.lighter.xyz only",
-   "Deposit USDG on Robinhood Chain only",
-   "Prefer fee-paying account types that earn points",
-   "Hedge direction changes hourly"
-  ],
-  "riskFlags": [
-   "Conversion rate and end date unpublished",
-   "Insider unlocks can swamp buybacks",
-   "Leverage liquidation risk"
-  ],
-  "asOf": "2026-12-24",
-  "sources": [
-   {
-    "label": "AirdropSea",
-    "type": "news",
-    "url": "https://www.airdropsea.app/robinhood-lighter",
-    "checkedAt": "2026-12-24"
-   },
-   {
-    "label": "AirdropSea",
-    "type": "news",
-    "url": "https://www.airdropsea.app/atoma/twelve-dollar-point",
-    "checkedAt": "2026-12-24"
-   }
-  ],
-  "logoUrl": "https://www.google.com/s2/favicons?domain=lighter.xyz&sz=128",
-  "rewardEstimate": "Derived: 11M LIT pool ≈ $21.7M at $1.98 (15 Dec); rebuilt estimate $6.61–$7.09 per point, conversion unpublished.",
-  "endpoint": "/upcoming-project/lighter-robinhood-points/",
-  "deadlineDate": null,
-  "capitalTier": "100_499",
-  "capitalEstimate": "Est. $100+ (flexible)",
-  "capitalIsEstimated": true,
-  "officialLinks": {
-   "website": "https://lighter.xyz",
-   "app": "https://robinhoodchain.lighter.xyz",
-   "x": "https://x.com/Lighter_xyz",
-   "discord": "https://discord.gg/lighterxyz",
-   "telegram": "https://t.me/lighter_announcements",
-   "docs": "https://docs.lighter.xyz",
-   "github": null,
-   "contract": null,
-   "explorer": null
-  },
-  "checkedAt": "2026-12-24",
-  "capitalLabel": "Est. $100+ (flexible)",
-  "capitalEstimated": true,
-  "scoreNotes": {
-   "product": "Separate Robinhood Chain exchange live",
-   "revenue": "Trading fees; accrual split unverified",
-   "founder": "Lighter team track record known",
-   "originality": "Fast follower; Robinhood distribution edge",
-   "tokenomics": "11M LIT weekly points pool"
-  },
-  "estimatedValue": {
-   "label": "Derived: 11M LIT pool ≈ $21.7M at $1.98 (15 Dec); rebuilt estimate $6.61–$7.09 per point, conversion unpublished.",
-   "basis": "derived"
-  },
-  "tokenomicsAllocations": [
-   {
-    "label": "Ecosystem — S1 & S2 airdrop",
-    "pct": 25
-   },
-   {
-    "label": "Ecosystem — remaining",
-    "pct": 25
-   },
-   {
-    "label": "Team",
-    "pct": 26
-   },
-   {
-    "label": "Investors",
-    "pct": 24
-   }
-  ],
-  "tokenomicsSource": "https://docs.lighter.xyz/about-lighter/lit-utility"
- },
- {
-  "slug": "predict-fun-season-2",
-  "name": "Predict.fun — Season 2 Points",
-  "category": "farm",
-  "lifecycle": "multi_season",
-  "chain": "BNB Chain",
-  "costType": "capital",
-  "startIso": "2026-11-01T00:00:00Z",
-  "deadlineIso": null,
-  "deadlineLabel": "No end date published",
-  "officialUrl": "https://predict.fun",
-  "summary": "Post-TGE Season 2 Predict Points; reward share not yet published.",
-  "firstMoverVerdict": "fast_follower",
-  "firstMoverReason": "Yield-bearing prediction market on BNB Chain versus Polymarket-led category.",
-  "founder": "Pseudonymous founder 'dingaling'; backed by YZi Labs.",
-  "revenueModel": "Taker fees up to 2% plus Venus interest share; reported $2.37M net revenue in 30d to 11 Dec 2026, but none accrues to PREDICT holders.",
-  "tokenomics": "1B PREDICT fixed; ecosystem/community 51.95%, early backers 26.05%, core 10%, treasury 8%, liquidity 4%; S1 airdrop 70M (7%); insiders 24-month cliff then 36-month vesting.",
-  "flowSteps": [
-   "Trader / maker",
-   "Volume + maker liquidity",
-   "Weekly Predict Points",
-   "S2 conversion unpublished",
-   "PREDICT reward (unconfirmed)"
-  ],
-  "scores": {
-   "product": "pass",
-   "revenue": "fail",
-   "founder": "warn",
-   "originality": "warn",
-   "tokenomics": "pass"
-  },
-  "verdict": "watchlist",
-  "actionChecklist": [
-   "Trade only on predict.fun",
-   "Maker liquidity near mid earns most",
-   "Size small until S2 share is published"
-  ],
-  "riskFlags": [
-   "Zero revenue accrual to token",
-   "S2 reward share unconfirmed",
-   "Points-driven volume may not retain"
-  ],
-  "asOf": "2026-12-24",
-  "sources": [
-   {
-    "label": "Cryptensive",
-    "type": "news",
-    "url": "https://www.cryptensive.com/projects/reviews/predict-fun/",
-    "checkedAt": "2026-12-24"
-   },
-   {
-    "label": "Airdrops.io",
-    "type": "news",
-    "url": "https://airdrops.io/predict-fun/",
-    "checkedAt": "2026-12-24"
-   }
-  ],
-  "logoUrl": "https://www.google.com/s2/favicons?domain=predict.fun&sz=128",
-  "rewardEstimate": "Derived scenario only: if S2 were 5–10% of supply at ~$730M FDV, pool ≈ $36M–$73M; actual S2 share unpublished.",
-  "endpoint": "/upcoming-project/predict-fun-season-2/",
-  "deadlineDate": null,
-  "capitalTier": "100_499",
-  "capitalEstimate": "Est. $100+ (flexible)",
-  "capitalIsEstimated": true,
-  "officialLinks": {
-   "website": "https://predict.fun",
-   "app": "https://predict.fun",
-   "x": "https://x.com/predictdotfun",
-   "discord": "https://discord.gg/predictdotfun",
-   "telegram": null,
-   "docs": "https://docs.predict.fun",
-   "github": null,
-   "contract": null,
-   "explorer": null
-  },
-  "checkedAt": "2026-12-24",
-  "capitalLabel": "Est. $100+ (flexible)",
-  "capitalEstimated": true,
-  "scoreNotes": {
-   "product": "Live prediction market, Season 2 points",
-   "revenue": "Market fees; accrual split unverified",
-   "founder": "Team track record checked in dossier",
-   "originality": "Fast follower prediction market",
-   "tokenomics": "Reward share not yet published"
-  },
-  "estimatedValue": {
-   "label": "Derived scenario only: if S2 were 5–10% of supply at ~$730M FDV, pool ≈ $36M–$73M; actual S2 share unpublished.",
-   "basis": "derived"
-  },
-  "tokenomicsAllocations": [
-   {
-    "label": "Ecosystem & Community",
-    "pct": 51.95
-   },
-   {
-    "label": "Early Backers",
-    "pct": 26.05
-   },
-   {
-    "label": "Core Contributors",
-    "pct": 10
-   },
-   {
-    "label": "Treasury",
-    "pct": 8
-   },
-   {
-    "label": "Liquidity",
-    "pct": 4
-   }
-  ],
-  "tokenomicsSource": "https://docs.predict.fun"
- },
- {
-  "slug": "santa-nft-2026",
-  "name": "Santa NFT — Christmas 2026",
-  "category": "nft",
-  "lifecycle": "no_token",
-  "chain": "Base",
-  "costType": "free",
-  "startIso": "2026-12-25T00:00:00Z",
-  "deadlineIso": null,
-  "deadlineLabel": "25 Dec 2026 · while supplies last",
-  "officialUrl": "https://www.santanft.com/",
-  "summary": "Free 10,000-piece Christmas keepsake mint on Base; gas only.",
-  "firstMoverVerdict": "fork",
-  "firstMoverReason": "Seasonal collectible with no disclosed utility, revenue, or team track record.",
-  "founder": "Not disclosed on official page checked.",
-  "revenueModel": "Complimentary mint; no revenue or royalty model disclosed.",
-  "tokenomics": "10,000 ERC-721A max supply on Base; no token.",
-  "flowSteps": [
-   "Collector",
-   "Connect burner wallet",
-   "Free mint + Base gas",
-   "Keepsake NFT",
-   "Resale unverified"
-  ],
-  "scores": {
-   "product": "warn",
-   "revenue": "warn",
-   "founder": "warn",
-   "originality": "fail",
-   "tokenomics": "warn"
-  },
-  "verdict": "watchlist",
-  "actionChecklist": [
-   "Burner Wallet only",
-   "Verify contract on official page at launch",
-   "Mint only if gas is trivial"
-  ],
-  "riskFlags": [
-   "Burner Wallet",
-   "Anonymous team, no utility disclosed",
-   "Resale value unverified"
-  ],
-  "asOf": "2026-12-24",
-  "sources": [
-   {
-    "label": "Official Site",
-    "type": "official",
-    "url": "https://www.santanft.com/",
-    "checkedAt": "2026-12-24"
-   }
-  ],
-  "logoUrl": "https://www.google.com/s2/favicons?domain=santanft.com&sz=128",
-  "rewardEstimate": "Free mint (gas only); resale/reward value Unverified.",
-  "endpoint": "/upcoming-project/santa-nft-2026/",
-  "deadlineDate": "2026-12-25",
-  "capitalTier": "gas_only",
-  "capitalEstimate": "Gas only (<$10)",
-  "capitalIsEstimated": true,
-  "officialLinks": {
-   "website": "https://www.santanft.com/",
-   "app": "https://www.santanft.com/",
-   "x": null,
-   "discord": null,
-   "telegram": null,
-   "docs": null,
-   "github": null,
-   "contract": null,
-   "explorer": null
-  },
-  "checkedAt": "2026-12-24",
-  "capitalLabel": "Gas only (<$10)",
-  "capitalEstimated": true,
-  "scoreNotes": {
-   "product": "Free Christmas collectible mint live",
-   "revenue": "No revenue model; keepsake only",
-   "founder": "Issuer track record unverified",
-   "originality": "Seasonal collectible; no utility claim",
-   "tokenomics": "No token planned; collectible only"
-  },
-  "estimatedValue": {
-   "label": "Free mint (gas only); resale/reward value Unverified.",
-   "basis": "derived"
-  }
- }
 ]
