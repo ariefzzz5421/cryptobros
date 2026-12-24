@@ -211,7 +211,6 @@ var t0=performance.now();
   group.rotation.y=rotY;group.rotation.x=rotX;
   group.position.y=Math.sin(t*1.1)*.06;
   pulses.forEach(function(pu,k){var u=(((t*.14)+k/3)%1+1)%1;pu.position.copy(curve.getPoint(u))});
-  nodes.forEach(function(m,j){m.userData.ring.rotation.z=t*.7+j});
   renderer.render(scene,camera)})(t0);
 })();
 </script></main>
