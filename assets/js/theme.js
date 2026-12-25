@@ -216,6 +216,40 @@ function initRouteBio() {
   title.after(bio);
 }
 
+
+/* Founder avatar: official X profile photo where the card already carries a
+   verified personal X link; initials stay when there is no photo/handle.
+   fallback=false makes a missing photo a real 404, never a generic avatar. */
+function initFounderPfps() {
+  const reserved = new Set(['home','explore','search','notifications','messages','i','settings','login','signup','share','intent','hashtag']);
+  const scan = () => {
+    document.querySelectorAll('.founder-card, .founder').forEach((card) => {
+      if (card.dataset.pfp) return;
+      const avatar = card.querySelector('.founder-avatar, .f-ava');
+      if (!avatar) return;
+      const link = card.querySelector('a[href^="https://x.com/"]');
+      const handle = link?.getAttribute('href')?.match(/^https:\/\/x\.com\/([A-Za-z0-9_]{1,15})(?:[/?#]|$)/)?.[1];
+      card.dataset.pfp = '1';
+      if (!handle || reserved.has(handle.toLowerCase())) return;
+      const img = document.createElement('img');
+      img.className = 'founder-pfp';
+      img.alt = '';
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = () => img.remove();
+      img.src = `https://unavatar.io/x/${handle}?fallback=false`;
+      avatar.append(img);
+    });
+  };
+  scan();
+  let queued = false;
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; scan(); });
+  }).observe(document.body, { childList: true, subtree: true });
+}
+
 function initSharedUi() {
   ensureThemeIcons();
   applyTheme(root.dataset.theme || 'dark');
@@ -227,6 +261,7 @@ function initSharedUi() {
   initMotion();
   initUiUpgrades();
   initFootClock();
+  initFounderPfps();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSharedUi);

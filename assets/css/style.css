@@ -8636,7 +8636,7 @@ button,input,select,textarea{font-family:var(--font-body)}
 .founder-card{padding:14px 0;border-top:1px solid var(--ambient-border,rgba(127,127,127,.2))}
 .founder-card:first-of-type{border-top:0;padding-top:4px}
 .founder-id{display:flex;align-items:center;gap:12px;min-width:0}
-.founder-avatar{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));background:var(--surface)}
+.founder-avatar{position:relative;overflow:hidden;flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));background:var(--surface)}
 .founder-id b{display:block;font-size:16px;line-height:1.25}
 .founder-id small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
 .founder-x{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--muted)}
@@ -8657,3 +8657,7 @@ button,input,select,textarea{font-family:var(--font-body)}
 .f-tl-yr{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .f-tl-yr.now{color:#34d399;border-color:rgba(52,211,153,.45)}
 .founder-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* Founder X profile photo over initials (initials remain the fallback) */
+.founder-avatar img.founder-pfp,.f-ava img.founder-pfp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.f-ava{position:relative;overflow:hidden}

@@ -35,3 +35,12 @@ test('timeline line is one colour and airdrop timeline carries firm + token logo
   assert.match(article,/tokenLogo: airdropLogoUrl\(logoRecord\(item\)\)/);
   assert.match(article,/f-tl-token/);
 });
+
+test('founder avatar uses official X profile photo with initials fallback',()=>{
+  const theme=read('assets/js/theme.js');
+  assert.match(theme,/initFounderPfps/);
+  assert.match(theme,/unavatar\.io\/x\/\$\{handle\}\?fallback=false/);
+  assert.match(theme,/img\.onerror = \(\) => img\.remove\(\)/);
+  const css=read('assets/css/style.css');
+  assert.match(css,/\.founder-avatar img\.founder-pfp,\.f-ava img\.founder-pfp\{[^}]*object-fit:cover/);
+});
