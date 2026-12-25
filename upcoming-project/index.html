@@ -41,6 +41,12 @@ body:not(.folder-mode) #folders{display:none}
 .folder:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .folder.projects{background:linear-gradient(150deg,#2563eb,#0ea5a4);box-shadow:0 22px 44px -18px rgba(37,99,235,.65)}
 .folder.nft{background:linear-gradient(150deg,#7c3aed,#db2777);box-shadow:0 22px 44px -18px rgba(219,39,119,.6)}
+.folder.archive{background:linear-gradient(150deg,#475569,#1e293b);box-shadow:0 22px 44px -18px rgba(71,85,105,.6)}
+.folder:nth-child(3){animation-delay:.16s}
+@media(min-width:900px){#folders{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:899px){.folder.archive{grid-column:1/-1;min-height:150px}}
+.card.ended{opacity:.78}
+.card .ended-stamp{margin-left:auto;flex:none;transform:rotate(-3deg);border:1.6px solid #f43f5e;color:#f43f5e;border-radius:6px;padding:2px 8px;font:900 11px Inter,system-ui,sans-serif;letter-spacing:.12em}
 .folder .ficon{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
 .folder .fcount{display:block;font-size:clamp(52px,9vw,84px);font-weight:900;line-height:1;margin:14px 0 4px;font-variant-numeric:tabular-nums}
 .folder .fname{display:block;font-size:clamp(22px,4vw,30px);font-weight:900;letter-spacing:-.02em}
@@ -100,6 +106,7 @@ body.folder-open #methodBar{display:none!important}
 <section id="folders" aria-label="Choose a folder">
 <button class="folder projects" data-folder="projects"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span class="fcount" data-count="projects">8</span><span class="fname">Projects</span><span class="fsub">Farm / airdrop &amp; claim-only projects, separated from NFT.</span><span class="peek" data-peek="projects"></span><span class="fopen">Open folder →</span></button>
 <button class="folder nft" data-folder="nft"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span class="fcount" data-count="nft">1</span><span class="fname">NFT</span><span class="fsub">Collectible mints only. No token, burner wallet first.</span><span class="peek" data-peek="nft"></span><span class="fopen">Open folder →</span></button>
+<button class="folder archive" data-folder="archive"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg></span><span class="fcount" data-count="archive">0</span><span class="fname">Archive</span><span class="fsub">Ended opportunities, kept for reference.</span><span class="peek" data-peek="archive"></span><span class="fopen">Open folder →</span></button>
 </section>
 <button class="btn" id="folderBack" hidden>← All folders</button>
 <div class="filters"><div class="frow"><input id="q" type="search" placeholder="Search projects…" aria-label="Search projects"></div>
@@ -182,17 +189,18 @@ $('readSkill').onclick=()=>dlg.showModal();$('closeSkill').onclick=()=>dlg.close
 $('tabRaw').onclick=()=>{$('raw').hidden=false;$('rendered').hidden=true};$('tabRendered').onclick=()=>{$('raw').hidden=true;$('rendered').hidden=false};
 const copy=async b=>{await navigator.clipboard.writeText(SKILL);const o=b.innerHTML;b.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';b.classList.add('copied');setTimeout(()=>{b.innerHTML=o;b.classList.remove('copied')},1500)};
 $('copySkill2').onclick=e=>copy(e.currentTarget);
-let cat='all';const cards=[...document.querySelectorAll('.card')],today=new Date('2026-12-24T00:00:00+07:00');
+let cat='all';const cards=[...document.querySelectorAll('.card')],today=new Date(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'})+'T00:00:00+07:00');
 const capRank={free:0,gas_only:1,under_100:2,compute:3,'100_499':4,'500_999':5,'1000_plus':6};
 function renderChips(){const defs=[['cap','all'],['status','active'],['verdict','all'],['tier','all'],['sort','deadline'],['year','all'],['month','all']];const box=$('activeChips');box.innerHTML='';let n=0;for(const[id,d]of defs){const el=$(id);if(el.value===d)continue;n++;const b=document.createElement('button');b.className='achip';b.textContent=el.options[el.selectedIndex].text+' ×';b.setAttribute('aria-label','Clear filter '+el.options[el.selectedIndex].text);b.onclick=()=>{el.value=d;apply()};box.appendChild(b)}box.hidden=n===0;const fc=$('filterCount');if(fc){fc.textContent=n;fc.hidden=n===0}}
+const isEnded=c=>!!c.dataset.deadline&&new Date(c.dataset.deadline+'T00:00:00+07:00')<today;
 function apply(push=true){const q=$('q').value.toLowerCase();let vis=[];
 for(const c of cards){const dl=c.dataset.deadline?new Date(c.dataset.deadline+'T00:00:00+07:00'):null,days=dl?(dl-today)/864e5:null;
-const st=$('status').value,stOk=st==='all'||(st==='active'&&(days===null||days>=0))||(st==='ending'&&days!==null&&days>=0&&days<=7)||(st==='ongoing'&&days===null)||(st==='expired'&&days!==null&&days<0);
+const st=$('status').value,stOk=(cat==='archive'&&(st==='active'||st==='expired'))||st==='all'||(st==='active'&&(days===null||days>=0))||(st==='ending'&&days!==null&&days>=0&&days<=7)||(st==='ongoing'&&days===null)||(st==='expired'&&days!==null&&days<0);
 const y=$('year').value,m=$('month').value,ymOk=(y==='all'||(y==='none'?!dl:dl&&dl.getFullYear()==y))&&(m==='all'||(m==='none'?!dl:dl&&String(dl.getMonth()+1).padStart(2,'0')===m));
-const ok=(cat==='all'||(cat==='projects'&&c.dataset.cat!=='nft')||c.dataset.cat===cat)&&c.dataset.name.includes(q)&&($('cap').value==='all'||c.dataset.cap===$('cap').value)&&($('verdict').value==='all'||c.dataset.verdict===$('verdict').value)&&($('tier').value==='all'||c.dataset.tier===$('tier').value)&&stOk&&ymOk;
+const ok=(cat==='archive'?isEnded(c):!isEnded(c)&&(cat==='all'||(cat==='projects'&&c.dataset.cat!=='nft')||c.dataset.cat===cat))&&c.dataset.name.includes(q)&&($('cap').value==='all'||c.dataset.cap===$('cap').value)&&($('verdict').value==='all'||c.dataset.verdict===$('verdict').value)&&($('tier').value==='all'||c.dataset.tier===$('tier').value)&&stOk&&ymOk;
 c.hidden=!ok;if(ok)vis.push(c)}
 const s=$('sort').value;vis.sort((a,b)=>s==='capital'?capRank[a.dataset.cap]-capRank[b.dataset.cap]:s==='conviction'?(+b.dataset.score||0)-(+a.dataset.score||0):(a.dataset.deadline||'9999').localeCompare(b.dataset.deadline||'9999'));
-vis.forEach(c=>$('grid').appendChild(c));$('empty').hidden=vis.length>0;$('redzone').hidden=!(cat==='all'||cat==='red');
+vis.forEach(c=>$('grid').appendChild(c));$('empty').hidden=vis.length>0;$('empty').textContent=cat==='archive'?'Nothing ended yet. Finished opportunities move here automatically.':'No projects match these filters.';$('redzone').hidden=!(cat==='all'||cat==='red');
 renderChips();if(push){const p=new URLSearchParams({cat,cap:$('cap').value,status:$('status').value,verdict:$('verdict').value,tier:$('tier').value,sort:s,year:$('year').value,month:$('month').value});history.replaceState(null,'','?'+p)}}
 $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(!t)return;cat=t.dataset.cat;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.cat===cat));apply()};
 ['q','cap','status','verdict','tier','sort','year','month'].forEach(id=>$(id).addEventListener('input',()=>apply()));
@@ -201,9 +209,12 @@ const init=new URLSearchParams(location.search);for(const k of['cap','status','v
 if(init.get('cat')){cat=init.get('cat');document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.cat===cat))}apply(false);
 /* Two-folder entry: first open shows Projects / NFT folders; ?cat= deep link skips it. */
 (function(){const cards=[...document.querySelectorAll('.card')];
-document.querySelector('[data-count="projects"]').textContent=cards.filter(c=>c.dataset.cat!=='nft').length;
-document.querySelector('[data-count="nft"]').textContent=cards.filter(c=>c.dataset.cat==='nft').length;
-for(const k of['projects','nft']){const peek=document.querySelector('[data-peek="'+k+'"]');cards.filter(c=>k==='nft'?c.dataset.cat==='nft':c.dataset.cat!=='nft').slice(0,4).forEach(c=>{const img=c.querySelector('img.logo');if(img){const i=document.createElement('img');i.src=img.src;i.alt='';i.loading='lazy';i.onerror=()=>i.remove();peek.appendChild(i)}})}
+const ended=c=>!!c.dataset.deadline&&new Date(c.dataset.deadline+'T00:00:00+07:00')<new Date(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'})+'T00:00:00+07:00');
+cards.filter(ended).forEach(c=>{c.classList.add('ended');const st=document.createElement('span');st.className='ended-stamp';st.textContent='ENDED';c.querySelector('.chead')?.appendChild(st)});
+document.querySelector('[data-count="projects"]').textContent=cards.filter(c=>c.dataset.cat!=='nft'&&!ended(c)).length;
+document.querySelector('[data-count="nft"]').textContent=cards.filter(c=>c.dataset.cat==='nft'&&!ended(c)).length;
+document.querySelector('[data-count="archive"]').textContent=cards.filter(ended).length;
+for(const k of['projects','nft','archive']){const peek=document.querySelector('[data-peek="'+k+'"]');cards.filter(c=>k==='archive'?ended(c):k==='nft'?(c.dataset.cat==='nft'&&!ended(c)):(c.dataset.cat!=='nft'&&!ended(c))).slice(0,4).forEach(c=>{const img=c.querySelector('img.logo');if(img){const i=document.createElement('img');i.src=img.src;i.alt='';i.loading='lazy';i.onerror=()=>i.remove();peek.appendChild(i)}})}
 const back=$('folderBack');
 if(!new URLSearchParams(location.search).get('cat'))document.body.classList.add('folder-mode');else{back.hidden=false;document.body.classList.add('folder-open')}
 document.querySelectorAll('.folder').forEach(f=>f.onclick=()=>{cat=f.dataset.folder;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.cat===cat));document.body.classList.remove('folder-mode');document.body.classList.add('folder-open');back.hidden=false;apply();window.scrollTo({top:0,behavior:'smooth'})});
