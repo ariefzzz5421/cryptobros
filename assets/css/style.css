@@ -8436,3 +8436,45 @@ html.cb-route-pending.pt-enter main { animation: none; }
   letter-spacing: 0;
   margin-right: .08em;
 }
+
+/* Memecoin Study Cases KPI + cumulative peak chart (25 Dec 2026):
+   NFT chart design system — Space Grotesk title, JetBrains Mono
+   tabular numbers/axis/dates, Linear|Log, gradient step area,
+   source footer. Cumulative ATH sum, not simultaneous mcap. */
+.cases-main { padding-bottom: max(6.5rem, calc(env(safe-area-inset-bottom, 0px) + 5rem)); }
+.cases-hero .hero-kpis article { display: grid; grid-template-rows: 1.2em auto auto; align-content: start; }
+.cases-hero .hero-kpis span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+.cases-hero .hero-kpis strong {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.cases-hero .hero-kpis small { font-variant-numeric: tabular-nums; line-height: 1.45; }
+.peak-market-panel { padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px)); }
+.peak-market-panel .peak-head { align-items: flex-start; gap: 12px; }
+.peak-market-panel #peakChartTitle {
+  font-family: "Space Grotesk", "Geist", ui-sans-serif, sans-serif;
+  font-weight: 700; letter-spacing: -0.02em;
+}
+.peak-market-panel .panel-sub { max-width: 62ch; }
+.peak-chart-wrap { min-height: 340px; }
+@media (min-width: 560px) { .peak-chart-wrap { min-height: 400px; } }
+.peak-market-panel .chart-axis-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px; font-variant-numeric: tabular-nums;
+}
+.peak-market-panel .chart-grid-line { opacity: .45; }
+.peak-market-panel .peak-line { stroke: var(--chart-1); stroke-width: 2; }
+.peak-market-panel .peak-area { fill: url(#peak-area-gradient); stroke: none; }
+.peak-market-panel .peak-area-stop-top { stop-color: var(--chart-1); stop-opacity: .28; }
+.peak-market-panel .peak-area-stop-bottom { stop-color: var(--chart-1); stop-opacity: .02; }
+.peak-market-panel .peak-terminal-dot { fill: var(--chart-1); stroke: var(--plane); stroke-width: 1.5; }
+.peak-footer .peak-coverage { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .peak-market-panel .cb-chart-reveal { animation: none; }
+}
+
+@media (max-width: 40rem) {
+  .cases-hero .hero-kpis { grid-template-columns: 1fr 1fr; }
+  .cases-hero .hero-kpis article { padding: var(--space-3); }
+  .cases-hero .hero-kpis strong { font-size: clamp(16px, 5vw, 19px); }
+}

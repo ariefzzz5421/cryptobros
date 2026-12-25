@@ -6,6 +6,7 @@ import { tableScroll } from './ranking-board.js';
 import { chainBadge, canonicalChain } from './chain-brands.js';
 import { selectBox } from './select-box.js';
 import { t, localeTag } from './i18n.js';
+import { inlineErrorState } from './brand-motion.js';
 
 const $ = (id) => document.getElementById(id);
 const state = {
@@ -43,18 +44,31 @@ async function fetchStudy() {
   return response.json();
 }
 
+function knownPeakRows() {
+  return (state.data?.cases || []).filter((row) => Number.isFinite(row.peakMarketCapUsd) && row.peakMarketCapUsd > 0);
+}
+
 function renderKpis() {
   if (!state.data) return;
+  if (!pk.steps) buildPeakSteps();
+  const latestPeak = pk.steps?.[pk.steps.length - 1];
   $('kpiCasesLabel').textContent = t('cases.studyCases');
   $('kpiCasesSub').textContent = t('cases.kpiCasesSub');
-  $('kpiPeakLabel').textContent = t('cases.kpiPeak');
+  $('kpiPeakLabel').textContent = t('cases.kpiPeakShort');
   $('peakChartTitle').textContent = t('cases.kpiPeak');
+  $('peakChartSub').textContent = t('cases.cumulativePeakSub');
   $('studyBoardTitle').textContent = t('cases.studyCases');
   $('kpiCount').textContent = String(state.data.cases.length);
   $('kpiTotal').textContent = fmtUsd(
-    state.data.cases.reduce((sum, row) => sum + (row.peakMarketCapUsd || 0), 0),
+    knownPeakRows().reduce((sum, row) => sum + row.peakMarketCapUsd, 0),
   );
-  $('kpiUpdated').textContent = fmtDate(state.data.asOf);
+  /* Two different dates, now explicitly labelled: the last individual
+     peak that moved the cumulative sum vs the dataset snapshot date.
+     They were previously shown bare under the same total. */
+  $('kpiUpdated').textContent = latestPeak
+    ? `${t('cases.latestPeak')}: ${fmtMs(latestPeak.t)} · ${t('common.snapshot')}: ${fmtDate(state.data.asOf)}`
+    : `${t('common.snapshot')}: ${fmtDate(state.data.asOf)}`;
+  renderPeakFooter();
 }
 
 function buildSelect({ value, options, ariaLabel, icon, onChange }) {
@@ -276,10 +290,11 @@ function renderBoard() {
 }
 
 /* ============================================================
-   Combined-peak chart: the study cases' peak market caps stacked
+   Cumulative-peak chart: the study cases' peak market caps stacked
    into one cumulative step curve, in peak-date order. Every step is
-   one case's peak landing; the curve's final value is the combined
-   total the KPI card shows. Holding and dragging scrubs the pinned
+   one case's peak landing; the curve's final value is the peak-mcap sum
+   the KPI card shows. It is a cumulative sum of individual ATH
+   market caps by peak date, never a simultaneous market cap. Holding and dragging scrubs the pinned
    step along the series (edge-following the window when zoomed);
    wheel/pinch zoom around the pointer and a double-click resets,
    following the Moment chart's gesture model. Hovering inspects
@@ -312,6 +327,8 @@ const pk = {
   selected: -1, // index into steps
   geom: null,
   hoverLayer: null,
+  scale: 'linear',
+  revealNext: true,
 };
 const pkPointers = new Map();
 let pkGesture = null;
@@ -321,15 +338,19 @@ let pkFontsSettled = false;
 const PK_MIN_SPAN = 26 * 7 * 86_400_000;
 
 function buildPeakSteps() {
-  const rows = (state.data?.cases || [])
-    .filter((row) => row.peakMarketCapUsd != null)
-    .map((row) => ({ row, t: parseStepDate(row.peakDate || row.crossedAt), peak: row.peakMarketCapUsd }))
+  const rows = knownPeakRows()
+    .map((row) => ({
+      row,
+      t: parseStepDate(row.peakDate || row.crossedAt),
+      peak: row.peakMarketCapUsd,
+      monthPrecision: String(row.peakDate || '').length === 7,
+    }))
     .filter((entry) => entry.t != null)
     .sort((a, b) => a.t - b.t || b.peak - a.peak);
   let cum = 0;
   pk.steps = rows.map((entry) => {
     cum += entry.peak;
-    return { t: entry.t, cum, peak: entry.peak, row: entry.row };
+    return { t: entry.t, cum, peak: entry.peak, row: entry.row, monthPrecision: entry.monthPrecision };
   });
   if (pk.selected < 0 || pk.selected >= pk.steps.length) pk.selected = pk.steps.length - 1;
 }
@@ -367,17 +388,13 @@ function pkStepAt(ms) {
   return found;
 }
 
-/* Axis-label measurement in the font the labels actually paint in:
-   .chart-axis-label takes its family from --font ("Inter", "Geist",
-   "Segoe UI", sans-serif), and the .chart-shadcn wrapper around this
-   chart raises the size to 12px. Round #55 measured at the base
-   rule's 10px, so the painted labels ran ~20% wider than the gutter
-   allowed and the leading "$" still clipped on phones. The same
-   canvas pattern as the projects/launchpads label passes. */
+/* Axis-label measurement in the JetBrains Mono face the labels
+   actually paint in (same pattern as the NFT market-cap chart), so
+   the left gutter is sized from real glyph widths and never clips. */
 let pkMeasureCtx = null;
 function pkLabelWidth(text) {
   if (!pkMeasureCtx) pkMeasureCtx = document.createElement('canvas').getContext('2d');
-  pkMeasureCtx.font = '12px Inter, Geist, "Segoe UI", sans-serif';
+  pkMeasureCtx.font = '11px "JetBrains Mono", monospace'; /* .peak-market-panel .chart-axis-label */
   return pkMeasureCtx.measureText(text).width;
 }
 
@@ -388,15 +405,42 @@ function pkLabelWidth(text) {
    separators, for locales that render "200,0"). */
 const fmtPeakTick = (v) => fmtUsdShort(v).replace(/[.,]0([A-Z])$/, '$1');
 
-function pkLinearTicks(domainMax) {
-  const mag = 10 ** Math.floor(Math.log10(domainMax / 4));
+/* Y scale from the visible cumulative values, matching the NFT
+   chart: linear domain is dynamic with 15–20% headroom rounded to
+   a clean tick ($307.21B → $360B ceiling, $60B ticks — never the
+   old $300B cap the total overflowed); log snaps to whole powers
+   of ten and clamps the zero baseline vertex to the domain floor. */
+function pkScale(visibleValues, view) {
+  const values = visibleValues.filter((v) => Number.isFinite(v) && v > 0);
+  const maxV = Math.max(...values);
+  const minV = Math.min(...values);
+  if (pk.scale === 'log') {
+    let lo = Math.floor(Math.log10(minV));
+    let hi = Math.ceil(Math.log10(maxV));
+    if (hi <= lo) hi = lo + 1;
+    const ticks = [];
+    for (let power = lo; power <= hi; power += 1) ticks.push(10 ** power);
+    const yFor = (v) => view.top + view.plotH
+      - ((Math.log10(Math.max(v, 10 ** lo)) - lo) / (hi - lo)) * view.plotH;
+    return { ticks, yFor };
+  }
+  const target = maxV * 1.18;
+  const mag = 10 ** Math.floor(Math.log10(target / 5));
   let step = mag * 10;
-  for (const factor of [1, 2, 2.5, 5, 10]) {
-    if (domainMax / (mag * factor) <= 6) { step = mag * factor; break; }
+  let domainMax = Infinity;
+  for (const factor of [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 10]) {
+    const candidateStep = mag * factor;
+    const candidateDomain = Math.ceil((maxV * 1.15) / candidateStep) * candidateStep;
+    if (candidateDomain / candidateStep > 7) continue;
+    if (Math.abs(candidateDomain - target) < Math.abs(domainMax - target)) {
+      step = candidateStep;
+      domainMax = candidateDomain;
+    }
   }
   const ticks = [];
   for (let v = 0; v <= domainMax + step * 0.001; v += step) ticks.push(v);
-  return ticks;
+  const yFor = (v) => view.top + view.plotH - (v / domainMax) * view.plotH;
+  return { ticks, yFor };
 }
 
 function renderPeakChart() {
@@ -412,9 +456,9 @@ function renderPeakChart() {
   const width = Math.max(300, host.clientWidth || 720);
   const height = width < 560 ? 340 : 400;
   const view = {
-    left: 16, // small fixed margin; the y labels live on the right (round #71)
-    right: 0, // sized from the y labels below, before any x maths
-    top: 14,
+    left: width < 560 ? 46 : 54, // sized from the y labels below
+    right: 18, // terminal dot + halo are never clipped at the edge
+    top: 20,
     bottom: 30,
   };
   view.plotH = height - view.top - view.bottom;
@@ -436,45 +480,29 @@ function renderPeakChart() {
     ...(lastIdx < vertices.length - 1 ? [vertices[lastIdx + 1]] : []),
   ];
 
-  /* v8 §5: the domain keeps ≥18% headroom above the window's peak. */
-  const maxV = Math.max(...winVertices.map((point) => point.v));
-  const domainMax = maxV * 1.2;
-  const yFor = (v) => view.top + view.plotH - (v / domainMax) * view.plotH;
-
-  /* Round #55: the gutter is sized from the widest y label at the
-     current scale, measured in the axis font — the old fixed 46/54px
-     gutter clipped "$300.0B" to "00.0B" on phones whose font metrics
-     run wider than the desktop the constants were tuned on. Round #69:
-     the labels measured are the formatted strings actually painted
-     (fmtPeakTick), measured at the painted 12px size (see pkLabelWidth),
-     and init() re-renders once on document.fonts.ready so a late
-     webfont can't leave the gutter sized for a fallback font.
-     Round #71: the labels moved to the RIGHT of the plot (akk's
-     layout call — the live value tag rides the left edge instead), so
-     the measured gutter now pads the right side: the label is
-     start-anchored 8px past the plot's right edge, so the gutter must
-     hold the label + that offset + a small outer margin, and never
-     shrinks below the old constants. The left keeps the small fixed
-     margin the chart always had on its non-label side. */
-  const yTicks = pkLinearTicks(domainMax);
+  /* Dynamic Y domain from the visible cumulative values (pkScale),
+     left gutter measured from the widest painted label — the NFT
+     chart's axis model. No hardcoded ceiling, no floating pill. */
+  const { ticks: yTicks, yFor } = pkScale(winVertices.map((point) => point.v), view);
   const widestY = Math.max(...yTicks.map((tick) => pkLabelWidth(fmtPeakTick(tick))));
-  view.right = Math.max(width < 560 ? 46 : 54, Math.ceil(widestY) + 12);
+  view.left = Math.max(width < 560 ? 46 : 54, Math.ceil(widestY) + 14);
   view.plotW = width - view.left - view.right;
   const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
   pk.geom = { xFor, yFor, view, width, height, t0, t1 };
 
   const svg = svgEl('svg', {
-    class: 'moment-chart-svg',
+    class: `moment-chart-svg${pk.revealNext ? ' cb-chart-reveal' : ''}`,
     viewBox: `0 0 ${width} ${height}`,
     tabindex: '0',
-    'aria-label': 'Cumulative combined peak market cap of every study case, in peak-date order. Arrow keys step through cases.',
+    'aria-label': 'Cumulative peak market cap: sum of each study case peak by peak date, not simultaneous market cap. Arrow keys step through cases.',
   });
 
   /* X tick data is collected before anything is drawn: year ticks
      thinned to a minimum centre gap, month ticks when the zoomed
      window drops below a year (the Moment model). Labels are clamped
-     inside the canvas when drawn, and the first label's box decides
-     whether the baseline "$0" label would crowd it. */
+     inside the canvas when drawn. The window starts at the first real
+     peak (Dec 2017; four pre-2021 peaks, none in 2019–2020, so the
+     early flat segment is truthful, not padding). */
   const xTicks = [];
   const yearsSpan = (t1 - t0) / (365.25 * 86_400_000);
   const minGap = width < 560 ? 46 : 64;
@@ -483,16 +511,18 @@ function renderPeakChart() {
     const stepYears = [1, 2, 5, 10, 20].find((candidate) => candidate * pxPerYear >= minGap) || 20;
     const firstYear = new Date(t0).getUTCFullYear();
     const lastYear = new Date(t1).getUTCFullYear();
-    const tickYears = [];
+    const tickYears = [firstYear];
     for (let year = Math.ceil(firstYear / stepYears) * stepYears; year <= lastYear; year += stepYears) {
-      tickYears.push(year);
+      if (year !== firstYear && (year - firstYear) * pxPerYear >= minGap) tickYears.push(year);
     }
     if (tickYears.length && lastYear > tickYears[tickYears.length - 1]
       && (lastYear - tickYears[tickYears.length - 1]) * pxPerYear >= minGap) {
       tickYears.push(lastYear);
     }
     for (const year of tickYears) {
-      const x = xFor(Date.UTC(year, 0, 1));
+      /* The first label sits at the first real peak, not Jan 1 of its
+         year (which predates the window and would be filtered out). */
+      const x = year === firstYear && !pk.zoom ? xFor(t0) : xFor(Date.UTC(year, 0, 1));
       if (x < view.left - 1 || x > view.left + view.plotW + 1) continue;
       xTicks.push({ x, label: String(year) });
     }
@@ -520,32 +550,12 @@ function renderPeakChart() {
     }
   }
 
-  /* The "$0" baseline label yields (gridline stays) when its box would
-     touch an x label's box. Round #71 re-derives the rule for the
-     right side: the "$0" now sits in the right gutter at the baseline,
-     start-anchored past the plot's right edge, and the x tick that
-     crowds it is the LAST one — its centre is clamped inside the
-     canvas, so its box reaches toward the gutter under the "$0".
-     Boxes are the measured glyph extents. */
-  let dropZeroLabel = false;
-  if (xTicks.length) {
-    const zeroW = pkLabelWidth(fmtPeakTick(0));
-    const zeroL = view.left + view.plotW + 8;
-    const zeroBox = { l: zeroL, r: zeroL + zeroW, t: yFor(0) - 6, b: yFor(0) + 6 };
-    const last = xTicks[xTicks.length - 1];
-    const half = pkLabelWidth(last.label) / 2;
-    const cx = Math.min(Math.max(last.x, half + 2), width - half - 2);
-    const lastBox = { l: cx - half, r: cx + half, t: height - 18, b: height - 6 };
-    dropZeroLabel = zeroBox.l < lastBox.r + 2 && lastBox.l < zeroBox.r + 2
-      && zeroBox.t < lastBox.b + 2 && lastBox.t < zeroBox.b + 2;
-  }
-
   for (const tick of yTicks) {
     const y = yFor(tick);
-    svg.append(svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }));
-    if (tick !== 0 || !dropZeroLabel) {
-      svg.append(svgEl('text', { class: 'chart-axis-label', x: view.left + view.plotW + 8, y: y + 4, 'text-anchor': 'start' }, fmtPeakTick(tick)));
-    }
+    svg.append(
+      svgEl('line', { class: 'chart-grid-line', x1: view.left, x2: width - view.right, y1: y, y2: y }),
+      svgEl('text', { class: 'chart-axis-label', x: view.left - 8, y: y + 4, 'text-anchor': 'end' }, fmtPeakTick(tick)),
+    );
   }
 
   for (const { x, label } of xTicks) {
@@ -563,36 +573,38 @@ function renderPeakChart() {
   });
   const area = `${line}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
 
-  svg.append(svgEl('defs', {},
+  const gradient = svgEl('linearGradient', { id: 'peak-area-gradient', x1: '0', y1: '0', x2: '0', y2: '1' },
+    svgEl('stop', { offset: '0%', class: 'peak-area-stop-top' }),
+    svgEl('stop', { offset: '100%', class: 'peak-area-stop-bottom' }));
+  svg.append(svgEl('defs', {}, gradient,
     svgEl('clipPath', { id: 'peak-plot-clip' },
       svgEl('rect', { x: view.left, y: view.top, width: view.plotW, height: view.plotH }))));
   const plot = svgEl('g', { 'clip-path': 'url(#peak-plot-clip)' });
+  /* stepAfter curve, dot={false}: only the active scrub dot and one
+     subtle terminal dot — no per-step dots, no floating value pill. */
   plot.append(
-    svgEl('path', { class: 'moment-area', d: area }),
-    svgEl('path', { class: 'moment-line', d: line }),
+    svgEl('path', { class: 'peak-area', d: area }),
+    svgEl('path', { class: 'moment-line peak-line', d: line }),
   );
-  svg.append(plot);
-
+  const terminalStep = [...pk.steps].reverse().find((step) => step.t >= t0 && step.t <= t1);
+  if (terminalStep) {
+    plot.append(svgEl('circle', {
+      class: 'peak-terminal-dot', cx: xFor(terminalStep.t), cy: yFor(terminalStep.cum), r: 3.5,
+    }));
+  }
+  const overlay = svgEl('g', { class: 'peak-overlay' });
   pk.hoverLayer = svgEl('g', { class: 'moment-hover-layer' });
-  plot.append(pk.hoverLayer);
+  overlay.append(pk.hoverLayer);
+  svg.append(plot, overlay);
 
-  /* The pinned step's crosshair + marker, when it sits inside the
-     window: dashed guides (the Moment cursor's styling) run from the
-     point down to the x-axis and across to the right-hand axis, where
-     the y labels now live, so the pinned value reads against both.
-     Recomputed on every render, so they track pan/zoom; absent when
-     the step is out of window. selPoint feeds the live value tag
-     (syncPeakTag below), so the tag rides the very y this pass draws
-     the selection dot at. */
+  /* Pinned step: ONE vertical dashed guide + active dot (the old
+     horizontal guide doubled a gridline near the value). */
   const selected = pk.steps[pk.selected];
-  let selPoint = null;
   if (selected && selected.t >= t0 && selected.t <= t1) {
     const sx = xFor(selected.t);
     const sy = yFor(selected.cum);
-    selPoint = { step: selected, y: sy };
-    plot.append(
+    overlay.append(
       svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
-      svgEl('line', { class: 'moment-hover-line', x1: sx, x2: view.left + view.plotW, y1: sy, y2: sy }),
       svgEl('circle', { class: 'peak-sel-ring', cx: sx, cy: sy, r: 11 }),
       svgEl('circle', { class: 'peak-sel-dot', cx: sx, cy: sy, r: 6 }),
     );
@@ -682,12 +694,9 @@ function renderPeakChart() {
         class: 'moment-hover-line', x1: x, x2: x,
         y1: geom.view.top, y2: geom.view.top + geom.view.plotH,
       }),
-      svgEl('line', {
-        class: 'moment-hover-line', x1: x, x2: geom.view.left + geom.view.plotW, y1: y, y2: y,
-      }),
       svgEl('circle', { class: 'moment-hover-dot', cx: x, cy: y, r: 4.5 }),
     );
-    $('peakCursor').textContent = `${fmtMs(step.t)} · ${fmtUsd(step.cum)}`;
+    renderPeakHero(step);
   });
   const endPointer = (event) => {
     const finished = pkGesture;
@@ -715,7 +724,7 @@ function renderPeakChart() {
   svg.addEventListener('pointerleave', () => {
     if (pkPointers.size) return;
     pk.hoverLayer?.replaceChildren();
-    pkSyncCursor();
+    renderPeakHero();
   });
   svg.addEventListener('click', (event) => {
     if (pkSuppressClick || !pk.geom) return;
@@ -746,80 +755,83 @@ function renderPeakChart() {
   });
 
   host.replaceChildren(svg);
-  pkSyncCursor();
-  syncPeakTag(selPoint);
-}
-
-function pkSyncCursor() {
-  const cursor = $('peakCursor');
-  if (!cursor || !pk.steps) return;
-  const step = pk.steps[pk.selected];
-  cursor.textContent = step ? `${fmtMs(step.t)} · ${fmtUsd(step.cum)}` : '';
+  pk.revealNext = false;
+  renderPeakHero();
 }
 
 function selectPeakStep(index) {
   if (!pk.steps || index === pk.selected) {
-    if (pk.steps) { renderPeakChart(); renderPeakReadout(); }
+    if (pk.steps) renderPeakChart();
     return;
   }
   pk.selected = index;
   renderPeakChart();
-  renderPeakReadout();
 }
 
-/* Round #71: a live value tag rides the chart's left edge, tracking
-   the pinned step — the y labels moved to the right gutter, and akk
-   wants the current combined value readable at the line itself. The
-   tag is an HTML pill over the chart wrap (.moment-chart-wrap is
-   position:relative), created once and repositioned by syncPeakTag,
-   which renderPeakChart calls with the very point it drew the
-   selection dot for — so tag and dot share one geometry and can
-   never drift apart. It follows every selection change (scrub, tap,
-   keys, zoom re-renders) and hides when the pinned step is out of
-   the window, exactly like the dot. pointer-events:none via CSS, so
-   it never intercepts a scrub. */
-const peakTagEl = el('div', { class: 'peak-live-tag num', 'aria-hidden': 'true' });
-peakTagEl.hidden = true;
+/* Single dynamic hero readout (top-left, NFT chart model): cumulative
+   value + the step jump that produced it (top contributor coin) +
+   peak date. Updates live on hover/tap/scrub; the duplicate bottom
+   readout and the floating left-edge pill are gone. The value is a
+   speed counter, created once so stepping rolls the reels. */
+const peakValueEl = el('strong', { class: 'nftm-hero-value num' });
+const fmtStepDate = (step) => (step.monthPrecision
+  ? new Intl.DateTimeFormat(localeTag(), { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(step.t))
+  : fmtMs(step.t));
 
-function syncPeakTag(point) {
-  const wrap = $('peakChart')?.parentElement;
-  if (!wrap) return;
-  if (peakTagEl.parentElement !== wrap) wrap.append(peakTagEl);
-  if (!point || !pk.geom) { peakTagEl.hidden = true; return; }
-  const { view, height } = pk.geom;
-  /* The pill is ~22px tall; clamping its centre half a pill inside
-     the plot keeps it off the container's top and bottom edges. The
-     offset is a percentage of the chart height, so it tracks the
-     dot's y at any rendered size. */
-  const halfTag = 11;
-  const cy = Math.min(Math.max(point.y, view.top + halfTag), view.top + view.plotH - halfTag);
-  peakTagEl.textContent = fmtUsd(point.step.cum);
-  peakTagEl.style.top = `${(cy / height) * 100}%`;
-  peakTagEl.hidden = false;
-}
-
-/* v12 §6.3: the readout's combined value is a speed counter. The
-   element is created once and re-inserted into every rebuilt readout,
-   so stepping between cases rolls the reels from the previous total. */
-const peakValueEl = el('strong', { class: 'num peak-readout-value' });
-
-function renderPeakReadout() {
-  const host = $('peakReadout');
-  if (!host) return;
+function renderPeakHero(stepOverride) {
+  const host = $('peakHero');
+  if (!host || !state.data) return;
   if (!pk.steps) buildPeakSteps();
-  const step = pk.steps?.[pk.selected];
+  const step = stepOverride || pk.steps?.[pk.selected];
   if (!step) { host.replaceChildren(); return; }
   setSpeedValue(peakValueEl, fmtUsd(step.cum));
-  /* Round #69: the readout shows only the combined figure — the date
-     and the cumulative peak market cap at the selected step. The
-     triggering coin's identity and its own peak used to sit here;
-     akk asked for the overall memecoin total only.
-     Round #71: the row is justified — date left, value right (the
-     #peakReadout rule in style.css carries the space-between). */
   host.replaceChildren(
-    el('span', { class: 'peak-readout-date num' }, fmtMs(step.t)),
     peakValueEl,
+    el('span', { class: 'nftm-hero-delta is-up num', title: step.row.name },
+      `+${fmtUsdShort(step.peak)} · +$${step.row.symbol}`),
+    el('span', { class: 'nftm-hero-date num' }, fmtStepDate(step)),
   );
+}
+
+/* Compact footer: exact source basis, Snapshot badge when the dataset
+   snapshot is older than 7 days, and the known-peak coverage (the sum
+   excludes cases with no citable peak — never silently exact). */
+function renderPeakFooter() {
+  const host = $('peakFooter');
+  if (!host || !state.data) return;
+  const asOfMs = Date.parse(`${state.data.asOf || ''}T00:00:00Z`);
+  const stale = Number.isFinite(asOfMs) && (Date.now() - asOfMs) > 7 * 86_400_000;
+  host.replaceChildren(
+    el('span', { class: 'nftm-source' },
+      `${t('common.source')}: CoinGecko recorded/computed peaks · published peaks via CoinMarketCap/reporting`),
+    stale
+      ? el('span', { class: 'nftm-snapshot-badge num' }, `${t('common.snapshot')} · ${fmtMs(asOfMs)}`)
+      : null,
+    el('span', { class: 'peak-coverage num' }, t('cases.knownPeaks')
+      .replace('{known}', String(knownPeakRows().length))
+      .replace('{total}', String(state.data.cases.length))),
+  );
+}
+
+/* Linear | Log toggle (static buttons in the card head). */
+function bindPeakScaleToggle() {
+  document.querySelectorAll('[data-peak-scale]').forEach((button) => {
+    if (button.dataset.bound) return;
+    button.dataset.bound = '1';
+    button.addEventListener('click', () => {
+      pk.scale = button.dataset.peakScale === 'log' ? 'log' : 'linear';
+      document.querySelectorAll('[data-peak-scale]').forEach((other) => {
+        const active = other.dataset.peakScale === pk.scale;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      pk.revealNext = true;
+      renderPeakChart();
+    });
+    const active = button.dataset.peakScale === pk.scale;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
 }
 
 /* Round #65: the club-grid logo is built exactly like the study
@@ -1026,17 +1038,20 @@ function render() {
   renderFilters();
   renderBoard();
   renderPeakChart();
-  renderPeakReadout();
   renderCurated();
 }
 
 async function init() {
+  bindPeakScaleToggle();
   try {
     state.data = await fetchStudy();
     render();
   } catch (error) {
     console.error(error);
-    $('studyBoard').replaceChildren(el('p', { class: 'error' }, error.message));
+    $('kpiCount').textContent = 'N/A';
+    $('kpiTotal').textContent = 'N/A';
+    $('peakChart').innerHTML = inlineErrorState(error.message);
+    $('studyBoard').innerHTML = inlineErrorState(error.message);
     renderCurated();
   }
   let resizeTimer;
@@ -1045,10 +1060,9 @@ async function init() {
     resizeTimer = setTimeout(() => { if (state.data) renderPeakChart(); }, 80);
   });
   observer.observe($('peakChart'));
-  /* The gutter is measured in the webfont's metrics; if Inter lands
-     after the first render, re-render once when fonts settle so the
-     measurement is redone in the true font. fonts.ready resolves
-     once and the flag keeps the hook a no-op afterwards. */
+  /* The gutter is measured in the webfont's metrics; if JetBrains Mono
+     lands after the first render, re-render once when fonts settle so
+     the measurement is redone in the true font. */
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => {
       if (pkFontsSettled) return;

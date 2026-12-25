@@ -22,21 +22,25 @@
     <div class="head-actions"></div>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap cases-main">
   <section class="route-hero cases-hero">
     <div><h2>Study Case Memecoin above $100M+ MCAP</h2></div>
     <div class="hero-kpis">
-      <article><span id="kpiCasesLabel">Study cases</span><strong id="kpiCount">—</strong><small id="kpiCasesSub">Ever crossed $100M</small></article>
-      <article><span id="kpiPeakLabel">Combined peak market cap</span><strong id="kpiTotal">—</strong><small id="kpiUpdated">Waiting for data</small></article>
+      <article><span id="kpiCasesLabel">Study cases</span><strong id="kpiCount" class="num"><span class="cb-matrix-loader" role="status" aria-label="Loading study cases"><span class="cb-logo-matrix cb-logo-matrix--inline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></strong><small id="kpiCasesSub">Ever crossed $100M</small></article>
+      <article><span id="kpiPeakLabel">Peak mcap sum</span><strong id="kpiTotal" class="num"><span class="cb-matrix-loader" role="status" aria-label="Loading peak market cap sum"><span class="cb-logo-matrix cb-logo-matrix--inline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></strong><small id="kpiUpdated" class="num"></small></article>
     </div>
   </section>
-  <section class="panel" id="peakPanel">
-    <div class="panel-head">
-      <div><h2 id="peakChartTitle">Combined peak market cap</h2></div>
+  <section class="panel peak-market-panel" id="peakPanel">
+    <div class="panel-head peak-head">
+      <div><h2 id="peakChartTitle">Cumulative peak market cap</h2><p class="panel-sub" id="peakChartSub">Sum of each study case's peak market cap by peak date — not simultaneous market cap</p></div>
+      <div class="nftm-scale-toggle" role="group" aria-label="Chart scale">
+        <button type="button" data-peak-scale="linear" aria-pressed="true">Linear</button>
+        <button type="button" data-peak-scale="log" aria-pressed="false">Log</button>
+      </div>
     </div>
-    <div id="peakCursor" class="moment-cursor num" aria-live="polite"></div>
-    <div class="moment-chart-wrap"><div id="peakChart" class="chart-shadcn"><div class="panel-loading"><span class="spinner"></span> Loading chart…</div></div></div>
-    <div id="peakReadout" class="peak-readout"></div>
+    <div id="peakHero" class="nftm-hero peak-hero num" aria-live="polite"></div>
+    <div class="moment-chart-wrap peak-chart-wrap"><div id="peakChart" class="chart-shadcn"><div class="panel-loading cb-chart-frame"><span class="cb-matrix-loader" role="status" aria-label="Loading chart"><span class="cb-logo-matrix cb-logo-matrix--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div></div>
+    <div id="peakFooter" class="nftm-footer peak-footer"></div>
   </section>
   <section class="panel" id="universe">
     <div class="panel-head">
@@ -44,7 +48,7 @@
     </div>
     <div class="study-filters" id="studyFilters"></div>
     <p class="study-count num" id="studyCount"></p>
-    <div id="studyBoard"><div class="panel-loading"><span class="spinner"></span> Loading study cases…</div></div>
+    <div id="studyBoard"><div class="panel-loading cb-chart-frame"><span class="cb-matrix-loader" role="status" aria-label="Loading study cases"><span class="cb-logo-matrix cb-logo-matrix--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div>
   </section>
   <section class="panel">
     <div class="panel-head"><div><h2>Sourced case studies</h2><p class="panel-sub">Launch context, public catalysts, creator or issuer attribution, contracts, X accounts, and CoinGecko sources.</p></div></div>
