@@ -2962,6 +2962,14 @@ async function loadAirdropMarketCap(id) {
       image: coin?.image || null,
       mcapSource: 'CoinGecko',
     };
+  } catch { /* fall through to the simple endpoint */ }
+  try {
+    const simple = await fetchJSON(
+      `${CG}/simple/price?ids=${encodeURIComponent(id)}&vs_currencies=usd&include_market_cap=true`,
+      { timeout: 8_000, retries: 0 },
+    );
+    const mcap = Number(simple?.[id]?.usd_market_cap);
+    if (mcap > 0) return { mcap, fdv: null, image: null, mcapSource: 'CoinGecko', partial: true };
   } catch { /* fall through to the coin endpoint */ }
   try {
     const coin = await fetchJSON(
