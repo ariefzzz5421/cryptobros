@@ -195,3 +195,22 @@ tr:hover .detail-enter-link {
 @media (max-width: 36rem) {
   .site-search-trigger { width: 36px; height: 36px; }
 }
+
+/* Search in the sidebar (desktop): the header copy is hidden before JS
+   moves the shell into the drawer, so it never flashes in the header.
+   Inside the drawer it is a full-width row above the route columns,
+   with its panel spanning the drawer width. Phone keeps the header
+   search button exactly as before. */
+.site-search-trigger-label { display: none; }
+@media (min-width: 60rem) {
+  .head-actions .site-search { display: none; }
+  .primary-nav .site-search { display: block; margin: 0 0 14px; }
+  .primary-nav .site-search-trigger {
+    width: 100%; height: 44px; display: flex; align-items: center;
+    justify-content: flex-start; gap: 10px; padding: 0 14px; border-radius: 10px;
+  }
+  .primary-nav .site-search-trigger-label {
+    display: inline; font-size: 13.5px; font-weight: 600; color: var(--muted);
+  }
+  .primary-nav .site-search-panel { left: 0; right: 0; width: auto; top: calc(100% + 8px); }
+}

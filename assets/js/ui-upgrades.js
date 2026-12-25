@@ -365,6 +365,10 @@ function installSiteSearch() {
     </div>`);
 
   const trigger = shell.querySelector('.site-search-trigger');
+  if (!trigger.querySelector('.site-search-trigger-label')) {
+    trigger.insertAdjacentHTML('beforeend', '<span class="site-search-trigger-label"></span>');
+  }
+  trigger.querySelector('.site-search-trigger-label').textContent = t('label.searchBrand');
   const panel = shell.querySelector('.site-search-panel');
   const input = shell.querySelector('.site-search-input');
   const results = shell.querySelector('.site-search-results');
@@ -385,7 +389,31 @@ function installSiteSearch() {
     }
   };
 
+  /* Desktop: search lives at the top of the sidebar drawer, not in the
+     header. Phone keeps it in the header. Moving the one shell (never
+     duplicating it) keeps a single panel, entries list and handlers. */
+  const nav = document.querySelector('.primary-nav');
+  const desktopSearch = window.matchMedia('(min-width: 60rem)');
+  const placeSearch = () => {
+    if (desktopSearch.matches && nav) {
+      shell.classList.add('is-in-nav');
+      if (shell.parentElement !== nav) nav.prepend(shell);
+    } else {
+      shell.classList.remove('is-in-nav');
+      if (shell.parentElement !== actions) {
+        const theme = actions.querySelector('[data-theme-toggle]');
+        if (theme) theme.before(shell);
+        else actions.prepend(shell);
+      }
+    }
+  };
+  placeSearch();
+  desktopSearch.addEventListener?.('change', placeSearch);
+
   const setOpen = (open) => {
+    if (open && shell.classList.contains('is-in-nav') && !document.body.hasAttribute('data-nav-open')) {
+      document.querySelector('.nav-launcher')?.click();
+    }
     panel.hidden = !open;
     trigger.setAttribute('aria-expanded', String(open));
     shell.classList.toggle('is-open', open);
@@ -536,6 +564,8 @@ export function initUiUpgrades() {
     const input = document.querySelector('.site-search-input');
     const results = document.querySelector('.site-search-results');
     trigger?.setAttribute('aria-label', t('label.searchBrand'));
+    const searchLabel = document.querySelector('.site-search-trigger-label');
+    if (searchLabel) searchLabel.textContent = t('label.searchBrand');
     input?.setAttribute('placeholder', t('label.searchResearch'));
     input?.setAttribute('aria-label', t('label.searchThisSite'));
     results?.setAttribute('aria-label', t('label.searchResults'));

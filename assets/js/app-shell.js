@@ -102,7 +102,10 @@ function buildColumns(nav, current, routeColumns = ROUTE_COLUMNS) {
     columns.append(section);
   }
 
-  nav.replaceChildren(columns);
+  /* The desktop site search sits at the top of the drawer (placed by
+     ui-upgrades.js); rebuilding the route columns must not wipe it. */
+  const search = nav.querySelector(':scope > .site-search');
+  nav.replaceChildren(...(search ? [search] : []), columns);
 }
 
 /* Separate sun and moon marks for the two theme columns. Unlike the
@@ -214,6 +217,9 @@ export function initAppShell() {
     if (event.target.closest('a')) setOpen(false);
   });
   document.addEventListener('keydown', (event) => {
+    /* First Escape closes an open search panel inside the drawer;
+       the search handler owns that keypress, the drawer stays open. */
+    if (event.key === 'Escape' && nav.querySelector('.site-search-panel:not([hidden])')) return;
     if (event.key === 'Escape' && document.body.hasAttribute('data-nav-open')) {
       setOpen(false, { returnFocus: true });
     }
