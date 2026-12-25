@@ -9,6 +9,28 @@ import { t, localeTag } from './i18n.js';
 import { inlineErrorState } from './brand-motion.js';
 
 const $ = (id) => document.getElementById(id);
+/* Inline stroke icons for the Memecoin Case controls — one small
+   helper so search/filter/sort/show-more share the same language. */
+const CASE_ICONS = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+  sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  chain: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6L12.5 17.5"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  pulse: '<path d="M3 12h4l2.5-6 4 12L16 12h5"/>',
+  reset: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  sort: '<path d="M8 5v14M5 8l3-3 3 3M16 19V5M13 16l3 3 3-3"/>',
+};
+function caseIcon(name, className = 'case-btn-icon') {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('class', className);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = CASE_ICONS[name] || '';
+  return svg;
+}
 const state = {
   data: null,
   mcap: null, // total memecoin market-cap series (memecoin-market-cap.json)
@@ -117,7 +139,7 @@ function renderFilters() {
     renderBoard();
   });
 
-  const labelled = (label, control) => el('label', { class: 'study-filter-field' }, el('span', {}, label), control);
+  const labelled = (label, control, icon, tone) => el('label', { class: 'study-filter-field' }, el('span', { class: 'study-field-label' }, el('span', { class: `study-field-icon is-${tone}` }, caseIcon(icon)), label), control);
   /* Sheet portals to <body>: the panel's backdrop-filter would otherwise
      become the containing block and shrink/offset the fixed popup. */
   document.querySelectorAll('.study-filter-sheet,.study-filter-backdrop').forEach((node) => node.remove());
@@ -126,10 +148,7 @@ function renderFilters() {
      in a popup sheet so the board opens with just search + filter. */
   const activeCount = [state.filters.chain, state.filters.era, state.filters.status]
     .filter((value) => value !== 'all').length;
-  const funnel = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  funnel.setAttribute('viewBox', '0 0 24 24');
-  funnel.setAttribute('aria-hidden', 'true');
-  funnel.innerHTML = '<path d="M3 5h18l-7 8v5l-4 2v-7L3 5Z"/>';
+  const funnel = caseIcon('sliders');
   const filterBtn = el('button', {
     class: 'study-filter-btn',
     type: 'button',
@@ -143,8 +162,8 @@ function renderFilters() {
 
   const sheet = el('div', { class: 'study-filter-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('cases.filter'), hidden: true },
     el('div', { class: 'study-filter-sheet-head' },
-      el('strong', {}, t('cases.filter')),
-      el('button', { class: 'study-filter-close', type: 'button', 'aria-label': t('cases.done') }, '×'),
+      el('span', { class: 'study-sheet-title' }, el('span', { class: 'study-sheet-icon' }, caseIcon('sliders')), el('strong', {}, t('cases.filter'))),
+      el('button', { class: 'study-filter-close', type: 'button', 'aria-label': t('cases.done') }, caseIcon('x')),
     ),
     labelled(t('label.chain', 'Chain'), buildSelect({
       value: state.filters.chain,
@@ -152,24 +171,24 @@ function renderFilters() {
       ariaLabel: t('label.chain'),
       icon: 'clock',
       onChange: (value) => { state.filters.chain = value; syncBadge(); renderBoard(); },
-    })),
+    }), 'chain', 'blue'),
     labelled(t('cases.filterEra', 'Era'), buildSelect({
       value: state.filters.era,
       options: eraOptions,
       ariaLabel: t('cases.filterEra'),
       icon: 'calendar',
       onChange: (value) => { state.filters.era = value; syncBadge(); renderBoard(); },
-    })),
+    }), 'calendar', 'amber'),
     labelled(t('cases.filterStatus', 'Status'), buildSelect({
       value: state.filters.status,
       options: statusOptions,
       ariaLabel: t('cases.filterStatus'),
       icon: 'clock',
       onChange: (value) => { state.filters.status = value; syncBadge(); renderBoard(); },
-    })),
+    }), 'pulse', 'emerald'),
     el('div', { class: 'study-filter-sheet-actions' },
-      el('button', { class: 'btn study-filter-reset', type: 'button' }, t('common.reset')),
-      el('button', { class: 'btn study-filter-done', type: 'button' }, t('cases.done')),
+      el('button', { class: 'btn study-filter-reset', type: 'button' }, caseIcon('reset'), t('common.reset')),
+      el('button', { class: 'btn study-filter-done', type: 'button' }, caseIcon('check'), t('cases.done')),
     ),
   );
   const backdrop = el('div', { class: 'study-filter-backdrop', hidden: true });
@@ -205,7 +224,8 @@ function renderFilters() {
     if (event.key === 'Escape') setOpen(false);
   });
 
-  $('studyFilters').replaceChildren(search, filterBtn);
+  const searchWrap = el('span', { class: 'study-search-wrap' }, caseIcon('search', 'case-btn-icon study-search-icon'), search);
+  $('studyFilters').replaceChildren(searchWrap, filterBtn);
   document.body.append(backdrop, sheet);
 }
 
@@ -246,7 +266,7 @@ function sortHeader(label, key, numeric = false) {
     class: 'th-sort',
     type: 'button',
     'data-dir': active ? (state.sort.dir === -1 ? 'desc' : 'asc') : '',
-  }, label);
+  }, el('span', {}, label), caseIcon('sort', 'case-btn-icon th-sort-icon'));
   button.addEventListener('click', () => {
     if (state.sort.key === key) state.sort.dir *= -1;
     else state.sort = { key, dir: -1 };
@@ -341,10 +361,10 @@ function renderBoard() {
         .replace('{shown}', String(visible.length))
         .replace('{total}', String(rows.length))),
       el('button', {
-        class: 'btn',
+        class: 'btn study-more-btn',
         type: 'button',
         onclick: () => { state.boardLimit += 50; renderBoard(); },
-      }, t('cases.showMore')),
+      }, caseIcon('chevron'), t('cases.showMore')),
     ));
   }
   $('studyBoard').replaceChildren(wrap);

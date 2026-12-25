@@ -8564,3 +8564,48 @@ button,input,select,textarea{font-family:var(--font-body)}
   font-variant-numeric:tabular-nums;
 }
 .chart-axis-label{font-size:11px}
+
+/* Memecoin Case buttons — icon language (akk 25 Dec 2026): gradient
+   filter tile, icon search, icon sheet fields/actions, sort + show-more
+   glyphs. Layout unchanged, icons only + cool hover/active states. */
+.case-btn-icon{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.study-search-wrap{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.study-search-icon{position:absolute;left:13px;z-index:1;color:var(--muted);pointer-events:none}
+.study-search-wrap .study-search{width:100%;padding-left:40px}
+.study-search-wrap:focus-within .study-search-icon{color:var(--chart-1,#3b82f6)}
+.study-filter-btn{background:linear-gradient(135deg,#2563eb,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgb(37 99 235/.35);transition:transform .16s ease,box-shadow .16s ease}
+.study-filter-btn:hover,.study-filter-btn:focus-visible{border-color:transparent;transform:translateY(-1px);box-shadow:0 12px 26px rgb(124 58 237/.42)}
+.study-filter-btn:active{transform:scale(.96)}
+.study-filter-btn[aria-expanded="true"]{box-shadow:0 0 0 3px rgb(59 130 246/.35),0 12px 26px rgb(124 58 237/.42)}
+.study-filter-count{background:#f59e0b;box-shadow:0 4px 10px rgb(245 158 11/.45)}
+.study-sheet-title{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.study-sheet-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 8px 18px rgb(37 99 235/.32)}
+.study-filter-close{display:grid;place-items:center;border:1px solid var(--border);background:var(--plane);transition:transform .16s ease,color .16s ease,border-color .16s ease}
+.study-filter-close:hover{color:var(--ink);border-color:var(--chart-1,#3b82f6);transform:rotate(90deg)}
+.study-field-label{display:inline-flex;align-items:center;gap:8px}
+.study-field-icon{width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:8px}
+.study-field-icon .case-btn-icon{width:14px;height:14px}
+.study-field-icon.is-blue{color:#60a5fa;background:rgb(59 130 246/.14)}
+.study-field-icon.is-amber{color:#fbbf24;background:rgb(245 158 11/.14)}
+.study-field-icon.is-emerald{color:#34d399;background:rgb(16 185 129/.14)}
+.study-filter-sheet-actions .btn{display:inline-flex;align-items:center;gap:8px;transition:transform .16s ease,box-shadow .16s ease}
+.study-filter-sheet-actions .btn:active{transform:scale(.97)}
+.study-filter-reset:hover .case-btn-icon{transform:rotate(-120deg)}
+.study-filter-reset .case-btn-icon{transition:transform .3s ease}
+.study-filter-done{background:linear-gradient(135deg,#2563eb,#7c3aed);border-color:transparent;box-shadow:0 8px 20px rgb(37 99 235/.32)}
+.th-sort{display:inline-flex;align-items:center;gap:5px}
+.th-sort::after{content:none!important}
+.th-sort-icon{width:13px;height:13px;opacity:.45;transition:opacity .16s ease,transform .16s ease}
+.th-sort:hover .th-sort-icon{opacity:.9}
+.th-sort[data-dir="desc"] .th-sort-icon,.th-sort[data-dir="asc"] .th-sort-icon{opacity:1;color:var(--chart-1,#3b82f6)}
+.th-sort[data-dir="asc"] .th-sort-icon{transform:scaleY(-1)}
+.study-status{display:inline-flex;align-items:center;gap:6px}
+.study-status::before{content:'';width:7px;height:7px;flex:none;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.study-more-btn{display:inline-flex;align-items:center;gap:8px;border-color:color-mix(in srgb,var(--chart-1,#3b82f6) 55%,transparent);color:var(--ink);background:linear-gradient(135deg,rgb(37 99 235/.16),rgb(124 58 237/.16));transition:transform .16s ease,box-shadow .16s ease}
+.study-more-btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgb(37 99 235/.25)}
+.study-more-btn:active{transform:scale(.97)}
+.study-more-btn .case-btn-icon{transition:transform .2s ease}
+.study-more-btn:hover .case-btn-icon{transform:translateY(2px)}
+[data-peak-scale]{display:inline-flex;align-items:center;gap:6px}
+[data-peak-scale] .case-btn-icon{width:14px;height:14px}
+@media (prefers-reduced-motion:reduce){.study-filter-btn,.study-filter-close,.study-more-btn,.study-filter-reset .case-btn-icon{transition:none}.study-filter-close:hover,.study-more-btn:hover{transform:none}}
