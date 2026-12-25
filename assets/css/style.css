@@ -8472,3 +8472,73 @@ html.cb-route-pending.pt-enter main { animation: none; }
   .cases-hero .hero-kpis article { padding: var(--space-3); }
   .cases-hero .hero-kpis strong { font-size: clamp(16px, 5vw, 19px); }
 }
+
+/* Memecoin Case board: search + one filter icon button; Chain/Era/Status
+   live in a popup sheet (bottom sheet on phone, centered panel desktop). */
+.study-filters{flex-wrap:nowrap}
+.study-search{flex:1 1 auto;min-height:44px;border-radius:12px;font-size:14px}
+.study-filter-btn{position:relative;flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);border:1px solid var(--border);border-radius:12px;background:var(--plane);cursor:pointer}
+.study-filter-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.study-filter-btn:hover,.study-filter-btn:focus-visible{border-color:var(--chart-1,#3b82f6);outline:none}
+.study-filter-count{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#2563eb;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.study-filter-backdrop{position:fixed;inset:0;z-index:79;background:rgb(0 0 0/.45)}
+.study-filter-sheet{position:fixed;z-index:80;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 32px));display:grid;gap:14px;padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:0 24px 60px rgb(0 0 0/.4)}
+.study-filter-sheet[hidden],.study-filter-backdrop[hidden]{display:none}
+.study-filter-sheet-head{display:flex;align-items:center;justify-content:space-between}
+.study-filter-sheet-head strong{font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-size:17px;letter-spacing:-.01em}
+.study-filter-close{width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.study-filter-sheet .study-filter-field{gap:6px}
+.study-filter-sheet .select-box{width:100%;min-height:44px}
+.study-filter-sheet .select-box select{flex:1;min-width:0}
+.study-filter-sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.study-filter-sheet-actions .btn{min-height:44px;font-weight:700;justify-content:center}
+.study-filter-done{background:#2563eb;border-color:#2563eb;color:#fff}
+body.study-filter-open{overflow:hidden}
+@media(max-width:640px){
+ .study-filter-sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;border-radius:22px 22px 0 0;border-bottom:0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .study-filter-sheet{animation:study-filter-in .22s cubic-bezier(.22,1,.36,1)}
+ @keyframes study-filter-in{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+}
+.study-filter-sheet .select-box>select{font-size:14px;min-height:42px}
+.study-filter-sheet{background:#11141A}
+:root[data-theme="light"] .study-filter-sheet{background:#fff}
+.study-filters{display:flex!important;flex-wrap:nowrap;gap:10px;align-items:center}
+.study-filters .study-search{width:auto;flex:1 1 auto;min-width:0}
+
+/* ============================================================
+   Global typography system (single source of truth)
+   Display: Space Grotesk 700, tracking-tight — every heading,
+   panel/chart/card title, brand lockup.
+   Body/UI: Inter — copy, labels, controls, tables.
+   Data: JetBrains Mono tabular-nums — numbers, KPI values,
+   axis ticks, dates, deltas, code.
+   This layer supersedes the serif panel-title round and the
+   .num sans override so every route reads as one system.
+   ============================================================ */
+:root{
+  --font:"Inter","Geist","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Geist","Segoe UI",system-ui,sans-serif;
+  --font-title:"Space Grotesk","Geist",ui-sans-serif,system-ui,sans-serif;
+  --font-display:"Space Grotesk","Geist",ui-sans-serif,system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
+  --font-outlier:"JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
+}
+body{font-family:var(--font-body)}
+h1,h2,h3,h4,
+.brand h1,.route-hero h2,.doc-title,.command-copy h2,
+.panel-head h2,.panel>h2,.doc-section>h2,
+.airdrop-card-head strong,.nft-card-title,.case-card-name{
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:-0.02em;
+}
+button,input,select,textarea{font-family:var(--font-body)}
+.num,.kpi-val,.evidence-value,.valuation-value,.flow-value,
+.rank-card-metrics dd,.doc-meta strong,
+.hero-kpis strong,.chart-axis-label,code,pre,kbd{
+  font-family:var(--font-mono);
+  font-variant-numeric:tabular-nums;
+}
+.chart-axis-label{font-size:11px}

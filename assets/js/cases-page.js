@@ -52,12 +52,12 @@ function renderKpis() {
   if (!state.data) return;
   if (!pk.steps) buildPeakSteps();
   const latestPeak = pk.steps?.[pk.steps.length - 1];
-  $('kpiCasesLabel').textContent = t('cases.studyCases');
+  $('kpiCasesLabel').textContent = t('cases.memecoinCase');
   $('kpiCasesSub').textContent = t('cases.kpiCasesSub');
   $('kpiPeakLabel').textContent = t('cases.kpiPeakShort');
   $('peakChartTitle').textContent = t('cases.kpiPeak');
   $('peakChartSub').textContent = t('cases.cumulativePeakSub');
-  $('studyBoardTitle').textContent = t('cases.studyCases');
+  $('studyBoardTitle').textContent = t('cases.memecoinCase');
   $('kpiCount').textContent = String(state.data.cases.length);
   $('kpiTotal').textContent = fmtUsd(
     knownPeakRows().reduce((sum, row) => sum + row.peakMarketCapUsd, 0),
@@ -122,30 +122,95 @@ function renderFilters() {
   });
 
   const labelled = (label, control) => el('label', { class: 'study-filter-field' }, el('span', {}, label), control);
-  $('studyFilters').replaceChildren(
+  /* Sheet portals to <body>: the panel's backdrop-filter would otherwise
+     become the containing block and shrink/offset the fixed popup. */
+  document.querySelectorAll('.study-filter-sheet,.study-filter-backdrop').forEach((node) => node.remove());
+
+  /* Chain / Era / Status collapse into one icon button; the selects live
+     in a popup sheet so the board opens with just search + filter. */
+  const activeCount = [state.filters.chain, state.filters.era, state.filters.status]
+    .filter((value) => value !== 'all').length;
+  const funnel = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  funnel.setAttribute('viewBox', '0 0 24 24');
+  funnel.setAttribute('aria-hidden', 'true');
+  funnel.innerHTML = '<path d="M3 5h18l-7 8v5l-4 2v-7L3 5Z"/>';
+  const filterBtn = el('button', {
+    class: 'study-filter-btn',
+    type: 'button',
+    'aria-label': t('cases.filter'),
+    title: t('cases.filter'),
+    'aria-haspopup': 'dialog',
+    'aria-expanded': 'false',
+  }, funnel, activeCount
+    ? el('span', { class: 'study-filter-count num' }, String(activeCount))
+    : null);
+
+  const sheet = el('div', { class: 'study-filter-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('cases.filter'), hidden: true },
+    el('div', { class: 'study-filter-sheet-head' },
+      el('strong', {}, t('cases.filter')),
+      el('button', { class: 'study-filter-close', type: 'button', 'aria-label': t('cases.done') }, '×'),
+    ),
     labelled(t('label.chain', 'Chain'), buildSelect({
       value: state.filters.chain,
       options: chainOptions,
       ariaLabel: t('label.chain'),
       icon: 'clock',
-      onChange: (value) => { state.filters.chain = value; renderBoard(); },
+      onChange: (value) => { state.filters.chain = value; syncBadge(); renderBoard(); },
     })),
     labelled(t('cases.filterEra', 'Era'), buildSelect({
       value: state.filters.era,
       options: eraOptions,
       ariaLabel: t('cases.filterEra'),
       icon: 'calendar',
-      onChange: (value) => { state.filters.era = value; renderBoard(); },
+      onChange: (value) => { state.filters.era = value; syncBadge(); renderBoard(); },
     })),
     labelled(t('cases.filterStatus', 'Status'), buildSelect({
       value: state.filters.status,
       options: statusOptions,
       ariaLabel: t('cases.filterStatus'),
       icon: 'clock',
-      onChange: (value) => { state.filters.status = value; renderBoard(); },
+      onChange: (value) => { state.filters.status = value; syncBadge(); renderBoard(); },
     })),
-    search,
+    el('div', { class: 'study-filter-sheet-actions' },
+      el('button', { class: 'btn study-filter-reset', type: 'button' }, t('common.reset')),
+      el('button', { class: 'btn study-filter-done', type: 'button' }, t('cases.done')),
+    ),
   );
+  const backdrop = el('div', { class: 'study-filter-backdrop', hidden: true });
+
+  function syncBadge() {
+    const count = [state.filters.chain, state.filters.era, state.filters.status]
+      .filter((value) => value !== 'all').length;
+    filterBtn.querySelector('.study-filter-count')?.remove();
+    if (count) filterBtn.append(el('span', { class: 'study-filter-count num' }, String(count)));
+  }
+  function setOpen(open) {
+    sheet.hidden = !open;
+    backdrop.hidden = !open;
+    filterBtn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('study-filter-open', open);
+    if (open) sheet.querySelector('select')?.focus();
+    else filterBtn.focus();
+  }
+  filterBtn.addEventListener('click', () => setOpen(sheet.hidden));
+  backdrop.addEventListener('click', () => setOpen(false));
+  sheet.querySelector('.study-filter-close').addEventListener('click', () => setOpen(false));
+  sheet.querySelector('.study-filter-done').addEventListener('click', () => setOpen(false));
+  sheet.querySelector('.study-filter-reset').addEventListener('click', () => {
+    state.filters.chain = 'all';
+    state.filters.era = 'all';
+    state.filters.status = 'all';
+    renderFilters();
+    renderBoard();
+    /* renderFilters rebuilt the sheet closed; reopen so Reset is visible. */
+    document.querySelector('.study-filter-btn')?.click();
+  });
+  sheet.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+
+  $('studyFilters').replaceChildren(search, filterBtn);
+  document.body.append(backdrop, sheet);
 }
 
 function filteredRows() {
