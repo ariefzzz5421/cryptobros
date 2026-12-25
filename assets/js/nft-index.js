@@ -891,7 +891,9 @@ function renderMarketFooter() {
   const stale = latestMs != null && (Date.now() - latestMs) > 7 * 86_400_000;
   const anchor = mc.data.anchor;
   host.replaceChildren(
-    el('span', { class: 'nftm-source' }, `Source: ${mc.data.provider || '—'}`),
+    el('span', { class: 'nftm-source' },
+      el('img', { class: 'chart-source-logo', src: '/assets/img/sources/coingecko.svg', alt: '', width: 16, height: 16, loading: 'lazy', decoding: 'async', onerror: (e) => e.currentTarget.remove() }),
+      el('span', {}, `Source: ${mc.data.provider || '—'}`)),
     stale
       ? el('span', { class: 'nftm-snapshot-badge num' },
         `Snapshot${latestMs ? ` · ${fmtMs(latestMs)}` : ''}`)
@@ -1216,7 +1218,10 @@ function renderFloorChart() {
   });
 
   host.replaceChildren(el('div', {}, header, stage,
-    el('p', { class: 'nftf-source' }, 'Source: CoinGecko NFT API · OpenSea fallback · historical peaks from sourced research')));
+    el('p', { class: 'nftf-source' },
+      el('img', { class: 'chart-source-logo', src: '/assets/img/sources/coingecko.svg', alt: '', width: 16, height: 16, loading: 'lazy', decoding: 'async', onerror: (e) => e.currentTarget.remove() }),
+      el('img', { class: 'chart-source-logo', src: '/assets/img/sources/opensea.svg', alt: '', width: 16, height: 16, loading: 'lazy', decoding: 'async', onerror: (e) => e.currentTarget.remove() }),
+      el('span', {}, 'Source: CoinGecko NFT API · OpenSea fallback · historical peaks from sourced research'))));
   select(Math.min(fcState.selected, count - 1));
   applyZoom();
 }

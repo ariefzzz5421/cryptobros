@@ -7256,6 +7256,8 @@ body[data-case] .source-links .source-logo-wrap { border: 0; background: transpa
   border-top: 1px solid var(--border);
   color: var(--muted); font-size: 12px;
 }
+.nftm-source, .nft-floor-panel .nftf-source { display: inline-flex; align-items: flex-start; gap: 7px; min-width: 0; }
+.chart-source-logo { width: 16px; height: 16px; flex: none; margin-top: 1px; border-radius: 50%; object-fit: contain; display: block; }
 .nftm-snapshot-badge {
   padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px;
   font-family: 'JetBrains Mono', ui-monospace, monospace;

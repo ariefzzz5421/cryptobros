@@ -855,7 +855,8 @@ function renderPeakFooter() {
   const anchor = state.mcap.anchor;
   host.replaceChildren(
     el('span', { class: 'nftm-source' },
-      `${t('common.source')}: ${state.mcap.provider || '—'} (2020–Oct 2021: Dogecoin-only proxy)`),
+      el('img', { class: 'chart-source-logo', src: '/assets/img/sources/coingecko.svg', alt: '', width: 16, height: 16, loading: 'lazy', decoding: 'async', onerror: (e) => e.currentTarget.remove() }),
+      el('span', {}, `${t('common.source')}: ${state.mcap.provider || '—'} (2020–Oct 2021: Dogecoin-only proxy)`)),
     stale
       ? el('span', { class: 'nftm-snapshot-badge num' }, `${t('common.snapshot')} · ${fmtMs(asOfMs)}`)
       : null,
