@@ -299,7 +299,7 @@ function mcEntryAt(ms) {
 let mcMeasureCtx = null;
 function mcLabelWidth(text) {
   if (!mcMeasureCtx) mcMeasureCtx = document.createElement('canvas').getContext('2d');
-  mcMeasureCtx.font = '10px Inter, Geist, sans-serif';
+  mcMeasureCtx.font = '12px Inter, Geist, sans-serif'; /* .chart-shadcn .chart-axis-label is 12px */
   return mcMeasureCtx.measureText(text).width;
 }
 
@@ -330,7 +330,7 @@ function renderMarketChart() {
 
   const width = Math.max(300, host.clientWidth || 720);
   const height = width < 560 ? 340 : 400;
-  const view = { left: width < 560 ? 46 : 54, right: 16, top: 14, bottom: 30 };
+  const view = { left: width < 560 ? 46 : 54, right: 18, top: 20, bottom: 30 };
   view.plotH = height - view.top - view.bottom;
 
   /* Round #57: the y-domain comes from the MEASURED series only.
@@ -353,7 +353,7 @@ function renderMarketChart() {
      render, so it tracks zoom. */
   const yTicks = mcLinearTicks(domainMax);
   const widestY = Math.max(...yTicks.map((tick) => mcLabelWidth(fmtUsdShort(tick))));
-  view.left = Math.max(width < 560 ? 46 : 54, Math.ceil(widestY) + 12);
+  view.left = Math.max(width < 560 ? 46 : 54, Math.ceil(widestY) + 14);
   view.plotW = width - view.left - view.right;
   const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
 
@@ -452,7 +452,9 @@ function renderMarketChart() {
     drawPoints.forEach((point, index) => {
       line += `${index ? 'L' : 'M'}${xFor(point.t).toFixed(1)} ${yFor(point.v).toFixed(1)}`;
     });
-    const area = `${line}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
+    const areaRight = Math.min(Math.max(xFor(drawPoints[drawPoints.length - 1].t), view.left), view.left + view.plotW);
+    const areaLeft = Math.min(Math.max(xFor(drawPoints[0].t), view.left), view.left + view.plotW);
+    const area = `${line}L${areaRight.toFixed(1)} ${view.top + view.plotH}L${areaLeft.toFixed(1)} ${view.top + view.plotH}Z`;
     plot.append(
       svgEl('path', { class: 'moment-area', d: area }),
       svgEl('path', { class: 'moment-line', d: line }),
@@ -471,12 +473,13 @@ function renderMarketChart() {
      leave the canvas). On the 2022 page it keeps its own scaled
      position, with the same drop-line. Tapping the chart near it
      pins it like any reading (nearest-entry selection). */
+  const overlay = svgEl('g', { class: 'nftm-overlay' });
   const anchorEntry = mc.entries.find((entry) => entry.anchor);
   if (anchorEntry && anchorEntry.t >= t0 && anchorEntry.t <= t1) {
     const ax = xForEntry(anchorEntry);
     const ay = yForEntry(anchorEntry);
     const labelOnLeft = ax > view.left + view.plotW - 90;
-    plot.append(
+    overlay.append(
       svgEl('line', { class: 'nftm-anchor-drop', x1: ax, x2: ax, y1: ay, y2: view.top + view.plotH }),
       ...(mc.mode === 'hub'
         ? [svgEl('line', { class: 'nftm-anchor-tick', x1: ax, x2: ax, y1: view.top - 6, y2: view.top })]
@@ -485,14 +488,15 @@ function renderMarketChart() {
       svgEl('circle', { class: 'nftm-anchor-dot', cx: ax, cy: ay, r: 5.5 }),
       svgEl('text', {
         class: 'nftm-anchor-label',
-        x: labelOnLeft ? ax - 15 : ax + 15, y: ay + 4,
+        x: labelOnLeft ? ax - 15 : ax + 15,
+        y: mc.mode === 'hub' ? ay + 28 : ay + 4,
         'text-anchor': labelOnLeft ? 'end' : 'start',
       }, fmtUsdShort(anchorEntry.v)),
     );
   }
 
   mc.hoverLayer = svgEl('g', { class: 'moment-hover-layer' });
-  plot.append(mc.hoverLayer);
+  overlay.append(mc.hoverLayer);
 
   /* The pinned entry's crosshair + marker, when it sits inside the
      window: dashed guides (the Moment cursor's styling) run from
@@ -504,16 +508,16 @@ function renderMarketChart() {
   if (selected && selected.t >= t0 && selected.t <= t1) {
     const sx = xForEntry(selected);
     const sy = yForEntry(selected);
-    plot.append(
-      ...(selected.anchor ? [] : [
-        svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
-        svgEl('line', { class: 'moment-hover-line', x1: view.left, x2: sx, y1: sy, y2: sy }),
-      ]),
-      svgEl('circle', { class: 'peak-sel-ring', cx: sx, cy: sy, r: 11 }),
-      svgEl('circle', { class: 'peak-sel-dot', cx: sx, cy: sy, r: 6 }),
-    );
+    mc.selEls = {
+      v: svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
+      h: svgEl('line', { class: 'moment-hover-line', x1: view.left, x2: sx, y1: sy, y2: sy }),
+      ring: svgEl('circle', { class: 'peak-sel-ring', cx: sx, cy: sy, r: 11 }),
+      dot: svgEl('circle', { class: 'peak-sel-dot', cx: sx, cy: sy, r: 6 }),
+    };
+    if (selected.anchor) { mc.selEls.v.style.display = 'none'; mc.selEls.h.style.display = 'none'; }
+    overlay.append(mc.selEls.v, mc.selEls.h, mc.selEls.ring, mc.selEls.dot);
   }
-  svg.append(plot);
+  svg.append(plot, overlay);
 
   if (mc.mode !== 'anchor') {
     const svgX = (clientX) => {
@@ -529,7 +533,7 @@ function renderMarketChart() {
       try { event.target.setPointerCapture?.(event.pointerId); } catch { /* older engines */ }
       mcPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (mcPointers.size === 1) {
-        mcGesture = { moved: false, winT0: mc.geom.t0, span: mc.geom.t1 - mc.geom.t0, x0: event.clientX };
+        mcGesture = { moved: false, zoomed: Boolean(mc.zoom), winT0: mc.geom.t0, span: mc.geom.t1 - mc.geom.t0, x0: event.clientX };
       } else if (mcPointers.size === 2) {
         const [a, b] = [...mcPointers.values()];
         mcGesture = {
@@ -562,6 +566,30 @@ function renderMarketChart() {
         if (Math.abs(dx) > 4) mcGesture.moved = true;
         if (mcGesture.moved) {
           host.classList.add('is-dragging');
+          if (!mcGesture.zoomed) {
+            /* Full span: dragging scrubs the pinned reading along
+               the line in place (no re-render, so pointer capture
+               survives); release commits via endPointer. */
+            const index = mcEntryAt(msAtClientX(event.clientX));
+            if (index !== mc.selected) {
+              mc.selected = index;
+              const entry = mc.entries[index];
+              const x = geom.xForEntry(entry);
+              const y = geom.yForEntry(entry);
+              if (mc.selEls) {
+                mc.selEls.v.setAttribute('x1', x); mc.selEls.v.setAttribute('x2', x);
+                mc.selEls.h.setAttribute('x2', x);
+                mc.selEls.h.setAttribute('y1', y); mc.selEls.h.setAttribute('y2', y);
+                mc.selEls.v.style.display = entry.anchor ? 'none' : '';
+                mc.selEls.h.style.display = entry.anchor ? 'none' : '';
+                mc.selEls.ring.setAttribute('cx', x); mc.selEls.ring.setAttribute('cy', y);
+                mc.selEls.dot.setAttribute('cx', x); mc.selEls.dot.setAttribute('cy', y);
+              }
+              mcSyncCursor();
+              renderMarketReadout();
+            }
+            return;
+          }
           const rect = svg.getBoundingClientRect();
           const dMs = -((dx / rect.width) * geom.width / geom.view.plotW) * mcGesture.span;
           mcSetZoom(mcGesture.winT0 + dMs, mcGesture.span);
@@ -595,7 +623,7 @@ function renderMarketChart() {
       mcPointers.delete(event.pointerId);
       if (mcPointers.size === 1 && finished?.pinch) {
         const [remaining] = [...mcPointers.values()];
-        mcGesture = { moved: true, winT0: mc.geom.t0, span: mc.geom.t1 - mc.geom.t0, x0: remaining.x };
+        mcGesture = { moved: true, zoomed: true, winT0: mc.geom.t0, span: mc.geom.t1 - mc.geom.t0, x0: remaining.x };
         return;
       }
       if (mcPointers.size) return;
@@ -604,6 +632,7 @@ function renderMarketChart() {
       if (finished?.moved) {
         mcSuppressClick = true;
         setTimeout(() => { mcSuppressClick = false; }, 0);
+        if (!finished.zoomed && !finished.pinch) renderMarketChart();
       }
     };
     svg.addEventListener('pointerup', endPointer);
@@ -714,7 +743,7 @@ async function loadMarket() {
    so two painted labels can never touch.
    ============================================================ */
 
-const fcState = { selected: 0, zoom: null };
+const fcState = { selected: 0, zoom: null, touched: false };
 let fcApplyZoom = null;
 
 let fcMeasureCtx = null;
@@ -798,7 +827,11 @@ function renderFloorChart() {
       : { z0: clampedStart, z1: clampedStart + clampedSpan };
   };
 
+  if (phone && !fcState.touched && !fcState.zoom && count > 12) {
+    fcState.zoom = { z0: 0, z1: 12 };
+  }
   const stage = el('div', { class: `nftf-stage pz-stage${phone ? ' is-phone' : ''}` });
+  stage.style.touchAction = 'pan-y'; /* vertical page scroll passes; horizontal drag scrolls bars */
   const track = el('div', { class: 'nftf-track' });
   rows.forEach((row, index) => {
     const nameEl = el('span', { class: 'nftf-bar-name nftf-col-name' }, labels[index]);
@@ -872,7 +905,7 @@ function renderFloorChart() {
     try { event.target.setPointerCapture?.(event.pointerId); } catch { /* older engines */ }
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (pointers.size === 1) {
-      gesture = { moved: false, winZ0: zoomZ0(), span: zoomSpan(), x0: event.clientX };
+      gesture = { moved: false, zoomed: Boolean(fcState.zoom), winZ0: zoomZ0(), span: zoomSpan(), x0: event.clientX };
     } else if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
       gesture = {
@@ -903,10 +936,17 @@ function renderFloorChart() {
       if (Math.abs(dx) > 4) gesture.moved = true;
       if (gesture.moved) {
         stage.classList.add('is-dragging');
-        const box = stage.getBoundingClientRect();
-        const dCoord = -((dx / box.width) * gesture.span);
-        setZoom(gesture.winZ0 + dCoord, gesture.span);
-        scheduleApply();
+        fcState.touched = true;
+        if (gesture.zoomed) {
+          const box = stage.getBoundingClientRect();
+          const dCoord = -((dx / box.width) * gesture.span);
+          setZoom(gesture.winZ0 + dCoord, gesture.span);
+          scheduleApply();
+        }
+        /* Scroll preview: header follows the bar under the finger
+           while dragging, zoomed (scroll) or full span (scrub). */
+        const index = Math.min(Math.max(Math.floor(coordAtClientX(event.clientX)), 0), count - 1);
+        if (index !== fcState.selected) select(index);
       }
     }
   });
@@ -915,7 +955,7 @@ function renderFloorChart() {
     pointers.delete(event.pointerId);
     if (pointers.size === 1 && finished?.pinch) {
       const [remaining] = [...pointers.values()];
-      gesture = { moved: true, winZ0: zoomZ0(), span: zoomSpan(), x0: remaining.x };
+      gesture = { moved: true, zoomed: true, winZ0: zoomZ0(), span: zoomSpan(), x0: remaining.x };
       return;
     }
     if (pointers.size) return;
@@ -939,6 +979,7 @@ function renderFloorChart() {
   }, { passive: false });
   stage.addEventListener('dblclick', () => {
     if (!fcState.zoom) return;
+    fcState.touched = true;
     fcState.zoom = null;
     applyZoom();
   });
