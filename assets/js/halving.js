@@ -141,6 +141,9 @@ function dateForBlock(block) {
 
 const WINDOW_START_MS = ERA_START_MS[0];
 const WINDOW_END_MS = dateForBlock(FINAL_BLOCK);
+/* First-open preview ends at 2050 so the readable era is tidy on phone;
+   the full schedule still exists behind pan/zoom to the right. */
+const PREVIEW_END_MS = Date.UTC(2050, 0, 1);
 
 const fmtDateLong = (ms) => new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
@@ -198,9 +201,10 @@ function initSupplyChart() {
     view: null,
     /* Round #62: 'issuance' plots cumulative supply, 'reward' plots the
        block-subsidy staircase. The views share the selection and the
-       pan/zoom window (null = the full 2009→2140 span). */
+       pan/zoom window. First open previews 2009→2050; dragging pans
+       right through the full 2009→2140 schedule. */
     mode: 'issuance',
-    zoom: null,
+    zoom: { t0: WINDOW_START_MS, t1: PREVIEW_END_MS },
   };
 
   /* v8 §7.1 / Pattern A: the period can also be locked from a compact
@@ -314,8 +318,8 @@ function initSupplyChart() {
   );
 
   /* Pan + zoom (round #62), the Moment chart's model: state.zoom holds
-     the visible window in ms inside the full span; null is the full
-     span itself. The window never leaves [2009, ~2140] and never
+     the visible window in ms inside the full span; it starts as the
+     2009→2050 preview and null is the full span itself. The window never leaves [2009, ~2140] and never
      narrows below ~12 years, so at least three eras stay in view. */
   const MIN_ZOOM_SPAN_MS = 12 * 365.25 * 86_400_000;
   function setZoom(start, span) {
@@ -380,7 +384,21 @@ function initSupplyChart() {
   function renderReadout() {
     const halving = HALVINGS[state.selected];
     if (!halving) { readout.replaceChildren(); return; }
-    const cell = (label, value) => el('div', {}, el('span', {}, label), el('strong', { class: 'num' }, value));
+    const cellIcons = {
+      Halving: 'M12 2 3 7v10l9 5 9-5V7l-9-5ZM3 7l9 5 9-5M12 12v10',
+      Date: 'M5 5h14v16H5zM5 10h14M9 3v4M15 3v4',
+      Block: 'M12 2 3 7v10l9 5 9-5V7l-9-5ZM3 7l9 5 9-5M12 12v10',
+      'Block reward': 'M12 3v18M7 7c0-2 10-2 10 1s-10 3-10 6 10 3 10 1',
+      'BTC price at halving': 'M4 19V5M4 15c3-6 6 2 9-4 2-4 4-3 7-5',
+      'Supply at block': 'M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5',
+      'Share of cap': 'M12 3a9 9 0 1 0 9 9h-9V3Z',
+    };
+    const cell = (label, value) => el('div', {},
+      el('span', { class: 'halving-metric-label' },
+        svgEl('svg', { class: 'halving-metric-icon', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
+          svgEl('path', { d: cellIcons[label] || cellIcons.Block })),
+        label),
+      el('strong', { class: 'num' }, value));
     readout.replaceChildren(
       cell('Halving', `#${halving.n}${halving.done ? '' : ' · est.'}`),
       cell('Date', halving.dateLabel),
@@ -803,8 +821,7 @@ function initSupplyChart() {
     scheduleRender();
   }, { passive: false });
   svg.addEventListener('dblclick', () => {
-    if (!state.zoom) return;
-    state.zoom = null;
+    state.zoom = { t0: WINDOW_START_MS, t1: PREVIEW_END_MS };
     render();
   });
   svg.addEventListener('click', (event) => {
@@ -914,7 +931,10 @@ function initSupplyTitle() {
   if (!title) return;
   const halvingIndex = ESTIMATE.targetBlock / ERA_BLOCKS;
   const renderTitle = () => {
-    title.textContent = `${t('halving.nextTitle')} #${halvingIndex}`;
+    title.replaceChildren(
+      el('img', { class: 'halving-btc-icon is-title', src: '/assets/img/coins/majors/btc.png', alt: '', width: '26', height: '26', decoding: 'async' }),
+      el('span', {}, `${t('halving.nextTitle')} #${halvingIndex}`),
+    );
   };
   renderTitle();
   window.addEventListener('localechange', renderTitle);
