@@ -93,48 +93,7 @@ body.folder-open #methodBar{display:none!important}
 .signal.g{background:rgb(34 197 94/.16);color:#22c55e;border:1px solid rgb(34 197 94/.45)}.signal.g i{background:#22c55e}
 .signal.y{background:rgb(234 179 8/.14);color:#eab308;border:1px solid rgb(234 179 8/.45)}.signal.y i{background:#eab308}
 .signal.r{background:rgb(239 68 68/.14);color:#ef4444;border:1px solid rgb(239 68 68/.45)}.signal.r i{background:#ef4444}
-</style><script>try{var cbTheme=localStorage.getItem('heatmap-volume-theme');if(cbTheme!=='light'&&cbTheme!=='dark')cbTheme=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=cbTheme;document.documentElement.style.colorScheme=cbTheme}catch(e){}</script><link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261224a"><script>try{var cbRoute=+sessionStorage.getItem('cb-route-loading');var cbPt=+sessionStorage.getItem('cb-pt');var cbReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(cbPt){sessionStorage.removeItem('cb-pt');if(Date.now()-cbPt<10000&&!cbReduced){document.documentElement.classList.add('pt-enter')}}if(cbRoute&&(cbRoute===1||Date.now()-cbRoute<10000)&&!cbReduced){document.documentElement.classList.add('cb-route-pending');setTimeout(function(){document.documentElement.classList.remove('cb-route-pending')},1800)}}catch(e){}</script><link rel="stylesheet" href="/assets/css/ui-upgrades.css?v=20261224a"><style id="cb-redesign-css">
-/* cb-redesign v2 dashboard */
-body{background:#050b1d!important;color:#e8eefc}
-body .page-main{max-width:1180px;margin:auto;padding:0 16px 110px}
-body .card,body .folder,body .bar,body details,body .pillar,body .fstep{background:linear-gradient(160deg,rgba(21,38,84,.72),rgba(8,17,44,.88))!important;border:1px solid rgba(96,150,255,.16)!important;color:#e8eefc;box-shadow:0 14px 34px rgba(0,0,0,.28)}
-body .muted,body .sum,body .meta1{color:#9db1d8!important}
-body h1,body h2,body h3{color:#f4f8ff}
-.cb-hero{position:relative;overflow:hidden;border-radius:24px;padding:22px;margin:14px 0;background:radial-gradient(600px 260px at 85% 0,rgba(56,132,255,.35),transparent 60%),linear-gradient(140deg,#0a1a42,#050b1d);border:1px solid rgba(96,150,255,.22)}
-.cb-hero canvas{position:absolute;right:-30px;top:-40px;width:260px;height:260px;opacity:.55;pointer-events:none}
-.cb-hero h1{margin:0;font-size:clamp(30px,7vw,52px);letter-spacing:-.03em}
-.cb-kpis{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative}
-.cb-kpis span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700}
-.cb-seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:rgba(255,255,255,.06);padding:4px;border-radius:999px;margin:14px 0;position:sticky;top:64px;z-index:40;backdrop-filter:blur(14px)}
-.cb-seg button{border:0;background:transparent;color:#9db1d8;padding:11px 6px;border-radius:999px;font-weight:800;cursor:pointer;min-height:44px}
-.cb-seg button[aria-selected=true]{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.4)}
-#folders{display:none!important}
-body .grid{display:grid!important;grid-template-columns:1fr;gap:10px}body .filters{display:block!important}body.cb-radar-on .grid{display:none!important}
-@media(min-width:760px){body .grid{grid-template-columns:1fr 1fr}}
-@media(min-width:1080px){body .grid{grid-template-columns:repeat(3,1fr)}}
-body.cb-nft .grid{grid-template-columns:1fr 1fr}
-body .card{cursor:pointer;transition:transform .18s,border-color .18s;position:relative}
-body .card:hover{transform:translateY(-2px);border-color:rgba(96,180,255,.45)!important}
-body .card .acts .btn:not(.primary){display:none}
-body .card .acts .btn.primary{background:transparent;border:0;color:#5eb1ff;padding:4px 0;font-weight:800}
-.cb-score{font:900 22px ui-monospace,monospace;color:#fff}
-.cb-score small{font-size:11px;color:#8fa6cf}
-.cb-bm{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#cfe0ff;font-size:17px;cursor:pointer}
-.cb-bm[aria-pressed=true]{color:#fbbf24;border-color:#fbbf24}
-.cb-bottomnav{display:none}
-@media(max-width:760px){.cb-bottomnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:70;background:rgba(8,18,46,.92);backdrop-filter:blur(16px);border:1px solid rgba(96,150,255,.25);border-radius:20px;padding:6px}
-.cb-bottomnav a,.cb-bottomnav button{color:#cfe0ff;text-decoration:none;background:none;border:0;font:700 11px Inter,sans-serif;padding:9px 2px;text-align:center;border-radius:14px;cursor:pointer}
-.cb-seg{top:56px}}
-.cb-skel{height:150px;border-radius:18px;background:linear-gradient(100deg,rgba(255,255,255,.05) 40%,rgba(255,255,255,.13) 50%,rgba(255,255,255,.05) 60%);background-size:200% 100%;animation:cbsk 1s infinite}
-@keyframes cbsk{to{background-position:-200% 0}}
-.cb-radar{display:grid;place-items:center;margin:10px 0}
-.cb-check{list-style:none;padding:0;display:grid;gap:8px}
-.cb-check li{background:rgba(255,255,255,.05);border-radius:12px;padding:11px 13px}
-.cb-check label{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:24px}
-header{transition:padding .2s,background .2s}
-body.cb-scrolled header{background:rgba(5,11,29,.92)!important;backdrop-filter:blur(14px)}
-@media(prefers-reduced-motion:reduce){.cb-skel{animation:none}body .card{transition:none}}
-</style></head><body><header class="site-head"><div class="wrap head-inner"><a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44"><div><h1>Crypto Bros</h1><p class="brand-sub">Crypto market research</p></div></a><nav class="primary-nav"></nav><div class="head-actions"><div class="site-search" data-site-search><button class="site-search-trigger" type="button" aria-label="Search Crypto Bros" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg></button></div><button class="nav-launcher" type="button" data-nav-toggle aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation"><span class="nav-launcher-bars" aria-hidden="true"><span></span><span></span><span></span></span></button></div></div></header>
+</style><script>try{var cbTheme=localStorage.getItem('heatmap-volume-theme');if(cbTheme!=='light'&&cbTheme!=='dark')cbTheme=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=cbTheme;document.documentElement.style.colorScheme=cbTheme}catch(e){}</script><link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261224a"><script>try{var cbRoute=+sessionStorage.getItem('cb-route-loading');var cbPt=+sessionStorage.getItem('cb-pt');var cbReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(cbPt){sessionStorage.removeItem('cb-pt');if(Date.now()-cbPt<10000&&!cbReduced){document.documentElement.classList.add('pt-enter')}}if(cbRoute&&(cbRoute===1||Date.now()-cbRoute<10000)&&!cbReduced){document.documentElement.classList.add('cb-route-pending');setTimeout(function(){document.documentElement.classList.remove('cb-route-pending')},1800)}}catch(e){}</script><link rel="stylesheet" href="/assets/css/ui-upgrades.css?v=20261224a"></head><body><header class="site-head"><div class="wrap head-inner"><a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44"><div><h1>Crypto Bros</h1><p class="brand-sub">Crypto market research</p></div></a><nav class="primary-nav"></nav><div class="head-actions"><div class="site-search" data-site-search><button class="site-search-trigger" type="button" aria-label="Search Crypto Bros" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg></button></div><button class="nav-launcher" type="button" data-nav-toggle aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation"><span class="nav-launcher-bars" aria-hidden="true"><span></span><span></span><span></span></span></button></div></div></header>
 <main class="page-main"><nav class="crumb"><a href="/">Crypto Bros</a><span>/</span><span>Upcoming Project</span></nav>
 <h1>Upcoming Project</h1><p class="meta1">8 projects · 1 NFT · Checked 24 Dec 2026 · Methodology v2.0.0 · v2 re-scored 25 Dec 2026 · hype unmeasured (0 confirmed pts)</p>
 <div class="bar" id="methodBar"><span aria-hidden="true" style="display:inline-flex"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg></span><b>Methodology · v2.0.0</b><span class="macts"><button class="btn micon" id="readSkill" title="Read Skill" aria-label="Read Skill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></button></span></div>
@@ -252,60 +211,4 @@ back.onclick=()=>{document.body.classList.add('folder-mode');document.body.class
 $('tabs').addEventListener('click',()=>{document.body.classList.remove('folder-mode');document.body.classList.add('folder-open');back.hidden=false});
 })();
 
-</script><footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer><script type="module" src="/assets/js/theme.js?v=20261224a"></script><div class="cb-route-loader is-arrival" data-route-loader-static aria-hidden="true"><span class="cb-route-bar"></span><div class="cb-route-matrix"><span class="cb-matrix-loader" role="status" aria-label="Loading page"><span class="cb-logo-matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div><script>(function(){var b=document.getElementById('moreFilters'),f=document.querySelector('.filters>.frow');if(!b||!f)return;if(innerWidth<=640)f.appendChild(b);b.addEventListener('click',function(){if(innerWidth>640)return;var open=document.body.classList.toggle('filters-open');b.setAttribute('aria-expanded',open);});document.addEventListener('click',function(e){if(document.body.classList.contains('filters-open')&&!e.target.closest('.filters')){document.body.classList.remove('filters-open');b.setAttribute('aria-expanded','false');}});})();</script>
-<script id="cb-redesign-js">
-(function(){
-document.body.classList.add('cb-redesign');document.body.classList.remove('folder-mode');
-var main=document.querySelector('.page-main');if(!main)return;
-var h1=main.querySelector('h1'),meta=main.querySelector('.meta1');
-var hero=document.createElement('section');hero.className='cb-hero';
-hero.innerHTML='<canvas id="cbGlobe" width="520" height="520" aria-hidden="true"></canvas>';
-if(h1)hero.appendChild(h1); if(meta)hero.appendChild(meta);
-var cards=[].slice.call(document.querySelectorAll('.card'));
-var top=cards.reduce(function(a,c){return Math.max(a,+c.dataset.score||0)},0);
-var k=document.createElement('div');k.className='cb-kpis';
-k.innerHTML='<span>'+cards.length+' records</span><span>Top score '+top+'/100</span><span>Hype unmeasured</span><span>v2.0.0</span>';
-hero.appendChild(k); main.insertBefore(hero,main.children[1]||null);
-// globe wireframe
-var cv=document.getElementById('cbGlobe'),ctx=cv.getContext('2d'),t=0,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function globe(){ctx.clearRect(0,0,520,520);ctx.strokeStyle='rgba(110,180,255,.65)';ctx.lineWidth=1.4;
-for(var i=0;i<9;i++){ctx.beginPath();ctx.ellipse(260,260,190*Math.abs(Math.cos(t+i*Math.PI/9))+.1,190,0,0,7);ctx.stroke()}
-for(var j=-3;j<=3;j++){ctx.beginPath();ctx.ellipse(260,260+j*52,190*Math.cos(j*.32),42,0,0,7);ctx.stroke()}
-ctx.beginPath();ctx.arc(260,260,190,0,7);ctx.stroke();t+=.006;if(!rm)requestAnimationFrame(globe)}
-globe();
-// segmented tabs
-var seg=document.createElement('div');seg.className='cb-seg';seg.setAttribute('role','tablist');
-seg.innerHTML='<button role="tab" data-seg="projects" aria-selected="true">Projects</button><button role="tab" data-seg="nft" aria-selected="false">NFTs</button><button role="tab" data-seg="radar" aria-selected="false">Early Radar</button>';
-var folders=document.getElementById('folders'); if(folders)folders.after(seg);
-var radar=document.createElement('section');radar.id='cbRadar';radar.hidden=true;
-radar.innerHTML='<div class="card"><h3>Early Radar</h3><p class="sum">No Early Radar discoveries qualify yet under v2.0.0 evidence rules. Nothing is padded in.</p></div>';
-var grid=document.getElementById('grid'); if(grid)grid.after(radar);
-function show(mode){
- seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.seg===mode)});
- document.body.classList.toggle('cb-nft',mode==='nft');
- radar.hidden=mode!=='radar'; document.body.classList.toggle('cb-radar-on',mode==='radar');
- cards.forEach(function(c){var isNft=c.dataset.cat==='nft';c.hidden=mode==='nft'?!isNft:isNft;});
- var fb=document.getElementById('folderBack'); if(fb)fb.hidden=true;
-}
-seg.addEventListener('click',function(e){var b=e.target.closest('[data-seg]');if(b)show(b.dataset.seg)});
-// bookmarks + score + card click
-var saved={};try{saved=JSON.parse(localStorage.getItem('cb-bookmarks')||'{}')}catch(e){}
-cards.forEach(function(c){
- var head=c.querySelector('.chead');
- if(head){var s=document.createElement('span');s.className='cb-score';s.innerHTML=(c.dataset.score||'—')+'<small>/100</small>';head.appendChild(s)}
- var bm=document.createElement('button');bm.className='cb-bm';bm.textContent='★';bm.setAttribute('aria-label','Bookmark');bm.setAttribute('aria-pressed',!!saved[c.dataset.slug]);
- bm.onclick=function(ev){ev.stopPropagation();saved[c.dataset.slug]=!saved[c.dataset.slug];if(!saved[c.dataset.slug])delete saved[c.dataset.slug];localStorage.setItem('cb-bookmarks',JSON.stringify(saved));bm.setAttribute('aria-pressed',!!saved[c.dataset.slug])};
- c.appendChild(bm);
- c.addEventListener('click',function(ev){if(ev.target.closest('a,button'))return;var a=c.querySelector('.acts a.primary');if(a)location.href=a.href});
-});
-show(new URLSearchParams(location.search).get('cat')==='nft'?'nft':'projects');
-// bottom nav
-var nav=document.createElement('nav');nav.className='cb-bottomnav';nav.setAttribute('aria-label','Upcoming navigation');
-nav.innerHTML='<a href="/">Home</a><a href="/upcoming-project/">Upcoming</a><button id="cbSaved">★ Saved</button><button id="cbMethod">Method</button>';
-document.body.appendChild(nav);
-nav.querySelector('#cbSaved').onclick=function(){cards.forEach(function(c){c.hidden=!saved[c.dataset.slug]});radar.hidden=true;document.body.classList.remove('cb-radar-on');window.scrollTo({top:seg.offsetTop-70,behavior:rm?'auto':'smooth'})};
-nav.querySelector('#cbMethod').onclick=function(){var r=document.getElementById('readSkill');if(r)r.click()};
-addEventListener('scroll',function(){document.body.classList.toggle('cb-scrolled',scrollY>40)},{passive:true});
-})();
-</script>
-</body></html>
+</script><footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer><script type="module" src="/assets/js/theme.js?v=20261224a"></script><div class="cb-route-loader is-arrival" data-route-loader-static aria-hidden="true"><span class="cb-route-bar"></span><div class="cb-route-matrix"><span class="cb-matrix-loader" role="status" aria-label="Loading page"><span class="cb-logo-matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div><script>(function(){var b=document.getElementById('moreFilters'),f=document.querySelector('.filters>.frow');if(!b||!f)return;if(innerWidth<=640)f.appendChild(b);b.addEventListener('click',function(){if(innerWidth>640)return;var open=document.body.classList.toggle('filters-open');b.setAttribute('aria-expanded',open);});document.addEventListener('click',function(e){if(document.body.classList.contains('filters-open')&&!e.target.closest('.filters')){document.body.classList.remove('filters-open');b.setAttribute('aria-expanded','false');}});})();</script></body></html>
