@@ -7204,13 +7204,64 @@ body[data-case] .source-links .source-logo-wrap { border: 0; background: transpa
 .nft-controls { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 0 0 14px; }
 .nft-year-label { font-size: 13px; font-weight: 600; color: var(--muted); }
 
-/* Market-cap chart: reading dots + the isolated 2022 anchor. The
-   anchor is deliberately hollow — it is a documented peak standing
-   in an unmeasured gap, not a point on the measured line. */
-.nft-market-panel .nftm-point { fill: var(--panel); stroke: var(--accent2); stroke-width: 1.6; }
-.nft-market-panel .nftm-anchor-ring { fill: none; stroke: var(--accent2); stroke-width: 1.4; opacity: .55; }
-.nft-market-panel .nftm-anchor-dot { fill: var(--panel); stroke: var(--accent2); stroke-width: 2.4; }
-.nft-market-panel .nftm-anchor-label { fill: var(--ink); font: 600 12px 'JetBrains Mono', monospace; }
+/* Total NFT market cap card (25 Dec 2026 redesign): Space Grotesk
+   title, JetBrains Mono tabular numbers/axis/dates, single hero
+   readout, Linear|Log toggle, gradient area, source footer. The
+   documented 2022 peak is footer metadata — never plotted. */
+.nft-market-panel { padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px)); }
+.nft-market-panel .nftm-head { align-items: center; gap: 12px; }
+.nft-market-panel #nftmTitle {
+  font-family: "Space Grotesk", "Geist", ui-sans-serif, sans-serif;
+  font-weight: 700; letter-spacing: -0.02em;
+}
+.nftm-scale-toggle {
+  display: inline-flex; flex: none; padding: 2px; gap: 2px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface);
+}
+.nftm-scale-toggle button {
+  min-height: 28px; padding: 3px 12px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted); font: inherit;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.nftm-scale-toggle button.is-active { background: var(--ink); color: var(--plane); }
+.nftm-scale-toggle button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.nftm-hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 2px 0 10px; }
+.nftm-hero-value {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(26px, 6vw, 34px); font-weight: 700;
+  letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+}
+.nftm-hero-delta, .nftm-hero-date {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.nftm-hero-delta.is-up { color: var(--up, #16a34a); }
+.nftm-hero-delta.is-down { color: var(--down, #dc2626); }
+.nftm-hero-delta.is-flat, .nftm-hero-date { color: var(--muted); }
+.nft-market-panel .chart-axis-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px; font-variant-numeric: tabular-nums;
+}
+.nft-market-panel .chart-grid-line { opacity: .45; }
+.nft-market-panel .nftm-line { stroke: var(--chart-1); stroke-width: 2; }
+.nft-market-panel .nftm-area { fill: url(#nftm-area-gradient); stroke: none; }
+.nft-market-panel .nftm-area-stop-top { stop-color: var(--chart-1); stop-opacity: .28; }
+.nft-market-panel .nftm-area-stop-bottom { stop-color: var(--chart-1); stop-opacity: .02; }
+.nft-market-panel .nftm-terminal-dot { fill: var(--chart-1); stroke: var(--plane); stroke-width: 1.5; }
+.nftm-empty { margin: 0; padding: 28px 0; color: var(--muted); font-size: 13px; text-align: center; }
+.nftm-footer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  margin-top: 10px; padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 12px;
+}
+.nftm-snapshot-badge {
+  padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.nftm-peak-meta { font-variant-numeric: tabular-nums; }
 
 /* Peak-floor bar chart: selected-collection readout in akk's
    ledger format — identity, full-width peak row, then three
@@ -7322,16 +7373,14 @@ body[data-case] .source-links .source-logo-wrap { border: 0; background: transpa
 }
 
 /* Round #57: peak-floor USD parenthetical (the floor's value in
-   the ETH of its day, muted so the ETH figure stays primary), the
-   floor chart's phone mode (mark alone under each bar — the name
-   text is what collided), and the market anchor's drop-line/tick. */
+   the ETH of its day, muted so the ETH figure stays primary) and
+   the floor chart's phone mode (mark alone under each bar — the
+   name text is what collided). */
 .nft-peak-usd { color: var(--muted); font-weight: 400; }
 .nft-floor-panel .nftf-stage.is-phone .nftf-bar-meta { height: 30px; }
 .nft-floor-panel .nftf-stage.is-phone .nftf-bar-icon { top: 4px; width: 22px; height: 22px; }
 .nft-floor-panel .nftf-stage.is-phone .nftf-bar-mark { width: 22px; height: 22px; }
 .nft-floor-panel .nftf-stage.is-phone .nftf-bar-name { display: none; }
-.nft-market-panel .nftm-anchor-drop { stroke: var(--accent2); stroke-width: 1; stroke-dasharray: 3 5; opacity: .5; pointer-events: none; }
-.nft-market-panel .nftm-anchor-tick { stroke: var(--accent2); stroke-width: 1.4; pointer-events: none; }
 
 /* Round #58: the board's name truncates INSIDE its own cell. The
    name cell becomes a block-level flex filling the td, the

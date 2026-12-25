@@ -257,12 +257,12 @@ function renderUpdates() {
    values between them.
 
    The Apr 2022 boom peak (~$17B, two converging sources, recorded
-   in the data file) renders as an ISOLATED hollow anchor: no line
-   or area crosses the unmeasured 2022→2024 gap to reach it. The
-   y-domain is the measured series' own, so on the hub the anchor
-   pins to the plot's top edge at its true x with a dashed
-   drop-line to the axis; on the 2022 year page it stands alone in
-   its own domain — there is nothing verified to draw around it.
+   in the data file) is metadata only — never a plotted point. It
+   sits outside the measured series, so drawing it forced a
+   2022→2024 empty span and a marker pinned above the y-ceiling.
+   The chart plots ONE consistent measured series, sorted ascending
+   with invalid/null readings dropped, starting at its first valid
+   date; the documented peak is stated in the card footer.
    ============================================================ */
 
 const svgEl = (tag, attrs = {}, ...children) => {
@@ -282,6 +282,7 @@ const mc = {
   data: null, // baked file
   entries: null, // [{ t, v, anchor }] ascending — points + optional anchor
   mode: 'hub', // 'hub' | 'window' | 'anchor'
+  scale: 'linear', // 'linear' | 'log'
   zoom: null,
   selected: -1,
   geom: null,
@@ -300,23 +301,22 @@ function mcMode() {
 }
 
 function mcBuildEntries() {
-  const points = (mc.data?.points || []).map((point) => ({
-    t: Date.parse(`${point.date}T00:00:00Z`),
-    v: point.totalMarketCapUsd,
-    anchor: false,
-  }));
-  const anchor = mc.data?.anchor
-    ? {
-      t: Date.parse(`${mc.data.anchor.date}-01T00:00:00Z`),
-      v: mc.data.anchor.totalMarketCapUsd,
-      anchor: true,
-    }
-    : null;
+  /* One consistent measured series: finite positive readings only,
+     sorted ascending by timestamp, duplicate timestamps collapsed.
+     The documented 2022 anchor is NOT an entry — it is footer
+     metadata (see renderMarketFooter), never plotted. */
+  const byTime = new Map();
+  for (const point of mc.data?.points || []) {
+    const t = Date.parse(`${point.date}T00:00:00Z`);
+    const v = Number(point.totalMarketCapUsd);
+    if (Number.isFinite(t) && Number.isFinite(v) && v > 0) byTime.set(t, { t, v });
+  }
+  const points = [...byTime.values()].sort((a, b) => a.t - b.t);
   mc.mode = mcMode();
   if (mc.mode === 'hub') {
-    mc.entries = [...points, ...(anchor ? [anchor] : [])].sort((a, b) => a.t - b.t);
+    mc.entries = points;
   } else if (mc.mode === 'anchor') {
-    mc.entries = anchor ? [anchor] : [];
+    mc.entries = [];
   } else {
     const year = Number(PAGE_YEAR);
     mc.entries = points.filter((point) => new Date(point.t).getUTCFullYear() === year);
@@ -325,7 +325,7 @@ function mcBuildEntries() {
 }
 
 function mcBaseWindow() {
-  if (mc.mode === 'anchor') {
+  if (!mc.entries.length) {
     return { t0: Date.UTC(2022, 0, 1), t1: Date.UTC(2022, 11, 31) };
   }
   const first = mc.entries[0].t;
@@ -367,30 +367,66 @@ function mcEntryAt(ms) {
 let mcMeasureCtx = null;
 function mcLabelWidth(text) {
   if (!mcMeasureCtx) mcMeasureCtx = document.createElement('canvas').getContext('2d');
-  mcMeasureCtx.font = '12px Inter, Geist, sans-serif'; /* .chart-shadcn .chart-axis-label is 12px */
+  mcMeasureCtx.font = '11px "JetBrains Mono", monospace'; /* .nft-market-panel .chart-axis-label */
   return mcMeasureCtx.measureText(text).width;
 }
 
-function mcLinearTicks(domainMax) {
-  const mag = 10 ** Math.floor(Math.log10(domainMax / 4));
+/* Y scale from the VISIBLE filtered readings: linear gets ~20%
+   headroom rounded up to a clean tick; log guards <= 0 by only
+   ever seeing the validated positive series and snaps to whole
+   powers of ten. Returns { ticks, yFor } bound to the plot box. */
+function mcScale(visible, view) {
+  const values = visible.map((entry) => entry.v).filter((v) => Number.isFinite(v) && v > 0);
+  const maxV = Math.max(...values);
+  const minV = Math.min(...values);
+  if (mc.scale === 'log') {
+    /* Whole powers bracketing the data itself: $1.51B–$8.54B maps
+       to $1B–$10B (~17% headroom), not $100B. */
+    let lo = Math.floor(Math.log10(minV));
+    let hi = Math.ceil(Math.log10(maxV));
+    if (hi <= lo) hi = lo + 1;
+    const ticks = [];
+    for (let power = lo; power <= hi; power += 1) ticks.push(10 ** power);
+    const yFor = (v) => view.top + view.plotH
+      - ((Math.log10(Math.max(v, 10 ** lo)) - lo) / (hi - lo)) * view.plotH;
+    return { ticks, yFor };
+  }
+  /* Clean tick whose domain lands closest to max × 1.2 (never
+     below max × 1.05): $8.54B → $10.0B ceiling, 2.5B ticks. */
+  const target = maxV * 1.2;
+  const mag = 10 ** Math.floor(Math.log10(target / 5));
   let step = mag * 10;
+  let domainMax = Infinity;
   for (const factor of [1, 2, 2.5, 5, 10]) {
-    if (domainMax / (mag * factor) <= 6) { step = mag * factor; break; }
+    const candidateStep = mag * factor;
+    const candidateDomain = Math.ceil((maxV * 1.05) / candidateStep) * candidateStep;
+    if (candidateDomain / candidateStep > 6) continue;
+    if (Math.abs(candidateDomain - target) < Math.abs(domainMax - target)) {
+      step = candidateStep;
+      domainMax = candidateDomain;
+    }
   }
   const ticks = [];
   for (let v = 0; v <= domainMax + step * 0.001; v += step) ticks.push(v);
-  return ticks;
+  const yFor = (v) => view.top + view.plotH - (v / domainMax) * view.plotH;
+  return { ticks, yFor };
 }
 
-const mcDateLabel = (entry) => (entry.anchor
-  ? fmtMonth(mc.data.anchor.date, localeTag())
-  : fmtMs(entry.t));
+const mcDateLabel = (entry) => fmtMs(entry.t);
 
 function renderMarketChart() {
   const host = $('nftMarketChart');
   if (!host || !mc.data) return;
   if (!mc.entries) mcBuildEntries();
-  if (!mc.entries.length) return;
+  renderMarketFooter();
+  if (!mc.entries.length) {
+    /* 2022: no measured readings exist — the documented peak is
+       hero/footer metadata, not a disconnected plotted dot. */
+    host.replaceChildren(el('p', { class: 'nftm-empty' },
+      'No measured readings for 2022 in this series.'));
+    renderMarketHero();
+    return;
+  }
   const base = mcBaseWindow();
   if (mc.zoom) mcSetZoom(mc.zoom.t0, mc.zoom.t1 - mc.zoom.t0);
   const t0 = mc.zoom ? mc.zoom.t0 : base.t0;
@@ -401,38 +437,22 @@ function renderMarketChart() {
   const view = { left: width < 560 ? 46 : 54, right: 18, top: 20, bottom: 30 };
   view.plotH = height - view.top - view.bottom;
 
-  /* Round #57: the y-domain comes from the MEASURED series only.
-     The documented 2022 anchor (~$17B) used to set the scale and
-     squash the readings into the bottom third of the plot; it now
-     renders pinned at the top edge instead (below). On the 2022
-     page the anchor stands alone and keeps its own domain. */
-  const measured = mc.entries.filter((entry) => !entry.anchor);
-  const maxV = measured.length
-    ? Math.max(...measured.map((entry) => entry.v))
-    : Math.max(...mc.entries.map((entry) => entry.v));
-  const domainMax = maxV * 1.2;
-  const yFor = (v) => view.top + view.plotH - (v / domainMax) * view.plotH;
+  /* Y domain from the visible filtered readings only (dynamic,
+     ~20% headroom, clean tick — or whole powers of ten on Log).
+     No hardcoded ceiling, nothing plotted outside the plot. */
+  const visible = mc.entries.filter((entry) => entry.t >= t0 && entry.t <= t1);
+  const scaleSource = visible.length ? visible : mc.entries;
+  const { ticks: yTicks, yFor } = mcScale(scaleSource, view);
 
-  /* Round #57 (the round-#55 pattern): the left gutter is sized at
-     render time from the widest y label at the current scale,
-     measured in the axis font — the old fixed 46/54px gutter
-     clipped "$20.0B" to "20.0" on phones whose font metrics run
-     wider than the constants were tuned on. Recomputed on every
-     render, so it tracks zoom. */
-  const yTicks = mcLinearTicks(domainMax);
+  /* Left gutter sized from the widest y label in the axis font,
+     recomputed every render so it tracks scale/zoom — labels
+     never clip at the canvas edge. */
   const widestY = Math.max(...yTicks.map((tick) => mcLabelWidth(fmtUsdShort(tick))));
   view.left = Math.max(width < 560 ? 46 : 54, Math.ceil(widestY) + 14);
   view.plotW = width - view.left - view.right;
   const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
-
-  /* Entry positions: a reading sits at its scaled point; the hub
-     anchor keeps its true x (clamped inside the plot, as before)
-     but pins to the top edge, since its value is far above the
-     measured domain. */
-  const xForEntry = (entry) => (entry.anchor
-    ? Math.min(Math.max(xFor(entry.t), view.left + 26), view.left + view.plotW - 26)
-    : xFor(entry.t));
-  const yForEntry = (entry) => (entry.anchor && mc.mode === 'hub' ? view.top : yFor(entry.v));
+  const xForEntry = (entry) => xFor(entry.t);
+  const yForEntry = (entry) => yFor(entry.v);
   mc.geom = { xFor, yFor, xForEntry, yForEntry, view, width, height, t0, t1 };
 
   const svg = svgEl('svg', {
@@ -498,15 +518,18 @@ function renderMarketChart() {
     }
   }
 
-  svg.append(svgEl('defs', {},
+  const gradient = svgEl('linearGradient', { id: 'nftm-area-gradient', x1: '0', y1: '0', x2: '0', y2: '1' },
+    svgEl('stop', { offset: '0%', class: 'nftm-area-stop-top' }),
+    svgEl('stop', { offset: '100%', class: 'nftm-area-stop-bottom' }));
+  svg.append(svgEl('defs', {}, gradient,
     svgEl('clipPath', { id: 'nftm-plot-clip' },
       svgEl('rect', { x: view.left, y: view.top, width: view.plotW, height: view.plotH }))));
   const plot = svgEl('g', { 'clip-path': 'url(#nftm-plot-clip)' });
 
-  /* The measured line: readings only, extended one point past each
-     window edge so it spans the plot at any zoom. The anchor is
-     never a vertex — nothing connects across the gap. */
-  const readings = mc.entries.filter((entry) => !entry.anchor);
+  /* The measured line, extended one point past each window edge
+     so it spans the plot at any zoom. dot={false}: no per-reading
+     dots — only the active scrub dot and a subtle terminal dot. */
+  const readings = mc.entries;
   const inWindow = readings.filter((entry) => entry.t >= t0 && entry.t <= t1);
   if (inWindow.length) {
     const firstIdx = readings.indexOf(inWindow[0]);
@@ -524,70 +547,35 @@ function renderMarketChart() {
     const areaLeft = Math.min(Math.max(xFor(drawPoints[0].t), view.left), view.left + view.plotW);
     const area = `${line}L${areaRight.toFixed(1)} ${view.top + view.plotH}L${areaLeft.toFixed(1)} ${view.top + view.plotH}Z`;
     plot.append(
-      svgEl('path', { class: 'moment-area', d: area }),
-      svgEl('path', { class: 'moment-line', d: line }),
+      svgEl('path', { class: 'nftm-area', d: area }),
+      svgEl('path', { class: 'moment-line nftm-line', d: line }),
     );
-    for (const point of inWindow) {
-      plot.append(svgEl('circle', { class: 'nftm-point', cx: xFor(point.t), cy: yFor(point.v), r: 3 }));
-    }
+    const terminal = inWindow[inWindow.length - 1];
+    plot.append(svgEl('circle', {
+      class: 'nftm-terminal-dot', cx: xFor(terminal.t), cy: yFor(terminal.v), r: 3.5,
+    }));
   }
 
-  /* The isolated anchor: hollow marker at its true x, standing in
-     the unmeasured gap on the hub and alone on the 2022 page. On
-     the hub its value is far above the measured domain, so the
-     marker pins to the plot's top edge with a short upward tick;
-     a dashed drop-line runs from the marker down to the x-axis,
-     and the value label sits beside the marker (above it would
-     leave the canvas). On the 2022 page it keeps its own scaled
-     position, with the same drop-line. Tapping the chart near it
-     pins it like any reading (nearest-entry selection). */
   const overlay = svgEl('g', { class: 'nftm-overlay' });
-  const anchorEntry = mc.entries.find((entry) => entry.anchor);
-  if (anchorEntry && anchorEntry.t >= t0 && anchorEntry.t <= t1) {
-    const ax = xForEntry(anchorEntry);
-    const ay = yForEntry(anchorEntry);
-    const labelOnLeft = ax > view.left + view.plotW - 90;
-    overlay.append(
-      svgEl('line', { class: 'nftm-anchor-drop', x1: ax, x2: ax, y1: ay, y2: view.top + view.plotH }),
-      ...(mc.mode === 'hub'
-        ? [svgEl('line', { class: 'nftm-anchor-tick', x1: ax, x2: ax, y1: view.top - 6, y2: view.top })]
-        : []),
-      svgEl('circle', { class: 'nftm-anchor-ring', cx: ax, cy: ay, r: 10 }),
-      svgEl('circle', { class: 'nftm-anchor-dot', cx: ax, cy: ay, r: 5.5 }),
-      svgEl('text', {
-        class: 'nftm-anchor-label',
-        x: labelOnLeft ? ax - 15 : ax + 15,
-        y: mc.mode === 'hub' ? ay + 28 : ay + 4,
-        'text-anchor': labelOnLeft ? 'end' : 'start',
-      }, fmtUsdShort(anchorEntry.v)),
-    );
-  }
-
   mc.hoverLayer = svgEl('g', { class: 'moment-hover-layer' });
   overlay.append(mc.hoverLayer);
 
-  /* The pinned entry's crosshair + marker, when it sits inside the
-     window: dashed guides (the Moment cursor's styling) run from
-     the point down to the x-axis and across to the y-axis, so the
-     pinned value reads against both axes. Recomputed on every
-     render, so they track pan/zoom. The anchor's drop-line already
-     serves as its vertical guide, so it gets the marker alone. */
+  /* Pinned entry: ONE vertical dashed guide + active dot. The old
+     horizontal guide doubled the gridline near the value. */
   const selected = mc.entries[mc.selected];
   if (selected && selected.t >= t0 && selected.t <= t1) {
     const sx = xForEntry(selected);
     const sy = yForEntry(selected);
     mc.selEls = {
       v: svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
-      h: svgEl('line', { class: 'moment-hover-line', x1: view.left, x2: sx, y1: sy, y2: sy }),
       ring: svgEl('circle', { class: 'peak-sel-ring', cx: sx, cy: sy, r: 11 }),
       dot: svgEl('circle', { class: 'peak-sel-dot', cx: sx, cy: sy, r: 6 }),
     };
-    if (selected.anchor) { mc.selEls.v.style.display = 'none'; mc.selEls.h.style.display = 'none'; }
-    overlay.append(mc.selEls.v, mc.selEls.h, mc.selEls.ring, mc.selEls.dot);
+    overlay.append(mc.selEls.v, mc.selEls.ring, mc.selEls.dot);
   }
   svg.append(plot, overlay);
 
-  if (mc.mode !== 'anchor') {
+  if (mc.entries.length) {
     const svgX = (clientX) => {
       const rect = svg.getBoundingClientRect();
       return (clientX - rect.left) * (mc.geom.width / rect.width);
@@ -646,15 +634,10 @@ function renderMarketChart() {
               const y = geom.yForEntry(entry);
               if (mc.selEls) {
                 mc.selEls.v.setAttribute('x1', x); mc.selEls.v.setAttribute('x2', x);
-                mc.selEls.h.setAttribute('x2', x);
-                mc.selEls.h.setAttribute('y1', y); mc.selEls.h.setAttribute('y2', y);
-                mc.selEls.v.style.display = entry.anchor ? 'none' : '';
-                mc.selEls.h.style.display = entry.anchor ? 'none' : '';
                 mc.selEls.ring.setAttribute('cx', x); mc.selEls.ring.setAttribute('cy', y);
                 mc.selEls.dot.setAttribute('cx', x); mc.selEls.dot.setAttribute('cy', y);
               }
-              mcSyncCursor();
-              renderMarketReadout();
+              renderMarketHero(entry);
             }
             return;
           }
@@ -671,20 +654,14 @@ function renderMarketChart() {
       if (!entry) return;
       const x = geom.xForEntry(entry);
       const y = geom.yForEntry(entry);
-      /* Dashed crosshair: vertical at the entry's x, horizontal
-         from the point across to the y-axis (the anchor's y is the
-         top edge itself, so it gets the vertical alone). */
       mc.hoverLayer.replaceChildren(
         svgEl('line', {
           class: 'moment-hover-line', x1: x, x2: x,
           y1: geom.view.top, y2: geom.view.top + geom.view.plotH,
         }),
-        ...(entry.anchor ? [] : [svgEl('line', {
-          class: 'moment-hover-line', x1: geom.view.left, x2: x, y1: y, y2: y,
-        })]),
         svgEl('circle', { class: 'moment-hover-dot', cx: x, cy: y, r: 4.5 }),
       );
-      $('nftmCursor').textContent = `${mcDateLabel(entry)} · ${fmtUsd(entry.v)}`;
+      renderMarketHero(entry);
     });
     const endPointer = (event) => {
       const finished = mcGesture;
@@ -708,7 +685,7 @@ function renderMarketChart() {
     svg.addEventListener('pointerleave', () => {
       if (mcPointers.size) return;
       mc.hoverLayer?.replaceChildren();
-      mcSyncCursor();
+      renderMarketHero();
     });
     svg.addEventListener('click', (event) => {
       if (mcSuppressClick || !mc.geom) return;
@@ -739,50 +716,95 @@ function renderMarketChart() {
     });
   }
 
-  if (mc.mode === 'anchor') {
-    /* No pan/zoom on the 2022 page — the anchor stands alone — but
-       it stays tappable: a tap re-pins it and refreshes its readout. */
-    svg.addEventListener('click', () => selectMarketEntry(0));
-  }
-
   host.replaceChildren(svg);
-  mcSyncCursor();
-  renderMarketReadout();
-}
-
-function mcSyncCursor() {
-  const cursor = $('nftmCursor');
-  if (!cursor || !mc.entries) return;
-  const entry = mc.entries[mc.selected];
-  cursor.textContent = entry ? `${mcDateLabel(entry)} · ${fmtUsd(entry.v)}` : '';
+  renderMarketHero();
 }
 
 function selectMarketEntry(index) {
-  if (!mc.entries) return;
+  if (!mc.entries?.length) return;
   mc.selected = index;
   renderMarketChart();
 }
 
-/* v12 §6.3: the readout's market-cap value is a speed counter; the
-   element persists across selections so the reels roll between
-   readings. */
-const mcValueEl = el('strong', { class: 'num peak-readout-value' });
-
-function renderMarketReadout() {
-  const host = $('nftmReadout');
-  if (!host || !mc.entries) return;
-  const entry = mc.entries[mc.selected];
-  if (!entry) { host.replaceChildren(); return; }
-  setSpeedValue(mcValueEl, fmtUsd(entry.v));
-  host.replaceChildren(
-    el('span', { class: 'peak-readout-main' },
-      el('strong', {}, mcDateLabel(entry)),
-    ),
-    el('span', { class: 'peak-readout-stats' },
+/* Single hero readout (top-left): value + period delta vs the
+   first reading of the filtered series + date. Updates live on
+   hover/tap/scrub; the old duplicate bottom readout is gone.
+   On the 2022 page the hero carries the documented peak itself. */
+const mcValueEl = el('strong', { class: 'nftm-hero-value num' });
+function renderMarketHero(entryOverride) {
+  const host = $('nftmHero');
+  if (!host || !mc.data) return;
+  const anchor = mc.data.anchor;
+  if (!mc.entries?.length) {
+    if (!anchor) { host.replaceChildren(); return; }
+    setSpeedValue(mcValueEl, `≈${fmtUsd(anchor.totalMarketCapUsd)}`);
+    host.replaceChildren(
       mcValueEl,
-      entry.anchor ? el('span', {}, ` · ${t('nft.anchorPeak')}`) : null,
-    ),
+      el('span', { class: 'nftm-hero-delta is-flat num' }, '—'),
+      el('span', { class: 'nftm-hero-date num' }, fmtMonth(anchor.date, localeTag())),
+    );
+    return;
+  }
+  const entry = entryOverride || mc.entries[mc.selected] || mc.entries[mc.entries.length - 1];
+  const first = mc.entries[0];
+  const delta = first?.v > 0 ? ((entry.v - first.v) / first.v) * 100 : null;
+  setSpeedValue(mcValueEl, fmtUsd(entry.v));
+  const deltaText = delta == null ? '—'
+    : `${delta > 0 ? '+' : ''}${delta.toFixed(1)}%`;
+  host.replaceChildren(
+    mcValueEl,
+    el('span', {
+      class: `nftm-hero-delta num ${delta > 0 ? 'is-up' : delta < 0 ? 'is-down' : 'is-flat'}`,
+      title: first ? `vs ${mcDateLabel(first)}` : '',
+    }, deltaText),
+    el('span', { class: 'nftm-hero-date num' }, mcDateLabel(entry)),
   );
+}
+
+/* Compact footer: exact source, Snapshot badge when the latest
+   reading is older than 7 days, and the documented 2022 peak as
+   metadata text (never a plotted dot). */
+function renderMarketFooter() {
+  const host = $('nftmFooter');
+  if (!host || !mc.data) return;
+  const latest = mc.entries?.length
+    ? mc.entries[mc.entries.length - 1]
+    : null;
+  const asOfMs = Date.parse(`${mc.data.asOf || ''}T00:00:00Z`);
+  const latestMs = latest?.t ?? (Number.isFinite(asOfMs) ? asOfMs : null);
+  const stale = latestMs != null && (Date.now() - latestMs) > 7 * 86_400_000;
+  const anchor = mc.data.anchor;
+  host.replaceChildren(
+    el('span', { class: 'nftm-source' }, `Source: ${mc.data.provider || '—'}`),
+    stale
+      ? el('span', { class: 'nftm-snapshot-badge num' },
+        `Snapshot${latestMs ? ` · ${fmtMs(latestMs)}` : ''}`)
+      : null,
+    anchor
+      ? el('span', { class: 'nftm-peak-meta num' },
+        `${t('nft.anchorPeak')} · ${fmtMonth(anchor.date, localeTag())} · ≈${fmtUsdShort(anchor.totalMarketCapUsd)}`)
+      : null,
+  );
+}
+
+/* Linear | Log toggle (static buttons in the card head). */
+function bindMarketScaleToggle() {
+  document.querySelectorAll('[data-nftm-scale]').forEach((button) => {
+    if (button.dataset.bound) return;
+    button.dataset.bound = '1';
+    button.addEventListener('click', () => {
+      mc.scale = button.dataset.nftmScale === 'log' ? 'log' : 'linear';
+      document.querySelectorAll('[data-nftm-scale]').forEach((other) => {
+        const active = other.dataset.nftmScale === mc.scale;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      renderMarketChart();
+    });
+    const active = button.dataset.nftmScale === mc.scale;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
 }
 
 async function loadMarket() {
@@ -795,6 +817,7 @@ async function loadMarket() {
     if (!response.ok) throw new Error(`Backend HTTP ${response.status}`);
     mc.data = await response.json();
     mc.entries = null;
+    bindMarketScaleToggle();
     renderMarketChart();
   } catch (error) {
     console.error(error);

@@ -23,12 +23,16 @@ const MARKET_PANEL_YEARS = new Set([2022, 2025, 2026]);
 
 const marketPanel = `
   <section class="panel nft-market-panel">
-    <div class="panel-head">
+    <div class="panel-head nftm-head">
       <div><h2 id="nftmTitle">Total NFT market cap</h2></div>
+      <div class="nftm-scale-toggle" role="group" aria-label="Chart scale">
+        <button type="button" data-nftm-scale="linear" aria-pressed="true">Linear</button>
+        <button type="button" data-nftm-scale="log" aria-pressed="false">Log</button>
+      </div>
     </div>
-    <div id="nftmCursor" class="moment-cursor num" aria-live="polite"></div>
+    <div id="nftmHero" class="nftm-hero num" aria-live="polite"></div>
     <div class="moment-chart-wrap"><div id="nftMarketChart" class="chart-shadcn"><div class="panel-loading"><span class="spinner"></span> Loading chart…</div></div></div>
-    <div id="nftmReadout" class="peak-readout"></div>
+    <div id="nftmFooter" class="nftm-footer"></div>
   </section>
 `;
 
