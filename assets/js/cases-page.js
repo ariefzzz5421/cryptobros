@@ -11,6 +11,7 @@ import { inlineErrorState } from './brand-motion.js';
 const $ = (id) => document.getElementById(id);
 const state = {
   data: null,
+  mcap: null, // total memecoin market-cap series (memecoin-market-cap.json)
   filters: { chain: 'all', era: 'all', status: 'all', q: '' },
   sort: { key: 'peak', dir: -1 },
   boardLimit: 20,
@@ -36,41 +37,36 @@ const STATUS_KEYS = { 'still ≥$100M': 'still', 'below now': 'below', dead: 'de
 const statusOf = (row) => STATUS_KEYS[row.currentStatus] || 'below';
 const STATUS_LABELS = { still: 'cases.statusStill', below: 'cases.statusBelow', dead: 'cases.statusDead' };
 
-async function fetchStudy() {
-  const response = await fetch('/assets/data/memecoin-study.json', {
-    headers: { accept: 'application/json' },
-  });
+async function fetchJson(url) {
+  const response = await fetch(url, { headers: { accept: 'application/json' } });
   if (!response.ok) throw new Error(`Backend HTTP ${response.status}`);
   return response.json();
 }
-
-function knownPeakRows() {
-  return (state.data?.cases || []).filter((row) => Number.isFinite(row.peakMarketCapUsd) && row.peakMarketCapUsd > 0);
-}
+const fetchStudy = () => fetchJson('/assets/data/memecoin-study.json');
+/* Total memecoin market cap: ONE simultaneous historical series
+   (CoinGecko Meme category total), same snapshot pattern as the
+   Total NFT market cap card — NOT the cumulative sum of study-case
+   peaks, which was a staircase by construction. */
+const fetchMcap = () => fetchJson('/assets/data/memecoin-market-cap.json');
 
 function renderKpis() {
   if (!state.data) return;
-  if (!pk.steps) buildPeakSteps();
-  const latestPeak = pk.steps?.[pk.steps.length - 1];
   $('kpiCasesLabel').textContent = t('cases.memecoinCase');
   $('kpiCasesSub').textContent = t('cases.kpiCasesSub');
   $('kpiPeakLabel').textContent = t('cases.kpiPeakShort');
   $('peakChartTitle').textContent = t('cases.kpiPeak');
-  $('peakChartSub').textContent = t('cases.cumulativePeakSub');
   $('studyBoardTitle').textContent = t('cases.memecoinCase');
   $('kpiCount').textContent = String(state.data.cases.length);
-  $('kpiTotal').textContent = fmtUsd(
-    knownPeakRows().reduce((sum, row) => sum + row.peakMarketCapUsd, 0),
-  );
-  /* Two different dates, now explicitly labelled: the last individual
-     peak that moved the cumulative sum vs the dataset snapshot date.
-     They were previously shown bare under the same total. */
-  $('kpiUpdated').textContent = latestPeak
-    ? `${t('cases.latestPeak')}: ${fmtMs(latestPeak.t)} · ${t('common.snapshot')}: ${fmtDate(state.data.asOf)}`
-    : `${t('common.snapshot')}: ${fmtDate(state.data.asOf)}`;
+  /* Second KPI = latest simultaneous total memecoin market cap,
+     the same value the chart hero ends on — never the $307.21B
+     cumulative peak sum. */
+  const latest = pk.steps?.[pk.steps.length - 1];
+  $('kpiTotal').textContent = latest ? fmtUsd(latest.v) : 'N/A';
+  $('kpiUpdated').textContent = latest
+    ? `${t('common.snapshot')}: ${fmtMs(latest.t)}`
+    : '';
   renderPeakFooter();
 }
-
 function buildSelect({ value, options, ariaLabel, icon, onChange }) {
   const select = el('select', { class: 'month-select', 'aria-label': ariaLabel });
   select.replaceChildren(...options.map((option) => el('option', { value: option.value }, option.label)));
@@ -355,15 +351,16 @@ function renderBoard() {
 }
 
 /* ============================================================
-   Cumulative-peak chart: the study cases' peak market caps stacked
-   into one cumulative step curve, in peak-date order. Every step is
-   one case's peak landing; the curve's final value is the peak-mcap sum
-   the KPI card shows. It is a cumulative sum of individual ATH
-   market caps by peak date, never a simultaneous market cap. Holding and dragging scrubs the pinned
-   step along the series (edge-following the window when zoomed);
-   wheel/pinch zoom around the pointer and a double-click resets,
-   following the Moment chart's gesture model. Hovering inspects
-   the step in effect, a click pins it.
+   Total memecoin market cap chart: ONE simultaneous historical
+   series (CoinGecko Meme category total, memecoin-market-cap.json),
+   mirroring the Total NFT market cap card 1:1 — smooth line,
+   Linear|Log toggle, single hero readout, snapshot footer. It is
+   NOT the cumulative sum of study-case peaks ($307.21B staircase,
+   retired 25 Dec 2026). Holding and dragging scrubs the pinned
+   reading along the series (edge-following the window when
+   zoomed); wheel/pinch zoom around the pointer and a double-click
+   resets, following the Moment chart's gesture model. Hovering
+   inspects the reading in effect, a click pins it.
    ============================================================ */
 
 const svgEl = (tag, attrs = {}, ...children) => {
@@ -379,15 +376,8 @@ const fmtMs = (ms) => new Intl.DateTimeFormat(localeTag(), {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(ms));
 
-const parseStepDate = (value) => {
-  if (!value) return null;
-  const full = value.length === 7 ? `${value}-01` : value;
-  const ms = Date.parse(`${full}T00:00:00Z`);
-  return Number.isFinite(ms) ? ms : null;
-};
-
 const pk = {
-  steps: null, // [{ t, cum, peak, row }] ascending by t
+  steps: null, // [{ t, v }] total memecoin mcap readings, ascending by t
   zoom: null, // null | { t0, t1 } pan/zoom window in ms
   selected: -1, // index into steps
   geom: null,
@@ -403,23 +393,16 @@ let pkFontsSettled = false;
 const PK_MIN_SPAN = 26 * 7 * 86_400_000;
 
 function buildPeakSteps() {
-  const rows = knownPeakRows()
-    .map((row) => ({
-      row,
-      t: parseStepDate(row.peakDate || row.crossedAt),
-      peak: row.peakMarketCapUsd,
-      monthPrecision: String(row.peakDate || '').length === 7,
-    }))
-    .filter((entry) => entry.t != null)
-    .sort((a, b) => a.t - b.t || b.peak - a.peak);
-  let cum = 0;
-  pk.steps = rows.map((entry) => {
-    cum += entry.peak;
-    return { t: entry.t, cum, peak: entry.peak, row: entry.row, monthPrecision: entry.monthPrecision };
-  });
+  /* Validated single series: finite positive values, ascending,
+     deduped timestamps — zero null/NaN points reach the plot. */
+  const seen = new Set();
+  pk.steps = (state.mcap?.points || [])
+    .filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v) && v > 0)
+    .sort((a, b) => a[0] - b[0])
+    .filter(([t]) => (seen.has(t) ? false : (seen.add(t), true)))
+    .map(([t, v]) => ({ t, v }));
   if (pk.selected < 0 || pk.selected >= pk.steps.length) pk.selected = pk.steps.length - 1;
 }
-
 function pkBaseWindow() {
   return { t0: pk.steps[0].t, t1: pk.steps[pk.steps.length - 1].t };
 }
@@ -440,7 +423,7 @@ const pkSchedule = () => {
   requestAnimationFrame(() => { pkQueued = false; renderPeakChart(); });
 };
 
-/* Step in effect at a timestamp: the last step at or before it. */
+/* Reading in effect at a timestamp: the last reading at or before it. */
 function pkStepAt(ms) {
   const steps = pk.steps;
   let lo = 0;
@@ -470,11 +453,10 @@ function pkLabelWidth(text) {
    separators, for locales that render "200,0"). */
 const fmtPeakTick = (v) => fmtUsdShort(v).replace(/[.,]0([A-Z])$/, '$1');
 
-/* Y scale from the visible cumulative values, matching the NFT
-   chart: linear domain is dynamic with 15–20% headroom rounded to
-   a clean tick ($307.21B → $360B ceiling, $60B ticks — never the
-   old $300B cap the total overflowed); log snaps to whole powers
-   of ten and clamps the zero baseline vertex to the domain floor. */
+/* Y scale from the visible readings, matching the NFT chart:
+   linear domain dynamic with 15–20% headroom rounded to a clean
+   tick ($144B peak → $160B ceiling); log snaps to whole powers
+   of ten and guards values <= 0 (series is validated positive). */
 function pkScale(visibleValues, view) {
   const values = visibleValues.filter((v) => Number.isFinite(v) && v > 0);
   const maxV = Math.max(...values);
@@ -510,7 +492,7 @@ function pkScale(visibleValues, view) {
 
 function renderPeakChart() {
   const host = $('peakChart');
-  if (!host || !state.data) return;
+  if (!host || !state.mcap) return;
   if (!pk.steps) buildPeakSteps();
   if (!pk.steps.length) return;
   const base = pkBaseWindow();
@@ -528,14 +510,10 @@ function renderPeakChart() {
   };
   view.plotH = height - view.top - view.bottom;
 
-  /* Step vertices: the curve holds each cumulative value until the
-     next case's peak lands, then jumps. One vertex outside each window
-     edge keeps the steps spanning the full plot width at any zoom. */
-  const vertices = [{ t: pk.steps[0].t, v: 0 }];
-  pk.steps.forEach((step, index) => {
-    vertices.push({ t: step.t, v: index ? pk.steps[index - 1].cum : 0 });
-    vertices.push({ t: step.t, v: step.cum });
-  });
+  /* Curve vertices are the readings themselves (smooth line, not
+     stepAfter); one neighbour outside each window edge keeps the
+     line spanning the full plot width at any zoom. */
+  const vertices = pk.steps;
   const winVertices = vertices.filter((point) => point.t >= t0 && point.t <= t1);
   const firstIdx = vertices.indexOf(winVertices[0]);
   const lastIdx = vertices.indexOf(winVertices[winVertices.length - 1]);
@@ -545,7 +523,7 @@ function renderPeakChart() {
     ...(lastIdx < vertices.length - 1 ? [vertices[lastIdx + 1]] : []),
   ];
 
-  /* Dynamic Y domain from the visible cumulative values (pkScale),
+  /* Dynamic Y domain from the visible readings (pkScale),
      left gutter measured from the widest painted label — the NFT
      chart's axis model. No hardcoded ceiling, no floating pill. */
   const { ticks: yTicks, yFor } = pkScale(winVertices.map((point) => point.v), view);
@@ -559,7 +537,7 @@ function renderPeakChart() {
     class: `moment-chart-svg${pk.revealNext ? ' cb-chart-reveal' : ''}`,
     viewBox: `0 0 ${width} ${height}`,
     tabindex: '0',
-    'aria-label': 'Cumulative peak market cap: sum of each study case peak by peak date, not simultaneous market cap. Arrow keys step through cases.',
+    'aria-label': 'Total memecoin market cap over time. Arrow keys step through readings.',
   });
 
   /* X tick data is collected before anything is drawn: year ticks
@@ -645,8 +623,8 @@ function renderPeakChart() {
     svgEl('clipPath', { id: 'peak-plot-clip' },
       svgEl('rect', { x: view.left, y: view.top, width: view.plotW, height: view.plotH }))));
   const plot = svgEl('g', { 'clip-path': 'url(#peak-plot-clip)' });
-  /* stepAfter curve, dot={false}: only the active scrub dot and one
-     subtle terminal dot — no per-step dots, no floating value pill. */
+  /* Smooth curve, dot={false}: only the active scrub dot and one
+     subtle terminal dot — no per-reading dots, no floating value pill. */
   plot.append(
     svgEl('path', { class: 'peak-area', d: area }),
     svgEl('path', { class: 'moment-line peak-line', d: line }),
@@ -654,7 +632,7 @@ function renderPeakChart() {
   const terminalStep = [...pk.steps].reverse().find((step) => step.t >= t0 && step.t <= t1);
   if (terminalStep) {
     plot.append(svgEl('circle', {
-      class: 'peak-terminal-dot', cx: xFor(terminalStep.t), cy: yFor(terminalStep.cum), r: 3.5,
+      class: 'peak-terminal-dot', cx: xFor(terminalStep.t), cy: yFor(terminalStep.v), r: 3.5,
     }));
   }
   const overlay = svgEl('g', { class: 'peak-overlay' });
@@ -667,7 +645,7 @@ function renderPeakChart() {
   const selected = pk.steps[pk.selected];
   if (selected && selected.t >= t0 && selected.t <= t1) {
     const sx = xFor(selected.t);
-    const sy = yFor(selected.cum);
+    const sy = yFor(selected.v);
     overlay.append(
       svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
       svgEl('circle', { class: 'peak-sel-ring', cx: sx, cy: sy, r: 11 }),
@@ -684,7 +662,7 @@ function renderPeakChart() {
     return geom.t0 + ((svgX(clientX) - geom.view.left) / geom.view.plotW) * (geom.t1 - geom.t0);
   };
   /* Round #69: a drag scrubs the inspection point along the series —
-     the pinned step follows the pointer live (readout + crosshair
+     the pinned reading follows the pointer live (readout + crosshair
      update on every move). Drag-pan is gone: at full span it was a
      no-op, so holding and sliding on a phone did nothing. When the
      chart is zoomed and the scrubbed step falls outside the window,
@@ -753,7 +731,7 @@ function renderPeakChart() {
     const step = pk.steps[pkStepAt(msAtClientX(event.clientX))];
     if (!step) return;
     const x = geom.xFor(step.t);
-    const y = geom.yFor(step.cum);
+    const y = geom.yFor(step.v);
     pk.hoverLayer.replaceChildren(
       svgEl('line', {
         class: 'moment-hover-line', x1: x, x2: x,
@@ -833,48 +811,58 @@ function selectPeakStep(index) {
   renderPeakChart();
 }
 
-/* Single dynamic hero readout (top-left, NFT chart model): cumulative
-   value + the step jump that produced it (top contributor coin) +
-   peak date. Updates live on hover/tap/scrub; the duplicate bottom
-   readout and the floating left-edge pill are gone. The value is a
-   speed counter, created once so stepping rolls the reels. */
+/* Single dynamic hero readout (top-left, NFT chart model): value +
+   delta vs the reading ~1 year before the inspected point (the
+   series starts near $214M in 2020, so vs-first would be a
+   meaningless five-digit percent) + date. Updates live on
+   hover/tap/scrub. The value is a speed counter, created once so
+   stepping rolls the reels. */
 const peakValueEl = el('strong', { class: 'nftm-hero-value num' });
-const fmtStepDate = (step) => (step.monthPrecision
-  ? new Intl.DateTimeFormat(localeTag(), { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(step.t))
-  : fmtMs(step.t));
 
 function renderPeakHero(stepOverride) {
   const host = $('peakHero');
-  if (!host || !state.data) return;
+  if (!host || !state.mcap) return;
   if (!pk.steps) buildPeakSteps();
   const step = stepOverride || pk.steps?.[pk.selected];
   if (!step) { host.replaceChildren(); return; }
-  setSpeedValue(peakValueEl, fmtUsd(step.cum));
+  const yearAgo = step.t - 365 * 86_400_000;
+  let first = pk.steps[0];
+  for (const candidate of pk.steps) {
+    if (candidate.t <= yearAgo) first = candidate;
+    else break;
+  }
+  if (first === step) first = pk.steps[0];
+  const delta = first?.v > 0 && first !== step ? ((step.v - first.v) / first.v) * 100 : null;
+  setSpeedValue(peakValueEl, fmtUsd(step.v));
   host.replaceChildren(
     peakValueEl,
-    el('span', { class: 'nftm-hero-delta is-up num', title: step.row.name },
-      `+${fmtUsdShort(step.peak)} · +$${step.row.symbol}`),
-    el('span', { class: 'nftm-hero-date num' }, fmtStepDate(step)),
+    el('span', {
+      class: `nftm-hero-delta num ${delta > 0 ? 'is-up' : delta < 0 ? 'is-down' : 'is-flat'}`,
+      title: first ? `vs ${fmtMs(first.t)}` : '',
+    }, delta == null ? '—' : `${delta > 0 ? '+' : ''}${delta.toFixed(1)}%`),
+    el('span', { class: 'nftm-hero-date num' }, fmtMs(step.t)),
   );
 }
 
-/* Compact footer: exact source basis, Snapshot badge when the dataset
-   snapshot is older than 7 days, and the known-peak coverage (the sum
-   excludes cases with no citable peak — never silently exact). */
+/* Compact footer, persis kartu NFT: exact source (with the
+   Dogecoin-proxy basis seam flagged), Snapshot badge when the
+   dataset is older than 7 days, all-time peak metadata. */
 function renderPeakFooter() {
   const host = $('peakFooter');
-  if (!host || !state.data) return;
-  const asOfMs = Date.parse(`${state.data.asOf || ''}T00:00:00Z`);
+  if (!host || !state.mcap) return;
+  const asOfMs = Date.parse(`${state.mcap.asOf || ''}T00:00:00Z`);
   const stale = Number.isFinite(asOfMs) && (Date.now() - asOfMs) > 7 * 86_400_000;
+  const anchor = state.mcap.anchor;
   host.replaceChildren(
     el('span', { class: 'nftm-source' },
-      `${t('common.source')}: CoinGecko recorded/computed peaks · published peaks via CoinMarketCap/reporting`),
+      `${t('common.source')}: ${state.mcap.provider || '—'} (2020–Oct 2021: Dogecoin-only proxy)`),
     stale
       ? el('span', { class: 'nftm-snapshot-badge num' }, `${t('common.snapshot')} · ${fmtMs(asOfMs)}`)
       : null,
-    el('span', { class: 'peak-coverage num' }, t('cases.knownPeaks')
-      .replace('{known}', String(knownPeakRows().length))
-      .replace('{total}', String(state.data.cases.length))),
+    anchor
+      ? el('span', { class: 'nftm-peak-meta num' },
+        `${t('nft.anchorPeak')} · ${fmtMs(Date.parse(`${anchor.date}T00:00:00Z`))} · ${fmtUsdShort(anchor.totalMarketCapUsd)}`)
+      : null,
   );
 }
 
@@ -1108,21 +1096,29 @@ function render() {
 
 async function init() {
   bindPeakScaleToggle();
-  try {
-    state.data = await fetchStudy();
+  const [study, mcap] = await Promise.allSettled([fetchStudy(), fetchMcap()]);
+  if (mcap.status === 'fulfilled') {
+    state.mcap = mcap.value;
+    buildPeakSteps();
+  } else {
+    console.error(mcap.reason);
+    $('peakChart').innerHTML = inlineErrorState(mcap.reason?.message || 'Chart data unavailable');
+  }
+  if (study.status === 'fulfilled') {
+    state.data = study.value;
     render();
-  } catch (error) {
-    console.error(error);
+  } else {
+    console.error(study.reason);
     $('kpiCount').textContent = 'N/A';
-    $('kpiTotal').textContent = 'N/A';
-    $('peakChart').innerHTML = inlineErrorState(error.message);
-    $('studyBoard').innerHTML = inlineErrorState(error.message);
+    if (!state.mcap) $('kpiTotal').textContent = 'N/A';
+    $('studyBoard').innerHTML = inlineErrorState(study.reason?.message || 'Study data unavailable');
+    renderKpisSafe();
     renderCurated();
   }
   let resizeTimer;
   const observer = new ResizeObserver(() => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { if (state.data) renderPeakChart(); }, 80);
+    resizeTimer = setTimeout(() => { if (state.mcap) renderPeakChart(); }, 80);
   });
   observer.observe($('peakChart'));
   /* The gutter is measured in the webfont's metrics; if JetBrains Mono
@@ -1132,11 +1128,27 @@ async function init() {
     document.fonts.ready.then(() => {
       if (pkFontsSettled) return;
       pkFontsSettled = true;
-      if (state.data) renderPeakChart();
+      if (state.mcap) renderPeakChart();
     });
   }
   window.addEventListener('localechange', render);
 }
 
+/* KPI/chart chrome when the study fetch failed but the mcap series
+   landed (or vice versa): titles + latest total still render. */
+function renderKpisSafe() {
+  $('kpiCasesLabel').textContent = t('cases.memecoinCase');
+  $('kpiCasesSub').textContent = t('cases.kpiCasesSub');
+  $('kpiPeakLabel').textContent = t('cases.kpiPeakShort');
+  $('peakChartTitle').textContent = t('cases.kpiPeak');
+  $('studyBoardTitle').textContent = t('cases.memecoinCase');
+  const latest = pk.steps?.[pk.steps.length - 1];
+  if (latest) {
+    $('kpiTotal').textContent = fmtUsd(latest.v);
+    $('kpiUpdated').textContent = `${t('common.snapshot')}: ${fmtMs(latest.t)}`;
+  }
+  renderPeakFooter();
+  renderPeakChart();
+}
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
