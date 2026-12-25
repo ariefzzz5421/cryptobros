@@ -2999,6 +2999,8 @@ async function loadAirdropPrice(id) {
       return { ok: true, id, symbol, price,
         ch24h: Number.isFinite(Number(row.priceChangePercent)) ? Number(row.priceChangePercent) : null,
         mcap, fdv, image, mcapSource,
+        /* A price without MCap/FDV is partial: the CDN must not pin it. */
+        ...(mcap == null && fdv == null ? { partial: true } : {}),
         source: 'Binance', fetchedAt: Date.now() };
     }
   } catch { /* fall through to CoinGecko */ }
