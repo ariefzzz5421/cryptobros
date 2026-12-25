@@ -50,6 +50,7 @@ const TTL = {
 const NFT_COLLECTIONS = [
   { slug: 'cryptopunks', ids: ['cryptopunks'], openSeaSlug: 'cryptopunks' },
   { slug: 'bored-ape-yacht-club', ids: ['bored-ape-yacht-club'], openSeaSlug: 'boredapeyachtclub' },
+  { slug: 'mutant-ape-yacht-club', ids: ['mutant-ape-yacht-club'], openSeaSlug: 'mutant-ape-yacht-club' },
   { slug: 'pudgy-penguins', ids: ['pudgy-penguins'], openSeaSlug: 'pudgypenguins' },
   { slug: 'azuki', ids: ['azuki'], openSeaSlug: 'azuki' },
   { slug: 'moonbirds', ids: ['proof-moonbirds', 'moonbirds'], openSeaSlug: 'proof-moonbirds' },
@@ -62,6 +63,9 @@ const NFT_COLLECTIONS = [
   { slug: 'pyopyopyopyo', ids: ['py0py0py0py0', 'pyopyopyopyo'], openSeaSlug: 'pyopyopyopyo' },
   { slug: 'robinhood-minis', ids: [], openSeaSlug: 'robinhood-minis' },
   { slug: '8skullz', ids: ['8skullz'], openSeaSlug: '8skullz' },
+  { slug: 'normies', ids: ['normies'], openSeaSlug: 'normies' },
+  { slug: 'cash-cats', ids: ['cash-cats', 'cashcats'], openSeaSlug: 'cashcatss' },
+  { slug: 'chain-mancers', ids: ['chain-mancers'], openSeaSlug: 'chain-mancers' },
 ];
 
 /* `kind` separates the two things this tape carries. A crypto row is priced by
@@ -2309,9 +2313,12 @@ async function loadNftFloors(requestedSlugs = []) {
     if (!memo) continue;
     const age = Date.now() - memo.savedAt;
     if (age > NFT_MEMO_MAX_AGE) continue;
-    collections[collection.slug] = age > 60_000
-      ? { ...memo.value, stale: true, ageMs: age }
-      : memo.value;
+    collections[collection.slug] = {
+      ...memo.value,
+      updatedAt: new Date(memo.savedAt).toISOString(),
+      isSnapshot: age > 60_000,
+      ...(age > 60_000 ? { stale: true, ageMs: age } : {}),
+    };
   }
 
   /* Lifetime volume is the second half of the historical inclusion rule and

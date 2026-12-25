@@ -11,8 +11,12 @@
    Everything on these pages is baked research data: peak floors and
    lifetime volumes are the sourced snapshots recorded in the two
    config modules, and the market-cap series is the archived
-   CoinGecko capture set in assets/data/nft-market-cap.json. No live
-   floor is fetched here. The one live number is the ETH/USD spot
+   CoinGecko capture set in assets/data/nft-market-cap.json. The
+   CURRENT FLOOR hero row is the one live floor: one batched
+   same-origin fetch (CoinGecko NFT API server-side, OpenSea public
+   fallback, 5-minute cache) for every collection in scope, so
+   tapping bars switches with no refetch. The other live number is
+   the ETH/USD spot
    price, used only for parenthesised ≈$ estimates (under Total
    volume, and under Peak floor where no verified historical USD
    exists — akk's orders, 25 Dec 2026) — labelled estimates, never
@@ -21,7 +25,8 @@
 
 import { NFT_CASES, NFT_UPDATES } from './nft-config.js';
 import { CONFIRMED_NFT_2026 } from './nft-2026-config.js';
-import { fmtEthCompact, fmtMonth, fmtResearchDate } from './nft-data.js';
+import { fetchNftFloors, fmtEthCompact, fmtMonth, fmtResearchDate } from './nft-data.js';
+import { logoMatrixMarkup } from './brand-motion.js';
 import { fmtUsd, fmtUsdShort, el } from './utils.js';
 import { setSpeedValue } from './speed-counter.js';
 import { tableScroll } from './ranking-board.js';
@@ -143,6 +148,97 @@ async function loadEthUsd() {
       }
     } catch { /* try the next source */ }
   }
+}
+
+
+/* ------------------------------------------------------------
+   Live current floors — ONE batched fetch for every collection in
+   scope (server: CoinGecko NFT API + OpenSea public fallback,
+   5-minute cache, stale memo served as snapshot). The upstream
+   budget only refreshes a slice per pass, so a partial payload is
+   merged and re-fetched (force, past the 60s partial CDN cache)
+   until the set fills or passes run out. Switching collections
+   never refetches: the readout reads this map.
+   ------------------------------------------------------------ */
+const liveFloors = new Map();
+let liveFloorsState = 'loading'; /* loading | ready | error */
+let liveFloorsPasses = 0;
+async function loadLiveFloors() {
+  const slugs = scopeRows().map((row) => row.item.slug);
+  try {
+    const data = await fetchNftFloors({ force: liveFloorsPasses > 0, slugs });
+    for (const [slug, value] of Object.entries(data.collections || {})) {
+      if (Number.isFinite(value?.floorNative)) liveFloors.set(slug, value);
+    }
+    liveFloorsState = 'ready';
+    renderFloorChart();
+    liveFloorsPasses += 1;
+    const missing = slugs.some((slug) => !liveFloors.has(slug));
+    if ((data.partial || missing) && liveFloorsPasses < 6) {
+      setTimeout(loadLiveFloors, 62_000);
+    }
+  } catch {
+    if (!liveFloors.size) liveFloorsState = 'error';
+    renderFloorChart();
+  }
+}
+
+const fmtFloorEth = (value) => {
+  const digits = value >= 10 ? 2 : value >= 1 ? 3 : 4;
+  return `≈${value.toLocaleString(localeTag(), { minimumFractionDigits: 0, maximumFractionDigits: digits })} ETH`;
+};
+function updatedAgoText(iso) {
+  const at = Date.parse(iso || '');
+  if (!Number.isFinite(at)) return null;
+  const mins = Math.max(0, Math.round((Date.now() - at) / 60_000));
+  if (mins < 1) return t('nft.updatedNow');
+  if (mins < 60) return t('nft.updatedMins').replace('{n}', mins);
+  return `${t('nft.snapshot')} · ${new Intl.DateTimeFormat(localeTag(), { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(at))}`;
+}
+
+/* CURRENT FLOOR hero row — very top of the metric list, directly
+   under the logo/name header and above PEAK FLOOR (akk's order).
+   Live value + LIVE pill when fresh; the server's stale memo is
+   shown as SNAPSHOT rather than a blank dash; while the first
+   batched fetch is in flight the matrix loader holds the slot. */
+function currentFloorRow(item) {
+  const live = liveFloors.get(item.slug);
+  const label = (pill) => el('div', { class: 'nftf-current-label' },
+    el('small', { class: 'nftf-stat-label' }, t('nft.colCurrentFloor')), pill);
+  if (!live) {
+    const loading = liveFloorsState === 'loading';
+    const slot = el('span', { class: 'nftf-current-value num' });
+    if (loading) slot.innerHTML = logoMatrixMarkup(t('common.loading'), 'inline');
+    else slot.textContent = t('common.unavailable');
+    return el('div', { class: 'nftf-current' },
+      label(el('span', { class: 'nftf-live-pill is-snapshot' }, t('nft.snapshot'))),
+      el('div', { class: 'nftf-stat-value' }, slot));
+  }
+  const snapshot = Boolean(live.isSnapshot || live.stale);
+  const peak = item.peakFloor?.eth;
+  const delta = Number.isFinite(peak) && peak > 0
+    ? ((live.floorNative - peak) / peak) * 100 : null;
+  const usd = Number.isFinite(live.floorUsd) ? `(≈${fmtUsdWhole(live.floorUsd)})` : null;
+  const updated = updatedAgoText(live.updatedAt);
+  return el('div', { class: 'nftf-current' },
+    label(el('span', { class: `nftf-live-pill${snapshot ? ' is-snapshot' : ''}` },
+      snapshot ? t('nft.snapshot') : t('nft.live'))),
+    el('div', { class: 'nftf-stat-value' },
+      el('strong', { class: 'nftf-current-value num' },
+        live.currency && live.currency !== 'ETH'
+          ? `≈${live.floorNative.toLocaleString(localeTag(), { maximumFractionDigits: 4 })} ${live.currency}`
+          : fmtFloorEth(live.floorNative)),
+      (usd || delta !== null)
+        ? el('small', { class: 'nftf-current-sub num' },
+            usd ? `${usd} ` : '',
+            delta !== null
+              ? el('span', { class: delta < 0 ? 'is-down' : 'is-up' },
+                  `${delta >= 0 ? '+' : ''}${delta.toFixed(1)}% ${t('nft.vsPeak')}`)
+              : null)
+        : null,
+      updated ? el('small', { class: 'nftf-stat-sub num' }, updated) : null,
+    ),
+  );
 }
 
 /* ------------------------------------------------------------
@@ -911,6 +1007,7 @@ function renderFloorChart() {
       el('div', { class: 'nftf-head-id' },
         nftMark(item, 'nftf-head-mark'),
         el('strong', { class: 'nftf-head-name' }, item.name)),
+      currentFloorRow(item),
       el('div', { class: 'nftf-peak' },
         el('small', { class: 'nftf-stat-label' }, t('nft.colPeakFloor')),
         el('div', { class: 'nftf-stat-value' },
@@ -1118,7 +1215,8 @@ function renderFloorChart() {
     applyZoom();
   });
 
-  host.replaceChildren(el('div', {}, header, stage));
+  host.replaceChildren(el('div', {}, header, stage,
+    el('p', { class: 'nftf-source' }, 'Source: CoinGecko NFT API · OpenSea fallback · historical peaks from sourced research')));
   select(Math.min(fcState.selected, count - 1));
   applyZoom();
 }
@@ -1144,6 +1242,7 @@ function init() {
   render();
   loadMarket();
   loadEthUsd();
+  loadLiveFloors();
   let resizeTimer;
   let floorWidth = $('nftFloorChart')?.clientWidth || 0;
   const observer = new ResizeObserver(() => {

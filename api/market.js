@@ -17,7 +17,9 @@ export default async function handler(request, response) {
       : resource === 'history'
         ? 'public, s-maxage=3600, stale-while-revalidate=86400'
           : resource === 'nft'
-          ? 'public, s-maxage=300, stale-while-revalidate=1800'
+          ? (payload.partial
+            ? 'public, s-maxage=60, stale-while-revalidate=300'
+            : 'public, s-maxage=300, stale-while-revalidate=600')
           : resource === 'caseweekly'
             ? 'public, s-maxage=21600, stale-while-revalidate=86400'
             : 'public, s-maxage=30, stale-while-revalidate=300';

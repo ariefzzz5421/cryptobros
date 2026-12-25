@@ -19,6 +19,7 @@ export const API_ROUTES = [
   { path: '/api/v1/neobank', page: '/neobank/', description: 'Crypto neobank dataset' },
   { path: '/api/v1/moment', page: '/moment/', description: 'Crypto moment events and BTC price points' },
   { path: '/api/v1/nft', page: '/nft/', description: 'NFT market-cap history; ?live=1 for live floors' },
+  { path: '/api/v1/nfts/floors', page: '/nft/', description: 'Batched live NFT floors for every Peak-floor card collection; ?slugs=a,b' },
   { path: '/api/v1/2026-memecoins', page: '/2026-memecoins/', description: 'Live 2026 memecoin board' },
   { path: '/api/v1/tokenomics', page: '/tokenomics/', description: 'Top 100 by market cap excluding stablecoins (CoinGecko live); ?search=' },
   { path: '/api/v1/tokenomics/{id}', page: '/tokenomics/{id}/', description: 'One token: live breakdown, CoinGecko profile, curated tokenomics research with sources (research: null when unverified)' },
@@ -88,11 +89,20 @@ export async function getPublicApiPayload(urlLike, deps = {}) {
       const data = await getMarket(u);
       return { status: data.status || 200, cacheControl: 'public, s-maxage=30, stale-while-revalidate=300', payload: { ok: data.ok !== false, apiVersion: 'v1', page: `${origin}${API_ROUTES.find((r) => r.path === `/api/v1/${resource}`).page}`, data } };
     }
+    if (resource === 'nfts' && slug === 'floors') {
+      const getMarket = deps.getMarketPayload || (await import('./market-service.mjs')).getMarketPayload;
+      const u = new URL(url); u.searchParams.set('resource', 'nft');
+      const data = await getMarket(u);
+      return ok(data, { page: `${origin}/nft/`, source: data.source || null, asOf: data.fetchedAt ? new Date(data.fetchedAt).toISOString() : null },
+        data.partial ? 'public, s-maxage=60, stale-while-revalidate=300' : 'public, s-maxage=300, stale-while-revalidate=600');
+    }
     if (STATIC[resource]) {
       if (resource === 'nft' && url.searchParams.get('live') === '1') {
         const getMarket = deps.getMarketPayload || (await import('./market-service.mjs')).getMarketPayload;
         const u = new URL(url); u.searchParams.set('resource', 'nft');
-        return ok(await getMarket(u), { page: `${origin}/nft/` }, 'public, s-maxage=300, stale-while-revalidate=1800');
+        const data = await getMarket(u);
+        return ok(data, { page: `${origin}/nft/` },
+          data.partial ? 'public, s-maxage=60, stale-while-revalidate=300' : 'public, s-maxage=300, stale-while-revalidate=600');
       }
       const [file, key] = STATIC[resource];
       const raw = await loadStatic(origin, file, fetchJson);
