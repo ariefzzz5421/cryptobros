@@ -48,6 +48,10 @@
   #pie { display: grid; place-items: center; }
   #pie svg { width: min(100%, 440px); height: auto; display: block; }
   #pie .slice-logo { pointer-events: none; }
+  #pie .orbit-icon { cursor: pointer; }
+  #pie .orbit-icon circle.ring { fill: var(--surface, #fff); stroke: var(--border, rgba(0,0,0,.18)); }
+  #pie .orbit-icon.sel circle.ring { stroke: #F59E0B; stroke-width: 2.5; }
+  #pie .orbit-leader { stroke: var(--muted, #71717A); stroke-width: 1; opacity: .55; }
   .slice { cursor: pointer; transition: opacity .18s ease, fill .18s ease; transform-origin: 200px 200px; stroke: var(--surface, #10131a); stroke-width: 2; }
   /* Selected slice switches to a high-contrast amber and every other
      slice dims, so the active slice is unmistakable in both themes. */
@@ -185,11 +189,12 @@ function pie() {
     { label: 'Others', value: others }]
     .filter(p => finite(p.value) && p.value > 0)
     .map(p => ({ ...p, pct: p.value / totalMarketCap * 100 }));
-  const R = 168, c = 200;
+  const R = 136, c = 200, orbitR = 172;
   /* viewBox padding (32) exceeds maxStrokeWidth + activeOffset + 4;
      a master clip circle plus per-slice wedge clips keep every stroke,
      highlight and icon strictly inside its wedge and the pie outline. */
   const start0 = -Math.PI / 2;
+  let orbit = [];
   let a = start0, defs = `<clipPath id="pie-bounds"><circle cx="${c}" cy="${c}" r="${R}"></circle></clipPath>`, body = '';
   PARTS.forEach((p, i) => {
     const sweep = p.value / totalMarketCap * Math.PI * 2;
@@ -200,32 +205,37 @@ function pie() {
     const d = `M${c},${c} L${x1},${y1} A${R},${R} 0 ${large} 1 ${x2},${y2} Z`;
     defs += `<clipPath id="slice-clip-${i}"><path d="${d}"></path></clipPath>`;
     body += `<path class="slice" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" d="${d}" fill="${COLORS[i]}" clip-path="url(#slice-clip-${i})"><title>${p.label} ${p.pct.toFixed(2)}%</title></path>`;
-    /* Mathematical icon-fit gate: a 22px icon with 4px margin renders
-       only when it provably fits the wedge (share >= 6% and
-       minRadius <= maxRadius); smaller slices keep their logo in the
-       legend pills and the active readout instead. */
-    const iconD = 22, eff = iconD + 2 * 4;
-    const minRadius = (eff / 2) / Math.sin(sweep / 2);
-    const maxRadius = R - (eff / 2);
-    if (p.pct >= 6 && minRadius <= maxRadius) {
-      const mid = a + sweep / 2;
-      const ring = Math.min(Math.max(R * 0.65, minRadius), maxRadius);
-      const lx = c + ring * Math.cos(mid), ly = c + ring * Math.sin(mid);
-      body += `<g clip-path="url(#slice-clip-${i})">`
-        + `<circle class="slice-logo" cx="${lx}" cy="${ly}" r="${iconD / 2 + 2}" fill="#fff" stroke="rgba(0,0,0,.18)"></circle>`;
-      if (p.t?.image) {
-        body += `<clipPath id="logo-clip-${i}"><circle cx="${lx}" cy="${ly}" r="${iconD / 2}"></circle></clipPath>`
-          + `<image class="slice-logo" href="${p.t.image}" x="${lx - iconD / 2}" y="${ly - iconD / 2}" width="${iconD}" height="${iconD}" clip-path="url(#logo-clip-${i})"></image>`;
-      } else {
-        const dd = iconD * 0.24;
-        body += [-dd, 0, dd].map(dx => `<circle class="slice-logo" cx="${lx + dx}" cy="${ly}" r="2" fill="#52525B"></circle>`).join('');
-      }
-      body += `</g>`;
-    }
+    /* Outer orbit icons: every token logo sits outside the pie on
+       its slice bisector (leader line to the wedge), so even tiny
+       slices get their icon without crossing divider lines. Angles
+       are de-collided below with a minimum separation. */
+    orbit.push({ i, mid: a + sweep / 2, p });
     a = a2;
   });
+  /* De-collide orbit angles: keep order, enforce min separation. */
+  const minSep = 0.185;
+  for (let k = 1; k < orbit.length; k++)
+    if (orbit[k].mid < orbit[k - 1].mid + minSep) orbit[k].mid = orbit[k - 1].mid + minSep;
+  for (let k = orbit.length - 2; k >= 0; k--)
+    if (orbit[k].mid > orbit[k + 1].mid - minSep) orbit[k].mid = orbit[k + 1].mid - minSep;
+  let orbitSvg = '';
+  orbit.forEach(({ i, mid, p }) => {
+    const ox = c + orbitR * Math.cos(mid), oy = c + orbitR * Math.sin(mid);
+    const lx1 = c + (R + 3) * Math.cos(mid), ly1 = c + (R + 3) * Math.sin(mid);
+    const lx2 = c + (orbitR - 17) * Math.cos(mid), ly2 = c + (orbitR - 17) * Math.sin(mid);
+    orbitSvg += `<line class="orbit-leader" x1="${lx1}" y1="${ly1}" x2="${lx2}" y2="${ly2}"></line>`
+      + `<g class="orbit-icon" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent"><title>${p.label} ${p.pct.toFixed(2)}%</title>`
+      + `<circle class="ring" cx="${ox}" cy="${oy}" r="15"></circle>`;
+    if (p.t?.image) {
+      defs += `<clipPath id="orbit-clip-${i}"><circle cx="${ox}" cy="${oy}" r="13"></circle></clipPath>`;
+      orbitSvg += `<image href="${p.t.image}" x="${ox - 13}" y="${oy - 13}" width="26" height="26" clip-path="url(#orbit-clip-${i})"></image>`;
+    } else {
+      orbitSvg += [-5, 0, 5].map(dx => `<circle cx="${ox + dx}" cy="${oy}" r="2.2" fill="#52525B"></circle>`).join('');
+    }
+    orbitSvg += `</g>`;
+  });
   document.getElementById('pie').innerHTML =
-    `<svg viewBox="0 0 400 400" role="img" aria-label="Market share pie chart"><defs>${defs}</defs><g clip-path="url(#pie-bounds)">${body}</g></svg>`;
+    `<svg viewBox="0 0 400 400" role="img" aria-label="Market share pie chart"><defs>${defs}</defs><g clip-path="url(#pie-bounds)">${body}</g>${orbitSvg}</svg>`;
   document.getElementById('pie-legend').innerHTML = PARTS.map((p, i) =>
     `<button type="button" class="legend-chip" data-i="${i}" aria-pressed="false">${p.t ? `<img src="${p.t.image}" alt="">` : `<i style="background:${COLORS[i]}"></i>`}${p.label} ${p.pct.toFixed(2)}%</button>`).join('');
   const openBtn = document.getElementById('pie-open-endpoint');
@@ -233,6 +243,7 @@ function pie() {
     const p = PARTS[i]; readout(p);
     document.getElementById('pie').classList.add('has-sel');
     document.querySelectorAll('.slice').forEach((el, j) => el.classList.toggle('sel', i === j));
+    document.querySelectorAll('.orbit-icon').forEach((el, j) => el.classList.toggle('sel', i === j));
     document.querySelectorAll('#pie-legend .legend-chip').forEach((el, j) => {
       el.classList.toggle('sel', i === j);
       el.setAttribute('aria-pressed', String(i === j));
@@ -248,6 +259,12 @@ function pie() {
     }
   };
   document.querySelectorAll('.slice').forEach(el => {
+    el.addEventListener('click', () => pick(+el.dataset.i));
+    el.addEventListener('mouseenter', () => pick(+el.dataset.i));
+    el.addEventListener('focus', () => pick(+el.dataset.i));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(+el.dataset.i); } });
+  });
+  document.querySelectorAll('.orbit-icon').forEach(el => {
     el.addEventListener('click', () => pick(+el.dataset.i));
     el.addEventListener('mouseenter', () => pick(+el.dataset.i));
     el.addEventListener('focus', () => pick(+el.dataset.i));

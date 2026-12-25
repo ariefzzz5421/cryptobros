@@ -23,7 +23,7 @@ test('price chart view is clamped finite and segment is interpolated', () => {
   assert.match(drawPrice, /W < 440 \? \[0, 0\.5, 1\]/);
 });
 
-test('market share pie geometry is exact, clipped and icon-gated', () => {
+test('market share pie geometry is exact, clipped, outer orbit icons', () => {
   const list = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
   // Raw market caps, Others as exact remainder, angles sum to 360deg.
   assert.match(list, /const others = Math\.max\(0, totalMarketCap - sumTop\)/);
@@ -36,12 +36,14 @@ test('market share pie geometry is exact, clipped and icon-gated', () => {
   assert.match(list, /<g clip-path="url\(#pie-bounds\)">/);
   assert.match(list, /\.slice \{[^}]*stroke-width: 2;/);
   assert.doesNotMatch(list, /\.slice\.sel \{[^}]*stroke-width: 3/);
-  // Icon-fit gate: 22px icon, 4px margin, share >= 6%, min<=max radius.
-  assert.match(list, /const iconD = 22, eff = iconD \+ 2 \* 4/);
-  assert.match(list, /const minRadius = \(eff \/ 2\) \/ Math\.sin\(sweep \/ 2\)/);
-  assert.match(list, /const maxRadius = R - \(eff \/ 2\)/);
-  assert.match(list, /p\.pct >= 6 && minRadius <= maxRadius/);
-  assert.match(list, /Math\.min\(Math\.max\(R \* 0\.65, minRadius\), maxRadius\)/);
+  // Outer orbit icons: every logo outside the pie on its bisector,
+  // leader line to the wedge, de-collided min separation, clickable.
+  assert.match(list, /const R = 136, c = 200, orbitR = 172/);
+  assert.match(list, /orbit\.push\(\{ i, mid: a \+ sweep \/ 2, p \}\)/);
+  assert.match(list, /const minSep = 0\.185/);
+  assert.match(list, /class="orbit-icon" data-i=/);
+  assert.match(list, /class="orbit-leader"/);
+  assert.match(list, /querySelectorAll\('\.orbit-icon'\)/);
   // One source, 2-decimal percentages in readout, legend and table.
   assert.match(list, /sharePct\(t\)\.toFixed\(2\)/);
   assert.match(list, /\$\{p\.label\} \$\{p\.pct\.toFixed\(2\)\}%/);
@@ -91,4 +93,11 @@ test('regional icons are filled geographic silhouettes', () => {
   assert.match(app, /fill="currentColor"/);
   for (const r of ['Asia-Pacific', 'Europe', 'North America', 'Latin America', 'Middle East & Africa', 'Offshore / islands'])
     assert.ok(app.includes(`'${r}':`), r);
+});
+
+test('price chart Now mark carries the token icon', () => {
+  assert.match(drawPrice, /price-now-chip/);
+  assert.match(drawPrice, /Now · \$\{price\(pts\[pts\.length - 1\]\[1\]\)\}/);
+  assert.match(drawPrice, /price-now-halo/);
+  assert.match(detail, /\.price-now-chip img \{ width:18px/);
 });

@@ -47,6 +47,15 @@
     font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; font-size:12.5px;
     line-height:1.45; white-space:nowrap; opacity:0; transition:opacity .12s ease; box-shadow:0 8px 24px rgb(0 0 0 / .45); }
   .price-tip.on { opacity:1; }
+  .price-now-chip { position:absolute; z-index:4; pointer-events:none; display:inline-flex; align-items:center; gap:6px;
+    transform:translate(calc(-100% - 12px),-50%); background:var(--overlay-tooltip); color:var(--ink);
+    border:1px solid var(--border); border-radius:999px; padding:4px 10px 4px 5px;
+    font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums;
+    font-size:12.5px; font-weight:700; white-space:nowrap; box-shadow:0 8px 24px rgb(0 0 0 / .45); }
+  .price-now-chip img { width:18px; height:18px; border-radius:50%; flex:none; }
+  .price-now-chip .now-dot { width:7px; height:7px; border-radius:50%; background:#26a17b; flex:none; animation:nowPulse 1.6s ease-in-out infinite; }
+  @keyframes nowPulse { 0%,100% { box-shadow:0 0 0 0 rgb(38 161 123 / .55); } 50% { box-shadow:0 0 0 6px rgb(38 161 123 / 0); } }
+  @media (prefers-reduced-motion: reduce) { .price-now-chip .now-dot { animation:none; } }
   .price-tip b { display:block; font-size:13.5px; }
   .price-tip span { color:var(--muted); }
   .pie-wrap { display:grid; grid-template-columns:minmax(0,300px) 1fr; gap:18px; align-items:center; }
@@ -280,14 +289,17 @@ function drawPrice(t, hist) {
       </g>
       <line id="cross-v" y1="${T}" y2="${H - B}" style="stroke:var(--ink)" stroke-width="1" opacity="0.5"></line>
       <line id="cross-h" x1="${L}" x2="${W - R}" style="stroke:var(--ink)" stroke-width="1" opacity="0.3"></line>
+      <circle id="price-now-halo" r="11" fill="none" stroke="${color}" stroke-width="1.5" opacity="0.55"></circle>
       <circle id="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5"></circle>
     </svg>
+    <div class="price-now-chip" id="price-now-chip" aria-hidden="true">${t.image ? `<img src="${t.image}" alt="">` : ''}<span class="now-dot"></span>Now · ${price(pts[pts.length - 1][1])}</div>
     <div class="price-tip" id="price-tip" aria-hidden="true"></div>
   </div>`;
   const svg = box.querySelector('svg'), tip = box.querySelector('#price-tip');
   const gridEl = box.querySelector('.price-grid'), xEl = box.querySelector('.price-xlabels');
   const areaEl = box.querySelector('.price-area'), lineEl = box.querySelector('.price-line');
   const dot = box.querySelector('#price-dot'), cv = box.querySelector('#cross-v'), ch = box.querySelector('#cross-h');
+  const nowChip = box.querySelector('#price-now-chip'), nowHalo = box.querySelector('#price-now-halo');
   const valueAt = ts => {
     if (ts <= x0) return pts[0][1];
     if (ts >= x1) return pts[pts.length - 1][1];
@@ -341,6 +353,18 @@ function drawPrice(t, hist) {
       const v = vx0 + (vx1 - vx0) * f;
       return `<text x="${clamp(X(v), L, W - R).toFixed(1)}" y="${H - 12}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === fractions.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`;
     }).join('');
+    /* Now mark: token icon chip + halo pinned to the latest point;
+       hidden while panned/zoomed away from the right edge. */
+    const lastP = pts[pts.length - 1], nowVisible = lastP[0] >= vx0 && lastP[0] <= vx1;
+    nowHalo.style.display = nowVisible ? '' : 'none';
+    nowChip.style.display = nowVisible ? '' : 'none';
+    if (nowVisible) {
+      const nx = X(lastP[0]), ny = Y(lastP[1]);
+      nowHalo.setAttribute('cx', nx.toFixed(1)); nowHalo.setAttribute('cy', ny.toFixed(1));
+      const r = svg.getBoundingClientRect();
+      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, 148, Math.max(148, r.width || nx)) + 'px';
+      nowChip.style.top = (r.height ? clamp(ny / H * r.height, 18, r.height - 18) : ny) + 'px';
+    }
     show(idx, false);
   };
   const scrub = e => {
