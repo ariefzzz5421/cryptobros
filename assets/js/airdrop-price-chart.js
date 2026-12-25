@@ -51,6 +51,11 @@ function createLivePrice(item) {
   const listeners = new Set();
   return {
     price: readLiveCache(item.slug),
+    /* Token logo shared with the Now chip: the counter resolves it (local
+       asset first, API image fallback) and parks it here so the chip on
+       the chart carries the same official icon. */
+    icon: airdropLogoUrl({ symbol: item.tokenSymbol }) || null,
+    setIcon(src) { if (src) this.icon = src; },
     set(price) {
       if (!Number.isFinite(price) || price <= 0) return;
       this.price = price;
@@ -312,10 +317,27 @@ function renderChart(holder, section, item, series, counter, livePrice) {
     refs.halo.setAttribute('cy', my);
     refs.dot.setAttribute('cy', my);
     if (!refs.chip) {
-      refs.chip = el('span', { class: 'price-now-chip num' });
+      /* Token icon + label: the chip carries the token's own logo (same
+         source as the live counter above the chart), initials only when
+         no logo resolves anywhere. */
+      refs.chipIcon = el('span', { class: 'price-now-icon', 'aria-hidden': 'true' },
+        el('span', { class: 'price-now-icon-fallback' },
+          airdropInitials({ symbol: item.tokenSymbol, project: item.project })));
+      refs.chipText = el('span', { class: 'price-now-text' });
+      refs.chip = el('span', { class: 'price-now-chip num' }, refs.chipIcon, refs.chipText);
       stage.append(refs.chip);
     }
-    refs.chip.textContent = isLive ? `Now · ${fmtPrice(price)}` : 'Now';
+    const iconSrc = livePrice?.icon || '';
+    if (iconSrc && refs.chipIconSrc !== iconSrc) {
+      refs.chipIconSrc = iconSrc;
+      const img = el('img', {
+        src: iconSrc, alt: '', width: '16', height: '16', decoding: 'async',
+        onerror: () => { img.remove(); refs.chipIcon.classList.remove('has-logo'); refs.chipIconSrc = ''; },
+      });
+      refs.chipIcon.classList.add('has-logo');
+      refs.chipIcon.prepend(img);
+    }
+    refs.chipText.textContent = isLive ? `Now · ${fmtPrice(price)}` : 'Now';
     const chipWidth = refs.chip.offsetWidth || 110;
     const left = Math.min(Math.max(refs.mx - chipWidth - 12, 4), Math.max(4, refs.width - chipWidth - 4));
     /* Below the dot when the price sits near the top (clear of the event
@@ -710,6 +732,7 @@ function buildLiveCounter(item, livePrice) {
   let iconImg = null;
   const setIcon = (src) => {
     if (!src || iconImg) return;
+    livePrice?.setIcon(src);
     iconImg = el('img', {
       src, alt: '', width: '28', height: '28', decoding: 'async',
       onerror: () => { iconImg?.remove(); iconImg = null; iconWrap.classList.remove('has-logo'); },

@@ -84,8 +84,13 @@ test('airdrop chart carries a Now marker for the current price, cached between v
   assert.match(chart,/sessionStorage/);
   assert.match(chart,/livePrice\?\.set\(data\.price\)/);
   assert.match(chart,/publisherIcon\(series\.source\)/);
+  // Now chip carries the token's own logo, shared with the live counter
+  assert.match(chart,/price-now-icon/);
+  assert.match(chart,/livePrice\?\.setIcon\(src\)/);
+  assert.match(chart,/icon: airdropLogoUrl\(\{ symbol: item\.tokenSymbol \}\)/);
   const css=read('assets/css/style.css');
   assert.match(css,/\.price-now-chip \{/);
+  assert.match(css,/\.price-now-icon \{/);
   assert.match(css,/\.chart-shadcn \.price-now-halo/);
 });
 

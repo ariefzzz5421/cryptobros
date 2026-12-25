@@ -778,7 +778,10 @@ h1, h2, h3 {
 .price-now-chip {
   position: absolute;
   z-index: 4;
-  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 3px;
   border: 1px solid var(--chart-1);
   border-radius: 999px;
   background: var(--surface);
@@ -789,6 +792,22 @@ h1, h2, h3 {
   white-space: nowrap;
   pointer-events: none;
 }
+/* Token logo inside the Now chip, same official icon as the counter. */
+.price-now-icon {
+  position: relative;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--surface);
+}
+.price-now-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.price-now-icon-fallback { font-size: 7px; font-weight: 800; letter-spacing: .02em; color: var(--muted); }
+.price-now-icon.has-logo .price-now-icon-fallback { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .chart-shadcn .price-now-halo { animation: none; }
 }
