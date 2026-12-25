@@ -114,11 +114,14 @@ function renderTokenomics(item) {
     row(t('case.recipients'), fmtWallets(recipients), recipientCountLabel(item));
   }
   if (item.claimStart) {
-    row(t('airdrop.claimWindow'),
-      `${fmtAirdropDate(item.claimStart)} → ${item.claimEnd ? fmtAirdropDate(item.claimEnd) : t('case.noFixedEnd')}`);
+    rows.push(el('div', { class: 'is-wide' },
+      el('dt', {}, t('airdrop.claimWindow')),
+      el('dd', { class: 'num' },
+        `${fmtAirdropDate(item.claimStart)} → ${item.claimEnd ? fmtAirdropDate(item.claimEnd) : t('case.noFixedEnd')}`),
+    ));
   }
   if (item.airdropVesting?.text) {
-    rows.push(el('div', {},
+    rows.push(el('div', { class: 'is-wide' },
       el('dt', {}, t('case.airdropVesting')),
       el('p', { class: 'tokenomics-note' }, item.airdropVesting.text),
       item.airdropVesting.source
@@ -286,7 +289,7 @@ function renderAllocation(item) {
     ),
     item.allocationSource ? el('p', { class: 'evidence-source' }, sourceTag(item.allocationSource)) : null,
   );
-  section.append(block);
+  (section.querySelector('.doc-collapse-inner') || section).append(block);
   activate(Math.max(0, slices.findIndex((slice) => slice.airdrop)));
 }
 
@@ -934,6 +937,45 @@ function renderAll(item) {
   renderAfter(view);
   $('lessonList').replaceChildren(...view.lessons.map((lesson) => el('li', {}, lesson)));
   renderSources(view);
+  makeDistributionCollapsibles();
+}
+
+/* The two distribution panels are the longest on the page, so their
+   headers collapse/expand the body (tidy, one tap) instead of forcing a
+   full scroll past them. Default open — the facts stay visible — with a
+   chevron toggle; idempotent across locale re-renders and the open state
+   survives them. */
+function makeDistributionCollapsibles() {
+  const sections = [
+    $('distributionFlow')?.closest('section'),
+    $('tokenomicsSection'),
+  ];
+  for (const section of sections) {
+    if (!section || section.dataset.collapsible) continue;
+    const heading = section.querySelector(':scope > h2');
+    if (!heading) continue;
+    section.dataset.collapsible = '1';
+    section.classList.add('doc-collapsible', 'is-open');
+    const body = el('div', { class: 'doc-collapse-body' },
+      el('div', { class: 'doc-collapse-inner' }));
+    const inner = body.firstChild;
+    [...section.childNodes].forEach((node) => {
+      if (node !== heading) inner.append(node);
+    });
+    const chevron = el('span', { class: 'doc-collapse-chevron', 'aria-hidden': 'true' });
+    chevron.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    const button = el('button', {
+      type: 'button',
+      class: 'doc-collapse-btn',
+      'aria-expanded': 'true',
+    }, el('span', { class: 'doc-collapse-title' }, heading.textContent), chevron);
+    heading.replaceChildren(button);
+    section.append(body);
+    button.addEventListener('click', () => {
+      const open = section.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+  }
 }
 
 async function init() {

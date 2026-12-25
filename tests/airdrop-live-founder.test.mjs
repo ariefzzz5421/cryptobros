@@ -88,3 +88,16 @@ test('airdrop chart carries a Now marker for the current price, cached between v
   assert.match(css,/\.price-now-chip \{/);
   assert.match(css,/\.chart-shadcn \.price-now-halo/);
 });
+
+test('distribution panels are collapsible and tidy on phone',()=>{
+  const article=read('assets/js/airdrop-article.js');
+  assert.match(article,/makeDistributionCollapsibles/);
+  assert.match(article,/doc-collapse-btn/);
+  assert.match(article,/aria-expanded/);
+  assert.match(article,/closest\('section'\)/);
+  assert.match(article,/\$\('tokenomicsSection'\)/);
+  const css=read('assets/css/style.css');
+  assert.match(css,/\.doc-collapse-body \{ display: grid; grid-template-rows: 0fr;/);
+  assert.match(css,/\.doc-collapsible\.is-open \.doc-collapse-body \{ grid-template-rows: 1fr; \}/);
+  assert.match(css,/\.doc-collapsible \.tokenomics-grid \{ grid-template-columns: 1fr 1fr;/);
+});
