@@ -22,3 +22,9 @@ test('halving metrics carry icons and BTC mark', () => {
   assert.match(js, /cellIcons/);
   assert.match(js, /halving-btc-icon is-title/);
 });
+
+test('halving readout icons align with labels, BTC price uses BTC logo', () => {
+  assert.match(css, /\.halving-readout span\.halving-metric-label \{[^}]*display: flex;[^}]*align-items: center;[^}]*gap: 6px;/s);
+  assert.match(js, /label === 'BTC price at halving'[\s\S]*?halving-metric-icon is-btc[\s\S]*?coins\/majors\/btc\.png/);
+  assert.match(js, /halving-metric-name/);
+});

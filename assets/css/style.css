@@ -7644,9 +7644,18 @@ body[data-case] .source-links .source-logo-wrap { border: 0; background: transpa
   background: var(--good);
 }
 
-/* Halving metric icons + BTC mark */
-.halving-metric-label { display: inline-flex; align-items: center; gap: 6px; }
+/* Halving metric icons + BTC mark. The readout label selector must
+   outrank `.halving-readout span { display: block }` above, or the
+   icon falls back to inline flow and sits off the label baseline. */
+.halving-readout span.halving-metric-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+}
+.halving-readout span.halving-metric-name { display: block; line-height: 1; }
 .halving-metric-icon { width: 15px; height: 15px; flex: none; color: #f7931a; }
+.halving-metric-icon.is-btc { border-radius: 50%; object-fit: cover; }
 .hc-unit .halving-metric-icon { display: block; margin: 0 auto 5px; }
 .halving-btc-icon { width: 18px; height: 18px; flex: none; border-radius: 50%; vertical-align: -3px; }
 .halving-btc-icon.is-title { width: 26px; height: 26px; vertical-align: -5px; margin-right: 8px; }

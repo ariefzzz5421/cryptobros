@@ -395,9 +395,11 @@ function initSupplyChart() {
     };
     const cell = (label, value) => el('div', {},
       el('span', { class: 'halving-metric-label' },
-        svgEl('svg', { class: 'halving-metric-icon', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
-          svgEl('path', { d: cellIcons[label] || cellIcons.Block })),
-        label),
+        label === 'BTC price at halving'
+          ? el('img', { class: 'halving-metric-icon is-btc', src: '/assets/img/coins/majors/btc.png', alt: '', width: '15', height: '15', decoding: 'async' })
+          : svgEl('svg', { class: 'halving-metric-icon', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
+            svgEl('path', { d: cellIcons[label] || cellIcons.Block })),
+        el('span', { class: 'halving-metric-name' }, label)),
       el('strong', { class: 'num' }, value));
     readout.replaceChildren(
       cell('Halving', `#${halving.n}${halving.done ? '' : ' · est.'}`),
