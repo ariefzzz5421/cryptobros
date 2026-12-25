@@ -789,7 +789,7 @@ function fcLabelWidth(text) {
 }
 
 function fcStat(label, value, sub = '') {
-  return el('div', { class: 'lp-readout-stat' },
+  return el('div', { class: 'lp-readout-stat nftf-stat' },
     el('small', {}, label),
     el('strong', { class: 'num' }, value),
     sub ? el('small', {}, sub) : null,
@@ -829,19 +829,23 @@ function renderFloorChart() {
     header.replaceChildren(
       el('div', { class: 'nftf-head-id' },
         nftMark(item, 'nftf-head-mark'),
-        el('strong', { class: 'nftf-head-name' }, item.shortName ?? item.name)),
-      el('div', { class: 'nftf-head-stats' },
-        el('div', { class: 'lp-readout-stat' },
-          el('small', {}, t('nft.colPeakFloor')),
-          el('strong', { class: 'num' }, item.peakFloor?.label || '—',
-            peakUsd ? el('span', { class: 'nft-peak-usd' }, ` ${peakUsd}`) : null),
-          item.peakFloor?.at ? el('small', {}, fmtResearchDate(item.peakFloor.at, localeTag())) : null,
+        el('strong', { class: 'nftf-head-name' }, item.name)),
+      el('div', { class: 'nftf-peak' },
+        el('div', { class: 'nftf-peak-top' },
+          el('small', { class: 'nftf-stat-label' }, t('nft.colPeakFloor')),
+          item.peakFloor?.at
+            ? el('small', { class: 'nftf-peak-date num' }, fmtResearchDate(item.peakFloor.at, localeTag()))
+            : null,
         ),
-        fcStat(t('nft.colMint'), item.mint),
-        fcStat(t('nft.colBroke'), `${row.threshold} ETH`,
-          fmtResearchDate(item.thresholdBreak.d, localeTag())),
+        el('strong', { class: 'nftf-peak-value num' }, item.peakFloor?.label || '—',
+          peakUsd ? el('span', { class: 'nft-peak-usd' }, ` · ${peakUsd.replace(/^\(|\)$/g, '')}`) : null),
+      ),
+      el('div', { class: 'nftf-head-stats' },
         fcStat(t('nft.colVolume'), fmtEthCompact(item.totalVolumeEth, localeTag()) || '—',
           item.totalVolumeAsOf ? fmtResearchDate(item.totalVolumeAsOf, localeTag()) : ''),
+        fcStat(t('nft.colMint'), item.mint),
+        fcStat(`${t('nft.colFirst')} ≥ ${row.threshold} ETH`,
+          fmtResearchDate(item.thresholdBreak.d, localeTag())),
       ),
     );
   };

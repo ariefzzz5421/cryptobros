@@ -7212,12 +7212,31 @@ body[data-case] .source-links .source-logo-wrap { border: 0; background: transpa
 .nft-market-panel .nftm-anchor-dot { fill: var(--panel); stroke: var(--accent2); stroke-width: 2.4; }
 .nft-market-panel .nftm-anchor-label { fill: var(--ink); font: 600 12px 'JetBrains Mono', monospace; }
 
-/* Peak-floor bar chart: the launchpad band model, NFT-scoped. */
-.nft-floor-panel .nftf-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin-bottom: 14px; }
-.nft-floor-panel .nftf-head-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.nft-floor-panel .nftf-head-mark { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; display: block; }
-.nft-floor-panel .nftf-head-name { font-size: 17px; }
-.nft-floor-panel .nftf-head-stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-left: auto; }
+/* Peak-floor bar chart: selected-collection readout in akk's
+   ledger format — identity, full-width peak row, then three
+   divided stat columns — above the launchpad band model. */
+.nft-floor-panel .nftf-head { margin-bottom: 18px; }
+.nft-floor-panel .nftf-head-id { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 2px 0 14px; }
+.nft-floor-panel .nftf-head-mark { width: 42px; height: 42px; flex: none; border-radius: 50%; object-fit: cover; display: block; }
+.nft-floor-panel .nftf-head-name { font-size: clamp(19px, 5vw, 24px); line-height: 1.15; letter-spacing: -.01em; }
+.nft-floor-panel .nftf-peak { padding: 12px 0 14px; border-top: 1px solid var(--border); }
+.nft-floor-panel .nftf-peak-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.nft-floor-panel .nftf-stat-label,
+.nft-floor-panel .nftf-stat > small:first-child { display: block; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+.nft-floor-panel .nftf-peak-date { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.nft-floor-panel .nftf-peak-value { display: block; margin-top: 5px; font-size: clamp(22px, 6vw, 28px); line-height: 1.15; letter-spacing: -.015em; }
+.nft-floor-panel .nftf-head-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.nft-floor-panel .nftf-stat { min-width: 0; padding: 12px 14px 13px; }
+.nft-floor-panel .nftf-stat:first-child { padding-left: 0; }
+.nft-floor-panel .nftf-stat + .nftf-stat { border-left: 1px solid var(--border); }
+.nft-floor-panel .nftf-stat strong { display: block; margin-top: 5px; font-size: clamp(15px, 4.4vw, 19px); line-height: 1.2; overflow-wrap: anywhere; }
+.nft-floor-panel .nftf-stat > small:last-child:not(:first-child) { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+@media (max-width: 560px) {
+  .nft-floor-panel .nftf-stat { padding-inline: 10px; }
+  .nft-floor-panel .nftf-stat:first-child { padding-left: 0; }
+  .nft-floor-panel .nftf-stat-label,
+  .nft-floor-panel .nftf-stat > small:first-child { font-size: 10px; letter-spacing: .06em; }
+}
 .nft-floor-panel .nftf-stage { position: relative; height: 250px; overflow: hidden; touch-action: none; cursor: grab; }
 .nft-floor-panel .nftf-stage.is-dragging { cursor: grabbing; }
 .nft-floor-panel .nftf-track { position: absolute; inset: 0; display: flex; align-items: stretch; will-change: transform; }
