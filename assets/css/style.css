@@ -4082,6 +4082,39 @@ body[data-nav-open] { overflow: hidden; }
 
 .doc-note { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
 
+/* NFT hub update log (2026-12-25): collection logo leads each item,
+   source row sits under the text with the media's official favicon. */
+.nft-update-main { display: flex; align-items: flex-start; gap: var(--space-3); min-width: 0; }
+.nft-update-logos { display: inline-flex; flex: none; padding-top: 1px; }
+.nft-update-logo {
+  width: 30px; height: 30px; flex: none;
+  border-radius: 9px; object-fit: cover;
+  box-shadow: 0 0 0 1px var(--border-2);
+  background: var(--surface-2, transparent);
+}
+.nft-update-logo + .nft-update-logo { margin-left: -10px; }
+.nft-update-body { display: grid; gap: 8px; min-width: 0; }
+.nft-update-body p { display: block; }
+.nft-update-source {
+  display: inline-flex; align-items: center; gap: 7px;
+  justify-self: start; max-width: 100%;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--border-2); border-radius: 999px;
+  color: var(--ink-2); font-size: 12.5px; font-weight: 600;
+  line-height: 1.3; text-decoration: none;
+  transition: border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.nft-update-source:hover { color: var(--ink); border-color: var(--seq-hi); transform: translateY(-1px); }
+.nft-update-source-icon-wrap {
+  position: relative; width: 16px; height: 16px; flex: none;
+  display: inline-grid; place-items: center;
+  border-radius: 4px; background: var(--surface-2, rgba(127,127,127,.15));
+  overflow: hidden;
+}
+.nft-update-source-initial { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1; }
+.nft-update-source-icon { position: absolute; inset: 0; width: 16px; height: 16px; border-radius: 4px; object-fit: contain; }
+.nft-update-source-arrow { color: var(--muted); font-size: 11px; }
+
 .doc-lead {
   max-width: 68ch;
   margin: 0;
@@ -8327,75 +8360,4 @@ html.cb-route-pending.pt-enter main { animation: none; }
   opacity: 1;
   letter-spacing: 0;
   margin-right: .08em;
-}
-
-/* Verified Records: one cool number, exact center. */
-.verified-records-hero {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  width: 100%;
-  margin: 6px 0 18px;
-}
-.verified-records-hero h2 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.verified-records-number {
-  margin: 2px 0 0;
-  font-size: clamp(72px, 20vw, 110px);
-  font-weight: 900;
-  line-height: .95;
-  letter-spacing: -.03em;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink, inherit);
-}
-
-/* Dossier metric cards: label, value, note exact center, tidy rows. */
-.dossier-stat,
-.breakout-metric,
-.breakout-preview-facts > div,
-.fact-grid article {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-.dossier-stat > span,
-.dossier-stat strong,
-.dossier-stat small,
-.breakout-metric span,
-.breakout-metric strong,
-.breakout-preview-facts span,
-.breakout-preview-facts strong,
-.breakout-preview-facts small {
-  width: 100%;
-  text-align: center;
-}
-.breakout-preview-facts .breakout-chain-value { justify-content: center; }
-
-/* Evidence/source chips: smaller brand icons (incl. Etherscan), tidy. */
-.source-button { gap: 6px; min-height: 30px; padding: 4px 9px; }
-.source-button .source-logo-wrap { flex: 0 0 16px; width: 16px; height: 16px; }
-.source-button .source-logo-wrap.is-wide { width: 18px; flex-basis: 18px; }
-.source-button .source-logo { width: 14px; height: 14px; }
-.source-button .source-logo-wrap.is-wide .source-logo { width: 16px; height: 14px; }
-
-/* Dossier metrics: force every card's content to exact center,
-   including full-width rows (Documented peak, Peak FDV). */
-.doc-meta > div {
-  align-content: center;
-  justify-items: center;
-  text-align: center;
-}
-.doc-meta > div > span,
-.doc-meta > div > strong,
-.doc-meta > div > small {
-  width: 100%;
-  text-align: center;
 }

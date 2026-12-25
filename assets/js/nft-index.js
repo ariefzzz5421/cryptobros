@@ -168,17 +168,52 @@ function renderBoard() {
 }
 
 /* Hub only: the dated, sourced update log the history page has
-   always carried. */
+   always carried. Round 2026-12-25 (akk): each item leads with the
+   logo of the collection it is about (a small overlapped stack when
+   the story names several), and the source sits on its own row
+   UNDER the text — official media favicon + name + ↗ — instead of
+   trailing inline where it wrapped into a ragged right column. */
 function renderUpdates() {
   const host = $('nftUpdates');
   if (!host) return;
-  host.replaceChildren(...NFT_UPDATES.map((update) => el('li', { class: 'doc-trigger' },
-    el('time', { datetime: update.d }, fmtResearchDate(update.d, localeTag())),
-    el('p', {},
-      `${update.t} `,
-      el('a', { href: update.url, target: '_blank', rel: 'noreferrer' }, update.label),
-    ),
-  )));
+  const bySlug = new Map(ROWS.map((row) => [row.item.slug, row.item]));
+  host.replaceChildren(...NFT_UPDATES.map((update) => {
+    const logos = (update.collections || [])
+      .map((slug) => bySlug.get(slug))
+      .filter(Boolean)
+      .map((item) => {
+        const mark = nftMark(item, 'nft-update-logo');
+        mark.title = item.name;
+        mark.alt = item.name;
+        return mark;
+      });
+    let domain = '';
+    try { domain = new URL(update.url).hostname; } catch { /* keep empty */ }
+    return el('li', { class: 'doc-trigger nft-update' },
+      el('time', { datetime: update.d }, fmtResearchDate(update.d, localeTag())),
+      el('div', { class: 'nft-update-main' },
+        logos.length ? el('span', { class: 'nft-update-logos' }, ...logos) : null,
+        el('div', { class: 'nft-update-body' },
+          el('p', {}, update.t),
+          el('a', {
+            class: 'nft-update-source', href: update.url,
+            target: '_blank', rel: 'noreferrer',
+          },
+            domain ? el('span', { class: 'nft-update-source-icon-wrap', 'aria-hidden': 'true' },
+              el('span', { class: 'nft-update-source-initial' }, update.label.slice(0, 1)),
+              el('img', {
+                class: 'nft-update-source-icon', alt: '', loading: 'lazy', decoding: 'async',
+                src: `https://www.google.com/s2/favicons?domain=${domain}&sz=64`,
+                onerror: (event) => { event.currentTarget.hidden = true; },
+              }),
+            ) : null,
+            el('span', {}, update.label),
+            el('span', { class: 'nft-update-source-arrow', 'aria-hidden': 'true' }, '↗'),
+          ),
+        ),
+      ),
+    );
+  }));
 }
 
 /* ============================================================
