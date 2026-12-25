@@ -13,8 +13,9 @@
    config modules, and the market-cap series is the archived
    CoinGecko capture set in assets/data/nft-market-cap.json. No live
    floor is fetched here. The one live number is the ETH/USD spot
-   price, used only for the parenthesised ≈$ estimate under Total
-   volume (akk's order, 25 Dec 2026) — labelled an estimate, never
+   price, used only for parenthesised ≈$ estimates (under Total
+   volume, and under Peak floor where no verified historical USD
+   exists — akk's orders, 25 Dec 2026) — labelled estimates, never
    blended into the historical ETH figures.
    ============================================================ */
 
@@ -103,6 +104,27 @@ function volumeUsdText(item) {
   if (!Number.isFinite(item.totalVolumeEth)) return null;
   if (!Number.isFinite(ethUsdLive)) return '(≈—)';
   return `(≈${fmtUsd(item.totalVolumeEth * ethUsdLive, 1)})`;
+}
+
+/* Peak-floor USD line for the readout (akk, 25 Dec 2026): always a
+   parenthetical on its own line under the ETH figure, with the peak
+   month/year on the line below it. Collections with a verified
+   historical figure keep it (peakFloorUsdText). The three records
+   whose historical USD is withheld as conflicting (azuki, doodles,
+   clonex — see nft-config.js) get an explicit estimate instead:
+   peak ETH × today's ETH price, the same live basis as the volume
+   estimate, labelled ≈ and titled as such. If the price fetch
+   fails the line stays (≈—) — never a stale or invented price. */
+function peakFloorUsdDisplay(item) {
+  const historical = peakFloorUsdText(item);
+  if (historical) return { text: historical, title: '' };
+  const eth = item.peakFloor?.eth;
+  if (!Number.isFinite(eth)) return null;
+  if (!Number.isFinite(ethUsdLive)) return { text: '(≈—)', title: '' };
+  return {
+    text: `(≈${fmtUsdWhole(eth * ethUsdLive)})`,
+    title: `Estimate at ETH ${fmtUsdWhole(ethUsdLive)} now`,
+  };
 }
 async function loadEthUsd() {
   if (ethUsdRequested) return;
@@ -884,7 +906,7 @@ function renderFloorChart() {
     columns.forEach((column, i) => column.classList.toggle('is-active', i === index));
     const row = rows[index];
     const { item } = row;
-    const peakUsd = peakFloorUsdText(item);
+    const peakUsd = peakFloorUsdDisplay(item);
     header.replaceChildren(
       el('div', { class: 'nftf-head-id' },
         nftMark(item, 'nftf-head-mark'),
@@ -893,11 +915,11 @@ function renderFloorChart() {
         el('small', { class: 'nftf-stat-label' }, t('nft.colPeakFloor')),
         el('div', { class: 'nftf-stat-value' },
           el('strong', { class: 'nftf-peak-value num' }, item.peakFloor?.label || '—'),
-          (peakUsd || item.peakFloor?.at)
-            ? el('small', { class: 'nftf-stat-sub num' },
-              [peakUsd ? peakUsd.replace(/^\(|\)$/g, '') : null,
-                item.peakFloor?.at ? fmtResearchDate(item.peakFloor.at, localeTag()) : null]
-                .filter(Boolean).join(' · '))
+          peakUsd
+            ? el('small', { class: 'nftf-peak-usd num', title: peakUsd.title }, peakUsd.text)
+            : null,
+          item.peakFloor?.at
+            ? el('small', { class: 'nftf-stat-sub num' }, fmtResearchDate(item.peakFloor.at, localeTag()))
             : null,
         ),
       ),
@@ -935,8 +957,12 @@ function renderFloorChart() {
       : { z0: clampedStart, z1: clampedStart + clampedSpan };
   };
 
-  if (phone && !fcState.touched && !fcState.zoom && count > 12) {
-    fcState.zoom = { z0: 0, z1: 12 };
+  /* Phone preview shows 10 bars on first open (akk, 25 Dec 2026) so
+     the row is not cramped; the rest are one horizontal drag away
+     (pan/scrub + pinch below), and the header preview follows the
+     bar under the finger while dragging. */
+  if (phone && !fcState.touched && !fcState.zoom && count > 10) {
+    fcState.zoom = { z0: 0, z1: 10 };
   }
   const stage = el('div', { class: `nftf-stage pz-stage${phone ? ' is-phone' : ''}` });
   stage.style.touchAction = 'pan-y'; /* vertical page scroll passes; horizontal drag scrolls bars */
