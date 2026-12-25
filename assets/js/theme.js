@@ -250,6 +250,17 @@ function initFounderPfps() {
   }).observe(document.body, { childList: true, subtree: true });
 }
 
+/* Timeline brand logos render full-bleed in a 48px squircle; static
+   Upcoming pages ship Google favicons at sz=64, too soft at that size.
+   Upgrade those to sz=128 (Airdrop rows already request 128). */
+function initTimelineLogos() {
+  document.querySelectorAll('.f-tl-ico img').forEach((img) => {
+    if (img.src.includes('google.com/s2/favicons') && img.src.includes('sz=64')) {
+      img.src = img.src.replace('sz=64', 'sz=128');
+    }
+  });
+}
+
 function initSharedUi() {
   ensureThemeIcons();
   applyTheme(root.dataset.theme || 'dark');
@@ -262,6 +273,7 @@ function initSharedUi() {
   initUiUpgrades();
   initFootClock();
   initFounderPfps();
+  initTimelineLogos();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSharedUi);

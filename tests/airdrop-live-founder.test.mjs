@@ -27,10 +27,17 @@ test('founder track record covers every airdrop case',()=>{
 
 test('timeline line is one colour and airdrop timeline carries firm + token logos',()=>{
   const css=read('assets/css/style.css');
-  // one full continuous line behind the logo tiles, no per-row segments
-  assert.match(css,/\.f-tl ol:before\{[^}]*left:17px;top:24px;bottom:24px[^}]*background:#38bdf8/);
-  assert.match(css,/\.f-tl li:not\(:last-child\):before\{content:none!important;display:none!important\}/);
-  assert.doesNotMatch(css,/\.f-tl ol:before\{[^}]*linear-gradient/);
+  // connector strictly outside icon boxes: per-row 2px segment from the
+  // icon bottom edge (top:48px) to the next icon top edge, no line
+  // running behind/through the tiles
+  assert.doesNotMatch(css,/\.f-tl ol:before/);
+  assert.match(css,/\.f-tl ol li:not\(:last-child\):before\{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:rgba\(56,189,248,\.8\)\}/);
+  assert.match(css,/\.f-tl ol li\{position:relative;display:flex;align-items:stretch;gap:16px;padding:0\}/);
+  assert.match(css,/\.f-tl ol li \.f-tl-main\{flex:1;min-width:0;padding:3px 0 24px\}/);
+  // brand logos full-bleed in one 48px squircle, zero inner moat
+  assert.match(css,/\.f-tl ol li \.f-tl-ico\{flex:0 0 48px;width:48px;height:48px;[^}]*border-radius:12px;overflow:hidden;padding:0;/);
+  assert.match(css,/\.f-tl ol li \.f-tl-ico img\{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;padding:0;[^}]*transform:scale\(1\.18\)\}/);
+  assert.doesNotMatch(css,/\.f-tl-ico img\.f-tl-token\{border-radius:50%\}/);
   const article=read('assets/js/airdrop-article.js');
   assert.match(article,/FOUNDER_LOGO_DOMAINS/);
   assert.match(article,/hudsonrivertrading\.com/);

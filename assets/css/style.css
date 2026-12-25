@@ -8728,25 +8728,32 @@ button,input,select,textarea{font-family:var(--font-body)}
 .founder-id small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
 .founder-x{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--ink)}
 .founder-x svg{width:15px;height:15px}
+/* Founder timeline: connector strictly OUTSIDE the icon boxes and
+   brand logos full-bleed in one squircle. Each row is flex stretch;
+   the 2px segment starts at the icon's bottom edge (top:48px) and
+   ends at the row bottom, which is the next icon's top edge, because
+   row spacing lives on the text column (padding-bottom), not the row.
+   No continuous line runs behind/through the tiles. Higher
+   specificity (.f-tl ol li ...) beats the inline timeline styles in
+   the static Upcoming detail pages. */
 .f-tl{margin:14px 0 4px}
 .f-tl-h{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-.f-tl ol{list-style:none;margin:0;padding:0;position:relative}
-/* One full line, first logo to last: a single continuous rule behind the
-   icon tiles (tiles carry their own surface + z-index, so the line reads
-   as joined in every gap and never crosses a logo). Ends sit inside the
-   first/last tile, so no stub pokes out. */
-.f-tl ol:before{content:"";position:absolute;left:17px;top:24px;bottom:24px;width:2px;border-radius:2px;background:#38bdf8;opacity:.55}
-.f-tl li:not(:last-child):before{content:none!important;display:none!important}
-.f-tl li{position:relative;display:flex;gap:11px;align-items:center;padding:6px 0}
-.f-tl-ico{flex:0 0 36px;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid;position:relative;z-index:1;background:var(--surface)}
-.f-tl-ico svg{width:17px;height:17px}
-.f-tl-ico img{position:absolute;width:27px;height:27px;border-radius:9px;object-fit:contain;background:var(--surface);padding:1px}
-.f-tl-ico.has-logo svg{opacity:.16}
-.f-tl-ico img.f-tl-token{border-radius:50%}
-.f-tl-main{flex:1;min-width:0}
+.f-tl ol{list-style:none;margin:0;padding:0}
+.f-tl ol li{position:relative;display:flex;align-items:stretch;gap:16px;padding:0}
+.f-tl ol li:not(:last-child):before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:rgba(56,189,248,.8)}
+.f-tl ol li .f-tl-ico{flex:0 0 48px;width:48px;height:48px;align-self:flex-start;border-radius:12px;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid;position:relative;background:var(--surface)}
+.f-tl ol li .f-tl-ico svg{width:20px;height:20px;flex:0 0 auto}
+/* Image logo: one clean squircle, zero inner padding/moat. Solid dark
+   backing fills transparent corners (e.g. Hyperliquid's teal circle,
+   Harvard shield); slight scale crops built-in favicon margin. */
+.f-tl ol li .f-tl-ico.has-logo,.f-tl ol li .f-tl-ico:has(>img){background:#0d1117!important}
+.f-tl ol li .f-tl-ico.has-logo svg,.f-tl ol li .f-tl-ico:has(>img) svg{opacity:0}
+.f-tl ol li .f-tl-ico img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;padding:0;background:transparent;transform:scale(1.18)}
+.f-tl ol li .f-tl-main{flex:1;min-width:0;padding:3px 0 24px}
+.f-tl ol li:last-child .f-tl-main{padding-bottom:2px}
 .f-tl-main b{display:block;font-size:14px;line-height:1.3}
 .f-tl-main small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
-.f-tl-yr{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.f-tl ol li .f-tl-yr{flex:0 0 auto;align-self:flex-start;margin-top:1px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .f-tl-yr.now{color:#34d399;border-color:rgba(52,211,153,.45)}
 .founder-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
