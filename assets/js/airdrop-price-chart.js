@@ -24,6 +24,42 @@ import { t, localeTag } from './i18n.js';
 import { fmtAirdropDate } from './airdrop-config.js';
 import { selectBox } from './select-box.js';
 import { airdropLogoUrl, airdropInitials } from './airdrop-leaderboard.js';
+import { publisherIcon } from './source-brands.js';
+
+/* The live ("now") price, shared between the counter above the chart and
+   the Now marker on the chart's right edge. The last real reading is
+   cached in sessionStorage so the marker is already in place on a revisit
+   or a range change instead of popping in after the first poll; the poll
+   then moves it to the fresh price. A cached reading older than five
+   minutes is not reused. */
+const LIVE_CACHE_TTL = 5 * 60_000;
+function readLiveCache(slug) {
+  try {
+    const raw = sessionStorage.getItem(`cb-airdrop-live:${slug}`);
+    if (!raw) return null;
+    const { price, at } = JSON.parse(raw);
+    if (Number.isFinite(price) && price > 0 && Date.now() - at < LIVE_CACHE_TTL) return price;
+  } catch { /* private mode / corrupt cache: no marker seed */ }
+  return null;
+}
+function writeLiveCache(slug, price) {
+  try {
+    sessionStorage.setItem(`cb-airdrop-live:${slug}`, JSON.stringify({ price, at: Date.now() }));
+  } catch { /* storage unavailable: marker still updates in-page */ }
+}
+function createLivePrice(item) {
+  const listeners = new Set();
+  return {
+    price: readLiveCache(item.slug),
+    set(price) {
+      if (!Number.isFinite(price) || price <= 0) return;
+      this.price = price;
+      writeLiveCache(item.slug, price);
+      listeners.forEach((fn) => fn(price));
+    },
+    subscribe(fn) { listeners.add(fn); },
+  };
+}
 
 const NS = 'http://www.w3.org/2000/svg';
 const DAY = 86400;
@@ -183,7 +219,7 @@ const RANGES = [
 const rangeLabel = (key, label) => (key === 'all' ? t('common.all') : label);
 const MIN_WINDOW = 7 * DAY;
 
-function renderChart(holder, section, item, series, counter) {
+function renderChart(holder, section, item, series, counter, livePrice) {
   const rows = series.rows;
   const airdropTs = dayTs(item.airdropDate);
   const claimEndTs = item.claimEnd ? dayTs(item.claimEnd) : null;
@@ -264,6 +300,38 @@ function renderChart(holder, section, item, series, counter) {
 
   const rowsForWindow = () => rows.filter(([ts]) => ts >= state.win.start && ts <= state.win.end);
 
+  /* Latest Now-marker nodes + scales from the most recent draw, so a poll
+     can move the mark without redrawing (and disturbing) the whole chart. */
+  const chartNow = { refs: null };
+  function placeNow(price, isLive) {
+    const refs = chartNow.refs;
+    if (!refs || !Number.isFinite(price) || price <= 0) return;
+    const my = refs.y(Math.min(price, refs.yMax));
+    refs.line.setAttribute('y1', my);
+    refs.line.setAttribute('y2', my);
+    refs.halo.setAttribute('cy', my);
+    refs.dot.setAttribute('cy', my);
+    if (!refs.chip) {
+      refs.chip = el('span', { class: 'price-now-chip num' });
+      stage.append(refs.chip);
+    }
+    refs.chip.textContent = isLive ? `Now · ${fmtPrice(price)}` : 'Now';
+    const chipWidth = refs.chip.offsetWidth || 110;
+    const left = Math.min(Math.max(refs.mx - chipWidth - 12, 4), Math.max(4, refs.width - chipWidth - 4));
+    /* Below the dot when the price sits near the top (clear of the event
+       chips pinned at the top), above it otherwise. */
+    const top = my < 64 ? my + 14 : my - 28;
+    refs.chip.style.left = `${left}px`;
+    refs.chip.style.top = `${Math.min(Math.max(top, 26), refs.height - 58)}px`;
+  }
+  livePrice?.subscribe((price) => {
+    const refs = chartNow.refs;
+    /* A live price above the current y-domain needs a redraw to rescale;
+       anything inside it just moves the mark. */
+    if (!refs || price > refs.yMax * 0.98) { scheduleDraw(); return; }
+    placeNow(price, true);
+  });
+
   function draw() {
     rangeSelect.setAttribute('aria-label', t('case.priceRangeAria'));
     const allOption = rangeSelect.querySelector('option[value="all"]');
@@ -283,11 +351,14 @@ function renderChart(holder, section, item, series, counter) {
         : fmtDay(focusTs)),
       el('span', { class: 'num' }, `${t('case.priceLabel')} ${fmtPrice(focusValue)}`),
     );
-    coverage.textContent = t('case.priceSnapshot')
-      .replace('{date}', series.asOf ? fmtDay(dayTs(series.asOf)) : '')
-      .replace('{source}', series.source)
-      .replace('{from}', fmtDay(rows[0][0]))
-      .replace('{to}', fmtDay(rows.at(-1)[0]));
+    coverage.replaceChildren(
+      publisherIcon(series.source),
+      el('span', {}, t('case.priceSnapshot')
+        .replace('{date}', series.asOf ? fmtDay(dayTs(series.asOf)) : '')
+        .replace('{source}', series.source)
+        .replace('{from}', fmtDay(rows[0][0]))
+        .replace('{to}', fmtDay(rows.at(-1)[0]))),
+    );
 
     stage.replaceChildren();
     const width = Math.max(stage.clientWidth || 720, 300);
@@ -295,7 +366,11 @@ function renderChart(holder, section, item, series, counter) {
     const pad = { top: 16, right: 12, bottom: 34, left: width < 560 ? 52 : 64 };
     const plotWidth = width - pad.left - pad.right;
     const plotHeight = height - pad.top - pad.bottom;
-    const max = Math.max(...view.map(([, v]) => v));
+    const nowInWindow = fullEnd >= state.win.start && fullEnd <= state.win.end;
+    const max = Math.max(
+      ...view.map(([, v]) => v),
+      nowInWindow && Number.isFinite(livePrice?.price) ? livePrice.price : 0,
+    );
     /* v8 §5: the y domain keeps ≥18% headroom above the highest point. */
     const { step, top: yMax } = niceScale(max * 1.2);
     const firstTs = view[0][0];
@@ -365,6 +440,26 @@ function renderChart(holder, section, item, series, counter) {
     drawMarker(markerIndex, 'airdrop', `${t('case.airdropMarker')} · ${fmtAirdropDate(item.airdropDate)}`);
     if (claimIndex >= 0) {
       drawMarker(claimIndex, 'claim-end', `${t('case.claimEndMarker')} · ${fmtAirdropDate(item.claimEnd)}`);
+    }
+
+    /* Now marker: the current live price pinned to the chart's right edge
+       — dashed guide across the plot, halo dot on the price, and a
+       "Now · $price" chip tucked left of the dot so it never clips.
+       Seeded from the cached last reading (or the last snapshot close
+       before the first poll lands) and moved in place by each poll, so
+       panning/zooming/range changes keep the mark. Hidden only when the
+       window is panned away from the right edge. */
+    let nowRefs = null;
+    if (nowInWindow) {
+      const nowLine = svgNode('line', { x1: pad.left, x2: x(fullEnd), class: 'price-now-line' });
+      const nowHalo = svgNode('circle', { cx: x(fullEnd), r: 9, class: 'price-now-halo' });
+      const nowDot = svgNode('circle', { cx: x(fullEnd), r: 4.5, class: 'price-now-dot' });
+      root.append(nowLine, nowHalo, nowDot);
+      nowRefs = { line: nowLine, halo: nowHalo, dot: nowDot, chip: null, y, yMax, width, height, mx: x(fullEnd) };
+      chartNow.refs = nowRefs;
+      placeNow(livePrice?.price ?? rows.at(-1)[1], Boolean(livePrice?.price));
+    } else {
+      chartNow.refs = null;
     }
 
     const crosshair = svgNode('line', { y1: pad.top, y2: pad.top + plotHeight, class: 'history-crosshair', visibility: 'hidden' });
@@ -601,7 +696,7 @@ function renderChart(holder, section, item, series, counter) {
    readings — never beyond them, no simulated ticks. A failed poll
    keeps the last real price; a token with no live market anywhere
    says Unavailable instead of showing a dash. */
-function buildLiveCounter(item) {
+function buildLiveCounter(item, livePrice) {
   const priceNode = el('span', { class: 'airdrop-live-price num' });
   const changeNode = el('span', { class: 'airdrop-live-change num' });
   const mcapNode = el('b', { class: 'num' }, '—');
@@ -633,9 +728,14 @@ function buildLiveCounter(item) {
       el('span', { class: 'airdrop-live-stat' }, el('small', {}, 'FDV'), fdvNode),
     ),
   );
-  priceNode.innerHTML = '<span class="cb-metric-slot" role="status" aria-label="Loading"></span>';
+  if (Number.isFinite(livePrice?.price)) {
+    /* Cached last reading paints instantly; the first poll replaces it. */
+    priceNode.textContent = fmtPrice(livePrice.price);
+  } else {
+    priceNode.innerHTML = '<span class="cb-metric-slot" role="status" aria-label="Loading"></span>';
+  }
 
-  let displayed = null;
+  let displayed = Number.isFinite(livePrice?.price) ? livePrice.price : null;
   let frame = null;
   let timer = null;
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -671,6 +771,7 @@ function buildLiveCounter(item) {
       if (!localLogo) setIcon(data?.image || '');
       if (Number.isFinite(data?.price) && data.price > 0) {
         const previous = displayed;
+        livePrice?.set(data.price);
         countTo(data.price);
         if (previous != null && data.price !== previous) {
           root.classList.remove('is-up', 'is-down');
@@ -710,7 +811,8 @@ export function mountPriceChart(item) {
   const section = document.getElementById('priceSection');
   if (!holder || !section || mounted.has(holder)) return;
   mounted.add(holder);
-  const counter = buildLiveCounter(item);
+  const livePrice = createLivePrice(item);
+  const counter = buildLiveCounter(item, livePrice);
   holder.replaceChildren(counter);
   loadSeries(item)
     .then((series) => {
@@ -718,7 +820,7 @@ export function mountPriceChart(item) {
         section.remove();
         return;
       }
-      renderChart(holder, section, item, series, counter);
+      renderChart(holder, section, item, series, counter, livePrice);
     })
     .catch(() => section.remove());
 }

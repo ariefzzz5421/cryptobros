@@ -740,6 +740,35 @@ h1, h2, h3 {
   pointer-events: none;
 }
 .price-marker-chip.is-claim-end { color: var(--muted); font-weight: 500; }
+/* Now marker: current live price on the airdrop chart's right edge. */
+.chart-shadcn .price-now-line { stroke: var(--chart-1); stroke-width: 1; stroke-dasharray: 3 4; opacity: .55; }
+.chart-shadcn .price-now-halo { fill: var(--chart-1); opacity: .18; animation: priceNowPulse 1.8s ease-in-out infinite; }
+.chart-shadcn .price-now-dot { fill: var(--chart-1); stroke: var(--plane); stroke-width: 2; }
+@keyframes priceNowPulse { 0%,100% { opacity: .12; } 50% { opacity: .3; } }
+.price-now-chip {
+  position: absolute;
+  z-index: 4;
+  padding: 2px 8px;
+  border: 1px solid var(--chart-1);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-shadcn .price-now-halo { animation: none; }
+}
+/* Publisher icon sits inline with chart source attribution text. */
+.chart-coverage { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.chart-coverage .publisher-icon { border-radius: 4px; }
+/* A publisher favicon that fails to load leaves no empty logo slot. */
+.source-logo-wrap[hidden] { display: none; }
+.source-link:has(> .source-logo-wrap[hidden]) { grid-template-columns: minmax(0, 1fr) auto; }
+.source-button:has(> .source-logo-wrap[hidden]) { grid-template-columns: minmax(0, auto); }
 @media (prefers-reduced-motion: reduce) {
   .price-marker-chip { transition: none; }
 }

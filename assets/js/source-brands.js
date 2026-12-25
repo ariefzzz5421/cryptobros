@@ -1,5 +1,16 @@
 import { el } from './utils.js';
 
+/* Publisher / media marks: the official site's own favicon (same pattern
+   the founder timeline and case timelines already use), so every source
+   link carries its publisher's icon — CoinDesk, Decrypt, The Block and
+   the rest — not just the handful with a bundled local asset. */
+const favicon = (domain) => `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+const publisher = (domain, name) => ({
+  test: (host) => host === domain || host.endsWith(`.${domain}`),
+  name,
+  logo: favicon(domain),
+});
+
 const BRANDS = [
   { test: (host) => host === 'defillama.com' || host.endsWith('.defillama.com'), name: 'DeFiLlama', logo: '/assets/img/sources/defillama.ico' },
   { test: (host) => host === 'dexscreener.com' || host.endsWith('.dexscreener.com'), name: 'DEX Screener', logo: '/assets/img/sources/dexscreener.ico' },
@@ -28,6 +39,51 @@ const BRANDS = [
   { test: (host) => host.includes('bscscan.com'), name: 'BscScan', logo: '/assets/img/sources/bscscan.ico' },
   { test: (host) => host.includes('solscan.io'), name: 'Solscan', logo: '/assets/img/sources/solscan.ico' },
   { test: (host) => host.includes('blockchair.com'), name: 'Blockchair', logo: '/assets/img/sources/blockchair.ico' },
+  publisher('decrypt.co', 'Decrypt'),
+  publisher('theblock.co', 'The Block'),
+  publisher('dlnews.com', 'DL News'),
+  publisher('odaily.news', 'Odaily'),
+  publisher('bloomberg.com', 'Bloomberg'),
+  publisher('reuters.com', 'Reuters'),
+  publisher('forbes.com', 'Forbes'),
+  publisher('ft.com', 'Financial Times'),
+  publisher('blockworks.co', 'Blockworks'),
+  publisher('cryptoslate.com', 'CryptoSlate'),
+  publisher('beincrypto.com', 'BeInCrypto'),
+  publisher('u.today', 'U.Today'),
+  publisher('ambcrypto.com', 'AMBCrypto'),
+  publisher('cryptopotato.com', 'CryptoPotato'),
+  publisher('bitcoinmagazine.com', 'Bitcoin Magazine'),
+  publisher('thedefiant.io', 'The Defiant'),
+  publisher('bankless.com', 'Bankless'),
+  publisher('messari.io', 'Messari'),
+  publisher('cryptorank.io', 'CryptoRank'),
+  publisher('coinranking.com', 'Coinranking'),
+  publisher('cryptonews.net', 'CryptoNews'),
+  publisher('sec.gov', 'SEC'),
+  publisher('binance.com', 'Binance'),
+  publisher('coinbase.com', 'Coinbase'),
+  publisher('okx.com', 'OKX'),
+  publisher('kraken.com', 'Kraken'),
+  publisher('hyperliquid.xyz', 'Hyperliquid'),
+  publisher('bybit.com', 'Bybit'),
+  publisher('bitget.com', 'Bitget'),
+  publisher('kucoin.com', 'KuCoin'),
+  publisher('gate.io', 'Gate.io'),
+  publisher('htx.com', 'HTX'),
+  publisher('tradingview.com', 'TradingView'),
+  publisher('phantom.com', 'Phantom'),
+  publisher('uniswap.org', 'Uniswap'),
+  publisher('pancakeswap.finance', 'PancakeSwap'),
+  publisher('raydium.io', 'Raydium'),
+  publisher('jup.ag', 'Jupiter'),
+  publisher('paymentscan.xyz', 'Paymentscan'),
+  publisher('dune.com', 'Dune'),
+  publisher('nansen.ai', 'Nansen'),
+  publisher('arkhamintelligence.com', 'Arkham'),
+  publisher('glassnode.com', 'Glassnode'),
+  publisher('github.com', 'GitHub'),
+  publisher('wikipedia.org', 'Wikipedia'),
   { test: (host) => host.includes('robinhoodchain.blockscout.com'), name: 'Robinhood Chain explorer', logo: '/assets/img/chains/robinhood.png' },
 ];
 
@@ -38,7 +94,12 @@ export function sourceBrand(url, fallback = {}) {
   } catch {
     return fallback;
   }
-  return { ...(BRANDS.find((brand) => brand.test(host)) || {}), ...fallback };
+  const known = BRANDS.find((brand) => brand.test(host));
+  if (known) return { ...known, ...fallback };
+  /* Unknown publisher: its own domain favicon is still its icon, so no
+     source link is left icon-less. If the favicon 404s the wrap hides
+     itself (see sourceLogo) and the label stands alone. */
+  return { name: host.replace(/^www\./, ''), logo: favicon(host), ...fallback };
 }
 
 export function sourceLogo(url, fallback = {}) {
@@ -120,5 +181,24 @@ export function hydrateSourceLinks(root = document) {
     if (!logo) return;
     link.classList.add('is-branded-source');
     link.prepend(logo);
+  });
+}
+
+/* Icon for a publisher named in plain text (chart source footers such as
+   "Source: Binance"), matched against the same brand table by name. */
+export function publisherIcon(name) {
+  const wanted = String(name || '').trim().toLowerCase();
+  if (!wanted) return null;
+  const brand = BRANDS.find((entry) => entry.name.toLowerCase() === wanted);
+  if (!brand?.logo) return null;
+  return el('img', {
+    class: 'chart-source-logo publisher-icon',
+    src: brand.logo,
+    alt: '',
+    width: '16',
+    height: '16',
+    loading: 'lazy',
+    decoding: 'async',
+    onerror: (event) => event.currentTarget.remove(),
   });
 }

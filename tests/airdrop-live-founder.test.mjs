@@ -74,3 +74,17 @@ test('founder X button uses the official X logo, not a plain cross',()=>{
   assert.match(article,/M18\.9 2H22l-6\.8 7\.8L23\.2 22h-6\.3/);
   assert.doesNotMatch(article,/M4 4l16 16M20 4L4 20/);
 });
+
+test('airdrop chart carries a Now marker for the current price, cached between visits',()=>{
+  const chart=read('assets/js/airdrop-price-chart.js');
+  assert.match(chart,/price-now-dot/);
+  assert.match(chart,/price-now-chip/);
+  assert.match(chart,/Now · \$\{fmtPrice\(price\)\}/);
+  assert.match(chart,/cb-airdrop-live:\$\{slug\}/);
+  assert.match(chart,/sessionStorage/);
+  assert.match(chart,/livePrice\?\.set\(data\.price\)/);
+  assert.match(chart,/publisherIcon\(series\.source\)/);
+  const css=read('assets/css/style.css');
+  assert.match(css,/\.price-now-chip \{/);
+  assert.match(css,/\.chart-shadcn \.price-now-halo/);
+});
