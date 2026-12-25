@@ -842,11 +842,16 @@ function fcLabelWidth(text) {
   return fcMeasureCtx.measureText(text).width + 2;
 }
 
-function fcStat(label, value, sub = '') {
+/* One full-width ledger row: label left, value + sub-lines stacked
+   right-aligned (akk's row format — layout only, same design). */
+function fcStat(label, value, subs = []) {
+  const subList = (Array.isArray(subs) ? subs : [subs]).filter(Boolean);
   return el('div', { class: 'lp-readout-stat nftf-stat' },
-    el('small', {}, label),
-    el('strong', { class: 'num' }, value),
-    sub ? el('small', {}, sub) : null,
+    el('small', { class: 'nftf-stat-label' }, label),
+    el('div', { class: 'nftf-stat-value' },
+      el('strong', { class: 'num' }, value),
+      ...subList,
+    ),
   );
 }
 
@@ -885,24 +890,28 @@ function renderFloorChart() {
         nftMark(item, 'nftf-head-mark'),
         el('strong', { class: 'nftf-head-name' }, item.name)),
       el('div', { class: 'nftf-peak' },
-        el('div', { class: 'nftf-peak-top' },
-          el('small', { class: 'nftf-stat-label' }, t('nft.colPeakFloor')),
-          item.peakFloor?.at
-            ? el('small', { class: 'nftf-peak-date num' }, fmtResearchDate(item.peakFloor.at, localeTag()))
+        el('small', { class: 'nftf-stat-label' }, t('nft.colPeakFloor')),
+        el('div', { class: 'nftf-stat-value' },
+          el('strong', { class: 'nftf-peak-value num' }, item.peakFloor?.label || '—'),
+          (peakUsd || item.peakFloor?.at)
+            ? el('small', { class: 'nftf-stat-sub num' },
+              [peakUsd ? peakUsd.replace(/^\(|\)$/g, '') : null,
+                item.peakFloor?.at ? fmtResearchDate(item.peakFloor.at, localeTag()) : null]
+                .filter(Boolean).join(' · '))
             : null,
         ),
-        el('strong', { class: 'nftf-peak-value num' }, item.peakFloor?.label || '—',
-          peakUsd ? el('span', { class: 'nft-peak-usd' }, ` · ${peakUsd.replace(/^\(|\)$/g, '')}`) : null),
       ),
       el('div', { class: 'nftf-head-stats' },
-        el('div', { class: 'lp-readout-stat nftf-stat' },
-          el('small', {}, t('nft.colVolume')),
-          el('strong', { class: 'num' }, fmtEthCompact(item.totalVolumeEth, localeTag()) || '—'),
-          volumeUsdText(item)
-            ? el('small', { class: 'nftf-vol-usd num', title: Number.isFinite(ethUsdLive) ? `ETH ${fmtUsdWhole(ethUsdLive)} now` : '' }, volumeUsdText(item))
-            : null,
-          item.totalVolumeAsOf ? el('small', {}, fmtResearchDate(item.totalVolumeAsOf, localeTag())) : null,
-        ),
+        fcStat(t('nft.colVolume'),
+          fmtEthCompact(item.totalVolumeEth, localeTag()) || '—',
+          [
+            volumeUsdText(item)
+              ? el('small', { class: 'nftf-vol-usd num', title: Number.isFinite(ethUsdLive) ? `ETH ${fmtUsdWhole(ethUsdLive)} now` : '' }, volumeUsdText(item))
+              : null,
+            item.totalVolumeAsOf
+              ? el('small', { class: 'nftf-stat-sub num' }, fmtResearchDate(item.totalVolumeAsOf, localeTag()))
+              : null,
+          ]),
         fcStat(t('nft.colMint'), item.mint),
         fcStat(`${t('nft.colFirst')} ≥ ${row.threshold} ETH`,
           fmtResearchDate(item.thresholdBreak.d, localeTag())),

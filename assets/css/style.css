@@ -7264,36 +7264,30 @@ body[data-case] .source-links .source-logo-wrap { border: 0; background: transpa
 .nftm-peak-meta { font-variant-numeric: tabular-nums; }
 
 /* Peak-floor bar chart: selected-collection readout in akk's
-   ledger format — identity, full-width peak row, then three
-   divided stat columns — above the launchpad band model. */
+   ledger row format — identity, then full-width rows (label left,
+   value + sub-lines right-aligned) above the launchpad band model.
+   Layout only: same tokens, type and hairlines as before. */
 .nft-floor-panel .nftf-head { margin-bottom: 18px; }
 .nft-floor-panel .nftf-head-id { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 2px 0 14px; }
 .nft-floor-panel .nftf-head-mark { width: 42px; height: 42px; flex: none; border-radius: 50%; object-fit: cover; display: block; }
 .nft-floor-panel .nftf-head-name { font-size: clamp(19px, 5vw, 24px); line-height: 1.15; letter-spacing: -.01em; }
-.nft-floor-panel .nftf-peak { padding: 12px 0 14px; border-top: 1px solid var(--border); }
-.nft-floor-panel .nftf-peak-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.nft-floor-panel .nftf-stat-label,
-.nft-floor-panel .nftf-stat > small:first-child { display: block; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
-.nft-floor-panel .nftf-peak-date { color: var(--muted); font-size: 12px; white-space: nowrap; }
-.nft-floor-panel .nftf-peak-value { display: block; margin-top: 5px; font-size: clamp(22px, 6vw, 28px); line-height: 1.15; letter-spacing: -.015em; }
-.nft-floor-panel .nftf-head-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.nft-floor-panel .nftf-stat { min-width: 0; padding: 12px 14px 13px; }
-.nft-floor-panel .nftf-stat:first-child { padding-left: 0; }
-.nft-floor-panel .nftf-stat + .nftf-stat { border-left: 1px solid var(--border); }
-.nft-floor-panel .nftf-stat strong { display: block; margin-top: 5px; font-size: clamp(15px, 4.4vw, 19px); line-height: 1.2; overflow-wrap: anywhere; }
-.nft-floor-panel .nftf-stat > small:last-child:not(:first-child) { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
-.nft-floor-panel .nftf-vol-usd { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; white-space: nowrap; }
-/* Peak stat rows: label / value / sub-lines on shared row heights so
-   TOTAL VOLUME, MINT and FIRST ≥ 1 ETH line up across the ledger. */
-.nft-floor-panel .nftf-stat { display: flex; flex-direction: column; }
-.nft-floor-panel .nftf-stat > small:first-child { white-space: nowrap; }
-.nft-floor-panel .nftf-stat strong { white-space: nowrap; }
-.nft-floor-panel .nftf-stat > small:not(:first-child) { line-height: 1.35; }
+.nft-floor-panel .nftf-peak,
+.nft-floor-panel .nftf-stat {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; padding: 12px 0 13px; border-top: 1px solid var(--border);
+}
+.nft-floor-panel .nftf-head-stats { border-bottom: 1px solid var(--border); }
+.nft-floor-panel .nftf-stat-label {
+  display: block; padding-top: 3px; color: var(--muted); font-size: 11px;
+  font-weight: 600; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap;
+}
+.nft-floor-panel .nftf-stat-value { min-width: 0; text-align: right; }
+.nft-floor-panel .nftf-peak-value { display: block; font-size: clamp(22px, 6vw, 28px); line-height: 1.15; letter-spacing: -.015em; white-space: nowrap; }
+.nft-floor-panel .nftf-stat strong { display: block; font-size: clamp(15px, 4.4vw, 19px); line-height: 1.2; white-space: nowrap; }
+.nft-floor-panel .nftf-stat-sub,
+.nft-floor-panel .nftf-vol-usd { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.35; white-space: nowrap; }
 @media (max-width: 560px) {
-  .nft-floor-panel .nftf-stat { padding-inline: 10px; }
-  .nft-floor-panel .nftf-stat:first-child { padding-left: 0; }
-  .nft-floor-panel .nftf-stat-label,
-  .nft-floor-panel .nftf-stat > small:first-child { font-size: 10px; letter-spacing: .06em; }
+  .nft-floor-panel .nftf-stat-label { font-size: 10px; letter-spacing: .06em; }
 }
 .nft-floor-panel .nftf-stage { position: relative; height: 250px; overflow: hidden; touch-action: none; cursor: grab; }
 .nft-floor-panel .nftf-stage.is-dragging { cursor: grabbing; }
