@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read=(p)=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('airdrop live price counter wired to allowlisted endpoint',()=>{
+  const chart=read('assets/js/airdrop-price-chart.js');
+  assert.match(chart,/airdrop-live-counter/);
+  assert.match(chart,/resource=airdropprice/);
+  assert.match(chart,/20_000/);
+  const server=read('server/market-service.mjs');
+  assert.match(server,/AIRDROP_PRICE_TOKENS/);
+  assert.match(server,/data-api\.binance\.vision/);
+  assert.match(server,/resource === 'airdropprice'/);
+});
+test('founder track record covers every airdrop case',()=>{
+  const founders=JSON.parse(read('assets/data/airdrop-founders.json'));
+  const cases=JSON.parse(read('assets/data/airdrops.json')).cases;
+  for(const c of cases){
+    const rec=founders[c.slug]||founders[c.slug.replace(/-season-2$/,'')];
+    assert.ok(rec?.founders?.length,c.slug);
+    assert.ok(rec.sources?.length,c.slug+' sources');
+  }
+  const article=read('assets/js/airdrop-article.js');
+  assert.match(article,/Founder|founderTitle/);
+  assert.match(article,/f-tl/);
+});

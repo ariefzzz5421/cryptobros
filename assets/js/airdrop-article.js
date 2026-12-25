@@ -424,6 +424,89 @@ function renderFunding(item) {
   if (price) price.before(section);
 }
 
+
+/* Founder & Track Record, same language as the Upcoming Project
+   details: avatar initials, role, X when verified, and a timeline
+   (education -> previous -> current) whose line connects the icon
+   tiles edge to edge. Data: assets/data/airdrop-founders.json,
+   researched per case; unverified years render as —, never guessed. */
+const FOUNDER_ICONS = {
+  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+  grad: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  rocket: '<path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2"/><path d="M14 4c3-2 7-2 7-2s0 4-2 7l-7 7-5-5z"/><circle cx="15" cy="9" r="2"/>',
+  x: '<path d="M4 4l16 16M20 4L4 20"/>',
+};
+const founderSvg = (name) => {
+  const span = el('span', { 'aria-hidden': 'true' });
+  span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${FOUNDER_ICONS[name] || ''}</svg>`;
+  return span.firstChild;
+};
+const FOUNDER_COLORS = ['#38bdf8', '#a78bfa', '#f59e0b', '#34d399'];
+let founderData = null;
+
+function founderTimeline(founder, item) {
+  const rows = [];
+  for (const edu of founder.education || []) {
+    rows.push({ icon: 'grad', title: edu.label, sub: `${founder.name} — education`, years: edu.years || '—' });
+  }
+  for (const prev of founder.prev || []) {
+    rows.push({ icon: 'brief', title: prev.label, sub: prev.detail || founder.name, years: prev.years || '—' });
+  }
+  rows.push({ icon: 'rocket', title: item.project, sub: founder.role || 'Founder', years: t('case.now'), now: true });
+  return el('div', { class: 'f-tl' },
+    el('p', { class: 'f-tl-h' }, t('case.timeline')),
+    el('ol', {}, ...rows.map((row, index) => {
+      const color = FOUNDER_COLORS[index % FOUNDER_COLORS.length];
+      const ico = el('span', {
+        class: 'f-tl-ico',
+        style: { color, borderColor: `${color}55`, background: `linear-gradient(145deg, ${color}26, var(--surface))` },
+      }, founderSvg(row.icon));
+      return el('li', {}, ico,
+        el('span', { class: 'f-tl-main' }, el('b', {}, row.title), el('small', {}, row.sub)),
+        el('span', { class: `f-tl-yr${row.now ? ' now' : ''}` }, row.years),
+      );
+    })),
+  );
+}
+
+function renderFounders(item) {
+  document.getElementById('founderSection')?.remove();
+  const record = founderData?.[item.slug] || founderData?.[item.slug?.replace(/-season-2$/, '')];
+  if (!record?.founders?.length) return;
+  const children = [
+    el('div', { class: 'founder-head' },
+      el('span', { class: 'founder-head-ico' }, founderSvg('person')),
+      el('h2', {}, t('case.founderTitle')),
+    ),
+  ];
+  for (const founder of record.founders) {
+    const initials = founder.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+    children.push(el('article', { class: 'founder-card' },
+      el('div', { class: 'founder-id' },
+        el('span', { class: 'founder-avatar', 'aria-hidden': 'true' }, initials),
+        el('span', {}, el('b', {}, founder.name), el('small', {}, founder.role || 'Founder')),
+        founder.x ? el('a', {
+          class: 'founder-x', href: `https://x.com/${founder.x.replace(/^@/, '')}`,
+          target: '_blank', rel: 'noreferrer', 'aria-label': `${founder.name} on X`,
+        }, founderSvg('x')) : null,
+      ),
+      founderTimeline(founder, item),
+    ));
+  }
+  if (record.sources?.length) {
+    children.push(el('div', { class: 'founder-sources' },
+      ...record.sources.map((url) => sourceTag({ kind: 'research', url, label: url }))));
+  }
+  const section = el('section', {
+    class: 'panel doc-section founder-section', id: 'founderSection', 'data-no-i18n': true,
+  }, ...children);
+  const funding = $('fundingSection');
+  const price = $('priceSection');
+  if (funding) funding.after(section);
+  else if (price) price.before(section);
+}
+
 function renderTopCards(item) {
   const criteria = item.eligibilityCriteria?.length
     ? t('case.publishedCriteria').replace('{count}', String(item.eligibilityCriteria.length))
@@ -785,6 +868,7 @@ function renderAll(item) {
   renderValuations(view);
   renderTokenomics(view);
   renderFunding(view);
+  renderFounders(view);
   factorList('whyList', view.whyItSucceeded, t('case.noSuccessFactors'));
   factorList('weaknessList', view.weaknesses, t('case.noWeaknesses'));
   $('mechanism').textContent = view.distributionMechanism;
@@ -805,6 +889,10 @@ async function init() {
     const item = findCase(data, slug);
     if (!item) throw new Error(`No airdrop case for “${slug}”`);
     currentItem = item;
+    try {
+      const founders = await fetch('/assets/data/airdrop-founders.json', { headers: { accept: 'application/json' } });
+      if (founders.ok) founderData = await founders.json();
+    } catch { founderData = null; }
     renderAll(item);
     mountPriceChart(item);
   } catch (error) {

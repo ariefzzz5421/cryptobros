@@ -174,7 +174,7 @@ const RANGES = [
 const rangeLabel = (key, label) => (key === 'all' ? t('common.all') : label);
 const MIN_WINDOW = 7 * DAY;
 
-function renderChart(holder, section, item, series) {
+function renderChart(holder, section, item, series, counter) {
   const rows = series.rows;
   const airdropTs = dayTs(item.airdropDate);
   const claimEndTs = item.claimEnd ? dayTs(item.claimEnd) : null;
@@ -251,7 +251,7 @@ function renderChart(holder, section, item, series) {
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn pz-stage' });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
   const coverage = el('p', { class: 'chart-coverage' });
-  holder.replaceChildren(controls, stage, live, coverage);
+  holder.replaceChildren(counter, controls, stage, live, coverage);
 
   const rowsForWindow = () => rows.filter(([ts]) => ts >= state.win.start && ts <= state.win.end);
 
@@ -585,6 +585,93 @@ function renderChart(holder, section, item, series) {
    chart never pushes the sections below it around. The data is baked
    into the site, so the only way this fails is a case with no series
    in the snapshot — that case's section is removed without a word. */
+
+/* Live price counter above the history chart. Polls the same-origin
+   airdropprice resource (Binance public data, CoinGecko fallback,
+   server-cached 15s) every 20s and counts smoothly between real
+   readings — never beyond them, no simulated ticks. A failed poll
+   keeps the last real price; a token with no live market anywhere
+   says Unavailable instead of showing a dash. */
+function buildLiveCounter(item) {
+  const priceNode = el('span', { class: 'airdrop-live-price num' });
+  const changeNode = el('span', { class: 'airdrop-live-change num' });
+  const metaNode = el('span', { class: 'airdrop-live-meta' });
+  const pill = el('span', { class: 'airdrop-live-pill' }, el('i', { 'aria-hidden': 'true' }), 'LIVE');
+  const root = el('div', { class: 'airdrop-live-counter', 'data-state': 'loading' },
+    el('span', { class: 'airdrop-live-label' }, `${t('case.livePrice')} · $${item.tokenSymbol}`),
+    pill,
+    priceNode,
+    changeNode,
+    metaNode,
+  );
+  priceNode.innerHTML = '<span class="cb-metric-slot" role="status" aria-label="Loading"></span>';
+
+  let displayed = null;
+  let frame = null;
+  let timer = null;
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paint = (value) => { priceNode.textContent = fmtPrice(value); };
+  const countTo = (value) => {
+    cancelAnimationFrame(frame);
+    if (displayed == null || reduceMotion() || displayed === value) {
+      displayed = value; paint(value); return;
+    }
+    const from = displayed;
+    const started = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - started) / 600);
+      displayed = from + (value - from) * (1 - (1 - k) ** 3);
+      paint(displayed);
+      if (k < 1) frame = requestAnimationFrame(step);
+      else { displayed = value; paint(value); }
+    };
+    frame = requestAnimationFrame(step);
+  };
+  const poll = async () => {
+    if (document.hidden) return;
+    try {
+      const response = await fetch(
+        `/api/market/?resource=airdropprice&id=${encodeURIComponent(item.coingeckoId || '')}`,
+        { headers: { accept: 'application/json' } },
+      );
+      const data = await response.json();
+      if (Number.isFinite(data?.price) && data.price > 0) {
+        const previous = displayed;
+        countTo(data.price);
+        if (previous != null && data.price !== previous) {
+          root.classList.remove('is-up', 'is-down');
+          void root.offsetWidth;
+          root.classList.add(data.price > previous ? 'is-up' : 'is-down');
+          setTimeout(() => root.classList.remove('is-up', 'is-down'), 500);
+        }
+        if (Number.isFinite(data.ch24h)) {
+          changeNode.textContent = `${data.ch24h >= 0 ? '+' : ''}${data.ch24h.toFixed(2)}% 24h`;
+          changeNode.className = `airdrop-live-change num ${data.ch24h >= 0 ? 'is-up' : 'is-down'}`;
+        }
+        const time = new Intl.DateTimeFormat(localeTag(), { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+          .format(new Date(data.fetchedAt || Date.now()));
+        metaNode.textContent = `${data.source || ''} · ${time}`;
+        root.dataset.state = 'live';
+        pill.lastChild.textContent = 'LIVE';
+      } else if (displayed == null) {
+        priceNode.textContent = t('common.unavailable');
+        root.dataset.state = 'unavailable';
+        pill.lastChild.textContent = '—';
+      }
+    } catch {
+      if (displayed == null) {
+        priceNode.textContent = t('common.unavailable');
+        root.dataset.state = 'unavailable';
+        pill.lastChild.textContent = '—';
+      }
+    }
+  };
+  poll();
+  timer = setInterval(poll, 20_000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+  return root;
+}
+
 const mounted = new WeakSet();
 
 export function mountPriceChart(item) {
@@ -592,13 +679,15 @@ export function mountPriceChart(item) {
   const section = document.getElementById('priceSection');
   if (!holder || !section || mounted.has(holder)) return;
   mounted.add(holder);
+  const counter = buildLiveCounter(item);
+  holder.replaceChildren(counter);
   loadSeries(item)
     .then((series) => {
       if (!series?.rows?.length) {
         section.remove();
         return;
       }
-      renderChart(holder, section, item, series);
+      renderChart(holder, section, item, series, counter);
     })
     .catch(() => section.remove());
 }

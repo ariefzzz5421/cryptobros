@@ -2909,6 +2909,67 @@ async function loadHistory(id, symbol) {
   };
 }
 
+
+/* Live price for the airdrop case pages. Allowlisted to the researched
+   case set (id -> symbol from assets/data/airdrops.json) so this never
+   becomes an open proxy. Binance public data first (no key, not
+   geo-blocked via data-api.binance.vision); CoinGecko markets is the
+   fallback for tokens Binance does not list (IP, PSP, LOOKS). */
+const AIRDROP_PRICE_TOKENS = {
+  "arkham": "ARKM",
+  "apecoin": "APE",
+  "pudgy-penguins": "PENGU",
+  "arbitrum": "ARB",
+  "hyperliquid": "HYPE",
+  "dydx": "DYDX",
+  "ethereum-name-service": "ENS",
+  "uniswap": "UNI",
+  "jupiter-exchange-solana": "JUP",
+  "celestia": "TIA",
+  "starknet": "STRK",
+  "wormhole": "W",
+  "internet-computer": "ICP",
+  "story-2": "IP",
+  "bonk": "BONK",
+  "zksync": "ZK",
+  "berachain-bera": "BERA",
+  "ethena": "ENA",
+  "looksrare": "LOOKS",
+  "1inch": "1INCH",
+  "optimism": "OP",
+  "eigenlayer": "EIGEN",
+  "layerzero": "ZRO",
+  "blast": "BLAST",
+  "blur": "BLUR",
+  "aptos": "APT",
+  "adventure-gold": "AGLD",
+  "jito-governance-token": "JTO",
+  "gitcoin": "GTC",
+  "paraswap": "PSP"
+};
+async function loadAirdropPrice(id) {
+  const symbol = AIRDROP_PRICE_TOKENS[id];
+  if (!symbol) return { ok: false, status: 400, error: 'unknown airdrop token id' };
+  try {
+    const row = await fetchJSON(
+      `https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${symbol}USDT`,
+      { timeout: 6_000, retries: 0 },
+    );
+    const price = Number(row?.lastPrice);
+    if (price > 0) return { ok: true, id, symbol, price,
+      ch24h: Number.isFinite(Number(row.priceChangePercent)) ? Number(row.priceChangePercent) : null,
+      source: 'Binance', fetchedAt: Date.now() };
+  } catch { /* fall through to CoinGecko */ }
+  try {
+    const coin = await currentCoin(id);
+    if (coin?.price > 0) return { ok: true, id, symbol, price: coin.price,
+      ch24h: Number.isFinite(Number(coin.ch24h)) ? Number(coin.ch24h) : null,
+      source: 'CoinGecko', fetchedAt: Date.now() };
+  } catch { /* reported below, never estimated */ }
+  return { ok: true, id, symbol, price: null, ch24h: null, partial: true,
+    source: null, fetchedAt: Date.now() };
+}
+
 export async function getMarketPayload(urlLike) {
   const url = urlLike instanceof URL ? urlLike : new URL(urlLike, 'http://localhost');
   const resource = url.searchParams.get('resource') || 'overview';
@@ -2966,6 +3027,12 @@ export async function getMarketPayload(urlLike) {
     const key = `nft:${slugs.join(',') || 'all'}`;
     const partial = cache.get(key)?.value?.partial;
     return cached(key, partial ? 60_000 : TTL.nftFloors, () => loadNftFloors(slugs));
+  }
+  if (resource === 'airdropprice') {
+    const id = url.searchParams.get('id');
+    if (!id || !AIRDROP_PRICE_TOKENS[id]) return { ok: false, status: 400, error: 'unknown airdrop token id' };
+    const partial = cache.get(`airdropprice:${id}`)?.value?.partial;
+    return cached(`airdropprice:${id}`, partial ? 30_000 : 15_000, () => loadAirdropPrice(id));
   }
   if (resource === 'caseweekly') {
     const id = url.searchParams.get('id');

@@ -1,0 +1,1068 @@
+{
+ "arkham": {
+  "founders": [
+   {
+    "name": "Miguel Morel",
+    "role": "Co-founder & CEO, Arkham",
+    "prev": [
+     {
+      "label": "Reserve Protocol",
+      "detail": "Co-founder & COO",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": "@MiguelMorel"
+   }
+  ],
+  "sources": [
+   "https://www.theblock.co/people/miguel-morel-2",
+   "https://www.coindesk.com/author/miguel-morel"
+  ]
+ },
+ "apecoin": {
+  "founders": [
+   {
+    "name": "Greg Solano",
+    "role": "Co-founder, Yuga Labs",
+    "prev": [
+     {
+      "label": "Publishing",
+      "detail": "Writer and editor",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": "@CryptoGarga"
+   },
+   {
+    "name": "Wylie Aronow",
+    "role": "Co-founder, Yuga Labs",
+    "prev": [],
+    "education": [],
+    "x": "@GordonGoner"
+   }
+  ],
+  "sources": [
+   "https://unchainedcrypto.com/a-guide-to-yuga-labs-the-most-important-nft-company/",
+   "https://cointelegraph.com/news/buzzfeed-backlash-after-doxxing-of-bored-ape-yacht-club-founders"
+  ]
+ },
+ "pudgy-penguins": {
+  "founders": [
+   {
+    "name": "Luca Netz",
+    "role": "Founder & CEO, Igloo Inc. (acquired Pudgy Penguins Apr 2022)",
+    "prev": [
+     {
+      "label": "Gel Blaster",
+      "detail": "Ecommerce/social programs; helped grow revenue $1M to $100M in 14 months",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": "@LucaNetz"
+   }
+  ],
+  "sources": [
+   "https://lucaschnetzler.co/about",
+   "https://cointelegraph.com/news/pudgy-penguins-ceo-nft-success-bear-market"
+  ]
+ },
+ "arbitrum": {
+  "founders": [
+   {
+    "name": "Steven Goldfeder",
+    "role": "Co-founder & CEO, Offchain Labs",
+    "prev": [],
+    "education": [
+     {
+      "label": "Princeton University — graduate student",
+      "years": null
+     }
+    ],
+    "x": "@sgoldfed"
+   },
+   {
+    "name": "Edward Felten",
+    "role": "Co-founder & Chief Scientific Officer, Offchain Labs",
+    "prev": [
+     {
+      "label": "Princeton University",
+      "detail": "Computer science professor; professor emeritus from Jul 1, 2021",
+      "years": "-2021"
+     }
+    ],
+    "education": [],
+    "x": "@EdFelten"
+   }
+  ],
+  "sources": [
+   "https://innovation.princeton.edu/news/2021/offchain-labs-growing-capacity-blockchain-solutions",
+   "https://consensus2023.coindesk.com/agenda/speaker/-steven-goldfeder"
+  ]
+ },
+ "hyperliquid": {
+  "founders": [
+   {
+    "name": "Jeff Yan",
+    "role": "Co-founder / lead, Hyperliquid Labs",
+    "prev": [
+     {
+      "label": "Hudson River Trading",
+      "detail": "Quantitative trader",
+      "years": null
+     },
+     {
+      "label": "Chameleon Trading",
+      "detail": "Founder, crypto market-making firm",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Harvard University — mathematics & computer science",
+      "years": null
+     }
+    ],
+    "x": "@chameleon_jeff"
+   },
+   {
+    "name": "iliensinc",
+    "role": "Co-founder / lead, Hyperliquid Labs (pseudonymous)",
+    "prev": [],
+    "education": [
+     {
+      "label": "Harvard University — classmate of Jeff Yan",
+      "years": null
+     }
+    ],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://app.blockworks.com/projects/hyperliquid/disclosures",
+   "https://www.hyperliquiddocs.io/about-hyperliquid/core-contributors.html"
+  ]
+ },
+ "dydx": {
+  "founders": [
+   {
+    "name": "Antonio Juliano",
+    "role": "Founder & CEO, dYdX",
+    "prev": [
+     {
+      "label": "Coinbase",
+      "detail": "Software engineer, joined 2015, stayed about a year",
+      "years": "2015"
+     },
+     {
+      "label": "Uber",
+      "detail": "Short stint",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Princeton University — computer science",
+      "years": "2015"
+     }
+    ],
+    "x": "@AntonioMJuliano"
+   }
+  ],
+  "sources": [
+   "https://www.forbesafrica.com/technology/2021/10/19/how-a-19-person-cryptocurrency-startup-surpassed-coinbase-in-daily-trading-volume",
+   "https://solana.com/podcasts/talking-tokens/episodes/antonio-juliano-dydx-founder-defi-will-rule-the-world-e2r9h4o"
+  ]
+ },
+ "ens": {
+  "founders": [
+   {
+    "name": "Nick Johnson",
+    "role": "Founder & Lead Developer, ENS",
+    "prev": [
+     {
+      "label": "Google",
+      "detail": "Software engineer (working there in about 2016)",
+      "years": null
+     },
+     {
+      "label": "Ethereum Foundation",
+      "detail": "Swarm / Go Ethereum; ENS began as side project",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": "@nicksdjohnson"
+   }
+  ],
+  "sources": [
+   "https://thedefiant.io/newsletter/archive/-nick-johnson-of-ens-we-want-to-be-the-naming-system-for-every-digital-resource-in-the-world"
+  ]
+ },
+ "uniswap": {
+  "founders": [
+   {
+    "name": "Hayden Adams",
+    "role": "Founder & CEO, Uniswap Labs",
+    "prev": [
+     {
+      "label": "Siemens",
+      "detail": "Engineering simulations/design exploration, automotive & aerospace",
+      "years": null
+     },
+     {
+      "label": "Vista Wearable",
+      "detail": null,
+      "years": null
+     },
+     {
+      "label": "Columbia University Medical Center",
+      "detail": null,
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Stony Brook University — B.E. Mechanical Engineering",
+      "years": null
+     }
+    ],
+    "x": "@haydenzadams"
+   }
+  ],
+  "sources": [
+   "https://www.cftc.gov/media/8331/MRAC_SpeakersBio032223/download",
+   "https://blockworks.com/podcast/empire/026190f4-982c-11f1-a4e0-0361e878c1ec"
+  ]
+ },
+ "jupiter": {
+  "founders": [
+   {
+    "name": "Meow",
+    "role": "Co-founder (pseudonymous)",
+    "prev": [
+     {
+      "label": "Mercurial Finance",
+      "detail": "Co-founder",
+      "years": "2021"
+     },
+     {
+      "label": "wBTC",
+      "detail": "Co-founder",
+      "years": null
+     },
+     {
+      "label": "Kyber / Instadapp / Blockfolio",
+      "detail": "Chief advisor",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": "@weremeow"
+   },
+   {
+    "name": "Siong Ong",
+    "role": "Co-founder",
+    "prev": [],
+    "education": [],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://www.coingecko.com/learn/what-is-jupiter-crypto-solana",
+   "https://en.theblockbeats.news/news/50596"
+  ]
+ },
+ "celestia": {
+  "founders": [
+   {
+    "name": "Mustafa Al-Bassam",
+    "role": "Co-founder & CEO, Celestia Labs",
+    "prev": [
+     {
+      "label": "Chainspace",
+      "detail": "Co-founder; acquired by Facebook",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "University College London — PhD, Computer Science",
+      "years": null
+     }
+    ],
+    "x": "@musalbas"
+   },
+   {
+    "name": "Ismail Khoffi",
+    "role": "Co-founder & CTO, Celestia Labs",
+    "prev": [
+     {
+      "label": "Tendermint / Interchain Foundation",
+      "detail": "Senior engineer",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://blog.celestia.org/the-celestia-foundation/",
+   "https://decrypt.co/213312/what-is-celestia-tia-the-coin-created-by-a-cia-hacker-spiked-800-in-3-months"
+  ]
+ },
+ "starknet": {
+  "founders": [
+   {
+    "name": "Eli Ben-Sasson",
+    "role": "Co-founder & CEO, StarkWare",
+    "prev": [
+     {
+      "label": "Technion – Israel Institute of Technology",
+      "detail": "Professor of Computer Science",
+      "years": "2005-2020"
+     },
+     {
+      "label": "Zcash",
+      "detail": "Founding scientist",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Hebrew University of Jerusalem — PhD, Theoretical Computer Science",
+      "years": "2001"
+     }
+    ],
+    "x": "@EliBenSasson"
+   },
+   {
+    "name": "Uri Kolodny",
+    "role": "Co-founder, StarkWare (CEO 2018-2024)",
+    "prev": [
+     {
+      "label": "OmniGuide",
+      "detail": "Co-founder",
+      "years": null
+     },
+     {
+      "label": "Mondria Technologies",
+      "detail": "Co-founder",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Hebrew University — B.Sc. Computer Science",
+      "years": null
+     },
+     {
+      "label": "MIT Sloan — MBA",
+      "years": null
+     }
+    ],
+    "x": "@ukolodny"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Eli_Ben-Sasson",
+   "https://www.iq.wiki/wiki/uri-kolodny"
+  ]
+ },
+ "wormhole": {
+  "founders": [
+   {
+    "name": "Robinson Burkey",
+    "role": "Co-founder, Wormhole Foundation; EVP & Head of Strategy",
+    "prev": [
+     {
+      "label": "DoorDash",
+      "detail": "Built and led enterprise sales team",
+      "years": null
+     },
+     {
+      "label": "Acala",
+      "detail": "Led Ecosystem Development",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": null
+   },
+   {
+    "name": "Dan Reecer",
+    "role": "Co-founder, Wormhole Foundation; EVP & Head of Operations",
+    "prev": [
+     {
+      "label": "Acala / Polkadot / Kusama / Wanchain",
+      "detail": "Leadership roles",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Indiana University Kelley School of Business — Master and Bachelor degrees",
+      "years": null
+     }
+    ],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://wormhole.foundation/blog/introducing-the-wormhole-foundation"
+  ]
+ },
+ "internet-computer": {
+  "founders": [
+   {
+    "name": "Dominic Williams",
+    "role": "Founder, President & Chief Scientist, DFINITY",
+    "prev": [
+     {
+      "label": "String Labs",
+      "detail": "President & CTO",
+      "years": "2015-2018"
+     }
+    ],
+    "education": [
+     {
+      "label": "King's College London — Bachelor's, Computer Science",
+      "years": "1992-1995"
+     }
+    ],
+    "x": "@dominic_w"
+   }
+  ],
+  "sources": [
+   "https://cryptoslate.com/people/dominic-williams/"
+  ]
+ },
+ "story": {
+  "founders": [
+   {
+    "name": "Seung Yoon (SY) Lee",
+    "role": "Co-founder & CEO",
+    "prev": [
+     {
+      "label": "Radish",
+      "detail": "Founder; acquired by Kakao in 2020",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "University of Oxford — Politics, Philosophy and Economics",
+      "years": null
+     }
+    ],
+    "x": "@storysylee"
+   },
+   {
+    "name": "Jason Zhao",
+    "role": "Co-founder",
+    "prev": [
+     {
+      "label": "Google DeepMind",
+      "detail": "Product manager",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Stanford University",
+      "years": null
+     }
+    ],
+    "x": "@jasonjzhao"
+   }
+  ],
+  "sources": [
+   "https://www.eomag.io/article/story-sy-jason",
+   "https://www.businesswire.com/news/home/20230905638262/en/Story-Protocol-Launches-With-Over-54M-in-Funding-Led-by-Andreessen-Horowitz/"
+  ]
+ },
+ "bonk": {
+  "founders": [
+   {
+    "name": "Anonymous team",
+    "role": "Creators (anonymous)",
+    "prev": [],
+    "education": [],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://www.finst.com/en/learn/articles/what-is-bonk"
+  ]
+ },
+ "zksync": {
+  "founders": [
+   {
+    "name": "Alex Gluchowski",
+    "role": "Co-founder & CEO, Matter Labs",
+    "prev": [
+     {
+      "label": "PaulCamper",
+      "detail": "Co-founder & CTO",
+      "years": "2015-2017"
+     },
+     {
+      "label": "Somuchmore",
+      "detail": "Co-founder & CTO; acquired by Rocket Internet",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Technische Universität Berlin — M.Sc. Computer Science",
+      "years": "2009-2011"
+     }
+    ],
+    "x": "@gluk64"
+   },
+   {
+    "name": "Alexandr Vlasov",
+    "role": "Co-founder & Head of R&D, Matter Labs",
+    "prev": [],
+    "education": [
+     {
+      "label": "Moscow State University — Nuclear and Particle Physics",
+      "years": "2006-2012"
+     },
+     {
+      "label": "McGill University — PhD, Electrical Engineering",
+      "years": "2013-2018"
+     }
+    ],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://www.iq.wiki/wiki/alex-gluchowski",
+   "https://decrypt.co/247615/zksync-maker-matter-labs-layoffs-ethereum-scaling-crowded"
+  ]
+ },
+ "berachain": {
+  "founders": [
+   {
+    "name": "Smokey the Bera (pseudonymous)",
+    "role": "Co-founder",
+    "prev": [],
+    "education": [],
+    "x": "@SmokeyTheBera"
+   },
+   {
+    "name": "Dev Bear (pseudonymous)",
+    "role": "Co-founder",
+    "prev": [],
+    "education": [],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://www.coindesk.com/business/2023/04/20/defi-focused-layer-1-berachain-raises-42m-series-a-at-42069m-valuation",
+   "https://blockworks.com/podcast/bellcurve/4555c48a-efe4-11ef-960f-83e269b283d8"
+  ]
+ },
+ "ethena": {
+  "founders": [
+   {
+    "name": "Guy Young",
+    "role": "Founder & CEO, Ethena Labs",
+    "prev": [
+     {
+      "label": "Cerberus Capital Management",
+      "detail": "Head of Principal Investments at a Cerberus affiliate; nearly a decade in traditional finance",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": "@gdog97_"
+   }
+  ],
+  "sources": [
+   "https://lex.substack.com/p/podcast-engineering-the-dollar-from-331",
+   "https://www.tradingview.com/news/the_block:cc13df724094b:0-usde-issuer-ethena-looks-to-expand-team-as-it-readies-two-new-products/"
+  ]
+ },
+ "looksrare": {
+  "founders": [
+   {
+    "name": "Zodd (pseudonymous)",
+    "role": "Co-founder",
+    "prev": [],
+    "education": [],
+    "x": "@ZoddLooksRare"
+   },
+   {
+    "name": "Guts (pseudonymous)",
+    "role": "Co-founder",
+    "prev": [],
+    "education": [],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://www.theblock.co/news/web3/2022-01-10-nft-marketplace-looksrare-goes-live-with-vampire-attack-on-opensea-129677",
+   "https://cointelegraph.com/news/looksrare-team-cashes-out-30m-in-weth-faces-community-backlash"
+  ]
+ },
+ "1inch": {
+  "founders": [
+   {
+    "name": "Sergej Kunz",
+    "role": "Co-founder & CEO",
+    "prev": [
+     {
+      "label": "Porsche",
+      "detail": "Software engineer",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": null
+   },
+   {
+    "name": "Anton Bukov",
+    "role": "Co-founder & CTO",
+    "prev": [
+     {
+      "label": "NEAR Protocol",
+      "detail": "Smart-contract developer; also contributed to MultiToken and Synthetix",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Cryptography at university (institution undisclosed)",
+      "years": null
+     }
+    ],
+    "x": "@k06a"
+   }
+  ],
+  "sources": [
+   "https://www.coindesk.com/markets/2020/08/11/dex-aggregator-1inch-raises-28m-from-binance-labs-galaxy-digital-and-more?outputType=amp",
+   "https://1inch.com/press-room"
+  ]
+ },
+ "optimism": {
+  "founders": [
+   {
+    "name": "Jinglan Wang (Jing Wang)",
+    "role": "Co-founder, Optimism / OP Labs",
+    "prev": [
+     {
+      "label": "Nasdaq",
+      "detail": "Product manager for blockchain projects",
+      "years": null
+     },
+     {
+      "label": "Blockchain Education Network",
+      "detail": "Executive Director",
+      "years": null
+     },
+     {
+      "label": "Plasma Group",
+      "detail": "Co-created scaling-research nonprofit that preceded Optimism",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Wellesley College — art and computer science (dropped out)",
+      "years": null
+     }
+    ],
+    "x": "@jinglejamOP"
+   },
+   {
+    "name": "Karl Floersch",
+    "role": "Co-founder, Optimism / OP Labs",
+    "prev": [
+     {
+      "label": "Ethereum Foundation",
+      "detail": "Researcher",
+      "years": null
+     },
+     {
+      "label": "Plasma Group",
+      "detail": "Co-created scaling-research nonprofit that preceded Optimism",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": "@karl_dot_tech"
+   }
+  ],
+  "sources": [
+   "https://www.coindesk.com/tech/2024/12/10/optimism-s-jing-wang-and-the-widely-adopted-op-stack",
+   "https://www.iq.wiki/wiki/jinglan-wang"
+  ]
+ },
+ "eigenlayer": {
+  "founders": [
+   {
+    "name": "Sreeram Kannan",
+    "role": "Founder & CEO, Eigen Labs",
+    "prev": [
+     {
+      "label": "University of Washington",
+      "detail": "Associate professor; runs UW Blockchain Lab",
+      "years": null
+     },
+     {
+      "label": "UC Berkeley / Stanford University",
+      "detail": "Postdoctoral scholar / visiting postdoc",
+      "years": "2012-2014"
+     }
+    ],
+    "education": [
+     {
+      "label": "University of Illinois Urbana-Champaign — Ph.D. Electrical and Computer Engineering",
+      "years": null
+     },
+     {
+      "label": "University of Illinois Urbana-Champaign — M.S. Mathematics",
+      "years": null
+     }
+    ],
+    "x": "@sreeramkannan"
+   }
+  ],
+  "sources": [
+   "https://www.coindesk.com/business/2023/03/28/staking-protocol-eigenlayer-raises-50m-amid-crypto-winter",
+   "https://people.ece.uw.edu/kannan_sreeram"
+  ]
+ },
+ "layerzero": {
+  "founders": [
+   {
+    "name": "Bryan Pellegrino",
+    "role": "Co-founder & CEO, LayerZero Labs",
+    "prev": [
+     {
+      "label": "BuzzDraft",
+      "detail": "CEO of fantasy-sports site before its acquisition",
+      "years": null
+     },
+     {
+      "label": "University of New Hampshire",
+      "detail": "Computer network research lab",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "University of New Hampshire — computer science studies (dropped out)",
+      "years": null
+     }
+    ],
+    "x": "@PrimordialAA"
+   },
+   {
+    "name": "Ryan Zarick",
+    "role": "Co-founder & CTO, LayerZero Labs",
+    "prev": [
+     {
+      "label": "University of New Hampshire",
+      "detail": "Computer network research lab",
+      "years": null
+     },
+     {
+      "label": "Previous startups",
+      "detail": "Founded startups together with Pellegrino and Caleb Banister; co-published research with Facebook AI Research",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": "@ryanzarick"
+   }
+  ],
+  "sources": [
+   "https://sequoiacap.com/article/bryan-pellegrino-spotlight-layerzero",
+   "https://www.businesswire.com/news/home/20220330005301/en/LayerZero-Labs-Raises-135-Million-to-Create-Omnichain-Crypto-Networks"
+  ]
+ },
+ "blast": {
+  "founders": [
+   {
+    "name": "Tieshun Roquerre (Pacman)",
+    "role": "Founder",
+    "prev": [
+     {
+      "label": "Blur",
+      "detail": "Co-founder & CEO of NFT marketplace launched October 2022",
+      "years": "2022-"
+     },
+     {
+      "label": "Namebase",
+      "detail": "Founder; sold to Namecheap in 2021",
+      "years": "2018-2021"
+     }
+    ],
+    "education": [
+     {
+      "label": "MIT — math and computer science (dropped out; Thiel Fellowship)",
+      "years": null
+     }
+    ],
+    "x": "@PacmanBlur"
+   }
+  ],
+  "sources": [
+   "https://coinmarketcap.com/academy/article/what-is-layer-2-blast",
+   "https://www.theblock.co/news/business/2023-02-22-blurs-pacman-doxxes-himself-and-outlines-plan-to-become-the-binance-of-nfts-214131"
+  ]
+ },
+ "blur": {
+  "founders": [
+   {
+    "name": "Tieshun Roquerre (Pacman)",
+    "role": "Co-founder & CEO",
+    "prev": [
+     {
+      "label": "Namebase",
+      "detail": "Founder; sold to Namecheap",
+      "years": "2018-2021"
+     }
+    ],
+    "education": [
+     {
+      "label": "MIT — Mathematics and Computer Science (did not graduate)",
+      "years": null
+     }
+    ],
+    "x": "@PacmanBlur"
+   }
+  ],
+  "sources": [
+   "https://www.theblock.co/news/business/2023-02-22-blurs-pacman-doxxes-himself-and-outlines-plan-to-become-the-binance-of-nfts-214131"
+  ]
+ },
+ "aptos": {
+  "founders": [
+   {
+    "name": "Mo Shaikh",
+    "role": "Co-founder & former CEO, Aptos Labs",
+    "prev": [
+     {
+      "label": "Meta",
+      "detail": "Strategic partnerships, Novi wallet; left December 2021",
+      "years": "-2021"
+     },
+     {
+      "label": "ConsenSys",
+      "detail": "Blockchain startup",
+      "years": null
+     },
+     {
+      "label": "BlackRock / Boston Consulting Group",
+      "detail": "Finance and consulting",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Hunter College — Finance, Economics and Psychology",
+      "years": null
+     },
+     {
+      "label": "University of Rochester — MBA",
+      "years": null
+     }
+    ],
+    "x": "@moshaikhs"
+   },
+   {
+    "name": "Avery Ching",
+    "role": "Co-founder & CEO (formerly CTO), Aptos Labs",
+    "prev": [
+     {
+      "label": "Meta",
+      "detail": "Tech lead, batch processing and crypto platform / Diem; joined 2011, over a decade",
+      "years": "2011-2021"
+     },
+     {
+      "label": "Yahoo",
+      "detail": "Web search and Apache Giraph, four years after PhD",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Northwestern University — Computer Engineering",
+      "years": "2002"
+     },
+     {
+      "label": "Northwestern University — PhD, Computer Engineering",
+      "years": "2007"
+     }
+    ],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://www.coindesk.com/consensus-magazine/2023/12/04/avery-ching-aptos-blockchain-venture-capital/",
+   "https://www.coindesk.com/business/2024/12/19/aptos-labs-ceo-mo-shaikh-quits-avery-ching-to-take-his-place",
+   "https://techcrunch.com/2024/09/07/aptos-ceo-mo-shaikh-shares-his-journey-to-web3-and-market-opportunities-in-asia-and-middle-east/",
+   "https://www.mccormick.northwestern.edu/magazine/spring-2025/avery-ching-pushing-the-boundaries-of-global-finance/"
+  ]
+ },
+ "loot": {
+  "founders": [
+   {
+    "name": "Dom Hofmann",
+    "role": "Creator, Loot (for Adventurers)",
+    "prev": [
+     {
+      "label": "Vine",
+      "detail": "Co-creator",
+      "years": null
+     },
+     {
+      "label": "Peach / Byte",
+      "detail": "Creator",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": "@dhof"
+   },
+   {
+    "name": "Will Papper",
+    "role": "Creator, Adventure Gold (AGLD)",
+    "prev": [
+     {
+      "label": "Syndicate",
+      "detail": "Co-founder, decentralized investing platform",
+      "years": null
+     }
+    ],
+    "education": [],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://www.platformer.news/loot-is-a-viral-social-network-that/",
+   "https://www.coindesk.com/tech/2021/09/03/loot-holders-get-51k-agld-airdrop-because-nfts"
+  ]
+ },
+ "jito": {
+  "founders": [
+   {
+    "name": "Lucas Bruder",
+    "role": "Co-founder & CEO, Jito Labs",
+    "prev": [
+     {
+      "label": "Ouster",
+      "detail": "Firmware engineer",
+      "years": "2020-2021"
+     },
+     {
+      "label": "Built Robotics",
+      "detail": "Robotics engineer and technical lead",
+      "years": "-2020"
+     },
+     {
+      "label": "Mindtribe Product Engineering",
+      "detail": "Firmware engineer",
+      "years": "-2018"
+     },
+     {
+      "label": "Tesla Motors",
+      "detail": "Model and firmware intern",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "Carnegie Mellon University — Bachelor's, Electrical and Computer Engineering",
+      "years": "2016"
+     }
+    ],
+    "x": null
+   },
+   {
+    "name": "Zano Sherwani",
+    "role": "Co-founder & CTO, Jito Labs",
+    "prev": [
+     {
+      "label": "Parsec Finance",
+      "detail": "Joined March 2021",
+      "years": "2021"
+     },
+     {
+      "label": "Amazon",
+      "detail": "Software engineer, one year",
+      "years": null
+     },
+     {
+      "label": "Hungry",
+      "detail": "Full-stack developer",
+      "years": "-2020"
+     }
+    ],
+    "education": [
+     {
+      "label": "George Mason University — BS Computer Science",
+      "years": "2018"
+     }
+    ],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://iq.wiki/wiki/lucas-bruder",
+   "https://www.iq.wiki/wiki/zano-sherwani"
+  ]
+ },
+ "gitcoin": {
+  "founders": [
+   {
+    "name": "Kevin Owocki",
+    "role": "Founder, Gitcoin",
+    "prev": [
+     {
+      "label": "Ignighter",
+      "detail": "CTO, Techstars online-dating startup",
+      "years": null
+     }
+    ],
+    "education": [
+     {
+      "label": "University of Delaware — BS Computer Science",
+      "years": "2006"
+     }
+    ],
+    "x": null
+   }
+  ],
+  "sources": [
+   "https://decrypt.co/6701/gitcoin-founder-kevin-owocki-interview-profile?amp=1"
+  ]
+ },
+ "paraswap": {
+  "founders": [
+   {
+    "name": "Mounir Benchemled",
+    "role": "Founder & CEO, ParaSwap",
+    "prev": [
+     {
+      "label": "Startups",
+      "detail": "Software engineer since 2007; developer, product manager and CTO roles",
+      "years": "2007-"
+     }
+    ],
+    "education": [],
+    "x": "@mounibec"
+   }
+  ],
+  "sources": [
+   "https://defiprime.com/paraswap"
+  ]
+ }
+}
