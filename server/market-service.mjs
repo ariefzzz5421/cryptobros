@@ -2962,9 +2962,22 @@ async function loadAirdropMarketCap(id) {
       image: coin?.image || null,
       mcapSource: 'CoinGecko',
     };
-  } catch {
-    return { mcap: null, fdv: null, image: null, mcapSource: null, partial: true };
-  }
+  } catch { /* fall through to the coin endpoint */ }
+  try {
+    const coin = await fetchJSON(
+      `${CG}/coins/${encodeURIComponent(id)}?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false`,
+      { timeout: 10_000, retries: 0 },
+    );
+    const mcap = Number(coin?.market_data?.market_cap?.usd);
+    const fdv = Number(coin?.market_data?.fully_diluted_valuation?.usd);
+    if (mcap > 0 || fdv > 0) return {
+      mcap: mcap > 0 ? mcap : null,
+      fdv: fdv > 0 ? fdv : null,
+      image: coin?.image?.large || coin?.image?.small || null,
+      mcapSource: 'CoinGecko',
+    };
+  } catch { /* reported below, never estimated */ }
+  return { mcap: null, fdv: null, image: null, mcapSource: null, partial: true };
 }
 function airdropMarketCap(id) {
   const partial = cache.get(`airdropmcap:${id}`)?.value?.partial;
