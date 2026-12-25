@@ -251,18 +251,14 @@ function renderUpdates() {
 
 /* ============================================================
    Total NFT market cap chart — the Moment model (pan + zoom,
-   hover cursor, click-to-inspect) over the archived CoinGecko
-   capture series. The points are irregular point-in-time readings,
-   roughly monthly; the line joins readings, it never interpolates
-   values between them.
-
-   The Apr 2022 boom peak (~$17B, two converging sources, recorded
-   in the data file) is metadata only — never a plotted point. It
-   sits outside the measured series, so drawing it forced a
-   2022→2024 empty span and a marker pinned above the y-ceiling.
-   The chart plots ONE consistent measured series, sorted ascending
-   with invalid/null readings dropped, starting at its first valid
-   date; the documented peak is stated in the card footer.
+   hover cursor, click-to-inspect) over CoinGecko's own chart
+   series, full history from 2020-01-01 (akk, 25 Dec 2026: the
+   2024→2026 window looked cut; show it from the first years).
+   Daily readings from 2021, irregular through 2020 exactly as
+   published; the line joins readings, it never interpolates
+   values between them. The Apr 2022 peak ($17.10B, 5 Apr 2022)
+   is a real point inside this series now — the data file's
+   anchor field only repeats it for the footer line.
    ============================================================ */
 
 const svgEl = (tag, attrs = {}, ...children) => {
@@ -295,28 +291,23 @@ let mcQueued = false;
 const MC_MIN_SPAN = 26 * 7 * 86_400_000;
 
 function mcMode() {
-  if (PAGE_YEAR === 'all') return 'hub';
-  if (PAGE_YEAR === '2022') return 'anchor';
-  return 'window';
+  return PAGE_YEAR === 'all' ? 'hub' : 'window';
 }
 
 function mcBuildEntries() {
   /* One consistent measured series: finite positive readings only,
      sorted ascending by timestamp, duplicate timestamps collapsed.
-     The documented 2022 anchor is NOT an entry — it is footer
-     metadata (see renderMarketFooter), never plotted. */
+     Points ship as [timestampMs, usd] pairs (daily from 2021). */
   const byTime = new Map();
   for (const point of mc.data?.points || []) {
-    const t = Date.parse(`${point.date}T00:00:00Z`);
-    const v = Number(point.totalMarketCapUsd);
+    const t = Array.isArray(point) ? Number(point[0]) : Date.parse(`${point.date}T00:00:00Z`);
+    const v = Array.isArray(point) ? Number(point[1]) : Number(point.totalMarketCapUsd);
     if (Number.isFinite(t) && Number.isFinite(v) && v > 0) byTime.set(t, { t, v });
   }
   const points = [...byTime.values()].sort((a, b) => a.t - b.t);
   mc.mode = mcMode();
   if (mc.mode === 'hub') {
     mc.entries = points;
-  } else if (mc.mode === 'anchor') {
-    mc.entries = [];
   } else {
     const year = Number(PAGE_YEAR);
     mc.entries = points.filter((point) => new Date(point.t).getUTCFullYear() === year);
@@ -420,10 +411,8 @@ function renderMarketChart() {
   if (!mc.entries) mcBuildEntries();
   renderMarketFooter();
   if (!mc.entries.length) {
-    /* 2022: no measured readings exist — the documented peak is
-       hero/footer metadata, not a disconnected plotted dot. */
     host.replaceChildren(el('p', { class: 'nftm-empty' },
-      'No measured readings for 2022 in this series.'));
+      'No measured readings for this year in this series.'));
     renderMarketHero();
     return;
   }
@@ -741,13 +730,23 @@ function renderMarketHero(entryOverride) {
     host.replaceChildren(
       mcValueEl,
       el('span', { class: 'nftm-hero-delta is-flat num' }, '—'),
-      el('span', { class: 'nftm-hero-date num' }, fmtMonth(anchor.date, localeTag())),
+      el('span', { class: 'nftm-hero-date num' }, fmtMs(Date.parse(anchor.date + 'T00:00:00Z'))),
     );
     return;
   }
   const entry = entryOverride || mc.entries[mc.selected] || mc.entries[mc.entries.length - 1];
-  const first = mc.entries[0];
-  const delta = first?.v > 0 ? ((entry.v - first.v) / first.v) * 100 : null;
+  /* Delta vs the reading ~1 year before the inspected point (the
+     full-history series starts near $0.5M in 2020, so vs-first
+     would be a meaningless five-digit percent). Falls back to the
+     first reading when the window is shorter than a year. */
+  const yearAgo = entry.t - 365 * 86_400_000;
+  let first = mc.entries[0];
+  for (const candidate of mc.entries) {
+    if (candidate.t <= yearAgo) first = candidate;
+    else break;
+  }
+  if (first === entry) first = mc.entries[0];
+  const delta = first?.v > 0 && first !== entry ? ((entry.v - first.v) / first.v) * 100 : null;
   setSpeedValue(mcValueEl, fmtUsd(entry.v));
   const deltaText = delta == null ? '—'
     : `${delta > 0 ? '+' : ''}${delta.toFixed(1)}%`;
@@ -767,11 +766,10 @@ function renderMarketHero(entryOverride) {
 function renderMarketFooter() {
   const host = $('nftmFooter');
   if (!host || !mc.data) return;
-  const latest = mc.entries?.length
-    ? mc.entries[mc.entries.length - 1]
-    : null;
+  /* Snapshot age is about the dataset, not the year window on
+     screen — a 2022 page must not badge "Snapshot · Dec 31, 2022". */
   const asOfMs = Date.parse(`${mc.data.asOf || ''}T00:00:00Z`);
-  const latestMs = latest?.t ?? (Number.isFinite(asOfMs) ? asOfMs : null);
+  const latestMs = Number.isFinite(asOfMs) ? asOfMs : null;
   const stale = latestMs != null && (Date.now() - latestMs) > 7 * 86_400_000;
   const anchor = mc.data.anchor;
   host.replaceChildren(
@@ -782,7 +780,7 @@ function renderMarketFooter() {
       : null,
     anchor
       ? el('span', { class: 'nftm-peak-meta num' },
-        `${t('nft.anchorPeak')} · ${fmtMonth(anchor.date, localeTag())} · ≈${fmtUsdShort(anchor.totalMarketCapUsd)}`)
+        `${t('nft.anchorPeak')} · ${fmtMs(Date.parse(`${anchor.date}T00:00:00Z`))} · ${fmtUsdShort(anchor.totalMarketCapUsd)}`)
       : null,
   );
 }
