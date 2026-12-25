@@ -86,7 +86,7 @@ const template = (item) => `<!DOCTYPE html>
         <h2>Daily revenue</h2>
       </div>
     </div>
-    <div id="revChart"><div class="panel-loading"><span class="spinner"></span> Loading daily revenue…</div></div>
+    <div id="revChart"><div class="panel-loading cb-chart-frame"><span class="cb-matrix-loader" role="status" aria-label="Loading daily revenue…"><span class="cb-logo-matrix cb-logo-matrix--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div>
   </section>
 
 </main>

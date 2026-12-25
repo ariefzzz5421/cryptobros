@@ -49,7 +49,7 @@ const template = (item) => `<!DOCTYPE html>
     <div class="airdrop-doc-logo" id="docLogo"></div>
     <p class="doc-sym" id="docSym">${escape(item.tokenSymbol)}</p>
     <h2 class="doc-title"><span id="docTitle">${escape(item.project)}</span></h2>
-    <p class="doc-standfirst" id="docStandfirst">Loading summary…</p>
+    <p class="doc-standfirst" id="docStandfirst"><span class="cb-matrix-loader" role="status" aria-label="Loading summary"><span class="cb-logo-matrix cb-logo-matrix--inline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></p>
     <div class="doc-meta" id="docMeta"></div>
     <div class="doc-official" id="docOfficial"></div>
     <div id="rankingFlag"></div>

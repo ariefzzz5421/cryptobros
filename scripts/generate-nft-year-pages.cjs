@@ -31,7 +31,7 @@ const marketPanel = `
       </div>
     </div>
     <div id="nftmHero" class="nftm-hero num" aria-live="polite"></div>
-    <div class="moment-chart-wrap"><div id="nftMarketChart" class="chart-shadcn"><div class="panel-loading"><span class="spinner"></span> Loading chart…</div></div></div>
+    <div class="moment-chart-wrap"><div id="nftMarketChart" class="chart-shadcn"><div class="panel-loading cb-chart-frame"><span class="cb-matrix-loader" role="status" aria-label="Loading chart…"><span class="cb-logo-matrix cb-logo-matrix--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div></div>
     <div id="nftmFooter" class="nftm-footer"></div>
   </section>
 `;
@@ -74,14 +74,14 @@ ${MARKET_PANEL_YEARS.has(year) ? marketPanel : ''}
     <div class="panel-head">
       <div><h2 id="nftfTitle">Peak floor by collection</h2></div>
     </div>
-    <div id="nftFloorChart"><div class="panel-loading"><span class="spinner"></span> Loading chart…</div></div>
+    <div id="nftFloorChart"><div class="panel-loading cb-chart-frame"><span class="cb-matrix-loader" role="status" aria-label="Loading chart…"><span class="cb-logo-matrix cb-logo-matrix--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div>
   </section>
 
   <section class="panel" id="collections">
     <div class="panel-head">
       <div><h2 id="nftBoardTitle">Collections, ranked by peak floor</h2></div>
     </div>
-    <div id="nftBoard"><div class="panel-loading"><span class="spinner"></span> Loading collections…</div></div>
+    <div id="nftBoard"><div class="panel-loading cb-chart-frame"><span class="cb-matrix-loader" role="status" aria-label="Loading collections…"><span class="cb-logo-matrix cb-logo-matrix--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div>
   </section>
 
 </main>

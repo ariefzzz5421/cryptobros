@@ -15,9 +15,26 @@ function escapeAttribute(value) {
 
 /* The label is accessible status text only. The visible loader is the
    Logo Matrix itself, with no “Loading” word under it. */
-export function logoMatrixMarkup(label = 'Loading') {
-  return `<span class="cb-matrix-loader" role="status" aria-label="${escapeAttribute(label)}"><span class="cb-logo-matrix" aria-hidden="true">${'<span></span>'.repeat(9)}</span></span>`;
+export function logoMatrixMarkup(label = 'Loading', variant = 'page') {
+  const v = ['page','chart','inline','micro'].includes(variant) ? variant : 'page';
+  return `<span class="cb-matrix-loader" role="status" aria-label="${escapeAttribute(label)}"><span class="cb-logo-matrix cb-logo-matrix--${v}" aria-hidden="true">${'<span></span>'.repeat(9)}</span></span>`;
 }
+export const metricMatrixSlot = (label='Loading') => `<span class="cb-metric-slot">${logoMatrixMarkup(label,'inline')}</span>`;
+export const chartLoadingFrame = (label='Loading chart') => `<div class="cb-chart-frame panel-loading">${logoMatrixMarkup(label,'chart')}</div>`;
+export const syncPill = () => `<span class="cb-sync-pill">${logoMatrixMarkup('Syncing','micro')}syncing</span>`;
+export const inlineErrorState = (message='Unavailable') => `<div class="cb-inline-error" role="alert"><span>${escapeAttribute(message)}</span><button type="button" onclick="location.reload()">Retry</button></div>`;
+export const isAbortLike = (e) => e?.name==='AbortError' || /Load failed|Failed to fetch/i.test(String(e?.message||e||''));
+let activeFetches=0;
+export function installGlobalFetchProgress(){
+  if (window.__cbFetchProgress || !window.fetch) return; window.__cbFetchProgress=true;
+  const orig=window.fetch.bind(window);
+  window.fetch=async (...args)=>{ activeFetches++; let bar=document.querySelector('.cb-fetch-bar');
+    if(!bar){bar=document.createElement('span');bar.className='cb-fetch-bar';document.body?.append(bar);}
+    bar.classList.remove('is-done');bar.classList.add('is-active');
+    try{return await orig(...args);}finally{activeFetches=Math.max(0,activeFetches-1);
+      if(!activeFetches){bar.classList.remove('is-active');bar.classList.add('is-done');setTimeout(()=>bar.classList.remove('is-done'),250);}}};
+}
+if (typeof window!=='undefined') installGlobalFetchProgress();
 
 /* Route pages receive this stylesheet in the production build. Loading it
    as soon as page transitions initialise also covers source/dev pages, so

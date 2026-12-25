@@ -66,7 +66,7 @@ const template = (item) => `<!DOCTYPE html>
   <header class="doc-masthead">
     <img class="doc-logo" id="docLogo" src="${item.logo}" alt="${item.name} collection logo" width="104" height="104" decoding="async" onerror="this.onerror=null;this.src='${item.logoFallback}'">
     <h2 class="doc-title" id="docTitle">${item.name}</h2>
-    <p class="doc-standfirst" id="docStandfirst">Loading summary…</p>
+    <p class="doc-standfirst" id="docStandfirst"><span class="cb-matrix-loader" role="status" aria-label="Loading summary"><span class="cb-logo-matrix cb-logo-matrix--inline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></p>
     <div class="doc-meta" id="docMeta"></div>
   </header>
 ${gallery(item)}

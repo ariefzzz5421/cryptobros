@@ -98,6 +98,22 @@ function injectRouteMotion(directory) {
   }
 }
 
+/* Global Unified Matrix Loading: built HTML never ships generic
+   spinners or plain Loading text; matrix replaces them, shell stays. */
+(function matrixLoading(directory){
+  const matrix=(label,v='chart')=>'<span class="cb-matrix-loader" role="status" aria-label="'+label+'"><span class="cb-logo-matrix cb-logo-matrix--'+v+'" aria-hidden="true">'+'<span></span>'.repeat(9)+'</span></span>';
+  for(const e of fs.readdirSync(directory,{withFileTypes:true})){const f=path.join(directory,e.name);
+    if(e.isDirectory())matrixLoading(f); else if(e.name.endsWith('.html')){
+      let h=fs.readFileSync(f,'utf8');
+      h=h.replace(/<div class="panel-loading"><span class="spinner"><\/span> ([^<]+)<\/div>/g,(m,l)=>'<div class="panel-loading cb-chart-frame">'+matrix(l.trim())+'</div>');
+      h=h.replace(/>Loading summary…</g,'>'+matrix('Loading summary','inline')+'<');
+      h=h.replace(/<p class="muted">Loading ([^<]+)…<\/p>/g,(m,l)=>'<div class="cb-chart-frame">'+matrix('Loading '+l)+'</div>');
+      h=h.replace(/<div class="panel-loading">Loading ([^<]+)…<\/div>/g,(m,l)=>'<div class="panel-loading cb-chart-frame">'+matrix('Loading '+l)+'</div>');
+      h=h.replace(/>(Loading [^<]{0,60}…)</g,(m,l)=>'>'+matrix(l,'inline')+'<');
+      h=h.replace(/>Loading…</g,'>'+matrix('Loading','inline')+'<');
+      h=h.replace(/<span class="spinner"><\/span>/g,matrix('Loading','chart'));
+      fs.writeFileSync(f,h);}}
+})(client);
 injectRouteMotion(client);
 /* Cache-bust loader-critical assets in built HTML so phones cannot keep
    the old header/hairline/footer loader bundle. */

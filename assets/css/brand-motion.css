@@ -92,7 +92,7 @@ html.cb-intro-pending .cb-intro.is-leaving {
    frame is already moving instead of nine nearly invisible tiles waiting
    for positive delays. Only transform and opacity animate. */
 .cb-logo-matrix {
-  --cb-matrix-size: 54px;
+  --cb-matrix-size: 52px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
@@ -242,3 +242,22 @@ html.cb-route-pending .site-search-panel { display: none !important; }
   height: 1.15em;
   line-height: 1.15;
 }
+
+/* Global Unified Matrix Loading System (static adaptation) */
+html{background:#090B10} html[data-theme="light"]{background:#F6F5F1}
+.cb-logo-matrix--page{--cb-matrix-size:52px;gap:3px}
+.cb-logo-matrix--chart{--cb-matrix-size:36px;gap:2px}
+.cb-logo-matrix--inline{--cb-matrix-size:18px;gap:1px}
+.cb-logo-matrix--micro{--cb-matrix-size:12px;gap:1px}
+.cb-matrix-label{font:500 10px/1.4 var(--font-mono,monospace);letter-spacing:.2em;text-transform:uppercase;opacity:.5}
+.cb-metric-slot{display:inline-flex;height:1em;align-items:center;vertical-align:middle;font-variant-numeric:tabular-nums}
+.cb-chart-frame{min-height:180px;display:grid;place-items:center}
+.cb-chart-reveal{transform-origin:bottom;animation:cb-bottom-up .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes cb-bottom-up{from{opacity:0;transform:scaleY(.14)}to{opacity:1;transform:scaleY(1)}}
+.cb-sync-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--border);border-radius:999px;font:500 10px/1 var(--font-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.cb-inline-error{display:grid;place-items:center;gap:10px;min-height:120px;text-align:center;color:var(--ink-2)}
+.cb-fetch-bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:270;pointer-events:none;background:#3B82F6;transform-origin:left;transform:scaleX(0);opacity:0;transition:transform .25s ease,opacity .2s ease}
+html[data-theme="light"] .cb-fetch-bar{background:#1D4ED8}
+.cb-fetch-bar.is-active{opacity:1;transform:scaleX(.72)}
+.cb-fetch-bar.is-done{opacity:0;transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.cb-chart-reveal{animation:none}.cb-fetch-bar{transition:none}}

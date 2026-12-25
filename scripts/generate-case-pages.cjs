@@ -37,7 +37,7 @@ const template = (item) => `<!DOCTYPE html>
   <header class="doc-masthead">
     <img class="doc-logo" id="tokenLogo" src="${item.logo}" alt="${item.name} logo" width="104" height="104" decoding="async">
     <h2 class="doc-title"><span id="tokenName">${item.name}</span> <span class="doc-sym" id="tokenSym">${item.sym}</span></h2>
-    <p class="doc-standfirst" id="articleSummary">Loading summary…</p>
+    <p class="doc-standfirst" id="articleSummary"><span class="cb-matrix-loader" role="status" aria-label="Loading summary"><span class="cb-logo-matrix cb-logo-matrix--inline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></p>
     <div class="doc-meta" id="docMeta"></div>
   </header>
 

@@ -1,4 +1,5 @@
 import { brandedSourceLink } from './source-brands.js';
+import { logoMatrixMarkup } from './brand-motion.js?v=20261224a';
 import { el, fmtPct, fmtPrice, fmtUsd } from './utils.js';
 
 function embedUrl(pair) {
@@ -84,8 +85,7 @@ export function renderDexScreenerChart(holder, pair, tokenName, launchPayload = 
   const facts = snapshotFacts(resolvedPair, launch);
   const frameWrap = el('div', { class: 'dex-frame-wrap is-deferred' },
     el('div', { class: 'dex-frame-skeleton', 'aria-live': 'polite' },
-      el('span', { class: 'spinner' }),
-      el('span', {}, 'Preparing exact-pair chart…'),
+      (()=>{const d=document.createElement('span');d.innerHTML=logoMatrixMarkup('Preparing exact-pair chart','chart');return d;})(),
     ),
   );
 

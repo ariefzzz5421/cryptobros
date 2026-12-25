@@ -670,7 +670,7 @@ function template(item) {
   </section>
 
   <section class="panel dex-panel" aria-label="On-chain DEX chart">
-    <div id="eventDexChart"><div class="chart-loading-shell"><span class="spinner"></span><p>Checking the exact DEX pair…</p></div></div>
+    <div id="eventDexChart"><div class="chart-loading-shell cb-chart-frame"><span class="cb-matrix-loader" role="status" aria-label="Checking the exact DEX pair"><span class="cb-logo-matrix cb-logo-matrix--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div>
   </section>
 
   <section class="panel doc-section">

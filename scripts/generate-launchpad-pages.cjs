@@ -83,7 +83,7 @@ const template = (item, slug) => {
         <p class="muted" id="lpChainLine">${escape(item.chain)}${item.category ? ` · ${escape(item.category)}` : ''}</p>
       </div>
     </div>
-    <div class="hero-kpis project-kpis" id="lpKpis"><div class="panel-loading"><span class="spinner"></span> Loading launchpad stats…</div></div>
+    <div class="hero-kpis project-kpis" id="lpKpis"><div class="panel-loading cb-chart-frame"><span class="cb-matrix-loader" role="status" aria-label="Loading launchpad stats…"><span class="cb-logo-matrix cb-logo-matrix--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div>
   </section>
 
   <section class="panel">
@@ -92,7 +92,7 @@ const template = (item, slug) => {
         <h2>Top tokens launched here</h2>
       </div>
     </div>
-    <div id="lpTokens"><div class="panel-loading"><span class="spinner"></span> Loading tokens…</div></div>
+    <div id="lpTokens"><div class="panel-loading cb-chart-frame"><span class="cb-matrix-loader" role="status" aria-label="Loading tokens…"><span class="cb-logo-matrix cb-logo-matrix--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div>
   </section>
 
 </main>
