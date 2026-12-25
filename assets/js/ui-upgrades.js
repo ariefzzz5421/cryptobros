@@ -24,7 +24,7 @@ const SEARCH_SEED = [
   { title: 'Sentiment', href: '/sentiment/', type: 'Research', keywords: 'sector sentiment stablecoin memecoin ai rwa real world assets market cap growth sectors players' },
   { title: 'Projects', href: '/projects/', type: 'Live market', keywords: 'project revenue fees defillama top 10 protocols' },
   { title: 'Launchpads', href: '/launchpads/', type: 'Live market', keywords: 'launchpad fees tokens' },
-  { title: 'Study Case Memecoin above $100M+ MCAP', href: '/cases/', type: 'Research', keywords: 'memecoin study case ever crossed 100m peak market cap token dossier lore' },
+  { title: 'Memecoin Cases above $100M+ MCAP', href: '/cases/', type: 'Research', keywords: 'memecoin study case ever crossed 100m peak market cap token dossier lore' },
   { title: 'Airdrops', href: '/airdrops/', type: 'Research', keywords: 'airdrop distribution wallets allocation' },
   { title: 'Moment', href: '/moment/', type: 'Research', keywords: 'bitcoin history timeline events crash ftx covid china ban etf trump mt gox' },
   { title: '2026 Breakouts', href: '/2026-memecoins/', type: 'Research', keywords: '100m market cap threshold event memecoin' },
