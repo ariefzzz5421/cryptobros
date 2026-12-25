@@ -183,8 +183,8 @@ function pie() {
       const sweep = p.pct / 100 * Math.PI * 2, mid = start + sweep / 2; start += sweep;
       const half = Math.max(sweep / 2, 1e-4);
       const ring = Math.min(R * 0.72, (2 * R * Math.sin(half)) / (3 * half));
-      const wanted = p.pct > 20 ? 34 : p.pct > 8 ? 28 : p.pct > 2.5 ? 22
-        : p.pct > 1.2 ? 18 : p.pct > 0.7 ? 14 : 11;
+      const wanted = p.pct > 20 ? 24 : p.pct > 8 ? 20 : p.pct > 2.5 ? 16
+        : p.pct > 1.2 ? 13 : p.pct > 0.7 ? 10 : 8;
       /* Badge backing extends 1.5px past the logo; keep badge + 1px
          clearance inside both wedge edges and the outer rim. */
       const fit = 2 * Math.min(ring * Math.sin(half), R - ring) - 5;

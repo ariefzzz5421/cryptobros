@@ -26,7 +26,7 @@ test('price chart view is clamped finite and segment is interpolated', () => {
 test('pie logos sit at exact sector centroid, smaller and wedge-fitted', () => {
   const list = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
   assert.match(list, /\(2 \* R \* Math\.sin\(half\)\) \/ \(3 \* half\)/);
-  assert.match(list, /p\.pct > 20 \? 34/);
+  assert.match(list, /p\.pct > 20 \? 24/);
   assert.match(list, /const fit = 2 \* Math\.min\(ring \* Math\.sin\(half\), R - ring\) - 5/);
   assert.doesNotMatch(list, /smallIdx|ringFrac/);
 });
