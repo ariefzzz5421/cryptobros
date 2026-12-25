@@ -44,3 +44,27 @@ test('founder avatar uses official X profile photo with initials fallback',()=>{
   const css=read('assets/css/style.css');
   assert.match(css,/\.founder-avatar img\.founder-pfp,\.f-ava img\.founder-pfp\{[^}]*object-fit:cover/);
 });
+
+test('airdrop live counter shows token icon + $ticker + mcap/fdv, source backend only',()=>{
+  const chart=read('assets/js/airdrop-price-chart.js');
+  assert.match(chart,/airdrop-live-token/);
+  assert.match(chart,/airdropLogoUrl\(\{ symbol: item\.tokenSymbol \}\)/);
+  assert.match(chart,/\$\$\{item\.tokenSymbol\}/);
+  assert.match(chart,/airdrop-live-stats/);
+  assert.match(chart,/'MCap'/);
+  assert.match(chart,/'FDV'/);
+  assert.match(chart,/fmtCompactUsd\(Number\(data\?\.mcap\)\)/);
+  assert.match(chart,/fmtCompactUsd\(Number\(data\?\.fdv\)\)/);
+  // source + clock no longer printed on the counter
+  assert.doesNotMatch(chart,/airdrop-live-meta/);
+  assert.doesNotMatch(chart,/metaNode/);
+  assert.doesNotMatch(chart,/case\.livePrice/);
+  const server=read('server/market-service.mjs');
+  assert.match(server,/loadAirdropMarketCap/);
+  assert.match(server,/airdropmcap:/);
+  assert.match(server,/mcapSource: 'CoinGecko'/);
+  assert.match(server,/source: 'Binance'/); // attribution kept in backend payload
+  const css=read('assets/css/style.css');
+  assert.match(css,/\.airdrop-live-stats\{/);
+  assert.match(css,/\.airdrop-live-icon\{/);
+});

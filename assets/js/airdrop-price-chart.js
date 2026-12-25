@@ -23,6 +23,7 @@ import { el } from './utils.js';
 import { t, localeTag } from './i18n.js';
 import { fmtAirdropDate } from './airdrop-config.js';
 import { selectBox } from './select-box.js';
+import { airdropLogoUrl, airdropInitials } from './airdrop-leaderboard.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const DAY = 86400;
@@ -55,6 +56,14 @@ function fmtPrice(value) {
   if (value >= 1) return `$${value.toLocaleString(localeTag(), { minimumFractionDigits: 2, maximumFractionDigits: 3 })}`;
   if (value >= 0.01) return `$${value.toLocaleString(localeTag(), { minimumFractionDigits: 4, maximumFractionDigits: 5 })}`;
   return `$${Number(value.toPrecision(3))}`;
+}
+/* Market cap / FDV read as compact dollars ($123.4M, $1.23B). An
+   unpublished value is a dash, never an estimate. */
+function fmtCompactUsd(value) {
+  if (!Number.isFinite(value) || value <= 0) return '—';
+  return new Intl.NumberFormat(localeTag(), {
+    style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2,
+  }).format(value);
 }
 function fmtTick(value) {
   if (value === 0) return '$0';
@@ -595,14 +604,34 @@ function renderChart(holder, section, item, series, counter) {
 function buildLiveCounter(item) {
   const priceNode = el('span', { class: 'airdrop-live-price num' });
   const changeNode = el('span', { class: 'airdrop-live-change num' });
-  const metaNode = el('span', { class: 'airdrop-live-meta' });
+  const mcapNode = el('b', { class: 'num' }, '—');
+  const fdvNode = el('b', { class: 'num' }, '—');
   const pill = el('span', { class: 'airdrop-live-pill' }, el('i', { 'aria-hidden': 'true' }), 'LIVE');
+  /* Just the token: official icon + $TICKER. The price source stays in
+     the API payload (backend) and is not printed on the counter. */
+  const iconWrap = el('span', { class: 'airdrop-live-icon', 'aria-hidden': 'true' },
+    el('span', { class: 'airdrop-live-icon-fallback' }, airdropInitials({ symbol: item.tokenSymbol, project: item.project })));
+  const localLogo = airdropLogoUrl({ symbol: item.tokenSymbol });
+  let iconImg = null;
+  const setIcon = (src) => {
+    if (!src || iconImg) return;
+    iconImg = el('img', {
+      src, alt: '', width: '28', height: '28', decoding: 'async',
+      onerror: () => { iconImg?.remove(); iconImg = null; iconWrap.classList.remove('has-logo'); },
+    });
+    iconWrap.classList.add('has-logo');
+    iconWrap.prepend(iconImg);
+  };
+  setIcon(localLogo);
   const root = el('div', { class: 'airdrop-live-counter', 'data-state': 'loading' },
-    el('span', { class: 'airdrop-live-label' }, `${t('case.livePrice')} · $${item.tokenSymbol}`),
+    el('span', { class: 'airdrop-live-token' }, iconWrap, `$${item.tokenSymbol}`),
     pill,
     priceNode,
     changeNode,
-    metaNode,
+    el('div', { class: 'airdrop-live-stats' },
+      el('span', { class: 'airdrop-live-stat' }, el('small', {}, 'MCap'), mcapNode),
+      el('span', { class: 'airdrop-live-stat' }, el('small', {}, 'FDV'), fdvNode),
+    ),
   );
   priceNode.innerHTML = '<span class="cb-metric-slot" role="status" aria-label="Loading"></span>';
 
@@ -635,6 +664,11 @@ function buildLiveCounter(item) {
         { headers: { accept: 'application/json' } },
       );
       const data = await response.json();
+      /* MCap/FDV + the CoinGecko token image ride the same payload;
+         they update even on a poll where the price itself is missing. */
+      mcapNode.textContent = fmtCompactUsd(Number(data?.mcap));
+      fdvNode.textContent = fmtCompactUsd(Number(data?.fdv));
+      if (!localLogo) setIcon(data?.image || '');
       if (Number.isFinite(data?.price) && data.price > 0) {
         const previous = displayed;
         countTo(data.price);
@@ -648,9 +682,6 @@ function buildLiveCounter(item) {
           changeNode.textContent = `${data.ch24h >= 0 ? '+' : ''}${data.ch24h.toFixed(2)}% 24h`;
           changeNode.className = `airdrop-live-change num ${data.ch24h >= 0 ? 'is-up' : 'is-down'}`;
         }
-        const time = new Intl.DateTimeFormat(localeTag(), { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-          .format(new Date(data.fetchedAt || Date.now()));
-        metaNode.textContent = `${data.source || ''} · ${time}`;
         root.dataset.state = 'live';
         pill.lastChild.textContent = 'LIVE';
       } else if (displayed == null) {

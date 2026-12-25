@@ -2947,26 +2947,60 @@ const AIRDROP_PRICE_TOKENS = {
   "gitcoin": "GTC",
   "paraswap": "PSP"
 };
+/* Market cap + FDV for the same counter. Binance has neither, so these
+   come from CoinGecko markets and are cached on their own slower clock
+   (5 min, 60s retry after a miss) so the 20s price poll never hammers
+   CoinGecko. A miss reports nulls — the UI shows a dash, never an
+   estimate. Source attribution stays in this payload (backend only);
+   the counter itself no longer prints it. */
+async function loadAirdropMarketCap(id) {
+  try {
+    const coin = await currentCoin(id);
+    return {
+      mcap: Number(coin?.mcap) > 0 ? Number(coin.mcap) : null,
+      fdv: Number(coin?.fdv) > 0 ? Number(coin.fdv) : null,
+      image: coin?.image || null,
+      mcapSource: 'CoinGecko',
+    };
+  } catch {
+    return { mcap: null, fdv: null, image: null, mcapSource: null, partial: true };
+  }
+}
+function airdropMarketCap(id) {
+  const partial = cache.get(`airdropmcap:${id}`)?.value?.partial;
+  return cached(`airdropmcap:${id}`, partial ? 60_000 : 5 * 60_000, () => loadAirdropMarketCap(id))
+    .catch(() => ({ mcap: null, fdv: null, image: null, mcapSource: null }));
+}
 async function loadAirdropPrice(id) {
   const symbol = AIRDROP_PRICE_TOKENS[id];
   if (!symbol) return { ok: false, status: 400, error: 'unknown airdrop token id' };
+  const marketCapPromise = airdropMarketCap(id);
   try {
     const row = await fetchJSON(
       `https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${symbol}USDT`,
       { timeout: 6_000, retries: 0 },
     );
     const price = Number(row?.lastPrice);
-    if (price > 0) return { ok: true, id, symbol, price,
-      ch24h: Number.isFinite(Number(row.priceChangePercent)) ? Number(row.priceChangePercent) : null,
-      source: 'Binance', fetchedAt: Date.now() };
+    if (price > 0) {
+      const { mcap, fdv, image, mcapSource } = await marketCapPromise;
+      return { ok: true, id, symbol, price,
+        ch24h: Number.isFinite(Number(row.priceChangePercent)) ? Number(row.priceChangePercent) : null,
+        mcap, fdv, image, mcapSource,
+        source: 'Binance', fetchedAt: Date.now() };
+    }
   } catch { /* fall through to CoinGecko */ }
   try {
     const coin = await currentCoin(id);
     if (coin?.price > 0) return { ok: true, id, symbol, price: coin.price,
       ch24h: Number.isFinite(Number(coin.ch24h)) ? Number(coin.ch24h) : null,
+      mcap: Number(coin.mcap) > 0 ? Number(coin.mcap) : null,
+      fdv: Number(coin.fdv) > 0 ? Number(coin.fdv) : null,
+      image: coin.image || null, mcapSource: 'CoinGecko',
       source: 'CoinGecko', fetchedAt: Date.now() };
   } catch { /* reported below, never estimated */ }
+  const { mcap, fdv, image, mcapSource } = await marketCapPromise;
   return { ok: true, id, symbol, price: null, ch24h: null, partial: true,
+    mcap, fdv, image, mcapSource,
     source: null, fetchedAt: Date.now() };
 }
 
