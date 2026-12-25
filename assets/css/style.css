@@ -4581,15 +4581,19 @@ body {
 }
 
 .command-links {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
   margin-top: var(--space-5);
 }
 .command-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 8px;
   min-height: 40px;
+  min-width: 0;
+  text-align: center;
   padding: 0 var(--space-4);
   color: var(--ink);
   border: 1px solid var(--border);
@@ -4599,6 +4603,7 @@ body {
   font-weight: 650;
   transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
 }
+.command-link svg { width: 16px; height: 16px; flex: none; }
 .command-link:hover { border-color: var(--ink-20); background: var(--surface-hover); }
 .command-link:focus-visible { outline: 2px solid var(--seq-mid); outline-offset: -2px; }
 .command-link:active { filter: brightness(.9); }
