@@ -2953,7 +2953,7 @@ const AIRDROP_PRICE_TOKENS = {
    CoinGecko. A miss reports nulls — the UI shows a dash, never an
    estimate. Source attribution stays in this payload (backend only);
    the counter itself no longer prints it. */
-async function loadAirdropMarketCap(id) {
+async function loadAirdropMarketCap(id, symbol) {
   try {
     const coin = await currentCoin(id);
     return {
@@ -2984,18 +2984,46 @@ async function loadAirdropMarketCap(id) {
       image: coin?.image?.large || coin?.image?.small || null,
       mcapSource: 'CoinGecko',
     };
+  } catch { /* fall through to CoinPaprika */ }
+  try {
+    /* Last resort when every CoinGecko route is rate-limited from this
+       egress: CoinPaprika, resolved by exact symbol (active, best rank).
+       FDV there is price x total supply, flagged derived in the payload. */
+    const search = await fetchJSON(
+      `https://api.coinpaprika.com/v1/search?q=${encodeURIComponent(symbol)}&c=currencies&limit=10`,
+      { timeout: 8_000, retries: 0 },
+    );
+    const match = (search?.currencies || [])
+      .filter((row) => row?.is_active && String(row.symbol || '').toUpperCase() === symbol && row.rank > 0)
+      .sort((a, b) => a.rank - b.rank)[0];
+    if (match?.id) {
+      const ticker = await fetchJSON(
+        `https://api.coinpaprika.com/v1/tickers/${encodeURIComponent(match.id)}`,
+        { timeout: 8_000, retries: 0 },
+      );
+      const mcap = Number(ticker?.quotes?.USD?.market_cap);
+      const price = Number(ticker?.quotes?.USD?.price);
+      const totalSupply = Number(ticker?.total_supply);
+      if (mcap > 0) return {
+        mcap,
+        fdv: price > 0 && totalSupply > 0 ? price * totalSupply : null,
+        fdvDerived: true,
+        image: null,
+        mcapSource: 'CoinPaprika',
+      };
+    }
   } catch { /* reported below, never estimated */ }
   return { mcap: null, fdv: null, image: null, mcapSource: null, partial: true };
 }
-function airdropMarketCap(id) {
+function airdropMarketCap(id, symbol) {
   const partial = cache.get(`airdropmcap:${id}`)?.value?.partial;
-  return cached(`airdropmcap:${id}`, partial ? 60_000 : 5 * 60_000, () => loadAirdropMarketCap(id))
+  return cached(`airdropmcap:${id}`, partial ? 60_000 : 5 * 60_000, () => loadAirdropMarketCap(id, symbol))
     .catch(() => ({ mcap: null, fdv: null, image: null, mcapSource: null }));
 }
 async function loadAirdropPrice(id) {
   const symbol = AIRDROP_PRICE_TOKENS[id];
   if (!symbol) return { ok: false, status: 400, error: 'unknown airdrop token id' };
-  const marketCapPromise = airdropMarketCap(id);
+  const marketCapPromise = airdropMarketCap(id, symbol);
   try {
     const row = await fetchJSON(
       `https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${symbol}USDT`,
@@ -3003,10 +3031,10 @@ async function loadAirdropPrice(id) {
     );
     const price = Number(row?.lastPrice);
     if (price > 0) {
-      const { mcap, fdv, image, mcapSource } = await marketCapPromise;
+      const { mcap, fdv, fdvDerived, image, mcapSource } = await marketCapPromise;
       return { ok: true, id, symbol, price,
         ch24h: Number.isFinite(Number(row.priceChangePercent)) ? Number(row.priceChangePercent) : null,
-        mcap, fdv, image, mcapSource,
+        mcap, fdv, ...(fdvDerived ? { fdvDerived: true } : {}), image, mcapSource,
         /* A price without MCap/FDV is partial: the CDN must not pin it. */
         ...(mcap == null && fdv == null ? { partial: true } : {}),
         source: 'Binance', fetchedAt: Date.now() };
@@ -3021,9 +3049,9 @@ async function loadAirdropPrice(id) {
       image: coin.image || null, mcapSource: 'CoinGecko',
       source: 'CoinGecko', fetchedAt: Date.now() };
   } catch { /* reported below, never estimated */ }
-  const { mcap, fdv, image, mcapSource } = await marketCapPromise;
+  const { mcap, fdv, fdvDerived, image, mcapSource } = await marketCapPromise;
   return { ok: true, id, symbol, price: null, ch24h: null, partial: true,
-    mcap, fdv, image, mcapSource,
+    mcap, fdv, ...(fdvDerived ? { fdvDerived: true } : {}), image, mcapSource,
     source: null, fetchedAt: Date.now() };
 }
 
