@@ -762,6 +762,42 @@ h1, h2, h3 {
   .doc-collapse-body, .doc-collapse-chevron { transition: none; }
 }
 .tokenomics-grid > div.is-wide { grid-column: 1 / -1; }
+/* Flat narrative run (how it worked -> Sources): no card box, one
+   hairline divider per section, compact type, no dead space. Inner
+   factor/source cards flatten to divider rows the same way. */
+section.panel.doc-flat {
+  background: transparent; border: 0; border-top: 1px solid var(--border-2);
+  border-radius: 0; box-shadow: none; backdrop-filter: none;
+  -webkit-backdrop-filter: none; padding: 16px 2px; margin: 0; gap: 10px;
+}
+section.panel.doc-flat:hover { border-top-color: var(--border-2); }
+.case-doc section.panel.doc-flat > h2 { max-width: none; margin: 0; font-size: 20px; line-height: 1.25; }
+.doc-flat .doc-collapse-btn { min-height: 36px; }
+.doc-flat .doc-collapse-inner { display: grid; gap: 10px; padding-top: 2px; }
+section.panel.doc-flat:not(.is-open) { gap: 0; }
+.doc-flat:not(.is-open) .doc-collapse-inner { padding-top: 0; }
+.doc-flat .doc-lead { font-size: 15px; line-height: 1.65; }
+.doc-flat .doc-subhead { margin: 4px 0 0; }
+.doc-flat .doc-list li:last-child { margin-bottom: 0; }
+.doc-flat .doc-factors { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.doc-flat .doc-factor {
+  padding: 12px 0; border: 0; border-top: 1px solid var(--border-2); border-radius: 0;
+}
+.doc-flat .doc-factor:first-child { border-top: 0; padding-top: 2px; }
+.doc-flat .doc-factor:last-child { padding-bottom: 2px; }
+.doc-flat .price-after { margin-top: 4px; }
+.doc-flat .lesson-list { gap: 0; }
+.doc-flat .lesson-list li { margin-bottom: 10px; }
+.doc-flat .lesson-list li:last-child { margin-bottom: 0; }
+.doc-flat .source-links { gap: 0; }
+.doc-flat .case-source-row {
+  padding: 11px 0; border: 0; border-top: 1px solid var(--border-2);
+  border-radius: 0; background: transparent;
+}
+.doc-flat .case-source-row:first-child { border-top: 0; padding-top: 2px; }
+.doc-flat .case-source-row:last-child { padding-bottom: 2px; }
+.doc-flat .case-source-row:hover,
+.doc-flat .case-source-row:focus-visible { border-top-color: var(--border-2); }
 @media (max-width: 640px) {
   .doc-collapsible .tokenomics-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
   .doc-collapsible .tokenomics-grid > div { padding: 10px 12px; min-width: 0; }
@@ -8728,9 +8764,11 @@ button,input,select,textarea{font-family:var(--font-body)}
 .founder-id small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
 .founder-x{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--ink)}
 .founder-x svg{width:15px;height:15px}
-/* Founder timeline: connector strictly OUTSIDE the icon boxes and
+/* Founder timeline: 36px icon tiles, deliberately smaller than the
+   founder PFP (44px Airdrop / 40px Upcoming). Connector strictly
+   OUTSIDE the icon boxes and
    brand logos full-bleed in one squircle. Each row is flex stretch;
-   the 2px segment starts at the icon's bottom edge (top:48px) and
+   the 2px segment starts at the icon's bottom edge (top:36px) and
    ends at the row bottom, which is the next icon's top edge, because
    row spacing lives on the text column (padding-bottom), not the row.
    No continuous line runs behind/through the tiles. Higher
@@ -8740,16 +8778,16 @@ button,input,select,textarea{font-family:var(--font-body)}
 .f-tl-h{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 .f-tl ol{list-style:none;margin:0;padding:0}
 .f-tl ol li{position:relative;display:flex;align-items:stretch;gap:16px;padding:0}
-.f-tl ol li:not(:last-child):before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:rgba(56,189,248,.8)}
-.f-tl ol li .f-tl-ico{flex:0 0 48px;width:48px;height:48px;align-self:flex-start;border-radius:12px;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid;position:relative;background:var(--surface)}
-.f-tl ol li .f-tl-ico svg{width:20px;height:20px;flex:0 0 auto}
+.f-tl ol li:not(:last-child):before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:rgba(56,189,248,.8)}
+.f-tl ol li .f-tl-ico{flex:0 0 36px;width:36px;height:36px;align-self:flex-start;border-radius:10px;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid;position:relative;background:var(--surface)}
+.f-tl ol li .f-tl-ico svg{width:18px;height:18px;flex:0 0 auto}
 /* Image logo: one clean squircle, zero inner padding/moat. Solid dark
    backing fills transparent corners (e.g. Hyperliquid's teal circle,
    Harvard shield); slight scale crops built-in favicon margin. */
 .f-tl ol li .f-tl-ico.has-logo,.f-tl ol li .f-tl-ico:has(>img){background:#0d1117!important}
 .f-tl ol li .f-tl-ico.has-logo svg,.f-tl ol li .f-tl-ico:has(>img) svg{opacity:0}
 .f-tl ol li .f-tl-ico img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;padding:0;background:transparent;transform:scale(1.18)}
-.f-tl ol li .f-tl-main{flex:1;min-width:0;padding:3px 0 24px}
+.f-tl ol li .f-tl-main{flex:1;min-width:0;padding:1px 0 22px}
 .f-tl ol li:last-child .f-tl-main{padding-bottom:2px}
 .f-tl-main b{display:block;font-size:14px;line-height:1.3}
 .f-tl-main small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}

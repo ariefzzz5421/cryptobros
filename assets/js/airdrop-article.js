@@ -940,22 +940,35 @@ function renderAll(item) {
   makeDistributionCollapsibles();
 }
 
-/* The two distribution panels are the longest on the page, so their
-   headers collapse/expand the body (tidy, one tap) instead of forcing a
-   full scroll past them. Default open — the facts stay visible — with a
-   chevron toggle; idempotent across locale re-renders and the open state
-   survives them. */
+/* Long panels collapse/expand from their header (tidy, one tap)
+   instead of forcing a full scroll past them. The narrative run —
+   how it worked, what carried it, what did not hold up, what
+   happened after, lessons, and Sources — is additionally flat: no
+   card box, just hairline dividers, so the page reads as one
+   continuous document with no dead space between sections. Nothing
+   is removed; every fact stays one tap away. Default open, chevron
+   toggle, idempotent across locale re-renders, open state survives. */
 function makeDistributionCollapsibles() {
+  const flatIds = ['mechanism', 'whyList', 'weaknessList', 'afterBoard', 'lessonList', 'caseSources'];
   const sections = [
-    $('distributionFlow')?.closest('section'),
-    $('tokenomicsSection'),
+    { section: $('distributionFlow')?.closest('section'), flat: false },
+    { section: $('tokenomicsSection'), flat: false },
+    ...flatIds.map((id) => ({ section: $(id)?.closest('section'), flat: true })),
   ];
-  for (const section of sections) {
+  for (const { section, flat } of sections) {
     if (!section || section.dataset.collapsible) continue;
-    const heading = section.querySelector(':scope > h2');
-    if (!heading) continue;
+    let heading = section.querySelector(':scope > h2');
+    if (!heading) {
+      /* Sources wraps its h2 in a div; lift it out so the toggle
+         header sits directly on the section like the others. */
+      const wrapped = section.querySelector(':scope > div > h2');
+      if (!wrapped) continue;
+      wrapped.parentElement.replaceWith(wrapped);
+      heading = wrapped;
+    }
     section.dataset.collapsible = '1';
     section.classList.add('doc-collapsible', 'is-open');
+    if (flat) section.classList.add('doc-flat');
     const body = el('div', { class: 'doc-collapse-body' },
       el('div', { class: 'doc-collapse-inner' }));
     const inner = body.firstChild;

@@ -28,14 +28,15 @@ test('founder track record covers every airdrop case',()=>{
 test('timeline line is one colour and airdrop timeline carries firm + token logos',()=>{
   const css=read('assets/css/style.css');
   // connector strictly outside icon boxes: per-row 2px segment from the
-  // icon bottom edge (top:48px) to the next icon top edge, no line
+  // icon bottom edge (top:36px) to the next icon top edge, no line
   // running behind/through the tiles
   assert.doesNotMatch(css,/\.f-tl ol:before/);
-  assert.match(css,/\.f-tl ol li:not\(:last-child\):before\{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:rgba\(56,189,248,\.8\)\}/);
+  assert.match(css,/\.f-tl ol li:not\(:last-child\):before\{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:rgba\(56,189,248,\.8\)\}/);
   assert.match(css,/\.f-tl ol li\{position:relative;display:flex;align-items:stretch;gap:16px;padding:0\}/);
-  assert.match(css,/\.f-tl ol li \.f-tl-main\{flex:1;min-width:0;padding:3px 0 24px\}/);
-  // brand logos full-bleed in one 48px squircle, zero inner moat
-  assert.match(css,/\.f-tl ol li \.f-tl-ico\{flex:0 0 48px;width:48px;height:48px;[^}]*border-radius:12px;overflow:hidden;padding:0;/);
+  assert.match(css,/\.f-tl ol li \.f-tl-main\{flex:1;min-width:0;padding:1px 0 22px\}/);
+  // brand logos full-bleed in one 36px squircle (smaller than the
+  // 44px/40px founder PFP), zero inner moat
+  assert.match(css,/\.f-tl ol li \.f-tl-ico\{flex:0 0 36px;width:36px;height:36px;[^}]*border-radius:10px;overflow:hidden;padding:0;/);
   assert.match(css,/\.f-tl ol li \.f-tl-ico img\{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;padding:0;[^}]*transform:scale\(1\.18\)\}/);
   assert.doesNotMatch(css,/\.f-tl-ico img\.f-tl-token\{border-radius:50%\}/);
   const article=read('assets/js/airdrop-article.js');
@@ -114,4 +115,14 @@ test('distribution panels are collapsible and tidy on phone',()=>{
   assert.match(css,/\.doc-collapse-body \{ display: grid; grid-template-rows: 0fr;/);
   assert.match(css,/\.doc-collapsible\.is-open \.doc-collapse-body \{ grid-template-rows: 1fr; \}/);
   assert.match(css,/\.doc-collapsible \.tokenomics-grid \{ grid-template-columns: 1fr 1fr;/);
+});
+test('narrative run and sources are flat collapsibles, nothing removed',()=>{
+  const article=read('assets/js/airdrop-article.js');
+  for(const id of ['mechanism','whyList','weaknessList','afterBoard','lessonList','caseSources'])
+    assert.match(article,new RegExp("'"+id+"'"),id);
+  assert.match(article,/doc-flat/);
+  const css=read('assets/css/style.css');
+  assert.match(css,/section\.panel\.doc-flat \{[^}]*background: transparent; border: 0; border-top: 1px solid/);
+  assert.match(css,/\.doc-flat \.doc-factor \{[^}]*border: 0; border-top: 1px solid/);
+  assert.match(css,/\.doc-flat \.case-source-row \{[^}]*border: 0; border-top: 1px solid[^}]*background: transparent;/);
 });
