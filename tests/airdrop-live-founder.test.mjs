@@ -68,3 +68,9 @@ test('airdrop live counter shows token icon + $ticker + mcap/fdv, source backend
   assert.match(css,/\.airdrop-live-stats\{/);
   assert.match(css,/\.airdrop-live-icon\{/);
 });
+
+test('founder X button uses the official X logo, not a plain cross',()=>{
+  const article=read('assets/js/airdrop-article.js');
+  assert.match(article,/M18\.9 2H22l-6\.8 7\.8L23\.2 22h-6\.3/);
+  assert.doesNotMatch(article,/M4 4l16 16M20 4L4 20/);
+});

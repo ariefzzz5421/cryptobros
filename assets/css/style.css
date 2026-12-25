@@ -8648,7 +8648,7 @@ button,input,select,textarea{font-family:var(--font-body)}
 .founder-avatar{position:relative;overflow:hidden;flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));background:var(--surface)}
 .founder-id b{display:block;font-size:16px;line-height:1.25}
 .founder-id small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
-.founder-x{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--muted)}
+.founder-x{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--ink)}
 .founder-x svg{width:15px;height:15px}
 .f-tl{margin:14px 0 4px}
 .f-tl-h{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
