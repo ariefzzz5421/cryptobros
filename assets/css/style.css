@@ -7644,14 +7644,19 @@ body[data-case] .source-links .source-logo-wrap { border: 0; background: transpa
   background: var(--good);
 }
 
-/* Halving metric icons + BTC mark. The readout label selector must
-   outrank `.halving-readout span { display: block }` above, or the
-   icon falls back to inline flow and sits off the label baseline. */
+/* Halving metric icons + BTC mark. Every metric label (hero KPIs,
+   fact grid, chart readout) is a flex row so the icon sits left of
+   the label text, vertically centred with a real gap — inline flow
+   drops the icon onto the text baseline and into the first letters.
+   The readout selector must also outrank
+   `.halving-readout span { display: block }` above. */
+span.halving-metric-label,
 .halving-readout span.halving-metric-label {
   display: flex;
   align-items: center;
   gap: 6px;
-  line-height: 1;
+  min-width: 0;
+  line-height: 1.2;
 }
 .halving-readout span.halving-metric-name { display: block; line-height: 1; }
 .halving-metric-icon { width: 15px; height: 15px; flex: none; color: #f7931a; }
