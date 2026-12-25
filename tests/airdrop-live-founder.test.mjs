@@ -24,3 +24,14 @@ test('founder track record covers every airdrop case',()=>{
   assert.match(article,/Founder|founderTitle/);
   assert.match(article,/f-tl/);
 });
+
+test('timeline line is one colour and airdrop timeline carries firm + token logos',()=>{
+  const css=read('assets/css/style.css');
+  assert.match(css,/\.f-tl li:not\(:last-child\):before\{[^}]*background:#38bdf8!important/);
+  assert.doesNotMatch(css,/\.f-tl li:not\(:last-child\):before\{[^}]*linear-gradient/);
+  const article=read('assets/js/airdrop-article.js');
+  assert.match(article,/FOUNDER_LOGO_DOMAINS/);
+  assert.match(article,/hudsonrivertrading\.com/);
+  assert.match(article,/tokenLogo: airdropLogoUrl\(logoRecord\(item\)\)/);
+  assert.match(article,/f-tl-token/);
+});

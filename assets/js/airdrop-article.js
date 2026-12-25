@@ -443,17 +443,60 @@ const founderSvg = (name) => {
   return span.firstChild;
 };
 const FOUNDER_COLORS = ['#38bdf8', '#a78bfa', '#f59e0b', '#34d399'];
+/* Official firm/campus domains for timeline logos. Only domains we are
+   sure of are listed; anything else keeps the generic icon rather than
+   borrowing a lookalike mark. */
+const FOUNDER_LOGO_DOMAINS = [
+  ['Carnegie Mellon', 'cmu.edu'], ['George Mason', 'gmu.edu'],
+  ['Harvard', 'harvard.edu'], ['Hebrew University', 'huji.ac.il'],
+  ['Hunter College', 'hunter.cuny.edu'], ['Indiana University', 'iu.edu'],
+  ["King's College London", 'kcl.ac.uk'], ['MIT', 'mit.edu'],
+  ['McGill', 'mcgill.ca'], ['Moscow State', 'msu.ru'],
+  ['Northwestern', 'northwestern.edu'], ['Princeton', 'princeton.edu'],
+  ['Stanford', 'stanford.edu'], ['Stony Brook', 'stonybrook.edu'],
+  ['Technische Universität Berlin', 'tu-berlin.de'],
+  ['University College London', 'ucl.ac.uk'],
+  ['University of Delaware', 'udel.edu'],
+  ['University of Illinois', 'illinois.edu'],
+  ['University of New Hampshire', 'unh.edu'],
+  ['University of Oxford', 'ox.ac.uk'],
+  ['University of Rochester', 'rochester.edu'],
+  ['Wellesley', 'wellesley.edu'], ['Technion', 'technion.ac.il'],
+  ['UC Berkeley', 'berkeley.edu'], ['University of Washington', 'washington.edu'],
+  ['Columbia University Medical', 'cuimc.columbia.edu'],
+  ['Acala', 'acala.network'], ['Amazon', 'amazon.com'],
+  ['BlackRock', 'blackrock.com'], ['Blur', 'blur.io'],
+  ['Built Robotics', 'builtrobotics.com'], ['Cerberus', 'cerberus.com'],
+  ['Coinbase', 'coinbase.com'], ['ConsenSys', 'consensys.io'],
+  ['DoorDash', 'doordash.com'], ['Ethereum Foundation', 'ethereum.org'],
+  ['Gel Blaster', 'gelblaster.com'], ['Google DeepMind', 'deepmind.google'],
+  ['Google', 'google.com'], ['Hudson River Trading', 'hudsonrivertrading.com'],
+  ['Kyber', 'kyber.network'], ['Mercurial', 'mercurial.finance'],
+  ['Meta', 'meta.com'], ['Mindtribe', 'mindtribe.com'],
+  ['NEAR Protocol', 'near.org'], ['Namebase', 'namebase.io'],
+  ['Nasdaq', 'nasdaq.com'], ['Ouster', 'ouster.com'],
+  ['Parsec Finance', 'parsec.finance'], ['PaulCamper', 'paulcamper.com'],
+  ['Porsche', 'porsche.com'], ['Reserve Protocol', 'reserve.org'],
+  ['Siemens', 'siemens.com'], ['Syndicate', 'syndicate.io'],
+  ['Tendermint', 'tendermint.com'], ['Tesla', 'tesla.com'],
+  ['Uber', 'uber.com'], ['Vine', 'vine.co'], ['Yahoo', 'yahoo.com'],
+  ['Zcash', 'z.cash'], ['wBTC', 'wbtc.network'],
+];
+const founderLogoDomain = (label) => {
+  const text = String(label || '');
+  return FOUNDER_LOGO_DOMAINS.find(([name]) => text.startsWith(name))?.[1] || null;
+};
 let founderData = null;
 
 function founderTimeline(founder, item) {
   const rows = [];
   for (const edu of founder.education || []) {
-    rows.push({ icon: 'grad', title: edu.label, sub: `${founder.name} — education`, years: edu.years || '—' });
+    rows.push({ icon: 'grad', title: edu.label, sub: `${founder.name} — education`, years: edu.years || '—', domain: founderLogoDomain(edu.label) });
   }
   for (const prev of founder.prev || []) {
-    rows.push({ icon: 'brief', title: prev.label, sub: prev.detail || founder.name, years: prev.years || '—' });
+    rows.push({ icon: 'brief', title: prev.label, sub: prev.detail || founder.name, years: prev.years || '—', domain: founderLogoDomain(prev.label) });
   }
-  rows.push({ icon: 'rocket', title: item.project, sub: founder.role || 'Founder', years: t('case.now'), now: true });
+  rows.push({ icon: 'rocket', title: item.project, sub: founder.role || 'Founder', years: t('case.now'), now: true, tokenLogo: airdropLogoUrl(logoRecord(item)) });
   return el('div', { class: 'f-tl' },
     el('p', { class: 'f-tl-h' }, t('case.timeline')),
     el('ol', {}, ...rows.map((row, index) => {
@@ -462,6 +505,16 @@ function founderTimeline(founder, item) {
         class: 'f-tl-ico',
         style: { color, borderColor: `${color}55`, background: `linear-gradient(145deg, ${color}26, var(--surface))` },
       }, founderSvg(row.icon));
+      const logoSrc = row.tokenLogo
+        || (row.domain ? `https://www.google.com/s2/favicons?domain=${row.domain}&sz=128` : null);
+      if (logoSrc) {
+        ico.classList.add('has-logo');
+        ico.append(el('img', {
+          class: row.tokenLogo ? 'f-tl-token' : 'f-tl-firm',
+          src: logoSrc, alt: '', loading: 'lazy', decoding: 'async',
+          onerror: (event) => { event.currentTarget.remove(); ico.classList.remove('has-logo'); },
+        }));
+      }
       return el('li', {}, ico,
         el('span', { class: 'f-tl-main' }, el('b', {}, row.title), el('small', {}, row.sub)),
         el('span', { class: `f-tl-yr${row.now ? ' now' : ''}` }, row.years),
