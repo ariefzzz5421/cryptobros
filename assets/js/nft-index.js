@@ -12,8 +12,10 @@
    lifetime volumes are the sourced snapshots recorded in the two
    config modules, and the market-cap series is the archived
    CoinGecko capture set in assets/data/nft-market-cap.json. No live
-   floor is fetched here — a live number is never mixed into a
-   historical table without a label, and these pages carry none.
+   floor is fetched here. The one live number is the ETH/USD spot
+   price, used only for the parenthesised ≈$ estimate under Total
+   volume (akk's order, 25 Dec 2026) — labelled an estimate, never
+   blended into the historical ETH figures.
    ============================================================ */
 
 import { NFT_CASES, NFT_UPDATES } from './nft-config.js';
@@ -88,6 +90,37 @@ function peakFloorUsdText(item) {
   const eth = item.peakFloor?.eth;
   if (!Number.isFinite(eth) || !Number.isFinite(at.usd)) return null;
   return `(${at.approx ? '≈' : ''}${fmtUsdWhole(eth * at.usd)})`;
+}
+
+/* Live ETH/USD spot for the Total-volume USD estimate: lifetime
+   volume (ETH, baked snapshot) × today's ETH price, shown as
+   (≈$112.2M) under the ETH figure. CoinGecko first (the site's
+   market source), Binance public data API as fallback. If both
+   fail the line stays (≈—) — never a stale or invented price. */
+let ethUsdLive = null;
+let ethUsdRequested = false;
+function volumeUsdText(item) {
+  if (!Number.isFinite(item.totalVolumeEth)) return null;
+  if (!Number.isFinite(ethUsdLive)) return '(≈—)';
+  return `(≈${fmtUsd(item.totalVolumeEth * ethUsdLive, 1)})`;
+}
+async function loadEthUsd() {
+  if (ethUsdRequested) return;
+  ethUsdRequested = true;
+  const sources = [
+    async () => (await (await fetch('https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd')).json())?.ethereum?.usd,
+    async () => Number((await (await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=ETHUSDT')).json())?.price),
+  ];
+  for (const source of sources) {
+    try {
+      const price = await source();
+      if (Number.isFinite(price) && price > 0) {
+        ethUsdLive = price;
+        renderFloorChart();
+        return;
+      }
+    } catch { /* try the next source */ }
+  }
 }
 
 /* ------------------------------------------------------------
@@ -841,8 +874,14 @@ function renderFloorChart() {
           peakUsd ? el('span', { class: 'nft-peak-usd' }, ` · ${peakUsd.replace(/^\(|\)$/g, '')}`) : null),
       ),
       el('div', { class: 'nftf-head-stats' },
-        fcStat(t('nft.colVolume'), fmtEthCompact(item.totalVolumeEth, localeTag()) || '—',
-          item.totalVolumeAsOf ? fmtResearchDate(item.totalVolumeAsOf, localeTag()) : ''),
+        el('div', { class: 'lp-readout-stat nftf-stat' },
+          el('small', {}, t('nft.colVolume')),
+          el('strong', { class: 'num' }, fmtEthCompact(item.totalVolumeEth, localeTag()) || '—'),
+          volumeUsdText(item)
+            ? el('small', { class: 'nftf-vol-usd num', title: Number.isFinite(ethUsdLive) ? `ETH ${fmtUsdWhole(ethUsdLive)} now` : '' }, volumeUsdText(item))
+            : null,
+          item.totalVolumeAsOf ? el('small', {}, fmtResearchDate(item.totalVolumeAsOf, localeTag())) : null,
+        ),
         fcStat(t('nft.colMint'), item.mint),
         fcStat(`${t('nft.colFirst')} ≥ ${row.threshold} ETH`,
           fmtResearchDate(item.thresholdBreak.d, localeTag())),
@@ -1048,6 +1087,7 @@ function render() {
 function init() {
   render();
   loadMarket();
+  loadEthUsd();
   let resizeTimer;
   let floorWidth = $('nftFloorChart')?.clientWidth || 0;
   const observer = new ResizeObserver(() => {

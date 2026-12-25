@@ -7231,6 +7231,13 @@ body[data-case] .source-links .source-logo-wrap { border: 0; background: transpa
 .nft-floor-panel .nftf-stat + .nftf-stat { border-left: 1px solid var(--border); }
 .nft-floor-panel .nftf-stat strong { display: block; margin-top: 5px; font-size: clamp(15px, 4.4vw, 19px); line-height: 1.2; overflow-wrap: anywhere; }
 .nft-floor-panel .nftf-stat > small:last-child:not(:first-child) { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+.nft-floor-panel .nftf-vol-usd { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+/* Peak stat rows: label / value / sub-lines on shared row heights so
+   TOTAL VOLUME, MINT and FIRST ≥ 1 ETH line up across the ledger. */
+.nft-floor-panel .nftf-stat { display: flex; flex-direction: column; }
+.nft-floor-panel .nftf-stat > small:first-child { white-space: nowrap; }
+.nft-floor-panel .nftf-stat strong { white-space: nowrap; }
+.nft-floor-panel .nftf-stat > small:not(:first-child) { line-height: 1.35; }
 @media (max-width: 560px) {
   .nft-floor-panel .nftf-stat { padding-inline: 10px; }
   .nft-floor-panel .nftf-stat:first-child { padding-left: 0; }
