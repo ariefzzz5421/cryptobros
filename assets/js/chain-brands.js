@@ -69,6 +69,27 @@ const CHAINS = {
   Injective: { logo: `${LLAMA_CHAIN}rsz_injective.jpg` },
   Hedera: { logo: `${LLAMA_CHAIN}rsz_hedera.jpg` },
   Flare: { logo: `${LLAMA_CHAIN}rsz_flare.jpg` },
+  Kadena: { logo: `${LLAMA_CHAIN}rsz_kadena.jpg` },
+  WAX: { logo: `${LLAMA_CHAIN}rsz_wax.jpg` },
+  /* Own-chain memecoins: the chain mark is the coin's own mark, using the
+     same CoinGecko image the Cases dataset already carries for the coin.
+     Both the bare name (icon lookup after the qualifier is stripped) and
+     the qualified dataset spelling resolve, so the filter label keeps its
+     "(own chain)" qualifier while the row still wears a real logo. */
+  Monacoin: { logo: 'https://coin-images.coingecko.com/coins/images/99/large/monacoin.png?1696501481' },
+  'Monacoin (own chain)': { logo: 'https://coin-images.coingecko.com/coins/images/99/large/monacoin.png?1696501481' },
+  Reddcoin: { logo: 'https://coin-images.coingecko.com/coins/images/40/large/redd_logo.png?1696501440' },
+  'Reddcoin (own chain)': { logo: 'https://coin-images.coingecko.com/coins/images/40/large/redd_logo.png?1696501440' },
+  Potcoin: { logo: 'https://coin-images.coingecko.com/coins/images/51/large/potcoin.png?1696501447' },
+  'Potcoin (own chain)': { logo: 'https://coin-images.coingecko.com/coins/images/51/large/potcoin.png?1696501447' },
+  Vertcoin: { logo: 'https://coin-images.coingecko.com/coins/images/18/large/vertcoin-logo-2018.png?1696501422' },
+  'Vertcoin (own chain)': { logo: 'https://coin-images.coingecko.com/coins/images/18/large/vertcoin-logo-2018.png?1696501422' },
+  Luckycoin: { logo: 'https://coin-images.coingecko.com/coins/images/207/large/luckycoin.png?1696501576' },
+  'Luckycoin (own chain)': { logo: 'https://coin-images.coingecko.com/coins/images/207/large/luckycoin.png?1696501576' },
+  Bellscoin: { logo: 'https://coin-images.coingecko.com/coins/images/33822/large/IMG_6067.jpeg?1703118812' },
+  'Bellscoin (own chain)': { logo: 'https://coin-images.coingecko.com/coins/images/33822/large/IMG_6067.jpeg?1703118812' },
+  'Bitcoin-era': { logo: '/assets/img/coins/doge.png' },
+  'Bitcoin-era (own chain)': { logo: '/assets/img/coins/doge.png' },
 };
 
 /* Every spelling seen in the wild, lower-cased, mapped to the canonical name. */
@@ -142,6 +163,14 @@ const ALIASES = new Map(Object.entries({
   injective: 'Injective',
   hedera: 'Hedera',
   flare: 'Flare',
+  kadena: 'Kadena',
+  wax: 'WAX',
+  monacoin: 'Monacoin',
+  reddcoin: 'Reddcoin',
+  potcoin: 'Potcoin',
+  vertcoin: 'Vertcoin',
+  luckycoin: 'Luckycoin',
+  bellscoin: 'Bellscoin',
 }));
 
 /* A chain this table has never seen still gets a readable label rather than a

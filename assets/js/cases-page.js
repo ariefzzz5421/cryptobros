@@ -59,7 +59,10 @@ const eraOf = (row) => {
 };
 const STATUS_KEYS = { 'still ≥$100M': 'still', 'below now': 'below', dead: 'dead' };
 const statusOf = (row) => STATUS_KEYS[row.currentStatus] || 'below';
-const STATUS_LABELS = { still: 'cases.statusStill', below: 'cases.statusBelow', dead: 'cases.statusDead' };
+const STATUS_LABELS = { still1b: 'cases.statusStill1b', still: 'cases.statusStill', below: 'cases.statusBelow', dead: 'cases.statusDead' };
+/* Still ≥$1B is a tier inside Still ≥$100M, judged on the same current
+   market cap the status was derived from — never on the peak. */
+const isStill1b = (row) => (row.currentMarketCapUsd ?? 0) >= 1_000_000_000;
 
 async function fetchJson(url) {
   const response = await fetch(url, { headers: { accept: 'application/json' } });
@@ -204,7 +207,7 @@ function renderFilters() {
 
   const statusOptions = [
     { value: 'all', label: t('common.all') },
-    ...['still', 'below', 'dead'].map((status) => ({ value: status, label: t(STATUS_LABELS[status]) })),
+    ...['still1b', 'still', 'below', 'dead'].map((status) => ({ value: status, label: t(STATUS_LABELS[status]) })),
   ];
 
   const search = el('input', {
@@ -320,7 +323,7 @@ function filteredRows() {
   return state.data.cases.filter((row) => {
     if (chain !== 'all' && canonicalChain(row.chain).name !== chain) return false;
     if (era !== 'all' && eraOf(row) !== era) return false;
-    if (status !== 'all' && statusOf(row) !== status) return false;
+    if (status === 'still1b' ? !isStill1b(row) : status !== 'all' && statusOf(row) !== status) return false;
     if (needle && !`${row.name} ${row.symbol}`.toLowerCase().includes(needle)) return false;
     return true;
   });

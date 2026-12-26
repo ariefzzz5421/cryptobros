@@ -7830,7 +7830,7 @@ span.halving-metric-label,
 .club-row-peak-value { font-size: 15px; }
 .club-row-date {
   margin-left: auto; padding-left: 8px; text-align: right;
-  font-size: 12px; color: var(--muted); white-space: nowrap; flex: none;
+  font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; flex: none;
 }
 .club-row-name { font-size: 12px; color: var(--muted); }
 .club-row-summary {
@@ -9328,7 +9328,7 @@ body:has(#heatmap) .site-foot{margin-top:12px}
    with the number instead of needing its own column. */
 .study-table .study-peak-cell { text-align: right; }
 .study-peak-value { display: block; }
-.study-peak-date { display: block; margin-top: 1px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.study-peak-date { display: block; margin-top: 1px; color: var(--muted); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Payments hero: intro removed — title, then the full-timeframe KPI
    band full width (4 across desktop, 2x2 phone), no empty column. */
