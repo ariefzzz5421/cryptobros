@@ -1160,6 +1160,11 @@ function renderCurated() {
   const club = [...CASES].sort((a, b) => (peakOf(b) ?? -1) - (peakOf(a) ?? -1));
   const pendingLogos = [];
   const rows = new Map();
+  /* Double-click / double-tap guard: a second click on the same
+     row within 350ms is ignored, so it cannot cancel the smooth
+     expand (open-then-instantly-close) mid-animation. */
+  let lastToggleId = null;
+  let lastToggleAt = 0;
   const setOpen = (item, open) => {
     const entry = rows.get(item.id);
     if (!entry) return;
@@ -1180,7 +1185,12 @@ function renderCurated() {
       class: 'club-row-head',
       'aria-expanded': 'false',
       'aria-controls': panelId,
+      ondblclick: (event) => event.preventDefault(),
       onclick: () => {
+        const now = performance.now();
+        if (item.id === lastToggleId && now - lastToggleAt < 350) return;
+        lastToggleId = item.id;
+        lastToggleAt = now;
         const previousId = clubOpenId;
         clubOpenId = previousId === item.id ? null : item.id;
         if (previousId) {
