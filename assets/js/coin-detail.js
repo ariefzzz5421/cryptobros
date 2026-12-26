@@ -190,7 +190,6 @@ function renderIdentity() {
 
 function renderMarket() {
   const coin = tokenPayload?.coin || null;
-  const launch = dexLaunchPayload?.launch;
   const currentPrice = Number.isFinite(coin?.price)
     ? coin.price
     : Number.isFinite(dexLaunchPayload?.pair?.priceUsd)
@@ -218,13 +217,6 @@ function renderMarket() {
     : null;
   const facts = [
     caseDefinition ? fact('Launch date', fmtDate(caseDefinition.launch), caseDefinition.launchNote, true) : null,
-    fact('First 15m close', Number.isFinite(launch?.price) ? fmtPrice(launch.price) : 'Unavailable',
-      launch?.source || 'No public 15m candle returned'),
-    fact(
-      launch?.metricKind === 'FDV estimate' ? 'First 15m FDV' : 'First 15m market cap',
-      Number.isFinite(launch?.valuation) ? fmtUsd(launch.valuation) : 'Unavailable',
-      launch?.methodology || 'No value is interpolated',
-    ),
     fact('Current price', Number.isFinite(currentPrice) ? fmtPrice(currentPrice) : 'Unavailable',
       Number.isFinite(coin?.ch24h) ? `${fmtPct(coin.ch24h, 1)} / 24h` : ''),
     fact('Market cap', Number.isFinite(currentMcap) ? fmtUsd(currentMcap) : 'Unavailable',

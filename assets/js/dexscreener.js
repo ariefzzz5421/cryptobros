@@ -37,24 +37,19 @@ export async function fetchDexLaunch(input) {
   return payload;
 }
 
-function snapshotFacts(pair, launch) {
+function snapshotFacts(pair) {
   const facts = [];
   if (Number.isFinite(pair?.priceUsd)) facts.push(['DEX price', fmtPrice(pair.priceUsd)]);
   if (Number.isFinite(pair?.marketCap)) facts.push(['Market cap', fmtUsd(pair.marketCap)]);
   else if (Number.isFinite(pair?.fdv)) facts.push(['FDV', fmtUsd(pair.fdv)]);
   if (Number.isFinite(pair?.liquidityUsd)) facts.push(['Liquidity', fmtUsd(pair.liquidityUsd)]);
   if (Number.isFinite(pair?.change24h)) facts.push(['24h', fmtPct(pair.change24h, 1)]);
-  if (Number.isFinite(launch?.price)) facts.push(['First 15m close', fmtPrice(launch.price)]);
-  if (Number.isFinite(launch?.valuation)) {
-    facts.push([launch.metricKind === 'FDV estimate' ? 'First 15m FDV' : 'First 15m mcap proxy', fmtUsd(launch.valuation)]);
-  }
   return facts;
 }
 
 export function renderDexScreenerChart(holder, pair, tokenName, launchPayload = null) {
   holder.replaceChildren();
   const resolvedPair = launchPayload?.pair || pair;
-  const launch = launchPayload?.launch || null;
   const shell = el('div', { class: 'dex-chart-shell' });
   const copy = el('div', { class: 'dex-chart-copy' },
     el('div', {},
@@ -82,7 +77,7 @@ export function renderDexScreenerChart(holder, pair, tokenName, launchPayload = 
     className: 'source-link dex-source-link',
   }));
 
-  const facts = snapshotFacts(resolvedPair, launch);
+  const facts = snapshotFacts(resolvedPair);
   const frameWrap = el('div', { class: 'dex-frame-wrap is-deferred' },
     el('div', { class: 'dex-frame-skeleton', 'aria-live': 'polite' },
       (()=>{const d=document.createElement('span');d.innerHTML=logoMatrixMarkup('Preparing exact-pair chart','chart');return d;})(),
@@ -132,10 +127,6 @@ export function renderDexScreenerChart(holder, pair, tokenName, launchPayload = 
           )))
       : null,
     frameWrap,
-    el('p', { class: 'chart-coverage' },
-      launch
-        ? `${launch.methodology} This is a sourced proxy, not an exact historical supply snapshot.`
-        : launchPayload?.warning || 'First 15-minute valuation is shown only when public OHLCV and an implied supply are both available.'),
   ].filter(Boolean));
   holder.append(shell);
 }
