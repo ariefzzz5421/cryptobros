@@ -292,7 +292,7 @@ function drawPrice(t, hist) {
       <circle id="price-now-halo" r="11" fill="none" stroke="${color}" stroke-width="1.5" opacity="0.55"></circle>
       <circle id="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5"></circle>
     </svg>
-    <div class="price-now-chip" id="price-now-chip" aria-hidden="true">${t.image ? `<img src="${t.image}" alt="">` : ''}<span class="now-dot"></span>Now · ${price(pts[pts.length - 1][1])}</div>
+    <div class="price-now-chip" id="price-now-chip" aria-hidden="true">${t.image ? `<img src="${t.image}" alt="">` : ''}<span class="now-dot"></span>${price(pts[pts.length - 1][1])}</div>
     <div class="price-tip" id="price-tip" aria-hidden="true"></div>
   </div>`;
   const svg = box.querySelector('svg'), tip = box.querySelector('#price-tip');
@@ -364,9 +364,9 @@ function drawPrice(t, hist) {
       const r = svg.getBoundingClientRect();
       /* Chip centered directly above the mark, clamped by its own
          half-width so it never clips either edge. */
-      const chipHalf = Math.min(120, Math.max(56, (nowChip.offsetWidth || 132) / 2));
+      const chipHalf = Math.min(120, (nowChip.offsetWidth || 96) / 2);
       nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, chipHalf + 4, Math.max(chipHalf + 4, (r.width || nx) - chipHalf - 4)) + 'px';
-      nowChip.style.top = (r.height ? clamp(ny / H * r.height, 44, r.height) : ny) + 'px';
+      nowChip.style.top = (r.height ? clamp(ny / H * r.height, (nowChip.offsetHeight || 28) + 18, r.height) : ny) + 'px';
     }
     show(idx, false);
   };

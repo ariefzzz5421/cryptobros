@@ -337,7 +337,7 @@ function renderChart(holder, section, item, series, counter, livePrice) {
       refs.chipIcon.classList.add('has-logo');
       refs.chipIcon.prepend(img);
     }
-    refs.chipText.textContent = isLive ? `Now · ${fmtPrice(price)}` : 'Now';
+    refs.chipText.textContent = isLive ? fmtPrice(price) : '';
     /* Chip sits centered directly ABOVE the mark dot (akk 26 Dec),
        clamped inside the stage so it never clips the right edge.
        The y-domain's >=18% headroom keeps room above the dot. */
@@ -346,7 +346,7 @@ function renderChart(holder, section, item, series, counter, livePrice) {
     const left = Math.min(Math.max(refs.mx - chipWidth / 2, 4), Math.max(4, refs.width - chipWidth - 4));
     const top = my - chipHeight - 12;
     refs.chip.style.left = `${left}px`;
-    refs.chip.style.top = `${Math.max(top, 4)}px`;
+    refs.chip.style.top = `${Math.min(Math.max(top, 4), Math.max(4, refs.height - chipHeight - 4))}px`;
   }
   livePrice?.subscribe((price) => {
     const refs = chartNow.refs;
@@ -468,7 +468,7 @@ function renderChart(holder, section, item, series, counter, livePrice) {
 
     /* Now marker: the current live price pinned to the chart's right edge
        — dashed guide across the plot, halo dot on the price, and a
-       "Now · $price" chip centered directly above the dot, clamped
+       icon + $price chip (no "Now" word) centered above the dot, clamped
        inside the stage so it never clips.
        Seeded from the cached last reading (or the last snapshot close
        before the first poll lands) and moved in place by each poll, so

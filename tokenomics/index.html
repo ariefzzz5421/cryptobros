@@ -51,6 +51,10 @@
   #pie .inside-icon { cursor: pointer; }
   #pie .inside-icon circle.ring { fill: var(--surface, #fff); stroke: var(--border, rgba(0,0,0,.18)); }
   #pie .inside-icon.sel circle.ring { stroke: #F59E0B; stroke-width: 2.5; }
+  #pie .inside-icon circle.dot { fill: var(--muted, #71717A); pointer-events: none; }
+  .others-dots { display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-raised, #27272A); border: 1px solid var(--border); flex: none; vertical-align: -5px; }
+  .others-dots i { width: 3px; height: 3px; border-radius: 50%; background: var(--muted, #A1A1AA); }
+  #pie-readout .others-dots { margin-right: 6px; }
   .slice { cursor: pointer; transition: opacity .18s ease, fill .18s ease; transform-origin: 200px 200px; stroke: var(--surface, #10131a); stroke-width: 2; }
   /* Selected slice switches to a high-contrast amber and every other
      slice dims, so the active slice is unmistakable in both themes. */
@@ -170,7 +174,7 @@ const goDetail = t => { if (t) location.href = '/tokenomics/' + encodeURICompone
 
 function readout(p) {
   document.getElementById('pie-readout').innerHTML =
-    (p.t?.image ? `<img src="${p.t.image}" alt="">` : '') +
+    (p.t?.image ? `<img src="${p.t.image}" alt="">` : '<span class="others-dots" aria-hidden="true"><i></i><i></i><i></i></span>') +
     `<b>${p.label}</b> · ${p.pct.toFixed(2)}%` + (p.t ? ` · ${fmt(p.value)}` : ` · ${fmt(p.value)}`);
 }
 
@@ -203,29 +207,34 @@ function pie() {
     const d = `M${c},${c} L${x1},${y1} A${R},${R} 0 ${large} 1 ${x2},${y2} Z`;
     defs += `<clipPath id="slice-clip-${i}"><path d="${d}"></path></clipPath>`;
     body += `<path class="slice" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" d="${d}" fill="${COLORS[i]}" clip-path="url(#slice-clip-${i})"><title>${p.label} ${p.pct.toFixed(2)}%</title></path>`;
-    /* Only the Top 5 carry an asset icon, centered in the middle of
-       their wedge (akk 26 Dec): on the bisector at 62% of the radius,
-       sized to fit the slice angle so it never crosses a divider and
-       clipped to its own wedge. Everything below Top 5 is merged into
-       the single Others slice with no icon at all. */
+    /* Top 5 asset icons + an ellipsis icon for the merged Others
+       slice, centered in the middle of their wedge (akk 26 Dec): on
+       the bisector at 62% of the radius, sized a touch smaller than
+       the wedge fit (x0.82, cap 14) so they sit comfortably inside
+       and never cross a divider, clipped to their own wedge. */
     const mid = a + sweep / 2;
-    if (i < 5 && p.t?.image) {
+    if (i < 5 ? p.t?.image : true) {
       const ir = R * 0.62;
       const sinHalf = Math.sin(Math.min(sweep, Math.PI) / 2);
-      const iconR = Math.max(6, Math.min(17, Math.floor(sinHalf * ir / (1 + sinHalf))));
+      const iconR = Math.max(6, Math.min(14, Math.floor(sinHalf * ir / (1 + sinHalf) * 0.82)));
       const ix = c + ir * Math.cos(mid), iy = c + ir * Math.sin(mid);
-      defs += `<clipPath id="inside-clip-${i}"><circle cx="${ix}" cy="${iy}" r="${iconR - 2}"></circle></clipPath>`;
       body += `<g class="inside-icon" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" clip-path="url(#slice-clip-${i})"><title>${p.label} ${p.pct.toFixed(2)}%</title>`
-        + `<circle class="ring" cx="${ix}" cy="${iy}" r="${iconR}"></circle>`
-        + `<image href="${p.t.image}" x="${ix - (iconR - 2)}" y="${iy - (iconR - 2)}" width="${(iconR - 2) * 2}" height="${(iconR - 2) * 2}" clip-path="url(#inside-clip-${i})"></image>`
-        + `</g>`;
+        + `<circle class="ring" cx="${ix}" cy="${iy}" r="${iconR}"></circle>`;
+      if (p.t?.image) {
+        defs += `<clipPath id="inside-clip-${i}"><circle cx="${ix}" cy="${iy}" r="${iconR - 2}"></circle></clipPath>`;
+        body += `<image href="${p.t.image}" x="${ix - (iconR - 2)}" y="${iy - (iconR - 2)}" width="${(iconR - 2) * 2}" height="${(iconR - 2) * 2}" clip-path="url(#inside-clip-${i})"></image>`;
+      } else {
+        const dr = Math.max(1.4, iconR * 0.16), gap = iconR * 0.44;
+        body += [-gap, 0, gap].map(dx => `<circle class="dot" cx="${ix + dx}" cy="${iy}" r="${dr}"></circle>`).join('');
+      }
+      body += `</g>`;
     }
     a = a2;
   });
   document.getElementById('pie').innerHTML =
     `<svg viewBox="0 0 400 400" role="img" aria-label="Market share pie chart"><defs>${defs}</defs><g clip-path="url(#pie-bounds)">${body}</g></svg>`;
   document.getElementById('pie-legend').innerHTML = PARTS.map((p, i) =>
-    `<button type="button" class="legend-chip" data-i="${i}" aria-pressed="false">${p.t ? `<img src="${p.t.image}" alt="">` : `<i style="background:${COLORS[i]}"></i>`}${p.label} ${p.pct.toFixed(2)}%</button>`).join('');
+    `<button type="button" class="legend-chip" data-i="${i}" aria-pressed="false">${p.t ? `<img src="${p.t.image}" alt="">` : '<span class="others-dots" aria-hidden="true"><i></i><i></i><i></i></span>'}${p.label} ${p.pct.toFixed(2)}%</button>`).join('');
   const openBtn = document.getElementById('pie-open-endpoint');
   const pick = i => {
     const p = PARTS[i]; readout(p);

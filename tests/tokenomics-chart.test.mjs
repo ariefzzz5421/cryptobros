@@ -23,7 +23,7 @@ test('price chart view is clamped finite and segment is interpolated', () => {
   assert.match(drawPrice, /W < 440 \? \[0, 0\.5, 1\]/);
 });
 
-test('market share pie geometry is exact, clipped, top5 icons centered, Others merged iconless', () => {
+test('market share pie geometry is exact, clipped, top5 icons centered smaller, Others merged with dots icon', () => {
   const list = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
   // Raw market caps, Others as exact remainder, angles sum to 360deg.
   assert.match(list, /const others = Math\.max\(0, totalMarketCap - sumTop\)/);
@@ -36,14 +36,17 @@ test('market share pie geometry is exact, clipped, top5 icons centered, Others m
   assert.match(list, /<g clip-path="url\(#pie-bounds\)">/);
   assert.match(list, /\.slice \{[^}]*stroke-width: 2;/);
   assert.doesNotMatch(list, /\.slice\.sel \{[^}]*stroke-width: 3/);
-  // Only Top 5 slices exist besides one merged Others slice; only
-  // the Top 5 carry an icon, centered in the middle of the wedge
-  // (bisector at 62% radius), sized to the slice angle and clipped
-  // to it. Others and everything below Top 5 show no icon at all:
-  // no outer orbit, no leader lines, no dots.
+  // Only Top 5 slices exist besides one merged Others slice. Top 5
+  // carry their asset icon and Others an ellipsis dots icon, all
+  // centered in the middle of the wedge (bisector at 62% radius),
+  // sized a touch smaller than the wedge fit (x0.82, cap 14) and
+  // clipped to it. No outer orbit, no leader lines.
   assert.match(list, /const top = TOKENS\.slice\(0, 5\);/);
   assert.match(list, /const R = 172, c = 200;/);
-  assert.match(list, /if \(i < 5 && p\.t\?\.image\)/);
+  assert.match(list, /if \(i < 5 \? p\.t\?\.image : true\)/);
+  assert.match(list, /Math\.min\(14, Math\.floor\(sinHalf \* ir \/ \(1 \+ sinHalf\) \* 0\.82\)\)/);
+  assert.match(list, /class="dot"/);
+  assert.match(list, /others-dots/);
   assert.match(list, /const ir = R \* 0\.62;/);
   assert.match(list, /class="inside-icon" data-i=/);
   assert.doesNotMatch(list, /orbit-icon|orbit-leader|isOthers/);
@@ -101,7 +104,7 @@ test('regional icons are filled geographic silhouettes', () => {
 
 test('price chart Now mark carries the token icon', () => {
   assert.match(drawPrice, /price-now-chip/);
-  assert.match(drawPrice, /Now · \$\{price\(pts\[pts\.length - 1\]\[1\]\)\}/);
+  assert.doesNotMatch(drawPrice, /Now ·/); assert.match(drawPrice, /now-dot\"><\/span>\$\{price\(pts\[pts\.length - 1\]\[1\]\)\}/);
   assert.match(drawPrice, /price-now-halo/);
   assert.match(detail, /\.price-now-chip img \{ width:18px/);
   // Chip centered directly above the mark, not left of it.

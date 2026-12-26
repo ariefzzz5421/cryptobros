@@ -103,7 +103,7 @@ test('airdrop chart carries a Now marker for the current price, cached between v
   const chart=read('assets/js/airdrop-price-chart.js');
   assert.match(chart,/price-now-dot/);
   assert.match(chart,/price-now-chip/);
-  assert.match(chart,/Now · \$\{fmtPrice\(price\)\}/);
+  assert.doesNotMatch(chart,/Now ·/); assert.match(chart,/isLive \? fmtPrice\(price\) : ''/);
   assert.match(chart,/cb-airdrop-live:\$\{slug\}/);
   assert.match(chart,/sessionStorage/);
   assert.match(chart,/livePrice\?\.set\(data\.price\)/);
