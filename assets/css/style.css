@@ -9273,3 +9273,35 @@ body:has(#heatmap) .site-foot{margin-top:12px}
 .moment-count-hero > span { color: var(--ink); font-family: var(--font-title); font-size: clamp(24px, 6.5vw, 38px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
 .moment-count-hero strong { margin: 0; font-family: var(--font-title); font-size: clamp(88px, 24vw, 140px); font-weight: 900; line-height: 1.04; padding-block: 4px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, var(--ink), var(--seq-mid)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .moment-count-hero small { margin-top: 2px; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+
+/* Cases chain filter: custom listbox so every chain row carries its
+   official mark (native <select> options cannot). Trigger matches the
+   Era/Status select boxes; the list drops inside the filter sheet and
+   scrolls when the long tail of one-case chains runs past the sheet. */
+.study-chain-select { position: relative; }
+.study-chain-btn { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--ink); font: inherit; font-size: 14px; text-align: left; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--plane); cursor: pointer; }
+.study-chain-btn:hover, .study-chain-btn:focus-visible { border-color: var(--color-focus); outline: none; }
+.study-chain-btn .chain-ico, .study-chain-btn .chain-ico-fallback { width: 22px; height: 22px; }
+.study-chain-btn-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.study-chain-count { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.study-chain-chevron { flex: none; width: 16px; height: 16px; color: var(--muted); transition: transform .18s ease; }
+.study-chain-select.is-open .study-chain-chevron { transform: rotate(180deg); }
+.study-chain-all-ico { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--chart-1, #3b82f6) 16%, transparent); color: var(--chart-1, #3b82f6); }
+.study-chain-all-ico svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.study-chain-list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 6px); max-height: min(320px, 52dvh); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 2px; padding: 6px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); box-shadow: 0 18px 44px rgb(0 0 0 / .38); }
+.study-chain-list[hidden] { display: none; }
+:root[data-theme="light"] .study-chain-list { background: #fff; }
+.study-chain-option { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 6px 10px; color: var(--ink); font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+.study-chain-option:hover, .study-chain-option:focus-visible { background: var(--ink-04, rgb(127 127 127 / .1)); outline: none; }
+.study-chain-option.is-selected { background: color-mix(in srgb, var(--chart-1, #3b82f6) 14%, transparent); }
+.study-chain-option .chain-ico, .study-chain-option .chain-ico-fallback { width: 22px; height: 22px; font-size: 9px; }
+.study-chain-option-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.study-chain-option.is-selected .study-chain-option-name { font-weight: 700; }
+.study-chain-check { flex: none; width: 16px; height: 16px; color: var(--chart-1, #3b82f6); }
+
+/* Cases list: peak date sits as a quiet sub-line under the peak mcap
+   value, right-aligned with it, so the date the peak happened reads
+   with the number instead of needing its own column. */
+.study-table .study-peak-cell { text-align: right; }
+.study-peak-value { display: block; }
+.study-peak-date { display: block; margin-top: 1px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }

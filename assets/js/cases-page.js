@@ -4,6 +4,7 @@ import { setSpeedValue } from './speed-counter.js';
 import { findToken } from './token-registry.js';
 import { tableScroll } from './ranking-board.js';
 import { chainBadge, canonicalChain } from './chain-brands.js';
+import { chainIcon } from './chain-icons.js';
 import { selectBox } from './select-box.js';
 import { t, localeTag } from './i18n.js';
 import { inlineErrorState } from './brand-motion.js';
@@ -21,6 +22,7 @@ const CASE_ICONS = {
   reset: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
   sort: '<path d="M8 5v14M5 8l3-3 3 3M16 19V5M13 16l3 3 3-3"/>',
 };
 function caseIcon(name, className = 'case-btn-icon') {
@@ -97,6 +99,84 @@ function buildSelect({ value, options, ariaLabel, icon, onChange }) {
   return selectBox(select, icon);
 }
 
+/* Chain picker with the official chain mark on every row — a native
+   <select> cannot carry icons, so Chain gets a listbox button while
+   Era/Status keep the shared select box. The parenthetical qualifier
+   ("Bitcoin (Runes)", "Monacoin (own chain)") is stripped for the icon
+   lookup only; the label and filter value keep it, so Runes/BRC-20 stay
+   separate rows wearing the Bitcoin mark. Chains the registry has no
+   mark for render the shared monogram tile, never a guessed URL. */
+function chainOptionIcon(option) {
+  if (option.value === 'all') {
+    return el('span', { class: 'study-chain-all-ico', 'aria-hidden': 'true' }, caseIcon('layers'));
+  }
+  return chainIcon(option.name.replace(/\s*\(.*\)\s*$/, ''), { size: 22 });
+}
+function buildChainSelect({ value, options, ariaLabel, onChange }) {
+  const wrap = el('div', { class: 'study-chain-select' });
+  const list = el('div', { class: 'study-chain-list', role: 'listbox', 'aria-label': ariaLabel, hidden: true });
+  const btn = el('button', {
+    class: 'study-chain-btn', type: 'button',
+    'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-label': ariaLabel,
+  });
+  const paintBtn = (option) => {
+    btn.replaceChildren(
+      chainOptionIcon(option),
+      el('span', { class: 'study-chain-btn-name' }, option.name),
+      el('span', { class: 'study-chain-count num' }, String(option.count)),
+      caseIcon('chevron', 'case-btn-icon study-chain-chevron'),
+    );
+  };
+  const setListOpen = (open) => {
+    list.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    wrap.classList.toggle('is-open', open);
+  };
+  options.forEach((option) => {
+    const selected = option.value === value;
+    const item = el('button', {
+      class: `study-chain-option${selected ? ' is-selected' : ''}`,
+      type: 'button', role: 'option', 'aria-selected': String(selected),
+    },
+      chainOptionIcon(option),
+      el('span', { class: 'study-chain-option-name' }, option.name),
+      el('span', { class: 'study-chain-count num' }, String(option.count)),
+      selected ? caseIcon('check', 'case-btn-icon study-chain-check') : null,
+    );
+    item.addEventListener('click', () => {
+      list.querySelectorAll('.study-chain-option').forEach((node) => {
+        node.classList.remove('is-selected');
+        node.setAttribute('aria-selected', 'false');
+        node.querySelector('.study-chain-check')?.remove();
+      });
+      item.classList.add('is-selected');
+      item.setAttribute('aria-selected', 'true');
+      item.append(caseIcon('check', 'case-btn-icon study-chain-check'));
+      paintBtn(option);
+      setListOpen(false);
+      btn.focus();
+      onChange(option.value);
+    });
+    list.append(item);
+  });
+  paintBtn(options.find((option) => option.value === value) || options[0]);
+  btn.addEventListener('click', () => setListOpen(list.hidden));
+  wrap.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !list.hidden) {
+      event.stopPropagation();
+      setListOpen(false);
+      btn.focus();
+    }
+  });
+  const onDocClick = (event) => {
+    if (!wrap.isConnected) { document.removeEventListener('click', onDocClick); return; }
+    if (!list.hidden && !wrap.contains(event.target)) setListOpen(false);
+  };
+  document.addEventListener('click', onDocClick);
+  wrap.append(btn, list);
+  return wrap;
+}
+
 function renderFilters() {
   if (!state.data) return;
   const rows = state.data.cases;
@@ -107,10 +187,10 @@ function renderFilters() {
     if (name) chainCounts.set(name, (chainCounts.get(name) || 0) + 1);
   });
   const chainOptions = [
-    { value: 'all', label: `${t('common.all')} · ${rows.length}` },
+    { value: 'all', name: t('common.all'), count: rows.length },
     ...[...chainCounts.entries()]
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([name, count]) => ({ value: name, label: `${name} · ${count}` })),
+      .map(([name, count]) => ({ value: name, name, count })),
   ];
 
   const eraCounts = new Map();
@@ -139,7 +219,7 @@ function renderFilters() {
     renderBoard();
   });
 
-  const labelled = (label, control, icon, tone) => el('label', { class: 'study-filter-field' }, el('span', { class: 'study-field-label' }, el('span', { class: `study-field-icon is-${tone}` }, caseIcon(icon)), label), control);
+  const labelled = (label, control, icon, tone, tag = 'label') => el(tag, { class: 'study-filter-field' }, el('span', { class: 'study-field-label' }, el('span', { class: `study-field-icon is-${tone}` }, caseIcon(icon)), label), control);
   /* Sheet portals to <body>: the panel's backdrop-filter would otherwise
      become the containing block and shrink/offset the fixed popup. */
   document.querySelectorAll('.study-filter-sheet,.study-filter-backdrop').forEach((node) => node.remove());
@@ -165,13 +245,12 @@ function renderFilters() {
       el('span', { class: 'study-sheet-title' }, el('span', { class: 'study-sheet-icon' }, caseIcon('sliders')), el('strong', {}, t('cases.filter'))),
       el('button', { class: 'study-filter-close', type: 'button', 'aria-label': t('cases.done') }, caseIcon('x')),
     ),
-    labelled(t('label.chain', 'Chain'), buildSelect({
+    labelled(t('label.chain', 'Chain'), buildChainSelect({
       value: state.filters.chain,
       options: chainOptions,
       ariaLabel: t('label.chain'),
-      icon: 'clock',
       onChange: (value) => { state.filters.chain = value; syncBadge(); renderBoard(); },
-    }), 'chain', 'blue'),
+    }), 'chain', 'blue', 'div'),
     labelled(t('cases.filterEra', 'Era'), buildSelect({
       value: state.filters.era,
       options: eraOptions,
@@ -200,11 +279,17 @@ function renderFilters() {
     if (count) filterBtn.append(el('span', { class: 'study-filter-count num' }, String(count)));
   }
   function setOpen(open) {
+    if (!open) {
+      const chainList = sheet.querySelector('.study-chain-list');
+      if (chainList) chainList.hidden = true;
+      sheet.querySelector('.study-chain-select')?.classList.remove('is-open');
+      sheet.querySelector('.study-chain-btn')?.setAttribute('aria-expanded', 'false');
+    }
     sheet.hidden = !open;
     backdrop.hidden = !open;
     filterBtn.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('study-filter-open', open);
-    if (open) sheet.querySelector('select')?.focus();
+    if (open) sheet.querySelector('.study-chain-btn, select')?.focus();
     else filterBtn.focus();
   }
   filterBtn.addEventListener('click', () => setOpen(sheet.hidden));
@@ -346,7 +431,10 @@ function renderBoard() {
       ),
       el('td', {}, chainBadge(row.chain, { size: 16 })),
       el('td', { class: 'study-date' }, fmtDate(crossedOf(row))),
-      el('td', { class: 'r num' }, fmtUsd(row.peakMarketCapUsd)),
+      el('td', { class: 'r num study-peak-cell' },
+        el('span', { class: 'study-peak-value' }, fmtUsd(row.peakMarketCapUsd)),
+        row.peakDate ? el('small', { class: 'study-peak-date' }, fmtDate(row.peakDate)) : null,
+      ),
       el('td', { class: 'r num' }, fmtUsd(row.currentMarketCapUsd)),
       el('td', {},
         el('span', { class: 'study-status', 'data-status': statusOf(row) }, t(STATUS_LABELS[statusOf(row)])),
