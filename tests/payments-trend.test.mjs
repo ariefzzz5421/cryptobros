@@ -1,4 +1,5 @@
 /* Payments trend (akk 26 Dec 2026): tap pins a total-volume box,
+   double-tap closes it back to the plain bar chart,
    Monthly | Yearly aggregates the full published series by calendar
    year with partial years labelled, and the month plot scrolls
    sideways at a minimum band instead of crushing its labels. */
@@ -61,4 +62,14 @@ test('issuer and currency marks are visible in both themes', () => {
   assert.match(page, /currencyMark\(currency\.symbol\)/);
   assert.match(page, /conceptMark\('issuers'/);
   assert.match(css, /#neobankGrid \.airdrop-card-stats \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
+});
+
+test('double-tap closes the pinned box back to the bar chart', () => {
+  assert.match(chart, /const closePinnedBox = \(\) => \{/);
+  assert.match(chart, /if \(state\.pinned && isDoubleTap\(index\)\) \{ closePinnedBox\(\); return; \}/);
+  assert.match(chart, /overlay\.addEventListener\('dblclick', closePinnedBox\)/);
+  assert.match(chart, /tip\.addEventListener\('dblclick', closePinnedBox\)/);
+  /* Hover must not instantly reopen the box under a still mouse. */
+  assert.match(chart, /state\.suppressTip = true;/);
+  assert.match(chart, /if \(state\.suppressTip\) \{ tip\.hidden = true; return; \}/);
 });

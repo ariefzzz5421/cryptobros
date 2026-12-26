@@ -28,7 +28,9 @@
    series by calendar year for the overall view (partial years are
    labelled with their month range, never compared as full years);
    and on narrow screens the plot keeps a minimum band per bar and
-   scrolls sideways instead of crushing the month labels together. */
+   scrolls sideways instead of crushing the month labels together.
+   Double-tapping / double-clicking the chart (or the box itself)
+   closes the pinned box and returns to the plain bar chart. */
 
 import { fmtUsd, el } from './utils.js';
 import { t, localeTag } from './i18n.js';
@@ -138,7 +140,7 @@ export function renderPaymentsChart(holder, snapshot) {
     holder.replaceChildren(el('p', { class: 'chart-coverage' }, t('pay.trendUnavailable')));
     return;
   }
-  const state = { metric: 'cards', period: 'monthly', selected: snapshot.currentMonth, selectedYear: snapshot.currentMonth.slice(0, 4), hover: null, isolated: null, pinned: false, scrollLeft: null };
+  const state = { metric: 'cards', period: 'monthly', selected: snapshot.currentMonth, selectedYear: snapshot.currentMonth.slice(0, 4), hover: null, isolated: null, pinned: false, scrollLeft: null, lastTap: null, suppressTip: false, closedAt: 0 };
 
   const toggles = el('div', { class: 'chart-toggle-group', role: 'tablist', 'aria-label': t('pay.trendMetricAria') });
   const periodToggles = el('div', { class: 'chart-toggle-group pay-period-group', role: 'tablist', 'aria-label': t('pay.trendPeriodAria') });
@@ -166,6 +168,7 @@ export function renderPaymentsChart(holder, snapshot) {
         const names = snapshot[key].segments.map((segment) => segment.name);
         if (state.isolated && !names.includes(state.isolated)) state.isolated = null;
         state.pinned = false;
+        state.suppressTip = false;
         state.scrollLeft = null;
         draw();
       },
@@ -175,6 +178,7 @@ export function renderPaymentsChart(holder, snapshot) {
     if (state.period === 'yearly') state.selectedYear = select.value;
     else state.selected = select.value;
     state.pinned = true;
+    state.suppressTip = false;
     draw();
   });
   [['monthly', 'pay.monthly'], ['yearly', 'pay.yearly']].forEach(([key, labelKey]) => {
@@ -188,6 +192,7 @@ export function renderPaymentsChart(holder, snapshot) {
         state.period = key;
         state.hover = null;
         state.pinned = false;
+        state.suppressTip = false;
         state.scrollLeft = null;
         draw();
       },
@@ -296,7 +301,7 @@ export function renderPaymentsChart(holder, snapshot) {
       type: 'button',
       class: `pay-legend-chip pay-legend-all${!isolatedSegment ? ' is-active' : ''}`,
       'aria-pressed': String(!isolatedSegment),
-      onclick: () => { state.isolated = null; state.hover = null; state.pinned = false; draw(); },
+      onclick: () => { state.isolated = null; state.hover = null; state.pinned = false; state.suppressTip = false; draw(); },
     }, t('common.all'));
     legend.replaceChildren(allChip, ...data.segments.map((segment, index) => {
       const active = isolatedSegment?.name === segment.name;
@@ -309,6 +314,7 @@ export function renderPaymentsChart(holder, snapshot) {
           state.isolated = active ? null : segment.name;
           state.hover = null;
           state.pinned = false;
+          state.suppressTip = false;
           draw();
         },
       },
@@ -591,29 +597,72 @@ export function renderPaymentsChart(holder, snapshot) {
       const pointerX = ((event.clientX - box.left) / box.width) * width;
       return Math.min(count - 1, Math.max(0, Math.floor((pointerX - pad.left) / band)));
     };
+    /* Double-tap / double-click closes the pinned box and returns
+       to the plain bar chart. Each click redraws the overlay, so
+       the tap timing lives in state (survives redraws) instead of
+       relying on the browser's dblclick target alone; dblclick is
+       still wired as a fallback. suppressTip stops the desktop
+       hover from instantly reopening the box under a still mouse —
+       it clears on pointerleave or the next deliberate tap. */
+    const closePinnedBox = () => {
+      if (!state.pinned && tip.hidden) return;
+      state.pinned = false;
+      state.hover = null;
+      state.lastTap = null;
+      state.closedAt = Date.now();
+      state.suppressTip = true;
+      state.scrollLeft = stage.scrollLeft;
+      tip.hidden = true;
+      draw();
+    };
+    /* Only taps made while the box was already open count toward
+       the double-tap — the opening tap itself must not, or a quick
+       double-tap right after opening would close on its first tap
+       and reopen on its second. */
+    const isDoubleTap = (index, wasPinned = true) => {
+      const now = Date.now();
+      const last = state.lastTap;
+      state.lastTap = { time: now, index, wasPinned };
+      return Boolean(last?.wasPinned && index === last.index && now - last.time < 400);
+    };
     overlay.addEventListener('pointermove', (event) => {
       const index = indexFromPointer(event);
       state.hover = index;
       placeFocus();
+      if (state.suppressTip) { tip.hidden = true; return; }
       showTip(index, event.clientX, event.clientY);
     });
     overlay.addEventListener('pointerleave', () => {
       state.hover = null;
+      state.suppressTip = false;
       if (!state.pinned) tip.hidden = true;
       placeFocus();
     });
     /* Tap/click pins the total-volume box on that bar — on touch a
        tap may fire no pointermove, so the box is shown from the
        click itself, anchored to the bar, and stays until another
-       bar or control is chosen. */
+       bar or control is chosen, or a double-tap closes it. */
     overlay.addEventListener('click', (event) => {
+      /* Swallow the tail of the closing gesture so it cannot
+         instantly reopen the box it just closed. */
+      if (Date.now() - state.closedAt < 450) return;
       const index = indexFromPointer(event);
+      if (state.pinned && isDoubleTap(index)) { closePinnedBox(); return; }
+      if (!state.pinned) isDoubleTap(index, false);
       if (yearlyView) state.selectedYear = data.keys[index];
       else state.selected = data.keys[index];
       state.pinned = true;
+      state.suppressTip = false;
       state.scrollLeft = stage.scrollLeft;
       draw();
     });
+    overlay.addEventListener('dblclick', closePinnedBox);
+    /* The box itself covers part of the chart, so a double-tap
+       landing on it must close it too. */
+    tip.addEventListener('click', () => {
+      if (state.pinned && isDoubleTap(selectedIndex)) closePinnedBox();
+    });
+    tip.addEventListener('dblclick', closePinnedBox);
     root.addEventListener('keydown', (event) => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
@@ -626,6 +675,7 @@ export function renderPaymentsChart(holder, snapshot) {
       else state.selected = nextKey;
       state.hover = null;
       state.pinned = true;
+      state.suppressTip = false;
       state.scrollLeft = stage.scrollLeft;
       draw();
     });
