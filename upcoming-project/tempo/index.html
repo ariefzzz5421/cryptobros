@@ -21,13 +21,11 @@ dialog::backdrop{background:rgb(0 0 0/.55)}.dlg{padding:18px;overflow:auto;max-h
 .md{line-height:1.7;overflow-wrap:anywhere}.md table{display:block;overflow-x:auto;border-collapse:collapse}.md td,.md th{border:1px solid var(--border);padding:6px 9px}
 .score{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.score{grid-template-columns:repeat(5,1fr)}}
 .pillar{border:1px solid var(--border);border-radius:14px;padding:12px}.pillar p{color:var(--muted);font-size:13px;line-height:1.55}.pscore{font-variant-numeric:tabular-nums;font-weight:800}
-.flow{display:grid;gap:0;margin:14px 0}.fstep{border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:var(--surface);font-weight:600}.farr{text-align:center;color:var(--muted);padding:2px}
-@media(min-width:900px){.flow{display:flex;align-items:stretch}.fstep{flex:1}.farr{align-self:center;transform:rotate(-90deg)}}
 details{border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:14px;padding:0 14px;margin:8px 0}summary{cursor:pointer;font-weight:800;font-size:14.5px;min-height:44px;display:flex;align-items:center;gap:8px}details>p,details>ul{margin:0 0 12px;line-height:1.6}details>h3{margin:0 0 8px}
 @media(min-width:900px){.page-main{padding-bottom:56px}}
 .red li{margin:8px 0;line-height:1.6}.empty{color:var(--muted);padding:20px 0}
 
-/* Socials / sources / pie / flow3d */
+/* Socials / sources / pie */
 .socials{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:flex-start}
 .soc{display:inline-flex;align-items:center;gap:6px;height:34px;min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:12.5px;line-height:1;text-decoration:none;transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s}
 .soc:hover{transform:translateY(-2px);border-color:var(--ink)}
@@ -47,16 +45,6 @@ details{border:1px solid var(--ambient-border);background:var(--ambient-card);bo
 .pie-leg i{width:12px;height:12px;border-radius:4px;flex:none}
 .pie-leg b{margin-left:auto;font-variant-numeric:tabular-nums}
 .pie-leg[aria-pressed=true]{border-color:var(--ink)}
-.flow3d{display:none;border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:18px;padding:8px 10px 12px;margin:12px 0}
-.flow3d.ready{display:block}
-.flow3d canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
-.flow3d canvas:active{cursor:grabbing}
-.f3row{display:flex;align-items:center;gap:10px}
-.f3cap{flex:1;text-align:center;font-size:14.5px;line-height:1.45}
-.f3cap b{color:#f59e0b;font-variant-numeric:tabular-nums}
-.f3nav{width:40px;height:40px;flex:none;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font-size:17px;cursor:pointer}
-.f3hint{text-align:center;color:var(--muted);font-size:12px;margin:6px 0 0}
-.flow.flow-hidden{display:none}
 .detail-head{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;margin-top:4px}.detail-head .logo{margin-top:2px}.detail-title{min-width:0}.detail-title h1{margin:0;line-height:1.08;overflow-wrap:anywhere}.detail-title p{margin:7px 0 0}.verdict-badge{display:grid;justify-items:center;gap:2px;min-width:68px;padding:8px 10px;border:1px solid currentColor;border-radius:14px;line-height:1;text-align:center}.verdict-badge b{font-size:13px;letter-spacing:.08em}.verdict-badge small{font-size:11px;font-weight:800;opacity:.82;font-variant-numeric:tabular-nums}.verdict-badge.cook{background:rgb(16 185 129/.1)}.verdict-badge.watchlist{background:rgb(245 158 11/.1)}@media(max-width:420px){.detail-head{grid-template-columns:40px minmax(0,1fr) auto;gap:10px}.detail-head .logo{width:40px;height:40px}.verdict-badge{min-width:60px;padding:7px 8px}}
 .chip.chain{display:inline-flex;align-items:center;gap:6px}.chip.chain img{width:15px;height:15px;border-radius:4px;object-fit:contain;background:#fff;padding:1px;flex:none}
 .grad-divider{height:2px;border-radius:999px;margin:30px 0 6px;background:linear-gradient(90deg,transparent,#2563eb 22%,#14b8a6 55%,#f59e0b 82%,transparent);opacity:.85}.sources-simple h2{margin-bottom:8px}.src-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}.src-row{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border-radius:12px;color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;transition:background .2s}.src-row:hover{background:var(--surface)}.src-row img{width:20px;height:20px;border-radius:6px;object-fit:contain;background:#fff;padding:2px;flex:none}.src-row .src-arrow{margin-left:auto;color:var(--muted);font-weight:700}
@@ -133,8 +121,7 @@ details>summary{font-size:17px;font-weight:800;letter-spacing:-.01em}
 <div class="cb-radar-score"><div class="cb-radar-num"><b>—</b><small>/ 100</small></div><span>SCORE PENDING</span></div>
 <p class="cb-radar-read">Hype — unmeasured · Checked 25 Dec 2026</p>
 </div>
-<script>(function(){var r=document.querySelector('.cb-radar');if(!r)return;var read=r.querySelector('.cb-radar-read');var cur=-1;var axes=r.querySelectorAll('.axis');function sel(i){cur=i;r.querySelectorAll('.pt').forEach(function(p){p.classList.toggle('hot',+p.dataset.pt===i)});axes.forEach(function(a,j){a.classList.toggle('hot',j===i)});var lab='',val='';r.querySelectorAll('text[data-axis],.aicon').forEach(function(t){var on=+t.dataset.axis===i;t.classList.toggle('hot',on);if(on){if(t.classList.contains('alab'))lab=t.textContent;else val=t.textContent}});if(lab&&read)read.innerHTML='<b>'+lab+'</b> · '+val}r.querySelectorAll('.pt,.hit,text[data-axis],.aicon').forEach(function(el){el.addEventListener('click',function(){sel(+(el.dataset.pt!==undefined?el.dataset.pt:el.dataset.axis))})});var poly=r.querySelector('.poly');if(poly)poly.addEventListener('click',function(){sel((cur+1)%axes.length)})})();</script><h2 class="sec-h"><span class="sec-ico" style="color:#22d3ee;background:#22d3ee1f;border-color:#22d3ee40" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6M8.5 7.5 15 11M8.5 16.5 15 13"/></svg></span>Visual Flow</h2><div class="flow3d" data-flow3d><canvas aria-label="Interactive 3D value flow"></canvas><div class="f3row"><button class="f3nav" data-f3prev aria-label="Previous step">‹</button><p class="f3cap"></p><button class="f3nav" data-f3next aria-label="Next step">›</button></div><p class="f3hint">Tap a node or use arrows · drag to rotate</p></div><div class="flow"><div class="fstep">Add Moderato</div><div class="farr">↓</div><div class="fstep">Faucet fund address</div><div class="farr">↓</div><div class="fstep">Deploy / test payments</div><div class="farr">↓</div><div class="fstep">Verify on explorer</div><div class="farr">↓</div><div class="fstep">Follow partner programs</div></div>
-<details open><summary aria-expanded="true"><span class="sec-ico" style="color:#38bdf8;background:#38bdf81f;border-color:#38bdf840" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>Founder &amp; Track Record</summary><div class="founder"><span class="f-ava">MH</span><div class="f-main"><small style="font-size:14px"><b>Matt Huang — Founder &amp; CEO</b> (@matthuang). Co-founder &amp; Managing Partner Paradigm, Stripe board member; ex-Sequoia partner, founded Hotspots (acquired by Twitter); B.S. Mathematics, MIT. Incubated by Stripe + Paradigm as a separate company.</small></div></div><style>
+<script>(function(){var r=document.querySelector('.cb-radar');if(!r)return;var read=r.querySelector('.cb-radar-read');var cur=-1;var axes=r.querySelectorAll('.axis');function sel(i){cur=i;r.querySelectorAll('.pt').forEach(function(p){p.classList.toggle('hot',+p.dataset.pt===i)});axes.forEach(function(a,j){a.classList.toggle('hot',j===i)});var lab='',val='';r.querySelectorAll('text[data-axis],.aicon').forEach(function(t){var on=+t.dataset.axis===i;t.classList.toggle('hot',on);if(on){if(t.classList.contains('alab'))lab=t.textContent;else val=t.textContent}});if(lab&&read)read.innerHTML='<b>'+lab+'</b> · '+val}r.querySelectorAll('.pt,.hit,text[data-axis],.aicon').forEach(function(el){el.addEventListener('click',function(){sel(+(el.dataset.pt!==undefined?el.dataset.pt:el.dataset.axis))})});var poly=r.querySelector('.poly');if(poly)poly.addEventListener('click',function(){sel((cur+1)%axes.length)})})();</script><details open><summary aria-expanded="true"><span class="sec-ico" style="color:#38bdf8;background:#38bdf81f;border-color:#38bdf840" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>Founder &amp; Track Record</summary><div class="founder"><span class="f-ava">MH</span><div class="f-main"><small style="font-size:14px"><b>Matt Huang — Founder &amp; CEO</b> (@matthuang). Co-founder &amp; Managing Partner Paradigm, Stripe board member; ex-Sequoia partner, founded Hotspots (acquired by Twitter); B.S. Mathematics, MIT. Incubated by Stripe + Paradigm as a separate company.</small></div></div><style>
 .f-tl{margin:14px 0 4px}
 .f-tl-h{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 .f-tl ol{list-style:none;margin:0;padding:0;position:relative}
@@ -179,73 +166,5 @@ details>summary{font-size:17px;font-weight:800;letter-spacing:-.01em}
     &quot;https://tempo.xyz&quot;
   ]
 }</pre></details></div>
-<section class="sources-simple"><h2 class="sec-h"><span class="sec-ico" style="color:#94a3b8;background:#94a3b81f;border-color:#94a3b840" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Sources</h2><ul class="src-list"><li><a class="src-row" href="https://tempo.xyz" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=tempo.xyz&amp;sz=64" alt="" loading="lazy" onerror="this.remove()">tempo.xyz<span class="src-arrow">↗</span></a></li></ul></section>
-<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><script>(function(){
-var host=document.querySelector('[data-flow3d]');if(!host)return;
-var steps=[].map.call(document.querySelectorAll('.flow .fstep'),function(e){return e.textContent.trim()});
-if(!steps.length||typeof THREE==='undefined')return;
-var cap=host.querySelector('.f3cap'),canvas=host.querySelector('canvas');
-var renderer;try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true})}catch(e){return}
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-var scene=new THREE.Scene();
-var camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,1.4,8.9);
-scene.add(new THREE.AmbientLight(0xffffff,.85));
-var key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,6,6);scene.add(key);
-var rim=new THREE.PointLight(0x2dd4bf,18,30);rim.position.set(-5,-2,4);scene.add(rim);
-var group=new THREE.Group();scene.add(group);
-var n=steps.length,pts=[];
-for(var i=0;i<n;i++){var t=n===1?.5:i/(n-1);
-  pts.push(new THREE.Vector3((t-.5)*7.1,Math.sin(t*Math.PI*1.15)*1.45-.45,Math.cos(t*Math.PI*2)*.55));}
-var curve=new THREE.CatmullRomCurve3(pts);
-var tube=new THREE.Mesh(new THREE.TubeGeometry(curve,72,.035,8,false),
-  new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.55}));
-group.add(tube);
-function numSprite(txt){var c=document.createElement('canvas');c.width=c.height=128;
-  var x=c.getContext('2d');x.fillStyle='#fff';x.font='900 64px Inter,system-ui,sans-serif';
-  x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,68);
-  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
-  sp.scale.set(.74,.74,1);return sp}
-var cA=new THREE.Color(0x2563eb),cB=new THREE.Color(0x14b8a6),nodes=[];
-pts.forEach(function(p,i){
-  var col=cA.clone().lerp(cB,n===1?0:i/(n-1));
-  var m=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.34,6),
-    new THREE.MeshStandardMaterial({color:col,roughness:.28,metalness:.15,emissive:col,emissiveIntensity:.18}));
-  m.position.copy(p);m.rotation.x=Math.PI/2;m.rotation.z=Math.PI/6;m.userData.i=i;group.add(m);nodes.push(m);
-  var sp=numSprite(String(i+1));sp.position.copy(p);sp.position.z+=.32;group.add(sp);});
-var pulses=[];
-for(var k=0;k<3;k++){var pu=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.08,6),
-  new THREE.MeshBasicMaterial({color:0xfbbf24}));group.add(pu);pulses.push(pu)}
-var sel=0;
-function select(i){sel=(i+n)%n;nodes.forEach(function(m,j){
-  var on=j===sel;m.scale.setScalar(on?1.28:1);
-  m.material.emissiveIntensity=on?.65:.18;});
-  var roles=['Start','Your action','What happens','Check / qualify','Reward','Final step'];var role=sel===0?roles[0]:sel===n-1?roles[4]:roles[Math.min(sel,3)];var nxt=sel<n-1?'<br><small style="color:var(--muted)">Next: '+steps[sel+1].replace(/</g,'&lt;')+'</small>':'<br><small style="color:var(--muted)">End of flow</small>';cap.innerHTML='<b>Step '+(sel+1)+' of '+n+' · '+role+'</b><br>'+steps[sel].replace(/</g,'&lt;')+nxt;}
-select(0);
-host.querySelector('[data-f3prev]').onclick=function(){select(sel-1)};
-host.querySelector('[data-f3next]').onclick=function(){select(sel+1)};
-var rotY=-.12,rotX=.08,tRotY=rotY,tRotX=rotX,drag=false,lx=0,ly=0,moved=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-canvas.addEventListener('pointerdown',function(e){drag=true;moved=0;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly;
-  moved+=Math.abs(dx)+Math.abs(dy);tRotY+=dx*.008;tRotX=Math.max(-.55,Math.min(.55,tRotX+dy*.005));lx=e.clientX;ly=e.clientY});
-canvas.addEventListener('pointerup',function(e){drag=false;if(moved>6)return;
-  var r=canvas.getBoundingClientRect();
-  var v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
-  var ray=new THREE.Raycaster();ray.setFromCamera(v,camera);
-  var hit=ray.intersectObjects(nodes)[0];if(hit)select(hit.object.userData.i)});
-function size(){var w=host.clientWidth,h=Math.max(220,Math.min(340,w*.74));
-  renderer.setSize(w,h,false);canvas.style.height=h+'px';camera.aspect=w/h;camera.updateProjectionMatrix()}
-host.classList.add('ready');size();addEventListener('resize',size);
-var visible=true;new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(host);
-document.querySelector('.flow').classList.add('flow-hidden');
-var t0=performance.now();
-(function loop(now){requestAnimationFrame(loop);if(!visible)return;
-  var t=Math.max(0,(now-t0)/1000);
-  if(auto&&!drag)tRotY+=.0016;
-  rotY+=(tRotY-rotY)*.08;rotX+=(tRotX-rotX)*.08;
-  group.rotation.y=rotY;group.rotation.x=rotX;
-  group.position.y=Math.sin(t*1.1)*.06;
-  pulses.forEach(function(pu,k){var u=(((t*.14)+k/3)%1+1)%1;pu.position.copy(curve.getPoint(u))});
-  renderer.render(scene,camera)})(t0);
-})();
-</script><script>document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{var sm=d.querySelector('summary');if(sm)sm.setAttribute('aria-expanded',d.open)}));if(location.hash==='#api-json'){var aj=document.getElementById('api-json');if(aj){aj.open=true;aj.scrollIntoView()}}</script>
+<section class="sources-simple"><h2 class="sec-h"><span class="sec-ico" style="color:#94a3b8;background:#94a3b81f;border-color:#94a3b840" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Sources</h2><ul class="src-list"><li><a class="src-row" href="https://tempo.xyz" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=tempo.xyz&amp;sz=64" alt="" loading="lazy" onerror="this.remove()">tempo.xyz<span class="src-arrow">↗</span></a></li></ul></section><script>document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{var sm=d.querySelector('summary');if(sm)sm.setAttribute('aria-expanded',d.open)}));if(location.hash==='#api-json'){var aj=document.getElementById('api-json');if(aj){aj.open=true;aj.scrollIntoView()}}</script>
 </main><footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer><script type="module" src="/assets/js/theme.js?v=20261224a"></script><div class="cb-route-loader is-arrival" data-route-loader-static aria-hidden="true"><span class="cb-route-bar"></span><div class="cb-route-matrix"><span class="cb-matrix-loader" role="status" aria-label="Loading page"><span class="cb-logo-matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div></body></html>
