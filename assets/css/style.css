@@ -9166,3 +9166,28 @@ button.heat-kpi:hover { border-color: var(--accent-28); background: var(--surfac
 .dex-source-link .source-logo-wrap{width:32px;height:32px;border:0;background:transparent;border-radius:0;overflow:visible}
 .dex-source-link .source-logo{width:32px;height:32px}
 #heatUpdated{display:none}
+
+/* Heatmap: one Filter button in the header (refresh beside it, update
+   time removed); every control lives in the filter sheet. */
+#heatmap .panel-head{align-items:flex-start;gap:12px}
+.heat-head-actions{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.heat-filter-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.heat-filter-btn svg{width:17px;height:17px}
+.heat-filter-btn:hover{background:var(--surface-hover)}
+#heatmap .heat-refresh{width:44px;height:44px}
+.heat-filter-backdrop{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:295}
+.heat-filter-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:max(1rem,env(safe-area-inset-bottom));width:min(520px,calc(100vw - 24px));max-height:86dvh;overflow:auto;z-index:296;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:18px;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-shadow:0 24px 60px rgb(0 0 0/.35)}
+.heat-filter-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.heat-filter-head strong{font-family:var(--font-display,inherit);font-size:17px}
+.heat-filter-x{width:36px;height:36px;border:0;border-radius:50%;background:var(--ink-05);color:var(--ink);font-size:22px;cursor:pointer}
+#heatmap .heat-filter-sheet .panel-tools{display:flex;flex-direction:column;align-items:stretch;gap:8px;overflow:visible;flex-wrap:nowrap}
+.heat-filter-label{margin-top:10px;font-family:var(--font-mono,ui-monospace,monospace);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.heat-filter-label:has(+ [hidden]){display:none}
+#heatmap .heat-filter-sheet .seg{display:flex;width:100%;overflow-x:auto;scrollbar-width:none}
+#heatmap .heat-filter-sheet .seg::-webkit-scrollbar{display:none}
+#heatmap .heat-filter-sheet .seg-btn{flex:1 0 auto;min-height:44px}
+#heatmap .heat-filter-sheet .select-box{width:100%}
+#heatmap .heat-filter-sheet .select-box select{width:100%;min-height:44px}
+#heatmap .heat-filter-sheet .heat-chip{align-self:flex-start;min-height:44px}
+.heat-filter-done{width:100%;min-height:48px;margin-top:18px;border:0;border-radius:var(--radius-sm);background:var(--seq-mid);color:var(--accent-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#heatmap .heat-filter-sheet [hidden]{display:none!important}

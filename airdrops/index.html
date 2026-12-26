@@ -70,9 +70,14 @@
     <p class="note" id="rankingExcluded"></p>
   </section>
 
-  <section class="panel doc-section">
-    <h2>Open a distribution</h2>
-    <div class="airdrop-grid" id="airdropGrid"></div>
+  <section class="panel doc-section airdrop-open-section">
+    <button class="airdrop-open-head" id="airdropOpenToggle" type="button" aria-expanded="true" aria-controls="airdropOpenBody">
+      <span class="airdrop-open-title">Open a distribution</span>
+      <svg class="airdrop-open-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="airdrop-open-body" id="airdropOpenBody">
+      <div class="airdrop-grid" id="airdropGrid"></div>
+    </div>
   </section>
 
   <details class="panel method-disclosure">

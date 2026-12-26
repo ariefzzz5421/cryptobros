@@ -522,3 +522,30 @@
   content: ''; position: absolute; inset: -4px;
 }
 .airdrop-grid .airdrop-card .research-enter-icon { width: 16px; height: 16px; }
+
+/* Airdrop tabs: icon + label, hairline divider lines between tabs. */
+.airdrop-tab-ico{display:inline-flex;flex:none}
+.airdrop-tab-ico svg{width:15px;height:15px}
+#rankingControls{display:inline-flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+#rankingControls::-webkit-scrollbar{display:none}
+#rankingControls .seg-btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 13px;border-right:1px solid var(--border)}
+#rankingControls .seg-btn:last-child{border-right:0}
+.airdrop-top30-controls{gap:0;flex-wrap:nowrap;overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:10px;background:var(--plane);scrollbar-width:none}
+.airdrop-top30-controls::-webkit-scrollbar{display:none}
+.airdrop-filter-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;border:0;border-right:1px solid var(--border);border-radius:0;background:transparent;white-space:nowrap}
+.airdrop-filter-btn:last-child{border-right:0}
+.airdrop-filter-btn.is-on{background:var(--seq-mid);color:var(--accent-ink);font-weight:700}
+@media(max-width:640px){.airdrop-top30-controls{justify-content:flex-start}}
+
+/* Open a distribution: collapsible header, trimmed space. */
+.airdrop-open-section{padding:14px 16px}
+.airdrop-open-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.airdrop-open-title{font-family:var(--font-display,inherit);font-size:20px;font-weight:700;letter-spacing:-.01em}
+.airdrop-open-chev{width:20px;height:20px;flex:none;color:var(--muted);transition:transform .25s ease}
+.airdrop-open-head.is-closed .airdrop-open-chev{transform:rotate(-90deg)}
+.airdrop-open-body{margin-top:10px}
+.airdrop-open-body[hidden]{display:none}
+.airdrop-open-section .airdrop-grid{gap:10px}
+@media(prefers-reduced-motion:reduce){.airdrop-open-chev{transition:none}}
+#rankingControls .seg-btn{flex:none}
+.airdrop-filter-btn{flex:none}

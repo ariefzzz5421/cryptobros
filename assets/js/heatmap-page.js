@@ -240,6 +240,14 @@ function wireControls() {
     e.currentTarget.setAttribute('aria-pressed',String(state.excl)); renderHeatmap();});
   $('heatSheetBackdrop')?.addEventListener('click',closeSheet);
   $('heatRefresh')?.addEventListener('click', () => refreshHeatmap());
+  const filterSheet=$('heatFilterSheet'), filterBackdrop=$('heatFilterBackdrop'), filterBtn=$('heatFilterBtn');
+  const setFilterOpen=(open)=>{ if(!filterSheet) return; filterSheet.hidden=!open; if(filterBackdrop) filterBackdrop.hidden=!open;
+    filterBtn?.setAttribute('aria-expanded',String(open)); if(open) $('heatFilterDone')?.focus(); else filterBtn?.focus(); };
+  filterBtn?.addEventListener('click',()=>setFilterOpen(filterSheet?.hidden));
+  $('heatFilterClose')?.addEventListener('click',()=>setFilterOpen(false));
+  $('heatFilterDone')?.addEventListener('click',()=>setFilterOpen(false));
+  filterBackdrop?.addEventListener('click',()=>setFilterOpen(false));
+  document.addEventListener('keydown',(e)=>{ if(e.key==='Escape'&&filterSheet&&!filterSheet.hidden) setFilterOpen(false); });
 
   document.querySelectorAll('[data-view]').forEach((b) => {
     b.addEventListener('click', () => {

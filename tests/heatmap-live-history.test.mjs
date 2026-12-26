@@ -7,3 +7,6 @@ assert.ok(j.includes('Top Turnover / Outlier'));assert.ok(j.includes('Then vs No
 assert.ok(t.includes("metric === 'turnover'"));});
 test('audit labels',()=>{assert.ok(read('index.html').includes('Full category'));assert.ok(read('assets/js/i18n.js').includes('Vol/MCap ratio: {pct}% (24h turnover)'));
 assert.ok(read('assets/js/app.js').includes('Math.max(Number.isFinite(total)'));});
+test('one filter button sheet, no update time',()=>{const h=read('heatmap/index.html'),j=read('assets/js/heatmap-page.js'),c=read('assets/css/style.css');
+assert.ok(h.includes('id="heatFilterBtn"')&&h.includes('id="heatFilterSheet"')&&h.includes('heat-filter-done'));
+assert.ok(!h.includes('heatUpdated'));assert.ok(j.includes('setFilterOpen'));assert.ok(c.includes('.heat-filter-sheet'));});

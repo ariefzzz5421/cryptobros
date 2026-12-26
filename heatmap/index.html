@@ -33,7 +33,21 @@
         <h2>Memecoin volume heatmap</h2>
         <p class="panel-sub" id="heatSub">Area = 24h volume. Color = price change.</p>
       </div>
+      <div class="heat-head-actions">
+        <button class="heat-refresh" id="heatRefresh" type="button" aria-label="Refresh heatmap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+        </button>
+        <button class="heat-filter-btn" id="heatFilterBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="heatFilterSheet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          <span>Filter</span>
+        </button>
+      </div>
+    </div>
+    <div class="heat-filter-backdrop" id="heatFilterBackdrop" hidden></div>
+    <div class="heat-filter-sheet" id="heatFilterSheet" role="dialog" aria-modal="true" aria-label="Heatmap filters" hidden>
+      <div class="heat-filter-head"><strong>Filters</strong><button class="heat-filter-x" id="heatFilterClose" type="button" aria-label="Close filters">×</button></div>
       <div class="panel-tools">
+        <span class="heat-filter-label">Period</span>
         <label class="select-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
           <select id="changeSelect" aria-label="Change period">
@@ -42,21 +56,26 @@
             <option value="7d">7d</option>
           </select>
         </label>
+        <span class="heat-filter-label">Mode</span>
         <div class="seg" role="group" aria-label="Mode">
           <button class="seg-btn is-on" data-mode="live" type="button">Live Now</button>
           <button class="seg-btn" data-mode="history" type="button">Case History</button>
         </div>
+        <span class="heat-filter-label">Tile area</span>
         <div class="seg" role="group" aria-label="Tile area" id="areaSeg">
           <button class="seg-btn is-on" data-metric="vol" type="button">Volume</button>
           <button class="seg-btn" data-metric="mcap" type="button">MCap</button>
           <button class="seg-btn" data-metric="turnover" type="button">Vol/MCap</button>
         </div>
+        <span class="heat-filter-label">Color</span>
         <div class="seg" role="group" aria-label="Color lens" id="colorSeg">
           <button class="seg-btn is-on" data-lens="price" type="button">Price %</button>
           <button class="seg-btn" data-lens="ath" type="button">vs ATH</button>
           <button class="seg-btn" data-lens="btc" type="button">vs BTC</button>
         </div>
+        <span class="heat-filter-label">Exclude</span>
         <button class="heat-chip" id="exclChip" type="button" aria-pressed="false">Excl. DOGE/SHIB</button>
+        <span class="heat-filter-label">Era</span>
         <div class="seg heat-eras" role="group" aria-label="Era" id="eraSeg" hidden>
           <button class="seg-btn is-on" data-era="all" type="button">All Eras</button>
           <button class="seg-btn" data-era="2021" type="button">2021</button>
@@ -65,6 +84,7 @@
           <button class="seg-btn" data-era="2025" type="button">2025</button>
           <button class="seg-btn" data-era="2026" type="button">2026</button>
         </div>
+        <span class="heat-filter-label">Coins shown</span>
         <label class="select-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
           <select id="countSelect" aria-label="Coins shown">
@@ -73,15 +93,13 @@
             <option value="60">Top 60</option>
           </select>
         </label>
+        <span class="heat-filter-label">View</span>
         <div class="seg" role="group" aria-label="View">
           <button class="seg-btn is-on" data-view="map" type="button">Tiles</button>
           <button class="seg-btn" data-view="table" type="button">Table</button>
         </div>
-        <button class="heat-refresh" id="heatRefresh" type="button" aria-label="Refresh heatmap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
-        </button>
-        <span class="heat-updated num" id="heatUpdated"></span>
       </div>
+      <button class="heat-filter-done" id="heatFilterDone" type="button">Done</button>
     </div>
     <div class="heat-kpis" id="memeKpis"></div>
     <div class="legend" id="memeLegend"></div>

@@ -98,6 +98,21 @@ function top30Rows() {
   return ALL_TIME_AIRDROP_TOP_30.filter((item) => String(item.year) === state.top30Year);
 }
 
+
+/* Tab icons: one relevant line icon per ranking / year tab. */
+const TAB_ICONS = {
+  distribution: '<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>',
+  peak: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+  recipients: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c2 .7 3.3 2.2 3.7 4.7"/>',
+  year: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  all: '<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',
+};
+function tabIcon(id) {
+  const span = el('span', { class: 'airdrop-tab-ico', 'aria-hidden': 'true' });
+  span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TAB_ICONS[id] || TAB_ICONS.year}</svg>`;
+  return span;
+}
+
 function renderTop30Controls() {
   const years = [...new Set(ALL_TIME_AIRDROP_TOP_30.map((item) => item.year))].sort((a, b) => b - a);
   const controls = [
@@ -113,7 +128,7 @@ function renderTop30Controls() {
       renderTop30Controls();
       renderTop30();
     },
-  }, entry.label)));
+  }, tabIcon(entry.id), el('span', {}, entry.label))));
 }
 
 /* The small case-open button that replaced the board's Source links:
@@ -383,7 +398,7 @@ function renderControls() {
         renderControls();
         renderRanking();
       },
-    }, rankingLabel(entry));
+    }, tabIcon(entry.id), el('span', {}, rankingLabel(entry)));
     return button;
   }));
 }
@@ -450,6 +465,14 @@ async function init() {
     $('airdropTable').replaceChildren(el('p', { class: 'error' }, error.message));
   }
 }
+
+$('airdropOpenToggle')?.addEventListener('click', (e) => {
+  const body = $('airdropOpenBody');
+  const open = body.hidden;
+  body.hidden = !open;
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+  e.currentTarget.classList.toggle('is-closed', !open);
+});
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
