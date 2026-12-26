@@ -23,7 +23,7 @@ export const CHANGE_FIELDS = {
 const periodLabel = (field) => t(field.labelKey, field.label);
 
 export function renderTreemap(container, coins, {
-  tooltip, changeField = '24h', limit = 40, onSelect,
+  tooltip, changeField = '24h', limit = 40, onSelect, metric = 'vol',
 } = {}) {
   container.innerHTML = '';
   const field = CHANGE_FIELDS[changeField] || CHANGE_FIELDS['24h'];
@@ -31,26 +31,28 @@ export function renderTreemap(container, coins, {
   const w = Math.max(320, container.clientWidth || 800);
   const h = Math.max(320, container.clientHeight || 460);
 
+  const metricKey = metric === 'mcap' ? 'mcap' : 'vol';
   const items = coins
-    .filter((c) => c.vol > 0)
+    .filter((c) => c[metricKey] > 0)
+    .sort((a, b) => b[metricKey] - a[metricKey])
     .slice(0, limit)
-    .map((c) => ({ value: c.vol, coin: c }));
+    .map((c) => ({ value: c[metricKey], coin: c }));
 
   if (!items.length) {
     container.append(el('p', { class: 'note' }, t('home.memeVolumeUnavailable')));
     return;
   }
 
-  const totalVol = items.reduce((s, i) => s + i.value, 0);
+  const totalMetric = items.reduce((s, i) => s + i.value, 0);
   const tiles = squarify(items, 0, 0, w, h);
 
-  for (const tile of tiles) {
+  tiles.forEach((tile, tileIndex) => {
     const c = tile.coin;
     const image = /^https?:\/\//i.test(c.image || '') ? c.image : '';
     const pct = c[field.key];
     const bg = divColor(pct, field.cap);
     const fg = inkOn(bg);
-    const share = c.vol / totalVol;
+    const share = c[metricKey] / totalMetric;
 
     const node = el('div', {
       class: 'tile',
@@ -72,6 +74,7 @@ export function renderTreemap(container, coins, {
     const mid = tile.w > 52 && tile.h > 34;
 
     if (big) {
+      node.append(el('span', { class: 'tile-rank' }, `#${tileIndex + 1}`));
       node.append(...[
         image ? el('img', {
           class: 'tile-logo',
@@ -80,11 +83,11 @@ export function renderTreemap(container, coins, {
           width: '30',
           height: '30',
           loading: 'lazy',
-          onerror: (event) => { event.currentTargetile.hidden = true; },
+          onerror: (event) => { event.currentTarget.hidden = true; },
         }) : null,
         el('span', { class: 'tile-sym' }, c.sym),
         el('span', { class: 'tile-pct' }, fmtPct(pct, 1)),
-        el('span', { class: 'tile-vol' }, fmtUsd(c.vol, 1)),
+        el('span', { class: 'tile-vol' }, `${fmtPrice(c.price)} · ${fmtUsd(c[metricKey], 1)}`),
       ].filter(Boolean));
     } else if (mid) {
       node.append(...[
@@ -95,7 +98,7 @@ export function renderTreemap(container, coins, {
           width: '18',
           height: '18',
           loading: 'lazy',
-          onerror: (event) => { event.currentTargetile.hidden = true; },
+          onerror: (event) => { event.currentTarget.hidden = true; },
         }) : null,
         el('span', { class: 'tile-sym sm' }, c.sym),
         el('span', { class: 'tile-pct sm' }, fmtPct(pct, 0)),
@@ -143,7 +146,7 @@ export function renderTreemap(container, coins, {
     }
 
     container.append(node);
-  }
+  });
 }
 
 const sign = (v) => (!Number.isFinite(v) ? '' : v >= 0 ? 'up' : 'down');

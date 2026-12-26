@@ -31,7 +31,7 @@
     <div class="panel-head">
       <div>
         <h2>Memecoin volume heatmap</h2>
-        <p class="panel-sub">Area = 24h volume. Color = price change.</p>
+        <p class="panel-sub" id="heatSub">Area = 24h volume. Color = price change.</p>
       </div>
       <div class="panel-tools">
         <label class="select-box">
@@ -42,12 +42,29 @@
             <option value="7d">7d</option>
           </select>
         </label>
+        <div class="seg" role="group" aria-label="Tile area">
+          <button class="seg-btn is-on" data-metric="vol" type="button">Volume</button>
+          <button class="seg-btn" data-metric="mcap" type="button">MCap</button>
+        </div>
+        <label class="select-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <select id="countSelect" aria-label="Coins shown">
+            <option value="20">Top 20</option>
+            <option value="40" selected>Top 40</option>
+            <option value="60">Top 60</option>
+          </select>
+        </label>
         <div class="seg" role="group" aria-label="View">
           <button class="seg-btn is-on" data-view="map" type="button">Tiles</button>
           <button class="seg-btn" data-view="table" type="button">Table</button>
         </div>
+        <button class="heat-refresh" id="heatRefresh" type="button" aria-label="Refresh heatmap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+        </button>
+        <span class="heat-updated num" id="heatUpdated"></span>
       </div>
     </div>
+    <div class="heat-kpis" id="memeKpis"></div>
     <div class="legend" id="memeLegend"></div>
     <div class="treemap-holder is-generous" id="treemap"></div>
     <div class="table-scroll" id="memeTable" hidden></div>
