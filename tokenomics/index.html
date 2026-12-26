@@ -48,7 +48,9 @@
   #pie { display: grid; place-items: center; }
   #pie svg { width: min(100%, 440px); height: auto; display: block; }
   #pie .slice-logo { pointer-events: none; }
-  #pie .orbit-icon { cursor: pointer; }
+  #pie .orbit-icon, #pie .inside-icon { cursor: pointer; }
+  #pie .inside-icon circle.ring { fill: var(--surface, #fff); stroke: var(--border, rgba(0,0,0,.18)); }
+  #pie .inside-icon.sel circle.ring { stroke: #F59E0B; stroke-width: 2.5; }
   #pie .orbit-icon circle.ring { fill: var(--surface, #fff); stroke: var(--border, rgba(0,0,0,.18)); }
   #pie .orbit-icon.sel circle.ring { stroke: #F59E0B; stroke-width: 2.5; }
   #pie .orbit-leader { stroke: var(--muted, #71717A); stroke-width: 1; opacity: .55; }
@@ -205,11 +207,29 @@ function pie() {
     const d = `M${c},${c} L${x1},${y1} A${R},${R} 0 ${large} 1 ${x2},${y2} Z`;
     defs += `<clipPath id="slice-clip-${i}"><path d="${d}"></path></clipPath>`;
     body += `<path class="slice" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" d="${d}" fill="${COLORS[i]}" clip-path="url(#slice-clip-${i})"><title>${p.label} ${p.pct.toFixed(2)}%</title></path>`;
-    /* Outer orbit icons: every token logo sits outside the pie on
-       its slice bisector (leader line to the wedge), so even tiny
-       slices get their icon without crossing divider lines. Angles
-       are de-collided below with a minimum separation. */
-    orbit.push({ i, mid: a + sweep / 2, p });
+    /* Top 5 + Others icons sit INSIDE their wedge (akk 26 Dec),
+       sized to fit the slice angle so they never cross a divider;
+       the remaining small slices keep outer-orbit icons with leader
+       lines. Inside icons are clipped to their own wedge. */
+    const mid = a + sweep / 2;
+    const isOthers = i === PARTS.length - 1;
+    if (i < 5 || isOthers) {
+      const sinHalf = Math.sin(Math.min(sweep, Math.PI) / 2);
+      const iconR = Math.max(6, Math.min(15, Math.floor(sinHalf * (R - 6) / (1 + sinHalf))));
+      const ir = R - iconR - 5;
+      const ix = c + ir * Math.cos(mid), iy = c + ir * Math.sin(mid);
+      defs += `<clipPath id="inside-clip-${i}"><circle cx="${ix}" cy="${iy}" r="${iconR - 2}"></circle></clipPath>`;
+      body += `<g class="inside-icon" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" clip-path="url(#slice-clip-${i})"><title>${p.label} ${p.pct.toFixed(2)}%</title>`
+        + `<circle class="ring" cx="${ix}" cy="${iy}" r="${iconR}"></circle>`;
+      if (p.t?.image) {
+        body += `<image href="${p.t.image}" x="${ix - (iconR - 2)}" y="${iy - (iconR - 2)}" width="${(iconR - 2) * 2}" height="${(iconR - 2) * 2}" clip-path="url(#inside-clip-${i})"></image>`;
+      } else {
+        body += [-5, 0, 5].map(dx => `<circle cx="${ix + dx * iconR / 15}" cy="${iy}" r="${Math.max(1.6, 2.2 * iconR / 15)}" fill="#52525B"></circle>`).join('');
+      }
+      body += `</g>`;
+    } else {
+      orbit.push({ i, mid, p });
+    }
     a = a2;
   });
   /* De-collide orbit angles: keep order, enforce min separation. */
@@ -243,7 +263,7 @@ function pie() {
     const p = PARTS[i]; readout(p);
     document.getElementById('pie').classList.add('has-sel');
     document.querySelectorAll('.slice').forEach((el, j) => el.classList.toggle('sel', i === j));
-    document.querySelectorAll('.orbit-icon').forEach((el, j) => el.classList.toggle('sel', i === j));
+    document.querySelectorAll('.orbit-icon, .inside-icon').forEach(el => el.classList.toggle('sel', i === +el.dataset.i));
     document.querySelectorAll('#pie-legend .legend-chip').forEach((el, j) => {
       el.classList.toggle('sel', i === j);
       el.setAttribute('aria-pressed', String(i === j));
@@ -264,7 +284,7 @@ function pie() {
     el.addEventListener('focus', () => pick(+el.dataset.i));
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(+el.dataset.i); } });
   });
-  document.querySelectorAll('.orbit-icon').forEach(el => {
+  document.querySelectorAll('.orbit-icon, .inside-icon').forEach(el => {
     el.addEventListener('click', () => pick(+el.dataset.i));
     el.addEventListener('mouseenter', () => pick(+el.dataset.i));
     el.addEventListener('focus', () => pick(+el.dataset.i));

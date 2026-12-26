@@ -23,7 +23,7 @@ test('price chart view is clamped finite and segment is interpolated', () => {
   assert.match(drawPrice, /W < 440 \? \[0, 0\.5, 1\]/);
 });
 
-test('market share pie geometry is exact, clipped, outer orbit icons', () => {
+test('market share pie geometry is exact, clipped, top5+Others icons inside', () => {
   const list = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
   // Raw market caps, Others as exact remainder, angles sum to 360deg.
   assert.match(list, /const others = Math\.max\(0, totalMarketCap - sumTop\)/);
@@ -36,14 +36,17 @@ test('market share pie geometry is exact, clipped, outer orbit icons', () => {
   assert.match(list, /<g clip-path="url\(#pie-bounds\)">/);
   assert.match(list, /\.slice \{[^}]*stroke-width: 2;/);
   assert.doesNotMatch(list, /\.slice\.sel \{[^}]*stroke-width: 3/);
-  // Outer orbit icons: every logo outside the pie on its bisector,
-  // leader line to the wedge, de-collided min separation, clickable.
+  // Top 5 + Others icons inside their wedge, sized to the slice
+  // angle and clipped to it; remaining small slices keep outer
+  // orbit icons with leader lines, de-collided, clickable.
   assert.match(list, /const R = 136, c = 200, orbitR = 172/);
-  assert.match(list, /orbit\.push\(\{ i, mid: a \+ sweep \/ 2, p \}\)/);
+  assert.match(list, /if \(i < 5 \|\| isOthers\)/);
+  assert.match(list, /class="inside-icon" data-i=/);
+  assert.match(list, /orbit\.push\(\{ i, mid, p \}\)/);
   assert.match(list, /const minSep = 0\.185/);
   assert.match(list, /class="orbit-icon" data-i=/);
   assert.match(list, /class="orbit-leader"/);
-  assert.match(list, /querySelectorAll\('\.orbit-icon'\)/);
+  assert.match(list, /querySelectorAll\('\.orbit-icon, \.inside-icon'\)/);
   // One source, 2-decimal percentages in readout, legend and table.
   assert.match(list, /sharePct\(t\)\.toFixed\(2\)/);
   assert.match(list, /\$\{p\.label\} \$\{p\.pct\.toFixed\(2\)\}%/);
@@ -100,4 +103,6 @@ test('price chart Now mark carries the token icon', () => {
   assert.match(drawPrice, /Now · \$\{price\(pts\[pts\.length - 1\]\[1\]\)\}/);
   assert.match(drawPrice, /price-now-halo/);
   assert.match(detail, /\.price-now-chip img \{ width:18px/);
+  // Chip centered directly above the mark, not left of it.
+  assert.match(detail, /transform:translate\(-50%,calc\(-100% - 14px\)\)/);
 });

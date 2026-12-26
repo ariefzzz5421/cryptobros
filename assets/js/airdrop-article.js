@@ -474,14 +474,16 @@ const FOUNDER_LOGO_DOMAINS = [
   ['McGill', 'mcgill.ca'], ['Moscow State', 'msu.ru'],
   ['Northwestern', 'northwestern.edu'], ['Princeton', 'princeton.edu'],
   ['Stanford', 'stanford.edu'], ['Stony Brook', 'stonybrook.edu'],
-  ['Technische Universität Berlin', 'tu-berlin.de'],
+  ['Technische Universität Berlin', 'tu.berlin'],
   ['University College London', 'ucl.ac.uk'],
   ['University of Delaware', 'udel.edu'],
   ['University of Illinois', 'illinois.edu'],
   ['University of New Hampshire', 'unh.edu'],
   ['University of Oxford', 'ox.ac.uk'],
   ['University of Rochester', 'rochester.edu'],
-  ['Wellesley', 'wellesley.edu'], ['Technion', 'technion.ac.il'],
+  ['Wellesley', 'wellesley.edu'],
+  /* Google favicons 404s technion.ac.il; use its official icon. */
+  ['Technion', 'https://www.technion.ac.il/wp-content/themes/technion2023/dist/images/favicon/android-chrome-192x192.png'],
   ['UC Berkeley', 'berkeley.edu'], ['University of Washington', 'washington.edu'],
   ['Columbia University Medical', 'cuimc.columbia.edu'],
   ['Acala', 'acala.network'], ['Amazon', 'amazon.com'],
@@ -526,7 +528,10 @@ function founderTimeline(founder, item) {
         style: { color, borderColor: `${color}55`, background: `linear-gradient(145deg, ${color}26, var(--surface))` },
       }, founderSvg(row.icon));
       const logoSrc = row.tokenLogo
-        || (row.domain ? `https://www.google.com/s2/favicons?domain=${row.domain}&sz=128` : null);
+        || (row.domain
+          ? (row.domain.startsWith('http') ? row.domain
+            : `https://www.google.com/s2/favicons?domain=${row.domain}&sz=128`)
+          : null);
       if (logoSrc) {
         ico.classList.add('has-logo');
         ico.append(el('img', {

@@ -116,6 +116,22 @@ test('airdrop chart carries a Now marker for the current price, cached between v
   assert.match(css,/\.price-now-chip \{/);
   assert.match(css,/\.price-now-icon \{/);
   assert.match(css,/\.chart-shadcn \.price-now-halo/);
+  // Chip centered directly above the mark dot.
+  assert.match(chart,/refs\.mx - chipWidth \/ 2/);
+  assert.match(chart,/const top = my - chipHeight - 12;/);
+});
+
+test('campus icons use domains whose favicons actually resolve',()=>{
+  const article=read('assets/js/airdrop-article.js');
+  assert.match(article,/\['Technische Universität Berlin', 'tu\.berlin'\]/);
+  assert.doesNotMatch(article,/tu-berlin\.de/);
+  assert.match(article,/technion\.ac\.il\/wp-content\/themes\/technion2023\/dist\/images\/favicon/);
+  assert.match(article,/row\.domain\.startsWith\('http'\)/);
+  const flop=read('upcoming-project/flop-network/index.html');
+  assert.match(flop,/domain=upenn\.edu/);
+  assert.doesNotMatch(flop,/wharton\.upenn\.edu/);
+  const axis=read('upcoming-project/axis-robotics-season-2/index.html');
+  assert.match(axis,/domain=www\.sjtu\.edu\.cn/);
 });
 
 test('distribution panels are collapsible and tidy on phone',()=>{

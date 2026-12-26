@@ -338,13 +338,15 @@ function renderChart(holder, section, item, series, counter, livePrice) {
       refs.chipIcon.prepend(img);
     }
     refs.chipText.textContent = isLive ? `Now · ${fmtPrice(price)}` : 'Now';
+    /* Chip sits centered directly ABOVE the mark dot (akk 26 Dec),
+       clamped inside the stage so it never clips the right edge.
+       The y-domain's >=18% headroom keeps room above the dot. */
     const chipWidth = refs.chip.offsetWidth || 110;
-    const left = Math.min(Math.max(refs.mx - chipWidth - 12, 4), Math.max(4, refs.width - chipWidth - 4));
-    /* Below the dot when the price sits near the top (clear of the event
-       chips pinned at the top), above it otherwise. */
-    const top = my < 64 ? my + 14 : my - 28;
+    const chipHeight = refs.chip.offsetHeight || 22;
+    const left = Math.min(Math.max(refs.mx - chipWidth / 2, 4), Math.max(4, refs.width - chipWidth - 4));
+    const top = my - chipHeight - 12;
     refs.chip.style.left = `${left}px`;
-    refs.chip.style.top = `${Math.min(Math.max(top, 26), refs.height - 58)}px`;
+    refs.chip.style.top = `${Math.max(top, 4)}px`;
   }
   livePrice?.subscribe((price) => {
     const refs = chartNow.refs;
@@ -466,7 +468,8 @@ function renderChart(holder, section, item, series, counter, livePrice) {
 
     /* Now marker: the current live price pinned to the chart's right edge
        — dashed guide across the plot, halo dot on the price, and a
-       "Now · $price" chip tucked left of the dot so it never clips.
+       "Now · $price" chip centered directly above the dot, clamped
+       inside the stage so it never clips.
        Seeded from the cached last reading (or the last snapshot close
        before the first poll lands) and moved in place by each poll, so
        panning/zooming/range changes keep the mark. Hidden only when the

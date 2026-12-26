@@ -48,7 +48,7 @@
     line-height:1.45; white-space:nowrap; opacity:0; transition:opacity .12s ease; box-shadow:0 8px 24px rgb(0 0 0 / .45); }
   .price-tip.on { opacity:1; }
   .price-now-chip { position:absolute; z-index:4; pointer-events:none; display:inline-flex; align-items:center; gap:6px;
-    transform:translate(calc(-100% - 12px),-50%); background:var(--overlay-tooltip); color:var(--ink);
+    transform:translate(-50%,calc(-100% - 14px)); background:var(--overlay-tooltip); color:var(--ink);
     border:1px solid var(--border); border-radius:999px; padding:4px 10px 4px 5px;
     font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums;
     font-size:12.5px; font-weight:700; white-space:nowrap; box-shadow:0 8px 24px rgb(0 0 0 / .45); }
@@ -362,8 +362,11 @@ function drawPrice(t, hist) {
       const nx = X(lastP[0]), ny = Y(lastP[1]);
       nowHalo.setAttribute('cx', nx.toFixed(1)); nowHalo.setAttribute('cy', ny.toFixed(1));
       const r = svg.getBoundingClientRect();
-      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, 148, Math.max(148, r.width || nx)) + 'px';
-      nowChip.style.top = (r.height ? clamp(ny / H * r.height, 18, r.height - 18) : ny) + 'px';
+      /* Chip centered directly above the mark, clamped by its own
+         half-width so it never clips either edge. */
+      const chipHalf = Math.min(120, Math.max(56, (nowChip.offsetWidth || 132) / 2));
+      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, chipHalf + 4, Math.max(chipHalf + 4, (r.width || nx) - chipHalf - 4)) + 'px';
+      nowChip.style.top = (r.height ? clamp(ny / H * r.height, 44, r.height) : ny) + 'px';
     }
     show(idx, false);
   };
