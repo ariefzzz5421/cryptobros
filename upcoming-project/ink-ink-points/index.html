@@ -1,0 +1,407 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ink — INK Points · Crypto Bros</title><meta name="description" content="Kraken OP Stack L2. INK token previewed 16 Dec 2026: 1B fixed, 50% ecosystem, TGE planned Q1 2027. Points live via Kraken Pro and Tydro; conversion unpublished."><link rel="stylesheet" href="/assets/css/style.css?v=20261224a"><link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg"><style>
+*{box-sizing:border-box}body{color:var(--ink);margin:0;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.page-main{padding:24px 16px 40px;max-width:1280px;margin:auto}.muted{color:var(--muted);line-height:1.6}
+h1{font-size:clamp(30px,6vw,46px);margin:8px 0}.crumb{display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:13px}.crumb a{color:inherit}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:16px;padding:10px 12px;margin:18px 0}
+.bar b{margin-right:auto}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer;font-size:14px}
+.btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}.btn.icon{width:40px;padding:0}
+input,select{min-height:42px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 12px;font:600 14px Inter,sans-serif;max-width:100%}
+.filters{display:grid;gap:10px;margin:14px 0}.tabs{display:flex;flex-wrap:wrap;gap:7px}.tab{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer}.tab[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
+.frow{display:flex;flex-wrap:wrap;gap:8px}.frow input{flex:1 1 180px}.frow select{flex:1 1 130px}
+.grid{display:grid;gap:14px;margin-top:16px}@media(min-width:768px){.grid{grid-template-columns:1fr 1fr}}@media(min-width:1200px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.chead{display:flex;gap:10px;align-items:flex-start}.logo{width:44px;height:44px;border-radius:12px;object-fit:contain;background:var(--surface);border:1px solid var(--border);padding:5px;flex:none}
+.card h3{margin:0;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);line-height:1.55;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--border);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.cook{color:#10b981}.watchlist{color:#f59e0b}.skip{color:#f43f5e}.count{margin-left:auto;font-weight:800;font-size:12px;white-space:nowrap}
+.dots{font-size:13px;letter-spacing:2px}.est{font-size:13px;line-height:1.5}.est b{font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}.acts .primary{flex:1}
+dialog{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:18px;max-width:min(920px,94vw);width:920px;max-height:92dvh;padding:0}
+dialog::backdrop{background:rgb(0 0 0/.55)}.dlg{padding:18px;overflow:auto;max-height:92dvh}.dlg pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 'JetBrains Mono',monospace}
+.md{line-height:1.7;overflow-wrap:anywhere}.md table{display:block;overflow-x:auto;border-collapse:collapse}.md td,.md th{border:1px solid var(--border);padding:6px 9px}
+.score{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.score{grid-template-columns:repeat(5,1fr)}}
+.pillar{border:1px solid var(--border);border-radius:14px;padding:12px}.pillar p{color:var(--muted);font-size:13px;line-height:1.55}.pscore{font-variant-numeric:tabular-nums;font-weight:800}
+.flow{display:grid;gap:0;margin:14px 0}.fstep{border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:var(--surface);font-weight:600}.farr{text-align:center;color:var(--muted);padding:2px}
+@media(min-width:900px){.flow{display:flex;align-items:stretch}.fstep{flex:1}.farr{align-self:center;transform:rotate(-90deg)}}
+details{border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:14px;padding:0 14px;margin:8px 0}summary{cursor:pointer;font-weight:800;font-size:14.5px;min-height:44px;display:flex;align-items:center;gap:8px}details>p,details>ul{margin:0 0 12px;line-height:1.6}details>h3{margin:0 0 8px}
+@media(min-width:900px){.page-main{padding-bottom:56px}}
+.red li{margin:8px 0;line-height:1.6}.empty{color:var(--muted);padding:20px 0}
+
+/* Socials / sources / pie / flow3d */
+.socials{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:flex-start}
+.soc{display:inline-flex;align-items:center;gap:6px;height:34px;min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:12.5px;line-height:1;text-decoration:none;transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s}
+.soc:hover{transform:translateY(-2px);border-color:var(--ink)}
+.soc svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soc svg.fill{fill:currentColor;stroke:none}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.src{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:7px 13px 7px 9px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:13px;text-decoration:none;transition:transform .2s,border-color .2s}
+.src:hover{transform:translateY(-2px);border-color:var(--ink)}
+.src img{width:20px;height:20px;border-radius:6px;object-fit:contain;background:#fff;padding:2px;flex:none}
+.src small{color:var(--muted);font-weight:600}
+.pie-wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:14px 0 6px}
+.pie{width:min(230px,72vw);height:auto;flex:none}
+.pie path{cursor:pointer;transition:opacity .25s,transform .25s;transform-origin:center}
+.pie path.dim{opacity:.28}
+.pie-legend{display:grid;gap:7px;flex:1 1 210px;min-width:min(210px,100%)}
+.pie-leg{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 12px;font:600 13.5px Inter,sans-serif;cursor:pointer}
+.pie-leg i{width:12px;height:12px;border-radius:4px;flex:none}
+.pie-leg b{margin-left:auto;font-variant-numeric:tabular-nums}
+.pie-leg[aria-pressed=true]{border-color:var(--ink)}
+.flow3d{display:none;border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:18px;padding:8px 10px 12px;margin:12px 0}
+.flow3d.ready{display:block}
+.flow3d canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.flow3d canvas:active{cursor:grabbing}
+.f3row{display:flex;align-items:center;gap:10px}
+.f3cap{flex:1;text-align:center;font-size:14.5px;line-height:1.45}
+.f3cap b{color:#f59e0b;font-variant-numeric:tabular-nums}
+.f3nav{width:40px;height:40px;flex:none;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font-size:17px;cursor:pointer}
+.f3hint{text-align:center;color:var(--muted);font-size:12px;margin:6px 0 0}
+.flow.flow-hidden{display:none}
+.detail-head{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;margin-top:4px}.detail-head .logo{margin-top:2px}.detail-title{min-width:0}.detail-title h1{margin:0;line-height:1.08;overflow-wrap:anywhere}.detail-title p{margin:7px 0 0}.verdict-badge{display:grid;justify-items:center;gap:2px;min-width:68px;padding:8px 10px;border:1px solid currentColor;border-radius:14px;line-height:1;text-align:center}.verdict-badge b{font-size:13px;letter-spacing:.08em}.verdict-badge small{font-size:11px;font-weight:800;opacity:.82;font-variant-numeric:tabular-nums}.verdict-badge.cook{background:rgb(16 185 129/.1)}.verdict-badge.watchlist{background:rgb(245 158 11/.1)}@media(max-width:420px){.detail-head{grid-template-columns:40px minmax(0,1fr) auto;gap:10px}.detail-head .logo{width:40px;height:40px}.verdict-badge{min-width:60px;padding:7px 8px}}
+.chip.chain{display:inline-flex;align-items:center;gap:6px}.chip.chain img{width:15px;height:15px;border-radius:4px;object-fit:contain;background:#fff;padding:1px;flex:none}
+.grad-divider{height:2px;border-radius:999px;margin:30px 0 6px;background:linear-gradient(90deg,transparent,#2563eb 22%,#14b8a6 55%,#f59e0b 82%,transparent);opacity:.85}.sources-simple h2{margin-bottom:8px}.src-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}.src-row{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border-radius:12px;color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;transition:background .2s}.src-row:hover{background:var(--surface)}.src-row img{width:20px;height:20px;border-radius:6px;object-fit:contain;background:#fff;padding:2px;flex:none}.src-row .src-arrow{margin-left:auto;color:var(--muted);font-weight:700}
+.tok-visual{border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:18px;padding:6px 16px 14px;margin:12px 0}.tok-visual .pie-wrap{justify-content:center}.pie-col{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}.tok-logo{width:32px;height:32px;border-radius:9px;object-fit:contain}.tok-visual h2{margin:14px 0 2px;text-align:center}.tok-visual .muted{text-align:center}.tok-docs{text-align:center;margin:10px 0 2px}/* allocation+funding simple */
+.tok-visual h2{text-align:left}.alloc-sel{margin:6px 2px 2px;text-align:center}.alloc-sel .nm{font-weight:700;font-size:16px}.alloc-sel .pc{font:800 34px Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}.alloc-sel .amt{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.tok-visual .pie-leg{border-color:transparent;background:transparent;padding:8px 10px}.tok-visual .pie-leg[aria-pressed=true]{border-color:var(--ambient-border);background:var(--ambient-card)}
+.funding{border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:18px;padding:16px;margin:12px 0}.funding h2{margin:0 0 12px}
+.fund-top{display:grid;gap:1px;border:1px solid var(--ambient-border);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.fund-top div{padding:12px 14px;background:var(--surface)}.fund-top div:first-child{background:linear-gradient(135deg,rgba(37,99,235,.28),rgba(20,184,166,.14))}
+.fund-top small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}.fund-top b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.fund-top span{display:block;color:var(--muted);font-size:12px}
+.fund-head,.fund-row{display:grid;grid-template-columns:74px 62px 1fr;gap:10px;padding:10px 2px;border-top:1px solid var(--ambient-border);align-items:start}
+.fund-head{border-top:0;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding-bottom:2px}
+.fund-row .rd b{display:block;font-size:14px}.fund-row .rd span{color:var(--muted);font-size:12px}.fund-row .am{font-weight:800;font-variant-numeric:tabular-nums;font-size:14px}
+.backers{display:flex;flex-wrap:wrap;gap:6px}.backer{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ambient-border);border-radius:999px;padding:4px 10px 4px 4px;font-size:12.5px;font-weight:600}
+.backer i{width:22px;height:22px;border-radius:50%;background:var(--surface);border:1px solid var(--ambient-border);display:grid;place-items:center;font:700 9px Inter,sans-serif;font-style:normal;flex:none}
+.backer em{font:700 9px Inter,sans-serif;font-style:normal;letter-spacing:.06em;background:rgba(37,99,235,.2);border-radius:999px;padding:2px 6px}
+@media(max-width:420px){.fund-head,.fund-row{grid-template-columns:64px 54px 1fr;gap:8px}}
+.tok-docs a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--ambient-border);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;background:var(--ambient-card)}
+.soc-api{border:0;background:none;border-radius:0;padding:0;margin:0}.soc-api summary{list-style:none;cursor:pointer;height:34px;min-height:34px;width:38px;justify-content:center;padding:0}.soc-api summary::-webkit-details-marker{display:none}.soc-api[open]{flex-basis:100%}.soc-api pre{margin-top:10px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-size:11px;line-height:1.55;max-height:340px;overflow:auto}
+.backer img{width:22px;height:22px;border-radius:50%;object-fit:contain;background:var(--surface);flex:none}.fund-row{border-left:3px solid transparent;padding-left:10px;margin-left:-13px}.fund-row[data-series=seed]{border-left-color:#14b8a6}.fund-row[data-series=strategic]{border-left-color:#8b5cf6}.fund-row[data-series=series-a]{border-left-color:#2563eb}.fund-row[data-series=series-b]{border-left-color:#f59e0b}.fund-row[data-series=community]{border-left-color:#ec4899}.fund-row[data-series=undisclosed]{border-left-color:#64748b}.fund-row[data-series=seed] .rd b{color:#14b8a6}.fund-row[data-series=strategic] .rd b{color:#8b5cf6}.fund-row[data-series=series-a] .rd b{color:#3b82f6}.fund-row[data-series=series-b] .rd b{color:#f59e0b}.fund-row[data-series=community] .rd b{color:#ec4899}.fund-row[data-series=undisclosed] .rd b{color:#94a3b8}.founder{display:flex;gap:12px;align-items:flex-start;padding:10px 0}.founder+.founder{border-top:1px solid var(--border)}.f-ava{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 13px Inter,sans-serif;background:var(--surface);border:1px solid var(--border)}.f-main{min-width:0;flex:1}.f-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.f-top b{font-size:15px}.f-main small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.f-link{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid var(--border);border-radius:50%;color:var(--ink);background:var(--surface)}.f-link svg{width:13px;height:13px;fill:currentColor}.f-unis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.uni{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:4px 10px 4px 6px;font-size:12px;font-weight:600;background:var(--surface)}.uni img{width:16px;height:16px;border-radius:50%;object-fit:contain}.f-team{border-top:1px solid var(--border);padding-top:10px}.f-team small{color:var(--muted);font-size:12.5px}
+
+/* v2 score radar */
+.cb-radar{--tier:#3b82f6;border:none;background:radial-gradient(120% 140% at 50% 0%,color-mix(in srgb,var(--tier) 12%,transparent),transparent 55%),var(--ambient-card);border-radius:20px;padding:14px 14px 16px;margin:10px 0 18px}
+.cb-radar-grid{display:grid;gap:6px;align-items:center}
+@media(min-width:760px){.cb-radar-grid{grid-template-columns:minmax(300px,420px) 1fr;gap:18px}}
+.cb-radar svg{width:100%;height:auto;display:block;overflow:visible}
+.cb-radar .ring{fill:none;stroke:var(--border);stroke-width:1}
+.cb-radar .ring.outer{stroke:color-mix(in srgb,var(--tier) 45%,var(--border))}
+.cb-radar .axis{stroke:var(--border);stroke-width:1}
+.cb-radar .poly{fill:color-mix(in srgb,var(--tier) 26%,transparent);stroke:var(--tier);stroke-width:2.2;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:cbRadarIn .9s cubic-bezier(.22,1,.36,1) both}
+.cb-radar .pt{fill:var(--surface);stroke:var(--tier);stroke-width:2.4;transition:r .2s}
+.cb-radar .pt.hot{r:7}
+.cb-radar .alab{fill:var(--muted);font:700 11px Inter,system-ui,sans-serif;text-anchor:middle}
+.cb-radar .aval{fill:var(--ink);font:800 12px Inter,system-ui,sans-serif;text-anchor:middle;font-variant-numeric:tabular-nums}
+.cb-radar .ctot{fill:var(--ink);font:900 25px Inter,system-ui,sans-serif;text-anchor:middle;font-variant-numeric:tabular-nums}
+.cb-radar .ctier{fill:var(--tier);font:800 9.5px Inter,system-ui,sans-serif;text-anchor:middle;letter-spacing:.08em}
+@keyframes cbRadarIn{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.cb-radar .poly{animation:none}}
+
+
+
+
+
+
+
+
+
+.cb-radar-next{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.cb-radar-next b{color:var(--ink)}.cb-radar-grid{max-width:540px;margin:0 auto}.cb-radar .pt,.cb-radar .alab,.cb-radar .aval{cursor:pointer}.cb-radar .pt.hot{fill:var(--tier);r:7}.cb-radar .axis.hot{stroke:var(--tier);stroke-width:2}.cb-radar text.hot{fill:var(--tier)}.cb-radar .hit{fill:transparent;cursor:pointer}.cb-radar .poly{cursor:pointer}.cb-radar .aicon{fill:none;stroke:var(--muted);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;cursor:pointer}.cb-radar .aicon.hot{stroke:var(--tier)}.cb-radar-tier{display:flex;justify-content:center;margin-top:2px}.cb-radar-tier span{border:1.5px solid var(--tier);color:var(--tier);border-radius:999px;padding:5px 16px;font:900 14px Inter,system-ui,sans-serif;letter-spacing:.06em}.cb-radar-score{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin-top:-14px}.cb-radar-num{display:flex;align-items:baseline;justify-content:center;gap:6px}.cb-radar-score b{font:900 30px Inter,system-ui,sans-serif;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}.cb-radar-score small{font:800 13px Inter,system-ui,sans-serif;color:var(--muted)}.cb-radar-score span{border:1.5px solid var(--tier);color:var(--tier);border-radius:999px;padding:5px 14px;font:900 14px Inter,system-ui,sans-serif;letter-spacing:.06em}.cb-radar-read{text-align:center;color:var(--muted);font:700 13px Inter,system-ui,sans-serif;margin:10px 0 0;min-height:18px}.cb-radar-read b{color:var(--ink)}.cb-radar-next{text-align:center;margin-top:6px}
+.founder{gap:14px;padding:12px 0}.f-top{gap:10px}.f-main small{margin-top:4px;line-height:1.5}.f-unis{gap:8px;margin-top:10px}.f-cos{margin-top:10px}.f-cos+.f-unis{margin-top:8px}.f-team{padding-bottom:14px}details>.founder:last-child{padding-bottom:14px}.uni{gap:7px;padding:5px 11px 5px 7px}.sec-ico{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;border:1px solid;flex:none}.sec-h{display:flex;align-items:center;gap:8px}</style><script>try{var cbTheme=localStorage.getItem('heatmap-volume-theme');if(cbTheme!=='light'&&cbTheme!=='dark')cbTheme=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=cbTheme;document.documentElement.style.colorScheme=cbTheme}catch(e){}</script><link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261224a"><script>try{var cbRoute=+sessionStorage.getItem('cb-route-loading');var cbPt=+sessionStorage.getItem('cb-pt');var cbReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(cbPt){sessionStorage.removeItem('cb-pt');if(Date.now()-cbPt<10000&&!cbReduced){document.documentElement.classList.add('pt-enter')}}if(cbRoute&&(cbRoute===1||Date.now()-cbRoute<10000)&&!cbReduced){document.documentElement.classList.add('cb-route-pending');setTimeout(function(){document.documentElement.classList.remove('cb-route-pending')},1800)}}catch(e){}</script><link rel="stylesheet" href="/assets/css/ui-upgrades.css?v=20261224a"></head><body><header class="site-head"><div class="wrap head-inner"><a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44"><div><h1>Crypto Bros</h1><p class="brand-sub">Crypto market research</p></div></a><nav class="primary-nav"></nav><div class="head-actions"><div class="site-search" data-site-search><button class="site-search-trigger" type="button" aria-label="Search Crypto Bros" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg></button></div><button class="nav-launcher" type="button" data-nav-toggle aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation"><span class="nav-launcher-bars" aria-hidden="true"><span></span><span></span><span></span></span></button></div></div></header>
+<main class="page-main"><div class="detail-head"><img class="logo" src="https://www.google.com/s2/favicons?domain=inkonchain.com&sz=128" alt=""><div class="detail-title"><h1 style="font-size:clamp(26px,6vw,40px)">Ink — INK Points</h1><p class="muted">Kraken L2 pre-TGE: earn Ink Points on Kraken Pro / Tydro before the planned Q1 2027 INK launch.</p></div></div>
+<div class="chips" style="margin:14px 0"><span class="chip">Farm</span><span class="chip chain"><img src="https://www.google.com/s2/favicons?domain=inkonchain.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()">Ink</span><span class="chip">PRE-TGE</span><span class="chip">⏰ Q1 2027 TGE planned</span></div>
+<h2>v2 Scorecard · 64/100 · Tier B</h2>
+<div class="cb-radar" style="--tier:#38bdf8">
+<div class="cb-radar-grid">
+<svg viewBox="0 -16 360 362" role="img" aria-label="Score radar: Founder 8 of 10, Originality 5 of 10, Product 8 of 10, Moat 7 of 10, Network 7 of 10, Revenue 5 of 10, Tokenomics 7 of 10. Total 64 of 100, tier B.">
+<polygon class="ring" points="180.0,134.5 199.9,144.1 204.9,165.7 191.1,183.0 168.9,183.0 155.1,165.7 160.1,144.1"/><polygon class="ring" points="180.0,109.0 219.9,128.2 229.7,171.3 202.1,205.9 157.9,205.9 130.3,171.3 140.1,128.2"/><polygon class="ring" points="180.0,83.5 239.8,112.3 254.6,177.0 213.2,228.9 146.8,228.9 105.4,177.0 120.2,112.3"/><polygon class="ring outer" points="180.0,58.0 259.7,96.4 279.4,182.7 224.3,251.9 135.7,251.9 80.6,182.7 100.3,96.4"/><line class="axis" x1="180" y1="160" x2="180.0" y2="58.0"/><line class="axis" x1="180" y1="160" x2="259.7" y2="96.4"/><line class="axis" x1="180" y1="160" x2="279.4" y2="182.7"/><line class="axis" x1="180" y1="160" x2="224.3" y2="251.9"/><line class="axis" x1="180" y1="160" x2="135.7" y2="251.9"/><line class="axis" x1="180" y1="160" x2="80.6" y2="182.7"/><line class="axis" x1="180" y1="160" x2="100.3" y2="96.4"/>
+<polygon class="poly" points="180.0,78.4 219.9,128.2 259.6,178.2 211.0,224.3 149.0,224.3 130.3,171.3 124.2,115.5"/>
+<circle class="pt" data-pt="0" cx="180.0" cy="78.4" r="4.5"/><circle class="pt" data-pt="1" cx="219.9" cy="128.2" r="4.5"/><circle class="pt" data-pt="2" cx="259.6" cy="178.2" r="4.5"/><circle class="pt" data-pt="3" cx="211.0" cy="224.3" r="4.5"/><circle class="pt" data-pt="4" cx="149.0" cy="224.3" r="4.5"/><circle class="pt" data-pt="5" cx="130.3" cy="171.3" r="4.5"/><circle class="pt" data-pt="6" cx="124.2" cy="115.5" r="4.5"/><circle class="hit" data-pt="0" cx="180.0" cy="78.4" r="17"/><circle class="hit" data-pt="1" cx="219.9" cy="128.2" r="17"/><circle class="hit" data-pt="2" cx="259.6" cy="178.2" r="17"/><circle class="hit" data-pt="3" cx="211.0" cy="224.3" r="17"/><circle class="hit" data-pt="4" cx="149.0" cy="224.3" r="17"/><circle class="hit" data-pt="5" cx="130.3" cy="171.3" r="17"/><circle class="hit" data-pt="6" cx="124.2" cy="115.5" r="17"/><g class="aicon" data-axis="0" transform="translate(173.0 5.0) scale(0.58)"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></g><text data-axis="0" class="alab" x="180.0" y="32.0" style="text-anchor:middle">Founder</text><text data-axis="0" class="aval" x="180.0" y="46.0" style="text-anchor:middle">8/10</text><g class="aicon" data-axis="1" transform="translate(271.5 52.4) scale(0.58)"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></g><text data-axis="1" class="alab" x="278.5" y="79.4" style="text-anchor:middle">Originality</text><text data-axis="1" class="aval" x="278.5" y="93.4" style="text-anchor:middle">5/10</text><g class="aicon" data-axis="2" transform="translate(295.8 159.0) scale(0.58)"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></g><text data-axis="2" class="alab" x="302.8" y="186.0" style="text-anchor:middle">Product</text><text data-axis="2" class="aval" x="302.8" y="200.0" style="text-anchor:middle">8/10</text><g class="aicon" data-axis="3" transform="translate(227.7 244.5) scale(0.58)"><path d="M12 3l7 2.5V11c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.5Z"/><path d="M9 11.5l2 2 4-4"/></g><text data-axis="3" class="alab" x="234.7" y="271.5" style="text-anchor:middle">Moat</text><text data-axis="3" class="aval" x="234.7" y="285.5" style="text-anchor:middle">7/10</text><g class="aicon" data-axis="4" transform="translate(118.3 244.5) scale(0.58)"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="8" r="2.6"/><circle cx="10" cy="18" r="2.6"/><path d="M8.3 7l7 .7M7.3 8.4l1.8 7M16.4 10.2l-4.6 5.6"/></g><text data-axis="4" class="alab" x="125.3" y="271.5" style="text-anchor:middle">Network</text><text data-axis="4" class="aval" x="125.3" y="285.5" style="text-anchor:middle">7/10</text><g class="aicon" data-axis="5" transform="translate(50.2 159.0) scale(0.58)"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5v11M15 8.8c-.6-1-1.7-1.5-3-1.5-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.7"/></g><text data-axis="5" class="alab" x="57.2" y="186.0" style="text-anchor:middle">Revenue</text><text data-axis="5" class="aval" x="57.2" y="200.0" style="text-anchor:middle">5/10</text><g class="aicon" data-axis="6" transform="translate(74.5 52.4) scale(0.58)"><path d="M12 3a9 9 0 1 0 9 9h-9Z"/><path d="M15 2.8A9 9 0 0 1 21.2 9H15Z"/></g><text data-axis="6" class="alab" x="81.5" y="79.4" style="text-anchor:middle">Tokenomics</text><text data-axis="6" class="aval" x="81.5" y="93.4" style="text-anchor:middle">7/10</text>
+
+</svg>
+</div>
+<div class="cb-radar-score"><div class="cb-radar-num"><b>64</b><small>/ 100</small></div><span>TIER B</span></div>
+</div>
+<script>(function(){var r=document.querySelector('.cb-radar');if(!r)return;var read=r.querySelector('.cb-radar-read');var cur=-1;var axes=r.querySelectorAll('.axis');function sel(i){cur=i;r.querySelectorAll('.pt').forEach(function(p){p.classList.toggle('hot',+p.dataset.pt===i)});axes.forEach(function(a,j){a.classList.toggle('hot',j===i)});var lab='',val='';r.querySelectorAll('text[data-axis],.aicon').forEach(function(t){var on=+t.dataset.axis===i;t.classList.toggle('hot',on);if(on){if(t.classList.contains('alab'))lab=t.textContent;else val=t.textContent}});if(lab&&read)read.innerHTML='<b>'+lab+'</b> · '+val}r.querySelectorAll('.pt,.hit,text[data-axis],.aicon').forEach(function(el){el.addEventListener('click',function(){sel(+(el.dataset.pt!==undefined?el.dataset.pt:el.dataset.axis))})});var poly=r.querySelector('.poly');if(poly)poly.addEventListener('click',function(){sel((cur+1)%axes.length)})})();</script><h2 class="sec-h"><span class="sec-ico" style="color:#22d3ee;background:#22d3ee1f;border-color:#22d3ee40" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6M8.5 7.5 15 11M8.5 16.5 15 13"/></svg></span>Visual Flow</h2><div class="flow3d" data-flow3d><canvas aria-label="Interactive 3D value flow"></canvas><div class="f3row"><button class="f3nav" data-f3prev aria-label="Previous step">‹</button><p class="f3cap"></p><button class="f3nav" data-f3next aria-label="Next step">›</button></div><p class="f3hint">Tap a node or use arrows · drag to rotate</p></div><div class="flow"><div class="fstep">Kraken Pro / Tydro user</div><div class="farr">↓</div><div class="fstep">Daily claim + trade / hold / stake</div><div class="farr">↓</div><div class="fstep">Ink Points (separate pools)</div><div class="farr">↓</div><div class="fstep">Points factor into TGE</div><div class="farr">↓</div><div class="fstep">INK distribution Q1 2027 planned</div></div>
+<section class="tok-visual"><h2 class="sec-h"><span class="sec-ico" style="color:#818cf8;background:#818cf81f;border-color:#818cf840" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 13 12 18 21 13"/></svg></span>Allocation breakdown</h2><div class="pie-wrap" data-pie-wrap><div class="pie-col"><svg class="pie" viewBox="0 0 200 200" role="img" aria-label="INK allocation pie"><path d="M100.0 12.0 A88 88 0 0 1 100.0 188.0 L100.0 152.0 A52 52 0 0 0 100.0 48.0 Z" fill="#2563eb" data-pie="0" tabindex="0" role="button" aria-label="Ecosystem 50%"><title>Ecosystem · 50%</title></path><path d="M100.0 188.0 A88 88 0 0 1 35.9 39.8 L62.1 64.4 A52 52 0 0 0 100.0 152.0 Z" fill="#14b8a6" data-pie="1" tabindex="0" role="button" aria-label="Network 37%"><title>Network · 37%</title></path><path d="M35.9 39.8 A88 88 0 0 1 83.5 13.6 L90.3 48.9 A52 52 0 0 0 62.1 64.4 Z" fill="#f59e0b" data-pie="2" tabindex="0" role="button" aria-label="Team 10%"><title>Team · 10%</title></path><path d="M83.5 13.6 A88 88 0 0 1 100.0 12.0 L100.0 48.0 A52 52 0 0 0 90.3 48.9 Z" fill="#8b5cf6" data-pie="3" tabindex="0" role="button" aria-label="Public Sale 3%"><title>Public Sale · 3%</title></path><text x="100" y="100" dominant-baseline="central" text-anchor="middle" font-size="21" font-weight="900" fill="currentColor" data-pie-center>50%</text></svg><span style="display:inline-flex;align-items:center;gap:8px;justify-content:center"><img class="tok-logo" src="https://www.google.com/s2/favicons?domain=inkonchain.com&sz=128" alt="" width="32" height="32" loading="lazy"><b style="font:800 15px \'JetBrains Mono\',ui-monospace,monospace;letter-spacing:.04em">$INK</b></span><div class="alloc-sel"><div class="nm" data-alloc-name>Ecosystem</div><div class="pc" data-alloc-pc>50%</div><div class="amt" data-alloc-amt>500M INK</div></div></div><div class="pie-legend"><button class="pie-leg" data-pie="0" aria-pressed="true" data-name="Ecosystem" data-amt="500M INK"><i style="background:#2563eb"></i>Ecosystem<b>50%</b></button><button class="pie-leg" data-pie="1" aria-pressed="false" data-name="Network" data-amt="370M INK"><i style="background:#14b8a6"></i>Network<b>37%</b></button><button class="pie-leg" data-pie="2" aria-pressed="false" data-name="Team" data-amt="100M INK"><i style="background:#f59e0b"></i>Team<b>10%</b></button><button class="pie-leg" data-pie="3" aria-pressed="false" data-name="Public Sale" data-amt="30M INK"><i style="background:#8b5cf6"></i>Public Sale<b>3%</b></button></div></div><p class="tok-docs"><a href="https://inkonchain.com/2027preview" target="_blank" rel="noopener" aria-label="Official tokenomics docs"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Docs</a></p></section><section class="funding"><h2 class="sec-h"><span class="sec-ico" style="color:#4ade80;background:#4ade801f;border-color:#4ade8040" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>Funding</h2><div class="fund-top"><div><small>Total raised</small><b>Undisclosed</b><span>No external round disclosed</span></div><div><small>Rounds</small><b>—</b></div><div><small>Anchor partner</small><b>Payward</b><span>Kraken parent · initial anchor</span></div></div><div class="fund-head"><span>Round</span><span>Amount</span><span>Backers</span></div><div class="fund-row" data-series="undisclosed"><div class="rd"><b>Kraken</b><span>Incubated</span></div><div class="am">—</div><div class="backers"><span class="backer"><img src="https://www.google.com/s2/favicons?domain=kraken.com&sz=64" alt="" width="22" height="22" loading="lazy">Payward / Kraken<em>LEAD</em></span><span class="backer"><img src="https://www.google.com/s2/favicons?domain=optimism.io&sz=64" alt="" width="22" height="22" loading="lazy">Optimism Superchain</span></div></div></section>
+<details open><summary aria-expanded="true"><span class="sec-ico" style="color:#38bdf8;background:#38bdf81f;border-color:#38bdf840" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>Founder &amp; Track Record</summary><div class="founder"><span class="f-ava">AK</span><div class="f-main"><div class="f-top"><b>Andrew Koller</b></div><small>Founder · Kraken veteran, led Ink from incubation</small><div class="f-unis f-cos"><span class="uni"><img src="https://www.google.com/s2/favicons?domain=kraken.com&sz=64" alt="" width="16" height="16" loading="lazy">Kraken</span></div></div></div><style>
+.f-tl{margin:14px 0 4px}
+.f-tl-h{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.f-tl ol{list-style:none;margin:0;padding:0;position:relative}
+/* Timeline line only outside the icon tiles: one segment in the gap between rows, never through a tile */
+.f-tl li:not(:last-child):before{content:"";position:absolute;left:17px;top:calc(50% + 18px);bottom:-6px;width:2px;border-radius:2px;background:linear-gradient(180deg,#38bdf8,#a78bfa,#f59e0b,#34d399);opacity:.55}
+.f-tl li{position:relative;display:flex;gap:11px;align-items:center;padding:6px 0;animation:fTlIn .45s ease both}
+.f-tl li:nth-child(2){animation-delay:.06s}.f-tl li:nth-child(3){animation-delay:.12s}.f-tl li:nth-child(4){animation-delay:.18s}.f-tl li:nth-child(5){animation-delay:.24s}
+@keyframes fTlIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.f-tl li{animation:none}}
+.f-tl-ico{flex:0 0 36px;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid;position:relative;z-index:1;background:var(--surface)}
+.f-tl-ico svg{width:17px;height:17px}
+.f-tl-ico img{position:absolute;width:22px;height:22px;border-radius:7px;object-fit:contain;background:var(--surface);padding:2px}
+.f-tl-main{flex:1;min-width:0}
+.f-tl-main b{display:block;font-size:14px;line-height:1.3}
+.f-tl-main small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+.f-tl-yr{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--ambient-border);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.f-tl-yr.now{color:#34d399;border-color:rgba(52,211,153,.45)}
+</style><div class="f-tl"><p class="f-tl-h">Timeline</p><ol><li><span class="f-tl-ico" style="color:#a78bfa;border-color:#a78bfa55;background:linear-gradient(145deg,#a78bfa26,var(--surface))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><img src="https://www.google.com/s2/favicons?domain=kraken.com&sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="f-tl-main"><b>Kraken</b><small>Kraken product / growth — Andrew Koller</small></span><span class="f-tl-yr">—</span></li><li><span class="f-tl-ico" style="color:#34d399;border-color:#34d39955;background:linear-gradient(145deg,#34d39926,var(--surface))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2"/><path d="M9 15l-3-3c1-4 4-8 9-9 1.5-.3 4-.5 5-.5-.1 1-.3 3.5-.6 5-1 5-5 8-9 9z"/><circle cx="14.5" cy="9.5" r="1.8"/></svg><img src="https://www.google.com/s2/favicons?domain=inkonchain.com&sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="f-tl-main"><b>Ink</b><small>Founder</small></span><span class="f-tl-yr now">Now</span></li></ol></div></details>
+<details><summary aria-expanded="false"><span class="sec-ico" style="color:#34d399;background:#34d3991f;border-color:#34d39940" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span>Revenue vs. Equity</summary><p>Sequencer / network fees on Ink; INK mechanics not yet revealed — preview says details closer to TGE, and INK was framed for liquidity/rewards, not L2 governance.</p></details>
+<details><summary aria-expanded="false"><span class="sec-ico" style="color:#a78bfa;background:#a78bfa1f;border-color:#a78bfa40" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg></span>Tokenomics &amp; Unlocks</summary><p>1B INK fixed ERC-20 on Ink (preview 16 Dec 2026): 50% ecosystem (Tydro, Nado, Kraken Pro, xStocks, Tether, community), 37% network incl. foundation reserve + anchors, 10% team, 3% public sale. Vesting, sale price/eligibility and points conversion unpublished; allocation/timing may change.</p></details>
+<details><summary aria-expanded="false"><span class="sec-ico" style="color:#fbbf24;background:#fbbf241f;border-color:#fbbf2440" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/></svg></span>First-Mover Analysis</summary><p><b>Fast_Follower</b> — Exchange L2 following Base playbook, but with Kraken distribution, xStocks/Tether anchors and live DeFi (Nado, Tydro) already at scale.</p></details>
+<details><summary aria-expanded="false"><span class="sec-ico" style="color:#fb7185;background:#fb71851f;border-color:#fb718540" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 4-4"/><path d="M13 6h8"/><path d="m3 12 2 2 4-4"/><path d="M13 12h8"/><path d="m3 18 2 2 4-4"/><path d="M13 18h8"/></svg></span>Action Checklist &amp; Risks </summary><ul><li>Claim free Ink Points daily: Kraken Pro → Rewards → Ink Points → Claim</li><li>Trade / hold / stake on Kraken Pro for more points (API excluded)</li><li>Optional: supply/borrow on Tydro for its separate points pool</li><li>Watch inkfnd.com / @inkfndhq only — no INK claim page exists yet</li></ul><h3>Risks</h3><ul><li>Points conversion unpublished</li><li>Kraken eligibility by country unverified</li><li>37% network reserve overhang</li></ul></details>
+<div class="grad-divider" aria-hidden="true"></div>
+<h2 class="sec-h"><span class="sec-ico" style="color:#60a5fa;background:#60a5fa1f;border-color:#60a5fa40" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.7 10.7 6.6-3.4M8.7 13.3l6.6 3.4"/></svg></span>Official Socials</h2><div class="socials"><a class="soc" href="https://pro.kraken.com/app/promos/ink-points" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>App</a><a class="soc" href="https://inkonchain.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>Website</a><a class="soc" href="https://x.com/inkonchain" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>X</a><a class="soc" href="https://docs.inkonchain.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Docs</a><details class="soc-api" id="api-json"><summary class="soc" aria-label="API JSON" title="API JSON"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg></summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  "slug": "ink-ink-points",
+  "score100": 64,
+  "tier": "B",
+  "name": "Ink — INK Points",
+  "category": "farm",
+  "lifecycle": "pre_tge",
+  "chain": "Ink",
+  "costType": "free",
+  "startIso": "2026-04-06T00:00:00Z",
+  "deadlineIso": null,
+  "deadlineLabel": "Q1 2027 · TGE planned",
+  "officialUrl": "https://pro.kraken.com/app/promos/ink-points",
+  "summary": "Kraken L2 pre-TGE: Ink Points on Kraken Pro / Tydro, INK planned Q1 2027.",
+  "firstMoverVerdict": "fast_follower",
+  "firstMoverReason": "Exchange L2 following Base playbook, but with Kraken distribution, xStocks/Tether anchors and live DeFi (Nado, Tydro) already at scale.",
+  "founder": "Andrew Koller, founder; Kraken veteran who led Ink from incubation. Payward (Kraken parent) is initial anchor partner.",
+  "revenueModel": "Sequencer / network fees on Ink; INK mechanics not yet revealed — preview says details closer to TGE, and INK was framed for liquidity/rewards, not L2 governance.",
+  "tokenomics": "1B INK fixed ERC-20 on Ink (preview 16 Dec 2026): 50% ecosystem (Tydro, Nado, Kraken Pro, xStocks, Tether, community), 37% network incl. foundation reserve + anchors, 10% team, 3% public sale. Vesting, sale price/eligibility and points conversion unpublished; allocation/timing may change.",
+  "flowSteps": [
+    "Kraken Pro / Tydro user",
+    "Daily claim + trade / hold / stake",
+    "Ink Points (separate pools)",
+    "Points factor into TGE",
+    "INK distribution Q1 2027 planned"
+  ],
+  "scores": {
+    "product": "pass",
+    "revenue": "warn",
+    "founder": "pass",
+    "originality": "warn",
+    "tokenomics": "pass"
+  },
+  "verdict": "watchlist",
+  "actionChecklist": [
+    "Claim free Ink Points daily: Kraken Pro → Rewards → Ink Points → Claim",
+    "Trade / hold / stake on Kraken Pro for more points (API excluded)",
+    "Optional: supply/borrow on Tydro for its separate points pool",
+    "Watch inkfnd.com / @inkfndhq only — no INK claim page exists yet"
+  ],
+  "riskFlags": [
+    "Points conversion unpublished",
+    "Kraken eligibility by country unverified",
+    "37% network reserve overhang"
+  ],
+  "asOf": "2026-12-26",
+  "sources": [
+    {
+      "label": "Ink 2027 Preview",
+      "type": "official",
+      "url": "https://inkonchain.com/2027preview",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "label": "Kraken Support",
+      "type": "official",
+      "url": "https://support.kraken.com/articles/ink-points",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "label": "Ink Docs",
+      "type": "official",
+      "url": "https://docs.inkonchain.com/general/about",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "label": "Business Wire",
+      "type": "news",
+      "url": "https://www.businesswire.com/news/home/20241024404091/en/",
+      "checkedAt": "2026-12-26"
+    }
+  ],
+  "logoUrl": "https://www.google.com/s2/favicons?domain=inkonchain.com&amp;sz=128",
+  "rewardEstimate": "Unverified — ecosystem pool is 500M INK (50% of 1B) across Tydro/Nado/Kraken Pro/xStocks/Tether/community; per-pool split and points conversion unpublished, no sale price yet.",
+  "endpoint": "/upcoming-project/ink-ink-points/",
+  "deadlineDate": null,
+  "capitalTier": "free",
+  "capitalEstimate": "Free ($0) · daily claim",
+  "capitalIsEstimated": false,
+  "officialLinks": {
+    "website": "https://inkonchain.com",
+    "app": "https://pro.kraken.com/app/promos/ink-points",
+    "x": "https://x.com/inkonchain",
+    "discord": null,
+    "telegram": null,
+    "docs": "https://docs.inkonchain.com/",
+    "github": null,
+    "contract": null,
+    "explorer": "https://explorer.inkonchain.com"
+  },
+  "checkedAt": "2026-12-26",
+  "tokenomicsAllocations": [
+    {
+      "label": "Ecosystem",
+      "pct": 50
+    },
+    {
+      "label": "Network",
+      "pct": 37
+    },
+    {
+      "label": "Team",
+      "pct": 10
+    },
+    {
+      "label": "Public Sale",
+      "pct": 3
+    }
+  ],
+  "tokenomicsSource": "https://inkonchain.com/2027preview",
+  "totalSupply": "1,000,000,000 INK",
+  "listedPrice": "Not listed",
+  "marketCap": "—",
+  "fdv": "—",
+  "vcBackers": "Payward / Kraken (anchor) · Optimism Superchain",
+  "marketAsOf": "2026-12-26",
+  "assessment": {
+    "version": "2.0.0",
+    "track": "protocol",
+    "stage": "never",
+    "ratings": {
+      "founder": 8,
+      "originality": 5,
+      "product": 8,
+      "moat": 7,
+      "network": 7,
+      "revenue": 5,
+      "tokenomics": 7
+    },
+    "hype": {
+      "velocity": null,
+      "quality": null,
+      "breadth": null,
+      "conversion": null,
+      "persistence": null
+    },
+    "manipulation": false,
+    "confidence": "medium",
+    "verifiedCurrentMarketCapUSD": null,
+    "milestone": "Publish sale terms + points conversion before Q1 2027 TGE",
+    "total": 64,
+    "tier": "B",
+    "founderGrade": "A",
+    "hypeScore": null,
+    "exception": false,
+    "earlyRadar": false,
+    "unknown": [
+      "hype.velocity",
+      "hype.quality",
+      "hype.breadth",
+      "hype.conversion",
+      "hype.persistence"
+    ],
+    "points": {
+      "founder": 16,
+      "originality": 7.5,
+      "product": 8,
+      "moat": 7,
+      "network": 7,
+      "revenue": 5,
+      "tokenomics": 3.5,
+      "hype": 0,
+      "stage": 10
+    },
+    "deadlineStatus": "active",
+    "verdict": "watchlist",
+    "checks": {
+      "verifiedOpen": true,
+      "officialTerms": true,
+      "knownCost": true,
+      "eligible": false,
+      "safe": true,
+      "materialTerms": false,
+      "credibleArtifact": true,
+      "eligibleClaim": false
+    }
+  },
+  "assessmentStatus": "v2_scored",
+  "methodologyVersion": "2.0.0"
+}</pre></details></div>
+<div class="grad-divider" aria-hidden="true"></div>
+<section class="sources-simple"><h2 class="sec-h"><span class="sec-ico" style="color:#94a3b8;background:#94a3b81f;border-color:#94a3b840" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Sources</h2><ul class="src-list"><li><a class="src-row" href="https://inkonchain.com/2027preview" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=inkonchain.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()">Ink 2027 Preview<span class="src-arrow" aria-hidden="true">↗</span></a></li><li><a class="src-row" href="https://support.kraken.com/articles/ink-points" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=support.kraken.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()">Kraken Support<span class="src-arrow" aria-hidden="true">↗</span></a></li><li><a class="src-row" href="https://docs.inkonchain.com/general/about" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=docs.inkonchain.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()">Ink Docs<span class="src-arrow" aria-hidden="true">↗</span></a></li><li><a class="src-row" href="https://www.businesswire.com/news/home/20241024404091/en/" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=www.businesswire.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()">Business Wire<span class="src-arrow" aria-hidden="true">↗</span></a></li></ul></section>
+
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><script>(function(){
+var host=document.querySelector('[data-flow3d]');if(!host)return;
+var steps=[].map.call(document.querySelectorAll('.flow .fstep'),function(e){return e.textContent.trim()});
+if(!steps.length||typeof THREE==='undefined')return;
+var cap=host.querySelector('.f3cap'),canvas=host.querySelector('canvas');
+var renderer;try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true})}catch(e){return}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,1.4,8.9);
+scene.add(new THREE.AmbientLight(0xffffff,.85));
+var key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,6,6);scene.add(key);
+var rim=new THREE.PointLight(0x2dd4bf,18,30);rim.position.set(-5,-2,4);scene.add(rim);
+var group=new THREE.Group();scene.add(group);
+var n=steps.length,pts=[];
+for(var i=0;i<n;i++){var t=n===1?.5:i/(n-1);
+  pts.push(new THREE.Vector3((t-.5)*7.1,Math.sin(t*Math.PI*1.15)*1.45-.45,Math.cos(t*Math.PI*2)*.55));}
+var curve=new THREE.CatmullRomCurve3(pts);
+var tube=new THREE.Mesh(new THREE.TubeGeometry(curve,72,.035,8,false),
+  new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.55}));
+group.add(tube);
+function numSprite(txt){var c=document.createElement('canvas');c.width=c.height=128;
+  var x=c.getContext('2d');x.fillStyle='#fff';x.font='900 64px Inter,system-ui,sans-serif';
+  x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,68);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+  sp.scale.set(.74,.74,1);return sp}
+var cA=new THREE.Color(0x2563eb),cB=new THREE.Color(0x14b8a6),nodes=[];
+pts.forEach(function(p,i){
+  var col=cA.clone().lerp(cB,n===1?0:i/(n-1));
+  var m=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.34,6),
+    new THREE.MeshStandardMaterial({color:col,roughness:.28,metalness:.15,emissive:col,emissiveIntensity:.18}));
+  m.position.copy(p);m.rotation.x=Math.PI/2;m.rotation.z=Math.PI/6;m.userData.i=i;group.add(m);nodes.push(m);
+  var sp=numSprite(String(i+1));sp.position.copy(p);sp.position.z+=.32;group.add(sp);});
+var pulses=[];
+for(var k=0;k<3;k++){var pu=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.08,6),
+  new THREE.MeshBasicMaterial({color:0xfbbf24}));group.add(pu);pulses.push(pu)}
+var sel=0;
+function select(i){sel=(i+n)%n;nodes.forEach(function(m,j){
+  var on=j===sel;m.scale.setScalar(on?1.28:1);
+  m.material.emissiveIntensity=on?.65:.18;});
+  var roles=['Start','Your action','What happens','Check / qualify','Reward','Final step'];var role=sel===0?roles[0]:sel===n-1?roles[4]:roles[Math.min(sel,3)];var nxt=sel<n-1?'<br><small style="color:var(--muted)">Next: '+steps[sel+1].replace(/</g,'&lt;')+'</small>':'<br><small style="color:var(--muted)">End of flow</small>';cap.innerHTML='<b>Step '+(sel+1)+' of '+n+' · '+role+'</b><br>'+steps[sel].replace(/</g,'&lt;')+nxt;}
+select(0);
+host.querySelector('[data-f3prev]').onclick=function(){select(sel-1)};
+host.querySelector('[data-f3next]').onclick=function(){select(sel+1)};
+var rotY=-.12,rotX=.08,tRotY=rotY,tRotX=rotX,drag=false,lx=0,ly=0,moved=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+canvas.addEventListener('pointerdown',function(e){drag=true;moved=0;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly;
+  moved+=Math.abs(dx)+Math.abs(dy);tRotY+=dx*.008;tRotX=Math.max(-.55,Math.min(.55,tRotX+dy*.005));lx=e.clientX;ly=e.clientY});
+canvas.addEventListener('pointerup',function(e){drag=false;if(moved>6)return;
+  var r=canvas.getBoundingClientRect();
+  var v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  var ray=new THREE.Raycaster();ray.setFromCamera(v,camera);
+  var hit=ray.intersectObjects(nodes)[0];if(hit)select(hit.object.userData.i)});
+function size(){var w=host.clientWidth,h=Math.max(220,Math.min(340,w*.74));
+  renderer.setSize(w,h,false);canvas.style.height=h+'px';camera.aspect=w/h;camera.updateProjectionMatrix()}
+host.classList.add('ready');size();addEventListener('resize',size);
+var visible=true;new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(host);
+document.querySelector('.flow').classList.add('flow-hidden');
+var t0=performance.now();
+(function loop(now){requestAnimationFrame(loop);if(!visible)return;
+  var t=Math.max(0,(now-t0)/1000);
+  if(auto&&!drag)tRotY+=.0016;
+  rotY+=(tRotY-rotY)*.08;rotX+=(tRotX-rotX)*.08;
+  group.rotation.y=rotY;group.rotation.x=rotX;
+  group.position.y=Math.sin(t*1.1)*.06;
+  pulses.forEach(function(pu,k){var u=(((t*.14)+k/3)%1+1)%1;pu.position.copy(curve.getPoint(u))});
+  renderer.render(scene,camera)})(t0);
+})();
+</script><script>document.querySelectorAll('[data-pie-wrap]').forEach(function(w){
+var paths=w.querySelectorAll('path[data-pie]'),legs=w.querySelectorAll('.pie-leg'),center=w.querySelector('[data-pie-center]');
+function sel(i){paths.forEach(function(p,j){p.classList.toggle('dim',j!==i)});
+legs.forEach(function(l,j){l.setAttribute('aria-pressed',j===i)});
+center.textContent=legs[i].querySelector('b').textContent;var an=document.querySelector('[data-alloc-name]'),ap=document.querySelector('[data-alloc-pc]'),aa=document.querySelector('[data-alloc-amt]');if(an){an.textContent=legs[i].dataset.name;ap.textContent=legs[i].querySelector('b').textContent;aa.textContent=legs[i].dataset.amt}}
+paths.forEach(function(p,i){p.addEventListener('click',function(){sel(i)});p.addEventListener('mouseenter',function(){sel(i)})});
+legs.forEach(function(l,i){l.addEventListener('click',function(){sel(i)})});sel(0)});</script></main>
+<script>document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{var sm=d.querySelector('summary');if(sm)sm.setAttribute('aria-expanded',d.open)}));if(location.hash==='#api-json'){var aj=document.getElementById('api-json');if(aj){aj.open=true;aj.scrollIntoView()}}</script><footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer><script type="module" src="/assets/js/theme.js?v=20261224a"></script><div class="cb-route-loader is-arrival" data-route-loader-static aria-hidden="true"><span class="cb-route-bar"></span><div class="cb-route-matrix"><span class="cb-matrix-loader" role="status" aria-label="Loading page"><span class="cb-logo-matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div></body></html>
