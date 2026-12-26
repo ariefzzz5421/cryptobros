@@ -9342,3 +9342,44 @@ body:has(#heatmap) .site-foot{margin-top:12px}
 @media (max-width: 760px) {
   .payments-hero .hero-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Payments KPI list (akk 26 Dec 2026): the four headline figures are
+   one full column top to bottom — icon + label/sub left, value right —
+   with a timeframe filter (1M/3M/6M/1Y/All) in the hero head. This
+   overrides the 4-across / 2x2 hero-kpis grid above for this page. */
+.payments-hero-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pay-kpi-tf { flex: none; }
+.pay-kpi-tf .seg-btn { padding: 7px 13px; font-size: 12.5px; }
+.payments-hero .pay-kpi-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.payments-hero .pay-kpi-list article {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center;
+  column-gap: 14px; padding: 14px 16px; min-height: 0;
+}
+.pay-kpi-ico {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  color: var(--chart-1, #3b82f6);
+  background: color-mix(in srgb, var(--chart-1, #3b82f6) 13%, transparent);
+}
+.pay-kpi-ico svg { width: 20px; height: 20px; }
+.pay-kpi-main { display: grid; gap: 3px; min-width: 0; }
+.payments-hero .pay-kpi-list .pay-kpi-main span { white-space: normal; }
+.payments-hero .pay-kpi-list .pay-kpi-main small { margin-top: 0; }
+.payments-hero .pay-kpi-list strong { margin-top: 0; text-align: right; font-size: clamp(20px, 5.4vw, 28px); white-space: nowrap; }
+@media (max-width: 760px) {
+  .payments-hero .pay-kpi-list { grid-template-columns: minmax(0, 1fr); }
+  .payments-hero .pay-kpi-list article { padding: 12px 14px; column-gap: 12px; }
+  .pay-kpi-ico { width: 36px; height: 36px; border-radius: 10px; }
+  .pay-kpi-tf .seg-btn { padding: 7px 11px; }
+}
+/* Phone: title over a one-row timeframe bar (the shared .seg phone
+   rule would wrap the five buttons 2x2); values step down so the
+   agentic count never squeezes its label. */
+.pay-kpi-tf { flex-wrap: nowrap; }
+.pay-kpi-tf .seg-btn { flex: none; white-space: nowrap; min-height: 40px; }
+@media (max-width: 760px) {
+  .payments-hero-head { flex-direction: column; align-items: stretch; gap: 10px; }
+  .pay-kpi-tf { width: 100%; }
+  .pay-kpi-tf .seg-btn { flex: 1 1 0; padding: 7px 4px; }
+  .payments-hero .pay-kpi-list strong { font-size: 20px; }
+  .payments-hero .pay-kpi-list .pay-kpi-main small { font-size: 12.5px; line-height: 1.4; }
+}

@@ -16,7 +16,7 @@ import { chainIcon } from './chain-icons.js';
 import { chainLabel } from './chain-brands.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { data: null, monthly: null, cardRanking: 'oct' };
+const state = { data: null, monthly: null, cardRanking: 'oct', kpiTf: 'all' };
 
 /* The page's dataset is the October 2026 snapshot; its month labels
    are formatted per locale instead of stored as English strings. */
@@ -115,19 +115,98 @@ function foundedBadge(entry) {
 
 /* --- KPI band ------------------------------------------------------------ */
 
+const KPI_TIMEFRAMES = [
+  { id: '1m', months: 1, label: '1M' },
+  { id: '3m', months: 3, label: '3M' },
+  { id: '6m', months: 6, label: '6M' },
+  { id: '1y', months: 12, label: '1Y' },
+  { id: 'all', months: 0, label: 'All' },
+];
+
+/* Sum of the published monthly totals for the window ending at the
+   latest full month (the snapshot month). November 2026 is the
+   current month-to-date in the monthly file and never enters a KPI
+   window; a missing series returns null and renders as "—". */
+function kpiWindowSum(metric, months) {
+  const series = state.monthly?.[metric];
+  if (!series?.months || !series?.totals) return null;
+  const end = series.months.indexOf(SNAPSHOT_MONTH);
+  if (end < months - 1) return null;
+  return series.totals.slice(end - months + 1, end + 1).reduce((sum, v) => sum + v, 0);
+}
+
+function kpiRangeLabel(months) {
+  const end = new Date(`${SNAPSHOT_MONTH}-01T00:00:00Z`);
+  const start = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - months + 1, 1));
+  const startLabel = monthFmt({ month: 'short', year: start.getUTCFullYear() === end.getUTCFullYear() ? undefined : 'numeric' }).format(start);
+  return `${startLabel} – ${monthShortYear()}`;
+}
+
+function renderKpiControls() {
+  const host = $('kpiTimeframe');
+  if (!host) return;
+  host.setAttribute('aria-label', t('pay.kpiTimeframeAria'));
+  host.replaceChildren(...KPI_TIMEFRAMES.map((tf) => {
+    const btn = el('button', {
+      type: 'button',
+      class: `seg-btn${state.kpiTf === tf.id ? ' is-on' : ''}`,
+      'aria-pressed': String(state.kpiTf === tf.id),
+    }, tf.id === 'all' ? t('pay.allTimeLabel') : tf.label);
+    btn.addEventListener('click', () => { state.kpiTf = tf.id; renderKpiControls(); renderKpis(); });
+    return btn;
+  }));
+}
+
 function renderKpis() {
-  /* Full-timeframe KPIs: the headline is the all-time total; the
-     latest full month rides in the sub-line with its MoM move. */
+  /* One full-column list, one timeframe for all four KPIs. Card spend
+     and ramp volume have a published monthly series, so 3M/6M/1Y sum
+     the window ending at the latest full month; commerce and agentic
+     publish only that month plus an all-time total, so their window
+     value stays "—" with the reason in the sub-line — never estimated. */
   const { totals } = state.data;
   const month = monthShortYear();
-  $('kpiCards').textContent = fmtUsdExact(totals.cards.allTimeUsd);
-  $('kpiCardsSub').textContent = `${month} ${fmtUsdExact(totals.cards.octUsd)} · ${fmtMom(totals.cards.momPct)} · ${totals.cards.programs} ${t('pay.programs')}`;
-  $('kpiRamps').textContent = fmtUsdExact(totals.ramps.allTimeUsd);
-  $('kpiRampsSub').textContent = `${month} ${fmtUsdExact(totals.ramps.octUsd)} · ${fmtMom(totals.ramps.momPct)}`;
-  $('kpiCommerce').textContent = fmtUsdExact(totals.commerce.allTimeUsd);
-  $('kpiCommerceSub').textContent = `${month} ${fmtUsdExact(totals.commerce.octUsd)} · ${fmtMom(totals.commerce.momPct)}`;
-  $('kpiAgentic').textContent = fmtNum(totals.agentic.allTimeCount);
-  $('kpiAgenticSub').textContent = `${month} ${fmtNum(totals.agentic.octCount)} · ${fmtMom(totals.agentic.momPct)} · ${t('pay.worth')} ${fmtUsdExact(totals.agentic.octValueUsd)}`;
+  const tf = KPI_TIMEFRAMES.find((entry) => entry.id === state.kpiTf) || KPI_TIMEFRAMES.at(-1);
+  const tfLabel = tf.id === 'all' ? t('pay.allTimeLabel')
+    : tf.months === 1 ? month
+    : t('pay.lastMonths').replace('{n}', String(tf.months));
+  $('kpiCardsLabel').textContent = `${t('pay.cardSpend')} · ${tfLabel}`;
+  $('kpiRampsLabel').textContent = `${t('pay.rampVolume')} · ${tfLabel}`;
+  $('kpiCommerceLabel').textContent = `${t('pay.colCommerce')} · ${tfLabel}`;
+  $('kpiAgenticLabel').textContent = `${t('pay.agenticShort')} · ${tfLabel}`;
+
+  if (tf.id === 'all') {
+    $('kpiCards').textContent = fmtUsdExact(totals.cards.allTimeUsd);
+    $('kpiCardsSub').textContent = `${month} ${fmtUsdExact(totals.cards.octUsd)} · ${fmtMom(totals.cards.momPct)} · ${totals.cards.programs} ${t('pay.programs')}`;
+    $('kpiRamps').textContent = fmtUsdExact(totals.ramps.allTimeUsd);
+    $('kpiRampsSub').textContent = `${month} ${fmtUsdExact(totals.ramps.octUsd)} · ${fmtMom(totals.ramps.momPct)}`;
+    $('kpiCommerce').textContent = fmtUsdExact(totals.commerce.allTimeUsd);
+    $('kpiCommerceSub').textContent = `${month} ${fmtUsdExact(totals.commerce.octUsd)} · ${fmtMom(totals.commerce.momPct)}`;
+    $('kpiAgentic').textContent = fmtNum(totals.agentic.allTimeCount);
+    $('kpiAgenticSub').textContent = `${month} ${fmtNum(totals.agentic.octCount)} · ${fmtMom(totals.agentic.momPct)} · ${t('pay.worth')} ${fmtUsdExact(totals.agentic.octValueUsd)}`;
+    return;
+  }
+
+  if (tf.months === 1) {
+    $('kpiCards').textContent = fmtUsdExact(totals.cards.octUsd);
+    $('kpiCardsSub').textContent = `${fmtMom(totals.cards.momPct)} · ${totals.cards.programs} ${t('pay.programs')}`;
+    $('kpiRamps').textContent = fmtUsdExact(totals.ramps.octUsd);
+    $('kpiRampsSub').textContent = fmtMom(totals.ramps.momPct);
+    $('kpiCommerce').textContent = fmtUsdExact(totals.commerce.octUsd);
+    $('kpiCommerceSub').textContent = fmtMom(totals.commerce.momPct);
+    $('kpiAgentic').textContent = fmtNum(totals.agentic.octCount);
+    $('kpiAgenticSub').textContent = `${fmtMom(totals.agentic.momPct)} · ${t('pay.worth')} ${fmtUsdExact(totals.agentic.octValueUsd)}`;
+    return;
+  }
+
+  const range = kpiRangeLabel(tf.months);
+  $('kpiCards').textContent = fmtUsdExact(kpiWindowSum('cards', tf.months));
+  $('kpiCardsSub').textContent = `${range} · ${totals.cards.programs} ${t('pay.programs')}`;
+  $('kpiRamps').textContent = fmtUsdExact(kpiWindowSum('ramps', tf.months));
+  $('kpiRampsSub').textContent = range;
+  $('kpiCommerce').textContent = '—';
+  $('kpiCommerceSub').textContent = `${t('pay.noMonthlySeries')} · ${month} ${fmtUsdExact(totals.commerce.octUsd)}`;
+  $('kpiAgentic').textContent = '—';
+  $('kpiAgenticSub').textContent = `${t('pay.noMonthlySeries')} · ${month} ${fmtNum(totals.agentic.octCount)}`;
 }
 
 /* --- trend chart ---------------------------------------------------------- */
@@ -444,6 +523,7 @@ async function init() {
     state.monthly = await fetch('/assets/data/payments-monthly.json', { headers: { accept: 'application/json' } })
       .then((res) => (res.ok ? res.json() : null))
       .catch(() => null);
+    renderKpiControls();
     renderKpis();
     renderTrend();
     renderCardControls();
@@ -468,6 +548,7 @@ else init();
    re-rendered here from the loaded snapshot. */
 window.addEventListener('localechange', () => {
   if (!state.data) return;
+  renderKpiControls();
   renderKpis();
   renderCardControls();
   renderCardRanking();
