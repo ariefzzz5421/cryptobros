@@ -8806,8 +8806,8 @@ button,input,select,textarea{font-family:var(--font-body)}
 .f-tl ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .f-tl ol li{position:relative;display:flex;flex-direction:row;align-items:flex-start;gap:12px;padding:12px;margin:0 0 18px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));border-radius:14px;background:var(--ambient-card,transparent);min-width:0}
 .f-tl ol li:last-child{margin-bottom:0}
-.f-tl ol{gap:0!important}.f-tl ol li{margin:0 0 18px!important;padding:12px!important}.f-tl ol li:last-child{margin-bottom:0!important}.f-tl ol li:not(:last-child):before{content:"";position:absolute;left:30px;top:calc(100% - 1px);width:2px;height:20px;background:rgba(56,189,248,.8);border-radius:0}
-.f-tl ol li .f-tl-ico{flex:0 0 36px;width:36px;height:36px;align-self:flex-start;border-radius:10px;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid;position:relative;background:var(--surface)}
+.f-tl ol{gap:0!important}.f-tl ol li{margin:0 0 18px!important;padding:12px!important}.f-tl ol li:last-child{margin-bottom:0!important}.f-tl ol li:not(:last-child):before{content:"";position:absolute;left:28px;top:calc(100% - 1px);width:2px;height:20px;background:rgba(56,189,248,.8);border-radius:0}
+.f-tl ol li .f-tl-ico{flex:0 0 32px;width:32px;height:32px;align-self:flex-start;border-radius:10px;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid;position:relative;background:var(--surface)}
 .f-tl ol li .f-tl-ico svg{width:18px;height:18px;flex:0 0 auto}
 /* Image logo: one clean squircle, zero inner padding/moat. Solid dark
    backing fills transparent corners (e.g. Hyperliquid's teal circle,
@@ -8820,7 +8820,7 @@ button,input,select,textarea{font-family:var(--font-body)}
 .f-tl-main b{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
 .f-tl-main small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
 .f-tl ol li .f-tl-yr{flex:0 0 auto;margin:1px 0 0;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.f-tl-yr.now{color:#34d399;border-color:rgba(52,211,153,.45)}
+.f-tl-yr.now{color:#fff;border-color:transparent;background:linear-gradient(135deg,#38bdf8,#34d399)}
 /* Funding on phone (akk 26 Dec 2026): backer pills stay on ONE line
    and scroll sideways inside their column instead of wrapping into a
    ragged stack; Round + Amount stay fixed and visible. Same for the

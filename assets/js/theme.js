@@ -254,6 +254,11 @@ function initFounderPfps() {
    Upcoming pages ship Google favicons at sz=64, too soft at that size.
    Upgrade those to sz=128 (Airdrop rows already request 128). */
 function initTimelineLogos() {
+  const hideDash = () => document.querySelectorAll('.f-tl-yr').forEach((el) => {
+    if (/^[\u2014\u2013-]$/.test(el.textContent.trim())) el.style.display = 'none';
+  });
+  hideDash();
+  if (!window.__fTlDashObs) { window.__fTlDashObs = new MutationObserver(hideDash); window.__fTlDashObs.observe(document.body, { childList: true, subtree: true }); }
   document.querySelectorAll('.f-tl-ico img').forEach((img) => {
     if (img.src.includes('google.com/s2/favicons') && img.src.includes('sz=64')) {
       img.src = img.src.replace('sz=64', 'sz=128');
