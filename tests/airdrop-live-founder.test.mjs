@@ -25,15 +25,18 @@ test('founder track record covers every airdrop case',()=>{
   assert.match(article,/f-tl/);
 });
 
-test('timeline line is one colour and airdrop timeline carries firm + token logos',()=>{
+test('founder timeline is tidy columns with role under the name, firm + token logos',()=>{
   const css=read('assets/css/style.css');
-  // connector strictly outside icon boxes: per-row 2px segment from the
-  // icon bottom edge (top:36px) to the next icon top edge, no line
-  // running behind/through the tiles
+  // equal column grid (2 across on phone), each stop its own column
+  // card: logo top, name, role under the name, year pill top-right;
+  // no connector line in column layout
   assert.doesNotMatch(css,/\.f-tl ol:before/);
-  assert.match(css,/\.f-tl ol li:not\(:last-child\):before\{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:rgba\(56,189,248,\.8\)\}/);
-  assert.match(css,/\.f-tl ol li\{position:relative;display:flex;align-items:stretch;gap:16px;padding:0\}/);
-  assert.match(css,/\.f-tl ol li \.f-tl-main\{flex:1;min-width:0;padding:1px 0 22px\}/);
+  assert.match(css,/\.f-tl ol\{[^}]*display:grid;grid-template-columns:repeat\(auto-fill,minmax\(148px,1fr\)\);gap:10px\}/);
+  assert.match(css,/\.f-tl ol li\{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;/);
+  assert.match(css,/\.f-tl ol li:not\(:last-child\):before\{content:none;display:none\}/);
+  assert.match(css,/\.f-tl ol li \.f-tl-main\{flex:none;width:100%;min-width:0;padding:0\}/);
+  assert.match(css,/\.f-tl-main small\{display:block;[^}]*margin-top:2px;/);
+  assert.match(css,/\.f-tl ol li \.f-tl-yr\{position:absolute;top:12px;right:12px;/);
   // brand logos full-bleed in one 36px squircle (smaller than the
   // 44px/40px founder PFP), zero inner moat
   assert.match(css,/\.f-tl ol li \.f-tl-ico\{flex:0 0 36px;width:36px;height:36px;[^}]*border-radius:10px;overflow:hidden;padding:0;/);
@@ -125,4 +128,13 @@ test('narrative run and sources are flat collapsibles, nothing removed',()=>{
   assert.match(css,/section\.panel\.doc-flat \{[^}]*background: transparent; border: 0; border-top: 1px solid/);
   assert.match(css,/\.doc-flat \.doc-factor \{[^}]*border: 0; border-top: 1px solid/);
   assert.match(css,/\.doc-flat \.case-source-row \{[^}]*border: 0; border-top: 1px solid[^}]*background: transparent;/);
+});
+
+test('funding backers scroll sideways on phone instead of wrapping',()=>{
+  const css=read('assets/css/style.css');
+  assert.match(css,/@media \(max-width:40rem\)\{[\s\S]*?\.funding \.backers\{flex-wrap:nowrap;overflow-x:auto;/);
+  assert.match(css,/\.funding \.backer\{flex:0 0 auto;white-space:nowrap\}/);
+  assert.match(css,/\.funding \.fund-head,\.funding \.fund-row\{grid-template-columns:96px 56px minmax\(0,1fr\);/);
+  assert.match(css,/\.backer-chips\{flex-wrap:nowrap;overflow-x:auto;/);
+  assert.match(css,/\.funding-table-wrap\{overflow-x:auto;/);
 });

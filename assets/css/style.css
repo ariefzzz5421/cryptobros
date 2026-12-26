@@ -8793,21 +8793,19 @@ button,input,select,textarea{font-family:var(--font-body)}
 .founder-id small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
 .founder-x{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--ink)}
 .founder-x svg{width:15px;height:15px}
-/* Founder timeline: 36px icon tiles, deliberately smaller than the
-   founder PFP (44px Airdrop / 40px Upcoming). Connector strictly
-   OUTSIDE the icon boxes and
-   brand logos full-bleed in one squircle. Each row is flex stretch;
-   the 2px segment starts at the icon's bottom edge (top:36px) and
-   ends at the row bottom, which is the next icon's top edge, because
-   row spacing lives on the text column (padding-bottom), not the row.
-   No continuous line runs behind/through the tiles. Higher
-   specificity (.f-tl ol li ...) beats the inline timeline styles in
-   the static Upcoming detail pages. */
+/* Founder timeline as tidy columns (akk 26 Dec 2026): each stop is
+   its own column card in an equal grid (2 across on phone) - 36px
+   logo tile on top (still smaller than the 44px/40px founder PFP,
+   full-bleed squircle), name below it, role under the name, year
+   pill in the top-right corner. No connector line in column layout.
+   Higher specificity (.f-tl ol li ...) beats the inline timeline
+   styles in the static Upcoming detail pages. Applies to every
+   Founder & Track Record: 29 Upcoming details + 31 Airdrop cases. */
 .f-tl{margin:14px 0 4px}
 .f-tl-h{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-.f-tl ol{list-style:none;margin:0;padding:0}
-.f-tl ol li{position:relative;display:flex;align-items:stretch;gap:16px;padding:0}
-.f-tl ol li:not(:last-child):before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:rgba(56,189,248,.8)}
+.f-tl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.f-tl ol li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));border-radius:14px;background:var(--ambient-card,transparent);min-width:0}
+.f-tl ol li:not(:last-child):before{content:none;display:none}
 .f-tl ol li .f-tl-ico{flex:0 0 36px;width:36px;height:36px;align-self:flex-start;border-radius:10px;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid;position:relative;background:var(--surface)}
 .f-tl ol li .f-tl-ico svg{width:18px;height:18px;flex:0 0 auto}
 /* Image logo: one clean squircle, zero inner padding/moat. Solid dark
@@ -8816,12 +8814,28 @@ button,input,select,textarea{font-family:var(--font-body)}
 .f-tl ol li .f-tl-ico.has-logo,.f-tl ol li .f-tl-ico:has(>img){background:#0d1117!important}
 .f-tl ol li .f-tl-ico.has-logo svg,.f-tl ol li .f-tl-ico:has(>img) svg{opacity:0}
 .f-tl ol li .f-tl-ico img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;padding:0;background:transparent;transform:scale(1.18)}
-.f-tl ol li .f-tl-main{flex:1;min-width:0;padding:1px 0 22px}
-.f-tl ol li:last-child .f-tl-main{padding-bottom:2px}
-.f-tl-main b{display:block;font-size:14px;line-height:1.3}
-.f-tl-main small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
-.f-tl ol li .f-tl-yr{flex:0 0 auto;align-self:flex-start;margin-top:1px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.f-tl ol li .f-tl-main{flex:none;width:100%;min-width:0;padding:0}
+.f-tl ol li:last-child .f-tl-main{padding-bottom:0}
+.f-tl-main b{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.f-tl-main small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
+.f-tl ol li .f-tl-yr{position:absolute;top:12px;right:12px;margin:0;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .f-tl-yr.now{color:#34d399;border-color:rgba(52,211,153,.45)}
+/* Funding on phone (akk 26 Dec 2026): backer pills stay on ONE line
+   and scroll sideways inside their column instead of wrapping into a
+   ragged stack; Round + Amount stay fixed and visible. Same for the
+   Airdrop funding table chips. Page itself never scrolls sideways. */
+@media (max-width:40rem){
+.funding .fund-head,.funding .fund-row{grid-template-columns:96px 56px minmax(0,1fr);gap:8px}
+.funding .fund-row>*{min-width:0}
+.funding .fund-row .rd b{overflow-wrap:anywhere}
+.funding .backers{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-width:100%;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.funding .backers::-webkit-scrollbar{display:none}
+.funding .backer{flex:0 0 auto;white-space:nowrap}
+.funding-table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.backer-chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.backer-chips::-webkit-scrollbar{display:none}
+.backer-chip{flex:0 0 auto;white-space:nowrap}
+}
 .founder-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
 /* Founder X profile photo over initials (initials remain the fallback) */
