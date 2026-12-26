@@ -14,9 +14,9 @@ body{color:var(--ink);margin:0;font-family:Inter,system-ui,sans-serif}
 .card h2{margin:0 0 12px;font-size:18px}.actions{display:flex;gap:8px;flex-wrap:wrap}
 .btn,.actions a,.actions button{min-height:38px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:650;cursor:pointer;font-size:13px}
 .btn:hover,.actions a:hover,.actions button:hover{border-color:#3B82F6;color:var(--seq-mid)}
-.code-wrap{position:relative}.code-wrap pre{overflow-x:auto;font-size:12px;font-family:'JetBrains Mono',monospace;padding:12px;padding-right:76px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink);white-space:pre}
-.copy-code{position:absolute;top:8px;right:8px}
-details{margin-top:12px}summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
+.code-wrap{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:stretch;margin-top:10px}.code-wrap:first-of-type{margin-top:0}.code-wrap pre{overflow-x:auto;font-size:12px;font-family:'JetBrains Mono',monospace;padding:12px;margin:0;border-radius:8px 0 0 8px;background:var(--surface-2);border:1px solid var(--border);border-right:0;color:var(--ink);white-space:pre}
+.copy-code{display:flex;align-items:flex-start;justify-content:center;padding-top:10px;border-radius:0 8px 8px 0;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);cursor:pointer}.copy-code svg{width:16px;height:16px}.copy-code:hover{color:#3B82F6;border-color:#3B82F6}.copy-code.is-copied{color:#34d399}
+.copy-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;min-height:38px;padding:0}.copy-icon-btn svg{width:16px;height:16px}.copy-icon-btn.is-copied{color:#34d399;border-color:#34d399}
 .search{position:relative;margin-top:16px}.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
 .search input{width:100%;min-height:48px;padding:12px 14px 12px 42px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:16px}
 .endpoint{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--border-2)}
@@ -39,10 +39,9 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:650;min-height:44px;d
 <div class="page-actions"><button class="btn" type="button" data-preview="/api/v1/routes">Route catalog</button><button class="btn" type="button" data-preview="/api/v1/openapi.json">OpenAPI 3.1</button></div></div>
 <section class="card"><h2>Quick start</h2>
 <div class="code-wrap"><pre id="quick1">curl https://cryptobros-maps.vercel.app/api/v1/tokenomics/bitcoin
-curl "https://cryptobros-maps.vercel.app/api/v1/cases?limit=5"</pre><button class="btn copy-code" data-copy-target="quick1">Copy</button></div>
+curl "https://cryptobros-maps.vercel.app/api/v1/cases?limit=5"</pre><button class="copy-code" type="button" data-copy-target="quick1" data-icon-only="1" aria-label="Copy code" title="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
 <div class="code-wrap"><pre id="quick2">const r = await fetch('https://cryptobros-maps.vercel.app/api/v1/tokenomics');
-const { data } = await r.json();</pre><button class="btn copy-code" data-copy-target="quick2">Copy</button></div>
-<details><summary>Query parameters</summary><p class="muted"><code>?limit=</code> <code>?offset=</code> <code>?search=</code> · Token detail: <code>?days=1|7|30|90|365|1825|max</code></p></details>
+const { data } = await r.json();</pre><button class="copy-code" type="button" data-copy-target="quick2" data-icon-only="1" aria-label="Copy code" title="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
 </section>
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="q" type="search" aria-label="Search endpoints" autocomplete="off"></div>
@@ -58,7 +57,7 @@ const { data } = await r.json();</pre><button class="btn copy-code" data-copy-ta
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let ENDPOINTS=[],previewPath='',previewText='';
-const COPIED_LABEL={en:'Copied',id:'Disalin',zh:'已复制',ja:'コピー済み'};const CHECK_ICON='<svg class="copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';async function copyText(text,btn){try{await navigator.clipboard.writeText(text);if(!btn.dataset.origHtml)btn.dataset.origHtml=btn.innerHTML;btn.innerHTML=CHECK_ICON+'<span>'+(COPIED_LABEL[document.documentElement.lang]||'Copied')+'</span>';btn.classList.add('is-copied');clearTimeout(btn._copyTimer);btn._copyTimer=setTimeout(()=>{btn.innerHTML=btn.dataset.origHtml;btn.classList.remove('is-copied')},1600)}catch{btn.classList.add('is-copy-failed');setTimeout(()=>btn.classList.remove('is-copy-failed'),1600)}}
+const COPIED_LABEL={en:'Copied',id:'Disalin',zh:'已复制',ja:'コピー済み'};const CHECK_ICON='<svg class="copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';async function copyText(text,btn){try{await navigator.clipboard.writeText(text);if(!btn.dataset.origHtml)btn.dataset.origHtml=btn.innerHTML;btn.innerHTML=btn.dataset.iconOnly?CHECK_ICON:CHECK_ICON+'<span>'+(COPIED_LABEL[document.documentElement.lang]||'Copied')+'</span>';btn.classList.add('is-copied');clearTimeout(btn._copyTimer);btn._copyTimer=setTimeout(()=>{btn.innerHTML=btn.dataset.origHtml;btn.classList.remove('is-copied')},1600)}catch{btn.classList.add('is-copy-failed');setTimeout(()=>btn.classList.remove('is-copy-failed'),1600)}}
 document.querySelectorAll('[data-copy-target]').forEach(b=>b.onclick=()=>copyText(document.getElementById(b.dataset.copyTarget).textContent,b));
 async function openPreview(path){
  previewPath=path;const box=document.getElementById('preview');box.classList.add('open');box.setAttribute('aria-hidden','false');
@@ -81,7 +80,7 @@ function render(){
  const rows=ENDPOINTS.filter(e=>!q||(e.path+' '+e.description).toLowerCase().includes(q));
  document.getElementById('list').innerHTML=rows.length?rows.map(e=>`<div class="endpoint">
  <span class="method">GET</span><span class="path" title="${esc(e.path)}">${esc(e.path)}</span>
- <span class="actions"><button type="button" data-copy="${esc(location.origin+e.path)}">Copy</button><button type="button" data-open-preview="${esc(e.path)}">Preview</button><a href="${esc(e.page)}">Page</a></span>
+ <span class="actions"><button type="button" class="copy-icon-btn" data-icon-only="1" aria-label="Copy endpoint" title="Copy" data-copy="${esc(location.origin+e.path)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" data-open-preview="${esc(e.path)}">Preview</button><a href="${esc(e.page)}">Page</a></span>
  <span class="desc" title="${esc(e.description)}">${esc(e.description)}</span></div>`).join(''):'<p class="muted">No endpoints match.</p>';
  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText(b.dataset.copy,b));
  document.querySelectorAll('[data-open-preview]').forEach(b=>b.onclick=()=>openPreview(b.dataset.openPreview));
