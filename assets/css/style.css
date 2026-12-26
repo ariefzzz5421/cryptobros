@@ -9142,3 +9142,19 @@ button.heat-kpi:hover { border-color: var(--accent-28); background: var(--surfac
   #heatmap .panel-tools .select-box { width: 100%; }
   #heatmap .panel-tools .select-box select { width: 100%; }
 }
+
+/* Heatmap Live Now / Case History */
+#heatmap{padding-bottom:max(6.5rem,calc(env(safe-area-inset-bottom) + 5rem))}
+#heatmap .panel-tools{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}
+#heatmap .panel-tools::-webkit-scrollbar{display:none}
+#heatmap .seg{flex:none;flex-wrap:nowrap;width:auto}
+#heatmap .seg-btn{flex:none;white-space:nowrap}
+.heat-chip{flex:none;min-height:40px;padding:0 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink-2);font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.heat-chip.is-on{background:var(--seq-mid);color:var(--accent-ink);font-weight:700}
+.heat-sheet-backdrop{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:290}
+.heat-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:max(1rem,env(safe-area-inset-bottom));width:min(520px,calc(100vw - 24px));max-height:72dvh;overflow:auto;z-index:291;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 24px 60px rgb(0 0 0/.35)}
+.heat-sheet h3{font-family:var(--font-display,inherit);margin:0 36px 12px 0}.heat-sheet h3 span{color:var(--muted)}
+.heat-sheet h4{margin:16px 0 8px}.heat-sheet-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:var(--ink-05);color:var(--ink);font-size:22px;cursor:pointer}
+.heat-sheet-note{color:var(--ink-2);line-height:1.55;font-size:13px}
+@media(max-width:640px){.heat-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.heat-kpi-sub{white-space:normal}}
+.heat-kpi-value{display:flex;align-items:center;gap:7px}.heat-kpi-ico{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none}

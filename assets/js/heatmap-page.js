@@ -20,6 +20,8 @@ const state = {
   changeField: '24h',
   memeView: 'map',
   metric: 'vol',
+  mode: 'live', lens: 'price', excl: false, era: 'all',
+  cases: [], btcChange: {},
   count: 40,
   refreshing: false,
 };
@@ -36,37 +38,54 @@ function status(text, kind = 'busy', source = '') {
   if (dotEl) dotEl.className = `dot ${kind}`;
 }
 
-function renderHeatmap() {
-  const coins = state.coins;
-  if (!coins.length) return;
 
-  renderDivLegend($('memeLegend'), state.changeField);
-  renderHeatKpis(coins);
+const norm=(x)=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function matchCase(coin){return state.cases.find(c=>c.coingeckoId&&coin.id&&c.coingeckoId===coin.id)||state.cases.find(c=>norm(c.symbol)===norm(coin.sym)&&norm(c.name)===norm(coin.name))||null;}
+function visibleCoins(){let c=[...state.coins]; if(state.excl)c=c.filter(x=>!['DOGE','SHIB'].includes(x.sym)); return c;}
+function eraOf(c){const y=+(String(c.peakDate||'').slice(0,4)); return y<=2021?'2021':y<=2023?'2022-23':String(y);}
+function caseRows(){return state.cases.filter(c=>c.peakMarketCapUsd>0&&(state.era==='all'||eraOf(c)===state.era)).map(c=>{
+ const live=state.coins.slice(0,40).find(x=>(c.coingeckoId&&x.id===c.coingeckoId)||(norm(x.sym)===norm(c.symbol)&&norm(x.name)===norm(c.name)));
+ const cur=live?.mcap||c.currentMarketCapUsd||null;
+ const dd=cur&&c.peakMarketCapUsd?(cur/c.peakMarketCapUsd-1)*100:null;
+ return {...c,sym:c.symbol,vol:c.peakMarketCapUsd,mcap:cur||0,price:null,ch24h:dd,athPct:dd,_case:c,_live:!!live,_dd:dd};});}
+function survivalBg(c){const dd=c._dd; if(dd==null||c._case.currentStatus==='dead'&&dd<=-95)return '#7f1d1d';
+ if(dd<=-95)return '#991b1b'; if(dd<=-70)return '#92400e'; if(dd<=-40)return '#475569'; return '#2563eb';}
+function closeSheet(){$('heatSheet').hidden=true;$('heatSheetBackdrop').hidden=true;}
+function openSheet(html){const sh=$('heatSheet');sh.innerHTML=`<button class="heat-sheet-x" type="button" aria-label="Close">×</button>${html}`;sh.hidden=false;$('heatSheetBackdrop').hidden=false;sh.querySelector('.heat-sheet-x').onclick=closeSheet;}
+const esc=(x)=>String(x??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function peekLive(coin){const c=matchCase(coin);const turn=coin.mcap?coin.vol/coin.mcap*100:null;
+ const then=c?`<h4>Then vs Now</h4><dl class="tip-grid"><dt>Peak era</dt><dd>${esc(String(c.peakDate||'—').slice(0,4))}</dd><dt>Peak MCap</dt><dd class="num">${fmtUsd(c.peakMarketCapUsd)}</dd><dt>Current vs Peak</dt><dd class="num">${c.peakMarketCapUsd&&coin.mcap?fmtPct((coin.mcap/c.peakMarketCapUsd-1)*100,1):'—'}</dd></dl><a class="command-link" href="/cases/${esc(c.id)}/">Open Case Study →</a>`:'';
+ openSheet(`<h3>${esc(coin.name)} <span>${esc(coin.sym)}</span></h3><dl class="tip-grid"><dt>MCap</dt><dd class="num">${fmtUsd(coin.mcap)}</dd><dt>24h Vol</dt><dd class="num">${fmtUsd(coin.vol)}</dd><dt>Vol/MCap</dt><dd class="num">${turn==null?'—':turn.toFixed(2)+'%'}</dd><dt>Price %</dt><dd class="num">${fmtPct(coin[CHANGE_FIELDS[state.changeField].key],1)}</dd><dt>% from ATH</dt><dd class="num">${fmtPct(coin.athPct,1)}</dd></dl>${then}<p><a class="command-link" href="${tokenDetailHref(coin)}">Token page →</a></p>`);}
+function peekCase(row){const c=row._case;openSheet(`<h3>${esc(c.name)} <span>${esc(c.symbol)}</span></h3><dl class="tip-grid"><dt>Peak Date</dt><dd>${esc(c.peakDate||'—')}</dd><dt>Peak MCap</dt><dd class="num">${fmtUsd(c.peakMarketCapUsd)}</dd><dt>Chain</dt><dd>${esc(c.chain||'—')}</dd><dt>Survival</dt><dd>${row._live?'Still in live Top-40':row._dd==null?'Unmatched / Inactive':fmtPct(row._dd,1)+' vs peak'}</dd></dl><p class="heat-sheet-note">${esc(c.studyNote||c.currentStatus||'')}</p><a class="command-link" href="/cases/${esc(c.id)}/">Open Case Study →</a>`);}
+function renderHeatmap() {
+  const coins = visibleCoins();
+  if (!state.coins.length && state.mode==='live') return;
+  const history = state.mode==='history';
+  renderDivLegend($('memeLegend'), state.changeField, history?'survival':state.lens);
+  if(history) renderHistoryKpis(); else renderHeatKpis(coins);
   const sub = $('heatSub');
-  if (sub) sub.textContent = state.metric === 'mcap'
-    ? t('heat.subMcap', 'Area = market cap. Color = price change.')
-    : t('heat.subVol', 'Area = 24h volume. Color = price change.');
+  if (sub) sub.textContent = history ? 'Archive view: Area = individual peak mcap · Color = survival vs current'
+    : `Top-${state.count} basket${state.excl?' excl. DOGE/SHIB':''} · Area = ${state.metric==='turnover'?'Vol/MCap turnover':state.metric==='mcap'?'market cap':'24h volume'} · Color = ${state.lens==='ath'?'% from ATH':state.lens==='btc'?'vs BTC':'price change'}.`;
 
   if (state.memeView === 'map') {
     $('treemap').hidden = false;
     $('memeTable').hidden = true;
-    renderTreemap($('treemap'), coins, {
-      tooltip: $('memeTip'),
-      changeField: state.changeField,
-      limit: state.count,
-      metric: state.metric,
-      onSelect: (coin) => { location.href = tokenDetailHref(coin); },
+    if(history){const rows=caseRows();const colorFn=(c)=>c._dd; colorFn.bg=survivalBg;
+      renderTreemap($('treemap'),rows,{tooltip:$('memeTip'),changeField:'24h',limit:rows.length,metric:'vol',colorFn,
+        pctLabelOf:(c)=>c._dd==null?'Unmatched / Inactive':fmtPct(c._dd,0),onSelect:peekCase});}
+    else renderTreemap($('treemap'), coins, {
+      tooltip: $('memeTip'), changeField: state.changeField, limit: state.count,
+      metric: state.metric, colorLens: state.lens,
+      btcChange: state.btcChange[state.changeField] ?? null, onSelect: peekLive,
     });
   } else {
     $('treemap').hidden = true;
     $('memeTable').hidden = false;
-    renderCoinTable($('memeTable'), coins, state.count, {
-      onSelect: (coin) => { location.href = tokenDetailHref(coin); },
-      hrefFor: tokenDetailHref,
-    });
+    if(history){const rows=caseRows();renderCoinTable($('memeTable'),rows,rows.length,{onSelect:peekCase});}
+    else renderCoinTable($('memeTable'), coins, state.count, { onSelect: peekLive, hrefFor: tokenDetailHref });
   }
 
-  renderMemeInsights(coins);
+  $('memeInsights').hidden=history; if(!history) renderMemeInsights(coins);
 }
 
 
@@ -89,25 +108,38 @@ function renderHeatKpis(coins) {
   const card = (label, value, sub, coin) => {
     const node = el(coin ? 'button' : 'div', { class: 'heat-kpi', type: coin ? 'button' : null },
       el('span', { class: 'heat-kpi-label' }, label),
-      el('strong', { class: 'heat-kpi-value num' }, value),
+      el('strong', { class: 'heat-kpi-value num' },
+        coin?.image ? el('img',{class:'heat-kpi-ico',src:coin.image,alt:'',width:'22',height:'22',loading:'lazy',onerror:e=>{e.currentTarget.remove();}}) : null,
+        value),
       el('span', { class: 'heat-kpi-sub num' }, sub));
-    if (coin) node.addEventListener('click', () => { location.href = tokenDetailHref(coin); });
+    if (coin) node.addEventListener('click', () => peekLive(coin));
     return node;
   };
+  const totalMcap=top.reduce((s,c)=>s+(c.mcap||0),0); const turn=totalMcap?totalVol/totalMcap*100:0;
+  const label=turn>=10?'Active':turn>=4?'Moderate':'Quiet';
+  const outlier=[...top].filter(c=>c.mcap>0).sort((a,b)=>b.vol/b.mcap-a.vol/a.mcap)[0];
+  const leader=[...top].sort((a,b)=>b.vol-a.vol)[0];
   g.append(
-    card(t('heat.totalVol', 'Total 24h volume'), fmtUsd(totalVol), `Top ${top.length}`),
-    card(t('heat.breadth', 'Breadth'), `${gainers.length}↑ · ${losers.length}↓`,
-      `${upPct.toFixed(0)}% ${t('heat.up', 'up')} · ${t(field.labelKey, field.label)}`),
-    card(t('heat.topGainer', 'Top gainer'), best ? best.sym : '—',
-      best ? fmtPct(best[field.key], 1) : '—', best),
-    card(t('heat.topLoser', 'Top loser'), worst ? worst.sym : '—',
-      worst ? fmtPct(worst[field.key], 1) : '—', worst),
+    card('Basket Volume', fmtUsd(totalVol), `Top ${top.length} basket · Vol/MCap ${turn.toFixed(2)}% · ${label}`),
+    card('Largest Volume', leader?leader.sym:'—', leader?fmtUsd(leader.vol):'—', leader),
+    card('Coins Up', `${gainers.length}/${withCh.length}`, `${upPct.toFixed(0)}% up · ${t(field.labelKey, field.label)}`),
+    card('Top Turnover / Outlier', outlier?outlier.sym:'—', outlier?`Vol/MCap ${(outlier.vol/outlier.mcap*100).toFixed(2)}% · ${fmtPct(outlier[field.key],1)}`:'—', outlier),
   );
   const bar = el('div', { class: 'heat-breadth-bar', 'aria-hidden': 'true' },
     el('span', { style: { width: `${upPct}%` } }));
   g.append(bar);
 }
 
+
+function renderHistoryKpis(){const g=$('memeKpis');const rows=caseRows();const dds=rows.map(r=>r._dd).filter(Number.isFinite).sort((a,b)=>a-b);
+ const med=dds.length?dds[Math.floor(dds.length/2)]:null;
+ const chains={};rows.forEach(r=>{if(r.chain)chains[r.chain]=(chains[r.chain]||0)+1;});
+ const dom=Object.entries(chains).sort((a,b)=>b[1]-a[1])[0];
+ g.innerHTML='';const card=(l,v,sub)=>el('div',{class:'heat-kpi'},el('span',{class:'heat-kpi-label'},l),el('strong',{class:'heat-kpi-value num'},v),el('span',{class:'heat-kpi-sub num'},sub));
+ g.append(card('Cases Shown',String(rows.length),state.era==='all'?'All Eras':state.era),
+  card('Still in Live Top-40',String(rows.filter(r=>r._live).length),'matched live'),
+  card('Median Drawdown',med==null?'—':fmtPct(med,1),'vs individual peak'),
+  card('Dominant Chain',dom?dom[0]:'—',dom?`${dom[1]} cases`:'—'));}
 /* Kartu insight di bawah heatmap — dipindah dari app.js apa adanya. */
 function renderMemeInsights(coins) {
   const g = $('memeInsights');
@@ -195,6 +227,18 @@ function wireControls() {
     });
   }
 
+
+  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{state.mode=b.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('is-on',x===b));
+    const h=state.mode==='history'; $('eraSeg').hidden=!h; $('areaSeg').hidden=h; $('colorSeg').hidden=h; $('exclChip').hidden=h;
+    closeSheet(); renderHeatmap();}));
+  document.querySelectorAll('[data-lens]').forEach(b=>b.addEventListener('click',()=>{state.lens=b.dataset.lens;
+    document.querySelectorAll('[data-lens]').forEach(x=>x.classList.toggle('is-on',x===b)); renderHeatmap();}));
+  document.querySelectorAll('[data-era]').forEach(b=>b.addEventListener('click',()=>{state.era=b.dataset.era;
+    document.querySelectorAll('[data-era]').forEach(x=>x.classList.toggle('is-on',x===b)); renderHeatmap();}));
+  $('exclChip')?.addEventListener('click',e=>{state.excl=!state.excl;e.currentTarget.classList.toggle('is-on',state.excl);
+    e.currentTarget.setAttribute('aria-pressed',String(state.excl)); renderHeatmap();});
+  $('heatSheetBackdrop')?.addEventListener('click',closeSheet);
   $('heatRefresh')?.addEventListener('click', () => refreshHeatmap());
 
   document.querySelectorAll('[data-view]').forEach((b) => {
@@ -206,12 +250,7 @@ function wireControls() {
   });
 
   observeWidth($('treemap'), () => {
-    if (state.coins.length && state.memeView === 'map') {
-      renderTreemap($('treemap'), state.coins, {
-        tooltip: $('memeTip'), changeField: state.changeField, limit: state.count, metric: state.metric,
-        onSelect: (coin) => { location.href = tokenDetailHref(coin); },
-      });
-    }
+    if ((state.coins.length||state.mode==='history') && state.memeView === 'map') renderHeatmap();
   });
 }
 
@@ -238,7 +277,12 @@ async function refreshHeatmap() {
 async function boot() {
   status(t('home.loadingMarketData'), 'busy');
   try {
-    state.coins = await fetchMemecoins({ limit: 100 });
+    const [coins,cases,btc]=await Promise.allSettled([fetchMemecoins({limit:100}),
+      fetch('/assets/data/memecoin-study.json').then(r=>r.json()),
+      fetch('/api/v1/tokenomics/bitcoin').then(r=>r.json())]);
+    state.coins=coins.status==='fulfilled'?coins.value:[];
+    if(cases.status==='fulfilled')state.cases=cases.value.cases||[];
+    if(btc.status==='fulfilled')state.btcChange={'24h':btc.value.data?.change24hPct,'7d':btc.value.data?.profile?.priceChangePct?.['7d']};
   } catch (e) {
     console.warn('memecoin request failed', e);
     state.coins = [];

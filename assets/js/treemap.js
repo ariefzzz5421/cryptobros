@@ -24,6 +24,8 @@ const periodLabel = (field) => t(field.labelKey, field.label);
 
 export function renderTreemap(container, coins, {
   tooltip, changeField = '24h', limit = 40, onSelect, metric = 'vol',
+  colorLens = 'price', btcChange = null, colorFn = null, valueFn = null,
+  pctLabelOf = null, valueLabelOf = null,
 } = {}) {
   container.innerHTML = '';
   const field = CHANGE_FIELDS[changeField] || CHANGE_FIELDS['24h'];
@@ -32,11 +34,13 @@ export function renderTreemap(container, coins, {
   const h = Math.max(320, container.clientHeight || 460);
 
   const metricKey = metric === 'mcap' ? 'mcap' : 'vol';
+  const valueFor = (c) => valueFn ? valueFn(c)
+    : metric === 'turnover' ? (c.mcap > 0 ? c.vol / c.mcap : 0) : c[metricKey];
   const items = coins
-    .filter((c) => c[metricKey] > 0)
-    .sort((a, b) => b[metricKey] - a[metricKey])
+    .filter((c) => valueFor(c) > 0)
+    .sort((a, b) => valueFor(b) - valueFor(a))
     .slice(0, limit)
-    .map((c) => ({ value: c[metricKey], coin: c }));
+    .map((c) => ({ value: valueFor(c), coin: c }));
 
   if (!items.length) {
     container.append(el('p', { class: 'note' }, t('home.memeVolumeUnavailable')));
@@ -49,10 +53,14 @@ export function renderTreemap(container, coins, {
   tiles.forEach((tile, tileIndex) => {
     const c = tile.coin;
     const image = /^https?:\/\//i.test(c.image || '') ? c.image : '';
-    const pct = c[field.key];
-    const bg = divColor(pct, field.cap);
-    const fg = inkOn(bg);
-    const share = c[metricKey] / totalMetric;
+    const pct = colorFn ? colorFn(c)
+      : colorLens === 'ath' ? c.athPct
+      : colorLens === 'btc' ? (Number.isFinite(c[field.key]) && Number.isFinite(btcChange) ? c[field.key] - btcChange : null)
+      : c[field.key];
+    const cap = colorLens === 'ath' && !colorFn ? 100 : field.cap;
+    const bg = colorFn?.bg ? colorFn.bg(c) : divColor(pct, cap);
+    const fg = inkOn(bg.startsWith('#') ? bg : '#334155');
+    const share = tile.value / totalMetric;
 
     const node = el('div', {
       class: 'tile',
@@ -87,7 +95,7 @@ export function renderTreemap(container, coins, {
         }) : null,
         el('span', { class: 'tile-sym' }, c.sym),
         el('span', { class: 'tile-pct' }, fmtPct(pct, 1)),
-        el('span', { class: 'tile-vol' }, `${fmtPrice(c.price)} · ${fmtUsd(c[metricKey], 1)}`),
+        el('span', { class: 'tile-vol' }, pctLabelOf ? pctLabelOf(c) : metric === 'turnover' ? `Vol/MCap ${(valueFor(c) * 100).toFixed(2)}%` : `${fmtPrice(c.price)} · ${fmtUsd(c[metricKey])}`),
       ].filter(Boolean));
     } else if (mid) {
       node.append(...[
@@ -153,7 +161,7 @@ const sign = (v) => (!Number.isFinite(v) ? '' : v >= 0 ? 'up' : 'down');
 
 /* ---------------- Legenda diverging ---------------- */
 
-export function renderDivLegend(container, changeField = '24h') {
+export function renderDivLegend(container, changeField = '24h', colorLens = 'price') {
   const field = CHANGE_FIELDS[changeField] || CHANGE_FIELDS['24h'];
   container.innerHTML = '';
   const bar = el('div', { class: 'legend-bar' });
@@ -161,11 +169,16 @@ export function renderDivLegend(container, changeField = '24h') {
   bar.append(el('span', { style: { background: PALETTE.divMid } }));
   for (const c of PALETTE.divUp) bar.append(el('span', { style: { background: c } }));
 
+  const cap = colorLens === 'ath' ? 100 : field.cap;
+  const title = colorLens === 'ath' ? '% from ATH'
+    : colorLens === 'btc' ? `vs BTC · ${periodLabel(field)}`
+    : colorLens === 'survival' ? 'Survival / drawdown vs peak'
+    : t('home.changeLegend').replace('{field}', periodLabel(field));
   container.append(
-    el('span', { class: 'legend-title' }, t('home.changeLegend').replace('{field}', periodLabel(field))),
-    el('span', { class: 'legend-end' }, `≤ −${field.cap}%`),
+    el('span', { class: 'legend-title' }, title),
+    el('span', { class: 'legend-end' }, colorLens === 'survival' ? 'Collapsed −95%+' : `≤ −${cap}%`),
     bar,
-    el('span', { class: 'legend-end' }, `≥ +${field.cap}%`),
+    el('span', { class: 'legend-end' }, colorLens === 'survival' ? 'Still live / near peak' : `≥ +${cap}%`),
     el('span', { class: 'legend-note' }, t('home.legendUpDown')),
   );
 }

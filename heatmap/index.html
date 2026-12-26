@@ -42,9 +42,28 @@
             <option value="7d">7d</option>
           </select>
         </label>
-        <div class="seg" role="group" aria-label="Tile area">
+        <div class="seg" role="group" aria-label="Mode">
+          <button class="seg-btn is-on" data-mode="live" type="button">Live Now</button>
+          <button class="seg-btn" data-mode="history" type="button">Case History</button>
+        </div>
+        <div class="seg" role="group" aria-label="Tile area" id="areaSeg">
           <button class="seg-btn is-on" data-metric="vol" type="button">Volume</button>
           <button class="seg-btn" data-metric="mcap" type="button">MCap</button>
+          <button class="seg-btn" data-metric="turnover" type="button">Vol/MCap</button>
+        </div>
+        <div class="seg" role="group" aria-label="Color lens" id="colorSeg">
+          <button class="seg-btn is-on" data-lens="price" type="button">Price %</button>
+          <button class="seg-btn" data-lens="ath" type="button">vs ATH</button>
+          <button class="seg-btn" data-lens="btc" type="button">vs BTC</button>
+        </div>
+        <button class="heat-chip" id="exclChip" type="button" aria-pressed="false">Excl. DOGE/SHIB</button>
+        <div class="seg heat-eras" role="group" aria-label="Era" id="eraSeg" hidden>
+          <button class="seg-btn is-on" data-era="all" type="button">All Eras</button>
+          <button class="seg-btn" data-era="2021" type="button">2021</button>
+          <button class="seg-btn" data-era="2022-23" type="button">2022–23</button>
+          <button class="seg-btn" data-era="2024" type="button">2024</button>
+          <button class="seg-btn" data-era="2025" type="button">2025</button>
+          <button class="seg-btn" data-era="2026" type="button">2026</button>
         </div>
         <label class="select-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
@@ -70,6 +89,8 @@
     <div class="table-scroll" id="memeTable" hidden></div>
     <div class="tooltip" id="memeTip" hidden></div>
     <div class="insight-grid" id="memeInsights"></div>
+    <div class="heat-sheet-backdrop" id="heatSheetBackdrop" hidden></div>
+    <aside class="heat-sheet" id="heatSheet" hidden aria-live="polite"></aside>
   </section>
 </main>
 <footer class="site-foot wrap"><p>Source state and fallback are shown in the live status</p><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>

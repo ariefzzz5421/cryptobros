@@ -398,7 +398,7 @@ function renderMemeMarketShare() {
     ...ranked.map((coin) => ({ label: coin.sym, value: coin.mcap })),
     ...(rest > 0 ? [{ label: t('home.rest'), value: rest }] : []),
   ];
-  const denominator = Number.isFinite(total) && total > 0 ? total : covered;
+  const denominator = Math.max(Number.isFinite(total) && total > 0 ? total : 0, covered); /* normalize: never >100% */
 
   $('heroMemeMarketCap').textContent = fmtUsd(total);
   $('heroMemeMarketChange').textContent = Number.isFinite(market.change24h)
@@ -406,7 +406,7 @@ function renderMemeMarketShare() {
     : coverageLabel(market.coverage);
   $('heroMemeMarketChange').classList.toggle('up', Number.isFinite(market.change24h) && market.change24h >= 0);
   $('heroMemeMarketChange').classList.toggle('down', Number.isFinite(market.change24h) && market.change24h < 0);
-  $('commandMemeVolume').textContent = fmtUsd(market.volume24hUsd);
+  $('commandMemeVolume').textContent = fmtUsd(market.volume24hUsd); $('commandMemeVolume').title = market.isCategoryTotal ? 'Full category volume (CoinGecko)' : 'Tracked basket volume';
   $('commandMemeShare').textContent = Number.isFinite(market.shareOfCrypto)
     ? `${market.shareOfCrypto.toFixed(2)}%`
     : t('common.unavailable');
