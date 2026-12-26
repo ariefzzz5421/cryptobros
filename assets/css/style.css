@@ -7974,10 +7974,18 @@ a.club-address-chip:hover { border-color: var(--accent-55); }
 .sector-chip { justify-content: flex-start; min-width: 0; }
 .sector-chip > :nth-child(2) { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 559px) {
-  #sectorKpis .kpi { padding: 10px; }
-  #sectorKpis .kpi h2 { min-height: 2.4em; }
-  #sectorKpis .kpi-val { font-size: 17px; }
-  #sectorKpis .kpi-sub { font-size: 11.5px; }
+  /* akk 26 Dec: the 3 KPIs stack top-to-bottom as 3 full-width rows
+     (label + sub left, value right) instead of 3 cramped columns. */
+  #sectorKpis { grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; box-sizing: border-box; }
+  #sectorKpis .kpi {
+    display: grid; align-items: center; column-gap: 14px; padding: 12px 14px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "label value" "sub value";
+  }
+  #sectorKpis .kpi h2 { grid-area: label; min-height: 0; margin: 0; }
+  #sectorKpis .kpi-val { grid-area: value; font-size: 21px; text-align: right; white-space: nowrap; }
+  #sectorKpis .kpi-sub { grid-area: sub; margin: 3px 0 0; font-size: 12px; }
+  #sectorComparePanel { width: 100%; min-width: 0; box-sizing: border-box; }
   .sector-compare-row,
   .sector-player {
     grid-template-columns: minmax(0, 1fr) auto;
