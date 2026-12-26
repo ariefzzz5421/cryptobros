@@ -525,7 +525,7 @@ function renderPeakChart() {
   const view = {
     left: width < 560 ? 46 : 54, // sized from the y labels below
     right: 18, // terminal dot + halo are never clipped at the edge
-    top: 20,
+    top: 42, // headroom for the value chip above the mark
     bottom: 30,
   };
   view.plotH = height - view.top - view.bottom;
@@ -666,10 +666,20 @@ function renderPeakChart() {
   if (selected && selected.t >= t0 && selected.t <= t1) {
     const sx = xFor(selected.t);
     const sy = yFor(selected.v);
+    /* Value chip centred ABOVE the mark (akk 26 Dec 2026), clamped
+       inside the plot so it never clips the phone edge; the extra
+       top headroom keeps it clear even at the series peak. */
+    const markLabel = fmtUsd(selected.v);
+    const chipW = Math.ceil(pkLabelWidth(markLabel)) + 22;
+    const chipH = 24;
+    const chipX = Math.min(Math.max(sx - chipW / 2, view.left + 2), width - view.right - chipW - 2);
+    const chipY = Math.max(4, sy - 11 - chipH - 8);
     overlay.append(
       svgEl('line', { class: 'moment-hover-line', x1: sx, x2: sx, y1: view.top, y2: view.top + view.plotH }),
       svgEl('circle', { class: 'peak-sel-ring', cx: sx, cy: sy, r: 11 }),
       svgEl('circle', { class: 'peak-sel-dot', cx: sx, cy: sy, r: 6 }),
+      svgEl('rect', { class: 'peak-mark-chip', x: chipX, y: chipY, width: chipW, height: chipH, rx: 8 }),
+      svgEl('text', { class: 'peak-mark-value', x: chipX + chipW / 2, y: chipY + chipH / 2 + 4, 'text-anchor': 'middle' }, markLabel),
     );
   }
 
