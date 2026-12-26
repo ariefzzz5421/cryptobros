@@ -9266,3 +9266,10 @@ body:has(#heatmap) .site-foot{margin-top:12px}
   .cases-hero .cases-kpi-hero { margin-top: 24px; }
   .cases-hero .cases-kpi-secondary { margin-top: 26px; padding-top: 24px; }
 }
+
+/* Moment count hero: centred huge gradient number, mirroring Verified
+   Records / Cases hero. Count is synced from moments.json in JS. */
+.moment-count-hero { display: grid; justify-items: center; text-align: center; gap: 10px; margin: 24px 0 28px; }
+.moment-count-hero > span { color: var(--ink); font-family: var(--font-title); font-size: clamp(24px, 6.5vw, 38px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.moment-count-hero strong { margin: 0; font-family: var(--font-title); font-size: clamp(88px, 24vw, 140px); font-weight: 900; line-height: 1.04; padding-block: 4px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, var(--ink), var(--seq-mid)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.moment-count-hero small { margin-top: 2px; color: var(--ink-2); font-size: 14px; line-height: 1.45; }

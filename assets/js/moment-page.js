@@ -898,6 +898,13 @@ async function init() {
       const ms = Date.parse(event.date);
       return { ...event, ms, close: nearestClose(ms).v };
     });
+    const countEl = $('momentCount');
+    if (countEl) countEl.textContent = String(state.events.length);
+    const countSub = $('momentCountSub');
+    if (countSub && state.events.length) {
+      const years = state.events.map((event) => new Date(event.ms).getUTCFullYear());
+      countSub.textContent = `Major events · ${Math.min(...years)}–${Math.max(...years)}`;
+    }
     state.selectedId = state.events.some((event) => event.id === 'ftx-bankruptcy')
       ? 'ftx-bankruptcy'
       : state.events[0]?.id ?? null;
