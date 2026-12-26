@@ -37,6 +37,7 @@ export function rankCard({
   details = [],
   detailsLabel = 'More detail',
   footer = null,
+  badge = null,
 }) {
   const head = el('div', { class: 'rank-card-head' },
     rank == null ? null : el('span', { class: 'rank-card-rank num' }, rank),
@@ -47,6 +48,7 @@ export function rankCard({
         : el('strong', { class: 'rank-card-title' }, title),
       subtitle ? el('small', { class: 'rank-card-sub' }, subtitle) : null,
     ),
+    badge || null,
   );
 
   /* Each pair is wrapped so a grid column holds a label with its own value

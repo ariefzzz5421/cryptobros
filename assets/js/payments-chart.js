@@ -20,7 +20,15 @@
    segment — the chart draws its monthly bars alone, on its own scale,
    and the readout follows it; clicking it again (or the "All" chip)
    returns to the stacked view. X-axis labels are stepped from the
-   rendered plot width so they can never collide. */
+   rendered plot width so they can never collide.
+
+   Akk 26 Dec 2026: tapping a bar pins a small box with that period's
+   TOTAL volume (plus the segment split) and a value label over the
+   bar; a Monthly | Yearly toggle aggregates the full published
+   series by calendar year for the overall view (partial years are
+   labelled with their month range, never compared as full years);
+   and on narrow screens the plot keeps a minimum band per bar and
+   scrolls sideways instead of crushing the month labels together. */
 
 import { fmtUsd, el } from './utils.js';
 import { t, localeTag } from './i18n.js';
@@ -130,13 +138,14 @@ export function renderPaymentsChart(holder, snapshot) {
     holder.replaceChildren(el('p', { class: 'chart-coverage' }, t('pay.trendUnavailable')));
     return;
   }
-  const state = { metric: 'cards', selected: snapshot.currentMonth, hover: null, isolated: null };
+  const state = { metric: 'cards', period: 'monthly', selected: snapshot.currentMonth, selectedYear: snapshot.currentMonth.slice(0, 4), hover: null, isolated: null, pinned: false, scrollLeft: null };
 
   const toggles = el('div', { class: 'chart-toggle-group', role: 'tablist', 'aria-label': t('pay.trendMetricAria') });
+  const periodToggles = el('div', { class: 'chart-toggle-group pay-period-group', role: 'tablist', 'aria-label': t('pay.trendPeriodAria') });
   const select = el('select', { class: 'month-select', 'aria-label': t('chart.monthAria') });
   /* v8 §7.1: the month picker wears the shared dropdown box + Calendar
      glyph, identical to every other date control on the site. */
-  const controls = el('div', { class: 'interactive-chart-controls' }, toggles, selectBox(select, 'calendar'));
+  const controls = el('div', { class: 'interactive-chart-controls' }, toggles, periodToggles, selectBox(select, 'calendar'));
   const stage = el('div', { class: 'interactive-chart-stage chart-shadcn' });
   const legend = el('div', { class: 'pay-legend', 'aria-label': t('pay.seriesIsolateAria') });
   const live = el('div', { class: 'chart-selection', 'aria-live': 'polite' });
@@ -156,11 +165,34 @@ export function renderPaymentsChart(holder, snapshot) {
            not carry into the other unless it exists there too. */
         const names = snapshot[key].segments.map((segment) => segment.name);
         if (state.isolated && !names.includes(state.isolated)) state.isolated = null;
+        state.pinned = false;
+        state.scrollLeft = null;
         draw();
       },
     }, seriesLabel(series)));
   });
-  select.addEventListener('change', () => { state.selected = select.value; draw(); });
+  select.addEventListener('change', () => {
+    if (state.period === 'yearly') state.selectedYear = select.value;
+    else state.selected = select.value;
+    state.pinned = true;
+    draw();
+  });
+  [['monthly', 'pay.monthly'], ['yearly', 'pay.yearly']].forEach(([key, labelKey]) => {
+    periodToggles.append(el('button', {
+      type: 'button',
+      class: 'chart-toggle',
+      role: 'tab',
+      'data-period': key,
+      onclick: () => {
+        if (state.period === key) return;
+        state.period = key;
+        state.hover = null;
+        state.pinned = false;
+        state.scrollLeft = null;
+        draw();
+      },
+    }, t(labelKey)));
+  });
 
   /* The charted window: the snapshot stores the full published range
      (from March 2023); the chart renders from chartFrom. */
@@ -176,6 +208,41 @@ export function renderPaymentsChart(holder, snapshot) {
     };
   }
 
+  /* Yearly view: calendar-year sums over the FULL published series
+     (from March 2023), so the overall picture is not cut to the
+     monthly chart window. A year with fewer than 12 published months
+     is partial — its range is carried through and labelled, and no
+     year-on-year percentage is computed against a full year. */
+  function yearly(metric) {
+    const series = snapshot[metric];
+    const years = [];
+    const byYear = new Map();
+    series.months.forEach((month, index) => {
+      const year = month.slice(0, 4);
+      if (!byYear.has(year)) {
+        byYear.set(year, {
+          year, months: 0, first: month, last: month, total: 0,
+          segments: series.segments.map((segment) => ({ name: segment.name, value: 0 })),
+        });
+        years.push(year);
+      }
+      const bucket = byYear.get(year);
+      bucket.months += 1;
+      bucket.last = month;
+      bucket.total += series.totals[index];
+      series.segments.forEach((segment, segIndex) => { bucket.segments[segIndex].value += segment.values[index]; });
+    });
+    return {
+      keys: years,
+      totals: years.map((year) => byYear.get(year).total),
+      segments: series.segments.map((segment, segIndex) => ({
+        name: segment.name,
+        values: years.map((year) => byYear.get(year).segments[segIndex].value),
+      })),
+      meta: years.map((year) => byYear.get(year)),
+    };
+  }
+
   function draw() {
     const series = SERIES[state.metric];
     /* Chrome built once still follows the locale (draw also runs on
@@ -184,12 +251,27 @@ export function renderPaymentsChart(holder, snapshot) {
     toggles.querySelectorAll('button').forEach((button) => {
       button.textContent = seriesLabel(SERIES[button.dataset.metric]);
     });
-    select.setAttribute('aria-label', t('chart.monthAria'));
+    select.setAttribute('aria-label', t(state.period === 'yearly' ? 'pay.yearAria' : 'chart.monthAria'));
     legend.setAttribute('aria-label', t('pay.seriesIsolateAria'));
-    const data = windowed(state.metric);
-    const count = data.months.length;
-    if (!data.months.includes(state.selected)) state.selected = data.months.at(-1);
-    const selectedIndex = data.months.indexOf(state.selected);
+    const yearlyView = state.period === 'yearly';
+    const raw = yearlyView ? yearly(state.metric) : windowed(state.metric);
+    const data = yearlyView ? raw : { keys: raw.months, totals: raw.totals, segments: raw.segments, meta: null };
+    const count = data.keys.length;
+    const selectedKey = yearlyView ? state.selectedYear : state.selected;
+    const validKey = data.keys.includes(selectedKey) ? selectedKey : data.keys.at(-1);
+    if (yearlyView) state.selectedYear = validKey; else state.selected = validKey;
+    const selectedIndex = data.keys.indexOf(validKey);
+    const periodLabel = (key) => (yearlyView ? key : monthLabel(key));
+    const periodShort = (key) => (yearlyView ? key : monthShort(key));
+    const titleEl = document.getElementById('trendTitle');
+    if (titleEl) titleEl.textContent = t(yearlyView ? 'pay.yearlyVolume' : 'pay.monthlyVolume');
+    periodToggles.setAttribute('aria-label', t('pay.trendPeriodAria'));
+    periodToggles.querySelectorAll('button').forEach((button) => {
+      button.textContent = t(button.dataset.period === 'yearly' ? 'pay.yearly' : 'pay.monthly');
+      const active = button.dataset.period === state.period;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-selected', String(active));
+    });
     const isolatedSegment = state.isolated
       ? data.segments.find((segment) => segment.name === state.isolated) || null
       : null;
@@ -205,16 +287,16 @@ export function renderPaymentsChart(holder, snapshot) {
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-selected', String(active));
     });
-    select.replaceChildren(...[...data.months].reverse().map((month) =>
-      el('option', { value: month }, monthLabel(month))));
-    select.value = state.selected;
+    select.replaceChildren(...[...data.keys].reverse().map((key) =>
+      el('option', { value: key }, periodLabel(key))));
+    select.value = validKey;
 
     /* --- legend: "All" plus one toggle chip per segment --- */
     const allChip = el('button', {
       type: 'button',
       class: `pay-legend-chip pay-legend-all${!isolatedSegment ? ' is-active' : ''}`,
       'aria-pressed': String(!isolatedSegment),
-      onclick: () => { state.isolated = null; state.hover = null; draw(); },
+      onclick: () => { state.isolated = null; state.hover = null; state.pinned = false; draw(); },
     }, t('common.all'));
     legend.replaceChildren(allChip, ...data.segments.map((segment, index) => {
       const active = isolatedSegment?.name === segment.name;
@@ -226,6 +308,7 @@ export function renderPaymentsChart(holder, snapshot) {
         onclick: () => {
           state.isolated = active ? null : segment.name;
           state.hover = null;
+          state.pinned = false;
           draw();
         },
       },
@@ -238,31 +321,36 @@ export function renderPaymentsChart(holder, snapshot) {
     /* --- readout for the selected month --- */
     const total = data.totals[selectedIndex];
     const prevTotal = selectedIndex > 0 ? data.totals[selectedIndex - 1] : null;
-    const readout = [el('strong', {}, monthLabel(state.selected))];
+    const meta = yearlyView ? data.meta[selectedIndex] : null;
+    const prevMeta = yearlyView && selectedIndex > 0 ? data.meta[selectedIndex - 1] : null;
+    const partial = Boolean(meta && meta.months < 12);
+    const comparable = !yearlyView || Boolean(meta && prevMeta && meta.months === 12 && prevMeta.months === 12);
+    const deltaLabel = yearlyView ? 'YoY' : 'MoM';
+    const readout = [el('strong', {}, periodLabel(validKey))];
     if (isolatedSegment) {
       const value = isolatedSegment.values[selectedIndex];
       const prev = selectedIndex > 0 ? isolatedSegment.values[selectedIndex - 1] : null;
-      const momPct = prev ? ((value / prev) - 1) * 100 : null;
+      const momPct = prev && comparable ? ((value / prev) - 1) * 100 : null;
       readout.push(el('span', { class: 'num' }, `${isolatedSegment.name} ${fmtUsd(value, 2)}`));
       readout.push(el('span', { class: 'num' }, t('pay.ofSeries')
         .replace('{share}', fmtShare(value, total))
         .replace('{series}', seriesLabel(series).toLowerCase())));
-      if (state.selected === snapshot.currentMonth) {
+      if (!yearlyView && validKey === snapshot.currentMonth) {
         readout.push(el('span', { class: 'sel-note' }, t('pay.currentMonthToDate')));
       }
       if (momPct != null && Number.isFinite(momPct)) {
         readout.push(el('span', { class: `sel-mom num ${momPct >= 0 ? 'up' : 'down'}` },
-          `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% MoM · ${t('chart.computedFromSeries')}`));
+          `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% ${deltaLabel} · ${t('chart.computedFromSeries')}`));
       }
     } else {
-      const momPct = prevTotal ? ((total / prevTotal) - 1) * 100 : null;
+      const momPct = prevTotal && comparable ? ((total / prevTotal) - 1) * 100 : null;
       readout.push(el('span', { class: 'num' }, `${seriesLabel(series)} ${fmtUsd(total, 2)}`));
-      if (state.selected === snapshot.currentMonth) {
+      if (!yearlyView && validKey === snapshot.currentMonth) {
         readout.push(el('span', { class: 'sel-note' }, t('pay.currentMonthToDate')));
       }
       if (momPct != null) {
         readout.push(el('span', { class: `sel-mom num ${momPct >= 0 ? 'up' : 'down'}` },
-          `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% MoM · ${t('chart.computedFromSeries')}`));
+          `${momPct >= 0 ? '+' : '−'}${Math.abs(momPct).toFixed(1)}% ${deltaLabel} · ${t('chart.computedFromSeries')}`));
       }
       const ranked = data.segments
         .map((segment) => ({ name: segment.name, value: segment.values[selectedIndex] }))
@@ -273,15 +361,29 @@ export function renderPaymentsChart(holder, snapshot) {
         readout.push(el('span', { class: 'num' }, `${t(series.topLabelKey)}: ${top.name} ${fmtUsd(top.value, 1)} · ${fmtShare(top.value, total)}`));
       }
     }
+    if (partial) {
+      readout.push(el('span', { class: 'sel-note' }, t('pay.partialYear')
+        .replace('{n}', String(meta.months))
+        .replace('{from}', monthShort(meta.first))
+        .replace('{to}', monthShort(meta.last))));
+    }
     live.replaceChildren(...readout);
 
-    coverage.textContent = seriesCoverage(series, snapshot);
+    coverage.textContent = yearlyView
+      ? `${seriesCoverage(series, snapshot)} · ${t('pay.yearlyNote')}`
+      : seriesCoverage(series, snapshot);
 
     /* --- bars --- */
+    const prevScroll = state.scrollLeft;
     stage.replaceChildren();
-    const width = Math.max(stage.clientWidth || 720, 300);
-    const height = width < 560 ? 300 : 340;
-    const pad = { top: 16, right: 12, bottom: 34, left: width < 560 ? 52 : 64 };
+    const viewWidth = Math.max(stage.clientWidth || 720, 300);
+    const height = viewWidth < 560 ? 300 : 340;
+    const pad = { top: 26, right: 12, bottom: 34, left: viewWidth < 560 ? 52 : 64 };
+    /* Minimum band per bar: when the columns would crush together
+       (25 months on a phone) the plot grows wider than the panel and
+       the stage scrolls sideways, so month labels never collide. */
+    const minBand = yearlyView ? 64 : 30;
+    const width = Math.max(viewWidth, pad.left + pad.right + count * minBand);
     const plotWidth = width - pad.left - pad.right;
     const plotHeight = height - pad.top - pad.bottom;
     const max = Math.max(...barValues);
@@ -301,12 +403,12 @@ export function renderPaymentsChart(holder, snapshot) {
         ? t('pay.chartAriaIsolated')
           .replace('{name}', isolatedSegment.name)
           .replace('{series}', seriesLabel(series).toLowerCase())
-          .replace('{from}', monthLabel(data.months[0]))
-          .replace('{to}', monthLabel(data.months.at(-1)))
+          .replace('{from}', periodLabel(data.keys[0]))
+          .replace('{to}', periodLabel(data.keys.at(-1)))
         : t('pay.chartAriaStacked')
           .replace('{series}', seriesLabel(series))
-          .replace('{from}', monthLabel(data.months[0]))
-          .replace('{to}', monthLabel(data.months.at(-1)))
+          .replace('{from}', periodLabel(data.keys[0]))
+          .replace('{to}', periodLabel(data.keys.at(-1)))
           .replace('{unit}', t(series.unitKey)),
     });
 
@@ -324,7 +426,7 @@ export function renderPaymentsChart(holder, snapshot) {
       const x = barX(index);
       const yTop = y(topValue);
       const yBase = y(0);
-      const clipId = `pay-bar-clip-${state.metric}-${state.isolated ? 'iso' : 'all'}-${index}`;
+      const clipId = `pay-bar-clip-${state.metric}-${state.period}-${state.isolated ? 'iso' : 'all'}-${index}`;
       const clip = svgNode('clipPath', { id: clipId });
       const r = Math.min(3, barWidth / 2);
       clip.append(svgNode('path', {
@@ -335,7 +437,7 @@ export function renderPaymentsChart(holder, snapshot) {
     };
 
     if (isolatedSegment) {
-      data.months.forEach((month, index) => {
+      data.keys.forEach((month, index) => {
         const value = isolatedSegment.values[index];
         if (value <= 0) return;
         const group = svgNode('g', { 'clip-path': `url(#${barClipPath(index, value)})` });
@@ -352,7 +454,7 @@ export function renderPaymentsChart(holder, snapshot) {
         ...data.segments.filter((segment) => segment.name === 'Other'),
         ...data.segments.filter((segment) => segment.name !== 'Other'),
       ];
-      data.months.forEach((month, index) => {
+      data.keys.forEach((month, index) => {
         const group = svgNode('g', { 'clip-path': `url(#${barClipPath(index, data.totals[index])})` });
         let cumulative = 0;
         stackOrder.forEach((segment) => {
@@ -396,6 +498,19 @@ export function renderPaymentsChart(holder, snapshot) {
       crosshair.setAttribute('visibility', state.hover != null ? 'visible' : 'hidden');
     };
 
+    /* The selected bar carries its total value on the chart itself,
+       so a tap answers "how much in total" without hunting the
+       readout below. */
+    if (valueAt(selectedIndex) > 0) {
+      const valueLabel = svgNode('text', {
+        x: Math.min(Math.max(centerX(selectedIndex), pad.left + 34), width - pad.right - 34),
+        y: Math.max(y(valueAt(selectedIndex)) - 8, 14),
+        class: 'pay-bar-value num',
+      });
+      valueLabel.textContent = fmtUsd(valueAt(selectedIndex), 2);
+      root.append(valueLabel);
+    }
+
     labelIndices(count, plotWidth, band).forEach((index) => {
       const isFirst = index === 0;
       const isLast = index === count - 1;
@@ -405,27 +520,27 @@ export function renderPaymentsChart(holder, snapshot) {
         'text-anchor': isFirst ? 'start' : isLast ? 'end' : 'middle',
         class: 'chart-axis-label',
       });
-      label.textContent = monthShort(data.months[index]);
+      label.textContent = periodShort(data.keys[index]);
       root.append(label);
     });
 
     const tip = el('div', { class: 'chart-hover-card', hidden: true });
     const showTip = (index, clientX, clientY) => {
       const monthTotal = data.totals[index];
+      const totalHeadline = el('span', { class: 'chart-tip-total-head num' },
+        el('small', {}, `${seriesLabel(series)} · ${t('common.total')}`),
+        el('b', {}, fmtUsd(monthTotal, 2)));
       let rows;
       let body;
       if (isolatedSegment) {
         const value = isolatedSegment.values[index];
         body = [
-          el('strong', {}, monthLabel(data.months[index])),
+          el('strong', {}, periodLabel(data.keys[index])),
+          totalHeadline,
           el('span', { class: 'chart-tip-row' },
             el('i', { class: 'chart-tip-dot', style: `background:${segmentColor(isolatedSegment.name, isolatedIndex)}` }),
             el('span', { class: 'chart-tip-label' }, `${isolatedSegment.name} · ${fmtShare(value, monthTotal)}`),
             el('b', { class: 'chart-tip-value' }, fmtUsd(value, 1)),
-          ),
-          el('span', { class: 'chart-tip-row chart-tip-total' },
-            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, t('common.total')),
-            el('b', { class: 'chart-tip-value' }, fmtUsd(monthTotal, 2)),
           ),
         ];
         rows = 1;
@@ -435,16 +550,13 @@ export function renderPaymentsChart(holder, snapshot) {
           .filter((entry) => entry.value > 0)
           .sort((a, b) => b.value - a.value);
         body = [
-          el('strong', {}, monthLabel(data.months[index])),
+          el('strong', {}, periodLabel(data.keys[index])),
+          totalHeadline,
           ...entries.map((entry) => el('span', { class: 'chart-tip-row' },
             el('i', { class: 'chart-tip-dot', style: `background:${entry.color}` }),
             el('span', { class: 'chart-tip-label' }, `${entry.name} · ${fmtShare(entry.value, monthTotal)}`),
             el('b', { class: 'chart-tip-value' }, fmtUsd(entry.value, 1)),
           )),
-          el('span', { class: 'chart-tip-row chart-tip-total' },
-            el('span', { class: 'chart-tip-label', style: 'grid-column:2' }, t('common.total')),
-            el('b', { class: 'chart-tip-value' }, fmtUsd(monthTotal, 2)),
-          ),
         ];
         rows = entries.length;
       }
@@ -454,10 +566,13 @@ export function renderPaymentsChart(holder, snapshot) {
          outside the panel. */
       const box = stage.getBoundingClientRect();
       const tipWidth = Math.min(232, box.width - 12);
-      const tipHeight = 56 + rows * 20;
-      let left = clientX - box.left + 14;
-      if (left + tipWidth > box.width - 6) left = clientX - box.left - tipWidth - 10;
-      left = Math.min(Math.max(6, left), Math.max(6, box.width - tipWidth - 6));
+      const tipHeight = 92 + rows * 20;
+      const anchorX = clientX - box.left + stage.scrollLeft;
+      const viewLeft = stage.scrollLeft + 6;
+      const viewRight = stage.scrollLeft + box.width - 6;
+      let left = anchorX + 14;
+      if (left + tipWidth > viewRight) left = anchorX - tipWidth - 10;
+      left = Math.min(Math.max(viewLeft, left), Math.max(viewLeft, viewRight - tipWidth));
       let topPos = clientY - box.top + 14;
       if (topPos + tipHeight > box.height - 6) topPos = box.height - tipHeight - 6;
       tip.style.left = `${left}px`;
@@ -484,11 +599,19 @@ export function renderPaymentsChart(holder, snapshot) {
     });
     overlay.addEventListener('pointerleave', () => {
       state.hover = null;
-      tip.hidden = true;
+      if (!state.pinned) tip.hidden = true;
       placeFocus();
     });
+    /* Tap/click pins the total-volume box on that bar — on touch a
+       tap may fire no pointermove, so the box is shown from the
+       click itself, anchored to the bar, and stays until another
+       bar or control is chosen. */
     overlay.addEventListener('click', (event) => {
-      state.selected = data.months[indexFromPointer(event)];
+      const index = indexFromPointer(event);
+      if (yearlyView) state.selectedYear = data.keys[index];
+      else state.selected = data.keys[index];
+      state.pinned = true;
+      state.scrollLeft = stage.scrollLeft;
       draw();
     });
     root.addEventListener('keydown', (event) => {
@@ -498,13 +621,32 @@ export function renderPaymentsChart(holder, snapshot) {
       if (event.key === 'Home') index = 0;
       else if (event.key === 'End') index = count - 1;
       else index += event.key === 'ArrowLeft' ? -1 : 1;
-      state.selected = data.months[Math.min(Math.max(index, 0), count - 1)];
+      const nextKey = data.keys[Math.min(Math.max(index, 0), count - 1)];
+      if (yearlyView) state.selectedYear = nextKey;
+      else state.selected = nextKey;
       state.hover = null;
+      state.pinned = true;
+      state.scrollLeft = stage.scrollLeft;
       draw();
     });
     root.append(overlay);
-    stage.append(root, tip);
+    const inner = el('div', { class: 'pay-chart-inner', style: `width:${width}px` });
+    inner.append(root, tip);
+    stage.append(inner);
+    stage.classList.toggle('is-scrollable', width > viewWidth + 1);
+    /* First draw (and metric/period switches) land on the latest
+       bars at the right edge; redraws from tap/hover keep the
+       reader's scroll position. */
+    stage.scrollLeft = prevScroll == null ? stage.scrollWidth : prevScroll;
+    state.scrollLeft = stage.scrollLeft;
+    stage.onscroll = () => { state.scrollLeft = stage.scrollLeft; };
     placeFocus();
+    if (state.pinned) {
+      const box = stage.getBoundingClientRect();
+      const barClientX = box.left + centerX(selectedIndex) - stage.scrollLeft;
+      const barClientY = box.top + y(valueAt(selectedIndex));
+      showTip(selectedIndex, barClientX, Math.max(barClientY, box.top + 8));
+    }
   }
 
   draw();

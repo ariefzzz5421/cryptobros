@@ -103,9 +103,14 @@ function projectMark(entry, size = 40) {
    line — a founding date is never inferred from tracked volume. The
    stored label is a date; the "Founded" word itself is UI chrome and
    comes from the dictionary. */
-function foundedLine(entry) {
+/* Founded rides as a small stacked column at the card's top-right
+   (label over date) instead of a full-width footer line under the
+   metrics — same fact, no empty row under every card. */
+function foundedBadge(entry) {
   if (!entry.founded?.label) return null;
-  return el('p', { class: 'rank-card-founded' }, `${t('pay.founded')} · ${entry.founded.label}`);
+  return el('span', { class: 'rank-card-founded' },
+    el('small', {}, t('pay.founded')),
+    el('b', { class: 'num' }, entry.founded.label));
 }
 
 /* --- KPI band ------------------------------------------------------------ */
@@ -166,6 +171,7 @@ function renderCardRanking() {
     el('th', { class: 'r', scope: 'col' }, t('pay.colOctSpend').replace('{month}', monthShortYear())),
     el('th', { class: 'r', scope: 'col' }, t('pay.colShareOf').replace('{month}', monthShortName())),
     el('th', { class: 'r', scope: 'col' }, t('pay.colAllTimeVolume')),
+    el('th', { class: 'r', scope: 'col' }, t('pay.founded')),
   )));
   const body = el('tbody');
   rows.forEach((program, index) => body.append(el('tr', {},
@@ -174,6 +180,7 @@ function renderCardRanking() {
     el('td', { class: 'r num' }, fmtUsdExact(program.octUsd)),
     el('td', { class: 'r num' }, program.octUsd > 0 ? fmtPct(cardShare(program)) : '—'),
     el('td', { class: 'r num' }, fmtUsdExact(program.allTimeUsd)),
+    el('td', { class: 'r muted num' }, program.founded?.label || '—'),
   )));
   table.append(body);
 
@@ -192,7 +199,7 @@ function renderCardRanking() {
       },
       { label: t('pay.allTimeLabel'), value: fmtUsdExact(program.allTimeUsd) },
     ],
-    footer: foundedLine(program),
+    badge: foundedBadge(program),
   }));
 
   $('cardRanking').replaceChildren(rankBoard({
@@ -226,6 +233,7 @@ function renderRampRanking() {
     el('th', { class: 'r', scope: 'col' }, t('pay.colOctVolume').replace('{month}', monthShortYear())),
     el('th', { class: 'r', scope: 'col' }, t('pay.colShareOf').replace('{month}', monthShortName())),
     el('th', { class: 'r', scope: 'col' }, t('pay.colAllTimeVolume')),
+    el('th', { class: 'r', scope: 'col' }, t('pay.founded')),
   )));
   const body = el('tbody');
   rows.forEach((provider, index) => body.append(el('tr', {},
@@ -234,6 +242,7 @@ function renderRampRanking() {
     el('td', { class: 'r num' }, provider.octUsd != null ? fmtUsdExact(provider.octUsd) : '—'),
     el('td', { class: 'r num' }, provider.sharePct != null ? fmtPct(provider.sharePct, 0) : '—'),
     el('td', { class: 'r num' }, fmtUsdExact(provider.allTimeUsd)),
+    el('td', { class: 'r muted num' }, provider.founded?.label || '—'),
   )));
   table.append(body);
 
@@ -252,7 +261,7 @@ function renderRampRanking() {
       },
       { label: t('pay.allTimeLabel'), value: fmtUsdExact(provider.allTimeUsd) },
     ],
-    footer: foundedLine(provider),
+    badge: foundedBadge(provider),
   }));
 
   $('rampRanking').replaceChildren(rankBoard({
@@ -284,6 +293,50 @@ function renderChains() {
   $('chainTable').replaceChildren(el('div', { class: 'table-scroll' }, table));
 }
 
+/* Concept cards (Issuers / Currencies / Commerce / Agents) carry a
+   relevant line icon instead of letter initials. */
+const CONCEPT_ICONS = {
+  issuers: '<path d="M4 21h16M6 21V10m4 11V10m4 11V10m4 11V10M3 10l9-6 9 6z"/>',
+  currencies: '<circle cx="9" cy="9" r="6"/><path d="M14.5 5.5a6 6 0 1 1-9 9"/>',
+  commerce: '<path d="M4 5h2l2.4 11h9.8L20 8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
+  agents: '<rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V4m-3 0h6"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/>',
+};
+/* Issuer favicons are often black-on-transparent (Wirex) and vanish
+   on the dark surface; a light backing keeps every issuer mark
+   visible in both themes. */
+function issuerMark(issuer) {
+  const mark = projectMark(issuer, 28);
+  mark.classList.add('is-light-backed');
+  return mark;
+}
+
+function conceptMark(kind, name) {
+  const mark = el('span', {
+    class: 'neobank-logo is-concept',
+    'aria-label': t('pay.markAlt').replace('{name}', name),
+  });
+  mark.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${CONCEPT_ICONS[kind]}</svg>`;
+  return mark;
+}
+
+/* Settlement currencies get their brand glyph on the brand colour —
+   USDC blue $, USDT teal ₮, EURC blue € — instead of a bare symbol
+   with no mark. */
+const CURRENCY_MARKS = {
+  USDC: { glyph: '$', bg: '#2775ca' },
+  USDT: { glyph: '₮', bg: '#26a17b' },
+  EURC: { glyph: '€', bg: '#1b4fbc' },
+};
+function currencyMark(symbol) {
+  const brand = CURRENCY_MARKS[symbol];
+  if (!brand) return letterMark(symbol, 28);
+  return el('span', {
+    class: 'neobank-logo is-small is-currency',
+    style: `background:${brand.bg}`,
+    'aria-label': t('pay.markAlt').replace('{name}', symbol),
+  }, el('span', { class: 'neobank-currency-glyph', 'aria-hidden': 'true' }, brand.glyph));
+}
+
 /* --- October in short (grid) ------------------------------------------------- */
 
 function statRows(pairs) {
@@ -300,7 +353,7 @@ function renderGrid() {
   const cards = [
     el('article', { class: 'airdrop-card research-card' },
       el('div', { class: 'airdrop-card-head has-logo' },
-        letterMark('Issuers'),
+        conceptMark('issuers', 'Issuers'),
         el('span', { class: 'airdrop-project-copy' },
           el('strong', { class: 'airdrop-card-title' }, t('pay.issuersTitle')),
           el('small', {}, t('pay.smallSettlement').replace('{month}', monthLong())),
@@ -309,24 +362,28 @@ function renderGrid() {
       el('p', { class: 'research-summary' }, t('pay.issuersSummary')),
       el('dl', { class: 'airdrop-card-stats' },
         ...issuers.map((issuer) => el('div', {},
-          el('dt', {}, el('span', { class: 'neobank-name-cell' }, projectMark(issuer, 28), issuer.name)),
+          el('dt', {}, el('span', { class: 'neobank-name-cell' }, issuerMark(issuer), issuer.name)),
           el('dd', { class: 'num' }, fmtUsdExact(issuer.octUsd)),
         ))),
     ),
     el('article', { class: 'airdrop-card research-card' },
       el('div', { class: 'airdrop-card-head has-logo' },
-        letterMark('Currencies'),
+        conceptMark('currencies', 'Currencies'),
         el('span', { class: 'airdrop-project-copy' },
           el('strong', { class: 'airdrop-card-title' }, t('pay.currenciesTitle')),
           el('small', {}, t('pay.smallCardSpend').replace('{month}', monthLong())),
         ),
       ),
       el('p', { class: 'research-summary' }, t('pay.currenciesSummary')),
-      statRows(currencies.map((currency) => [currency.symbol, fmtUsdExact(currency.octUsd)])),
+      el('dl', { class: 'airdrop-card-stats' },
+        ...currencies.map((currency) => el('div', {},
+          el('dt', {}, el('span', { class: 'neobank-name-cell' }, currencyMark(currency.symbol), currency.symbol)),
+          el('dd', { class: 'num' }, fmtUsdExact(currency.octUsd)),
+        ))),
     ),
     el('article', { class: 'airdrop-card research-card' },
       el('div', { class: 'airdrop-card-head has-logo' },
-        letterMark('Commerce'),
+        conceptMark('commerce', 'Commerce'),
         el('span', { class: 'airdrop-project-copy' },
           el('strong', { class: 'airdrop-card-title' }, t('pay.commerceTitle')),
           el('small', {}, t('pay.smallPayments').replace('{month}', monthLong())),
@@ -342,7 +399,7 @@ function renderGrid() {
     ),
     el('article', { class: 'airdrop-card research-card' },
       el('div', { class: 'airdrop-card-head has-logo' },
-        letterMark('Agentic'),
+        conceptMark('agents', 'Agentic'),
         el('span', { class: 'airdrop-project-copy' },
           el('strong', { class: 'airdrop-card-title' }, t('pay.colAgentic')),
           el('small', {}, t('pay.smallSettlements').replace('{month}', monthLong())),
