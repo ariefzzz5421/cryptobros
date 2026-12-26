@@ -7816,21 +7816,29 @@ span.halving-metric-label,
 .club-row-head:focus-visible { outline: 2px solid var(--seq-hi); outline-offset: -2px; }
 .club-row-head .case-card-mark { margin-top: 1px; }
 .club-row-main { flex: 1; min-width: 0; display: grid; gap: 1px; }
-/* Top line: ticker · peak mcap beside it · date in the right corner. */
-.club-row-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+/* Top line: ticker · Peak box beside it · bold date in the right corner. */
+.club-row-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .club-row-sym {
   font-size: 16px; letter-spacing: -0.01em; white-space: nowrap;
   min-width: 0; overflow: hidden; text-overflow: ellipsis;
 }
+/* Simple cool box for the peak value in the row preview: just
+   "Peak $x.xxB" (no "mcap" word) in a slim pill column. */
 .club-row-peak {
-  flex: none; display: inline-flex; align-items: baseline; gap: 5px;
-  white-space: nowrap;
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  white-space: nowrap; line-height: 1.25;
+  padding: 2px 9px; border: 1px solid color-mix(in srgb, var(--seq-mid) 38%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--seq-mid) 10%, transparent);
 }
-.club-row-peak-label { font-size: 11px; color: var(--muted); }
-.club-row-peak-value { font-size: 15px; }
+.club-row-peak-label {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--muted);
+}
+.club-row-peak-value { font-size: 15px; color: var(--ink); }
 .club-row-date {
   margin-left: auto; padding-left: 8px; text-align: right;
-  font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; flex: none;
+  font-size: 12px; font-weight: 800; color: var(--ink-2); white-space: nowrap; flex: none;
 }
 .club-row-name { font-size: 12px; color: var(--muted); }
 .club-row-summary {
@@ -7873,7 +7881,7 @@ a.club-address-chip:hover { border-color: var(--accent-55); }
   .club-row-head .case-card-mark { width: 36px; height: 36px; }
   .club-row-line { gap: 7px; }
   .club-row-sym { font-size: 15px; }
-  .club-row-peak { gap: 4px; }
+  .club-row-peak { gap: 4px; padding: 1px 7px; }
   .club-row-peak-label { font-size: 10.5px; }
   .club-row-peak-value { font-size: 14px; }
   .club-row-date { font-size: 11.5px; padding-left: 6px; }
