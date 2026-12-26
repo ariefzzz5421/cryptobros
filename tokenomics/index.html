@@ -48,12 +48,9 @@
   #pie { display: grid; place-items: center; }
   #pie svg { width: min(100%, 440px); height: auto; display: block; }
   #pie .slice-logo { pointer-events: none; }
-  #pie .orbit-icon, #pie .inside-icon { cursor: pointer; }
+  #pie .inside-icon { cursor: pointer; }
   #pie .inside-icon circle.ring { fill: var(--surface, #fff); stroke: var(--border, rgba(0,0,0,.18)); }
   #pie .inside-icon.sel circle.ring { stroke: #F59E0B; stroke-width: 2.5; }
-  #pie .orbit-icon circle.ring { fill: var(--surface, #fff); stroke: var(--border, rgba(0,0,0,.18)); }
-  #pie .orbit-icon.sel circle.ring { stroke: #F59E0B; stroke-width: 2.5; }
-  #pie .orbit-leader { stroke: var(--muted, #71717A); stroke-width: 1; opacity: .55; }
   .slice { cursor: pointer; transition: opacity .18s ease, fill .18s ease; transform-origin: 200px 200px; stroke: var(--surface, #10131a); stroke-width: 2; }
   /* Selected slice switches to a high-contrast amber and every other
      slice dims, so the active slice is unmistakable in both themes. */
@@ -167,7 +164,7 @@ let TOKENS = [];
 let PARTS = [];
 let TOTAL_MCAP = 0;
 const sharePct = t => TOTAL_MCAP > 0 && finite(t?.marketCapUsd) ? t.marketCapUsd / TOTAL_MCAP * 100 : 0;
-const COLORS = ['#3B82F6','#7DA7D9','#2563EB','#A8C3E4','#71717A','#93C5FD','#1D4ED8','#CBD5E1','#60A5FA','#52525B','#BFDBFE'];
+const COLORS = ['#3B82F6','#7DA7D9','#2563EB','#A8C3E4','#71717A','#52525B','#1D4ED8','#CBD5E1','#60A5FA','#52525B','#BFDBFE'];
 
 const goDetail = t => { if (t) location.href = '/tokenomics/' + encodeURIComponent(t.id) + '/'; };
 
@@ -182,7 +179,7 @@ function pie() {
      with no minAngle clamping, and Others is the exact remainder, so
      slice angles sum to strictly 360 degrees. Display percentages are
      derived from the same raw values (2 decimals everywhere). */
-  const top = TOKENS.slice(0, 10);
+  const top = TOKENS.slice(0, 5);
   const sumTop = top.reduce((a, t) => a + (finite(t.marketCapUsd) ? t.marketCapUsd : 0), 0);
   const totalMarketCap = TOTAL_MCAP > sumTop ? TOTAL_MCAP
     : TOKENS.reduce((a, t) => a + (finite(t.marketCapUsd) ? t.marketCapUsd : 0), 0);
@@ -191,12 +188,11 @@ function pie() {
     { label: 'Others', value: others }]
     .filter(p => finite(p.value) && p.value > 0)
     .map(p => ({ ...p, pct: p.value / totalMarketCap * 100 }));
-  const R = 136, c = 200, orbitR = 172;
+  const R = 172, c = 200;
   /* viewBox padding (32) exceeds maxStrokeWidth + activeOffset + 4;
      a master clip circle plus per-slice wedge clips keep every stroke,
      highlight and icon strictly inside its wedge and the pie outline. */
   const start0 = -Math.PI / 2;
-  let orbit = [];
   let a = start0, defs = `<clipPath id="pie-bounds"><circle cx="${c}" cy="${c}" r="${R}"></circle></clipPath>`, body = '';
   PARTS.forEach((p, i) => {
     const sweep = p.value / totalMarketCap * Math.PI * 2;
@@ -207,55 +203,27 @@ function pie() {
     const d = `M${c},${c} L${x1},${y1} A${R},${R} 0 ${large} 1 ${x2},${y2} Z`;
     defs += `<clipPath id="slice-clip-${i}"><path d="${d}"></path></clipPath>`;
     body += `<path class="slice" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" d="${d}" fill="${COLORS[i]}" clip-path="url(#slice-clip-${i})"><title>${p.label} ${p.pct.toFixed(2)}%</title></path>`;
-    /* Top 5 + Others icons sit INSIDE their wedge (akk 26 Dec),
-       sized to fit the slice angle so they never cross a divider;
-       the remaining small slices keep outer-orbit icons with leader
-       lines. Inside icons are clipped to their own wedge. */
+    /* Only the Top 5 carry an asset icon, centered in the middle of
+       their wedge (akk 26 Dec): on the bisector at 62% of the radius,
+       sized to fit the slice angle so it never crosses a divider and
+       clipped to its own wedge. Everything below Top 5 is merged into
+       the single Others slice with no icon at all. */
     const mid = a + sweep / 2;
-    const isOthers = i === PARTS.length - 1;
-    if (i < 5 || isOthers) {
+    if (i < 5 && p.t?.image) {
+      const ir = R * 0.62;
       const sinHalf = Math.sin(Math.min(sweep, Math.PI) / 2);
-      const iconR = Math.max(6, Math.min(15, Math.floor(sinHalf * (R - 6) / (1 + sinHalf))));
-      const ir = R - iconR - 5;
+      const iconR = Math.max(6, Math.min(17, Math.floor(sinHalf * ir / (1 + sinHalf))));
       const ix = c + ir * Math.cos(mid), iy = c + ir * Math.sin(mid);
       defs += `<clipPath id="inside-clip-${i}"><circle cx="${ix}" cy="${iy}" r="${iconR - 2}"></circle></clipPath>`;
       body += `<g class="inside-icon" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" clip-path="url(#slice-clip-${i})"><title>${p.label} ${p.pct.toFixed(2)}%</title>`
-        + `<circle class="ring" cx="${ix}" cy="${iy}" r="${iconR}"></circle>`;
-      if (p.t?.image) {
-        body += `<image href="${p.t.image}" x="${ix - (iconR - 2)}" y="${iy - (iconR - 2)}" width="${(iconR - 2) * 2}" height="${(iconR - 2) * 2}" clip-path="url(#inside-clip-${i})"></image>`;
-      } else {
-        body += [-5, 0, 5].map(dx => `<circle cx="${ix + dx * iconR / 15}" cy="${iy}" r="${Math.max(1.6, 2.2 * iconR / 15)}" fill="#52525B"></circle>`).join('');
-      }
-      body += `</g>`;
-    } else {
-      orbit.push({ i, mid, p });
+        + `<circle class="ring" cx="${ix}" cy="${iy}" r="${iconR}"></circle>`
+        + `<image href="${p.t.image}" x="${ix - (iconR - 2)}" y="${iy - (iconR - 2)}" width="${(iconR - 2) * 2}" height="${(iconR - 2) * 2}" clip-path="url(#inside-clip-${i})"></image>`
+        + `</g>`;
     }
     a = a2;
   });
-  /* De-collide orbit angles: keep order, enforce min separation. */
-  const minSep = 0.185;
-  for (let k = 1; k < orbit.length; k++)
-    if (orbit[k].mid < orbit[k - 1].mid + minSep) orbit[k].mid = orbit[k - 1].mid + minSep;
-  for (let k = orbit.length - 2; k >= 0; k--)
-    if (orbit[k].mid > orbit[k + 1].mid - minSep) orbit[k].mid = orbit[k + 1].mid - minSep;
-  let orbitSvg = '';
-  orbit.forEach(({ i, mid, p }) => {
-    const ox = c + orbitR * Math.cos(mid), oy = c + orbitR * Math.sin(mid);
-    const lx1 = c + (R + 3) * Math.cos(mid), ly1 = c + (R + 3) * Math.sin(mid);
-    const lx2 = c + (orbitR - 17) * Math.cos(mid), ly2 = c + (orbitR - 17) * Math.sin(mid);
-    orbitSvg += `<line class="orbit-leader" x1="${lx1}" y1="${ly1}" x2="${lx2}" y2="${ly2}"></line>`
-      + `<g class="orbit-icon" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent"><title>${p.label} ${p.pct.toFixed(2)}%</title>`
-      + `<circle class="ring" cx="${ox}" cy="${oy}" r="15"></circle>`;
-    if (p.t?.image) {
-      defs += `<clipPath id="orbit-clip-${i}"><circle cx="${ox}" cy="${oy}" r="13"></circle></clipPath>`;
-      orbitSvg += `<image href="${p.t.image}" x="${ox - 13}" y="${oy - 13}" width="26" height="26" clip-path="url(#orbit-clip-${i})"></image>`;
-    } else {
-      orbitSvg += [-5, 0, 5].map(dx => `<circle cx="${ox + dx}" cy="${oy}" r="2.2" fill="#52525B"></circle>`).join('');
-    }
-    orbitSvg += `</g>`;
-  });
   document.getElementById('pie').innerHTML =
-    `<svg viewBox="0 0 400 400" role="img" aria-label="Market share pie chart"><defs>${defs}</defs><g clip-path="url(#pie-bounds)">${body}</g>${orbitSvg}</svg>`;
+    `<svg viewBox="0 0 400 400" role="img" aria-label="Market share pie chart"><defs>${defs}</defs><g clip-path="url(#pie-bounds)">${body}</g></svg>`;
   document.getElementById('pie-legend').innerHTML = PARTS.map((p, i) =>
     `<button type="button" class="legend-chip" data-i="${i}" aria-pressed="false">${p.t ? `<img src="${p.t.image}" alt="">` : `<i style="background:${COLORS[i]}"></i>`}${p.label} ${p.pct.toFixed(2)}%</button>`).join('');
   const openBtn = document.getElementById('pie-open-endpoint');
@@ -263,7 +231,7 @@ function pie() {
     const p = PARTS[i]; readout(p);
     document.getElementById('pie').classList.add('has-sel');
     document.querySelectorAll('.slice').forEach((el, j) => el.classList.toggle('sel', i === j));
-    document.querySelectorAll('.orbit-icon, .inside-icon').forEach(el => el.classList.toggle('sel', i === +el.dataset.i));
+    document.querySelectorAll('.inside-icon').forEach(el => el.classList.toggle('sel', i === +el.dataset.i));
     document.querySelectorAll('#pie-legend .legend-chip').forEach((el, j) => {
       el.classList.toggle('sel', i === j);
       el.setAttribute('aria-pressed', String(i === j));
@@ -284,7 +252,7 @@ function pie() {
     el.addEventListener('focus', () => pick(+el.dataset.i));
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(+el.dataset.i); } });
   });
-  document.querySelectorAll('.orbit-icon, .inside-icon').forEach(el => {
+  document.querySelectorAll('.inside-icon').forEach(el => {
     el.addEventListener('click', () => pick(+el.dataset.i));
     el.addEventListener('mouseenter', () => pick(+el.dataset.i));
     el.addEventListener('focus', () => pick(+el.dataset.i));
