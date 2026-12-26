@@ -9244,3 +9244,22 @@ body:has(#heatmap) .site-foot{margin-top:12px}
   #sectorKpis .kpi{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"icon label value" "icon sub value";column-gap:11px}
   #sectorKpis .kpi-icon{grid-area:icon;margin-bottom:0;align-self:center}
 }
+
+/* Memecoin Cases KPI hero (akk 26 Dec 2026): redesign the two KPI
+   cards like the Verified Records reference — centred title, huge
+   bold gradient number under it, no card boxes. Primary = case count
+   (217), secondary = total memecoin mcap under a hairline. */
+.cases-hero .cases-kpi-hero { display: grid; grid-template-columns: 1fr; gap: 0; justify-items: center; text-align: center; }
+.cases-hero .cases-kpi-hero article { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 2px; padding: 0; border: 0; background: none; min-height: 0; width: 100%; }
+.cases-hero .cases-kpi-hero article:first-child { border: 0; background: none; }
+.cases-hero .cases-kpi-hero article > span { color: var(--ink); font-family: var(--font-title); font-size: clamp(24px, 6.5vw, 38px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; text-transform: none; white-space: normal; overflow: visible; }
+.cases-hero .cases-kpi-primary strong { margin: 0; font-family: var(--font-title); font-size: clamp(88px, 24vw, 140px); font-weight: 900; line-height: .95; letter-spacing: -.03em; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, var(--ink), var(--seq-mid)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cases-hero .cases-kpi-hero small { margin-top: 4px; color: var(--ink-2); font-size: 14px; }
+.cases-hero .cases-kpi-secondary { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+.cases-hero .cases-kpi-secondary > span { font-size: clamp(18px, 5vw, 26px); }
+.cases-hero .cases-kpi-secondary strong { margin: 0; font-family: var(--font-title); font-size: clamp(44px, 12vw, 72px); font-weight: 900; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, var(--ink), var(--seq-mid)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 40rem) {
+  .cases-hero .cases-kpi-hero { grid-template-columns: 1fr; }
+  .cases-hero .cases-kpi-hero article { padding: 0; }
+  .cases-hero .cases-kpi-secondary { padding-top: var(--space-4); }
+}
