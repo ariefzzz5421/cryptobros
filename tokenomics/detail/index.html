@@ -53,9 +53,6 @@
     font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums;
     font-size:12.5px; font-weight:700; white-space:nowrap; box-shadow:0 8px 24px rgb(0 0 0 / .45); }
   .price-now-chip img { width:18px; height:18px; border-radius:50%; flex:none; }
-  .price-now-chip .now-dot { width:7px; height:7px; border-radius:50%; background:#26a17b; flex:none; animation:nowPulse 1.6s ease-in-out infinite; }
-  @keyframes nowPulse { 0%,100% { box-shadow:0 0 0 0 rgb(38 161 123 / .55); } 50% { box-shadow:0 0 0 6px rgb(38 161 123 / 0); } }
-  @media (prefers-reduced-motion: reduce) { .price-now-chip .now-dot { animation:none; } }
   .price-tip b { display:block; font-size:13.5px; }
   .price-tip span { color:var(--muted); }
   .pie-wrap { display:grid; grid-template-columns:minmax(0,300px) 1fr; gap:18px; align-items:center; }
@@ -292,7 +289,7 @@ function drawPrice(t, hist) {
       <circle id="price-now-halo" r="11" fill="none" stroke="${color}" stroke-width="1.5" opacity="0.55"></circle>
       <circle id="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5"></circle>
     </svg>
-    <div class="price-now-chip" id="price-now-chip" aria-hidden="true">${t.image ? `<img src="${t.image}" alt="">` : ''}<span class="now-dot"></span>${price(pts[pts.length - 1][1])}</div>
+    <div class="price-now-chip" id="price-now-chip" aria-hidden="true">${t.image ? `<img src="${t.image}" alt="">` : ''}${price(pts[pts.length - 1][1])}</div>
     <div class="price-tip" id="price-tip" aria-hidden="true"></div>
   </div>`;
   const svg = box.querySelector('svg'), tip = box.querySelector('#price-tip');
@@ -327,9 +324,9 @@ function drawPrice(t, hist) {
     if (withTip) {
       const r = svg.getBoundingClientRect();
       tip.innerHTML = `<b>${price(p[1])}</b><span>${fmtDate(p[0], true)} · ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
-      const half = Math.min(110, Math.max(56, tip.offsetWidth / 2 || 72));
-      tip.style.left = clamp(X(p[0]) / W * r.width, half, Math.max(half, r.width - half)) + 'px';
-      tip.style.top = clamp(Y(p[1]) / H * r.height, 54, r.height) + 'px';
+      const half = (tip.offsetWidth || 144) / 2;
+      tip.style.left = clamp(X(p[0]) / W * r.width, half + 4, Math.max(half + 4, r.width - half - 4)) + 'px';
+      tip.style.top = clamp(Y(p[1]) / H * r.height, (tip.offsetHeight || 54) + 18, r.height) + 'px';
       tip.classList.add('on');
     } else tip.classList.remove('on');
   };
@@ -364,7 +361,7 @@ function drawPrice(t, hist) {
       const r = svg.getBoundingClientRect();
       /* Chip centered directly above the mark, clamped by its own
          half-width so it never clips either edge. */
-      const chipHalf = Math.min(120, (nowChip.offsetWidth || 96) / 2);
+      const chipHalf = (nowChip.offsetWidth || 96) / 2;
       nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, chipHalf + 4, Math.max(chipHalf + 4, (r.width || nx) - chipHalf - 4)) + 'px';
       nowChip.style.top = (r.height ? clamp(ny / H * r.height, (nowChip.offsetHeight || 28) + 18, r.height) : ny) + 'px';
     }
