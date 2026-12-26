@@ -8973,3 +8973,9 @@ button,input,select,textarea{font-family:var(--font-body)}
   #neobankGrid .airdrop-card { grid-template-columns: minmax(0, 1fr); padding: 15px; }
   #neobankGrid .airdrop-card-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
 }
+
+/* Verified Records hero (akk 26 Dec 2026): title centred, count
+   number bigger + bold centred under it. */
+.verified-records-hero { display: grid; justify-items: center; text-align: center; gap: 2px; margin: var(--space-5) 0 var(--space-4); }
+.verified-records-hero h2 { margin: 0; font-family: var(--font-title); font-size: clamp(26px, 7vw, 40px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; text-align: center; }
+.verified-records-number { margin: 0; font-family: var(--font-title); font-size: clamp(88px, 24vw, 140px); font-weight: 900; line-height: .95; letter-spacing: -.03em; text-align: center; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, var(--ink), var(--seq-mid)); -webkit-background-clip: text; background-clip: text; color: transparent; }
