@@ -3,9 +3,9 @@
    the header. Every page keeps an empty <nav class="primary-nav">; the shell
    fills it from routes.js (four sections: Markets, Memecoin, Launch,
    Tools & Asset) so a new route appears site-wide at once. The drawer
-   foot has no Settings heading or disclosure: the Light | Dark theme
-   toggle and the current-language selector sit side by side on one
-   compact row; the language button opens the language popup. */
+   foot has no Settings heading or disclosure: two rows — one theme
+   toggle button, then the current-language selector; the language
+   button opens the language popup. */
 
 import { ROUTE_COLUMNS, activeRoute } from './routes.js';
 import { t, mountLanguageSettings } from './i18n.js';
@@ -109,48 +109,32 @@ function buildColumns(nav, current, routeColumns = ROUTE_COLUMNS) {
   nav.replaceChildren(...(search ? [search] : []), columns);
 }
 
-/* Separate sun and moon marks for the two theme columns. Unlike the
-   combined header glyph, each column always shows its own icon. */
-const THEME_CHOICE_ICONS = {
-  light: `<svg class="nav-theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>`,
-  dark: `<svg class="nav-theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path></svg>`,
-};
-
 /* Drawer foot, shown directly with no Pengaturan/Settings heading:
-   one compact row — Light | Dark theme toggle on the left, current
-   language selector on the right. theme.js owns the theme click
-   (circle reveal from the tapped choice), persistence and
-   aria-pressed sync via [data-theme-choice]. i18n.js mounts the
-   language button and owns the popup list plus the
+   two rows — one theme toggle button (tap flips Light/Dark, glyph +
+   current name + switch pill), then the current-language selector.
+   theme.js owns the toggle click (circle reveal from the button),
+   persistence and label sync via [data-theme-toggle]. i18n.js mounts
+   the language button and owns the popup list plus the
    switch-confirmation popup. Rebuilt on localechange. */
 function buildPreferences(nav) {
   nav.querySelector('.nav-preferences')?.remove();
   const section = document.createElement('section');
   section.className = 'nav-preferences';
 
-  const themeGrid = document.createElement('div');
-  themeGrid.className = 'nav-theme-columns';
-  themeGrid.setAttribute('role', 'group');
-  themeGrid.setAttribute('aria-label', t('settings.theme'));
-  for (const choice of ['light', 'dark']) {
-    const button = document.createElement('button');
-    button.className = 'nav-theme-choice';
-    button.type = 'button';
-    button.dataset.themeChoice = choice;
-    const active = document.documentElement.dataset.theme === choice;
-    button.classList.toggle('is-active', active);
-    button.setAttribute('aria-pressed', String(active));
-    const label = t(choice === 'light' ? 'theme.lightName' : 'theme.darkName');
-    button.setAttribute('aria-label', label);
-    button.setAttribute('title', label);
-    button.innerHTML = THEME_CHOICE_ICONS[choice];
-    const short = document.createElement('span');
-    short.className = 'nav-theme-label';
-    short.textContent = t(choice === 'light' ? 'theme.lightShort' : 'theme.darkShort', choice === 'light' ? 'Light' : 'Dark');
-    button.append(short);
-    themeGrid.append(button);
-  }
-  section.append(themeGrid);
+  const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  const toggle = document.createElement('button');
+  toggle.className = 'nav-theme-toggle';
+  toggle.type = 'button';
+  toggle.dataset.themeToggle = '';
+  toggle.innerHTML = `<svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle class="theme-glyph-sun" cx="12" cy="12" r="4"></circle><path class="theme-glyph-rays" d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path><path class="theme-glyph-moon" d="M20.2 15.2A8.2 8.2 0 0 1 8.8 3.8a8.5 8.5 0 1 0 11.4 11.4Z"></path></svg>`;
+  const name = document.createElement('span');
+  name.className = 'nav-theme-toggle-name';
+  name.textContent = t(current === 'light' ? 'theme.lightShort' : 'theme.darkShort', current === 'light' ? 'Light' : 'Dark');
+  const pill = document.createElement('span');
+  pill.className = 'nav-theme-switch';
+  pill.setAttribute('aria-hidden', 'true');
+  section.append(toggle);
+  toggle.append(name, pill);
 
   const language = document.createElement('div');
   language.className = 'nav-language-current';

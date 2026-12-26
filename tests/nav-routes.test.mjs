@@ -183,21 +183,18 @@ test('tokenomics and API pages use the main shell, favicon and nav', () => {
   }
 });
 
-test('drawer foot: no Settings disclosure, theme + language one compact row', () => {
+test('drawer foot: no Settings disclosure, one theme toggle + language two rows', () => {
   const shell = fs.readFileSync(new URL('../assets/js/app-shell.js', import.meta.url), 'utf8');
   const i18n = fs.readFileSync(new URL('../assets/js/i18n.js', import.meta.url), 'utf8');
   const theme = fs.readFileSync(new URL('../assets/js/theme.js', import.meta.url), 'utf8');
   const css = fs.readFileSync(new URL('../assets/css/style.css', import.meta.url), 'utf8');
   assert.doesNotMatch(shell, /nav-settings-toggle|navSettingsPanel|settings\.title/);
-  assert.match(shell, /nav-theme-columns/);
-  assert.match(shell, /\['light', 'dark'\]/);
-  assert.match(shell, /dataset\.themeChoice = choice/);
-  assert.match(theme, /data-theme-choice/);
-  assert.match(theme, /aria-pressed/);
-  assert.match(css, /\.nav-theme-columns\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\)/s);
-  assert.match(css, /\.nav-preferences \{[^}]*display: flex;[^}]*gap: 8px;/s);
+  assert.match(shell, /nav-theme-toggle/);
+  assert.match(shell, /dataset\.themeToggle/);
+  assert.doesNotMatch(shell, /dataset\.themeChoice/);
+  assert.match(theme, /nav-theme-toggle-name/);
+  assert.match(css, /\.nav-preferences\{flex-direction:column;align-items:stretch;gap:8px\}/);
   assert.match(css, /env\(safe-area-inset-bottom\)/);
-  assert.match(shell, /nav-theme-label/);
   assert.match(i18n, /language-current-button/);
   assert.match(i18n, /lang-picker-overlay/);
   assert.match(i18n, /openLangConfirm\(code, returnTo\)/);

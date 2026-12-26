@@ -30,6 +30,7 @@ function themeIcon() {
 
 function ensureThemeIcons() {
   document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    if (button.querySelector('.nav-theme-toggle-name')) return;
     button.replaceChildren();
     button.insertAdjacentHTML('afterbegin', themeIcon());
   });
@@ -47,6 +48,8 @@ function commitTheme(theme, persist = false) {
     const label = t(next === 'light' ? 'theme.light' : 'theme.dark');
     button.setAttribute('aria-label', label);
     button.setAttribute('title', label);
+    const name = button.querySelector('.nav-theme-toggle-name');
+    if (name) name.textContent = t(theme === 'light' ? 'theme.lightShort' : 'theme.darkShort', theme === 'light' ? 'Light' : 'Dark');
   });
   /* Sidebar Light/Dark columns: exactly the active theme is pressed. */
   document.querySelectorAll('[data-theme-choice]').forEach((button) => {
