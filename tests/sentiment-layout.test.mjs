@@ -30,3 +30,9 @@ test('sector KPIs: distinct gradients, icons, uniform bold mono values, Since ca
   assert.match(i18n, /'sector\.since': 'Since \{date\}'/);
   assert.match(i18n, /'sector\.since': 'Sejak \{date\}'/);
 });
+
+test('sector KPI labels + subs are bold full-ink (akk 27 Dec)', () => {
+  assert.match(css, /#sectorKpis \.kpi h2\{font-weight:800;color:var\(--ink\)\}/);
+  assert.match(css, /#sectorKpis \.kpi-sub\{font-weight:700;color:var\(--ink\)\}/);
+  assert.match(html, /Inter:wght@400;500;600;700;800/);
+});

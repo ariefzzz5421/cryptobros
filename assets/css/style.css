@@ -9328,6 +9328,11 @@ body:has(#heatmap) .site-foot{margin-top:12px}
 #sectorKpis .kpi-icon-largest{background:linear-gradient(135deg,#059669,#34d399)}
 #sectorKpis .kpi-icon-sectors{background:linear-gradient(135deg,#7c3aed,#c084fc)}
 #sectorKpis .kpi-val,#sectorKpis .kpi-accent .kpi-val{color:var(--ink);font-family:var(--font-mono);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+/* Sector KPI labels bold (akk 27 Dec): the circled label + sub text
+   rendered muted/regular over the gradients and read unclear — full
+   ink, extra-bold label, bold sub. */
+#sectorKpis .kpi h2{font-weight:800;color:var(--ink)}
+#sectorKpis .kpi-sub{font-weight:700;color:var(--ink)}
 #sectorKpis .kpi-val .speed-digit,#sectorKpis .kpi-val .speed-line{font:inherit;color:inherit}
 @media (max-width:559px){
   #sectorKpis .kpi{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"icon label value" "icon sub value";column-gap:11px}
