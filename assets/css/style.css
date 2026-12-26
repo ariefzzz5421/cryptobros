@@ -8860,9 +8860,17 @@ button,input,select,textarea{font-family:var(--font-body)}
 .funding-table tr[data-series] .funding-round-name{color:var(--series)}
 .funding-table tr[data-series] .lead-tag{color:var(--series);background:color-mix(in srgb,var(--series) 16%,transparent);border-color:color-mix(in srgb,var(--series) 40%,transparent)}
 
-/* Founder X profile photo over initials (initials remain the fallback) */
+/* Founder X profile photo over initials (initials remain the fallback).
+   News/Early Radar founder boxes (.er-founder, built by theme.js) get
+   the same 40px round PFP as Upcoming founder cards. */
 .founder-avatar img.founder-pfp,.f-ava img.founder-pfp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .f-ava{position:relative;overflow:hidden}
+.er-founder{display:flex;gap:12px;align-items:flex-start}
+.er-founder .er-ava{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 13px Inter,sans-serif;background:var(--surface);border:1px solid var(--ambient-border,rgba(127,127,127,.3))}
+.er-founder-body{flex:1;min-width:0}
+.er-founder .er-x{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:8px;vertical-align:-8px;border-radius:9px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--ink)}
+.er-founder .er-x svg{width:13px;height:13px;fill:currentColor}
+.founder .f-link svg{fill:currentColor}
 
 /* Desktop header tidy (akk 26 Dec 2026): on desktop the clock and the
    brand subtitle are hidden, the header and command hero are trimmed

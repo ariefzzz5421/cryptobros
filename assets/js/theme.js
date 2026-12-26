@@ -217,28 +217,105 @@ function initRouteBio() {
 }
 
 
-/* Founder avatar: official X profile photo where the card already carries a
-   verified personal X link; initials stay when there is no photo/handle.
-   fallback=false makes a missing photo a real 404, never a generic avatar. */
+/* Founder PFP for every founder (akk 26 Dec 2026): official X profile
+   photo first, initials stay when there is no verified personal handle
+   or the account has no photo. Handles already linked on the card win;
+   FOUNDER_X below is the verified registry for founders whose static
+   card shipped without an X link (Upcoming detail + News/Early Radar
+   founder boxes) - every entry was checked against a source linking
+   the person and role to that handle; project accounts are never used
+   as a founder photo. fallback=false makes a missing photo a real
+   404, never a generic avatar. */
+const FOUNDER_X = {
+  "Arthur Hayes": "CryptoHayes",
+  "Nathan Allman": "nathanlallman",
+  "Devin Finzer": "dfinzer",
+  "Shayne Coplan": "shayne_coplan",
+  "Kevin Kim": "Kevinkim",
+  "Artur Begyan": "arturbegyan",
+  "Matt Huang": "matthuang",
+  "Lewis Tuff": "tuffleuk",
+  "Lucas Schuermann": "variational_lvs",
+  "Edward Yu": "edward_yu_var",
+  "Evan Kuo": "evankuo",
+  "Brandon Iles": "brandoniles",
+  "Wasif Rashid": "wasifEth",
+  "Albert Castellana": "kstellana",
+  "Edgars Nemše": "EdgarsNemse",
+  "José María Lago": "josemlago",
+  "Andrej Radonjic": "0xdrej",
+  "Marko Jurina": "zord4n",
+  "Ben Nadareski": "ben_solstice",
+  "Aaron Gong": "StandX_AG",
+  "Justin Cheng": "StandX_Justin",
+  "Leroy Hofer": "HoferLeroy",
+  "Nico Prugger": "NIPR17",
+  "David Choi": "0xZergs",
+  "Conor Moore": "_ConorMoore"
+};
+const FOUNDER_X_PATH = 'M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z';
 function initFounderPfps() {
   const reserved = new Set(['home','explore','search','notifications','messages','i','settings','login','signup','share','intent','hashtag']);
+  const cleanName = (value) => (value || '').replace(/\s*[\u2014-]\s*(Co-)?[Ff]ounder.*$/, '').replace(/\s*\(.*\)\s*$/, '').trim();
+  const registryHandle = (name) => FOUNDER_X[name] || FOUNDER_X[cleanName(name)] || null;
+  const addPhoto = (avatar, handle) => {
+    if (!avatar || !handle || reserved.has(handle.toLowerCase())) return;
+    const img = document.createElement('img');
+    img.className = 'founder-pfp';
+    img.alt = '';
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    img.onerror = () => img.remove();
+    img.src = `https://unavatar.io/x/${handle}?fallback=false`;
+    avatar.append(img);
+  };
+  const addXLink = (host, name, handle, className) => {
+    if (!host || !handle || host.querySelector('a[href^="https://x.com/"]')) return;
+    const a = document.createElement('a');
+    a.className = className;
+    a.href = `https://x.com/${handle}`;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-label', `${name} on X`);
+    a.title = `@${handle}`;
+    a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="${FOUNDER_X_PATH}"/></svg>`;
+    host.append(a);
+  };
   const scan = () => {
     document.querySelectorAll('.founder-card, .founder').forEach((card) => {
       if (card.dataset.pfp) return;
       const avatar = card.querySelector('.founder-avatar, .f-ava');
       if (!avatar) return;
-      const link = card.querySelector('a[href^="https://x.com/"]');
-      const handle = link?.getAttribute('href')?.match(/^https:\/\/x\.com\/([A-Za-z0-9_]{1,15})(?:[/?#]|$)/)?.[1];
       card.dataset.pfp = '1';
-      if (!handle || reserved.has(handle.toLowerCase())) return;
-      const img = document.createElement('img');
-      img.className = 'founder-pfp';
-      img.alt = '';
-      img.loading = 'lazy';
-      img.referrerPolicy = 'no-referrer';
-      img.onerror = () => img.remove();
-      img.src = `https://unavatar.io/x/${handle}?fallback=false`;
-      avatar.append(img);
+      const name = card.querySelector('b')?.textContent?.trim() || '';
+      const link = card.querySelector('a[href^="https://x.com/"]');
+      const linked = link?.getAttribute('href')?.match(/^https:\/\/x\.com\/([A-Za-z0-9_]{1,15})(?:[/?#]|$)/)?.[1];
+      const handle = linked || registryHandle(name);
+      if (!linked && handle) addXLink(card.querySelector('.f-top'), cleanName(name), handle, 'f-link');
+      addPhoto(avatar, handle);
+    });
+    /* News / Early Radar founder boxes ship as plain text rows with no
+       avatar at all: give every founder the same round PFP (photo when
+       a verified handle exists, initials otherwise) plus the X link. */
+    document.querySelectorAll('.er-box[style*="margin:8px"]').forEach((box) => {
+      if (box.dataset.pfp) return;
+      const nameEl = box.querySelector(':scope > b');
+      if (!nameEl) return;
+      box.dataset.pfp = '1';
+      const name = cleanName(nameEl.textContent.trim());
+      const handle = registryHandle(name);
+      const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+      const avatar = document.createElement('span');
+      avatar.className = 'f-ava er-ava';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = initials;
+      const body = document.createElement('div');
+      body.className = 'er-founder-body';
+      while (box.firstChild) body.append(box.firstChild);
+      box.classList.add('er-founder');
+      box.append(avatar, body);
+      if (handle) addXLink(body, name, handle, 'f-link er-x');
+      addPhoto(avatar, handle);
     });
   };
   scan();

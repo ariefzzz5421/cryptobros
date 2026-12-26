@@ -56,6 +56,17 @@ test('founder avatar uses official X profile photo with initials fallback',()=>{
   assert.match(theme,/img\.onerror = \(\) => img\.remove\(\)/);
   const css=read('assets/css/style.css');
   assert.match(css,/\.founder-avatar img\.founder-pfp,\.f-ava img\.founder-pfp\{[^}]*object-fit:cover/);
+  // every founder gets a PFP: verified registry for cards shipped
+  // without an X link + avatar rows for News/Early Radar founder boxes
+  assert.match(theme,/const FOUNDER_X = \{/);
+  assert.match(theme,/"Lucas Schuermann": "variational_lvs"/);
+  assert.match(theme,/"Edward Yu": "edward_yu_var"/);
+  assert.match(theme,/er-founder/);
+  assert.match(css,/\.er-founder \.er-ava\{[^}]*width:40px;height:40px;border-radius:50%/);
+  // airdrop founders: only anonymous/pseudonymous + Vlasov stay handle-less
+  const founders=JSON.parse(read('assets/data/airdrop-founders.json'));
+  const noX=Object.values(founders).flatMap(r=>r.founders).filter(f=>!f.x).map(f=>f.name);
+  assert.deepEqual(noX.sort(),['Alexandr Vlasov','Anonymous team','Dev Bear (pseudonymous)','Guts (pseudonymous)','iliensinc']);
 });
 
 test('airdrop live counter shows token icon + $ticker + mcap/fdv, source backend only',()=>{

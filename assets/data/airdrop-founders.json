@@ -267,12 +267,13 @@
     "role": "Co-founder",
     "prev": [],
     "education": [],
-    "x": null
+    "x": "@sssionggg"
    }
   ],
   "sources": [
    "https://www.coingecko.com/learn/what-is-jupiter-crypto-solana",
-   "https://en.theblockbeats.news/news/50596"
+   "https://en.theblockbeats.news/news/50596",
+   "https://cryptonews.net/news/altcoins/32230072/"
   ]
  },
  "celestia": {
@@ -306,12 +307,13 @@
      }
     ],
     "education": [],
-    "x": null
+    "x": "@ismail_k"
    }
   ],
   "sources": [
    "https://blog.celestia.org/the-celestia-foundation/",
-   "https://decrypt.co/213312/what-is-celestia-tia-the-coin-created-by-a-cia-hacker-spiked-800-in-3-months"
+   "https://decrypt.co/213312/what-is-celestia-tia-the-coin-created-by-a-cia-hacker-spiked-800-in-3-months",
+   "https://xcopy.uk/ismail_k"
   ]
  },
  "starknet": {
@@ -390,7 +392,7 @@
      }
     ],
     "education": [],
-    "x": null
+    "x": "@RobinsonBurkey"
    },
    {
     "name": "Dan Reecer",
@@ -408,11 +410,12 @@
       "years": null
      }
     ],
-    "x": null
+    "x": "@danreecer_"
    }
   ],
   "sources": [
-   "https://wormhole.foundation/blog/introducing-the-wormhole-foundation"
+   "https://wormhole.foundation/blog/introducing-the-wormhole-foundation",
+   "https://solana.com/podcasts/talking-tokens/episodes/dan-reecer-robinson-burkey-wormholes-era3-upgrade-future-roadmap-e2opda8"
   ]
  },
  "internet-computer": {
@@ -623,7 +626,7 @@
      }
     ],
     "education": [],
-    "x": null
+    "x": "@deacix"
    },
    {
     "name": "Anton Bukov",
@@ -646,7 +649,8 @@
   ],
   "sources": [
    "https://www.coindesk.com/markets/2020/08/11/dex-aggregator-1inch-raises-28m-from-binance-labs-galaxy-digital-and-more?outputType=amp",
-   "https://1inch.com/press-room"
+   "https://1inch.com/press-room",
+   "https://www.ivoox.com/en/podcast-defi-slate_sq_f11022529_5.html"
   ]
  },
  "optimism": {
@@ -902,14 +906,15 @@
       "years": "2007"
      }
     ],
-    "x": null
+    "x": "@AveryChing"
    }
   ],
   "sources": [
    "https://www.coindesk.com/consensus-magazine/2023/12/04/avery-ching-aptos-blockchain-venture-capital/",
    "https://www.coindesk.com/business/2024/12/19/aptos-labs-ceo-mo-shaikh-quits-avery-ching-to-take-his-place",
    "https://techcrunch.com/2024/09/07/aptos-ceo-mo-shaikh-shares-his-journey-to-web3-and-market-opportunities-in-asia-and-middle-east/",
-   "https://www.mccormick.northwestern.edu/magazine/spring-2025/avery-ching-pushing-the-boundaries-of-global-finance/"
+   "https://www.mccormick.northwestern.edu/magazine/spring-2025/avery-ching-pushing-the-boundaries-of-global-finance/",
+   "https://podcasts.apple.com/us/podcast/unpacking-cryptos-quantum-threat-ft-avery-ching-aptos/id6786772104?i=1000805732816"
   ]
  },
  "loot": {
@@ -943,12 +948,13 @@
      }
     ],
     "education": [],
-    "x": null
+    "x": "@WillPapper"
    }
   ],
   "sources": [
    "https://www.platformer.news/loot-is-a-viral-social-network-that/",
-   "https://www.coindesk.com/tech/2021/09/03/loot-holders-get-51k-agld-airdrop-because-nfts"
+   "https://www.coindesk.com/tech/2021/09/03/loot-holders-get-51k-agld-airdrop-because-nfts",
+   "https://www.coindesk.com/layer2/2022/05/04/the-yuga-labs-catastrophe-could-have-been-prevented"
   ]
  },
  "jito": {
@@ -984,7 +990,7 @@
       "years": "2016"
      }
     ],
-    "x": null
+    "x": "@buffalu__"
    },
    {
     "name": "Zano Sherwani",
@@ -1012,12 +1018,14 @@
       "years": "2018"
      }
     ],
-    "x": null
+    "x": "@segfaultdoctor"
    }
   ],
   "sources": [
    "https://iq.wiki/wiki/lucas-bruder",
-   "https://www.iq.wiki/wiki/zano-sherwani"
+   "https://www.iq.wiki/wiki/zano-sherwani",
+   "https://www.bankless.com/jito-bruder?play=1",
+   "https://assets.ctfassets.net/qtbqvna1l0yq/7Mcl4p8Hj0Cj0UU5j8LiSq/7fc3ba4b9e8af095954189abf2bcc55a/JTO_Asset_Report.pdf"
   ]
  },
  "gitcoin": {
@@ -1038,11 +1046,12 @@
       "years": "2006"
      }
     ],
-    "x": null
+    "x": "@owocki"
    }
   ],
   "sources": [
-   "https://decrypt.co/6701/gitcoin-founder-kevin-owocki-interview-profile?amp=1"
+   "https://decrypt.co/6701/gitcoin-founder-kevin-owocki-interview-profile?amp=1",
+   "https://podcast.stellar.org/episodes/open-source-funding-and-remote-community-development-with-kevin-owocki-from-gitcoin-a83C55R5"
   ]
  },
  "paraswap": {
