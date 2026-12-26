@@ -7806,28 +7806,37 @@ span.halving-metric-label,
 .club-row { border-bottom: 1px solid var(--border-2); }
 .club-row:first-child { border-top: 1px solid var(--border-2); }
 .club-row-head {
-  display: flex; align-items: flex-start; gap: 14px;
-  width: 100%; padding: 13px 4px;
+  display: flex; align-items: flex-start; gap: 12px;
+  width: 100%; padding: 10px 4px;
   appearance: none; background: none; border: 0;
   color: inherit; font: inherit; text-align: left; cursor: pointer;
   transition: background-color 140ms ease;
 }
 .club-row-head:hover { background: color-mix(in srgb, var(--seq-mid) 5%, transparent); }
 .club-row-head:focus-visible { outline: 2px solid var(--seq-hi); outline-offset: -2px; }
-.club-row-head .case-card-mark { margin-top: 2px; }
-.club-row-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.club-row-head .case-card-mark { margin-top: 1px; }
+.club-row-main { flex: 1; min-width: 0; display: grid; gap: 1px; }
+/* Top line: ticker · peak mcap beside it · date in the right corner. */
 .club-row-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.club-row-sym { font-size: 16px; letter-spacing: -0.01em; white-space: nowrap; }
-.club-row-date { font-size: 12px; color: var(--muted); white-space: nowrap; }
-.club-row-date::before { content: '·'; margin-right: 8px; }
-.club-row-name { font-size: 12px; color: var(--muted); }
-.club-row-summary {
-  font-size: 12.5px; color: var(--ink-2); line-height: 1.5;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+.club-row-sym {
+  font-size: 16px; letter-spacing: -0.01em; white-space: nowrap;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis;
 }
-.club-row-peak { flex: none; display: grid; gap: 1px; text-align: right; }
+.club-row-peak {
+  flex: none; display: inline-flex; align-items: baseline; gap: 5px;
+  white-space: nowrap;
+}
 .club-row-peak-label { font-size: 11px; color: var(--muted); }
 .club-row-peak-value { font-size: 15px; }
+.club-row-date {
+  margin-left: auto; padding-left: 8px; text-align: right;
+  font-size: 12px; color: var(--muted); white-space: nowrap; flex: none;
+}
+.club-row-name { font-size: 12px; color: var(--muted); }
+.club-row-summary {
+  font-size: 12.5px; color: var(--ink-2); line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
 .club-panel {
   display: grid; grid-template-rows: 0fr; visibility: hidden;
   transition:
@@ -7841,7 +7850,7 @@ span.halving-metric-label,
     visibility 0s;
 }
 .club-row.no-anim .club-panel { transition: none; }
-.club-panel-inner { min-height: 0; overflow: hidden; padding: 1px 4px 15px 58px; }
+.club-panel-inner { min-height: 0; overflow: hidden; padding: 1px 4px 12px 56px; }
 .club-panel-summary { margin: 0 0 10px; font-size: 13px; line-height: 1.6; color: var(--ink-2); max-width: 65ch; }
 .club-facts { display: grid; gap: 6px; margin: 0 0 12px; }
 .club-fact { display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; }
@@ -7858,12 +7867,27 @@ a.club-address-chip:hover { border-color: var(--accent-55); }
 .club-link { font-size: 12.5px; font-weight: 600; color: var(--seq-hi); text-decoration: none; }
 .club-link:hover { text-decoration: underline; }
 @media (max-width: 560px) {
-  .club-row-head { flex-wrap: wrap; row-gap: 6px; }
-  .club-row-main { flex-basis: calc(100% - 54px); }
-  .club-row-peak {
-    order: 3; margin-left: 54px;
-    display: flex; align-items: baseline; gap: 8px; text-align: left;
-  }
+  /* No wrapped peak row on phones: the top line carries ticker,
+     peak and the right-corner date, so rows stay compact. */
+  .club-row-head { gap: 10px; padding: 9px 2px; }
+  .club-row-head .case-card-mark { width: 36px; height: 36px; }
+  .club-row-line { gap: 7px; }
+  .club-row-sym { font-size: 15px; }
+  .club-row-peak { gap: 4px; }
+  .club-row-peak-label { font-size: 10.5px; }
+  .club-row-peak-value { font-size: 14px; }
+  .club-row-date { font-size: 11.5px; padding-left: 6px; }
+  .club-row-summary { line-height: 1.42; }
+  .club-panel-inner { padding-left: 48px; }
+}
+@media (max-width: 374px) {
+  .club-row-head { gap: 8px; }
+  .club-row-head .case-card-mark { width: 34px; height: 34px; }
+  .club-row-line { gap: 6px; }
+  .club-row-sym { font-size: 14.5px; }
+  .club-row-peak-label { font-size: 10px; }
+  .club-row-peak-value { font-size: 13px; }
+  .club-row-date { font-size: 11px; padding-left: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .club-panel, .club-row.is-open .club-panel { transition: none; }
@@ -9305,3 +9329,16 @@ body:has(#heatmap) .site-foot{margin-top:12px}
 .study-table .study-peak-cell { text-align: right; }
 .study-peak-value { display: block; }
 .study-peak-date { display: block; margin-top: 1px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Payments hero: intro removed — title, then the full-timeframe KPI
+   band full width (4 across desktop, 2x2 phone), no empty column. */
+.payments-hero { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.payments-hero .hero-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.payments-hero .hero-kpis span { white-space: normal; }
+.payments-hero .hero-kpis article { grid-template-rows: auto auto auto; }
+@media (max-width: 760px) {
+  .payments-hero .hero-kpis span { font-size: 10px; letter-spacing: .04em; }
+}
+@media (max-width: 760px) {
+  .payments-hero .hero-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

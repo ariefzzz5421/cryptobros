@@ -116,16 +116,18 @@ function foundedBadge(entry) {
 /* --- KPI band ------------------------------------------------------------ */
 
 function renderKpis() {
+  /* Full-timeframe KPIs: the headline is the all-time total; the
+     latest full month rides in the sub-line with its MoM move. */
   const { totals } = state.data;
-  $('kpiCards').textContent = fmtUsdExact(totals.cards.octUsd);
-  $('kpiCardsSub').textContent = `${fmtMom(totals.cards.momPct)} · ${totals.cards.programs} ${t('pay.programs')} · ${fmtUsdExact(totals.cards.allTimeUsd)} ${t('pay.allTime')}`;
-  $('kpiRamps').textContent = fmtUsdExact(totals.ramps.octUsd);
-  $('kpiRampsSub').textContent = `${fmtMom(totals.ramps.momPct)} · ${fmtUsdExact(totals.ramps.allTimeUsd)} ${t('pay.allTime')}`;
-  $('kpiCommerce').textContent = fmtUsdExact(totals.commerce.octUsd);
-  $('kpiCommerceSub').textContent = `${fmtMom(totals.commerce.momPct)} · ${fmtUsdExact(totals.commerce.allTimeUsd)} ${t('pay.allTime')}`;
-  $('kpiAgentic').textContent = fmtNum(totals.agentic.octCount);
-  $('kpiAgenticSub').textContent = `${fmtMom(totals.agentic.momPct)} · ${t('pay.worth')} ${fmtUsdExact(totals.agentic.octValueUsd)} · ${fmtNum(totals.agentic.allTimeCount)} ${t('pay.allTime')}`;
-  $('asOfLabel').textContent = state.data.asOf;
+  const month = monthShortYear();
+  $('kpiCards').textContent = fmtUsdExact(totals.cards.allTimeUsd);
+  $('kpiCardsSub').textContent = `${month} ${fmtUsdExact(totals.cards.octUsd)} · ${fmtMom(totals.cards.momPct)} · ${totals.cards.programs} ${t('pay.programs')}`;
+  $('kpiRamps').textContent = fmtUsdExact(totals.ramps.allTimeUsd);
+  $('kpiRampsSub').textContent = `${month} ${fmtUsdExact(totals.ramps.octUsd)} · ${fmtMom(totals.ramps.momPct)}`;
+  $('kpiCommerce').textContent = fmtUsdExact(totals.commerce.allTimeUsd);
+  $('kpiCommerceSub').textContent = `${month} ${fmtUsdExact(totals.commerce.octUsd)} · ${fmtMom(totals.commerce.momPct)}`;
+  $('kpiAgentic').textContent = fmtNum(totals.agentic.allTimeCount);
+  $('kpiAgenticSub').textContent = `${month} ${fmtNum(totals.agentic.octCount)} · ${fmtMom(totals.agentic.momPct)} · ${t('pay.worth')} ${fmtUsdExact(totals.agentic.octValueUsd)}`;
 }
 
 /* --- trend chart ---------------------------------------------------------- */

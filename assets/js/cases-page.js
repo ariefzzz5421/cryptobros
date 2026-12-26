@@ -1165,16 +1165,18 @@ function renderCurated() {
     },
       mark.node,
       el('span', { class: 'club-row-main' },
+        /* One top line: ticker, peak mcap right beside it, launch
+           date pushed to the far-right corner (margin-left: auto). */
         el('span', { class: 'club-row-line' },
           el('strong', { class: 'club-row-sym' }, item.sym),
+          el('span', { class: 'club-row-peak' },
+            el('span', { class: 'club-row-peak-label' }, t('cases.peakMcap')),
+            el('strong', { class: 'club-row-peak-value num' }, study ? fmtUsd(study.peakMarketCapUsd) : '—'),
+          ),
           el('span', { class: 'club-row-date num' }, item.launch),
         ),
         el('span', { class: 'club-row-name' }, item.name),
         el('span', { class: 'club-row-summary' }, item.thesis),
-      ),
-      el('span', { class: 'club-row-peak' },
-        el('span', { class: 'club-row-peak-label' }, t('cases.peakMcap')),
-        el('strong', { class: 'club-row-peak-value num' }, study ? fmtUsd(study.peakMarketCapUsd) : '—'),
       ),
     );
     const panel = el('div', { class: 'club-panel', id: panelId, 'aria-hidden': 'true' },
