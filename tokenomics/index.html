@@ -52,9 +52,12 @@
   #pie .inside-icon circle.ring { fill: var(--surface, #fff); stroke: var(--border, rgba(0,0,0,.18)); }
   #pie .inside-icon.sel circle.ring { stroke: #F59E0B; stroke-width: 2.5; }
   #pie .inside-icon circle.dot { fill: var(--muted, #71717A); pointer-events: none; }
-  .others-dots { display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-raised, #27272A); border: 1px solid var(--border); flex: none; vertical-align: -5px; }
-  .others-dots i { width: 3px; height: 3px; border-radius: 50%; background: var(--muted, #A1A1AA); }
-  #pie-readout .others-dots { margin-right: 6px; }
+  .others-dots { display: inline-flex; align-items: center; justify-content: center; gap: 3.5px; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-raised, #27272A); border: 1px solid var(--border); flex: none; box-sizing: border-box; }
+  .others-dots > i { width: 4px; height: 4px; border-radius: 50%; background: var(--muted, #A1A1AA); flex: none; }
+  #pie-readout .others-dots { margin-right: 7px; vertical-align: -6px; }
+  .legend-chip .others-dots { vertical-align: middle; }
+  .legend-chip.sel .others-dots { background: #18181B; border-color: #18181B; }
+  .legend-chip.sel .others-dots > i { background: #F59E0B; }
   .slice { cursor: pointer; transition: opacity .18s ease, fill .18s ease; transform-origin: 200px 200px; stroke: var(--surface, #10131a); stroke-width: 2; }
   /* Selected slice switches to a high-contrast amber and every other
      slice dims, so the active slice is unmistakable in both themes. */
@@ -62,13 +65,13 @@
   .slice.sel { fill: #F59E0B; opacity: 1; }
   .slice:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
   #pie-readout { min-height: 24px; margin: 10px 0 0; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
-  #pie-readout img { width: 20px; height: 20px; border-radius: 50%; vertical-align: -4px; margin-right: 6px; }
+  #pie-readout img { width: 24px; height: 24px; border-radius: 50%; vertical-align: -6px; margin-right: 7px; }
   .pie-open { display:flex; justify-content:center; margin-top:10px; }
   .pie-open a { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:42px; padding:9px 16px; border:1px solid #3B82F6; border-radius:999px; background:#2563EB; color:#fff; font-weight:700; text-decoration:none; }
   .pie-open a[aria-disabled="true"] { border-color:var(--border); background:var(--surface); color:var(--muted); pointer-events:none; }
   #pie-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-bottom: 12px; }
   .legend-chip {
-    display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 11px;
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 7px 13px;
     border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink);
     font-size: 13px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums;
   }
@@ -76,8 +79,8 @@
   .legend-chip.sel { background: #F59E0B; border-color: #F59E0B; color: #18181B; }
   .api-chip { min-height:38px; padding:7px 12px; text-decoration:none; }
   .api-chip svg { width:15px; height:15px; flex:none; }
-  .legend-chip i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-  .legend-chip img { width: 20px; height: 20px; border-radius: 50%; flex: none; }
+  .legend-chip > i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .legend-chip img { width: 24px; height: 24px; border-radius: 50%; flex: none; display: block; }
 
 
   /* Table */
@@ -209,14 +212,15 @@ function pie() {
     body += `<path class="slice" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" d="${d}" fill="${COLORS[i]}" clip-path="url(#slice-clip-${i})"><title>${p.label} ${p.pct.toFixed(2)}%</title></path>`;
     /* Top 5 asset icons + an ellipsis icon for the merged Others
        slice, centered in the middle of their wedge (akk 26 Dec): on
-       the bisector at 62% of the radius, sized a touch smaller than
-       the wedge fit (x0.82, cap 14) so they sit comfortably inside
-       and never cross a divider, clipped to their own wedge. */
+       the bisector at 62% of the radius, sized close to the wedge
+       fit (x0.9, cap 20) so large slices (BTC/ETH/Others) carry a
+       clearly bigger icon while small slices stay inside their
+       wedge and never cross a divider, clipped to their own wedge. */
     const mid = a + sweep / 2;
     if (i < 5 ? p.t?.image : true) {
       const ir = R * 0.62;
       const sinHalf = Math.sin(Math.min(sweep, Math.PI) / 2);
-      const iconR = Math.max(6, Math.min(14, Math.floor(sinHalf * ir / (1 + sinHalf) * 0.82)));
+      const iconR = Math.max(6, Math.min(20, Math.floor(sinHalf * ir / (1 + sinHalf) * 0.9)));
       const ix = c + ir * Math.cos(mid), iy = c + ir * Math.sin(mid);
       body += `<g class="inside-icon" data-i="${i}" tabindex="0" role="button" aria-label="${p.label} ${p.pct.toFixed(2)} percent" clip-path="url(#slice-clip-${i})"><title>${p.label} ${p.pct.toFixed(2)}%</title>`
         + `<circle class="ring" cx="${ix}" cy="${iy}" r="${iconR}"></circle>`;

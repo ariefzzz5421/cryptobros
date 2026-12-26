@@ -23,7 +23,7 @@ test('price chart view is clamped finite and segment is interpolated', () => {
   assert.match(drawPrice, /W < 440 \? \[0, 0\.5, 1\]/);
 });
 
-test('market share pie geometry is exact, clipped, top5 icons centered smaller, Others merged with dots icon', () => {
+test('market share pie geometry is exact, clipped, top5 icons centered bigger on large slices, Others merged with aligned dots icon', () => {
   const list = fs.readFileSync(new URL('../tokenomics/index.html', import.meta.url), 'utf8');
   // Raw market caps, Others as exact remainder, angles sum to 360deg.
   assert.match(list, /const others = Math\.max\(0, totalMarketCap - sumTop\)/);
@@ -39,12 +39,21 @@ test('market share pie geometry is exact, clipped, top5 icons centered smaller, 
   // Only Top 5 slices exist besides one merged Others slice. Top 5
   // carry their asset icon and Others an ellipsis dots icon, all
   // centered in the middle of the wedge (bisector at 62% radius),
-  // sized a touch smaller than the wedge fit (x0.82, cap 14) and
-  // clipped to it. No outer orbit, no leader lines.
+  // sized close to the wedge fit (x0.9, cap 20) so large slices
+  // carry a bigger icon, clipped to it. No outer orbit/leader lines.
+  // Legend/readout icons below are 24px, and the Others dots are
+  // scoped (.others-dots > i, .legend-chip > i) so the chip color-dot
+  // rule can never inflate them out of their circle.
   assert.match(list, /const top = TOKENS\.slice\(0, 5\);/);
   assert.match(list, /const R = 172, c = 200;/);
   assert.match(list, /if \(i < 5 \? p\.t\?\.image : true\)/);
-  assert.match(list, /Math\.min\(14, Math\.floor\(sinHalf \* ir \/ \(1 \+ sinHalf\) \* 0\.82\)\)/);
+  assert.match(list, /Math\.min\(20, Math\.floor\(sinHalf \* ir \/ \(1 \+ sinHalf\) \* 0\.9\)\)/);
+  assert.match(list, /\.legend-chip img \{ width: 24px; height: 24px;/);
+  assert.match(list, /#pie-readout img \{ width: 24px; height: 24px; border-radius: 50%; vertical-align: -6px;/);
+  assert.match(list, /\.others-dots \{[^}]*width: 24px; height: 24px;/);
+  assert.match(list, /\.others-dots > i \{ width: 4px; height: 4px;/);
+  assert.match(list, /\.legend-chip > i \{ width: 10px;/);
+  assert.doesNotMatch(list, /\.legend-chip i \{/);
   assert.match(list, /class="dot"/);
   assert.match(list, /others-dots/);
   assert.match(list, /const ir = R \* 0\.62;/);
