@@ -9193,3 +9193,17 @@ button.heat-kpi:hover { border-color: var(--accent-28); background: var(--surfac
 #heatmap .heat-filter-sheet [hidden]{display:none!important}
 .heat-filter-label{display:flex;align-items:center;gap:6px}
 .heat-filter-label svg{width:14px;height:14px;flex:none}
+
+/* Heatmap insight KPI trim + Filter popup anchored to its button:
+   cards sit tight under the treemap with no dead band before the
+   footer, and the filter sheet drops from the Filter button
+   (JS sets top/left from the button rect) instead of a bottom sheet. */
+#heatmap.panel{padding-bottom:14px;margin-bottom:12px}
+#heatmap .insight-grid{gap:8px;margin:12px 0 0}
+#heatmap .insight{padding:12px 14px}
+#heatmap .insight-tag{margin-bottom:4px}
+#heatmap .insight-sub{margin:2px 0 5px}
+#heatmap .insight-body{line-height:1.45}
+body:has(#heatmap) .site-foot{margin-top:12px}
+.heat-filter-backdrop{background:rgb(0 0 0/.25)}
+.heat-filter-sheet{box-sizing:border-box;left:auto;right:auto;bottom:auto;transform:none;transform-origin:top right;width:min(400px,calc(100vw - 24px));border-radius:14px;padding:14px;box-shadow:0 18px 44px rgb(0 0 0/.35)}

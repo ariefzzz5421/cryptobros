@@ -241,8 +241,17 @@ function wireControls() {
   $('heatSheetBackdrop')?.addEventListener('click',closeSheet);
   $('heatRefresh')?.addEventListener('click', () => refreshHeatmap());
   const filterSheet=$('heatFilterSheet'), filterBackdrop=$('heatFilterBackdrop'), filterBtn=$('heatFilterBtn');
+  const positionFilter=()=>{ if(!filterSheet||!filterBtn||filterSheet.hidden) return;
+    const r=filterBtn.getBoundingClientRect(), w=Math.min(400,innerWidth-24);
+    const left=Math.max(12,Math.min(r.right-w,innerWidth-w-12)), top=r.bottom+8;
+    filterSheet.style.width=w+'px'; filterSheet.style.left=left+'px'; filterSheet.style.top=top+'px';
+    filterSheet.style.maxHeight=Math.max(240,innerHeight-top-12)+'px';
+    const a=filterSheet.getBoundingClientRect();
+    if(Math.abs(a.left-left)>1) filterSheet.style.left=(left+(left-a.left))+'px';
+    if(Math.abs(a.top-top)>1) filterSheet.style.top=(top+(top-a.top))+'px'; };
   const setFilterOpen=(open)=>{ if(!filterSheet) return; filterSheet.hidden=!open; if(filterBackdrop) filterBackdrop.hidden=!open;
-    filterBtn?.setAttribute('aria-expanded',String(open)); if(open) $('heatFilterDone')?.focus(); else filterBtn?.focus(); };
+    filterBtn?.setAttribute('aria-expanded',String(open)); if(open){ positionFilter(); $('heatFilterDone')?.focus(); } else filterBtn?.focus(); };
+  addEventListener('resize',positionFilter); addEventListener('scroll',positionFilter,{passive:true,capture:true});
   filterBtn?.addEventListener('click',()=>setFilterOpen(filterSheet?.hidden));
   $('heatFilterClose')?.addEventListener('click',()=>setFilterOpen(false));
   $('heatFilterDone')?.addEventListener('click',()=>setFilterOpen(false));
