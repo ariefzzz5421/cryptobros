@@ -567,10 +567,8 @@ function renderFounders(item) {
       founderTimeline(founder, item),
     ));
   }
-  if (record.sources?.length) {
-    children.push(el('div', { class: 'founder-sources' },
-      ...record.sources.map((url) => sourceTag({ kind: 'research', url, label: url }))));
-  }
+  // Founder research source chips removed from the frontend (akk 26 Dec 2026);
+  // record.sources stays in the backend data, no empty row is rendered.
   const section = el('section', {
     class: 'panel doc-section founder-section', id: 'founderSection', 'data-no-i18n': true,
   }, ...children);

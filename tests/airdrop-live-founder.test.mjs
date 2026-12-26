@@ -33,13 +33,13 @@ test('founder timeline is vertical columns with connector line, role under the n
   assert.doesNotMatch(css,/\.f-tl ol:before/);
   assert.match(css,/\.f-tl ol\{list-style:none;margin:0;padding:0;display:flex;flex-direction:column\}/);
   assert.match(css,/\.f-tl ol li\{position:relative;display:flex;flex-direction:row;align-items:flex-start;gap:12px;padding:12px;margin:0 0 18px;/);
-  assert.match(css,/\.f-tl ol li:not\(:last-child\):before\{content:\"\";position:absolute;left:29px;top:100%;width:2px;height:18px;background:rgba\(56,189,248,\.8\)/);
+  assert.match(css,/\.f-tl ol li:not\(:last-child\):before\{content:\"\";position:absolute;left:28px;top:calc\(100% - 1px\);width:2px;height:20px;background:rgba\(56,189,248,\.8\)/);
   assert.match(css,/\.f-tl ol li \.f-tl-main\{flex:1 1 auto;min-width:0;/);
   assert.match(css,/\.f-tl-main small\{display:block;[^}]*margin-top:2px;/);
   assert.match(css,/\.f-tl ol li \.f-tl-yr\{flex:0 0 auto;/);
   // brand logos full-bleed in one 36px squircle (smaller than the
   // 44px/40px founder PFP), zero inner moat
-  assert.match(css,/\.f-tl ol li \.f-tl-ico\{flex:0 0 36px;width:36px;height:36px;[^}]*border-radius:10px;overflow:hidden;padding:0;/);
+  assert.match(css,/\.f-tl ol li \.f-tl-ico\{flex:0 0 32px;width:32px;height:32px;[^}]*border-radius:10px;overflow:hidden;padding:0;/);
   assert.match(css,/\.f-tl ol li \.f-tl-ico img\{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;padding:0;[^}]*transform:scale\(1\.18\)\}/);
   assert.doesNotMatch(css,/\.f-tl-ico img\.f-tl-token\{border-radius:50%\}/);
   const article=read('assets/js/airdrop-article.js');
@@ -148,4 +148,17 @@ test('funding rounds are colour-graded by series',()=>{
   assert.match(css,/\.funding-table tr\[data-series\] \.funding-round-name\{color:var\(--series\)\}/);
   assert.match(article,/function fundingSeriesKey\(name\)/);
   assert.match(article,/'data-series': fundingSeriesKey\(round\.name\)/);
+});
+
+test('timeline Now pill is clear and founder RESEARCH chips are gone',()=>{
+  const css=read('assets/css/style.css');
+  // deep blue->emerald, white 900 text: readable on dark and light cards
+  assert.match(css,/\.f-tl ol li \.f-tl-yr\.now\{color:#fff;border-color:#1d4ed8;background:linear-gradient\(135deg,#1d4ed8,#047857\);padding:4px 11px;font-size:12px;font-weight:900;/);
+  assert.doesNotMatch(css,/#38bdf8,#34d399/);
+  const article=read('assets/js/airdrop-article.js');
+  assert.doesNotMatch(article,/founder-sources/);
+  assert.doesNotMatch(css,/\.founder-sources\{/);
+  // source data itself stays in the backend JSON
+  const founders=JSON.parse(read('assets/data/airdrop-founders.json'));
+  assert.ok(Object.values(founders).every((r)=>r.sources?.length));
 });

@@ -8820,7 +8820,7 @@ button,input,select,textarea{font-family:var(--font-body)}
 .f-tl-main b{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
 .f-tl-main small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
 .f-tl ol li .f-tl-yr{flex:0 0 auto;margin:1px 0 0;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.f-tl-yr.now{color:#fff;border-color:transparent;background:linear-gradient(135deg,#38bdf8,#34d399)}
+.f-tl ol li .f-tl-yr.now{color:#fff;border-color:#1d4ed8;background:linear-gradient(135deg,#1d4ed8,#047857);padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:.02em;box-shadow:0 4px 14px rgb(29 78 216/.45)}
 /* Funding on phone (akk 26 Dec 2026): backer pills stay on ONE line
    and scroll sideways inside their column instead of wrapping into a
    ragged stack; Round + Amount stay fixed and visible. Same for the
@@ -8859,7 +8859,6 @@ button,input,select,textarea{font-family:var(--font-body)}
 .funding-table tr[data-series] td:first-child{box-shadow:inset 3px 0 0 var(--series)}
 .funding-table tr[data-series] .funding-round-name{color:var(--series)}
 .funding-table tr[data-series] .lead-tag{color:var(--series);background:color-mix(in srgb,var(--series) 16%,transparent);border-color:color-mix(in srgb,var(--series) 40%,transparent)}
-.founder-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
 /* Founder X profile photo over initials (initials remain the fallback) */
 .founder-avatar img.founder-pfp,.f-ava img.founder-pfp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
