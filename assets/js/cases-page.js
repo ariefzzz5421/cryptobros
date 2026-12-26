@@ -24,6 +24,10 @@ const CASE_ICONS = {
   chevron: '<path d="m6 9 6 6 6-6"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
   sort: '<path d="M8 5v14M5 8l3-3 3 3M16 19V5M13 16l3 3 3-3"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+  arrowRight: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+  external: '<path d="M14 4h6v6M20 4 11 13M19 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5.5"/>',
 };
 function caseIcon(name, className = 'case-btn-icon') {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -31,6 +35,15 @@ function caseIcon(name, className = 'case-btn-icon') {
   svg.setAttribute('class', className);
   svg.setAttribute('aria-hidden', 'true');
   svg.innerHTML = CASE_ICONS[name] || '';
+  return svg;
+}
+/* Official X logo mark (filled), for the club panel link button. */
+function xLogoIcon() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('class', 'club-x-logo');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = '<path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>';
   return svg;
 }
 const state = {
@@ -1109,12 +1122,18 @@ function clubPanel(item, study, endpoint) {
   }
   const links = [];
   if (item.officialX) {
-    links.push(el('a', { class: 'club-link', href: item.officialX, target: '_blank', rel: 'noreferrer' }, 'X'));
+    links.push(el('a', { class: 'club-link club-link-x', href: item.officialX, target: '_blank', rel: 'noreferrer', 'aria-label': 'X', title: 'X' }, xLogoIcon()));
   }
   if (item.officialSite) {
-    links.push(el('a', { class: 'club-link', href: item.officialSite, target: '_blank', rel: 'noreferrer' }, t('common.officialSite')));
+    links.push(el('a', { class: 'club-link', href: item.officialSite, target: '_blank', rel: 'noreferrer' },
+      caseIcon('globe', 'case-btn-icon club-link-icon'),
+      el('span', {}, t('common.officialSite')),
+      caseIcon('external', 'case-btn-icon club-link-ext')));
   }
-  links.push(el('a', { class: 'club-link club-view', href: endpoint }, `${t('cases.viewCase')} →`));
+  links.push(el('a', { class: 'club-link club-view', href: endpoint },
+    caseIcon('eye', 'case-btn-icon club-link-icon'),
+    el('span', {}, t('cases.viewCase')),
+    caseIcon('arrowRight', 'case-btn-icon club-link-arrow')));
   return el('div', { class: 'club-panel-inner' },
     el('p', { class: 'club-panel-summary' }, item.thesis),
     facts.length ? el('dl', { class: 'club-facts' }, ...facts) : null,

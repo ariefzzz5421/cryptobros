@@ -7871,9 +7871,42 @@ span.halving-metric-label,
 }
 .club-address-chip code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; }
 a.club-address-chip:hover { border-color: var(--accent-55); }
-.club-links { display: flex; gap: 18px; flex-wrap: wrap; }
-.club-link { font-size: 12.5px; font-weight: 600; color: var(--seq-hi); text-decoration: none; }
-.club-link:hover { text-decoration: underline; }
+/* Precise pill buttons: one shared 36px height, icon + label
+   centred on the same axis; View case is the filled primary. */
+.club-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.club-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 36px; padding: 0 14px; box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--seq-mid) 34%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--seq-mid) 8%, transparent);
+  font-size: 12.5px; font-weight: 650; line-height: 1; white-space: nowrap;
+  color: var(--ink); text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+.club-link:hover {
+  background: color-mix(in srgb, var(--seq-mid) 15%, transparent);
+  border-color: color-mix(in srgb, var(--seq-mid) 55%, transparent);
+}
+.club-link:active { transform: scale(0.98); }
+.club-link:focus-visible { outline: 2px solid var(--seq-mid); outline-offset: 2px; }
+.club-link .club-link-icon { width: 15px; height: 15px; color: var(--seq-hi); }
+.club-link .club-link-ext { width: 12px; height: 12px; color: var(--muted); }
+.club-link .club-link-arrow { width: 14px; height: 14px; transition: transform 140ms ease; }
+.club-link:hover .club-link-arrow { transform: translateX(2px); }
+.club-link-x { width: 36px; padding: 0; }
+.club-x-logo { width: 14px; height: 14px; flex: none; fill: currentColor; }
+.club-view {
+  border-color: transparent; color: #fff;
+  background: linear-gradient(135deg, #2563EB, #3B82F6);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--seq-mid) 35%, transparent);
+}
+.club-view:hover { background: linear-gradient(135deg, #1D4ED8, #2563EB); border-color: transparent; }
+.club-view .club-link-icon { color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .club-link, .club-link .club-link-arrow { transition: none; }
+  .club-link:active, .club-link:hover .club-link-arrow { transform: none; }
+}
 @media (max-width: 560px) {
   /* No wrapped peak row on phones: the top line carries ticker,
      peak and the right-corner date, so rows stay compact. */

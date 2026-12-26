@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const css = readFileSync(new URL('../assets/css/style.css', import.meta.url), 'utf8');
+const js = readFileSync(new URL('../assets/js/cases-page.js', import.meta.url), 'utf8');
+
+test('Club panel links are precise pill buttons with icons', () => {
+  const link = css.match(/\.club-link \{[^}]*\}/)[0];
+  assert.match(link, /display: inline-flex/);
+  assert.match(link, /height: 36px/);
+  assert.match(link, /border: 1px solid/);
+  assert.match(link, /border-radius: 999px/);
+  assert.match(css, /\.club-links \{ display: flex; gap: 8px;/);
+  assert.match(css, /\.club-view \{[^}]*linear-gradient/);
+});
+
+test('X link uses the official X logo, not a text X', () => {
+  assert.match(js, /club-link club-link-x/);
+  assert.match(js, /xLogoIcon\(\)/);
+  assert.match(js, /M18\.901 1\.153h3\.68/);
+  assert.doesNotMatch(js, /officialX[^)]*}, 'X'\)/);
+  assert.match(css, /\.club-x-logo \{[^}]*fill: currentColor/);
+  assert.match(css, /\.club-link-x \{ width: 36px; padding: 0; \}/);
+});
+
+test('Official site and View case carry relevant icons', () => {
+  assert.match(js, /caseIcon\('globe', 'case-btn-icon club-link-icon'\)/);
+  assert.match(js, /caseIcon\('external', 'case-btn-icon club-link-ext'\)/);
+  assert.match(js, /caseIcon\('eye', 'case-btn-icon club-link-icon'\)/);
+  assert.match(js, /caseIcon\('arrowRight', 'case-btn-icon club-link-arrow'\)/);
+  assert.doesNotMatch(js, /viewCase'\)\} →/);
+});
