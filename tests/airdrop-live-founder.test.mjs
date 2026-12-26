@@ -25,18 +25,18 @@ test('founder track record covers every airdrop case',()=>{
   assert.match(article,/f-tl/);
 });
 
-test('founder timeline is tidy columns with role under the name, firm + token logos',()=>{
+test('founder timeline is vertical columns with connector line, role under the name, firm + token logos',()=>{
   const css=read('assets/css/style.css');
-  // equal column grid (2 across on phone), each stop its own column
+  // stops stack top-to-bottom as full-width column cards
   // card: logo top, name, role under the name, year pill top-right;
-  // no connector line in column layout
+  // connector line only in the gap between cards, outside icon boxes
   assert.doesNotMatch(css,/\.f-tl ol:before/);
-  assert.match(css,/\.f-tl ol\{[^}]*display:grid;grid-template-columns:repeat\(auto-fill,minmax\(148px,1fr\)\);gap:10px\}/);
-  assert.match(css,/\.f-tl ol li\{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;/);
-  assert.match(css,/\.f-tl ol li:not\(:last-child\):before\{content:none;display:none\}/);
-  assert.match(css,/\.f-tl ol li \.f-tl-main\{flex:none;width:100%;min-width:0;padding:0\}/);
+  assert.match(css,/\.f-tl ol\{list-style:none;margin:0;padding:0;display:flex;flex-direction:column\}/);
+  assert.match(css,/\.f-tl ol li\{position:relative;display:flex;flex-direction:row;align-items:flex-start;gap:12px;padding:12px;margin:0 0 18px;/);
+  assert.match(css,/\.f-tl ol li:not\(:last-child\):before\{content:\"\";position:absolute;left:29px;top:100%;width:2px;height:18px;background:rgba\(56,189,248,\.8\)/);
+  assert.match(css,/\.f-tl ol li \.f-tl-main\{flex:1 1 auto;min-width:0;/);
   assert.match(css,/\.f-tl-main small\{display:block;[^}]*margin-top:2px;/);
-  assert.match(css,/\.f-tl ol li \.f-tl-yr\{position:absolute;top:12px;right:12px;/);
+  assert.match(css,/\.f-tl ol li \.f-tl-yr\{flex:0 0 auto;/);
   // brand logos full-bleed in one 36px squircle (smaller than the
   // 44px/40px founder PFP), zero inner moat
   assert.match(css,/\.f-tl ol li \.f-tl-ico\{flex:0 0 36px;width:36px;height:36px;[^}]*border-radius:10px;overflow:hidden;padding:0;/);
@@ -137,4 +137,15 @@ test('funding backers scroll sideways on phone instead of wrapping',()=>{
   assert.match(css,/\.funding \.fund-head,\.funding \.fund-row\{grid-template-columns:96px 56px minmax\(0,1fr\);/);
   assert.match(css,/\.backer-chips\{flex-wrap:nowrap;overflow-x:auto;/);
   assert.match(css,/\.funding-table-wrap\{overflow-x:auto;/);
+});
+
+test('funding rounds are colour-graded by series',()=>{
+  const css=read('assets/css/style.css');
+  const article=read('assets/js/airdrop-article.js');
+  for(const slug of ['pre-seed','seed','strategic','series-a','series-b','series-c','community','grant','undisclosed'])
+    assert.match(css,new RegExp(`\\.fund-row\\[data-series=${slug}\\],\\.funding-table tr\\[data-series=${slug}\\]\\{--series:#[0-9a-f]{6}\\}`),slug);
+  assert.match(css,/\.funding \.fund-row\[data-series\]\{border-left:3px solid var\(--series\);[^}]*background:linear-gradient\(90deg,color-mix\(in srgb,var\(--series\) 16%,transparent\)/);
+  assert.match(css,/\.funding-table tr\[data-series\] \.funding-round-name\{color:var\(--series\)\}/);
+  assert.match(article,/function fundingSeriesKey\(name\)/);
+  assert.match(article,/'data-series': fundingSeriesKey\(round\.name\)/);
 });

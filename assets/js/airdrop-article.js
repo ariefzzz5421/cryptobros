@@ -348,6 +348,22 @@ function backerChip(name, isLead) {
   );
 }
 
+/* Funding series colour grading key: maps a round name to the
+   data-series slug the global CSS grades by colour. */
+function fundingSeriesKey(name) {
+  const n = String(name || '').toLowerCase();
+  if (n.includes('pre-seed') || n.includes('preseed')) return 'pre-seed';
+  if (n.includes('seed')) return 'seed';
+  if (n.includes('strategic')) return 'strategic';
+  if (n.includes('series a')) return 'series-a';
+  if (n.includes('series b')) return 'series-b';
+  if (n.includes('series c')) return 'series-c';
+  if (n.includes('series d')) return 'series-d';
+  if (n.includes('community') || n.includes('public sale') || n.includes('token sale')) return 'community';
+  if (n.includes('grant')) return 'grant';
+  return 'undisclosed';
+}
+
 function renderFunding(item) {
   document.getElementById('fundingSection')?.remove();
   const funding = item.funding;
@@ -383,7 +399,7 @@ function renderFunding(item) {
       const leads = new Set(round.lead || []);
       const ordered = [...(round.backers || [])].sort(
         (a, b) => Number(leads.has(b)) - Number(leads.has(a)));
-      return el('tr', {},
+      return el('tr', { 'data-series': fundingSeriesKey(round.name) },
         el('td', { class: 'funding-round-cell' },
           el('span', { class: 'funding-round-name' }, round.name),
           el('span', { class: 'funding-date-sub num' },

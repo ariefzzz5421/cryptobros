@@ -8793,19 +8793,20 @@ button,input,select,textarea{font-family:var(--font-body)}
 .founder-id small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
 .founder-x{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--ink)}
 .founder-x svg{width:15px;height:15px}
-/* Founder timeline as tidy columns (akk 26 Dec 2026): each stop is
-   its own column card in an equal grid (2 across on phone) - 36px
-   logo tile on top (still smaller than the 44px/40px founder PFP,
-   full-bleed squircle), name below it, role under the name, year
-   pill in the top-right corner. No connector line in column layout.
-   Higher specificity (.f-tl ol li ...) beats the inline timeline
-   styles in the static Upcoming detail pages. Applies to every
-   Founder & Track Record: 29 Upcoming details + 31 Airdrop cases. */
+/* Founder timeline vertical columns (akk 26 Dec 2026): stops stack
+   top-to-bottom as full-width column cards joined by a connector
+   line in the gap between cards, aligned to the icon centre and
+   strictly outside every icon box/card (zero bleed). 36px logo
+   tile left (smaller than 44px/40px founder PFP, full-bleed),
+   name + role under it, year pill right. Higher specificity
+   (.f-tl ol li ...) beats inline styles in static Upcoming pages.
+   Applies to every Founder & Track Record: 29 Upcoming + 31 Airdrop. */
 .f-tl{margin:14px 0 4px}
 .f-tl-h{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-.f-tl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
-.f-tl ol li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));border-radius:14px;background:var(--ambient-card,transparent);min-width:0}
-.f-tl ol li:not(:last-child):before{content:none;display:none}
+.f-tl ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.f-tl ol li{position:relative;display:flex;flex-direction:row;align-items:flex-start;gap:12px;padding:12px;margin:0 0 18px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));border-radius:14px;background:var(--ambient-card,transparent);min-width:0}
+.f-tl ol li:last-child{margin-bottom:0}
+.f-tl ol li:not(:last-child):before{content:"";position:absolute;left:29px;top:100%;width:2px;height:18px;background:rgba(56,189,248,.8);border-radius:1px}
 .f-tl ol li .f-tl-ico{flex:0 0 36px;width:36px;height:36px;align-self:flex-start;border-radius:10px;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid;position:relative;background:var(--surface)}
 .f-tl ol li .f-tl-ico svg{width:18px;height:18px;flex:0 0 auto}
 /* Image logo: one clean squircle, zero inner padding/moat. Solid dark
@@ -8814,11 +8815,11 @@ button,input,select,textarea{font-family:var(--font-body)}
 .f-tl ol li .f-tl-ico.has-logo,.f-tl ol li .f-tl-ico:has(>img){background:#0d1117!important}
 .f-tl ol li .f-tl-ico.has-logo svg,.f-tl ol li .f-tl-ico:has(>img) svg{opacity:0}
 .f-tl ol li .f-tl-ico img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;padding:0;background:transparent;transform:scale(1.18)}
-.f-tl ol li .f-tl-main{flex:none;width:100%;min-width:0;padding:0}
+.f-tl ol li .f-tl-main{flex:1 1 auto;min-width:0;padding:1px 0 0}
 .f-tl ol li:last-child .f-tl-main{padding-bottom:0}
 .f-tl-main b{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
 .f-tl-main small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
-.f-tl ol li .f-tl-yr{position:absolute;top:12px;right:12px;margin:0;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.f-tl ol li .f-tl-yr{flex:0 0 auto;margin:1px 0 0;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .f-tl-yr.now{color:#34d399;border-color:rgba(52,211,153,.45)}
 /* Funding on phone (akk 26 Dec 2026): backer pills stay on ONE line
    and scroll sideways inside their column instead of wrapping into a
@@ -8836,6 +8837,28 @@ button,input,select,textarea{font-family:var(--font-body)}
 .backer-chips::-webkit-scrollbar{display:none}
 .backer-chip{flex:0 0 auto;white-space:nowrap}
 }
+/* Funding series colour grading (akk 26 Dec 2026): every round row
+   is graded by series - a soft tint gradient fading left-to-right,
+   series-coloured left edge + round name, tinted LEAD tag. One
+   --series token per slug; applies to Upcoming fund-rows (inline
+   page styles are out-specified) and Airdrop funding table rows. */
+.fund-row[data-series=pre-seed],.funding-table tr[data-series=pre-seed]{--series:#34d399}
+.fund-row[data-series=seed],.funding-table tr[data-series=seed]{--series:#14b8a6}
+.fund-row[data-series=strategic],.funding-table tr[data-series=strategic]{--series:#8b5cf6}
+.fund-row[data-series=series-a],.funding-table tr[data-series=series-a]{--series:#3b82f6}
+.fund-row[data-series=series-b],.funding-table tr[data-series=series-b]{--series:#f59e0b}
+.fund-row[data-series=series-c],.funding-table tr[data-series=series-c]{--series:#fb7185}
+.fund-row[data-series=series-d],.funding-table tr[data-series=series-d]{--series:#e879f9}
+.fund-row[data-series=community],.funding-table tr[data-series=community]{--series:#ec4899}
+.fund-row[data-series=grant],.funding-table tr[data-series=grant]{--series:#22d3ee}
+.fund-row[data-series=undisclosed],.funding-table tr[data-series=undisclosed]{--series:#94a3b8}
+.funding .fund-row[data-series]{border-left:3px solid var(--series);padding-left:10px;margin-left:-13px;border-radius:0 10px 10px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--series) 16%,transparent),color-mix(in srgb,var(--series) 5%,transparent) 55%,transparent 85%)}
+.funding .fund-row[data-series] .rd b{color:var(--series)}
+.funding .fund-row[data-series] .backer em{color:var(--series);background:color-mix(in srgb,var(--series) 16%,transparent);border-color:color-mix(in srgb,var(--series) 40%,transparent)}
+.funding-table tr[data-series]{background:linear-gradient(90deg,color-mix(in srgb,var(--series) 14%,transparent),transparent 70%)}
+.funding-table tr[data-series] td:first-child{box-shadow:inset 3px 0 0 var(--series)}
+.funding-table tr[data-series] .funding-round-name{color:var(--series)}
+.funding-table tr[data-series] .lead-tag{color:var(--series);background:color-mix(in srgb,var(--series) 16%,transparent);border-color:color-mix(in srgb,var(--series) 40%,transparent)}
 .founder-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
 /* Founder X profile photo over initials (initials remain the fallback) */
