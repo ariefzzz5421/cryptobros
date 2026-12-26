@@ -12,6 +12,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
+<style>
+.heat-mcap-live{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,.14);color:#10b981;font:700 10px/1.6 "JetBrains Mono",monospace;letter-spacing:.08em}
+.heat-mcap-live i{width:6px;height:6px;border-radius:50%;background:#10b981;animation:heatMcapPulse 1.6s ease-in-out infinite}
+@keyframes heatMcapPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.heat-mcap-mark-halo{fill:none;stroke:#10b981;stroke-width:1.5;opacity:.7;animation:heatMcapPulse 1.6s ease-in-out infinite;pointer-events:none}
+.heat-mcap-mark-dot{fill:#10b981;stroke:var(--plane,#0b0f17);stroke-width:2;pointer-events:none}
+.heat-mcap-mark-line{stroke:#10b981;stroke-width:1;stroke-dasharray:3 4;opacity:.55;pointer-events:none}
+.heat-mcap-chip{fill:var(--plane,#0b0f17);stroke:#10b981;stroke-width:1;pointer-events:none}
+.heat-mcap-chip-text{fill:var(--ink,#fff);font:700 11px "JetBrains Mono",monospace;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.heat-mcap-live i,.heat-mcap-mark-halo{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#heatmap">Skip to the memecoin heatmap</a>
@@ -27,6 +38,18 @@
   </div>
 </header>
 <main class="wrap">
+  <section class="panel peak-market-panel" id="heatMcapPanel">
+    <div class="panel-head peak-head">
+      <div><h2>Total memecoin market cap</h2><p class="panel-sub">Full CoinGecko Meme category · live total marked at the end</p></div>
+      <div class="nftm-scale-toggle" role="group" aria-label="Chart scale">
+        <button type="button" data-heat-mcap-scale="linear" class="is-active" aria-pressed="true"><svg class="case-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8 12l4 3 6-9 3 4"/></svg>Linear</button>
+        <button type="button" data-heat-mcap-scale="log" aria-pressed="false"><svg class="case-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20c6 0 7-14 18-15"/></svg>Log</button>
+      </div>
+    </div>
+    <div id="heatMcapHero" class="nftm-hero peak-hero num" aria-live="polite"></div>
+    <div class="moment-chart-wrap peak-chart-wrap"><div id="heatMcapChart" class="chart-shadcn"></div></div>
+    <div id="heatMcapFooter" class="nftm-footer peak-footer"></div>
+  </section>
   <section class="panel" id="heatmap">
     <div class="panel-head">
       <div>

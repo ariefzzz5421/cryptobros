@@ -7,10 +7,10 @@
    tautan pintu ke sini.
    ============================================================ */
 
-import { fetchMemecoins } from './datasource.js';
+import { fetchMemecoins, fetchMemeMarket } from './datasource.js';
 import { renderTreemap, renderDivLegend, renderCoinTable, CHANGE_FIELDS } from './treemap.js';
 import { tokenDetailHref } from './token-registry.js';
-import { fmtUsd, fmtPct, el, debounce } from './utils.js';
+import { fmtUsd, fmtUsdShort, fmtPct, el, debounce } from './utils.js';
 import { t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -57,6 +57,131 @@ function peekLive(coin){const c=matchCase(coin);const turn=coin.mcap?coin.vol/co
  const then=c?`<h4>Then vs Now</h4><dl class="tip-grid"><dt>Peak era</dt><dd>${esc(String(c.peakDate||'—').slice(0,4))}</dd><dt>Peak MCap</dt><dd class="num">${fmtUsd(c.peakMarketCapUsd)}</dd><dt>Current vs Peak</dt><dd class="num">${c.peakMarketCapUsd&&coin.mcap?fmtPct((coin.mcap/c.peakMarketCapUsd-1)*100,1):'—'}</dd></dl><a class="command-link" href="/cases/${esc(c.id)}/">Open Case Study →</a>`:'';
  openSheet(`<h3>${esc(coin.name)} <span>${esc(coin.sym)}</span></h3><dl class="tip-grid"><dt>MCap</dt><dd class="num">${fmtUsd(coin.mcap)}</dd><dt>24h Vol</dt><dd class="num">${fmtUsd(coin.vol)}</dd><dt>Vol/MCap</dt><dd class="num">${turn==null?'—':turn.toFixed(2)+'%'}</dd><dt>Price %</dt><dd class="num">${fmtPct(coin[CHANGE_FIELDS[state.changeField].key],1)}</dd><dt>% from ATH</dt><dd class="num">${fmtPct(coin.athPct,1)}</dd></dl>${then}<p><a class="command-link" href="${tokenDetailHref(coin)}">Token page →</a></p>`);}
 function peekCase(row){const c=row._case;openSheet(`<h3>${esc(c.name)} <span>${esc(c.symbol)}</span></h3><dl class="tip-grid"><dt>Peak Date</dt><dd>${esc(c.peakDate||'—')}</dd><dt>Peak MCap</dt><dd class="num">${fmtUsd(c.peakMarketCapUsd)}</dd><dt>Chain</dt><dd>${esc(c.chain||'—')}</dd><dt>Survival</dt><dd>${row._live?'Still in live Top-40':row._dd==null?'Unmatched / Inactive':fmtPct(row._dd,1)+' vs peak'}</dd></dl><p class="heat-sheet-note">${esc(c.studyNote||c.currentStatus||'')}</p><a class="command-link" href="/cases/${esc(c.id)}/">Open Case Study →</a>`);}
+/* ============================================================
+   Total memecoin market cap chart (akk 26 Dec 2026): the Cases
+   card brought to the top of /heatmap/ — historical CoinGecko
+   Meme (Tokens) category series (memecoin-market-cap.json,
+   monthly snapshot, Dogecoin-only proxy 2020–Oct 2021 flagged)
+   with the LIVE full-category total appended as the terminal
+   point, marked with a pulsing halo + value chip. If the live
+   category total is unavailable the last snapshot point is the
+   mark and is labelled Snapshot — never invented.
+   ============================================================ */
+const hm={points:[],live:null,scale:'linear',sel:-1,meta:null,follow:true};
+const hmFmtDate=(ms)=>new Intl.DateTimeFormat('en-US',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(ms));
+function hmSeries(){
+  const pts=hm.points.filter(([t,v])=>Number.isFinite(t)&&Number.isFinite(v)&&v>0)
+    .sort((a,b)=>a[0]-b[0]).map(([t,v])=>({t,v,live:false}));
+  const lv=hm.live?.marketCapUsd;
+  if(Number.isFinite(lv)&&lv>0){
+    const now=Date.now();
+    if(pts.length&&now>pts[pts.length-1].t)pts.push({t:now,v:lv,live:true});
+    else if(pts.length)pts[pts.length-1]={t:pts[pts.length-1].t,v:lv,live:true};
+  }
+  return pts;
+}
+function renderHeatMcap(){
+  const host=$('heatMcapChart'),hero=$('heatMcapHero'),foot=$('heatMcapFooter');
+  if(!host||!hero)return;
+  const pts=hmSeries(); if(!pts.length)return;
+  if(hm.follow||hm.sel<0||hm.sel>=pts.length)hm.sel=pts.length-1;
+  const sel=pts[hm.sel],terminal=pts[pts.length-1];
+  const isLive=sel.live&&hm.live?.isCategoryTotal!==false;
+  const yearAgo=[...pts].reverse().find(p=>p.t<=sel.t-330*864e5);
+  const delta=sel.live&&Number.isFinite(hm.live?.change24h)?hm.live.change24h
+    :yearAgo?(sel.v/yearAgo.v-1)*100:null;
+  const deltaLabel=sel.live&&Number.isFinite(hm.live?.change24h)?'24h':'vs ~1y ago';
+  hero.innerHTML=`<strong class="nftm-hero-value num">${fmtUsd(sel.v)}</strong>`
+    +(sel.live?`<span class="heat-mcap-live"><i></i>${hm.live?.isCategoryTotal===false?'BASKET':'LIVE'}</span>`:'')
+    +(delta==null?'':`<span class="nftm-hero-delta num ${delta>=0?'is-up':'is-down'}">${delta>=0?'+':''}${delta.toFixed(1)}% <small>${deltaLabel}</small></span>`)
+    +`<span class="nftm-hero-date num">${sel.live?'Now · ':''}${hmFmtDate(sel.t)}</span>`;
+  const width=Math.max(300,host.clientWidth||720),height=width<560?320:380;
+  const view={left:52,right:18,top:26,bottom:30};
+  view.plotH=height-view.top-view.bottom;view.plotW=width-view.left-view.right;
+  const t0=pts[0].t,t1=terminal.t;
+  const xFor=(t)=>view.left+((t-t0)/(t1-t0))*view.plotW;
+  const maxV=Math.max(...pts.map(p=>p.v)),minV=Math.min(...pts.map(p=>p.v));
+  let ticks,yFor;
+  if(hm.scale==='log'){
+    const lo=Math.floor(Math.log10(minV)),hi=Math.ceil(Math.log10(maxV));
+    ticks=[];for(let e=lo;e<=hi;e++)ticks.push(10**e);
+    yFor=(v)=>view.top+view.plotH-((Math.log10(Math.max(v,10**lo))-lo)/(hi-lo))*view.plotH;
+  }else{
+    const target=maxV*1.18,mag=10**Math.floor(Math.log10(target/5));let step=mag*10,domain=Infinity;
+    for(const f of [1,1.25,1.5,2,2.5,3,4,5,6,7.5,10]){const s=mag*f,d=Math.ceil(maxV*1.15/s)*s;
+      if(d/s>7)continue;if(Math.abs(d-target)<Math.abs(domain-target)){step=s;domain=d;}}
+    ticks=[];for(let v=0;v<=domain+step*.001;v+=step)ticks.push(v);
+    yFor=(v)=>view.top+view.plotH-(v/domain)*view.plotH;
+  }
+  const tickFmt=(v)=>fmtUsdShort(v).replace(/[.,]0([A-Z])$/,'$1');
+  const NS='http://www.w3.org/2000/svg';
+  const mk=(tag,attrs={},text)=>{const n=document.createElementNS(NS,tag);
+    for(const[k,v]of Object.entries(attrs))n.setAttribute(k,String(v));
+    if(text!=null)n.textContent=text;return n;};
+  const svg=mk('svg',{class:'moment-chart-svg',viewBox:`0 0 ${width} ${height}`,tabindex:'0',
+    'aria-label':'Total memecoin market cap over time, live terminal point marked. Arrow keys step through readings.'});
+  const defs=mk('defs');
+  const grad=mk('linearGradient',{id:'heat-mcap-gradient',x1:'0',y1:'0',x2:'0',y2:'1'});
+  grad.append(mk('stop',{offset:'0%',class:'peak-area-stop-top'}),mk('stop',{offset:'100%',class:'peak-area-stop-bottom'}));
+  defs.append(grad);svg.append(defs);
+  for(const tick of ticks){const y=yFor(tick);
+    svg.append(mk('line',{class:'chart-grid-line',x1:view.left,x2:width-view.right,y1:y,y2:y}),
+      mk('text',{class:'chart-axis-label',x:view.left-8,y:y+4,'text-anchor':'end'},tickFmt(tick)));}
+  const y0=new Date(t0).getUTCFullYear(),y1=new Date(t1).getUTCFullYear();
+  for(let yr=y0;yr<=y1;yr+=2){const x=yr===y0?xFor(t0):xFor(Date.UTC(yr,0,1));
+    if(x<view.left-1||x>width-view.right+1)continue;
+    svg.append(mk('line',{class:'chart-grid-line',x1:x,x2:x,y1:view.top,y2:view.top+view.plotH}),
+      mk('text',{class:'chart-axis-label',x:Math.min(Math.max(x,20),width-20),y:height-8,'text-anchor':'middle'},String(yr)));}
+  let line='';pts.forEach((p,i)=>{line+=`${i?'L':'M'}${xFor(p.t).toFixed(1)} ${yFor(p.v).toFixed(1)}`;});
+  svg.append(mk('path',{class:'peak-area',d:`${line}L${(view.left+view.plotW).toFixed(1)} ${view.top+view.plotH}L${view.left} ${view.top+view.plotH}Z`,fill:'url(#heat-mcap-gradient)'}),
+    mk('path',{class:'moment-line peak-line',d:line}));
+  /* Live mark: dashed guide + pulsing halo + dot + value chip,
+     chip clamped inside the plot so it never clips the phone edge. */
+  const mx=xFor(terminal.t),my=yFor(terminal.v);
+  svg.append(mk('line',{class:'heat-mcap-mark-line',x1:mx,x2:mx,y1:view.top,y2:view.top+view.plotH}),
+    mk('circle',{class:'heat-mcap-mark-halo',cx:mx,cy:my,r:11}),
+    mk('circle',{class:'heat-mcap-mark-dot',cx:mx,cy:my,r:5}));
+  const chipText=`${terminal.live?(hm.live?.isCategoryTotal===false?'Basket ':'Live '):'Snapshot '}${fmtUsd(terminal.v)}`;
+  const chipW=chipText.length*6.8+18,chipH=22;
+  const chipX=Math.min(Math.max(mx-chipW/2,view.left),width-view.right-chipW);
+  const chipY=Math.max(view.top-4,my-chipH-14);
+  svg.append(mk('rect',{class:'heat-mcap-chip',x:chipX,y:chipY,width:chipW,height:chipH,rx:11}),
+    mk('text',{class:'heat-mcap-chip-text',x:chipX+chipW/2,y:chipY+15,'text-anchor':'middle'},chipText));
+  if(hm.sel!==pts.length-1){
+    svg.append(mk('circle',{class:'peak-sel-ring',cx:xFor(sel.t),cy:yFor(sel.v),r:11}),
+      mk('circle',{class:'peak-sel-dot',cx:xFor(sel.t),cy:yFor(sel.v),r:6}));
+  }
+  const pick=(clientX)=>{const r=svg.getBoundingClientRect();
+    const x=(clientX-r.left)/r.width*width;
+    let best=0,bd=Infinity;pts.forEach((p,i)=>{const d=Math.abs(xFor(p.t)-x);if(d<bd){bd=d;best=i;}});
+    hm.follow=best===pts.length-1;
+    if(best!==hm.sel){hm.sel=best;renderHeatMcap();}};
+  let scrubbing=false;
+  svg.addEventListener('pointerdown',(e)=>{scrubbing=true;svg.setPointerCapture?.(e.pointerId);pick(e.clientX);});
+  svg.addEventListener('pointermove',(e)=>{if(scrubbing)pick(e.clientX);});
+  svg.addEventListener('pointerup',()=>{scrubbing=false;});
+  svg.addEventListener('dblclick',()=>{hm.follow=true;hm.sel=pts.length-1;renderHeatMcap();});
+  svg.addEventListener('keydown',(e)=>{
+    if(e.key==='ArrowLeft'){hm.follow=false;hm.sel=Math.max(0,hm.sel-1);renderHeatMcap();e.preventDefault();}
+    if(e.key==='ArrowRight'){hm.sel=Math.min(pts.length-1,hm.sel+1);hm.follow=hm.sel===pts.length-1;renderHeatMcap();e.preventDefault();}});
+  host.replaceChildren(svg);
+  const anchor=hm.meta?.anchor;
+  foot.innerHTML=`<span class="nftm-source"><img src="/assets/img/sources/coingecko.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Source: CoinGecko — Meme (Tokens) category (2020–Oct 2021: Dogecoin-only proxy)</span>`
+    +`<span class="nftm-snapshot num">${terminal.live?'Live full-category total · history snapshot':'Snapshot'} · ${hm.meta?.asOf?hmFmtDate(Date.parse(hm.meta.asOf+'T00:00:00Z')):'—'}</span>`
+    +(anchor?`<span class="nftm-peak-meta num">All-time peak · ${hmFmtDate(Date.parse(anchor.date+'T00:00:00Z'))} · ${fmtUsd(anchor.totalMarketCapUsd)}</span>`:'');
+}
+async function loadHeatMcap(force=false){
+  try{
+    const [series,live]=await Promise.allSettled([
+      hm.points.length?Promise.resolve(null):fetch('/assets/data/memecoin-market-cap.json').then(r=>r.json()),
+      fetchMemeMarket({force})]);
+    if(series.status==='fulfilled'&&series.value){hm.points=series.value.points||[];hm.meta=series.value;}
+    if(live.status==='fulfilled'&&live.value)hm.live=live.value;
+    if(hm.sel<0)hm.sel=Number.MAX_SAFE_INTEGER;
+    renderHeatMcap();
+  }catch(e){console.warn('total memecoin mcap chart failed',e);}
+}
+
 function renderHeatmap() {
   const coins = visibleCoins();
   if (!state.coins.length && state.mode==='live') return;
@@ -240,6 +365,12 @@ function wireControls() {
     e.currentTarget.setAttribute('aria-pressed',String(state.excl)); renderHeatmap();});
   $('heatSheetBackdrop')?.addEventListener('click',closeSheet);
   $('heatRefresh')?.addEventListener('click', () => refreshHeatmap());
+  document.querySelectorAll('[data-heat-mcap-scale]').forEach((b)=>b.addEventListener('click',()=>{
+    hm.scale=b.dataset.heatMcapScale;
+    document.querySelectorAll('[data-heat-mcap-scale]').forEach((x)=>{
+      x.classList.toggle('is-active',x===b);x.setAttribute('aria-pressed',String(x===b));});
+    renderHeatMcap();}));
+  observeWidth($('heatMcapChart'),()=>renderHeatMcap());
   const filterSheet=$('heatFilterSheet'), filterBackdrop=$('heatFilterBackdrop'), filterBtn=$('heatFilterBtn');
   const positionFilter=()=>{ if(!filterSheet||!filterBtn||filterSheet.hidden) return;
     const r=filterBtn.getBoundingClientRect(), w=Math.min(400,innerWidth-24);
@@ -283,6 +414,7 @@ async function refreshHeatmap() {
   try {
     const coins = await fetchMemecoins({ limit: 100, force: true });
     if (coins.length) { state.coins = coins; renderHeatmap(); stampUpdated(); }
+    loadHeatMcap(true);
   } catch (e) {
     console.warn('memecoin refresh failed, keeping last good data', e);
   } finally {
@@ -317,6 +449,7 @@ async function boot() {
 
 function init() {
   wireControls();
+  loadHeatMcap();
   boot().catch((e) => {
     console.error(e);
     status(t('home.marketDataReady'), 'ok');
