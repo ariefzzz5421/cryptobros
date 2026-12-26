@@ -8806,7 +8806,7 @@ button,input,select,textarea{font-family:var(--font-body)}
 .f-tl ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .f-tl ol li{position:relative;display:flex;flex-direction:row;align-items:flex-start;gap:12px;padding:12px;margin:0 0 18px;border:1px solid var(--ambient-border,rgba(127,127,127,.3));border-radius:14px;background:var(--ambient-card,transparent);min-width:0}
 .f-tl ol li:last-child{margin-bottom:0}
-.f-tl ol li:not(:last-child):before{content:"";position:absolute;left:29px;top:100%;width:2px;height:18px;background:rgba(56,189,248,.8);border-radius:1px}
+.f-tl ol{gap:0!important}.f-tl ol li{margin:0 0 18px!important;padding:12px!important}.f-tl ol li:last-child{margin-bottom:0!important}.f-tl ol li:not(:last-child):before{content:"";position:absolute;left:30px;top:calc(100% - 1px);width:2px;height:20px;background:rgba(56,189,248,.8);border-radius:0}
 .f-tl ol li .f-tl-ico{flex:0 0 36px;width:36px;height:36px;align-self:flex-start;border-radius:10px;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid;position:relative;background:var(--surface)}
 .f-tl ol li .f-tl-ico svg{width:18px;height:18px;flex:0 0 auto}
 /* Image logo: one clean squircle, zero inner padding/moat. Solid dark
