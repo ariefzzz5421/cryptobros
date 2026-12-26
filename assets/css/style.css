@@ -9220,3 +9220,27 @@ body:has(#heatmap) .site-foot{margin-top:12px}
 :root[data-theme="light"] .nav-theme-switch::after{transform:translateX(18px);background:var(--seq-mid)}
 .nav-preferences .nav-language-current{flex:none;width:100%;margin-top:0}
 @media (prefers-reduced-motion: reduce){.nav-theme-switch,.nav-theme-switch::after{transition:none}}
+
+/* Sector KPI gradient + icons (akk 26 Dec): each of the 3 KPI rows
+   carries its own soft gradient (blue combined / emerald largest /
+   violet sectors), a relevant icon tile, and one uniform bold mono
+   value face — the first value previously rendered lighter via the
+   speed-counter + accent colour, unlike the values below it. */
+#sectorKpis .kpi{position:relative;overflow:hidden}
+#sectorKpis .kpi-combined{background:linear-gradient(120deg,rgb(37 99 235/.28),rgb(14 165 233/.10) 55%,transparent)}
+#sectorKpis .kpi-largest{background:linear-gradient(120deg,rgb(5 150 105/.26),rgb(52 211 153/.10) 55%,transparent)}
+#sectorKpis .kpi-sectors{background:linear-gradient(120deg,rgb(124 58 237/.26),rgb(192 132 252/.10) 55%,transparent)}
+:root[data-theme="light"] #sectorKpis .kpi-combined{background:linear-gradient(120deg,rgb(37 99 235/.16),rgb(14 165 233/.06) 55%,transparent)}
+:root[data-theme="light"] #sectorKpis .kpi-largest{background:linear-gradient(120deg,rgb(5 150 105/.15),rgb(52 211 153/.06) 55%,transparent)}
+:root[data-theme="light"] #sectorKpis .kpi-sectors{background:linear-gradient(120deg,rgb(124 58 237/.15),rgb(192 132 252/.06) 55%,transparent)}
+#sectorKpis .kpi-icon{display:inline-grid;place-items:center;width:30px;height:30px;margin-bottom:8px;border-radius:9px;color:#fff}
+#sectorKpis .kpi-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#sectorKpis .kpi-icon-combined{background:linear-gradient(135deg,#2563eb,#0ea5e9)}
+#sectorKpis .kpi-icon-largest{background:linear-gradient(135deg,#059669,#34d399)}
+#sectorKpis .kpi-icon-sectors{background:linear-gradient(135deg,#7c3aed,#c084fc)}
+#sectorKpis .kpi-val,#sectorKpis .kpi-accent .kpi-val{color:var(--ink);font-family:var(--font-mono);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#sectorKpis .kpi-val .speed-digit,#sectorKpis .kpi-val .speed-line{font:inherit;color:inherit}
+@media (max-width:559px){
+  #sectorKpis .kpi{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"icon label value" "icon sub value";column-gap:11px}
+  #sectorKpis .kpi-icon{grid-area:icon;margin-bottom:0;align-self:center}
+}
