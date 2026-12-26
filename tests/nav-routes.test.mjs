@@ -3,9 +3,29 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { ROUTE_COLUMNS, ROUTES } from '../assets/js/routes.js';
 
-test('tokenomics is in the Markets drawer column with a New badge', () => {
-  const markets = ROUTE_COLUMNS.find((column) => column.id === 'market');
-  const tokenomics = markets.routes.find((route) => route.href === '/tokenomics/');
+test('nav grouping: four clean sections, all 16 routes in exact order', () => {
+  assert.deepEqual(
+    ROUTE_COLUMNS.map((column) => [column.label, column.routes.map((route) => route.label)]),
+    [
+      ['Markets', ['Dashboard', 'Globe', 'Sentiment', 'BTC Halving', 'Moment']],
+      ['Memecoin', ['Memecoin Heatmap', 'Memecoin Cases', 'Breakouts']],
+      ['Launch', ['Projects', 'Upcoming Project', 'Launchpads', 'Airdrops']],
+      ['Tools & Asset', ['Tokenomics', 'NFT', 'Payments', 'API']],
+    ],
+  );
+  assert.equal(ROUTES.length, 16);
+  const badge = (href) => ROUTES.find((route) => route.href === href)?.badge;
+  assert.equal(badge('/upcoming-project/'), 'Soon');
+  assert.equal(badge('/tokenomics/'), 'New');
+  assert.equal(badge('/developers/'), 'New');
+  const css = fs.readFileSync(new URL('../assets/css/style.css', import.meta.url), 'utf8');
+  assert.match(css, /\.nav-column-title \{[^}]*font-size: 10\.5px;[^}]*letter-spacing: 0\.08em;/s);
+  assert.match(css, /\.primary-nav a \{ min-height: 40px;/);
+});
+
+test('tokenomics is in the Tools & Asset drawer section with a New badge', () => {
+  const tools = ROUTE_COLUMNS.find((column) => column.id === 'tools');
+  const tokenomics = tools.routes.find((route) => route.href === '/tokenomics/');
   assert.ok(tokenomics, 'Tokenomics must stay reachable from the drawer');
   assert.equal(tokenomics.label, 'Tokenomics');
   assert.equal(tokenomics.badge, 'New');
@@ -128,8 +148,8 @@ test('market share pie shows token logo inside each slice', () => {
 });
 
 test('API has shared header and preview drawer', () => {
-  const research = ROUTE_COLUMNS.find((column) => column.id === 'research');
-  assert.ok(research.routes.some((route) => route.href === '/developers/' && route.label === 'API'));
+  const tools = ROUTE_COLUMNS.find((column) => column.id === 'tools');
+  assert.ok(tools.routes.some((route) => route.href === '/developers/' && route.label === 'API'));
   const api = fs.readFileSync(new URL('../developers/index.html', import.meta.url), 'utf8');
   assert.match(api, /class="breadcrumb"/);
   assert.match(api, /data-open-preview/);
@@ -163,7 +183,7 @@ test('tokenomics and API pages use the main shell, favicon and nav', () => {
   }
 });
 
-test('drawer foot: no Settings disclosure, two theme columns, current language only', () => {
+test('drawer foot: no Settings disclosure, theme + language one compact row', () => {
   const shell = fs.readFileSync(new URL('../assets/js/app-shell.js', import.meta.url), 'utf8');
   const i18n = fs.readFileSync(new URL('../assets/js/i18n.js', import.meta.url), 'utf8');
   const theme = fs.readFileSync(new URL('../assets/js/theme.js', import.meta.url), 'utf8');
@@ -175,7 +195,9 @@ test('drawer foot: no Settings disclosure, two theme columns, current language o
   assert.match(theme, /data-theme-choice/);
   assert.match(theme, /aria-pressed/);
   assert.match(css, /\.nav-theme-columns\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\)/s);
-  assert.match(css, /\.nav-theme-choice\s*\{[^}]*place-items: center;[^}]*width: 100%/s);
+  assert.match(css, /\.nav-preferences \{[^}]*display: flex;[^}]*gap: 8px;/s);
+  assert.match(css, /env\(safe-area-inset-bottom\)/);
+  assert.match(shell, /nav-theme-label/);
   assert.match(i18n, /language-current-button/);
   assert.match(i18n, /lang-picker-overlay/);
   assert.match(i18n, /openLangConfirm\(code, returnTo\)/);

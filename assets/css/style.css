@@ -8979,3 +8979,68 @@ button,input,select,textarea{font-family:var(--font-body)}
 .verified-records-hero { display: grid; justify-items: center; text-align: center; gap: 2px; margin: var(--space-5) 0 var(--space-4); }
 .verified-records-hero h2 { margin: 0; font-family: var(--font-title); font-size: clamp(26px, 7vw, 40px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; text-align: center; }
 .verified-records-number { margin: 0; font-family: var(--font-title); font-size: clamp(88px, 24vw, 140px); font-weight: 900; line-height: .95; letter-spacing: -.03em; text-align: center; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, var(--ink), var(--seq-mid)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Nav grouping: four clean sections (Markets / Memecoin / Launch /
+   Tools & Asset) shared by the mobile drawer and desktop sidebar.
+   Subtle uppercase mono headers, hairline dividers, compact 40px
+   items, one subtle active surface + thin accent ring, and a single
+   compact footer row (Light | Dark beside the language selector). */
+.primary-nav { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.nav-columns { gap: 10px; }
+.nav-column { gap: 2px; }
+.nav-column + .nav-column {
+  padding-top: 10px;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+:root[data-theme="light"] .nav-column + .nav-column { border-top-color: rgb(0 0 0 / 0.1); }
+.nav-column-title {
+  margin: 0 0 4px;
+  padding-inline: var(--space-3);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+:root[data-theme="light"] .nav-column-title { color: #71717a; }
+.primary-nav a { min-height: 40px; padding-block: 5px; }
+.primary-nav a.is-active {
+  background: var(--ink-05);
+  border-color: var(--accent-28);
+  box-shadow: inset 0 0 0 1px var(--accent-28);
+}
+.nav-preferences {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+}
+.nav-theme-columns { flex: 1.15 1 0; min-width: 0; width: auto; gap: 6px; }
+.nav-theme-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nav-theme-icon { width: 18px; height: 18px; flex: none; }
+.nav-language-current { flex: 1 1 0; min-width: 0; margin-top: 0; }
+.language-current-button {
+  min-height: 44px;
+  padding: 8px 10px;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.language-current-button .language-option-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

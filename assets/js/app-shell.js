@@ -1,10 +1,11 @@
 /* Shared route shell.
    Navigation lives in a drawer opened by the three-line button that sits in
    the header. Every page keeps an empty <nav class="primary-nav">; the shell
-   fills it from routes.js so a new route appears site-wide at once. The
-   drawer foot has no Settings heading or disclosure: two full-width
-   theme columns (light/dark, icon centred) sit directly above a single
-   current-language row that opens the language popup. */
+   fills it from routes.js (four sections: Markets, Memecoin, Launch,
+   Tools & Asset) so a new route appears site-wide at once. The drawer
+   foot has no Settings heading or disclosure: the Light | Dark theme
+   toggle and the current-language selector sit side by side on one
+   compact row; the language button opens the language popup. */
 
 import { ROUTE_COLUMNS, activeRoute } from './routes.js';
 import { t, mountLanguageSettings } from './i18n.js';
@@ -80,7 +81,7 @@ function buildColumns(nav, current, routeColumns = ROUTE_COLUMNS) {
         '/': 'route.dashboard', '/globe/': 'route.globe', '/sentiment/': 'route.sentiment',
         '/heatmap/': 'route.heatmap', '/moment/': 'route.moment',
         '/projects/': 'route.projects', '/tokenomics/': 'route.tokenomics', '/developers/': 'route.api', '/upcoming-project/': 'route.upcomingProject',
-        '/launchpads/': 'route.launchpads', '/cases/': 'route.cases', '/airdrops/': 'route.airdrops',
+        '/launchpads/': 'route.launchpads', '/btc-halving/': 'route.btcHalving', '/cases/': 'route.cases', '/airdrops/': 'route.airdrops',
         '/neobank/': 'route.neobank', '/2026-memecoins/': 'route.breakouts',
         '/nft/': 'route.nft',
       })[route.href];
@@ -116,12 +117,12 @@ const THEME_CHOICE_ICONS = {
 };
 
 /* Drawer foot, shown directly with no Pengaturan/Settings heading:
-   1. Light | Dark as two equal full columns, icon only and centred.
-      theme.js owns the click (circle reveal from the tapped column),
-      persistence and aria-pressed sync via [data-theme-choice].
-   2. Below it, only the current language. i18n.js mounts that row and
-      owns the popup list plus the switch-confirmation popup.
-   Rebuilt on localechange like the route columns. */
+   one compact row — Light | Dark theme toggle on the left, current
+   language selector on the right. theme.js owns the theme click
+   (circle reveal from the tapped choice), persistence and
+   aria-pressed sync via [data-theme-choice]. i18n.js mounts the
+   language button and owns the popup list plus the
+   switch-confirmation popup. Rebuilt on localechange. */
 function buildPreferences(nav) {
   nav.querySelector('.nav-preferences')?.remove();
   const section = document.createElement('section');
@@ -143,6 +144,10 @@ function buildPreferences(nav) {
     button.setAttribute('aria-label', label);
     button.setAttribute('title', label);
     button.innerHTML = THEME_CHOICE_ICONS[choice];
+    const short = document.createElement('span');
+    short.className = 'nav-theme-label';
+    short.textContent = t(choice === 'light' ? 'theme.lightShort' : 'theme.darkShort', choice === 'light' ? 'Light' : 'Dark');
+    button.append(short);
     themeGrid.append(button);
   }
   section.append(themeGrid);
