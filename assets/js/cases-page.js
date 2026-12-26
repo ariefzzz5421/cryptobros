@@ -28,6 +28,7 @@ const CASE_ICONS = {
   eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
   arrowRight: '<path d="M4 12h15M13 6l6 6-6 6"/>',
   external: '<path d="M14 4h6v6M20 4 11 13M19 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5.5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
 };
 function caseIcon(name, className = 'case-btn-icon') {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -1101,7 +1102,9 @@ function clubPanel(item, study, endpoint) {
   const chainName = study?.chain || item.contracts?.[0]?.network || '';
   if (chainName) {
     facts.push(el('div', { class: 'club-fact' },
-      el('dt', {}, t('common.chain')),
+      el('dt', { class: 'club-fact-label' },
+        el('span', { class: 'club-fact-icon is-chain', 'aria-hidden': 'true' }, caseIcon('chain')),
+        el('span', {}, t('common.chain'))),
       el('dd', {}, chainBadge(chainName, { size: 16 })),
     ));
   }
@@ -1116,7 +1119,9 @@ function clubPanel(item, study, endpoint) {
         : el('span', { class: 'club-address-chip', title: address }, el('code', {}, short)));
     }
     facts.push(el('div', { class: 'club-fact' },
-      el('dt', {}, t('lore.creator')),
+      el('dt', { class: 'club-fact-label' },
+        el('span', { class: 'club-fact-icon is-creator', 'aria-hidden': 'true' }, caseIcon('user')),
+        el('span', {}, t('lore.creator'))),
       el('dd', {}, ...dd),
     ));
   }
@@ -1125,14 +1130,14 @@ function clubPanel(item, study, endpoint) {
     links.push(el('a', { class: 'club-link club-link-x', href: item.officialX, target: '_blank', rel: 'noreferrer', 'aria-label': 'X', title: 'X' }, xLogoIcon()));
   }
   if (item.officialSite) {
-    links.push(el('a', { class: 'club-link', href: item.officialSite, target: '_blank', rel: 'noreferrer' },
+    links.push(el('a', { class: 'club-link', href: item.officialSite, target: '_blank', rel: 'noreferrer', 'aria-label': t('common.officialSite'), title: t('common.officialSite') },
       caseIcon('globe', 'case-btn-icon club-link-icon'),
-      el('span', {}, t('common.officialSite')),
+      el('span', {}, t('table.site')),
       caseIcon('external', 'case-btn-icon club-link-ext')));
   }
-  links.push(el('a', { class: 'club-link club-view', href: endpoint },
+  links.push(el('a', { class: 'club-link club-view', href: endpoint, 'aria-label': t('cases.viewCase'), title: t('cases.viewCase') },
     caseIcon('eye', 'case-btn-icon club-link-icon'),
-    el('span', {}, t('cases.viewCase')),
+    el('span', {}, t('airdrop.case')),
     caseIcon('arrowRight', 'case-btn-icon club-link-arrow')));
   return el('div', { class: 'club-panel-inner' },
     el('p', { class: 'club-panel-summary' }, item.thesis),

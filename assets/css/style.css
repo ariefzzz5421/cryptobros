@@ -7861,8 +7861,13 @@ span.halving-metric-label,
 .club-panel-inner { min-height: 0; overflow: hidden; padding: 1px 4px 12px 56px; }
 .club-panel-summary { margin: 0 0 10px; font-size: 13px; line-height: 1.6; color: var(--ink-2); max-width: 65ch; }
 .club-facts { display: grid; gap: 6px; margin: 0 0 12px; }
-.club-fact { display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; }
-.club-fact dt { flex: none; width: 64px; margin: 0; color: var(--muted); }
+.club-fact { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; }
+.club-fact dt { flex: none; width: 82px; margin: 0; color: var(--muted); }
+.club-fact-label { display: flex; align-items: center; gap: 7px; min-height: 22px; }
+.club-fact-icon { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 7px; }
+.club-fact-icon .case-btn-icon { width: 13px; height: 13px; }
+.club-fact-icon.is-chain { color: #60a5fa; background: rgb(59 130 246 / .14); }
+.club-fact-icon.is-creator { color: #fbbf24; background: rgb(245 158 11 / .14); }
 .club-fact dd { margin: 0; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .club-address-chip {
   display: inline-flex; align-items: center;
@@ -7873,10 +7878,10 @@ span.halving-metric-label,
 a.club-address-chip:hover { border-color: var(--accent-55); }
 /* Precise pill buttons: one shared 36px height, icon + label
    centred on the same axis; View case is the filled primary. */
-.club-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.club-links { display: flex; gap: 8px; flex-wrap: nowrap; align-items: stretch; }
 .club-link {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  height: 36px; padding: 0 14px; box-sizing: border-box;
+  height: 36px; padding: 0 12px; box-sizing: border-box; flex: 1 1 0; min-width: 0;
   border: 1px solid color-mix(in srgb, var(--seq-mid) 34%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--seq-mid) 8%, transparent);
@@ -7894,7 +7899,7 @@ a.club-address-chip:hover { border-color: var(--accent-55); }
 .club-link .club-link-ext { width: 12px; height: 12px; color: var(--muted); }
 .club-link .club-link-arrow { width: 14px; height: 14px; transition: transform 140ms ease; }
 .club-link:hover .club-link-arrow { transform: translateX(2px); }
-.club-link-x { width: 36px; padding: 0; }
+.club-link-x { width: 36px; padding: 0; flex: 0 0 36px; }
 .club-x-logo { width: 14px; height: 14px; flex: none; fill: currentColor; }
 .club-view {
   border-color: transparent; color: #fff;

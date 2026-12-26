@@ -21,7 +21,7 @@ test('X link uses the official X logo, not a text X', () => {
   assert.match(js, /M18\.901 1\.153h3\.68/);
   assert.doesNotMatch(js, /officialX[^)]*}, 'X'\)/);
   assert.match(css, /\.club-x-logo \{[^}]*fill: currentColor/);
-  assert.match(css, /\.club-link-x \{ width: 36px; padding: 0; \}/);
+  assert.match(css, /\.club-link-x \{ width: 36px; padding: 0; flex: 0 0 36px; \}/);
 });
 
 test('Official site and View case carry relevant icons', () => {
@@ -30,4 +30,21 @@ test('Official site and View case carry relevant icons', () => {
   assert.match(js, /caseIcon\('eye', 'case-btn-icon club-link-icon'\)/);
   assert.match(js, /caseIcon\('arrowRight', 'case-btn-icon club-link-arrow'\)/);
   assert.doesNotMatch(js, /viewCase'\)\} →/);
+});
+
+test('Buttons uniform one row with short Site / Case labels', () => {
+  assert.match(css, /\.club-links \{[^}]*flex-wrap: nowrap/);
+  assert.match(css, /\.club-link \{[^}]*flex: 1 1 0; min-width: 0;/);
+  assert.match(js, /t\('table\.site'\)/);
+  assert.match(js, /t\('airdrop\.case'\)/);
+  assert.doesNotMatch(js, /el\('span', \{\}, t\('common\.officialSite'\)\)/);
+  assert.doesNotMatch(js, /el\('span', \{\}, t\('cases\.viewCase'\)\)/);
+});
+
+test('Chain and Creator rows carry relevant icons', () => {
+  assert.match(js, /club-fact-icon is-chain[^]*caseIcon\('chain'\)/);
+  assert.match(js, /club-fact-icon is-creator[^]*caseIcon\('user'\)/);
+  assert.match(js, /user: '<circle cx="12" cy="8" r="4"\/>/);
+  assert.match(css, /\.club-fact-icon\.is-chain \{[^}]*#60a5fa/);
+  assert.match(css, /\.club-fact-icon\.is-creator \{[^}]*#fbbf24/);
 });
