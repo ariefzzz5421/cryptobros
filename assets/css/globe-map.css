@@ -339,3 +339,55 @@ html.globe-fullview-lock { overflow: hidden; }
     height: 480px;
   }
 }
+
+/* Satellite globe (GDP reference) --------------------------------------
+   FLYING TO overlay + imagery credit, shared by homepage and /globe/. */
+.map-holder .globe-flying {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  bottom: 17%;
+  transform: translate(-50%, 8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease, transform 320ms ease;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .65);
+}
+.map-holder .globe-flying[hidden] { display: none; }
+.map-holder .globe-flying.is-in { opacity: 1; transform: translate(-50%, 0); }
+.map-holder .globe-flying span {
+  color: rgba(255, 255, 255, .82);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .42em;
+  text-indent: .42em;
+}
+.map-holder .globe-flying strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: clamp(26px, 5.4vw, 42px);
+  font-weight: 800;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.map-holder .globe-flying strong img { border-radius: 3px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.map-holder .globe-imagery-credit {
+  position: absolute;
+  z-index: 5;
+  right: 10px;
+  bottom: 8px;
+  color: rgba(255, 255, 255, .55);
+  font-size: 9.5px;
+  letter-spacing: .04em;
+  pointer-events: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .8);
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-holder .globe-flying { transition: none; }
+}

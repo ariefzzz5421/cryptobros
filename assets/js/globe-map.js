@@ -1,21 +1,24 @@
-/* Interactive 3D jurisdiction globe.
+/* Interactive 3D jurisdiction globe — satellite edition.
 
-   This keeps the map dependency-free: Natural Earth topology is projected to
-   an orthographic sphere directly on Canvas. Drag rotates the planet, wheel or
-   pinch zooms it, and volume markers are rendered as illuminated 3D stems.
-   The public API intentionally mirrors the old WorldMap so maps-page.js can
-   keep its data and detail-panel logic.
+   Dependency-free Canvas orthographic sphere textured with NASA earth
+   imagery (the GDP Observatory look): photoreal land/ocean, flag + rank +
+   volume pills, a white geographic outline on the selected jurisdiction
+   and a FLYING TO overlay while the camera travels. Drag rotates, wheel
+   or pinch zooms. Until the texture arrives (or if it fails) the older
+   Natural Earth vector fills render as the fallback.
 */
 
 import { decodeTopology } from './geo.js';
 import {
-  PALETTE, seqColor, perceptual, fmtUsd, fmtNum, setupCanvas, debounce, el,
+  PALETTE, seqColor, perceptual, fmtUsd, fmtUsdShort, fmtNum, setupCanvas, debounce, el,
 } from './utils.js';
 import { countryFlag } from './country-flags.js';
 
 const DEG = Math.PI / 180;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const wrapLon = (value) => ((value + 540) % 360) - 180;
+/* NASA earth-day equirectangular texture (245 KB, CORS-open CDN mirror). */
+const TEXTURE_URL = 'https://unpkg.com/three-globe@2.41.12/example/img/earth-day.jpg';
 
 export class GlobeMap {
   constructor(canvas, opts = {}) {
@@ -45,6 +48,11 @@ export class GlobeMap {
     this.lastInteraction = performance.now();
     this.lastFrame = performance.now();
     this.reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.texture = null;
+    this._texCanvas = document.createElement('canvas');
+    this._discCache = null;
+    this._buildFlyingOverlay();
+    this._loadTexture();
     this._bind();
     this._animate = this._animate.bind(this);
     requestAnimationFrame(this._animate);
@@ -76,6 +84,67 @@ export class GlobeMap {
     this.resize();
   }
 
+  _loadTexture() {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.decoding = 'async';
+    img.onload = () => {
+      try {
+        const w = Math.min(img.naturalWidth, 2048);
+        const h = Math.round(w / 2);
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const cx2 = c.getContext('2d', { willReadFrequently: true });
+        cx2.drawImage(img, 0, 0, w, h);
+        this.texture = { data: cx2.getImageData(0, 0, w, h).data, w, h };
+        this.render();
+      } catch { this.texture = null; }
+    };
+    img.src = TEXTURE_URL;
+  }
+
+  /* FLYING TO overlay (GDP reference): flag + name centred low on the
+     globe while the camera travels to the selected jurisdiction. */
+  _buildFlyingOverlay() {
+    const holder = this.canvas.parentElement;
+    if (!holder) return;
+    const box = document.createElement('div');
+    box.className = 'globe-flying';
+    box.setAttribute('aria-live', 'polite');
+    box.hidden = true;
+    box.innerHTML = '<span>FLYING TO</span><strong></strong>';
+    holder.append(box);
+    const credit = document.createElement('div');
+    credit.className = 'globe-imagery-credit';
+    credit.textContent = 'Imagery: NASA';
+    holder.append(credit);
+    this.flyingBox = box;
+  }
+
+  _showFlying(row) {
+    if (!this.flyingBox) return;
+    const strong = this.flyingBox.querySelector('strong');
+    const flag = countryFlag(row.name);
+    strong.replaceChildren();
+    if (flag) {
+      const img = document.createElement('img');
+      img.src = flag; img.alt = ''; img.width = 26; img.height = 19;
+      strong.append(img);
+    }
+    strong.append(document.createTextNode(row.name));
+    this.flyingBox.hidden = false;
+    this.flyingBox.classList.remove('is-in');
+    requestAnimationFrame(() => this.flyingBox.classList.add('is-in'));
+    clearTimeout(this._flyingTimer);
+    this._flyingTimer = setTimeout(() => this._hideFlying(), 2100);
+  }
+
+  _hideFlying() {
+    if (!this.flyingBox) return;
+    this.flyingBox.classList.remove('is-in');
+    this.flyingBox.hidden = true;
+  }
+
   setData(agg) {
     this.data = agg;
     this.maxVol = agg.rows[0]?.volUsd || 0;
@@ -101,6 +170,7 @@ export class GlobeMap {
 
   reset() {
     this.flight = null;
+    this._hideFlying();
     this.centerLon = 12;
     this.centerLat = 12;
     this.zoomLevel = 1;
@@ -130,6 +200,7 @@ export class GlobeMap {
     const toLat = clamp(row.lat, -58, 68);
     const toZoom = Math.max(this.zoomLevel, 1.35);
     this.selectedName = row.name;
+    this._showFlying(row);
     this._interacted();
     if (this.reduceMotion) {
       this.flight = null;
@@ -177,6 +248,7 @@ export class GlobeMap {
     canvas.addEventListener('pointerdown', (event) => {
       canvas.setPointerCapture?.(event.pointerId);
       this.flight = null;
+      this._hideFlying();
       this.drag = { x: event.clientX, y: event.clientY, lon: this.centerLon, lat: this.centerLat };
       this.moved = false;
       this._interacted();
@@ -372,10 +444,15 @@ export class GlobeMap {
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.clip();
-    this._drawOcean(ctx, cx, cy, r);
-    this._drawCountries(ctx);
+    if (this.texture) {
+      this._drawSatellite(ctx, cx, cy, r);
+      this._drawSelectionOutline(ctx);
+    } else {
+      this._drawOcean(ctx, cx, cy, r);
+      this._drawCountries(ctx);
+      this._drawGraticule(ctx);
+    }
     this._drawShading(ctx, cx, cy, r);
-    this._drawGraticule(ctx);
     ctx.restore();
 
     this._drawAtmosphere(ctx, cx, cy, r);
@@ -394,6 +471,89 @@ export class GlobeMap {
     ctx.beginPath();
     ctx.arc(cx, cy, r * 1.32, 0, Math.PI * 2);
     ctx.fill();
+  }
+
+  /* Photoreal earth: inverse-orthographic sample of the equirectangular
+     NASA texture into an offscreen disc at reduced resolution, then one
+     smoothed drawImage. Normalised disc coordinates are cached per disc
+     size, so a frame is rotation maths + texture lookups only. */
+  _drawSatellite(ctx, cx, cy, r) {
+    const scale = Math.min(1, 360 / (r * 2));
+    const n = Math.max(64, Math.round(r * 2 * scale));
+    const tiltKey = Math.round(this.centerLat * 4);
+    if (!this._discCache || this._discCache.n !== n || this._discCache.tiltKey !== tiltKey) {
+      /* Per-disc-pixel texture row + longitude offset, cached per size
+         and tilt: auto-rotate only shifts longitude, so a frame becomes
+         integer lookups instead of per-pixel trigonometry. */
+      const { w: tw, h: th } = this.texture;
+      const tilt = this.centerLat * DEG;
+      const cosT = Math.cos(tilt);
+      const sinT = Math.sin(tilt);
+      const idx = [];
+      const rows = [];
+      const uOff = [];
+      for (let y = 0; y < n; y += 1) {
+        for (let x = 0; x < n; x += 1) {
+          const nx = ((x + .5) / n) * 2 - 1;
+          const ny = ((y + .5) / n) * 2 - 1;
+          const d2 = nx * nx + ny * ny;
+          if (d2 > 1) continue;
+          const z = Math.sqrt(1 - d2);
+          const y0 = -ny * cosT + z * sinT;
+          const z0 = ny * sinT + z * cosT;
+          const lat = Math.asin(Math.max(-1, Math.min(1, y0)));
+          const v = .5 - lat / Math.PI;
+          idx.push(y * n + x);
+          rows.push(Math.min(th - 1, Math.max(0, (v * th) | 0)) * tw);
+          uOff.push(Math.atan2(nx, z0) / (Math.PI * 2));
+        }
+      }
+      this._discCache = {
+        n, tiltKey,
+        idx: new Int32Array(idx), rows: new Int32Array(rows), uOff: new Float32Array(uOff),
+      };
+      this._texCanvas.width = n;
+      this._texCanvas.height = n;
+    }
+    const { idx, rows, uOff } = this._discCache;
+    const tctx = this._texCanvas.getContext('2d');
+    const frame = tctx.createImageData(n, n);
+    const out = frame.data;
+    const { data: tex, w: tw } = this.texture;
+    const uBase = this.centerLon / 360 + .5;
+    for (let i = 0; i < idx.length; i += 1) {
+      let u = (uBase + uOff[i]) % 1;
+      if (u < 0) u += 1;
+      const si = (rows[i] + Math.min(tw - 1, (u * tw) | 0)) * 4;
+      const di = idx[i] * 4;
+      out[di] = tex[si]; out[di + 1] = tex[si + 1]; out[di + 2] = tex[si + 2]; out[di + 3] = 255;
+    }
+    tctx.putImageData(frame, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(this._texCanvas, cx - r, cy - r, r * 2, r * 2);
+  }
+
+  /* GDP-style selected territory: subtle white tint + clean white
+     geographic outline; hover gets a fainter outline. */
+  _drawSelectionOutline(ctx) {
+    for (const country of this.countries) {
+      const row = this.fillByGeo?.get(country.name);
+      if (!row) continue;
+      const selected = row.name === this.selectedName;
+      const hovered = row.name === this.hoverName;
+      if (!selected && !hovered) continue;
+      const path = this._countryPath(country);
+      if (!path) continue;
+      if (selected) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.fill(path, 'evenodd');
+      }
+      ctx.strokeStyle = selected ? '#ffffff' : 'rgba(255, 255, 255, 0.55)';
+      ctx.lineWidth = selected ? 2.4 : 1.4;
+      ctx.lineJoin = 'round';
+      ctx.stroke(path);
+    }
   }
 
   _drawOcean(ctx, cx, cy, r) {
@@ -556,60 +716,36 @@ export class GlobeMap {
       .map((row) => {
         const point = this._project(row.lon, row.lat);
         const t = perceptual(row.volUsd, this.maxVol);
-        const radius = 4.5 + 7.5 * Math.sqrt(row.volUsd / (this.maxVol || 1));
-        const stem = 12 + 46 * Math.sqrt(row.volUsd / (this.maxVol || 1));
-        return { row, ...point, t, radius, stem, tipY: point.y - stem, isTop: row === topMapped };
+        const radius = 3.5 + 5 * Math.sqrt(row.volUsd / (this.maxVol || 1));
+        return { row, ...point, t, radius, stem: 0, tipY: point.y, isTop: row === topMapped };
       })
       .filter((marker) => marker.z > .03)
       .sort((a, b) => a.z - b.z);
 
+    /* GDP-style surface dots: small glowing point on the territory,
+       amber for #1, white-ringed when active. Volume reads from the
+       flag + rank + value pill above the dot. */
     for (const marker of markers) {
       const active = marker.row.name === this.hoverName || marker.row.name === this.selectedName;
-      const color = marker.isTop ? PALETTE.status.warning : seqColor(.5 + .48 * marker.t);
-      const stemTop = marker.tipY - (active ? 5 : 0);
-
-      const halo = ctx.createRadialGradient(marker.x, marker.y, marker.radius * .2, marker.x, marker.y, marker.radius * 3.2);
-      halo.addColorStop(0, marker.isTop ? 'rgba(255, 210, 85, .28)' : 'rgba(85, 166, 255, .26)');
+      const fade = Math.min(1, marker.z / .3);
+      const color = marker.isTop ? PALETTE.status.warning : seqColor(.55 + .45 * marker.t);
+      ctx.save();
+      ctx.globalAlpha = fade;
+      const halo = ctx.createRadialGradient(marker.x, marker.y, 0, marker.x, marker.y, marker.radius * 3);
+      halo.addColorStop(0, marker.isTop ? 'rgba(255, 210, 85, .35)' : 'rgba(110, 190, 255, .32)');
       halo.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(marker.x, marker.y, marker.radius * 3.2, 0, Math.PI * 2);
+      ctx.arc(marker.x, marker.y, marker.radius * 3, 0, Math.PI * 2);
       ctx.fill();
-
-      const stemGradient = ctx.createLinearGradient(marker.x, marker.y, marker.x, stemTop);
-      stemGradient.addColorStop(0, 'rgba(255,255,255,.08)');
-      stemGradient.addColorStop(1, color);
-      ctx.strokeStyle = stemGradient;
-      ctx.lineWidth = active ? 3.2 : 2.1;
-      ctx.beginPath();
-      ctx.moveTo(marker.x, marker.y);
-      ctx.lineTo(marker.x, stemTop);
-      ctx.stroke();
-
       ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(marker.x, stemTop, marker.radius * (active ? 1.18 : .9), 0, Math.PI * 2);
+      ctx.arc(marker.x, marker.y, marker.radius * (active ? 1.25 : 1), 0, Math.PI * 2);
       ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = active ? PALETTE.ink : 'rgba(255,255,255,.42)';
+      ctx.lineWidth = active ? 2 : 1.2;
+      ctx.strokeStyle = active ? '#ffffff' : 'rgba(255,255,255,.65)';
       ctx.stroke();
-
-      ctx.fillStyle = color;
-      ctx.globalAlpha = .76;
-      ctx.beginPath();
-      ctx.arc(marker.x, marker.y, Math.max(2.2, marker.radius * .48), 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-
-      if (marker.isTop) {
-        ctx.strokeStyle = PALETTE.status.warning;
-        ctx.lineWidth = 1.4;
-        ctx.globalAlpha = .66;
-        ctx.beginPath();
-        ctx.arc(marker.x, stemTop, marker.radius * 1.65, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
+      ctx.restore();
     }
     this.markers = markers;
   }
@@ -631,29 +767,53 @@ export class GlobeMap {
     return img.complete && img.naturalWidth ? img : null;
   }
 
+  /* Flag + #rank + volume pills (GDP reference). Greedy collision pass
+     in rank order, limb fade via z, clamped inside the canvas. */
   _drawLabels(ctx) {
     const candidates = this.markers
-      .filter((marker) => marker.t > .24 || marker.row.name === this.hoverName || marker.row.name === this.selectedName)
+      .filter((marker) => marker.z > .18
+        || marker.row.name === this.hoverName || marker.row.name === this.selectedName)
       .sort((a, b) => b.row.volUsd - a.row.volUsd)
-      .slice(0, this.zoomLevel > 1.25 ? 12 : 7);
+      .slice(0, this.zoomLevel > 1.25 ? 14 : 10);
     ctx.save();
-    ctx.font = '600 10px Geist, Segoe UI, sans-serif';
+    ctx.font = '700 10.5px Geist, Segoe UI, sans-serif';
     ctx.textBaseline = 'middle';
+    const placed = [];
     for (const marker of candidates) {
-      const text = marker.row.name;
-      const width = ctx.measureText(text).width;
-      const flag = this._flagImage(text);
+      const rank = this.data.rows.indexOf(marker.row) + 1;
+      const text = `#${rank} ${fmtUsdShort(marker.row.volUsd)}`;
+      const flag = this._flagImage(marker.row.name);
       const flagW = flag ? 15 : 0;
-      const flagGap = flag ? 4 : 0;
-      const x = marker.x + marker.radius + 8;
-      const y = marker.tipY;
-      const chip = { x: x - 5, y: y - 10, w: width + 10 + flagW + flagGap, h: 20 };
-      ctx.fillStyle = PALETTE.map.labelBg;
-      ctx.fillRect(chip.x, chip.y, chip.w, chip.h);
-      if (flag) ctx.drawImage(flag, x, y - 5, flagW, 10);
-      ctx.fillStyle = PALETTE.ink;
-      ctx.fillText(text, x + flagW + flagGap, y);
-      this.labelRects.push({ ...chip, marker });
+      const flagGap = flag ? 5 : 0;
+      const textW = ctx.measureText(text).width;
+      const w = textW + flagW + flagGap + 16;
+      const h = 22;
+      let x = marker.x - w / 2;
+      let y = marker.y - marker.radius - h - 7;
+      x = clamp(x, 4, Math.max(4, this.w - w - 4));
+      y = clamp(y, 4, Math.max(4, this.h - h - 4));
+      const rect = { x, y, w, h };
+      const active = marker.row.name === this.hoverName || marker.row.name === this.selectedName;
+      if (!active && placed.some((q) => rect.x < q.x + q.w && rect.x + rect.w > q.x
+        && rect.y < q.y + q.h && rect.y + rect.h > q.y)) continue;
+      placed.push(rect);
+      const fade = Math.min(1, marker.z / .35);
+      ctx.save();
+      ctx.globalAlpha = fade;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, h / 2);
+      ctx.fillStyle = marker.row.name === this.selectedName
+        ? 'rgba(8, 60, 44, 0.88)'
+        : 'rgba(6, 14, 26, 0.78)';
+      ctx.fill();
+      ctx.strokeStyle = active ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.22)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      if (flag) ctx.drawImage(flag, x + 8, y + (h - 10) / 2, flagW, 10);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(text, x + 8 + flagW + flagGap, y + h / 2 + .5);
+      ctx.restore();
+      this.labelRects.push({ ...rect, marker });
     }
     ctx.restore();
   }
