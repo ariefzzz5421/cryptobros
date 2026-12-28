@@ -8,7 +8,7 @@
    "summary": "Satoshi Nakamoto posted the nine-page paper 'Bitcoin: A Peer-to-Peer Electronic Cash System' to a cryptography mailing list.",
    "detail": "The paper described online payments sent directly between parties without a financial institution, using proof-of-work and a public transaction history to solve double-spending.",
    "source": {
-    "label": "Cointelegraph — A brief history of Bitcoin",
+    "label": "Cointelegraph \u2014 A brief history of Bitcoin",
     "url": "https://cointelegraph.com/magazine/a-brief-history-of-bitcoin-10-years-of-highs-and-lows",
     "kind": "press"
    },
@@ -22,7 +22,7 @@
    "summary": "The Bitcoin network came into existence as Satoshi Nakamoto mined the genesis block (block 0), embedding a Times headline about bank bailouts.",
    "detail": "Block 0 carries a 50 BTC reward and the text 'The Times 03/Jan/2009 Chancellor on brink of second bailout for banks'. The first public software release, Bitcoin v0.1, followed days later in January 2009.",
    "source": {
-    "label": "History of bitcoin — creation and launch",
+    "label": "History of bitcoin \u2014 creation and launch",
     "url": "https://en.wikipedia.org/wiki/History_of_bitcoin",
     "kind": "press"
    },
@@ -36,7 +36,7 @@
    "summary": "Laszlo Hanyecz paid 10,000 BTC for two Papa John's pizzas, the first known purchase of a physical good with bitcoin.",
    "detail": "The coins were worth about $41 at the time. The date is still celebrated every year as Bitcoin Pizza Day.",
    "source": {
-    "label": "Cointelegraph — A brief history of Bitcoin",
+    "label": "Cointelegraph \u2014 A brief history of Bitcoin",
     "url": "https://cointelegraph.com/magazine/a-brief-history-of-bitcoin-10-years-of-highs-and-lows",
     "kind": "press"
    },
@@ -50,7 +50,7 @@
    "summary": "At block 210,000 the block subsidy halved from 50 to 25 BTC, the first execution of Bitcoin's programmed supply schedule.",
    "detail": "The halving rule was in the code from the first release: every 210,000 blocks the new-coin reward is cut in half, capping total supply near 21 million BTC.",
    "source": {
-    "label": "bitcoin.org — Bitcoin halving countdown",
+    "label": "bitcoin.org \u2014 Bitcoin halving countdown",
     "url": "https://bitcoin.org/en/halving",
     "kind": "official"
    },
@@ -63,9 +63,9 @@
    "category": "Collapse",
    "country": "jp",
    "summary": "Mt. Gox, then the world's dominant bitcoin exchange, filed for bankruptcy protection in Tokyo after revealing that roughly 850,000 BTC had disappeared.",
-   "detail": "The exchange said 750,000 bitcoins belonging to customers and 100,000 of its own were lost, and it reported outstanding debts of ¥6.5 billion ($63.6 million). Mt. Gox had halted withdrawals on February 7 and suspended trading entirely on February 24 before going dark.",
+   "detail": "The exchange said 750,000 bitcoins belonging to customers and 100,000 of its own were lost, and it reported outstanding debts of \u00a56.5 billion ($63.6 million). Mt. Gox had halted withdrawals on February 7 and suspended trading entirely on February 24 before going dark.",
    "source": {
-    "label": "CoinDesk — Mt. Gox files for bankruptcy, claims $63.6 million debt",
+    "label": "CoinDesk \u2014 Mt. Gox files for bankruptcy, claims $63.6 million debt",
     "url": "https://www.coindesk.com/markets/2014/02/28/mt-gox-files-for-bankruptcy-claims-636-million-debt",
     "kind": "press"
    },
@@ -79,7 +79,7 @@
    "summary": "Ethereum's live blockchain launched (Frontier), bringing programmable smart contracts to crypto.",
    "detail": "Conceived by Vitalik Buterin in 2013 and crowdfunded in 2014, Ethereum let anyone deploy decentralized applications on a general-purpose blockchain.",
    "source": {
-    "label": "Ethereum — initial release 30 July 2015",
+    "label": "Ethereum \u2014 initial release 30 July 2015",
     "url": "https://en.wikipedia.org/wiki/Enterprise_Ethereum_Alliance",
     "kind": "press"
    },
@@ -93,7 +93,7 @@
    "summary": "An attacker exploited a reentrancy flaw in The DAO and drained about 3.6 million ETH, then worth roughly $50-60 million.",
    "detail": "The DAO had raised about $150 million in a record crowdsale. A controversial hard fork on 20 July 2016 returned the funds and split the chain into Ethereum and Ethereum Classic.",
    "source": {
-    "label": "SEC report coverage — The DAO hack",
+    "label": "SEC report coverage \u2014 The DAO hack",
     "url": "https://cryptotoolbox.io/blog/ethereum-vs-ethereum-classic",
     "kind": "press"
    },
@@ -119,9 +119,9 @@
    "title": "SegWit activates on Bitcoin",
    "category": "Upgrade",
    "summary": "Segregated Witness, Bitcoin's largest protocol upgrade to that date, activated as a soft fork, fixing transaction malleability and replacing the block size limit with block weight.",
-   "detail": "SegWit activated at block 481,824 at 01:57 UTC on August 24, 2017. By moving signature ('witness') data out of the transaction ID calculation, it eliminated third-party transaction malleability — a precondition for the Lightning Network — and replaced the 1 MB block size limit with a block weight limit of 4 million weight units, allowing blocks of up to roughly 4 MB.",
+   "detail": "SegWit activated at block 481,824 at 01:57 UTC on August 24, 2017. By moving signature ('witness') data out of the transaction ID calculation, it eliminated third-party transaction malleability \u2014 a precondition for the Lightning Network \u2014 and replaced the 1 MB block size limit with a block weight limit of 4 million weight units, allowing blocks of up to roughly 4 MB.",
    "source": {
-    "label": "Nasdaq — Segregated Witness activates on Bitcoin: this is what to expect",
+    "label": "Nasdaq \u2014 Segregated Witness activates on Bitcoin: this is what to expect",
     "url": "https://www.nasdaq.com/articles/segregated-witness-activates-on-bitcoin:-this-is-what-to-expect-2017-08-23",
     "kind": "press"
    },
@@ -136,7 +136,7 @@
    "summary": "The People's Bank of China and six other regulators declared initial coin offerings illegal fundraising and banned them with immediate effect.",
    "detail": "The September 4 joint statement ordered all ICO activity to halt at once and barred trading platforms from exchanging tokens for fiat currency or other virtual currencies. In the weeks that followed, China's domestic bitcoin exchanges announced they would cease trading, most by September 30, 2017.",
    "source": {
-    "label": "People's Daily — China bans ICOs as risks abound",
+    "label": "People's Daily \u2014 China bans ICOs as risks abound",
     "url": "http://en.people.cn/n3/2017/0904/c90000-9264331.html",
     "kind": "press"
    },
@@ -150,7 +150,7 @@
    "summary": "Bitcoin's first mainstream bull market topped out at $19,783, capping a year in which ICO fundraising and retail speculation drove prices up roughly twenty-fold.",
    "detail": "The CoinDesk Bitcoin Price Index touched $19,783 on December 17, 2017, having started the year at $998. CME bitcoin futures launched the following day, and the market then entered a drawdown of more than 80% over the next year.",
    "source": {
-    "label": "Market Histories — The 2017 Bitcoin Bubble: from $1,000 to $19,783 and back",
+    "label": "Market Histories \u2014 The 2017 Bitcoin Bubble: from $1,000 to $19,783 and back",
     "url": "https://www.markethistories.com/en/the-2017-bitcoin-bubble-crypto-mania-from-1000-to-19783-and-back",
     "kind": "reference"
    },
@@ -159,12 +159,12 @@
   {
    "id": "covid-crash-zirp",
    "date": "2020-03-12",
-   "title": "COVID crash — and the ZIRP era begins",
+   "title": "COVID crash \u2014 and the ZIRP era begins",
    "category": "Collapse",
    "summary": "As the COVID-19 pandemic triggered a global dash for cash, bitcoin suffered its worst sell-off in seven years; three days later the Federal Reserve cut rates to zero.",
-   "detail": "Bitcoin plunged 26% to $5,863 by midday on March 12, 2020, and its market capitalization slid by nearly $40 billion to about $107 billion, with selling continuing into March 13. On March 15 the Fed made an emergency cut of a full percentage point to a 0–0.25% target range and announced $700 billion of quantitative easing, opening the zero-interest-rate era that ran until March 2022.",
+   "detail": "Bitcoin plunged 26% to $5,863 by midday on March 12, 2020, and its market capitalization slid by nearly $40 billion to about $107 billion, with selling continuing into March 13. On March 15 the Fed made an emergency cut of a full percentage point to a 0\u20130.25% target range and announced $700 billion of quantitative easing, opening the zero-interest-rate era that ran until March 2022.",
    "source": {
-    "label": "CoinDesk — Down 26%: Bitcoin sees worst sell-off in 7 years as coronavirus spurs flight to safety",
+    "label": "CoinDesk \u2014 Down 26%: Bitcoin sees worst sell-off in 7 years as coronavirus spurs flight to safety",
     "url": "https://www.coindesk.com/markets/2020/03/12/down-26-bitcoin-sees-worst-sell-off-in-7-years-as-coronavirus-spurs-flight-to-safety",
     "kind": "press"
    },
@@ -178,7 +178,7 @@
    "summary": "Tesla revealed in an SEC filing that it had bought $1.5 billion of bitcoin, putting BTC on a major corporate balance sheet.",
    "detail": "The disclosure also said Tesla planned to accept bitcoin for its vehicles, and it pushed bitcoin to then-record highs as corporate adoption went mainstream.",
    "source": {
-    "label": "Cointelegraph — Top bullish Bitcoin stories of 2021",
+    "label": "Cointelegraph \u2014 Top bullish Bitcoin stories of 2021",
     "url": "https://cointelegraph.com/news/top-5-bullish-stories-of-2021",
     "kind": "press"
    },
@@ -193,7 +193,7 @@
    "summary": "Christie's sold Beeple's purely digital artwork 'Everydays: The First 5000 Days' for $69,346,250, the moment NFTs broke into the mainstream.",
    "detail": "The single-lot online sale closed at $69,346,250 (a $60.25 million hammer price plus fees) after bidding that had opened at $100 on February 25. It set a world record for digital art and made Beeple the third most valuable living artist at auction, behind Jeff Koons and David Hockney.",
    "source": {
-    "label": "Christie's — Beeple's NFT-based work achieves $69.3 million at Christie's",
+    "label": "Christie's \u2014 Beeple's NFT-based work achieves $69.3 million at Christie's",
     "url": "https://www.christies.com/about-us/press-archive/details?PressReleaseID=9970&lid=1",
     "kind": "official"
    },
@@ -208,7 +208,7 @@
    "summary": "China's State Council committee called for a crackdown on bitcoin mining and trading, triggering provincial shutdowns and one of the sharpest sell-offs of the 2021 cycle.",
    "detail": "Three industry associations had banned crypto services on May 18; on May 21 the Financial Stability and Development Committee explicitly targeted mining. Provinces including Sichuan ordered miners to cease operations by June, and global hashrate fell roughly half within weeks.",
    "source": {
-    "label": "CoinDesk — Market Wrap: China breaks crypto as bitcoin falls to $36K",
+    "label": "CoinDesk \u2014 Market Wrap: China breaks crypto as bitcoin falls to $36K",
     "url": "https://www.coindesk.com/markets/2021/05/21/market-wrap-china-breaks-crypto-as-bitcoin-falls-to-36k-eth-drops-300-in-two-hours",
     "kind": "press"
    },
@@ -222,7 +222,7 @@
    "summary": "Ethereum's London hard fork activated EIP-1559, replacing the first-price fee auction with an algorithmic base fee that is burned on every transaction.",
    "detail": "The London fork went live at block 12,965,000 on August 5, 2021. EIP-1559 split each transaction fee into a base fee, which is burned rather than paid to the block producer, and an optional priority tip, making fees more predictable and permanently removing ETH from circulation; ultrasound.money's counter put the cumulative burn at more than 4.6 million ETH as of November 2026.",
    "source": {
-    "label": "ultrasound.money — Total ETH burned since EIP-1559",
+    "label": "ultrasound.money \u2014 Total ETH burned since EIP-1559",
     "url": "https://ultrasound.money/",
     "kind": "reference"
    },
@@ -236,7 +236,7 @@
    "summary": "El Salvador became the first country to make bitcoin legal tender, alongside the US dollar.",
    "detail": "The Bitcoin Law took effect 90 days after passage; the government launched the Chivo wallet with a $30 sign-up incentive. Mandatory acceptance was later removed in January 2025 under an IMF deal.",
    "source": {
-    "label": "Bitcoin Law — effective 7 September 2021",
+    "label": "Bitcoin Law \u2014 effective 7 September 2021",
     "url": "https://en.wikipedia.org/wiki/Bitcoin_Law",
     "kind": "press"
    },
@@ -251,7 +251,7 @@
    "summary": "Bitcoin set the 2021 cycle's all-time high of $68,789.63, the peak of the post-COVID, zero-rate bull market.",
    "detail": "The intraday record of $68,789.63 was set on November 10, 2021, two days after a record daily close of $67,566.83 on November 8. The peak marked the end of the cycle: bitcoin would fall about 77% over the following year.",
    "source": {
-    "label": "CoinGlass — Bitcoin price history and all-time highs",
+    "label": "CoinGlass \u2014 Bitcoin price history and all-time highs",
     "url": "https://www.coinglass.com/currencies/BTC/historical-data",
     "kind": "reference"
    },
@@ -265,7 +265,7 @@
    "summary": "Taproot, Bitcoin's first major protocol upgrade since SegWit, activated as a soft fork, bringing Schnorr signatures and more private, flexible smart-contract capability.",
    "detail": "Taproot activated at block 709,632 on November 14, 2021, after locking in through the Speedy Trial miner-signaling process in June 2021. It bundled BIP 340 (Schnorr signatures, enabling signature aggregation), BIP 341 (the Pay-to-Taproot output type) and BIP 342 (Tapscript), so complex multi-party spends can look like ordinary single-key payments.",
    "source": {
-    "label": "The Block — What is Bitcoin's Taproot upgrade?",
+    "label": "The Block \u2014 What is Bitcoin's Taproot upgrade?",
     "url": "https://www.theblock.co/learn/bitcoin/what-is-bitcoins-taproot-upgrade-271535",
     "kind": "press"
    },
@@ -279,7 +279,7 @@
    "summary": "Terra's algorithmic stablecoin UST lost its dollar peg decisively on May 9, starting a death spiral that destroyed the entire Terra ecosystem within days.",
    "detail": "UST first slipped below $1 on May 7 and broke decisively on May 9; redemptions minted LUNA in ever-greater quantities, expanding its supply from hundreds of millions of tokens to trillions. U.S. authorities later put the combined peak value of UST and LUNA above $50 billion and investor losses from the crash at over $40 billion.",
    "source": {
-    "label": "U.S. Department of Justice — Superseding indictment of Do Hyeong Kwon",
+    "label": "U.S. Department of Justice \u2014 Superseding indictment of Do Hyeong Kwon",
     "url": "https://www.justice.gov/d9/2025-01/do_kwon_superseding_indictment.pdf",
     "kind": "official"
    },
@@ -293,7 +293,7 @@
    "summary": "A British Virgin Islands court ordered the liquidation of Three Arrows Capital, once one of crypto's largest hedge funds, felled by the Terra collapse and leveraged bets.",
    "detail": "The court order was made on June 27, 2022, and partners from Teneo were appointed to handle the insolvency. The same day, lender Voyager Digital issued a notice of default after 3AC failed to repay a bitcoin and USDC loan; CoinDesk reported the fund had already incurred at least $400 million in liquidations in mid-June.",
    "source": {
-    "label": "CoinDesk — Three Arrows Capital liquidation ordered in British Virgin Isles",
+    "label": "CoinDesk \u2014 Three Arrows Capital liquidation ordered in British Virgin Isles",
     "url": "https://www.coindesk.com/business/2022/06/29/three-arrows-capital-liquidation-ordered-in-british-virgin-isles-report",
     "kind": "press"
    },
@@ -305,9 +305,9 @@
    "title": "The Merge: Ethereum moves from proof-of-work to proof-of-stake",
    "category": "Upgrade",
    "summary": "Ethereum completed The Merge, joining Mainnet to the proof-of-stake Beacon Chain and retiring energy-intensive mining in favour of validators securing the network with staked ETH.",
-   "detail": "The Merge executed at 06:42 UTC on September 15, 2022, when the chain reached its terminal total difficulty and block 15,537,394 became the first proof-of-stake block. ethereum.org estimates the switch cut Ethereum's energy consumption by about 99.95%, and ending miner rewards cut new ETH issuance by roughly 90% — from about 13,000 ETH a day to about 1,700 ETH a day paid to validators.",
+   "detail": "The Merge executed at 06:42 UTC on September 15, 2022, when the chain reached its terminal total difficulty and block 15,537,394 became the first proof-of-stake block. ethereum.org estimates the switch cut Ethereum's energy consumption by about 99.95%, and ending miner rewards cut new ETH issuance by roughly 90% \u2014 from about 13,000 ETH a day to about 1,700 ETH a day paid to validators.",
    "source": {
-    "label": "ethereum.org — The Merge",
+    "label": "ethereum.org \u2014 The Merge",
     "url": "https://ethereum.org/roadmap/merge/",
     "kind": "official"
    },
@@ -321,7 +321,7 @@
    "summary": "FTX, one of the world's largest crypto exchanges, filed for Chapter 11 bankruptcy in the U.S. after a week-long liquidity crisis exposed a hole in its finances.",
    "detail": "FTX, FTX US, Alameda Research and roughly 130 affiliated entities filed for Chapter 11 on November 11, 2022, with filings listing between $10 billion and $50 billion in both assets and liabilities. Founder Sam Bankman-Fried resigned as CEO and was replaced by John J. Ray III, the lawyer who had overseen Enron's bankruptcy.",
    "source": {
-    "label": "CoinDesk — FTX files for bankruptcy protection in US; CEO Bankman-Fried resigns",
+    "label": "CoinDesk \u2014 FTX files for bankruptcy protection in US; CEO Bankman-Fried resigns",
     "url": "https://www.coindesk.com/policy/2022/11/11/ftx-files-for-bankruptcy-protections-in-us",
     "kind": "press"
    },
@@ -332,10 +332,10 @@
    "date": "2023-04-12",
    "title": "Shanghai/Shapella enables staked ETH withdrawals",
    "category": "Upgrade",
-   "summary": "Ethereum's Shanghai and Capella upgrades — together, Shapella — switched on staking withdrawals, letting validators unstake ETH for the first time since the Beacon Chain launched in December 2020.",
-   "detail": "Shapella activated at epoch 194,048 at 22:27 UTC on April 12, 2023, with EIP-4895 enabling both partial withdrawals of staking rewards and full validator exits. More than 18 million ETH — about 15% of the total supply — was staked at the time, and roughly 1.1 million ETH of accrued rewards became immediately eligible for withdrawal.",
+   "summary": "Ethereum's Shanghai and Capella upgrades \u2014 together, Shapella \u2014 switched on staking withdrawals, letting validators unstake ETH for the first time since the Beacon Chain launched in December 2020.",
+   "detail": "Shapella activated at epoch 194,048 at 22:27 UTC on April 12, 2023, with EIP-4895 enabling both partial withdrawals of staking rewards and full validator exits. More than 18 million ETH \u2014 about 15% of the total supply \u2014 was staked at the time, and roughly 1.1 million ETH of accrued rewards became immediately eligible for withdrawal.",
    "source": {
-    "label": "CoinDesk — Ethereum's Shanghai upgrade is complete, starting new era of staking withdrawals",
+    "label": "CoinDesk \u2014 Ethereum's Shanghai upgrade is complete, starting new era of staking withdrawals",
     "url": "https://www.coindesk.com/tech/2023/04/12/ethereums-shanghai-upgrade-activates-starting-new-era-of-staking-withdrawals",
     "kind": "press"
    },
@@ -344,13 +344,13 @@
   {
    "id": "fed-rate-peak-2023",
    "date": "2023-07-26",
-   "title": "Fed funds rate peaks at 5.25–5.50%",
+   "title": "Fed funds rate peaks at 5.25\u20135.50%",
    "category": "Macro",
    "country": "us",
    "summary": "The Federal Reserve's final hike of the cycle took its benchmark rate to the highest level since 2001, ending the cheap-money era that had fuelled crypto's rise.",
-   "detail": "On July 26, 2023, the FOMC raised the target range by 25 basis points to 5.25%–5.50%, its 11th increase since March 2022, when the range had stood at 0.25%–0.50%. The midpoint of the range was the highest since early 2001; the Fed held rates there until September 2024.",
+   "detail": "On July 26, 2023, the FOMC raised the target range by 25 basis points to 5.25%\u20135.50%, its 11th increase since March 2022, when the range had stood at 0.25%\u20130.50%. The midpoint of the range was the highest since early 2001; the Fed held rates there until September 2024.",
    "source": {
-    "label": "CNBC — Fed approves hike that takes rates to highest level in more than 22 years",
+    "label": "CNBC \u2014 Fed approves hike that takes rates to highest level in more than 22 years",
     "url": "https://cnbc.africa/2023/fed-approves-hike-that-takes-interest-rates-to-highest-level-in-more-than-22-years",
     "kind": "press"
    },
@@ -363,9 +363,9 @@
    "category": "Milestone",
    "country": "us",
    "summary": "After a decade of rejections, the U.S. SEC approved the listing of spot bitcoin exchange-traded products, opening bitcoin to mainstream brokerage accounts.",
-   "detail": "The SEC's January 10, 2024 order approved rule changes to list and trade 11 spot bitcoin ETPs — including BlackRock's iShares Bitcoin Trust, Fidelity's Wise Origin fund and the conversion of Grayscale's Bitcoin Trust — on NYSE Arca, Nasdaq and Cboe BZX. Chair Gary Gensler stressed the Commission 'did not approve or endorse bitcoin' itself.",
+   "detail": "The SEC's January 10, 2024 order approved rule changes to list and trade 11 spot bitcoin ETPs \u2014 including BlackRock's iShares Bitcoin Trust, Fidelity's Wise Origin fund and the conversion of Grayscale's Bitcoin Trust \u2014 on NYSE Arca, Nasdaq and Cboe BZX. Chair Gary Gensler stressed the Commission 'did not approve or endorse bitcoin' itself.",
    "source": {
-    "label": "SEC — Order granting approval of spot bitcoin ETP listings (Release No. 34-99306)",
+    "label": "SEC \u2014 Order granting approval of spot bitcoin ETP listings (Release No. 34-99306)",
     "url": "https://www.sec.gov/files/rules/sro/nysearca/2024/34-99306.pdf",
     "kind": "official"
    },
@@ -393,7 +393,7 @@
    "summary": "Bitcoin traded above $100,000 for the first time, fifteen years after launch, in a rally driven by spot ETF demand and the incoming Trump administration's pro-crypto stance.",
    "detail": "The CoinDesk Bitcoin Price Index first read $100,000 late on December 4 U.S. time (early December 5 UTC) and reached an intraday high of $103,633.70 that day, taking bitcoin's market value past $2 trillion. The move followed Donald Trump's nomination of crypto advocate Paul Atkins to chair the SEC and Fed Chair Jerome Powell's comparison of bitcoin to gold.",
    "source": {
-    "label": "CoinDesk — Bitcoin at $100K: the financial world reacts",
+    "label": "CoinDesk \u2014 Bitcoin at $100K: the financial world reacts",
     "url": "https://www.coindesk.com/business/2024/12/05/bitcoin-at-100-k-industry-reaction",
     "kind": "press"
    },
@@ -408,7 +408,7 @@
    "summary": "Three days before his second inauguration, President-elect Donald Trump launched a Solana memecoin, the first time a U.S. president has issued a personal token.",
    "detail": "$TRUMP launched on the evening of January 17, 2025 at under $10 per coin and reached approximately $75 by Sunday, January 19, before falling to $33.88 on the Monday of the inauguration. Of the 1 billion tokens created, 800 million were retained by Trump-linked companies.",
    "source": {
-    "label": "U.S. Senate Banking Committee — Letter regarding the $TRUMP memecoin",
+    "label": "U.S. Senate Banking Committee \u2014 Letter regarding the $TRUMP memecoin",
     "url": "http://www.banking.senate.gov/imo/media/doc/meme_coin_letter.pdf",
     "kind": "official"
    },
@@ -452,8 +452,79 @@
    "summary": "Bitcoin set its current all-time high above $126,000 in October 2025, powered by record spot ETF inflows and demand for hard assets amid U.S. political uncertainty.",
    "detail": "Bitcoin breached $126,000 for the first time on October 6, 2025, rising about 2.5% in 24 hours; CoinMarketCap records the intraday peak at $126,198.07 and a record daily close of $124,752.53 the same day. It has not traded above that level since.",
    "source": {
-    "label": "CryptoSlate — Bitcoin crosses $126,000: why BTC hit a new all-time high",
+    "label": "CryptoSlate \u2014 Bitcoin crosses $126,000: why BTC hit a new all-time high",
     "url": "https://cryptoslate.com/bitcoin-crosses-126000-why-did-btc-reach-a-new-all-time-high/",
+    "kind": "press"
+   },
+   "icon": "btc"
+  },
+  {
+   "id": "ethereum-fusaka-upgrade",
+   "date": "2025-12-03",
+   "title": "Ethereum Fusaka upgrade goes live",
+   "category": "Upgrade",
+   "summary": "Ethereum activated Fusaka, bringing PeerDAS data-availability sampling to scale blob throughput for layer-2 networks.",
+   "detail": "Fusaka combined the Fulu consensus and Osaka execution forks, activating at epoch 411392 on 3 December 2025; two follow-up blob-parameter forks raised blob targets into January 2026.",
+   "source": {
+    "label": "Ethereum Foundation \u2014 Fusaka mainnet announcement",
+    "url": "https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement",
+    "kind": "official"
+   },
+   "icon": "eth"
+  },
+  {
+   "id": "bitcoin-20-million-mined",
+   "date": "2026-03-09",
+   "title": "Bitcoin passes 20 million coins mined",
+   "category": "Milestone",
+   "summary": "Bitcoin's mined supply passed 20 million BTC at block 939,999, leaving under 1 million coins to be issued over roughly 114 years.",
+   "detail": "More than 95.2% of the 21 million cap had been issued in just over 17 years; the remaining supply trickles out through halvings until around 2140.",
+   "source": {
+    "label": "The Block \u2014 Bitcoin's mined supply hits 20 million",
+    "url": "https://www.theblock.co/news/ecosystems/2026-03-09-bitcoin-mined-supply-hits-20-million-btc-392660",
+    "kind": "press"
+   },
+   "icon": "btc"
+  },
+  {
+   "id": "sec-cftc-crypto-guidance",
+   "date": "2026-03-17",
+   "title": "SEC and CFTC classify major crypto as commodities",
+   "category": "Regulation",
+   "summary": "The SEC and CFTC issued joint guidance classifying Bitcoin, Ether, Solana, XRP and other major crypto assets as digital commodities, not securities.",
+   "detail": "The interpretive release set a five-category taxonomy and clarified that mining, staking and wrapping do not in themselves involve securities transactions.",
+   "source": {
+    "label": "SEC/CFTC joint interpretive release coverage",
+    "url": "https://www.swlaw.com/publication/crypto-finally-gets-its-rulebook-landmark-sec-cftc-guidance-arrives/",
+    "kind": "press"
+   },
+   "icon": "sec",
+   "country": "us"
+  },
+  {
+   "id": "binance-hack-2026",
+   "date": "2026-10-29",
+   "title": "Binance suffers largest crypto theft ever",
+   "category": "Collapse",
+   "summary": "Hackers stole about $6.3 billion from Binance hot wallets, described by experts as the largest cryptocurrency theft in history.",
+   "detail": "Reuters reported the October 29 heist, attributed to a North Korean hacking group, unfolded in minutes after months of preparation and renewed scrutiny of exchange security.",
+   "source": {
+    "label": "Reuters \u2014 Binance hack reveals crypto's uphill battle",
+    "url": "https://www.reuters.com/legal/government/binance-hack-reveals-cryptos-uphill-battle-against-hackers-2026-11-11/",
+    "kind": "press"
+   },
+   "icon": "binance"
+  },
+  {
+   "id": "bitcoin-quantum-scare-crash",
+   "date": "2026-12-05",
+   "title": "Quantum scare crashes Bitcoin below $41,000",
+   "category": "Macro",
+   "summary": "Bitcoin fell to about $40,800, its lowest since January 2024 and roughly 68% below the October 2025 peak, after a US post-quantum encryption advisory sparked panic selling.",
+   "detail": "The 2 December NSA/CISA advisory urged faster migration to post-quantum cryptography; no attack on Bitcoin was demonstrated, but leverage amplified the fall, with billions liquidated in days.",
+   "source": {
+    "label": "Bitcoin crash December 2026 analysis",
+    "url": "https://beforepump.com/blog/bitcoin-crash-december-2026/",
     "kind": "press"
    },
    "icon": "btc"

@@ -112,6 +112,7 @@ const ICON_SRC = {
   luna: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/terra/info/logo.png',
   trump: '/assets/img/coins/trump.png',
   ftx: favicon('ftx.com'),
+  binance: favicon('binance.com'),
   tesla: favicon('tesla.com'),
   christies: favicon('christies.com'),
   sec: favicon('sec.gov'),
@@ -120,7 +121,7 @@ const ICON_SRC = {
 };
 /* Wide company wordmarks sit contained on a light tile instead of
    being cropped into a coin circle. */
-const ICON_TILE = new Set(['ftx', 'tesla', 'christies', 'sec', 'mtgox', '3ac']);
+const ICON_TILE = new Set(['binance', 'ftx', 'tesla', 'christies', 'sec', 'mtgox', '3ac']);
 function iconImg(event, size = 22) {
   const src = ICON_SRC[event.icon] || (event.icon ? `/assets/img/flags/${event.icon}.svg` : null);
   if (!src) return null;
