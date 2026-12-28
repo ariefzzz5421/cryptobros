@@ -11,9 +11,8 @@ import {
   getExchangeSourceState,
 } from './datasource.js';
 import { aggregateJurisdictions } from './analytics.js';
-import { GlobeMap, attachFullscreenToggle } from './globe-map.js';
-import { renderSeqLegend } from './hours.js';
-import { fmtUsd, fmtUsdShort, fmtNum, el, seqColor } from './utils.js';
+import { GlobeMap, attachFullscreenToggle, renderGlobeVolume } from './globe-map.js';
+import { fmtUsd, fmtNum, el, seqColor } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { t } from './i18n.js';
 import { flagImage } from './country-flags.js';
@@ -46,12 +45,7 @@ function renderMapData(exchanges, btc) {
   btcPrice = btc;
   aggregate = aggregateJurisdictions(exchanges, btc);
   map.setData(aggregate);
-  renderSeqLegend($('mapLegend'), {
-    min: 0,
-    max: aggregate.rows[0]?.volUsd || 0,
-    label: t('map.reportedVolume'),
-    fmt: fmtUsdShort,
-  });
+  renderGlobeVolume($('mapLegend'), { total: aggregate.knownTotal, label: t('map.reportedVolume') });
   renderRankings();
   renderTable();
   renderSourceState();

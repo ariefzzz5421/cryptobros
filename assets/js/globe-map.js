@@ -13,6 +13,7 @@ import {
   PALETTE, seqColor, perceptual, fmtUsd, fmtUsdShort, fmtNum, setupCanvas, debounce, el,
 } from './utils.js';
 import { countryFlag } from './country-flags.js';
+import { setSpeedValue } from './speed-counter.js';
 
 const DEG = Math.PI / 180;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -975,6 +976,38 @@ export class GlobeMap {
   }
 }
 
+
+/* 24H VOLUME block: moved out of the globe holder to sit centered
+   below the globe column. Header bold with a live pulse dot, value
+   below it as an odometer (speed-counter reels) showing the total
+   mapped 24h volume from live data — it rolls on load and on every
+   data refresh, never ticks invented numbers between updates.
+   The old sequential scale bar is gone. */
+export function renderGlobeVolume(container, { total = 0, label = '24H VOLUME' } = {}) {
+  if (!container) return;
+  const holder = container.closest('.map-holder');
+  if (holder && container.parentElement === holder) holder.after(container);
+  container.classList.remove('map-legend');
+  container.classList.add('globe-volume-block');
+  let valueEl = container.querySelector('.globe-volume-value');
+  if (!valueEl) {
+    container.replaceChildren();
+    const head = document.createElement('div');
+    head.className = 'globe-volume-head';
+    const dot = document.createElement('span');
+    dot.className = 'globe-volume-live-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const title = document.createElement('span');
+    title.className = 'globe-volume-title';
+    head.append(dot, title);
+    valueEl = document.createElement('div');
+    valueEl.className = 'globe-volume-value num';
+    container.append(head, valueEl);
+  }
+  container.querySelector('.globe-volume-title').textContent = label;
+  setSpeedValue(valueEl, fmtUsd(total, 2), { animateMount: true });
+}
+
 /* Full-view toggle for a globe panel: a glass chip at the holder's
    bottom-right corner. Two mechanisms, one button:
    - Native fullscreen where the platform offers it (desktop, Android,
@@ -1028,6 +1061,24 @@ export function attachFullscreenToggle(holder, panel) {
   }
   const isActive = () => inNative() || inCssView();
 
+  /* Portal the holder to <body> while in full view so position:fixed
+     is measured against the viewport itself — an ancestor panel with
+     transform/filter/contain would otherwise shrink the "full" view
+     to the panel box (why it never looked truly full on the phone).
+     A placeholder keeps its grid slot; exit restores it exactly. */
+  let placeholder = null;
+  const portalOut = () => {
+    if (placeholder || holder.parentElement === document.body) return;
+    placeholder = document.createComment('globe-holder-slot');
+    holder.before(placeholder);
+    document.body.append(holder);
+  };
+  const portalBack = () => {
+    if (!placeholder) return;
+    placeholder.replaceWith(holder);
+    placeholder = null;
+  };
+
   const sync = () => {
     const active = isActive();
     button.innerHTML = active ? FULLSCREEN_MINIMIZE : FULLSCREEN_MAXIMIZE;
@@ -1036,12 +1087,14 @@ export function attachFullscreenToggle(holder, panel) {
     closeBtn.hidden = !active;
   };
   const enterCssView = () => {
+    portalOut();
     holder.classList.add('is-fullview');
     document.documentElement.classList.add('globe-fullview-lock');
     sync();
   };
   const exitCssView = () => {
     holder.classList.remove('is-fullview');
+    portalBack();
     document.documentElement.classList.remove('globe-fullview-lock');
     sync();
   };
@@ -1060,18 +1113,26 @@ export function attachFullscreenToggle(holder, panel) {
       return;
     }
     if (nativeRequest) {
+      portalOut();
       try {
         const pending = nativeRequest();
-        if (pending && typeof pending.catch === 'function') pending.catch(() => enterCssView());
+        if (pending && typeof pending.catch === 'function') {
+          pending.catch(() => { portalBack(); enterCssView(); });
+        }
       } catch {
+        portalBack();
         enterCssView();
       }
     } else {
       enterCssView();
     }
   });
-  document.addEventListener('fullscreenchange', sync);
-  document.addEventListener('webkitfullscreenchange', sync);
+  const onFullscreenChange = () => {
+    if (!inNative() && !inCssView()) portalBack();
+    sync();
+  };
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && inCssView()) exitCssView();
   });

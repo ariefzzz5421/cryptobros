@@ -8,12 +8,12 @@ import {
 } from './datasource.js';
 import { aggregateJurisdictions } from './analytics.js';
 import { WorldMap, escapeHtml } from './worldmap.js';
-import { renderSeqLegend } from './hours.js';
+import { renderGlobeVolume } from './globe-map.js';
 import { renderDivLegend } from './treemap.js';
 import { MARKETCAP_SNAPSHOT } from './marketcap-snapshot.js';
 import { renderMarketCapTreemap, renderMarketCapTop10, dominanceOf, fmtDom } from './marketcap-treemap.js';
 import {
-  fmtUsd, fmtUsdShort, fmtPct, fmtNum, fmtPrice,
+  fmtUsd, fmtPct, fmtNum, fmtPrice,
   pad2, el, debounce, seqColor, perceptual,
 } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
@@ -99,12 +99,7 @@ function renderMapSection() {
   map.setData(agg);
   $('mapLoading').hidden = true;
 
-  renderSeqLegend($('mapLegend'), {
-    min: 0,
-    max: agg.rows[0]?.volUsd || 0,
-    label: t('common.volume24h'),
-    fmt: fmtUsdShort,
-  });
+  renderGlobeVolume($('mapLegend'), { total: agg.knownTotal, label: t('map.reportedVolume') });
 
   /* Peringkat */
   const list = $('rankList');
