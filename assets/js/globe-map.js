@@ -1005,7 +1005,16 @@ export function renderGlobeVolume(container, { total = 0, label = '24H VOLUME' }
     container.append(head, valueEl);
   }
   container.querySelector('.globe-volume-title').textContent = label;
-  setSpeedValue(valueEl, fmtUsd(total, 2), { animateMount: true });
+  const formatted = fmtUsd(total, 2);
+  /* Plain visible number first, odometer second: if the reel build
+     ever fails, the real value stays on screen instead of a blank. */
+  valueEl.textContent = formatted;
+  try {
+    setSpeedValue(valueEl, formatted, { animateMount: true });
+    if (!valueEl.querySelector('.speed-cells')) valueEl.textContent = formatted;
+  } catch {
+    valueEl.textContent = formatted;
+  }
 }
 
 /* Full-view toggle for a globe panel: a glass chip at the holder's

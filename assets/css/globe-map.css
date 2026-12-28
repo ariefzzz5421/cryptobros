@@ -605,11 +605,21 @@ html.globe-fullview-lock { overflow: hidden; }
 .globe-volume-block .globe-volume-value .speed-static {
   font: inherit;
   line-height: 1.15;
-  background: linear-gradient(180deg, var(--ink) 20%, var(--accent) 130%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  /* Solid ink first: --accent is not a defined token, and an invalid
+     gradient + transparent fill painted the whole number blank.
+     Gradient only inside @supports with the real --seq-mid token. */
+  color: var(--ink);
+  -webkit-text-fill-color: currentColor;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .globe-volume-block .globe-volume-value .speed-line,
+  .globe-volume-block .globe-volume-value .speed-static {
+    background: linear-gradient(180deg, var(--ink) 20%, var(--seq-mid, #3b82f6) 130%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .globe-volume-live-dot { animation: none; }
