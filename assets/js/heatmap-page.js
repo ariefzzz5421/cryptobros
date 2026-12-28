@@ -51,7 +51,23 @@ function caseRows(){return state.cases.filter(c=>c.peakMarketCapUsd>0&&(state.er
 function survivalBg(c){const dd=c._dd; if(dd==null||c._case.currentStatus==='dead'&&dd<=-95)return '#7f1d1d';
  if(dd<=-95)return '#991b1b'; if(dd<=-70)return '#92400e'; if(dd<=-40)return '#475569'; return '#2563eb';}
 function closeSheet(){$('heatSheet').hidden=true;$('heatSheetBackdrop').hidden=true;}
-function openSheet(html){const sh=$('heatSheet');sh.innerHTML=`<button class="heat-sheet-x" type="button" aria-label="Close">×</button>${html}`;sh.hidden=false;$('heatSheetBackdrop').hidden=false;sh.querySelector('.heat-sheet-x').onclick=closeSheet;}
+/* Anchor the detail popup to the clicked tile/button: remember the
+   last pointer position, then place the sheet beside it (below,
+   flipping above near the bottom edge), clamped in the viewport.
+   Keyboard opens keep the default bottom-sheet position. */
+let lastPointer=null;
+document.addEventListener('pointerdown',(e)=>{lastPointer={x:e.clientX,y:e.clientY};},true);
+function openSheet(html){const sh=$('heatSheet');sh.innerHTML=`<button class="heat-sheet-x" type="button" aria-label="Close">×</button>${html}`;sh.hidden=false;$('heatSheetBackdrop').hidden=false;sh.querySelector('.heat-sheet-x').onclick=closeSheet;
+ if(lastPointer){
+  sh.classList.add('is-anchored');
+  const w=sh.offsetWidth,h=sh.offsetHeight,vw=innerWidth,vh=innerHeight,gap=12;
+  let x=Math.min(Math.max(lastPointer.x-w/2,gap),Math.max(gap,vw-w-gap));
+  let y=lastPointer.y+gap;
+  if(y+h>vh-gap)y=lastPointer.y-h-gap;
+  y=Math.min(Math.max(y,gap),Math.max(gap,vh-h-gap));
+  sh.style.left=x+'px';sh.style.top=y+'px';
+ }else{sh.classList.remove('is-anchored');sh.style.left='';sh.style.top='';}
+ lastPointer=null;}
 const esc=(x)=>String(x??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const sheetIcon=(src)=>/^https?:\/\//i.test(src||'')?`<img class="heat-sheet-icon" src="${esc(src)}" alt="" width="28" height="28" loading="lazy" onerror="this.remove()">`:'';
 function peekLive(coin){const c=matchCase(coin);const turn=coin.mcap?coin.vol/coin.mcap*100:null;
