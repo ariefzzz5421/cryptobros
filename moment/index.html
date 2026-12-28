@@ -5,14 +5,14 @@
 <script>try{var cbPt=+sessionStorage.getItem('cb-pt');sessionStorage.removeItem('cb-pt');if(cbPt&&Date.now()-cbPt<10000&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moment — Crypto Bros</title>
-<meta name="description" content="Bitcoin's weekly price history from 2013 onward, marked with the major events that moved it: crashes, bans, collapses, breakthroughs and world firsts.">
-<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="description" content="Major crypto events from the 2008 Bitcoin whitepaper onward, marked on Bitcoin's weekly price history from 2013, marked with the major events that moved it: crashes, bans, collapses, breakthroughs and world firsts.">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261224a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
 <link rel="alternate icon" type="image/png" href="/assets/img/brand/crypto-bros-favicon.png">
-</head>
+<script>try{var cbTheme=localStorage.getItem('heatmap-volume-theme');if(cbTheme!=='light'&&cbTheme!=='dark')cbTheme=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=cbTheme;document.documentElement.style.colorScheme=cbTheme}catch(e){}</script><link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261224a"><script>try{var cbRoute=+sessionStorage.getItem('cb-route-loading');var cbPt=+sessionStorage.getItem('cb-pt');var cbReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(cbPt){sessionStorage.removeItem('cb-pt');if(Date.now()-cbPt<10000&&!cbReduced){document.documentElement.classList.add('pt-enter')}}if(cbRoute&&(cbRoute===1||Date.now()-cbRoute<10000)&&!cbReduced){document.documentElement.classList.add('cb-route-pending');setTimeout(function(){document.documentElement.classList.remove('cb-route-pending')},1800)}}catch(e){}</script><link rel="stylesheet" href="/assets/css/ui-upgrades.css?v=20261224a"></head>
 <body>
 <a class="skip" href="#moment">Skip to the chart</a>
 <header class="site-head">
@@ -22,21 +22,21 @@
       <div><h1>Crypto Bros</h1><p class="brand-sub">Major events in Bitcoin price history</p></div>
     </a>
     <nav class="primary-nav"></nav>
-    <div class="head-actions">
-    </div>
+    <div class="head-actions"><div class="site-search" data-site-search><button class="site-search-trigger" type="button" aria-label="Search Crypto Bros" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg></button></div>
+    <button class="nav-launcher" type="button" data-nav-toggle aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation"><span class="nav-launcher-bars" aria-hidden="true"><span></span><span></span><span></span></span></button></div>
   </div>
 </header>
 <main class="wrap">
   <section class="route-hero">
     <div>
       <h2>Market moments</h2>
-      <p>Thirteen years of Bitcoin price history, marked with the events that moved it — crashes, bans, breakthroughs and world firsts.</p>
+      <p>From the 2008 whitepaper and Bitcoin's 2009 launch to today — the events that moved crypto, marked on Bitcoin's price history — crashes, bans, breakthroughs and world firsts.</p>
     </div>
   </section>
   <section class="moment-count-hero" aria-label="Number of market moments">
     <span>Market Moments</span>
-    <strong id="momentCount">20</strong>
-    <small id="momentCountSub">Major events · 2014–2025</small>
+    <strong id="momentCount">32</strong>
+    <small id="momentCountSub">Major events · 2008–2025</small>
   </section>
   <section class="panel" id="moment">
     <div class="panel-head">
@@ -58,7 +58,7 @@
       <div class="moment-chips" id="momentChips" role="group" aria-label="Event categories"></div>
     </div>
     <div id="momentCursor" class="moment-cursor num" aria-live="polite"></div>
-    <div class="moment-chart-wrap"><div id="momentChart" class="chart-shadcn"><p class="muted">Loading price history…</p></div><div id="momentTip" class="moment-tip" hidden></div></div>
+    <div class="moment-chart-wrap"><div id="momentChart" class="chart-shadcn"><div class="cb-chart-frame"><span class="cb-matrix-loader" role="status" aria-label="Loading price history"><span class="cb-logo-matrix cb-logo-matrix--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div><div id="momentTip" class="moment-tip" hidden></div></div>
     <div id="momentNav" class="moment-nav" hidden></div>
     <div id="momentReadout" class="moment-readout"></div>
   </section>
@@ -68,11 +68,11 @@
         <h2>Timeline</h2>
       </div>
     </div>
-    <div id="momentTimeline"><p class="muted">Loading events…</p></div>
+    <div id="momentTimeline"><div class="cb-chart-frame"><span class="cb-matrix-loader" role="status" aria-label="Loading events"><span class="cb-logo-matrix cb-logo-matrix--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div>
   </section>
 </main>
 <footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28" decoding="async"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
-<script type="module" src="/assets/js/theme.js"></script>
+<script type="module" src="/assets/js/theme.js?v=20261224a"></script>
 <script type="module" src="/assets/js/moment-page.js"></script>
-</body>
+<div class="cb-route-loader is-arrival" data-route-loader-static aria-hidden="true"><span class="cb-route-bar"></span><div class="cb-route-matrix"><span class="cb-matrix-loader" role="status" aria-label="Loading page"><span class="cb-logo-matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div></body>
 </html>

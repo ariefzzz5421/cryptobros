@@ -94,6 +94,24 @@ function flagImg(event, width, height) {
   });
 }
 
+/* Official asset icon per moment (data icon field): BTC/ETH/SOL coin
+   marks from the repo coin registry, or a country flag for state acts.
+   Shown left of the title in readout, timeline and chart tip. */
+const ICON_SRC = {
+  btc: '/assets/img/coins/majors/btc.png',
+  eth: '/assets/img/coins/majors/eth.png',
+  sol: '/assets/img/coins/majors/sol.png',
+};
+function iconImg(event, size = 22) {
+  const src = ICON_SRC[event.icon] || (event.icon ? `/assets/img/flags/${event.icon}.svg` : null);
+  if (!src) return null;
+  return el('img', {
+    class: 'moment-icon', src, alt: '', width: size, height: size, loading: 'lazy',
+    style: { width: `${size}px`, height: `${size}px`, borderRadius: '50%', objectFit: 'cover', flex: '0 0 auto', verticalAlign: 'middle' },
+    onerror: (error) => error.currentTarget.remove(),
+  });
+}
+
 /* The weekly close nearest a timestamp — markers and readouts quote the
    price the chart actually plots for that week. */
 function nearestClose(ms) {
@@ -569,13 +587,13 @@ function updateTip() {
   if (!event || !xy || !geom) { tip.hidden = true; return; }
   tip.replaceChildren(
     el('span', { class: 'moment-tip-head' },
-      el('span', { class: 'moment-tip-dot', style: { background: CATEGORY_VAR[event.category] } }),
+      iconImg(event, 18) || el('span', { class: 'moment-tip-dot', style: { background: CATEGORY_VAR[event.category] } }),
       el('span', { class: 'moment-tip-title' }, event.title),
     ),
     el('div', { class: 'moment-tip-meta num' },
       el('strong', {}, fmtDate(event.ms)),
       ' · ',
-      el('strong', {}, fmtPrice(event.close)),
+      el('strong', {}, event.close == null ? '—' : fmtPrice(event.close)),
     ),
   );
   tip.hidden = false;
@@ -640,13 +658,14 @@ function renderReadout() {
     );
     return;
   }
-  setSpeedValue(readoutPriceEl, fmtPrice(event.close));
+  setSpeedValue(readoutPriceEl, event.close == null ? '—' : fmtPrice(event.close));
   host.replaceChildren(
     el('span', { class: 'moment-chip is-static' },
       el('span', { class: 'moment-chip-dot', style: { background: CATEGORY_VAR[event.category] } }),
       t(CATEGORY_KEY[event.category], event.category),
     ),
     el('div', { class: 'moment-readout-head' },
+      iconImg(event, 28),
       flagImg(event, 20, 14),
       el('h3', { class: 'moment-readout-title' }, event.title),
     ),
@@ -682,7 +701,7 @@ function renderTimeline() {
     el('span', { class: 'moment-row-date' }, fmtDate(event.ms)),
     el('span', { class: 'moment-row-dot', style: { background: CATEGORY_VAR[event.category] } }),
     el('span', { class: 'moment-row-main' },
-      el('span', { class: 'moment-row-title' }, flagImg(event, 18, 13), el('span', { class: 'moment-row-title-text' }, event.title)),
+      el('span', { class: 'moment-row-title' }, iconImg(event, 20), flagImg(event, 18, 13), el('span', { class: 'moment-row-title-text' }, event.title)),
       el('span', { class: 'moment-row-summary' }, event.summary),
     ),
   )));
@@ -896,7 +915,7 @@ async function init() {
       .sort((a, b) => a.t - b.t);
     state.events = moments.events.map((event) => {
       const ms = Date.parse(event.date);
-      return { ...event, ms, close: nearestClose(ms).v };
+      return { ...event, ms, close: ms < state.points[0].t ? null : nearestClose(ms).v };
     });
     const countEl = $('momentCount');
     if (countEl) countEl.textContent = String(state.events.length);
