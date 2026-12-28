@@ -198,6 +198,25 @@ function buildChainSelect({ value, options, ariaLabel, onChange }) {
   return wrap;
 }
 
+function makeSortBox(extraClass = '') {
+  const segment = (mode, icon, label) => {
+    const btn = el('button', {
+      class: 'study-sort-segment', type: 'button', 'data-sort-mode': mode,
+      'aria-pressed': String(sortMode() === mode),
+    }, caseIcon(icon), el('span', {}, label));
+    btn.addEventListener('click', () => {
+      state.sort = mode === 'oldest' ? { key: 'launch', dir: 1 } : { key: 'peak', dir: -1 };
+      renderBoard();
+      renderCurated();
+    });
+    return btn;
+  };
+  return el('div', { class: `study-sort-box ${extraClass}`, role: 'group', 'aria-label': t('cases.sortBy', 'Sort by') },
+    segment('peak', 'crown', t('cases.peakMcap', 'Peak Mcap')),
+    segment('oldest', 'history', t('cases.oldest', 'Oldest')),
+  );
+}
+
 function renderFilters() {
   if (!state.data) return;
   const rows = state.data.cases;
@@ -336,22 +355,14 @@ function renderFilters() {
      and Oldest (launch date, oldest first). It drives the same
      state.sort the table headers use, so search/filters/show-more
      and the count all stay in step. */
-  const segment = (mode, icon, label) => {
-    const btn = el('button', {
-      class: 'study-sort-segment', type: 'button', 'data-sort-mode': mode,
-      'aria-pressed': String(sortMode() === mode),
-    }, caseIcon(icon), el('span', {}, label));
-    btn.addEventListener('click', () => {
-      state.sort = mode === 'oldest' ? { key: 'launch', dir: 1 } : { key: 'peak', dir: -1 };
-      renderBoard();
-    });
-    return btn;
-  };
-  const sortBox = el('div', { class: 'study-sort-box', role: 'group', 'aria-label': t('cases.sortBy', 'Sort by') },
-    segment('peak', 'crown', t('cases.peakMcap', 'Peak Mcap')),
-    segment('oldest', 'history', t('cases.oldest', 'Oldest')),
-  );
-  $('studyFilters').replaceChildren(searchWrap, sortBox, filterBtn);
+  $('studyFilters').replaceChildren(searchWrap, makeSortBox(), filterBtn);
+  /* Same segmented Peak|Oldest box in the Sourced case studies header,
+     synced: one state.sort drives board + sourced grid together. */
+  const sourcedHead = $('caseGrid')?.closest('section')?.querySelector('.panel-head');
+  if (sourcedHead && !sourcedHead.querySelector('.study-sort-box')) {
+    sourcedHead.classList.add('sourced-head');
+    sourcedHead.append(makeSortBox('sourced-sort-box'));
+  }
   document.body.append(backdrop, sheet);
 }
 
@@ -1197,7 +1208,9 @@ function renderCurated() {
   const grid = $('caseGrid');
   grid.replaceChildren();
   const peakOf = (item) => byId.get(item.id)?.peakMarketCapUsd ?? null;
-  const club = [...CASES].sort((a, b) => (peakOf(b) ?? -1) - (peakOf(a) ?? -1));
+  const club = [...CASES].sort((a, b) => sortMode() === 'oldest'
+    ? String(a.launch || '9999').localeCompare(String(b.launch || '9999'))
+    : (peakOf(b) ?? -1) - (peakOf(a) ?? -1));
   const pendingLogos = [];
   const rows = new Map();
   /* Double-click / double-tap guard: a second click on the same

@@ -9467,3 +9467,6 @@ body:has(#heatmap) .site-foot{margin-top:12px}
  .study-sort-box{order:3;flex:1 1 100%}
  .study-sort-segment{flex:1;justify-content:center;min-height:42px}
 }
+.sourced-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sourced-sort-box{flex:none;margin-top:2px}
+@media (max-width:640px){.sourced-sort-box{flex:1 1 100%}.sourced-sort-box .study-sort-segment{flex:1;justify-content:center;min-height:42px}}
