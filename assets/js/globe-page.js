@@ -80,9 +80,10 @@ function renderDetail(row) {
   card.replaceChildren(
     el('div', { class: 'detail-head' },
       flagImage(row.name),
-      el('h3', {}, row.name),
-      el('span', { class: 'pill' }, t('map.rankPill').replace('{rank}', String(rank))),
-      el('span', { class: 'pill ghost' }, row.region),
+      el('div', { class: 'detail-title' },
+        el('h3', {}, el('span', { class: 'detail-rank-num' }, `#${rank}`), ` ${row.name}`),
+        el('span', { class: 'detail-region' }, (() => { const i = el('span', { class: 'detail-region-icon', 'aria-hidden': 'true' }); i.innerHTML = '<svg class="detail-stat-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>'; return i; })(), el('span', { class: 'detail-rank-word' }, 'RANK'), ` · ${row.region}`),
+      ),
       (() => {
         const btn = el('button', {
           class: 'detail-close-btn', type: 'button', 'aria-label': t('common.close'), title: t('common.close'), onclick: () => {
@@ -91,15 +92,15 @@ function renderDetail(row) {
             renderDetail(null);
           },
         });
-        btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+        btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
         return btn;
       })(),
     ),
     el('div', { class: 'detail-stats' },
-      stat(t('common.volume24h'), fmtUsd(row.volUsd)),
-      stat(t('map.mappedShare'), `${(row.share * 100).toFixed(2)}%`),
-      stat(t('table.exchanges'), fmtNum(row.count)),
-      stat(t('map.avgPerExchange'), fmtUsd(row.avgUsd)),
+      stat(t('common.volume24h'), fmtUsd(row.volUsd), '<svg class="detail-stat-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>'),
+      stat(t('map.mappedShare'), `${(row.share * 100).toFixed(2)}%`, '<svg class="detail-stat-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>'),
+      stat(t('table.exchanges'), fmtNum(row.count), '<svg class="detail-stat-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg>'),
+      stat(t('map.avgPerExchange'), fmtUsd(row.avgUsd), '<svg class="detail-stat-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>'),
     ),
     exchangeTable(row),
   );
@@ -108,9 +109,12 @@ function renderDetail(row) {
   syncRankingSelection();
 }
 
-function stat(label, value) {
+function stat(label, value, icon) {
+  const labelEl = el('span', { class: 'stat-l' });
+  if (icon) { const i = el('span', { class: 'detail-stat-icon-wrap', 'aria-hidden': 'true' }); i.innerHTML = icon; labelEl.append(i); }
+  labelEl.append(label);
   return el('div', { class: 'stat' },
-    el('span', { class: 'stat-l' }, label),
+    labelEl,
     el('span', { class: 'stat-v num' }, value),
   );
 }
