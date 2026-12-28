@@ -216,7 +216,7 @@ function renderMarket() {
     ? Math.max(0, Math.round((athTimestamp - launchTimestamp) / 86_400_000))
     : null;
   const facts = [
-    caseDefinition ? fact('Launch date', fmtDate(caseDefinition.launch), caseDefinition.launchNote, true) : null,
+    caseDefinition ? fact('Launch date', fmtDate(caseDefinition.launch), '', true) : null,
     fact('Current price', Number.isFinite(currentPrice) ? fmtPrice(currentPrice) : 'Unavailable',
       Number.isFinite(coin?.ch24h) ? `${fmtPct(coin.ch24h, 1)} / 24h` : ''),
     fact('Market cap', Number.isFinite(currentMcap) ? fmtUsd(currentMcap) : 'Unavailable',

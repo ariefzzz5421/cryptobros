@@ -1,4 +1,3 @@
-import { brandedSourceLink } from './source-brands.js';
 import { logoMatrixMarkup } from './brand-motion.js?v=20261224a';
 import { el, fmtPct, fmtPrice, fmtUsd } from './utils.js';
 
@@ -47,18 +46,27 @@ function snapshotFacts(pair) {
   return facts;
 }
 
+
+function ensureDexLogoStyles() {
+  if (document.getElementById('dex-logo-styles')) return;
+  const style = document.createElement('style');
+  style.id = 'dex-logo-styles';
+  style.textContent = `
+.dex-chart-copy.dex-logo-only{display:flex;justify-content:center;padding:6px 0 2px}
+.dex-logo-link{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;transition:transform .18s ease}
+.dex-logo-link:hover,.dex-logo-link:focus-visible{transform:translateY(-1px) scale(1.04)}
+.dex-logo-img{width:44px;height:44px;object-fit:contain}
+@media (prefers-reduced-motion:reduce){.dex-logo-link{transition:none}}
+`;
+  document.head.append(style);
+}
+
 export function renderDexScreenerChart(holder, pair, tokenName, launchPayload = null) {
+  ensureDexLogoStyles();
   holder.replaceChildren();
   const resolvedPair = launchPayload?.pair || pair;
   const shell = el('div', { class: 'dex-chart-shell' });
-  const copy = el('div', { class: 'dex-chart-copy' },
-    el('div', {},
-      el('h3', {}, 'Live DEX chart'),
-      el('p', {}, resolvedPair
-        ? `${resolvedPair.dexName || pair?.dexName || 'DEX'} · ${resolvedPair.base || pair?.base || tokenName}/${resolvedPair.quote || pair?.quote || 'quote'} · exact pair address.`
-        : `${tokenName} has no exact contract-matched DEX pair configured.`),
-    ),
-  );
+  const copy = el('div', { class: 'dex-chart-copy dex-logo-only' });
 
   if (!resolvedPair) {
     shell.append(
@@ -71,11 +79,13 @@ export function renderDexScreenerChart(holder, pair, tokenName, launchPayload = 
   }
 
   const url = pairUrl(resolvedPair);
-  copy.append(brandedSourceLink({
-    label: 'Open DEX Screener',
-    url,
-    className: 'source-link dex-source-link',
-  }));
+  copy.append(el('a', {
+    class: 'dex-logo-link', href: url, target: '_blank', rel: 'noreferrer',
+    'aria-label': `Open ${tokenName} on DEX Screener`, title: 'DEX Screener',
+  }, el('img', {
+    class: 'dex-logo-img', src: '/assets/img/sources/dexscreener.ico', alt: '',
+    width: '44', height: '44', loading: 'lazy', decoding: 'async',
+  })));
 
   const facts = snapshotFacts(resolvedPair);
   const frameWrap = el('div', { class: 'dex-frame-wrap is-deferred' },

@@ -6,7 +6,7 @@
    ============================================================ */
 
 import { CASE_BY_SLUG } from './cases-config.js';
-import { chainBadges } from './chain-brands.js';
+import { chainBadge, chainBadges } from './chain-brands.js';
 import { fetchCaseMarkets } from './cases-data.js';
 import { fmtDate, fmtDuration, DAY } from './cases-chart.js';
 import { fetchDexLaunch, renderDexScreenerChart } from './dexscreener.js';
@@ -84,7 +84,7 @@ function renderFacts() {
   const peak = Number.isFinite(state.study?.peakMarketCapUsd) ? state.study.peakMarketCapUsd : null;
 
   $('caseFacts').replaceChildren(
-    factRow('Launch date', fmtDate(Date.parse(caseDef.launch)), caseDef.launchNote, true),
+    factRow('Launch date', fmtDate(Date.parse(caseDef.launch)), '', true),
     factRow('ATH', Number.isFinite(athPrice) ? fmtPrice(athPrice) : 'Unavailable',
       Number.isFinite(athTimestamp) ? fmtDate(athTimestamp) : ''),
     factRow('Peak market cap', Number.isFinite(peak) ? fmtUsd(peak) : 'Unavailable',
@@ -198,17 +198,76 @@ function renderCatalysts() {
   $('caseThesis').textContent = caseDef.thesis;
 }
 
+
+function ensureIdentityStyles() {
+  if (document.getElementById('case-identity-styles')) return;
+  const style = document.createElement('style');
+  style.id = 'case-identity-styles';
+  style.textContent = `
+.identity-item .identity-label{display:flex;align-items:center;gap:6px}
+.identity-label-icon{display:inline-grid;place-items:center;color:var(--accent)}
+.identity-label .chain-badge{display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font-size:11px;color:var(--muted);margin:0}
+.identity-label .chain-badge-logo{width:16px;height:16px;object-fit:contain}
+.identity-contract-row{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.identity-contract-address{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.identity-copy-button{flex:0 0 34px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;cursor:pointer}
+.identity-copy-button:hover,.identity-copy-button:focus-visible{border-color:var(--accent)}
+.identity-copy-button.is-copied{border-color:var(--good)}
+.identity-copy-button .copy-check{color:var(--good);font-size:18px;line-height:1}
+`;
+  document.head.append(style);
+}
+
+function creatorIcon() {
+  const node = el('span', { class: 'identity-label-icon', 'aria-hidden': 'true' });
+  node.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+  return node;
+}
+
+function contractCopyButton(address) {
+  const icon = () => el('img', { src: '/assets/img/sources/copy.svg', alt: '', width: '18', height: '18', 'aria-hidden': 'true' });
+  const button = el('button', {
+    class: 'identity-copy-button', type: 'button',
+    title: 'Copy contract address', 'aria-label': 'Copy contract address',
+  }, icon());
+  button.addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(address);
+      else {
+        const ta = document.createElement('textarea');
+        ta.value = address; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      button.classList.add('is-copied');
+      button.title = 'Copied';
+      button.setAttribute('aria-label', 'Contract address copied');
+      button.replaceChildren(el('span', { class: 'copy-check', 'aria-hidden': 'true' }, '✓'));
+      window.setTimeout(() => {
+        button.classList.remove('is-copied');
+        button.title = 'Copy contract address';
+        button.setAttribute('aria-label', 'Copy contract address');
+        button.replaceChildren(icon());
+      }, 1400);
+    } catch (error) { console.warn('Copy contract:', error.message); }
+  });
+  return button;
+}
+
 function renderIdentityAndSources() {
+  ensureIdentityStyles();
   const identity = $('caseIdentity');
   identity.replaceChildren(
     el('div', { class: 'identity-item' },
-      el('span', {}, 'Creator / issuer'),
+      el('span', { class: 'identity-label' }, creatorIcon(), 'Creator / issuer'),
       el('strong', {}, caseDef.creator),
     ),
     ...caseDef.contracts.map((contract) => el('div', { class: 'identity-item' },
-      el('span', {}, `${contract.network} contract`),
+      el('span', { class: 'identity-label' }, chainBadge(contract.network, { size: 16 }), 'contract'),
       contract.address
-        ? el('a', { href: contract.explorer, target: '_blank', rel: 'noreferrer' }, contract.address)
+        ? el('div', { class: 'identity-contract-row' },
+            el('a', { class: 'identity-contract-address', href: contract.explorer, target: '_blank', rel: 'noreferrer' }, contract.address),
+            contractCopyButton(contract.address),
+          )
         : el('strong', {}, contract.note),
     )),
   );
