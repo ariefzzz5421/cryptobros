@@ -552,8 +552,8 @@ html.globe-fullview-lock { overflow: hidden; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 14px 16px 4px;
+  gap: 8px;
+  padding: 18px 16px 10px;
   text-align: center;
 }
 .globe-volume-head {
@@ -581,14 +581,35 @@ html.globe-fullview-lock { overflow: hidden; }
   text-transform: uppercase;
   color: var(--ink);
 }
-.globe-volume-value {
-  font-size: clamp(46px, 9vw, 68px);
+/* Odometer value: big, bold, gradient, never clipped by the header.
+   Explicit min-height reserves the full reel height (1.15em lines)
+   plus breathing room, so the number can never overlap 24H VOLUME. */
+.globe-volume-block .globe-volume-value {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 1.3em;
+  padding: 4px 0 2px;
+  overflow: visible;
+  font-size: clamp(54px, 14vw, 80px);
   font-weight: 900;
   text-align: center;
-  line-height: 1.05;
-  letter-spacing: -.01em;
+  line-height: 1.15;
+  letter-spacing: -.02em;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+}
+.globe-volume-block .globe-volume-value .speed-cells { align-items: center; line-height: 1.15; }
+.globe-volume-block .globe-volume-value .speed-digit { height: 1.15em; line-height: 1.15; }
+.globe-volume-block .globe-volume-value .speed-line,
+.globe-volume-block .globe-volume-value .speed-static {
+  font: inherit;
+  line-height: 1.15;
+  background: linear-gradient(180deg, var(--ink) 20%, var(--accent) 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 @media (prefers-reduced-motion: reduce) {
   .globe-volume-live-dot { animation: none; }
