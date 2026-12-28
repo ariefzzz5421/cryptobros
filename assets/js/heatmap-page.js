@@ -132,9 +132,24 @@ function renderHeatMcap(){
     if(x<view.left-1||x>width-view.right+1)continue;
     svg.append(mk('line',{class:'chart-grid-line',x1:x,x2:x,y1:view.top,y2:view.top+view.plotH}),
       mk('text',{class:'chart-axis-label',x:Math.min(Math.max(x,20),width-20),y:height-8,'text-anchor':'middle'},String(yr)));}
-  let line='';pts.forEach((p,i)=>{line+=`${i?'L':'M'}${xFor(p.t).toFixed(1)} ${yFor(p.v).toFixed(1)}`;});
-  svg.append(mk('path',{class:'peak-area',d:`${line}L${(view.left+view.plotW).toFixed(1)} ${view.top+view.plotH}L${view.left} ${view.top+view.plotH}Z`,fill:'url(#heat-mcap-gradient)'}),
-    mk('path',{class:'moment-line peak-line',d:line}));
+  if(hm.scale==='bar'){
+    /* Same readings as bars: one bar per monthly point (live point
+       included), honest values on the linear domain, selected and
+       live bars highlighted; scrub/hero/chip logic unchanged. */
+    const baseY=view.top+view.plotH;
+    const spacing=pts.length>1?view.plotW/(pts.length-1):view.plotW;
+    const barW=Math.max(2,Math.min(14,spacing*0.72));
+    pts.forEach((p,i)=>{
+      const y=yFor(p.v);
+      svg.append(mk('rect',{class:`heat-mcap-bar${i===hm.sel?' is-selected':''}${p.live?' is-live':''}`,
+        x:Math.min(Math.max(xFor(p.t)-barW/2,view.left),view.left+view.plotW-barW).toFixed(1),y:y.toFixed(1),width:barW.toFixed(1),
+        height:Math.max(1,baseY-y).toFixed(1),rx:Math.min(2,barW/2)}));
+    });
+  }else{
+    let line='';pts.forEach((p,i)=>{line+=`${i?'L':'M'}${xFor(p.t).toFixed(1)} ${yFor(p.v).toFixed(1)}`;});
+    svg.append(mk('path',{class:'peak-area',d:`${line}L${(view.left+view.plotW).toFixed(1)} ${view.top+view.plotH}L${view.left} ${view.top+view.plotH}Z`,fill:'url(#heat-mcap-gradient)'}),
+      mk('path',{class:'moment-line peak-line',d:line}));
+  }
   /* Live mark: dashed guide + pulsing halo + dot + value chip,
      chip clamped inside the plot so it never clips the phone edge. */
   const mx=xFor(terminal.t),my=yFor(terminal.v);
@@ -188,9 +203,6 @@ function renderHeatmap() {
   const history = state.mode==='history';
   renderDivLegend($('memeLegend'), state.changeField, history?'survival':state.lens);
   if(history) renderHistoryKpis(); else renderHeatKpis(coins);
-  const sub = $('heatSub');
-  if (sub) sub.textContent = history ? 'Archive view: Area = individual peak mcap · Color = survival vs current'
-    : `Top-${state.count} basket${state.excl?' excl. DOGE/SHIB':''} · Area = ${state.metric==='turnover'?'Vol/MCap turnover':state.metric==='mcap'?'market cap':'24h volume'} · Color = ${state.lens==='ath'?'% from ATH':state.lens==='btc'?'vs BTC':'price change'}.`;
 
   if (state.memeView === 'map') {
     $('treemap').hidden = false;

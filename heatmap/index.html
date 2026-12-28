@@ -21,6 +21,16 @@
 .heat-mcap-mark-line{stroke:#10b981;stroke-width:1;stroke-dasharray:3 4;opacity:.55;pointer-events:none}
 .heat-mcap-chip{fill:var(--plane,#0b0f17);stroke:#10b981;stroke-width:1;pointer-events:none}
 .heat-mcap-chip-text{fill:var(--ink,#fff);font:700 11px "JetBrains Mono",monospace;pointer-events:none}
+.heat-mcap-toggle button{display:inline-flex;align-items:center;justify-content:center;width:38px;min-height:32px;padding:3px 0}
+.heat-mcap-toggle .case-btn-icon{width:18px;height:18px}
+.heat-mcap-bar{fill:var(--chart-1,#3b82f6);opacity:.75}
+.heat-mcap-bar.is-selected{opacity:1}
+.heat-mcap-bar.is-live{fill:#10b981;opacity:1}
+#heatmap .panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#heatmap .heat-head-actions{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+#heatmap .heat-refresh,#heatmap .heat-filter-btn{height:44px;min-height:44px;box-sizing:border-box}
+#heatmap .heat-refresh{width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#heatmap .heat-filter-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 14px}
 @media (prefers-reduced-motion:reduce){.heat-mcap-live i,.heat-mcap-mark-halo{animation:none}}
 </style>
 </head>
@@ -40,10 +50,11 @@
 <main class="wrap">
   <section class="panel peak-market-panel" id="heatMcapPanel">
     <div class="panel-head peak-head">
-      <div><h2>Total memecoin market cap</h2><p class="panel-sub">Full CoinGecko Meme category · live total marked at the end</p></div>
-      <div class="nftm-scale-toggle" role="group" aria-label="Chart scale">
-        <button type="button" data-heat-mcap-scale="linear" class="is-active" aria-pressed="true"><svg class="case-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8 12l4 3 6-9 3 4"/></svg>Linear</button>
-        <button type="button" data-heat-mcap-scale="log" aria-pressed="false"><svg class="case-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20c6 0 7-14 18-15"/></svg>Log</button>
+      <div><h2>Total memecoin market cap</h2></div>
+      <div class="nftm-scale-toggle heat-mcap-toggle" role="group" aria-label="Chart type">
+        <button type="button" data-heat-mcap-scale="linear" class="is-active" aria-pressed="true" aria-label="Line chart, linear scale" title="Linear"><svg class="case-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8 12l4 3 6-9 3 4"/></svg></button>
+        <button type="button" data-heat-mcap-scale="log" aria-pressed="false" aria-label="Line chart, log scale" title="Log"><svg class="case-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20c6 0 7-14 18-15"/></svg></button>
+        <button type="button" data-heat-mcap-scale="bar" aria-pressed="false" aria-label="Bar chart" title="Bars"><svg class="case-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
       </div>
     </div>
     <div id="heatMcapHero" class="nftm-hero peak-hero num" aria-live="polite"></div>
@@ -54,7 +65,6 @@
     <div class="panel-head">
       <div>
         <h2>Memecoin volume heatmap</h2>
-        <p class="panel-sub" id="heatSub">Area = 24h volume. Color = price change.</p>
       </div>
       <div class="heat-head-actions">
         <button class="heat-refresh" id="heatRefresh" type="button" aria-label="Refresh heatmap">
