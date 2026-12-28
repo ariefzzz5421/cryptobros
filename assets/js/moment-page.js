@@ -126,7 +126,16 @@ function nearestClose(ms) {
 }
 
 function rangeStartMs() {
-  if (state.range === 'all') return state.points[0].t;
+  if (state.range === 'all') {
+    /* All range spans every moment, including the pre-price-series
+       events (whitepaper 2008, genesis 2009, Pizza Day, first
+       halving): the axis starts a little before the earliest event
+       so its marker clears the plot edge. The price line itself
+       still begins at the first weekly close — nothing is invented
+       for the years before the series. */
+    const earliest = Math.min(...state.events.map((event) => event.ms));
+    return Math.min(state.points[0].t, earliest - 120 * 86_400_000);
+  }
   return Date.UTC(Number(state.range), 0, 1);
 }
 
@@ -135,11 +144,9 @@ function visiblePoints() {
   return state.points.filter((point) => point.t >= start);
 }
 
-function visibleEvents(points) {
-  const first = points[0].t;
-  const last = points[points.length - 1].t;
+function visibleEvents(t0, t1) {
   return state.events.filter((event) =>
-    event.ms >= first && event.ms <= last
+    event.ms >= t0 && event.ms <= t1
     && (state.category === 'All' || event.category === state.category));
 }
 
@@ -164,7 +171,7 @@ let drawQueued = false;
 
 function baseWindowMs() {
   const base = visiblePoints();
-  return { t0: base[0].t, t1: base[base.length - 1].t };
+  return { t0: rangeStartMs(), t1: base[base.length - 1].t };
 }
 
 function setZoom(start, span) {
@@ -236,23 +243,26 @@ function renderChart() {
      add the nearest close outside each edge so the curve spans the
      full plot width, and the plot clip keeps those extra segments
      from painting outside. */
-  const baseT0 = basePoints[0].t;
+  const baseT0 = rangeStartMs();
   const baseT1 = basePoints[basePoints.length - 1].t;
   if (state.zoom) setZoom(state.zoom.t0, state.zoom.t1 - state.zoom.t0);
   const t0 = state.zoom ? state.zoom.t0 : baseT0;
   const t1 = state.zoom ? state.zoom.t1 : baseT1;
   const winPoints = basePoints.filter((point) => point.t >= t0 && point.t <= t1);
-  if (!winPoints.length) return;
-  const firstIdx = basePoints.indexOf(winPoints[0]);
-  const lastIdx = basePoints.indexOf(winPoints[winPoints.length - 1]);
-  const drawPoints = [
+  /* A deep zoom into the pre-series years has no price points at all:
+     the axis and markers still render, with the y domain taken from
+     the full series so the scale never jumps. */
+  const domainPoints = winPoints.length ? winPoints : basePoints;
+  const firstIdx = winPoints.length ? basePoints.indexOf(winPoints[0]) : -1;
+  const lastIdx = winPoints.length ? basePoints.indexOf(winPoints[winPoints.length - 1]) : -1;
+  const drawPoints = winPoints.length ? [
     ...(firstIdx > 0 ? [basePoints[firstIdx - 1]] : []),
     ...winPoints,
     ...(lastIdx < basePoints.length - 1 ? [basePoints[lastIdx + 1]] : []),
-  ];
+  ] : [];
   const xFor = (ms) => view.left + ((ms - t0) / (t1 - t0)) * view.plotW;
 
-  const values = winPoints.map((point) => point.v);
+  const values = domainPoints.map((point) => point.v);
   const maxV = Math.max(...values);
   const minV = Math.min(...values);
   let yFor;
@@ -348,7 +358,11 @@ function renderChart() {
   drawPoints.forEach((point, index) => {
     line += `${index ? 'L' : 'M'}${xFor(point.t).toFixed(1)} ${yFor(point.v).toFixed(1)}`;
   });
-  const area = `${line}L${(view.left + view.plotW).toFixed(1)} ${view.top + view.plotH}L${view.left} ${view.top + view.plotH}Z`;
+  /* The area closes under the first drawn close, not the plot edge,
+     so the pre-series years stay empty instead of painted. */
+  const area = drawPoints.length
+    ? `${line}L${xFor(drawPoints[drawPoints.length - 1].t).toFixed(1)} ${view.top + view.plotH}L${xFor(drawPoints[0].t).toFixed(1)} ${view.top + view.plotH}Z`
+    : '';
 
   /* Everything inside the plot — area, line, hover layer, markers —
      sits in one group clipped to the plot rect, so panning and
@@ -368,12 +382,30 @@ function renderChart() {
   state.hoverLayer = svgEl('g', { class: 'moment-hover-layer' });
   plot.append(state.hoverLayer);
 
-  /* Event markers: one focusable group per event inside the range and
-     the active category, seated on the nearest weekly close. */
+  /* Event markers: one focusable group per event inside the window
+     and the active category — all 32 in the All range, including
+     the pre-series events. Markers whose close sits on the bottom
+     axis (early years, low prices) are lifted into a staggered lane
+     above the axis with a dashed connector back to their curve
+     point, so they clear the year labels and stay tappable; every
+     marker carries an invisible 44px hit circle for phone taps. */
   state.selectedXY = null;
-  for (const event of visibleEvents(winPoints)) {
+  const plotBottom = view.top + view.plotH;
+  const laneFloor = plotBottom - 26;
+  const liftedPlaced = [];
+  const markerEvents = visibleEvents(t0, t1).slice().sort((a, b) => a.ms - b.ms);
+  for (const event of markerEvents) {
     const x = xFor(event.ms);
-    const y = yFor(event.close);
+    const curveY = event.close == null ? plotBottom : yFor(event.close);
+    let y = Math.min(curveY, laneFloor);
+    if (y < curveY) {
+      /* Stagger lifted markers that would overlap horizontally. */
+      let lane = 0;
+      while (lane < 3 && liftedPlaced.some((placed) =>
+        placed.lane === lane && Math.abs(placed.x - x) < 30)) lane += 1;
+      y = laneFloor - lane * 20;
+      liftedPlaced.push({ x, lane });
+    }
     const isSelected = event.id === state.selectedId;
     if (isSelected) state.selectedXY = { x, y };
     const group = svgEl('g', {
@@ -383,6 +415,15 @@ function renderChart() {
       'aria-label': event.title,
     });
     group.append(svgEl('title', {}, event.title));
+    if (y < curveY - 2) {
+      group.append(svgEl('line', {
+        x1: x, x2: x, y1: y + 6, y2: curveY,
+        style: 'stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3;opacity:.65;pointer-events:none',
+      }));
+    }
+    group.append(svgEl('circle', {
+      cx: x, cy: y, r: 22, fill: 'transparent',
+    }));
     if (isSelected) {
       group.append(svgEl('circle', {
         class: `moment-marker-ring ${CATEGORY_CLASS[event.category]}`,
@@ -391,7 +432,7 @@ function renderChart() {
     }
     group.append(svgEl('circle', {
       class: `moment-marker ${CATEGORY_CLASS[event.category]}`,
-      cx: x, cy: y, r: isSelected ? 8 : 5.5,
+      cx: x, cy: y, r: isSelected ? 8 : 6.5,
     }));
     group.addEventListener('click', () => {
       /* A pan that started on this marker ends with a click on it too —
@@ -565,7 +606,7 @@ function syncCursor() {
   if (!cursor) return;
   const event = selectedEvent();
   if (event) {
-    cursor.textContent = `${fmtDate(event.ms)} · ${fmtPrice(event.close)}`;
+    cursor.textContent = `${fmtDate(event.ms)} · ${event.close == null ? '—' : fmtPrice(event.close)}`;
     return;
   }
   /* Neutral state: the cursor line quotes the latest weekly close,
@@ -788,7 +829,8 @@ function resetInspection() {
    filter — in chronological order. */
 function steppableEvents() {
   if (!state.points) return [];
-  return visibleEvents(visiblePoints()).slice().sort((a, b) => a.ms - b.ms);
+  const base = baseWindowMs();
+  return visibleEvents(base.t0, base.t1).slice().sort((a, b) => a.ms - b.ms);
 }
 
 function stepEvent(direction) {
