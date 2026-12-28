@@ -52,10 +52,14 @@ function ensureDexLogoStyles() {
   const style = document.createElement('style');
   style.id = 'dex-logo-styles';
   style.textContent = `
-.dex-chart-copy.dex-logo-only{display:flex;justify-content:center;padding:10px 0 6px;background:transparent;border:0;box-shadow:none}
+.dex-panel{background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;padding:0!important}
+.dex-chart-shell{background:transparent!important;border:0!important;box-shadow:none!important}
+.dex-chart-copy.dex-logo-only{display:flex;justify-content:center;padding:6px 0 14px;background:transparent;border:0;box-shadow:none}
 .dex-logo-link{display:grid;place-items:center;width:64px;height:64px;background:transparent;border:0;border-radius:0;box-shadow:none;transition:transform .18s ease}
 .dex-logo-link:hover,.dex-logo-link:focus-visible{transform:scale(1.05)}
 .dex-logo-img{width:56px;height:56px;object-fit:contain;background:transparent;border:0}
+:root[data-theme="light"] .dex-logo-img{filter:invert(1)}
+.dex-snapshot-grid{border:1px solid var(--border);border-radius:var(--radius,12px);overflow:hidden}
 @media (prefers-reduced-motion:reduce){.dex-logo-link{transition:none}}
 `;
   document.head.append(style);
