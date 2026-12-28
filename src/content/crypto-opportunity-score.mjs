@@ -1,5 +1,5 @@
 /**
- * Crypto Bros website scoring module v2.0.0 — no dependencies.
+ * Crypto Bros website scoring module v2.1 — no dependencies.
  * import { score, assessCard } from "./crypto-opportunity-score.mjs"
  * score(card.assessment) returns the arithmetic only.
  * assessCard(card, checks, now) also applies editorial rules.

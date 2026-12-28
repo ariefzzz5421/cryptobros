@@ -1,13 +1,13 @@
 ---
 name: crypto-upcoming-research
-version: 2.0.0
+version: 2.1
 description: >
   Research early projects, pre-TGE opportunities, later seasons, claims and NFT launches for Crypto Bros.
   Score the evidence, separate action eligibility, and maintain an independent NFT benchmark since 2026.
 ---
 
-# Crypto Bros · Upcoming Project Research & Due Diligence
-**Methodology v2.0.0 · Asia/Jakarta (WIB, UTC+7)**
+# Crypto Bros Research v2.1
+**Asia/Jakarta (WIB, UTC+7)**
 
 Rank research priority from 0 to 100. Show evidence quality, action availability and risk separately. A high score can mean “watch this founder closely” even when there is nothing to claim. Never present the score as a price forecast, return estimate, airdrop guarantee or trading instruction.
 
@@ -184,7 +184,7 @@ For a normal scan show name, type, stage, tier, total, hype, confidence, verdict
     "tokenomics": null
   },
   "assessment": {
-    "version": "2.0.0", "track": "early", "stage": "never", "projectType": "DEX router",
+    "version": "2.1", "track": "early", "stage": "never", "projectType": "DEX router",
     "verifiedCurrentMarketCapUSD": null, "exception": false,
     "ratings": {"founder":8,"originality":8,"product":6,"moat":5,"network":4,"revenue":6},
     "hype": {"velocity":6,"quality":7,"breadth":4,"conversion":3,"persistence":5},
@@ -206,3 +206,67 @@ For a normal scan show name, type, stage, tier, total, hype, confidence, verdict
 - For protocol ratings add `tokenomics` to the early rating keys. For NFT pre-mint cases set `preMint` to true. For NFT ratings use exactly `creator, originality, supply, collectors, durability, market`. Omit stage or use null for NFTs. Store `nftBenchmark` with chain, contract, mint date and price, timestamped floor observations, comparison class, crossing evidence, liquidity, persistence and missing history. Leave facts unknown where unsupported.
 - Populate `sources` with `{label, type, url, checkedAt}`. Use `official`, `analytics`, `explorer`, `audit` or `news`. Attach `{factor, note, sourceUrls, observedAt}` evidence to the assessment for every material input. Distinguish observation time from check date. Include season, cap source, adjustment reason, per-factor points and gaps in the dossier. Keep skipped rows as `{name, reason, checkedAt, evidenceUrl}` with reason ≤10 words and null if no verified URL.
 - Before delivery, recompute totals and tiers, test exact thresholds, confirm claim and snapshot windows separately, remove duplicate records, and check all active links. Render the website's Rendered Guide and Raw .md views from one methodology source.
+
+## 6. Efficient farming and capital planning
+
+Run this check for every project and every refresh, including previously rejected routes with material changes. Show a Farm Plan only for a genuine earning or participation opportunity. Do not change the research score or NFT benchmark. Rank farmability separately. Zero new qualified projects and zero worthwhile paid routes are valid outcomes. Keep evidence gaps distinct from both.
+
+### Decide whether someone can still participate
+
+1. Verify the official URL, contract where applicable, chain, terms, region, eligibility, new versus existing user, start, snapshot, deadline, withdrawal window and current tracking dashboard. Timestamp the check in WIB. Use official current rules over old guides. Cite each condition and cost, including quote time and unit. An unknown personal condition means conditional eligibility, never assume the user qualifies.
+2. Record separate fields for earningStatus (open, upcoming, claim_only, closed, unverified, none), incentive (confirmed_reward, confirmed_points, speculative, none) and newUserEligible (true, false or null). Confirmed points do not prove token conversion. Check prior TGE and season resets. If the old snapshot closed, evaluate any new season independently.
+3. Give a plan only for verified open actions. For claim_only, provide official eligibility check, claim cost and deadline for existing users separately. For upcoming or unverified access, show a watch trigger only. A tokenless NFT mint or early idea is not inherently farmable. For a live product with speculative incentives, limit recommendations to free exploration or ordinary use the user already intended. Never prescribe paid activity solely for a hypothetical drop. For confirmed points with no guaranteed conversion, provide the cost comparison for a points goal only. Prefer skipping when the only motivation is an unconfirmed payout.
+4. Hard fails override any ranking. Do not guide geographic evasion, wash trading, self-referrals, fake activity or multi-wallet abuse. Never request keys or seed phrases, direct blind signatures, execute transactions or imply guaranteed eligibility. Verify destination and approvals, limit permissions and state withdrawal risks. Avoid borrowing or leverage to farm. When a paid route fails review, preserve an otherwise credible project on watchlist.
+
+### Find the least costly useful route
+
+- Define the target first, such as verifying a badge, completing an eligible action, reaching a published tier or earning an explicitly defined number of points. Record the evidence for each step as official requirement, optional documented boost or historical analogy. Never turn analogies into thresholds.
+- Compare the cheapest legitimate route against a practical alternative and doing nothing. Consider funds already on-chain versus bridging, sponsored gas versus paid gas, direct versus additional protocol exposure, time locked and exit costs. Only compare routes with equivalent eligibility and a common horizon. Always include the user's constraints. If budget is unknown show estimates without assuming affordability.
+- Prefer the simplest lower-risk route meeting the goal within the cash, expense and time limits. Remove a more expensive route when another achieves the same outcome with no worse exposure, effort or duration. Explain trade-offs where neither dominates. Only show an upgrade if independently verified incremental benefit justifies considering it. Show extra cost, extra capital, extra time and additional documented units. Stop when added effort has no documented benefit. If payout rules are opaque, label efficiency unknown and avoid invented daily tasks, volume targets or optimal deposits.
+- Break down mandatory, optional and avoid actions. For each required step include ordered action, official link, chain, amount, timing or official cadence, purpose, incremental cost, completion proof and next check. Include prerequisites, enrollment, funding, tracker delay, verification, safe exit, cooldown and any later claim. Stop if credits fail to appear after the stated delay. Never repeat transactions just to test tracking.
+- For DEX or perps measure fees on actual eligible notional, include both legs where relevant, spread, slippage, funding and liquidation exposure. Never generate artificial volume. For staking, lending and LPs examine time-weighting, caps, depeg, contract loss, withdrawal queues and impermanent loss. For bridges verify eligible routes, destination gas and the return leg. For testnets, quests and contributions check faucet, hardware, time and proof of accepted work. Never buy valueless test tokens for eligibility.
+
+### Capital calculator
+
+Quote native amounts and USD with time and conversion source. If useful include IDR with dated FX. Distinguish the official minimum from the practical starting balance. A missing minimum remains null. A verified absence of a minimum is different from a free route. If no budget is given, use the cheapest supported scenario as the baseline. If no defensible baseline exists, give the formula and ask only for missing details that would change the decision. Never assume deposited principal is guaranteed recoverable.
+
+For each route provide low, base and stress costs using sourced quotes or visibly labeled sensitivity assumptions. Use the same target for each. Do not invent missing inputs. Quote both all-in starting balance and additional cash needed after usable existing balances, checking chain and asset. Budget fit alone never implies safety.
+
+- Split the timeline into chronological non-overlapping phases at every principal, fee or duration change. Include entry, maintenance, withdrawal and return. Use all principal simultaneously committed in each phase, including locked positions and funds in transit. Do not sum reused principal or count trading volume as deposited cash. If exit gas must be paid before release, include it while principal remains committed.
+- Sum all incremental nonrecoverable costs through each phase, including gas, approvals, bridge, protocol fees, execution losses and withdrawals. Avoid counting costs embedded in quotes twice. Include recurring fees multiplied by documented occurrences. Add any required nonspendable gas reserve once. Peak starting balance equals the largest phase principal plus cumulative spend at that phase, then add the reserve. Assume settled funds can be reused only when demonstrably available. Keep separate per-chain reserves if funds are not interchangeable.
+- For ongoing programs state the horizon, first-week and recurring 30-day costs separately without duplicating one-time fees. Report peak principal, total spend, reserve, peak starting balance, USD-days (sum of principal × days), calendar duration and hands-on minutes. Report market and contract losses separately, including what could be lost if no reward arrives. If principal returns unchanged and rewards are zero, net cost is spend. Never count potential rewards as funding. Only compute spend per point when the official formula yields a defensible amount. Never convert points to dollars without binding terms.
+- Use base peak starting balance for capitalTier, clearly mark estimates, and flag stress overruns. Known zero principal plus gas alone may use gas_only under the existing rule. If a material amount is unknown, return null totals, list known costs as partial and give the missing input or formula. Never call a partial quote free. Requote before use.
+
+**Calculator input** — Pass one JSON object per route and scenario to farmBudget. Use a costsUSD object for every phase, even when verified zero. Use null for any unknown cost or principal. Reserve is additional cash held unused. The calculator cannot verify quotes, restrictions, market losses or missing rows.
+
+```json
+{"budgetUSD":55,"reserveUSD":1,"officialPoints":null,"phases":[
+  {"committedUSD":50,"days":7,"minutes":8,"costsUSD":{"entry":1.2}},
+  {"committedUSD":50,"days":0,"minutes":4,"costsUSD":{"exit":0.8}}
+]}
+```
+
+Synthetic example only. The route needs $53 including $50 principal, $2 expenses and $1 reserve. Exposure is 350 USD-days and effort is 12 minutes. Doubling fees as a sensitivity test raises the balance to $55. This is not a campaign quote.
+
+### Card and dossier output
+
+Add a nullable farmPlan beside assessment in website records. Show status, incentive certainty, recommended route or skip reason, estimated peak cash, spend range and required time on the card. Keep details in a collapsible “How to farm” panel. Use this structure for each relevant entry.
+
+- farmPlan fields — checkedAt, earningStatus, incentive, newUserEligible, eligibilityConditions, snapshotIso, deadlineIso, officialMinimumUSD, decision (participate, conditional, watch, claim_only, skip), reason, selectedRouteId, routes, stopConditions, nextCheck, historicalComparisons, sourceUrls.
+- Each route — id, goal, eligibleAudience, prerequisites, ordered steps, optionalBoosts, avoid, scenarios (low, base, stress with inputs and results), incrementalCashUSD, exposureRisks, withdrawalPlan, completionProof, evidenceUrls. Include at least one concrete stop rule and the opportunity cost of doing nothing when known. Do not display a Farm CTA for closed, unsupported, unsafe or claim-only actions. Unknown fields remain null.
+- On repeat runs retain first discovery, record changes in eligibility, caps, cost, route and rationale. Expire outdated recommendations when terms or windows change. Keep dated snapshots if storage is available. State when no prior data exists. Do not imply monitoring between runs.
+
+### Historical calibration · six contrasting cases
+
+Use historical size only for discovery. [CoinGecko's historical ranking](https://www.coingecko.com/research/publications/biggest-crypto-airdrops) uses peak prices, which cannot establish actual user profit. These retrospective examples were reviewed on 25 December 2026. Their rules do not transfer automatically to new airdrops.
+
+| Historical distribution | Documented mechanism | Question for a new project |
+|---|---|---|
+| [Uniswap UNI](https://blog.uniswap.org/uni) | Historical callers had a flat 400 UNI allocation. LPs also had a separate time-sensitive calculation. | Does repeating the same action change the base award? Separate LP risk from basic participation. |
+| [ENS](https://docs.ens.domains/dao/token/) | The 2021 distribution used an October 31 ownership cutoff. The documentation warns against assuming a repeat. | Is a new entrant already too late? Never spend on a historical condition alone. |
+| [Optimism #1](https://github.com/ethereum-optimism/community-hub/blob/main/pages/op-token/airdrops/airdrop-1.mdx) | One repeat-user category required qualifying activity in four distinct weeks anchored to initial use, alongside base eligibility. | How does the campaign define a week? Can a new user still fit the required windows? |
+| [Arbitrum ARB](https://docs.arbitrum.foundation/airdrop-eligibility-distribution) | Activity in different months and multiple qualifying categories mattered. Early qualifying points had special treatment and total points were capped. | Which milestone remains attainable? Avoid repeating completed criteria or assuming volume alone suffices. |
+| [Jito JTO](https://www.jito.network/blog/jto-airdrop-eligibility-and-allocation-specifications/) | The JitoSOL points cohort had a 100-point threshold and tiered allocation. Other cohorts had different rules. | Does added capital reach a published tier? Compare marginal benefit and avoid extrapolating linearly. |
+| [ZKsync ZK](https://docs.zknation.io/zk-token/faqs/zk-token-faqs) | The user allocation combined eligibility, time-weighted balances and multipliers. | Does remaining duration matter more than a last-minute deposit? Include USD-days and withdrawal risk. |
+
+For each new plan cite the closest relevant mechanism and a counterexample, or state that none fit. Separate the facts visible before the snapshot from retrospective rules. When a distribution resolves, compare the saved plan with official outcomes, include disqualifications and zero-reward cases, and record unknowns. Track actual costs and timing only with evidence. Refresh comparisons when new public cases emerge. Do not quietly retune score weights, infer individual returns from aggregate size or claim automatic model training.

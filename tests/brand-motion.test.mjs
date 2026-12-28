@@ -93,9 +93,9 @@ test('price chart is wide with pan and zoom gestures', () => {
 });
 
 
-test('Upcoming Project coming-soon route is in nav and build', () => {
-  assert.match(read('assets/js/routes.js'), /href: '\/upcoming-project\/'[\s\S]*badge: 'Soon'/);
-  assert.match(read('upcoming-project/index.html'), /Coming soon/);
+test('Upcoming Project research route is in nav and build', () => {
+  assert.ok(!read('assets/js/routes.js').includes("badge: 'Soon'"));
+  assert.match(read('upcoming-project/index.html'), /id="upcoming-data"/);
   assert.match(read('scripts/build.cjs'), /'upcoming-project'/);
 });
 

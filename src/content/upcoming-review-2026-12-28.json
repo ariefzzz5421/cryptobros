@@ -1,0 +1,226 @@
+{
+  "cutoff": "2026-12-28T11:38:00+07:00",
+  "coverage": "Partial. Public sources only. No account checks, live fee quotes or reliable matched seven-day attention samples. No market cap exceptions.",
+  "skipped": [
+    {
+      "name": "Reya",
+      "reason": "55/100. Final terms and timing lack primary confirmation.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://coinheadsup.com/airdrops/reya-chain-points-season-2"
+    },
+    {
+      "name": "Pacifica",
+      "reason": "59.5/100. Dynamic points alone do not confirm distribution.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://docs.pacifica.fi/programs/points-program"
+    },
+    {
+      "name": "Kaisar",
+      "reason": "48.5/100. Hardware costs and conversion remain uncertain.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://kaisar.io/rewards"
+    },
+    {
+      "name": "Morfi",
+      "reason": "Operating market. No verified qualifying distribution.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://morfi.markets/"
+    },
+    {
+      "name": "Cournot",
+      "reason": "Live oracle. No verified public participation window.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://cournot.ai/"
+    },
+    {
+      "name": "Tempo",
+      "reason": "No verified reward campaign for new testnet users.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": null
+    },
+    {
+      "name": "Polymarket",
+      "reason": "No official token event confirmed in reviewed materials.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://help.polymarket.com/en/articles/13364250-does-polymarket-have-a-token"
+    },
+    {
+      "name": "OpenSea",
+      "reason": "No verified new window for a SEA claim.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://support.opensea.io/en/articles/14324219-optional-fee-refund-faq"
+    },
+    {
+      "name": "GenLayer",
+      "reason": "Forfeiture and vesting conditions need primary confirmation.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://docs.genlayer.com/gen-token"
+    },
+    {
+      "name": "Cancore",
+      "reason": "Points documented. Eligibility and economics need review.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://genesis.cancore.io/"
+    },
+    {
+      "name": "Teneo",
+      "reason": "Epoch changed. Hardware and cost assumptions need review.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://teneo-protocol.ai/blog/over-20-percent-teneo-supply-community-rewards"
+    },
+    {
+      "name": "Amadeus",
+      "reason": "Trading threshold alone does not justify spending.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://amahub.ama.one/rules"
+    },
+    {
+      "name": "2Factor",
+      "reason": "Public terms insufficient to verify campaign access.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://points.2factor.finance/"
+    },
+    {
+      "name": "Solstice",
+      "reason": "Season terms could not be reverified.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": null
+    },
+    {
+      "name": "Jumper",
+      "reason": "Choice window passed. Await official claim timing.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://www.xitter.gq/jumperapp/status/2131372503100703214"
+    },
+    {
+      "name": "Mathglyphs",
+      "reason": "Mint destination and attribution remain unverified.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://nftcalendar.io/event/mathglyphs/"
+    },
+    {
+      "name": "ITIA Genesis",
+      "reason": "OpenSea lists no public mint.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://opensea.io/collection/itiagenesis/overview"
+    },
+    {
+      "name": "Zama Season 6",
+      "reason": "Developer competition. Eligibility and submission costs need review.",
+      "checkedAt": "2026-12-28",
+      "evidenceUrl": "https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain"
+    }
+  ],
+  "followUp": [
+    "Recheck unresolved official terms for removed items.",
+    "Check whether any new independent NFT contracts or bid histories appear.",
+    "Verify a final Arcus incident review and recheck FLOP snapshot availability."
+  ],
+  "history": [
+    {
+      "slug": "ondo-perps-season-1",
+      "previousScore": 58,
+      "score": 58,
+      "decision": "claim_only",
+      "reason": "Earning ended 30 November. Check your original account and jurisdiction on the Foundation portal. New trades cannot qualify."
+    },
+    {
+      "slug": "extended-xten",
+      "previousScore": 51.5,
+      "score": 51.5,
+      "decision": "claim_only",
+      "reason": "Only final Xpoints balances count. Check your allocation through Extended. Starknet users need a self-custodial EVM wallet with an active Extended account."
+    },
+    {
+      "slug": "variational-var",
+      "previousScore": 69.5,
+      "score": 69.5,
+      "decision": "claim_only",
+      "reason": "Existing holders should check Omni. The reported first cutoff is 7 Jan 2027 at 07:00 WIB. Final points are scheduled for 15 Jan at 07:00 WIB."
+    },
+    {
+      "slug": "lighter-robinhood-points",
+      "previousScore": 68,
+      "score": 63,
+      "decision": "watch",
+      "reason": "No paid route. Secondary reports describe rewards, but the current conversion formula and enrollment terms remain unverified."
+    },
+    {
+      "slug": "predict-fun-season-2",
+      "previousScore": 61,
+      "score": 61,
+      "decision": "watch",
+      "reason": "Points are documented. Market eligibility, location, capital at risk and conversion require separate checks. Skip trading for points alone."
+    },
+    {
+      "slug": "ink-ink-points",
+      "previousScore": 64,
+      "score": 64,
+      "decision": "watch",
+      "reason": "Existing users can inspect the daily tracker. API activity is excluded. No guaranteed free daily claim or points conversion was verified."
+    },
+    {
+      "slug": "apyx-apyx-pips",
+      "previousScore": 65.5,
+      "score": 62.5,
+      "decision": "watch",
+      "reason": "The last official update left Season 2 running. A new cutoff and current enrollment need confirmation. Avoid locking funds solely for Pips."
+    },
+    {
+      "slug": "arcus-points",
+      "previousScore": 70.0,
+      "score": 66.5,
+      "decision": "watch",
+      "reason": "Research only. The reported first-half 2027 limit gives no exact deadline. The November incident and remediation need independent review."
+    },
+    {
+      "slug": "flop-network",
+      "previousScore": null,
+      "score": 68,
+      "decision": "conditional",
+      "reason": "Use faucet tokens only. The free broker earns no user vouchers. Location and future mainnet eligibility remain conditional."
+    },
+    {
+      "slug": "proto",
+      "previousScore": null,
+      "score": 55,
+      "decision": "watch",
+      "reason": "Private beta. A funding round or waitlist cannot establish user rewards."
+    },
+    {
+      "slug": "twilight",
+      "previousScore": null,
+      "score": 53.5,
+      "decision": "watch",
+      "reason": "Institutional infrastructure under development. No verified public campaign or retail access."
+    },
+    {
+      "slug": "iceroot",
+      "previousScore": null,
+      "score": 58,
+      "decision": "watch",
+      "reason": "The revised plan reserves 20M ROOT for testnet and launch participation. Individual criteria, caps and address binding remain unpublished. No paid route."
+    }
+  ],
+  "nftBenchmark": {
+    "scope": "Partial refresh of two historical Ethereum examples. No evidence of sustained floors or unrelated near-floor sales established. No score changes.",
+    "observations": [
+      {
+        "collection": "Argonauts",
+        "contract": "0x387c41b0b2f1128de44db1bcf8baad085f26392c",
+        "date": "2026-12-27",
+        "floorETH": 0.264,
+        "bidWETH": 0.253,
+        "url": "https://egamers.io/nft-collections/argonauts/"
+      },
+      {
+        "collection": "Crawlers by Slava Rybin",
+        "contract": "0xc96d31f8626c6d03fae5dcd3d61e3fb9f4a73763",
+        "date": "2026-12-26",
+        "floorETH": 0.0409,
+        "bidWETH": 0.0255,
+        "url": "https://egamers.io/nft-collections/crawlers-by-slava-rybin/"
+      }
+    ]
+  }
+}
