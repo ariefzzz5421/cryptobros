@@ -384,6 +384,16 @@ function renderChart() {
   drawPoints.forEach((point, index) => {
     line += `${index ? 'L' : 'M'}${xFor(point.t).toFixed(1)} ${yFor(point.v).toFixed(1)}`;
   });
+  /* Pre-market baseline: when the window starts before the first
+     sourced close (Jul 2010), the line runs along the bottom axis
+     from the plot edge to that first close, so the whitepaper,
+     genesis and Pizza Day markers sit exactly on the line too.
+     No price is invented — the baseline is the zero/no-market level
+     and those readouts still quote '—'. */
+  if (drawPoints.length && drawPoints[0].t > t0) {
+    const bottom = (view.top + view.plotH).toFixed(1);
+    line = `M${view.left.toFixed(1)} ${bottom}L${xFor(drawPoints[0].t).toFixed(1)} ${bottom}${line.slice(1)}`;
+  }
   /* The area closes under the first drawn close, not the plot edge,
      so the pre-series years stay empty instead of painted. */
   const area = drawPoints.length
@@ -409,29 +419,34 @@ function renderChart() {
   plot.append(state.hoverLayer);
 
   /* Event markers: one focusable group per event inside the window
-     and the active category — all 32 in the All range, including
-     the pre-series events. Markers whose close sits on the bottom
-     axis (early years, low prices) are lifted into a staggered lane
-     above the axis with a dashed connector back to their curve
-     point, so they clear the year labels and stay tappable; every
-     marker carries an invisible 44px hit circle for phone taps. */
+     and the active category — all 32 in the All range. Every marker
+     centre sits exactly on the price curve at its event date: the
+     value is interpolated between the surrounding weekly closes (the
+     readout still quotes the nearest close), and pre-market events
+     (whitepaper, genesis, Pizza Day — before the first sourced
+     close in Jul 2010) sit on the baseline extension of the line.
+     Low markers stay tappable through an invisible 44px hit circle,
+     not by floating above the curve. */
   state.selectedXY = null;
   const plotBottom = view.top + view.plotH;
-  const laneFloor = plotBottom - 26;
-  const liftedPlaced = [];
+  const curveValueAt = (ms) => {
+    const points = state.points;
+    if (ms <= points[0].t) return null;
+    let lo = 0;
+    let hi = points.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (points[mid].t <= ms) lo = mid; else hi = mid;
+    }
+    const span = points[hi].t - points[lo].t;
+    const frac = span ? (ms - points[lo].t) / span : 0;
+    return points[lo].v + (points[hi].v - points[lo].v) * frac;
+  };
   const markerEvents = visibleEvents(t0, t1).slice().sort((a, b) => a.ms - b.ms);
   for (const event of markerEvents) {
     const x = xFor(event.ms);
-    const curveY = event.close == null ? plotBottom : yFor(event.close);
-    let y = Math.min(curveY, laneFloor);
-    if (y < curveY) {
-      /* Stagger lifted markers that would overlap horizontally. */
-      let lane = 0;
-      while (lane < 3 && liftedPlaced.some((placed) =>
-        placed.lane === lane && Math.abs(placed.x - x) < 30)) lane += 1;
-      y = laneFloor - lane * 20;
-      liftedPlaced.push({ x, lane });
-    }
+    const curveValue = curveValueAt(event.ms);
+    const y = curveValue == null ? plotBottom : yFor(curveValue);
     const isSelected = event.id === state.selectedId;
     if (isSelected) state.selectedXY = { x, y };
     const group = svgEl('g', {
@@ -441,12 +456,6 @@ function renderChart() {
       'aria-label': event.title,
     });
     group.append(svgEl('title', {}, event.title));
-    if (y < curveY - 2) {
-      group.append(svgEl('line', {
-        x1: x, x2: x, y1: y + 6, y2: curveY,
-        style: 'stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3;opacity:.65;pointer-events:none',
-      }));
-    }
     group.append(svgEl('circle', {
       cx: x, cy: y, r: 22, fill: 'transparent',
     }));
