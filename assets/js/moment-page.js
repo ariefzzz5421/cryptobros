@@ -114,13 +114,21 @@ const ICON_SRC = {
   trump: '/assets/img/coins/trump.png',
   ftx: favicon('ftx.com'),
   binance: favicon('binance.com'),
-  bybit: favicon('bybit.com'),
+  /* Bybit's official app icon (Apple App Store listing asset): the
+     black BYBIT wordmark tile, crisp at any size — the domain
+     favicon Google serves is a blurry 48px abstract mark. */
+  bybit: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f5/e3/15/f5e31576-6bf0-4dc4-f255-efab4760c3c1/Placeholder.mill/512x512.png',
   bitfinex: favicon('bitfinex.com'),
   coincheck: favicon('coincheck.com'),
-  polynetwork: favicon('poly.network'),
+  /* Poly Network's official protocol mark (blue cube) via the
+     DeFiLlama protocol icon registry. poly.network no longer
+     serves the protocol, so its favicon is a stale/wrong mark. */
+  polynetwork: 'https://icons.llamao.fi/icons/protocols/poly-network?w=128&h=128',
   wormhole: favicon('wormhole.com'),
   ronin: favicon('roninchain.com'),
-  bnb: '/assets/img/coins/majors/bnb.svg',
+  /* Official BNB Chain symbol from bnbchain.org brand guidelines
+     (yellow cube mark), not the hand-drawn local approximation. */
+  bnb: 'https://www.bnbchain.org/images/brand-guidelines/svg/BNB%20Chain_Symbol_Yellow.svg',
   tesla: favicon('tesla.com'),
   christies: favicon('christies.com'),
   sec: favicon('sec.gov'),
@@ -129,18 +137,23 @@ const ICON_SRC = {
 };
 /* Wide company wordmarks sit contained on a light tile instead of
    being cropped into a coin circle. */
-const ICON_TILE = new Set(['binance', 'ftx', 'tesla', 'christies', 'sec', 'mtgox', '3ac', 'bybit', 'bitfinex', 'coincheck', 'polynetwork', 'wormhole', 'ronin']);
+const ICON_TILE = new Set(['binance', 'ftx', 'tesla', 'christies', 'sec', 'mtgox', '3ac', 'bitfinex', 'coincheck', 'wormhole', 'ronin']);
+/* Square official marks with their own background or transparent
+   ground: contained whole, never circle-cropped or shrunk onto a
+   light tile. */
+const ICON_CONTAIN = new Set(['bybit', 'polynetwork', 'bnb']);
 function iconImg(event, size = 22) {
   const src = ICON_SRC[event.icon] || (event.icon ? `/assets/img/flags/${event.icon}.svg` : null);
   if (!src) return null;
   const tile = ICON_TILE.has(event.icon);
+  const contain = ICON_CONTAIN.has(event.icon);
   const flag = !ICON_SRC[event.icon];
   return el('img', {
     class: 'moment-icon', src, alt: '', width: size, height: size, loading: 'lazy',
     style: {
       width: `${size}px`, height: `${size}px`, flex: '0 0 auto', verticalAlign: 'middle',
-      borderRadius: tile || flag ? '4px' : '50%',
-      objectFit: tile || flag ? 'contain' : 'cover',
+      borderRadius: tile || contain || flag ? '4px' : '50%',
+      objectFit: tile || contain || flag ? 'contain' : 'cover',
       ...(tile ? { background: '#f4f4f5', padding: '2px', boxSizing: 'border-box' } : {}),
     },
     onerror: (error) => error.currentTarget.remove(),
