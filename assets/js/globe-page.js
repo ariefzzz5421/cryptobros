@@ -11,7 +11,7 @@ import {
   getExchangeSourceState,
 } from './datasource.js';
 import { aggregateJurisdictions } from './analytics.js';
-import { GlobeMap, attachFullscreenToggle, renderGlobeVolume } from './globe-map.js';
+import { GlobeMap, attachFullscreenToggle, renderGlobeVolume, updateFullviewExchangeSheet } from './globe-map.js';
 import { fmtUsd, fmtNum, el, seqColor } from './utils.js';
 import { startAutoRefresh } from './autorefresh.js';
 import { t } from './i18n.js';
@@ -73,6 +73,7 @@ function renderDetail(row) {
   if (!row) {
     card.hidden = true;
     card.replaceChildren();
+    updateFullviewExchangeSheet(document.getElementById('mapCanvas')?.parentElement, null);
     renderRankings();
     return;
   }
@@ -105,6 +106,7 @@ function renderDetail(row) {
     exchangeTable(row),
   );
   card.hidden = false;
+  updateFullviewExchangeSheet(document.getElementById('mapCanvas')?.parentElement, row, rank, btcPrice);
   renderRankings();
   syncRankingSelection();
 }

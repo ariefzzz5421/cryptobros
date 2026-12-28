@@ -12,7 +12,7 @@ import { decodeTopology } from './geo.js';
 import {
   PALETTE, seqColor, perceptual, fmtUsd, fmtUsdShort, fmtNum, setupCanvas, debounce, el,
 } from './utils.js';
-import { countryFlag } from './country-flags.js';
+import { countryFlag, flagImage } from './country-flags.js';
 import { setSpeedValue } from './speed-counter.js';
 
 const DEG = Math.PI / 180;
@@ -1139,4 +1139,52 @@ export function attachFullscreenToggle(holder, panel) {
   sync();
   holder.append(button);
   return button;
+}
+
+/* Full-view exchange sheet: clicking a country in full view lists its
+   exchanges in a bottom overlay sheet over the still-full globe.
+   Sheet close/minimize only hides the sheet; the X close exits. */
+export function updateFullviewExchangeSheet(holder, row, rank, btcPrice) {
+  if (!holder) return;
+  let sheet = holder.querySelector('.globe-exchange-sheet');
+  if (!row) { sheet?.remove(); return; }
+  if (!sheet) {
+    sheet = el('section', { class: 'globe-exchange-sheet', 'aria-label': 'Exchanges' });
+    holder.append(sheet);
+  }
+  sheet.hidden = false;
+  sheet.classList.remove('is-minimized');
+  const close = el('button', {
+    class: 'globe-sheet-close', type: 'button', 'aria-label': 'Close exchange list',
+    onclick: (e) => { e.stopPropagation(); sheet.hidden = true; },
+  });
+  close.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+  const list = el('div', { class: 'globe-sheet-list' });
+  for (const ex of row.exchanges) {
+    const fallback = el('span', { class: 'exchange-logo-fallback', 'aria-hidden': 'true' }, (ex.name || '?').slice(0, 1).toUpperCase());
+    const logo = /^https?:\/\//i.test(ex.image || '')
+      ? el('img', { class: 'exchange-logo', src: ex.image, alt: '', width: '28', height: '28', loading: 'lazy',
+          onerror: (e) => { e.currentTarget.hidden = true; fallback.hidden = false; } })
+      : null;
+    fallback.hidden = Boolean(logo);
+    list.append(el('div', { class: 'globe-sheet-row' },
+      logo, fallback,
+      el('strong', { class: 'globe-sheet-name' }, ex.name),
+      el('span', { class: 'globe-sheet-vol num' }, fmtUsd(ex.volBtc * (btcPrice || 0))),
+      el('span', { class: 'globe-sheet-trust num', title: 'Trust score' }, ex.trust != null ? `★ ${ex.trust}` : '—'),
+    ));
+  }
+  sheet.replaceChildren(
+    el('div', { class: 'globe-sheet-grab', 'aria-hidden': 'true' }),
+    el('div', { class: 'globe-sheet-head' },
+      flagImage(row.name),
+      el('strong', {}, el('span', { class: 'detail-rank-num' }, `#${rank}`), ` ${row.name}`),
+      el('span', { class: 'globe-sheet-count' }, `${row.exchanges.length} exchanges`),
+      close,
+    ),
+    el('div', { class: 'globe-sheet-cols' },
+      el('span', {}, 'EXCHANGE'), el('span', {}, '24H VOLUME'), el('span', {}, 'TRUST')),
+    list,
+  );
+  sheet.addEventListener('pointerdown', (e) => e.stopPropagation());
 }

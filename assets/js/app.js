@@ -8,7 +8,7 @@ import {
 } from './datasource.js';
 import { aggregateJurisdictions } from './analytics.js';
 import { WorldMap, escapeHtml } from './worldmap.js';
-import { renderGlobeVolume } from './globe-map.js';
+import { renderGlobeVolume, updateFullviewExchangeSheet } from './globe-map.js';
 import { renderDivLegend } from './treemap.js';
 import { MARKETCAP_SNAPSHOT } from './marketcap-snapshot.js';
 import { renderMarketCapTreemap, renderMarketCapTop10, dominanceOf, fmtDom } from './marketcap-treemap.js';
@@ -216,7 +216,7 @@ function syncRankSelection(name) {
 
 function renderDetail(row) {
   const card = $('detailCard');
-  if (!row) { card.hidden = true; card.innerHTML = ''; detailRow = null; syncRankSelection(null); return; }
+  if (!row) { card.hidden = true; card.innerHTML = ''; detailRow = null; syncRankSelection(null); updateFullviewExchangeSheet(document.getElementById('mapCanvas')?.parentElement, null); return; }
   detailRow = row;
   const agg = state.agg;
   const rank = agg.rows.indexOf(row) + 1;
@@ -247,6 +247,7 @@ function renderDetail(row) {
     exchangeTable(row),
   );
   card.hidden = false;
+  updateFullviewExchangeSheet(document.getElementById('mapCanvas')?.parentElement, row, rank, state.btcPrice);
   syncRankSelection(row.name);
 }
 
