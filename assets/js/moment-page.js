@@ -82,7 +82,8 @@ const selectedEvent = () => state.events.find((event) => event.id === state.sele
    scheme country-flags.js uses. A missing file removes the img, so a
    flag never leaves a broken-image box. */
 function flagImg(event, width, height) {
-  if (!event.country) return null;
+  /* Flag-only moments carry the flag as their icon; do not show it twice. */
+  if (!event.country || event.icon === event.country) return null;
   return el('img', {
     class: 'moment-flag',
     src: `/assets/img/flags/${event.country}.svg`,
@@ -94,20 +95,45 @@ function flagImg(event, width, height) {
   });
 }
 
-/* Official asset icon per moment (data icon field): BTC/ETH/SOL coin
-   marks from the repo coin registry, or a country flag for state acts.
+/* Official entity icon per moment (data icon field): the entity the
+   moment is about, never a BTC default. Coin marks from the repo
+   registry / TrustWallet asset registry, company marks from each
+   firm's own domain favicon (same scheme as vc-logos.js; FTX,
+   Tesla, Christie's and the SEC seal verified live), defunct-firm
+   logos from Wikimedia Commons (Mt. Gox, Three Arrows Capital),
+   or a country flag alone for state acts (Fed rate = US flag only).
    Shown left of the title in readout, timeline and chart tip. */
+const favicon = (domain) => `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
 const ICON_SRC = {
   btc: '/assets/img/coins/majors/btc.png',
   eth: '/assets/img/coins/majors/eth.png',
   sol: '/assets/img/coins/majors/sol.png',
+  bch: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/bitcoincash/info/logo.png',
+  luna: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/terra/info/logo.png',
+  trump: '/assets/img/coins/trump.png',
+  ftx: favicon('ftx.com'),
+  tesla: favicon('tesla.com'),
+  christies: favicon('christies.com'),
+  sec: favicon('sec.gov'),
+  mtgox: 'https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20of%20Mt.%20Gox.svg?width=250',
+  '3ac': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Three_Arrows_Capital_logo.png/250px-Three_Arrows_Capital_logo.png',
 };
+/* Wide company wordmarks sit contained on a light tile instead of
+   being cropped into a coin circle. */
+const ICON_TILE = new Set(['ftx', 'tesla', 'christies', 'sec', 'mtgox', '3ac']);
 function iconImg(event, size = 22) {
   const src = ICON_SRC[event.icon] || (event.icon ? `/assets/img/flags/${event.icon}.svg` : null);
   if (!src) return null;
+  const tile = ICON_TILE.has(event.icon);
+  const flag = !ICON_SRC[event.icon];
   return el('img', {
     class: 'moment-icon', src, alt: '', width: size, height: size, loading: 'lazy',
-    style: { width: `${size}px`, height: `${size}px`, borderRadius: '50%', objectFit: 'cover', flex: '0 0 auto', verticalAlign: 'middle' },
+    style: {
+      width: `${size}px`, height: `${size}px`, flex: '0 0 auto', verticalAlign: 'middle',
+      borderRadius: tile || flag ? '4px' : '50%',
+      objectFit: tile || flag ? 'contain' : 'cover',
+      ...(tile ? { background: '#f4f4f5', padding: '2px', boxSizing: 'border-box' } : {}),
+    },
     onerror: (error) => error.currentTarget.remove(),
   });
 }

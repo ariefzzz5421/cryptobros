@@ -69,7 +69,7 @@
     "url": "https://www.coindesk.com/markets/2014/02/28/mt-gox-files-for-bankruptcy-claims-636-million-debt",
     "kind": "press"
    },
-   "icon": "btc"
+   "icon": "mtgox"
   },
   {
    "id": "ethereum-launch",
@@ -111,7 +111,7 @@
     "url": "https://banxa.com/learn/crypto-basics/what-is-bitcoin-cash",
     "kind": "press"
    },
-   "icon": "btc"
+   "icon": "bch"
   },
   {
    "id": "segwit-activation",
@@ -140,7 +140,7 @@
     "url": "http://en.people.cn/n3/2017/0904/c90000-9264331.html",
     "kind": "press"
    },
-   "icon": "btc"
+   "icon": "cn"
   },
   {
    "id": "bitcoin-20k-peak-2017",
@@ -168,7 +168,7 @@
     "url": "https://www.coindesk.com/markets/2020/03/12/down-26-bitcoin-sees-worst-sell-off-in-7-years-as-coronavirus-spurs-flight-to-safety",
     "kind": "press"
    },
-   "icon": "btc"
+   "icon": "us"
   },
   {
    "id": "tesla-bitcoin-buy",
@@ -182,7 +182,7 @@
     "url": "https://cointelegraph.com/news/top-5-bullish-stories-of-2021",
     "kind": "press"
    },
-   "icon": "btc",
+   "icon": "tesla",
    "country": "us"
   },
   {
@@ -197,7 +197,7 @@
     "url": "https://www.christies.com/about-us/press-archive/details?PressReleaseID=9970&lid=1",
     "kind": "official"
    },
-   "icon": "eth"
+   "icon": "christies"
   },
   {
    "id": "china-mining-crackdown-2021",
@@ -212,7 +212,7 @@
     "url": "https://www.coindesk.com/markets/2021/05/21/market-wrap-china-breaks-crypto-as-bitcoin-falls-to-36k-eth-drops-300-in-two-hours",
     "kind": "press"
    },
-   "icon": "btc"
+   "icon": "cn"
   },
   {
    "id": "eip-1559-london",
@@ -240,7 +240,7 @@
     "url": "https://en.wikipedia.org/wiki/Bitcoin_Law",
     "kind": "press"
    },
-   "icon": "btc",
+   "icon": "sv",
    "country": "sv"
   },
   {
@@ -283,7 +283,7 @@
     "url": "https://www.justice.gov/d9/2025-01/do_kwon_superseding_indictment.pdf",
     "kind": "official"
    },
-   "icon": "btc"
+   "icon": "luna"
   },
   {
    "id": "three-arrows-liquidation",
@@ -297,7 +297,7 @@
     "url": "https://www.coindesk.com/business/2022/06/29/three-arrows-capital-liquidation-ordered-in-british-virgin-isles-report",
     "kind": "press"
    },
-   "icon": "btc"
+   "icon": "3ac"
   },
   {
    "id": "ethereum-merge",
@@ -325,7 +325,7 @@
     "url": "https://www.coindesk.com/policy/2022/11/11/ftx-files-for-bankruptcy-protections-in-us",
     "kind": "press"
    },
-   "icon": "btc"
+   "icon": "ftx"
   },
   {
    "id": "shapella-withdrawals",
@@ -354,7 +354,7 @@
     "url": "https://cnbc.africa/2023/fed-approves-hike-that-takes-interest-rates-to-highest-level-in-more-than-22-years",
     "kind": "press"
    },
-   "icon": "btc"
+   "icon": "us"
   },
   {
    "id": "spot-bitcoin-etf-approval",
@@ -369,7 +369,7 @@
     "url": "https://www.sec.gov/files/rules/sro/nysearca/2024/34-99306.pdf",
     "kind": "official"
    },
-   "icon": "btc"
+   "icon": "sec"
   },
   {
    "id": "fourth-bitcoin-halving",
@@ -412,7 +412,7 @@
     "url": "http://www.banking.senate.gov/imo/media/doc/meme_coin_letter.pdf",
     "kind": "official"
    },
-   "icon": "sol"
+   "icon": "trump"
   },
   {
    "id": "us-strategic-bitcoin-reserve",
@@ -426,7 +426,7 @@
     "url": "https://en.wikipedia.org/wiki/U.S._Strategic_Bitcoin_Reserve",
     "kind": "official"
    },
-   "icon": "btc",
+   "icon": "us",
    "country": "us"
   },
   {
