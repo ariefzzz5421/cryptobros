@@ -510,13 +510,6 @@ async function boot({ force = false } = {}) {
    ============================================================ */
 
 function wireControls() {
-  $('btnZoomIn').addEventListener('click', () => map.zoom(1.4));
-  $('btnZoomOut').addEventListener('click', () => map.zoom(1 / 1.4));
-  $('btnMapReset').addEventListener('click', () => map.reset());
-  $('chkLabels').addEventListener('change', (e) => {
-    map.showLabels = e.target.checked;
-    map.render();
-  });
 
   /* Grafik digambar ulang saat wadahnya berubah lebar. ResizeObserver dipakai
      karena perubahan bisa datang dari media query atau layout yang baru

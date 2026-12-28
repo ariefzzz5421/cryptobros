@@ -391,3 +391,57 @@ html.globe-fullview-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .map-holder .globe-flying { transition: none; }
 }
+
+/* Selected-jurisdiction pill: top-left inside the globe column.
+   Defaults to #1 largest volume, follows the clicked country. */
+.map-holder .globe-selected-pill {
+  position: absolute;
+  z-index: 6;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 28px);
+  padding: 7px 12px 7px 7px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: rgba(5, 12, 24, .72);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+.map-holder .globe-selected-pill[hidden] { display: none; }
+.map-holder .globe-selected-rank {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #f5b301;
+  color: #111;
+  font-size: 12px;
+  font-weight: 800;
+}
+.map-holder .globe-selected-pill img { border-radius: 3px; flex: none; }
+.map-holder .globe-selected-pill strong {
+  font-weight: 750;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.map-holder .globe-selected-meta {
+  color: rgba(255, 255, 255, .72);
+  font-size: 12px;
+  white-space: nowrap;
+}
+/* Coordinate HUD drops below the pill so they never collide. */
+.globe-holder .globe-hud { top: 58px; }
+@media (max-width: 680px) {
+  .map-holder .globe-selected-pill { top: 10px; left: 10px; font-size: 12px; }
+  .globe-holder .globe-hud { top: 52px; left: 10px; }
+}

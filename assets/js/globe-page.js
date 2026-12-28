@@ -265,14 +265,6 @@ function init() {
     onSelect: renderDetail,
   });
   attachFullscreenToggle(document.querySelector('.globe-holder'), document.querySelector('.map-route-panel'));
-  $('btnZoomIn').addEventListener('click', () => map.zoom(1.18));
-  $('btnZoomOut').addEventListener('click', () => map.zoom(1 / 1.18));
-  $('btnMapReset').addEventListener('click', () => map.reset());
-  $('chkLabels').addEventListener('change', (event) => {
-    map.showLabels = event.target.checked;
-    map.render();
-  });
-  $('chkSpin').addEventListener('change', (event) => map.setAutoRotate(event.target.checked));
 
   load().catch((error) => {
     console.error(error);

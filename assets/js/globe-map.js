@@ -17,8 +17,10 @@ import { countryFlag } from './country-flags.js';
 const DEG = Math.PI / 180;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const wrapLon = (value) => ((value + 540) % 360) - 180;
-/* NASA earth-day equirectangular texture (245 KB, CORS-open CDN mirror). */
-const TEXTURE_URL = 'https://unpkg.com/three-globe@2.41.12/example/img/earth-day.jpg';
+/* NASA Blue Marble equirectangular texture, 4096x2048 (CORS-open CDN
+   mirror). The old earth-day.jpg was only 1600x800 and the disc was
+   sampled at 360px then upscaled, which is why the earth looked blurry. */
+const TEXTURE_URL = 'https://unpkg.com/three-globe@2.41.12/example/img/earth-blue-marble.jpg';
 
 export class GlobeMap {
   constructor(canvas, opts = {}) {
@@ -52,6 +54,7 @@ export class GlobeMap {
     this._texCanvas = document.createElement('canvas');
     this._discCache = null;
     this._buildFlyingOverlay();
+    this._buildSelectedPill();
     this._loadTexture();
     this._bind();
     this._animate = this._animate.bind(this);
@@ -89,18 +92,83 @@ export class GlobeMap {
     img.crossOrigin = 'anonymous';
     img.decoding = 'async';
     img.onload = () => {
-      try {
-        const w = Math.min(img.naturalWidth, 2048);
-        const h = Math.round(w / 2);
-        const c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        const cx2 = c.getContext('2d', { willReadFrequently: true });
-        cx2.drawImage(img, 0, 0, w, h);
-        this.texture = { data: cx2.getImageData(0, 0, w, h).data, w, h };
-        this.render();
-      } catch { this.texture = null; }
+      this.textureImg = img;
+      if (!this._initGL(img)) {
+        try {
+          const w = Math.min(img.naturalWidth, 4096);
+          const h = Math.round(w / 2);
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const cx2 = c.getContext('2d', { willReadFrequently: true });
+          cx2.drawImage(img, 0, 0, w, h);
+          this.texture = { data: cx2.getImageData(0, 0, w, h).data, w, h };
+        } catch { this.texture = null; }
+      }
+      this.render();
     };
     img.src = TEXTURE_URL;
+  }
+
+  /* WebGL disc renderer: the sphere is shaded per device pixel straight
+     from the 4096px texture with mipmapped linear sampling, so the earth
+     stays HD at any zoom/DPR (the GDP look) and auto-rotate costs one
+     draw call instead of a per-pixel JS loop. Returns false when WebGL
+     is unavailable, and the CPU sampler below takes over. */
+  _initGL(img) {
+    try {
+      const canvas = document.createElement('canvas');
+      const gl = canvas.getContext('webgl', { alpha: true, antialias: true });
+      if (!gl) return false;
+      const vs = `attribute vec2 p; varying vec2 v;
+        void main(){ v=p; gl_Position=vec4(p,0.,1.); }`;
+      const fs = `precision highp float; varying vec2 v;
+        uniform sampler2D tex; uniform float lon0; uniform float tilt;
+        void main(){
+          float d2 = dot(v, v);
+          if (d2 > 1.0) discard;
+          float z = sqrt(1.0 - d2);
+          float y0 = v.y * cos(tilt) + z * sin(tilt);
+          float z0 = -v.y * sin(tilt) + z * cos(tilt);
+          float lat = asin(clamp(y0, -1.0, 1.0));
+          float u = lon0 + atan(v.x, z0) / 6.28318530718;
+          float w = 0.5 - lat / 3.14159265359;
+          gl_FragColor = texture2D(tex, vec2(u, w));
+        }`;
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src); gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('shader');
+        return sh;
+      };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT,
+        Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      this._gl = { canvas, gl,
+        uLon: gl.getUniformLocation(prog, 'lon0'),
+        uTilt: gl.getUniformLocation(prog, 'tilt') };
+      this.texture = { gl: true };
+      return true;
+    } catch { this._gl = null; return false; }
   }
 
   /* FLYING TO overlay (GDP reference): flag + name centred low on the
@@ -119,6 +187,48 @@ export class GlobeMap {
     credit.textContent = 'Imagery: NASA';
     holder.append(credit);
     this.flyingBox = box;
+  }
+
+  /* Top-left pill inside the globe column: defaults to the #1 largest
+     volume jurisdiction, then follows whichever country is clicked. */
+  _buildSelectedPill() {
+    const holder = this.canvas.parentElement;
+    if (!holder) return;
+    const pill = document.createElement('div');
+    pill.className = 'globe-selected-pill';
+    pill.setAttribute('aria-live', 'polite');
+    pill.hidden = true;
+    holder.append(pill);
+    this.selectedPill = pill;
+  }
+
+  _syncSelectedPill() {
+    if (!this.selectedPill || !this.data?.rows?.length) return;
+    const rows = this.data.rows;
+    const selected = this.selectedName
+      ? rows.find((row) => row.name === this.selectedName)
+      : null;
+    const row = selected || rows[0];
+    if (!row) { this.selectedPill.hidden = true; return; }
+    const rank = rows.indexOf(row) + 1;
+    const flag = countryFlag(row.name);
+    this.selectedPill.replaceChildren();
+    const badge = document.createElement('span');
+    badge.className = 'globe-selected-rank';
+    badge.textContent = `#${rank}`;
+    this.selectedPill.append(badge);
+    if (flag) {
+      const img = document.createElement('img');
+      img.src = flag; img.alt = ''; img.width = 20; img.height = 15;
+      this.selectedPill.append(img);
+    }
+    const name = document.createElement('strong');
+    name.textContent = row.name;
+    const meta = document.createElement('span');
+    meta.className = 'globe-selected-meta';
+    meta.textContent = `${fmtUsdShort(row.volUsd)} · ${selected ? 'selected' : 'largest volume'}`;
+    this.selectedPill.append(name, meta);
+    this.selectedPill.hidden = false;
   }
 
   _showFlying(row) {
@@ -152,6 +262,7 @@ export class GlobeMap {
     for (const row of agg.rows) {
       if (row.geoName) this.fillByGeo.set(row.geoName, row);
     }
+    this._syncSelectedPill();
     this.render();
   }
 
@@ -175,6 +286,7 @@ export class GlobeMap {
     this.centerLat = 12;
     this.zoomLevel = 1;
     this.selectedName = null;
+    this._syncSelectedPill();
     this._interacted();
     this.render();
     this.onSelect(null);
@@ -200,6 +312,7 @@ export class GlobeMap {
     const toLat = clamp(row.lat, -58, 68);
     const toZoom = Math.max(this.zoomLevel, 1.35);
     this.selectedName = row.name;
+    this._syncSelectedPill();
     this._showFlying(row);
     this._interacted();
     if (this.reduceMotion) {
@@ -307,6 +420,7 @@ export class GlobeMap {
       if (!hit) {
         if (this.selectedName) {
           this.selectedName = null;
+          this._syncSelectedPill();
           this.render();
           this.onSelect(null);
         }
@@ -314,6 +428,7 @@ export class GlobeMap {
       }
       if (hit.row.name === this.selectedName) {
         this.selectedName = null;
+        this._syncSelectedPill();
         this.render();
         this.onSelect(null);
         return;
@@ -478,8 +593,23 @@ export class GlobeMap {
      smoothed drawImage. Normalised disc coordinates are cached per disc
      size, so a frame is rotation maths + texture lookups only. */
   _drawSatellite(ctx, cx, cy, r) {
-    const scale = Math.min(1, 360 / (r * 2));
-    const n = Math.max(64, Math.round(r * 2 * scale));
+    if (this._gl) {
+      const { canvas, gl, uLon, uTilt } = this._gl;
+      const n = Math.max(64, Math.min(1600, Math.round(r * 2 * (this.dpr || 1))));
+      if (canvas.width !== n) { canvas.width = n; canvas.height = n; }
+      gl.viewport(0, 0, n, n);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(uLon, this.centerLon / 360 + .5);
+      gl.uniform1f(uTilt, this.centerLat * DEG);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(canvas, cx - r, cy - r, r * 2, r * 2);
+      return;
+    }
+    const scale = Math.min(1, 900 / (r * 2 * (this.dpr || 1)));
+    const n = Math.max(64, Math.round(r * 2 * (this.dpr || 1) * scale));
     const tiltKey = Math.round(this.centerLat * 4);
     if (!this._discCache || this._discCache.n !== n || this._discCache.tiltKey !== tiltKey) {
       /* Per-disc-pixel texture row + longitude offset, cached per size
