@@ -186,6 +186,7 @@ export const JURISDICTIONS = {
   'Tunisia':                          { lat: 36.81,  lon: 10.18,   region: REGION.MEA,      tz: 1,    iso: 'TN' },
   'Tanzania':                         { lat: -6.79,  lon: 39.21,   region: REGION.MEA,      tz: 3,    iso: 'TZ' },
   'Uganda':                           { lat: 0.35,   lon: 32.58,   region: REGION.MEA,      tz: 3,    iso: 'UG' },
+  'Comoros':                          { lat: -11.65, lon: 43.87,  region: REGION.MEA,      tz: 3,    iso: 'KM' },
 };
 
 /* Label untuk bursa tanpa negara terdaftar */

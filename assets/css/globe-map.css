@@ -502,3 +502,23 @@ html.globe-fullview-lock { overflow: hidden; }
 .map-side .rank-name { font-weight: 750; }
 .map-side .rank-val,
 .map-side .rank-share { font-weight: 850; }
+
+/* Detail card close: icon-only X, 44px, top-right of the head row. */
+.detail-head .detail-close-btn {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.detail-head .detail-close-btn:hover { color: var(--ink); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.detail-head .detail-close-btn:active { transform: scale(.92) rotate(90deg); }
+.detail-head .detail-close-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

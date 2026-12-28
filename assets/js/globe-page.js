@@ -89,13 +89,17 @@ function renderDetail(row) {
       el('h3', {}, row.name),
       el('span', { class: 'pill' }, t('map.rankPill').replace('{rank}', String(rank))),
       el('span', { class: 'pill ghost' }, row.region),
-      el('button', {
-        class: 'btn sm ghost', type: 'button', onclick: () => {
-          map.selectedName = null;
-          map.render();
-          renderDetail(null);
-        },
-      }, t('common.close')),
+      (() => {
+        const btn = el('button', {
+          class: 'detail-close-btn', type: 'button', 'aria-label': t('common.close'), title: t('common.close'), onclick: () => {
+            map.selectedName = null;
+            map.render();
+            renderDetail(null);
+          },
+        });
+        btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+        return btn;
+      })(),
     ),
     el('div', { class: 'detail-stats' },
       stat(t('common.volume24h'), fmtUsd(row.volUsd)),
