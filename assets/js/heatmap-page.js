@@ -50,24 +50,55 @@ function caseRows(){return state.cases.filter(c=>c.peakMarketCapUsd>0&&(state.er
  return {...c,sym:c.symbol,vol:c.peakMarketCapUsd,mcap:cur||0,price:null,ch24h:dd,athPct:dd,_case:c,_live:!!live,_dd:dd};});}
 function survivalBg(c){const dd=c._dd; if(dd==null||c._case.currentStatus==='dead'&&dd<=-95)return '#7f1d1d';
  if(dd<=-95)return '#991b1b'; if(dd<=-70)return '#92400e'; if(dd<=-40)return '#475569'; return '#2563eb';}
-function closeSheet(){$('heatSheet').hidden=true;$('heatSheetBackdrop').hidden=true;}
+function closeSheet(){$('heatSheet').hidden=true;$('heatSheetBackdrop').hidden=true;sheetAnchor=null;}
 /* Anchor the detail popup to the clicked tile/button: remember the
    last pointer position, then place the sheet beside it (below,
    flipping above near the bottom edge), clamped in the viewport.
    Keyboard opens keep the default bottom-sheet position. */
 let lastPointer=null;
 document.addEventListener('pointerdown',(e)=>{lastPointer={x:e.clientX,y:e.clientY};},true);
+/* Place the sheet near the click but ALWAYS fully inside the visible
+   viewport (visualViewport on iOS, where innerHeight includes area
+   hidden behind the browser chrome): prefer below the click, flip
+   above only when it fully fits there, otherwise cap the height to
+   the space below/above and scroll inside — title + close button
+   stay visible immediately, never offscreen above. */
+function sheetPlacement(px,py,w,h,vw,vh,topMin){
+ const gap=12,margin=12;
+ const x=Math.min(Math.max(px-w/2,margin),Math.max(margin,vw-w-margin));
+ const belowTop=py+gap,belowSpace=vh-margin-belowTop;
+ const aboveSpace=py-gap-topMin;
+ let top,maxH;
+ if(h<=belowSpace){top=belowTop;maxH=h;}
+ else if(h<=aboveSpace){top=py-gap-h;maxH=h;}
+ else if(belowSpace>=aboveSpace&&belowSpace>=220){top=belowTop;maxH=belowSpace;}
+ else if(aboveSpace>=220){maxH=Math.min(h,aboveSpace);top=py-gap-maxH;}
+ else{top=topMin;maxH=vh-margin-topMin;}
+ top=Math.min(Math.max(top,topMin),Math.max(topMin,vh-margin-Math.min(maxH,h)));
+ return{x,top,maxH:Math.min(maxH,vh-margin-top)};
+}
+let sheetAnchor=null;
+function positionSheet(){
+ const sh=$('heatSheet');if(!sh||sh.hidden||!sheetAnchor)return;
+ const vv=window.visualViewport;
+ const vw=vv?vv.width:innerWidth,vh=vv?vv.height:innerHeight;
+ const ox=vv?vv.offsetLeft:0,oy=vv?vv.offsetTop:0;
+ const head=document.querySelector('.site-head');
+ const headBottom=head?head.getBoundingClientRect().bottom:0;
+ const topMin=Math.max(12,Math.min(headBottom+8,vh*0.35));
+ sh.style.maxHeight='';
+ const w=sh.offsetWidth,h=sh.offsetHeight;
+ const p=sheetPlacement(sheetAnchor.x-ox,sheetAnchor.y-oy,w,h,vw,vh,topMin);
+ sh.style.left=(ox+p.x)+'px';sh.style.top=(oy+p.top)+'px';
+ sh.style.maxHeight=p.maxH+'px';sh.scrollTop=0;
+}
 function openSheet(html){const sh=$('heatSheet');sh.innerHTML=`<button class="heat-sheet-x" type="button" aria-label="Close">×</button>${html}`;sh.hidden=false;$('heatSheetBackdrop').hidden=false;sh.querySelector('.heat-sheet-x').onclick=closeSheet;
- if(lastPointer){
-  sh.classList.add('is-anchored');
-  const w=sh.offsetWidth,h=sh.offsetHeight,vw=innerWidth,vh=innerHeight,gap=12;
-  let x=Math.min(Math.max(lastPointer.x-w/2,gap),Math.max(gap,vw-w-gap));
-  let y=lastPointer.y+gap;
-  if(y+h>vh-gap)y=lastPointer.y-h-gap;
-  y=Math.min(Math.max(y,gap),Math.max(gap,vh-h-gap));
-  sh.style.left=x+'px';sh.style.top=y+'px';
- }else{sh.classList.remove('is-anchored');sh.style.left='';sh.style.top='';}
+ if(lastPointer){sh.classList.add('is-anchored');sheetAnchor=lastPointer;positionSheet();
+  requestAnimationFrame(positionSheet);
+ }else{sh.classList.remove('is-anchored');sheetAnchor=null;sh.style.left='';sh.style.top='';sh.style.maxHeight='';}
  lastPointer=null;}
+window.addEventListener('resize',positionSheet);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',positionSheet);
 const esc=(x)=>String(x??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const sheetIcon=(src)=>/^https?:\/\//i.test(src||'')?`<img class="heat-sheet-icon" src="${esc(src)}" alt="" width="28" height="28" loading="lazy" onerror="this.remove()">`:'';
 function peekLive(coin){const c=matchCase(coin);const turn=coin.mcap?coin.vol/coin.mcap*100:null;
