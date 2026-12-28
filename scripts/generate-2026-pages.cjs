@@ -633,13 +633,15 @@ function template(item) {
     <img class="doc-logo" id="eventLogo" src="${item.logo}" alt="${item.name} logo" width="104" height="104" decoding="async">
     <h2 class="doc-title">${item.name} <span class="doc-sym">${item.symbol}</span></h2>
     <p class="doc-standfirst">${escapeHtml(item.article[0])}</p>
+    <div class="doc-meta-grid">
     <div class="doc-meta">
       <div><span>Launch</span><strong class="num">${date(item.launchAt)}</strong></div>
       <div class="is-emphasis"><span>$100M crossing</span><strong class="num">${date(item.crossedAt)}</strong></div>
       <div><span>Documented peak</span><strong class="num">${item.peak}</strong></div>
     </div>
-    <div class="doc-meta doc-meta-ath" id="athSnapshot" aria-live="polite"><div><span>Price ATH</span><strong>Checking…</strong></div><div><span>Launch → ATH</span><strong>Checking…</strong></div></div>
-    <div class="doc-meta" id="liveSnapshot" aria-live="polite"><div><span>Current snapshot</span><strong>Checking…</strong></div></div>
+    <div class="doc-meta doc-meta-ath" id="athSnapshot" aria-live="polite"><div><span>Peak FDV</span><strong>Checking…</strong></div><div><span>Price ATH</span><strong>Checking…</strong></div><div><span>Launch → ATH</span><strong>Checking…</strong></div></div>
+    <div class="doc-meta" id="liveSnapshot" aria-live="polite"><div><span>Current market cap</span><strong>Checking…</strong></div><div><span>Price · 24h</span><strong>Checking…</strong></div></div>
+    </div>
   </header>
 
   <section class="token-lore-section" id="tokenLore" aria-label="Token lore"></section>

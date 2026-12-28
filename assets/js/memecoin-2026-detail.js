@@ -28,6 +28,22 @@ const fmtDate = (value) => new Intl.DateTimeFormat(localeTag(), {
   timeZone: 'UTC',
 }).format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value));
 
+
+/* Existing generated dossiers have three sibling .doc-meta groups
+   (static facts, ATH, live). Wrap them into one aligned grid so the
+   eight metrics pair evenly with equal-height rows and no empty column.
+   Newer generated pages already carry the wrapper. */
+function alignDossierGrid() {
+  const ath = $('athSnapshot');
+  const live = $('liveSnapshot');
+  if (!ath || !live || ath.closest('.doc-meta-grid')) return;
+  const statik = ath.previousElementSibling;
+  if (!statik?.classList.contains('doc-meta')) return;
+  const grid = el('div', { class: 'doc-meta-grid' });
+  statik.before(grid);
+  grid.append(statik, ath, live);
+}
+
 async function fetchRecords() {
   const response = await fetch('/api/market/?resource=meme2026', {
     headers: { accept: 'application/json' },
@@ -39,6 +55,7 @@ async function fetchRecords() {
 }
 
 function renderCurrent(data) {
+  alignDossierGrid();
   const record = data.events.find((event) => event.id === slug);
   if (!record) throw new Error('This research record was not found');
   eventRecord = record;
@@ -58,6 +75,11 @@ function renderCurrent(data) {
   if (athSnapshot) {
     athSnapshot.replaceChildren(
       el('div', {},
+        el('span', {}, 'Peak FDV'),
+        el('strong', { class: 'num' }, record.peakFdv?.value ? fmtUsd(record.peakFdv.value) : 'Unavailable'),
+        el('small', {}, record.peakFdv ? 'Derived: ATH × total supply' : 'No sourced supply'),
+      ),
+      el('div', {},
         el('span', {}, 'Price ATH'),
         el('strong', { class: 'num' }, ath ? fmtPrice(ath.price) : 'Unavailable'),
         ath?.at ? el('small', {}, fmtDate(ath.at)) : null,
@@ -68,11 +90,6 @@ function renderCurrent(data) {
           ? `${ath.daysFromLaunch} days`
           : 'Unavailable'),
         el('small', {}, ath ? 'UTC calendar days · ATH record' : 'No sourced ATH date'),
-      ),
-      el('div', {},
-        el('span', {}, 'Peak FDV'),
-        el('strong', { class: 'num' }, record.peakFdv?.value ? fmtUsd(record.peakFdv.value) : 'Unavailable'),
-        el('small', {}, record.peakFdv ? 'Derived: ATH × total supply' : 'No sourced supply'),
       ),
     );
   }
