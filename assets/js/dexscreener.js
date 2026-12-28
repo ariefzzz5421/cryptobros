@@ -53,10 +53,20 @@ function ensureDexLogoStyles() {
   style.id = 'dex-logo-styles';
   style.textContent = `
 .dex-chart-copy.dex-logo-only{display:flex;justify-content:center;padding:6px 0 2px}
-.dex-logo-link{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;transition:transform .18s ease}
+.dex-logo-link{position:relative;display:grid;place-items:center;width:72px;height:72px;border-radius:16px;transition:transform .18s ease}
 .dex-logo-link:hover,.dex-logo-link:focus-visible{transform:translateY(-1px) scale(1.04)}
-.dex-logo-img{width:44px;height:44px;object-fit:contain}
+.dex-logo-img{width:52px;height:52px;object-fit:contain;position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.dex-logo-link{transition:none}}
+.dex-chart-copy.dex-logo-only{position:relative;overflow:hidden}
+.dex-claw{position:absolute;inset:0;pointer-events:none}
+.dex-claw i{position:absolute;top:-18%;height:140%;width:7px;border-radius:99px;background:linear-gradient(180deg,transparent,rgba(148,196,255,.55) 30%,rgba(255,255,255,.85) 50%,rgba(148,196,255,.25) 72%,transparent);transform:rotate(24deg);filter:blur(.4px);animation:dex-claw-swipe 3.6s ease-in-out infinite}
+.dex-claw i:nth-child(1){left:calc(50% - 58px)}
+.dex-claw i:nth-child(2){left:calc(50% - 38px);animation-delay:.12s;width:9px}
+.dex-claw i:nth-child(3){left:calc(50% + 34px);animation-delay:.24s}
+.dex-claw i:nth-child(4){left:calc(50% + 54px);animation-delay:.36s;width:6px}
+@keyframes dex-claw-swipe{0%,72%,100%{opacity:.35;translate:0 -4%}82%{opacity:1;translate:0 5%}}
+@media (prefers-reduced-motion:reduce){.dex-claw i{animation:none;opacity:.4}}
+
 `;
   document.head.append(style);
 }
@@ -79,12 +89,14 @@ export function renderDexScreenerChart(holder, pair, tokenName, launchPayload = 
   }
 
   const url = pairUrl(resolvedPair);
-  copy.append(el('a', {
+  const claw = el('span', { class: 'dex-claw', 'aria-hidden': 'true' },
+    el('i'), el('i'), el('i'), el('i'));
+  copy.append(claw, el('a', {
     class: 'dex-logo-link', href: url, target: '_blank', rel: 'noreferrer',
     'aria-label': `Open ${tokenName} on DEX Screener`, title: 'DEX Screener',
   }, el('img', {
     class: 'dex-logo-img', src: '/assets/img/sources/dexscreener.ico', alt: '',
-    width: '44', height: '44', loading: 'lazy', decoding: 'async',
+    width: '52', height: '52', loading: 'lazy', decoding: 'async',
   })));
 
   const facts = snapshotFacts(resolvedPair);
