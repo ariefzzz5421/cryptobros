@@ -182,10 +182,7 @@ export class GlobeMap {
     box.hidden = true;
     box.innerHTML = '<span>FLYING TO</span><strong></strong>';
     holder.append(box);
-    const credit = document.createElement('div');
-    credit.className = 'globe-imagery-credit';
-    credit.textContent = 'Imagery: NASA';
-    holder.append(credit);
+    /* Imagery source: NASA Blue Marble (kept in code, not displayed). */
     this.flyingBox = box;
   }
 
@@ -226,7 +223,7 @@ export class GlobeMap {
     name.textContent = row.name;
     const meta = document.createElement('span');
     meta.className = 'globe-selected-meta';
-    meta.textContent = `${fmtUsdShort(row.volUsd)} · ${selected ? 'selected' : 'largest volume'}`;
+    meta.textContent = selected ? fmtUsdShort(row.volUsd) : `${fmtUsdShort(row.volUsd)} · largest volume`;
     this.selectedPill.append(name, meta);
     this.selectedPill.hidden = false;
   }
@@ -1009,14 +1006,26 @@ export function attachFullscreenToggle(holder, panel) {
   }
   button.dataset.fullscreenWired = 'true';
 
-  const nativeRequest = typeof panel.requestFullscreen === 'function'
-    ? () => panel.requestFullscreen()
-    : (typeof panel.webkitRequestFullscreen === 'function'
-      ? () => panel.webkitRequestFullscreen()
+  /* Full view = the globe holder itself fills the whole screen
+     (not the panel with ranking), close chip rides inside it. */
+  const nativeRequest = typeof holder.requestFullscreen === 'function'
+    ? () => holder.requestFullscreen()
+    : (typeof holder.webkitRequestFullscreen === 'function'
+      ? () => holder.webkitRequestFullscreen()
       : null);
-  const inNative = () => document.fullscreenElement === panel
-    || document.webkitFullscreenElement === panel;
-  const inCssView = () => panel.classList.contains('is-fullview');
+  const inNative = () => document.fullscreenElement === holder
+    || document.webkitFullscreenElement === holder;
+  const inCssView = () => holder.classList.contains('is-fullview');
+  let closeBtn = holder.querySelector('.globe-fullview-close');
+  if (!closeBtn) {
+    closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'globe-fullview-close';
+    closeBtn.setAttribute('aria-label', 'Close full view');
+    closeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+    closeBtn.hidden = true;
+    holder.append(closeBtn);
+  }
   const isActive = () => inNative() || inCssView();
 
   const sync = () => {
@@ -1024,18 +1033,23 @@ export function attachFullscreenToggle(holder, panel) {
     button.innerHTML = active ? FULLSCREEN_MINIMIZE : FULLSCREEN_MAXIMIZE;
     button.setAttribute('aria-label', active ? 'Exit full view' : 'View globe full screen');
     button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    closeBtn.hidden = !active;
   };
   const enterCssView = () => {
-    panel.classList.add('is-fullview');
+    holder.classList.add('is-fullview');
     document.documentElement.classList.add('globe-fullview-lock');
     sync();
   };
   const exitCssView = () => {
-    panel.classList.remove('is-fullview');
+    holder.classList.remove('is-fullview');
     document.documentElement.classList.remove('globe-fullview-lock');
     sync();
   };
 
+  closeBtn.addEventListener('click', () => {
+    if (inNative()) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+    else if (inCssView()) exitCssView();
+  });
   button.addEventListener('click', () => {
     if (inNative()) {
       (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);

@@ -445,3 +445,60 @@ html.globe-fullview-lock { overflow: hidden; }
   .map-holder .globe-selected-pill { top: 10px; left: 10px; font-size: 12px; }
   .globe-holder .globe-hud { top: 52px; left: 10px; }
 }
+
+/* Full view: globe fills the entire screen ------------------------------
+   The holder (not the panel) goes fullscreen / fixed inset 0, canvas
+   stretches to 100dvh, legend overlays the bottom, close chip top-right.
+   ResizeObserver redraws HD at the new size. */
+.globe-holder:fullscreen,
+.globe-holder.is-fullview {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding-bottom: 0;
+  background: var(--plane);
+}
+.globe-holder:fullscreen #mapCanvas,
+.globe-holder.is-fullview #mapCanvas {
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+}
+.globe-holder:fullscreen .map-legend,
+.globe-holder.is-fullview .map-legend { bottom: 16px; }
+.globe-fullview-close {
+  position: absolute;
+  z-index: 20;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  background: rgba(5, 12, 24, .78);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+.globe-fullview-close[hidden] { display: none; }
+.globe-fullview-close:active { transform: scale(.94); }
+.globe-fullview-close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Bold tegas: pill, volume scale, ranking header + numbers. */
+.map-holder .globe-selected-pill { font-weight: 800; }
+.map-holder .globe-selected-pill strong { font-weight: 850; }
+.map-holder .globe-selected-meta { font-weight: 800; color: rgba(255, 255, 255, .92); }
+.globe-holder .map-legend .legend-title,
+.globe-holder .map-legend .legend-end { font-weight: 850; letter-spacing: .04em; }
+.globe-ranking-head h3,
+.globe-ranking-head span { font-weight: 850; }
+.map-side .rank-n,
+.map-side .rank-name { font-weight: 750; }
+.map-side .rank-val,
+.map-side .rank-share { font-weight: 850; }
