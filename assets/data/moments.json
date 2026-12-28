@@ -100,6 +100,20 @@
    "icon": "eth"
   },
   {
+   "id": "bitfinex-hack-2016",
+   "date": "2016-08-02",
+   "title": "Bitfinex loses 119,754 BTC to hackers",
+   "category": "Collapse",
+   "summary": "Attackers drained about 119,754 BTC \u2014 roughly $72 million then \u2014 from Bitfinex multisig wallets in over 2,000 unauthorized transactions.",
+   "detail": "Bitfinex spread the loss across users and issued debt tokens, later repaid. In 2022 US authorities seized about 94,000 of the stolen BTC, then worth $3.6 billion.",
+   "source": {
+    "label": "US DOJ \u2014 Bitfinex hack seizure",
+    "url": "https://www.globalsecurity.org/security/library/news/2022/02/sec-220208-doj01.htm",
+    "kind": "official"
+   },
+   "icon": "bitfinex"
+  },
+  {
    "id": "bitcoin-cash-fork",
    "date": "2017-08-01",
    "title": "Bitcoin Cash splits from Bitcoin",
@@ -155,6 +169,21 @@
     "kind": "reference"
    },
    "icon": "btc"
+  },
+  {
+   "id": "coincheck-hack-2018",
+   "date": "2018-01-26",
+   "title": "Coincheck loses $534 million in NEM heist",
+   "category": "Collapse",
+   "summary": "Hackers stole about 523 million NEM, worth roughly $534 million, from Coincheck's single-signature hot wallet \u2014 the largest crypto theft at the time.",
+   "detail": "The Japanese exchange kept customer NEM online without multisig protection. Coincheck repaid about 260,000 affected users from its own funds.",
+   "source": {
+    "label": "Cointelegraph \u2014 Coincheck report to Japan FSA",
+    "url": "https://cointelegraph.com/news/coincheck-delivers-report-to-japans-fsa",
+    "kind": "press"
+   },
+   "icon": "coincheck",
+   "country": "jp"
   },
   {
    "id": "covid-crash-zirp",
@@ -229,6 +258,20 @@
    "icon": "eth"
   },
   {
+   "id": "poly-network-hack-2021",
+   "date": "2021-08-10",
+   "title": "Poly Network drained of $611 million",
+   "category": "Collapse",
+   "summary": "An attacker exploited Poly Network's cross-chain contracts to drain about $611 million across Ethereum, BSC and Polygon \u2014 then the largest DeFi theft ever.",
+   "detail": "The hacker, dubbed 'Mr. White Hat', returned virtually all of the funds over the following two weeks after a public on-chain negotiation.",
+   "source": {
+    "label": "Infosecurity Magazine \u2014 Poly Network funds returned",
+    "url": "https://www.infosecurity-magazine.com/news/poly-network-hacker-returns/",
+    "kind": "press"
+   },
+   "icon": "polynetwork"
+  },
+  {
    "id": "el-salvador-legal-tender",
    "date": "2021-09-07",
    "title": "El Salvador makes Bitcoin legal tender",
@@ -272,6 +315,34 @@
    "icon": "btc"
   },
   {
+   "id": "wormhole-hack-2022",
+   "date": "2022-02-02",
+   "title": "Wormhole bridge exploited for $325 million",
+   "category": "Collapse",
+   "summary": "A signature-verification flaw let an attacker mint 120,000 wrapped ETH on Solana \u2014 about $325 million \u2014 with no ETH locked behind it.",
+   "detail": "Jump Crypto replaced the missing 120,000 ETH within a day, re-backing every wrapped ETH and making users whole.",
+   "source": {
+    "label": "OAK \u2014 Wormhole exploit analysis",
+    "url": "https://onchainattack.org/document/examples/2022-02-wormhole/",
+    "kind": "research"
+   },
+   "icon": "wormhole"
+  },
+  {
+   "id": "ronin-bridge-hack-2022",
+   "date": "2022-03-23",
+   "title": "Ronin bridge drained of $625 million",
+   "category": "Collapse",
+   "summary": "Attackers holding five of nine Ronin validator keys withdrew 173,600 ETH and 25.5 million USDC, about $625 million \u2014 the largest bridge hack on record.",
+   "detail": "The theft from Axie Infinity's Ronin bridge went unnoticed for six days. The FBI attributed it to North Korea's Lazarus Group.",
+   "source": {
+    "label": "OAK \u2014 Ronin bridge exploit analysis",
+    "url": "https://onchainattack.org/document/examples/2022-03-ronin-bridge/",
+    "kind": "research"
+   },
+   "icon": "ronin"
+  },
+  {
    "id": "terra-luna-collapse",
    "date": "2022-05-09",
    "title": "Terra/LUNA death spiral begins",
@@ -312,6 +383,20 @@
     "kind": "official"
    },
    "icon": "eth"
+  },
+  {
+   "id": "bnb-chain-bridge-hack-2022",
+   "date": "2022-10-06",
+   "title": "BNB Chain bridge forged for $570 million",
+   "category": "Collapse",
+   "summary": "Forged proofs on the BSC Token Hub bridge minted 2 million BNB, about $570 million, from nothing; validators halted BNB Smart Chain to contain it.",
+   "detail": "Most of the minted BNB was frozen on the paused chain; roughly $100 million escaped to other networks before the halt.",
+   "source": {
+    "label": "TechCrunch \u2014 BNB Chain bridge hack",
+    "url": "https://techcrunch.com/2022/10/07/blockchain-bridge-hack/?scid=hATV2G9zgKZE",
+    "kind": "press"
+   },
+   "icon": "bnb"
   },
   {
    "id": "ftx-bankruptcy",
@@ -413,6 +498,20 @@
     "kind": "official"
    },
    "icon": "trump"
+  },
+  {
+   "id": "bybit-hack-2025",
+   "date": "2025-02-21",
+   "title": "Bybit suffers $1.5 billion hack",
+   "category": "Collapse",
+   "summary": "Attackers redirected about 401,000 ETH and stETH worth roughly $1.5 billion from Bybit's cold wallet \u2014 the largest crypto heist at the time.",
+   "detail": "A compromised Safe{Wallet} signing interface tricked Bybit's signers into approving the drain. The FBI attributed the theft to North Korea's TraderTraitor group.",
+   "source": {
+    "label": "BleepingComputer \u2014 FBI confirms Bybit heist",
+    "url": "https://www.bleepingcomputer.com/news/security/fbi-confirms-lazarus-hackers-were-behind-15b-bybit-crypto-heist/",
+    "kind": "press"
+   },
+   "icon": "bybit"
   },
   {
    "id": "us-strategic-bitcoin-reserve",
