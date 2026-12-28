@@ -100,6 +100,20 @@
    "icon": "eth"
   },
   {
+   "id": "second-bitcoin-halving",
+   "date": "2016-07-09",
+   "title": "Second halving cuts reward to 12.5 BTC",
+   "category": "Upgrade",
+   "summary": "At block 420,000 the block subsidy halved from 25 to 12.5 BTC, bringing 75% of the 21 million supply into circulation.",
+   "detail": "Daily new issuance fell to about 1,800 BTC. The second halving came during Bitcoin's recovery from the Mt. Gox era, ahead of the 2017 bull market.",
+   "source": {
+    "label": "Blockstream \u2014 What is the Bitcoin halving?",
+    "url": "https://help.blockstream.com/education/economics/bitcoin-economics/what-is-the-bitcoin-halving",
+    "kind": "official"
+   },
+   "icon": "btc"
+  },
+  {
    "id": "bitfinex-hack-2016",
    "date": "2016-08-02",
    "title": "Bitfinex loses 119,754 BTC to hackers",
@@ -198,6 +212,20 @@
     "kind": "press"
    },
    "icon": "us"
+  },
+  {
+   "id": "third-bitcoin-halving",
+   "date": "2020-05-11",
+   "title": "Third halving cuts reward to 6.25 BTC",
+   "category": "Upgrade",
+   "summary": "At block 630,000 the block subsidy halved from 12.5 to 6.25 BTC, with 87.5% of the 21 million supply already mined.",
+   "detail": "Daily new issuance fell to about 900 BTC, two months after the COVID crash and months before institutions began buying bitcoin as a treasury asset.",
+   "source": {
+    "label": "Blockstream \u2014 What is the Bitcoin halving?",
+    "url": "https://help.blockstream.com/education/economics/bitcoin-economics/what-is-the-bitcoin-halving",
+    "kind": "official"
+   },
+   "icon": "btc"
   },
   {
    "id": "tesla-bitcoin-buy",
