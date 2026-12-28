@@ -91,7 +91,7 @@ export function renderTreemap(container, coins, {
           width: '30',
           height: '30',
           loading: 'lazy',
-          onerror: (event) => { event.currentTarget.hidden = true; },
+          referrerpolicy: 'no-referrer', onerror: (event) => { const m=document.createElement('span'); m.className=event.currentTarget.className; m.style.cssText='display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.18);font-weight:800'; m.textContent=(c.sym||'?').slice(0,1); event.currentTarget.replaceWith(m); },
         }) : null,
         el('span', { class: 'tile-sym' }, c.sym),
         el('span', { class: 'tile-pct' }, fmtPct(pct, 1)),
@@ -106,7 +106,7 @@ export function renderTreemap(container, coins, {
           width: '18',
           height: '18',
           loading: 'lazy',
-          onerror: (event) => { event.currentTarget.hidden = true; },
+          referrerpolicy: 'no-referrer', onerror: (event) => { const m=document.createElement('span'); m.className=event.currentTarget.className; m.style.cssText='display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.18);font-weight:800'; m.textContent=(c.sym||'?').slice(0,1); event.currentTarget.replaceWith(m); },
         }) : null,
         el('span', { class: 'tile-sym sm' }, c.sym),
         el('span', { class: 'tile-pct sm' }, fmtPct(pct, 0)),
@@ -120,7 +120,7 @@ export function renderTreemap(container, coins, {
       tooltip.innerHTML = `
         <div class="tip-head">
           ${image
-    ? `<img class="tip-logo" src="${escapeHtml(image)}" alt="" width="24" height="24">`
+    ? `<img class="tip-logo" src="${escapeHtml(image)}" alt="" width="24" height="24" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;tip-dot&quot; style=&quot;background:${bg}&quot;></span>'">`
     : `<span class="tip-dot" style="background:${bg}"></span>`}
           <strong>${escapeHtml(c.name)}</strong>
           <span class="tip-rank">${escapeHtml(c.sym)}</span>
@@ -228,7 +228,7 @@ export function renderCoinTable(container, coins, limit = 40, { onSelect, hrefFo
           width: '24',
           height: '24',
           loading: 'lazy',
-          onerror: (event) => { event.currentTarget.hidden = true; },
+          referrerpolicy: 'no-referrer', onerror: (event) => { const m=document.createElement('span'); m.className=event.currentTarget.className; m.style.cssText='display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.18);font-weight:800'; m.textContent=(c.sym||'?').slice(0,1); event.currentTarget.replaceWith(m); },
         }) : null,
         el('span', {},
           el('strong', {}, c.sym),

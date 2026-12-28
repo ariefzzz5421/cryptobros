@@ -1004,14 +1004,7 @@ function renderPeakFooter() {
   host.replaceChildren(
     el('span', { class: 'nftm-source' },
       el('img', { class: 'chart-source-logo', src: '/assets/img/sources/coingecko.svg', alt: '', width: 16, height: 16, loading: 'lazy', decoding: 'async', onerror: (e) => e.currentTarget.remove() }),
-      el('span', {}, `${t('common.source')}: ${state.mcap.provider || '—'} (2020–Oct 2021: Dogecoin-only proxy)`)),
-    stale
-      ? el('span', { class: 'nftm-snapshot-badge num' }, `${t('common.snapshot')} · ${fmtMs(asOfMs)}`)
-      : null,
-    anchor
-      ? el('span', { class: 'nftm-peak-meta num' },
-        `${t('nft.anchorPeak')} · ${fmtMs(Date.parse(`${anchor.date}T00:00:00Z`))} · ${fmtUsdShort(anchor.totalMarketCapUsd)}`)
-      : null,
+      el('span', {}, 'Source: CoinGecko')),
   );
 }
 

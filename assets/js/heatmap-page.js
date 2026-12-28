@@ -104,11 +104,19 @@ function openSheet(html){const sh=$('heatSheet');sh.innerHTML=`<button class="he
 window.addEventListener('resize',positionSheet);
 if(window.visualViewport)window.visualViewport.addEventListener('resize',positionSheet);
 const esc=(x)=>String(x??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const sheetIcon=(src)=>/^https?:\/\//i.test(src||'')?`<img class="heat-sheet-icon" src="${esc(src)}" alt="" width="28" height="28" loading="lazy" onerror="this.remove()">`:'';
+/* Icon fallback chain: live image -> case logo -> registry logo ->
+   monogram tile, so the sheet title never shows an empty slot
+   (e.g. BinanceLife, whose CoinGecko image can fail to load). */
+const sheetIcon=(srcs,sym='')=>{
+ const list=[...new Set((Array.isArray(srcs)?srcs:[srcs]).filter(x=>/^(https?:\/\/|\/)/i.test(x||'')))];
+ const mono=`<span class="heat-sheet-icon" style="display:grid;place-items:center;background:var(--surface-2,#1e293b);font-size:13px;font-weight:800">${esc(String(sym||'?').slice(0,1).toUpperCase())}</span>`;
+ if(!list.length)return mono;
+ return `<img class="heat-sheet-icon" src="${esc(list[0])}" data-fb="${esc(list.slice(1).map(encodeURIComponent).join('|'))}" data-mono="${esc(String(sym||'?').slice(0,1).toUpperCase())}" alt="" width="28" height="28" referrerpolicy="no-referrer" onerror="const f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.dataset.fb=f.slice(1).join('|');this.src=decodeURIComponent(f[0]);}else{const m=document.createElement('span');m.className='heat-sheet-icon';m.style.cssText='display:grid;place-items:center;background:var(--surface-2,#1e293b);font-size:13px;font-weight:800';m.textContent=this.dataset.mono;this.replaceWith(m);}">`;
+};
 function peekLive(coin){const c=matchCase(coin);const turn=coin.mcap?coin.vol/coin.mcap*100:null;
  const then=c?`<h4>Then vs Now</h4><dl class="tip-grid"><dt>Peak era</dt><dd>${esc(String(c.peakDate||'—').slice(0,4))}</dd><dt>Peak MCap</dt><dd class="num">${fmtUsd(c.peakMarketCapUsd)}</dd><dt>Current vs Peak</dt><dd class="num">${c.peakMarketCapUsd&&coin.mcap?fmtPct((coin.mcap/c.peakMarketCapUsd-1)*100,1):'—'}</dd></dl>`:'';
- openSheet(`<h3 class="heat-sheet-title">${sheetIcon(coin.image||c?.logo)}<span class="heat-sheet-name">${esc(coin.name)} <span>${esc(coin.sym)}</span></span></h3><dl class="tip-grid"><dt>MCap</dt><dd class="num">${fmtUsd(coin.mcap)}</dd><dt>24h Vol</dt><dd class="num">${fmtUsd(coin.vol)}</dd><dt>Vol/MCap</dt><dd class="num">${turn==null?'—':turn.toFixed(2)+'%'}</dd><dt>Price %</dt><dd class="num">${fmtPct(coin[CHANGE_FIELDS[state.changeField].key],1)}</dd><dt>% from ATH</dt><dd class="num">${fmtPct(coin.athPct,1)}</dd></dl>${then}<div class="heat-sheet-actions">${caseBtn(c)}<a class="command-link" href="${tokenDetailHref(coin)}">Token page →</a></div>`);}
-function peekCase(row){const c=row._case;const live=state.coins.find(x=>(c.coingeckoId&&x.id===c.coingeckoId)||(norm(x.sym)===norm(c.symbol)&&norm(x.name)===norm(c.name)));openSheet(`<h3 class="heat-sheet-title">${sheetIcon(c.logo||live?.image)}<span class="heat-sheet-name">${esc(c.name)} <span>${esc(c.symbol)}</span></span></h3><dl class="tip-grid"><dt>Peak Date</dt><dd>${esc(c.peakDate||'—')}</dd><dt>Peak MCap</dt><dd class="num">${fmtUsd(c.peakMarketCapUsd)}</dd><dt>Chain</dt><dd>${esc(c.chain||'—')}</dd><dt>Survival</dt><dd>${row._live?'Still in live Top-40':row._dd==null?'Unmatched / Inactive':fmtPct(row._dd,1)+' vs peak'}</dd></dl><p class="heat-sheet-note">${esc(c.studyNote||c.currentStatus||'')}</p><div class="heat-sheet-actions">${caseBtn(c)}</div>`);}
+ openSheet(`<h3 class="heat-sheet-title">${sheetIcon([coin.image,c?.image,c?.logo,findToken({id:coin.id})?.logo],coin.sym)}<span class="heat-sheet-name">${esc(coin.name)} <span>${esc(coin.sym)}</span></span></h3><dl class="tip-grid"><dt>MCap</dt><dd class="num">${fmtUsd(coin.mcap)}</dd><dt>24h Vol</dt><dd class="num">${fmtUsd(coin.vol)}</dd><dt>Vol/MCap</dt><dd class="num">${turn==null?'—':turn.toFixed(2)+'%'}</dd><dt>Price %</dt><dd class="num">${fmtPct(coin[CHANGE_FIELDS[state.changeField].key],1)}</dd><dt>% from ATH</dt><dd class="num">${fmtPct(coin.athPct,1)}</dd></dl>${then}<div class="heat-sheet-actions">${caseBtn(c)}<a class="command-link" href="${tokenDetailHref(coin)}">Token page →</a></div>`);}
+function peekCase(row){const c=row._case;const live=state.coins.find(x=>(c.coingeckoId&&x.id===c.coingeckoId)||(norm(x.sym)===norm(c.symbol)&&norm(x.name)===norm(c.name)));openSheet(`<h3 class="heat-sheet-title">${sheetIcon([c.image,c.logo,live?.image,findToken({id:c.coingeckoId||c.id})?.logo],c.symbol)}<span class="heat-sheet-name">${esc(c.name)} <span>${esc(c.symbol)}</span></span></h3><dl class="tip-grid"><dt>Peak Date</dt><dd>${esc(c.peakDate||'—')}</dd><dt>Peak MCap</dt><dd class="num">${fmtUsd(c.peakMarketCapUsd)}</dd><dt>Chain</dt><dd>${esc(c.chain||'—')}</dd><dt>Survival</dt><dd>${row._live?'Still in live Top-40':row._dd==null?'Unmatched / Inactive':fmtPct(row._dd,1)+' vs peak'}</dd></dl><p class="heat-sheet-note">${esc(c.studyNote||c.currentStatus||'')}</p><div class="heat-sheet-actions">${caseBtn(c)}</div>`);}
 /* ============================================================
    Total memecoin market cap chart (akk 26 Dec 2026): the Cases
    card brought to the top of /heatmap/ — historical CoinGecko
@@ -197,20 +205,7 @@ function renderHeatMcap(){
       :d.toLocaleDateString('en-US',{month:'short',year:'2-digit',timeZone:'UTC'});
     svg.append(mk('line',{class:'chart-grid-line',x1:x,x2:x,y1:view.top,y2:view.top+view.plotH}),
       mk('text',{class:'chart-axis-label',x,y:height-8,'text-anchor':'middle'},lab));}
-  if(hm.scale==='bar'){
-    /* Same readings as bars: one bar per monthly point (live point
-       included), honest values on the linear domain, selected and
-       live bars highlighted; scrub/hero/chip logic unchanged. */
-    const baseY=view.top+view.plotH;
-    const spacing=view.plotW*(26298e5/(t1-t0));
-    const barW=Math.max(2,Math.min(14,spacing*0.72));
-    pts.forEach((p,i)=>{
-      const y=yFor(p.v);
-      plot.append(mk('rect',{class:`heat-mcap-bar${i===hm.sel?' is-selected':''}${p.live?' is-live':''}`,
-        x:Math.min(Math.max(xFor(p.t)-barW/2,view.left),view.left+view.plotW-barW).toFixed(1),y:y.toFixed(1),width:barW.toFixed(1),
-        height:Math.max(1,baseY-y).toFixed(1),rx:Math.min(2,barW/2)}));
-    });
-  }else{
+  {
     let line='';pts.forEach((p,i)=>{line+=`${i?'L':'M'}${xFor(p.t).toFixed(1)} ${yFor(p.v).toFixed(1)}`;});
     plot.append(mk('path',{class:'peak-area',d:`${line}L${(view.left+view.plotW).toFixed(1)} ${view.top+view.plotH}L${view.left} ${view.top+view.plotH}Z`,fill:'url(#heat-mcap-gradient)'}),
       mk('path',{class:'moment-line peak-line',d:line}));
@@ -312,10 +307,7 @@ function renderHeatMcap(){
     if(e.key==='ArrowLeft'){hm.follow=false;hm.sel=Math.max(0,hm.sel-1);renderHeatMcap();e.preventDefault();}
     if(e.key==='ArrowRight'){hm.sel=Math.min(pts.length-1,hm.sel+1);hm.follow=hm.sel===pts.length-1;renderHeatMcap();e.preventDefault();}});
   host.replaceChildren(svg);
-  const anchor=hm.meta?.anchor;
-  foot.innerHTML=`<span class="nftm-source"><img src="/assets/img/sources/coingecko.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Source: CoinGecko — Meme (Tokens) category (2020–Oct 2021: Dogecoin-only proxy)</span>`
-    +`<span class="nftm-snapshot num">${terminal.live?'Live full-category total · history snapshot':'Snapshot'} · ${hm.meta?.asOf?hmFmtDate(Date.parse(hm.meta.asOf+'T00:00:00Z')):'—'}</span>`
-    +(anchor?`<span class="nftm-peak-meta num">All-time peak · ${hmFmtDate(Date.parse(anchor.date+'T00:00:00Z'))} · ${fmtUsd(anchor.totalMarketCapUsd)}</span>`:'');
+  foot.innerHTML=`<span class="nftm-source"><img src="/assets/img/sources/coingecko.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Source: CoinGecko</span>`;
 }
 async function loadHeatMcap(force=false){
   try{
