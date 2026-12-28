@@ -8,6 +8,7 @@ import { chainIcon } from './chain-icons.js';
 import { selectBox } from './select-box.js';
 import { t, localeTag } from './i18n.js';
 import { inlineErrorState } from './brand-motion.js';
+import { fetchMemeMarket } from './datasource.js';
 
 const $ = (id) => document.getElementById(id);
 /* Inline stroke icons for the Memecoin Case controls — one small
@@ -50,6 +51,7 @@ function xLogoIcon() {
 const state = {
   data: null,
   mcap: null, // total memecoin market-cap series (memecoin-market-cap.json)
+  liveMcap: null, // live CoinGecko category total, same feed as /heatmap/
   filters: { chain: 'all', era: 'all', status: 'all', q: '' },
   sort: { key: 'peak', dir: -1 },
   boardLimit: 20,
@@ -104,7 +106,7 @@ function renderKpis() {
   const latest = pk.steps?.[pk.steps.length - 1];
   $('kpiTotal').textContent = latest ? fmtUsd(latest.v) : 'N/A';
   $('kpiUpdated').textContent = latest
-    ? `${t('common.snapshot')}: ${fmtMs(latest.t)}`
+    ? `${latest.live ? (state.liveMcap?.isCategoryTotal === false ? 'Basket' : 'LIVE') : t('common.snapshot')}: ${fmtMs(latest.t)}`
     : '';
   renderPeakFooter();
 }
@@ -525,7 +527,17 @@ function buildPeakSteps() {
     .filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v) && v > 0)
     .sort((a, b) => a[0] - b[0])
     .filter(([t]) => (seen.has(t) ? false : (seen.add(t), true)))
-    .map(([t, v]) => ({ t, v }));
+    .map(([t, v]) => ({ t, v, live: false }));
+  /* Live terminal point from the same CoinGecko category feed the
+     /heatmap/ chart ends on, so both surfaces show the same
+     current total; the baked series alone ends at its snapshot
+     date and is labelled Snapshot when live is unavailable. */
+  const lv = state.liveMcap?.marketCapUsd;
+  if (Number.isFinite(lv) && lv > 0 && pk.steps.length) {
+    const now = Date.now();
+    if (now > pk.steps[pk.steps.length - 1].t) pk.steps.push({ t: now, v: lv, live: true });
+    else pk.steps[pk.steps.length - 1] = { ...pk.steps[pk.steps.length - 1], v: lv, live: true };
+  }
   if (pk.selected < 0 || pk.selected >= pk.steps.length) pk.selected = pk.steps.length - 1;
 }
 function pkBaseWindow() {
@@ -975,7 +987,8 @@ function renderPeakHero(stepOverride) {
       class: `nftm-hero-delta num ${delta > 0 ? 'is-up' : delta < 0 ? 'is-down' : 'is-flat'}`,
       title: first ? `vs ${fmtMs(first.t)}` : '',
     }, delta == null ? '—' : `${delta > 0 ? '+' : ''}${delta.toFixed(1)}%`),
-    el('span', { class: 'nftm-hero-date num' }, fmtMs(step.t)),
+    step.live ? el('span', { class: 'nftm-snapshot-badge num' }, state.liveMcap?.isCategoryTotal === false ? 'BASKET' : 'LIVE') : null,
+    el('span', { class: 'nftm-hero-date num' }, `${step.live ? 'Now · ' : ''}${fmtMs(step.t)}`),
   );
 }
 
@@ -1254,7 +1267,8 @@ function render() {
 
 async function init() {
   bindPeakScaleToggle();
-  const [study, mcap] = await Promise.allSettled([fetchStudy(), fetchMcap()]);
+  const [study, mcap, live] = await Promise.allSettled([fetchStudy(), fetchMcap(), fetchMemeMarket()]);
+  if (live.status === 'fulfilled' && live.value) state.liveMcap = live.value;
   if (mcap.status === 'fulfilled') {
     state.mcap = mcap.value;
     buildPeakSteps();
@@ -1303,7 +1317,7 @@ function renderKpisSafe() {
   const latest = pk.steps?.[pk.steps.length - 1];
   if (latest) {
     $('kpiTotal').textContent = fmtUsd(latest.v);
-    $('kpiUpdated').textContent = `${t('common.snapshot')}: ${fmtMs(latest.t)}`;
+    $('kpiUpdated').textContent = `${latest.live ? (state.liveMcap?.isCategoryTotal === false ? 'Basket' : 'LIVE') : t('common.snapshot')}: ${fmtMs(latest.t)}`;
   }
   renderPeakFooter();
   renderPeakChart();

@@ -84,7 +84,9 @@ function peekCase(row){const c=row._case;const live=state.coins.find(x=>(c.coing
    category total is unavailable the last snapshot point is the
    mark and is labelled Snapshot — never invented.
    ============================================================ */
-const hm={points:[],live:null,scale:'linear',sel:-1,meta:null,follow:true};
+const hm={points:[],live:null,scale:'linear',sel:-1,meta:null,follow:true,zoom:null};
+let hmQueued=false;
+const hmSchedule=()=>{if(hmQueued)return;hmQueued=true;requestAnimationFrame(()=>{hmQueued=false;renderHeatMcap();});};
 const hmFmtDate=(ms)=>new Intl.DateTimeFormat('en-US',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(ms));
 function hmSeries(){
   const pts=hm.points.filter(([t,v])=>Number.isFinite(t)&&Number.isFinite(v)&&v>0)
@@ -115,9 +117,12 @@ function renderHeatMcap(){
   const width=Math.max(300,host.clientWidth||720),height=width<560?320:380;
   const view={left:52,right:18,top:26,bottom:30};
   view.plotH=height-view.top-view.bottom;view.plotW=width-view.left-view.right;
-  const t0=pts[0].t,t1=terminal.t;
+  const full0=pts[0].t,full1=terminal.t;
+  if(hm.zoom&&(hm.zoom.t1<=full0||hm.zoom.t0>=full1))hm.zoom=null;
+  const t0=hm.zoom?Math.max(full0,hm.zoom.t0):full0,t1=hm.zoom?Math.min(full1,hm.zoom.t1):full1;
   const xFor=(t)=>view.left+((t-t0)/(t1-t0))*view.plotW;
-  const maxV=Math.max(...pts.map(p=>p.v)),minV=Math.min(...pts.map(p=>p.v));
+  const vis=pts.filter(p=>p.t>=t0-(t1-t0)*0.05&&p.t<=t1+(t1-t0)*0.05);
+  const maxV=Math.max(...(vis.length?vis:pts).map(p=>p.v)),minV=Math.min(...(vis.length?vis:pts).map(p=>p.v));
   let ticks,yFor;
   if(hm.scale==='log'){
     const lo=Math.floor(Math.log10(minV)),hi=Math.ceil(Math.log10(maxV));
@@ -136,63 +141,138 @@ function renderHeatMcap(){
     for(const[k,v]of Object.entries(attrs))n.setAttribute(k,String(v));
     if(text!=null)n.textContent=text;return n;};
   const svg=mk('svg',{class:'moment-chart-svg',viewBox:`0 0 ${width} ${height}`,tabindex:'0',
-    'aria-label':'Total memecoin market cap over time, live terminal point marked. Arrow keys step through readings.'});
+    'aria-label':'Total memecoin market cap over time, live terminal point marked. Drag to scrub or pan, pinch or scroll to zoom, double-tap to reset. Arrow keys step through readings.'});
   const defs=mk('defs');
   const grad=mk('linearGradient',{id:'heat-mcap-gradient',x1:'0',y1:'0',x2:'0',y2:'1'});
   grad.append(mk('stop',{offset:'0%',class:'peak-area-stop-top'}),mk('stop',{offset:'100%',class:'peak-area-stop-bottom'}));
-  defs.append(grad);svg.append(defs);
+  const clip=mk('clipPath',{id:'heat-mcap-clip'});
+  clip.append(mk('rect',{x:view.left,y:view.top,width:view.plotW,height:view.plotH}));
+  defs.append(grad,clip);svg.append(defs);
+  const plot=mk('g',{'clip-path':'url(#heat-mcap-clip)'});
   for(const tick of ticks){const y=yFor(tick);
     svg.append(mk('line',{class:'chart-grid-line',x1:view.left,x2:width-view.right,y1:y,y2:y}),
       mk('text',{class:'chart-axis-label',x:view.left-8,y:y+4,'text-anchor':'end'},tickFmt(tick)));}
-  const y0=new Date(t0).getUTCFullYear(),y1=new Date(t1).getUTCFullYear();
-  for(let yr=y0;yr<=y1;yr+=2){const x=yr===y0?xFor(t0):xFor(Date.UTC(yr,0,1));
-    if(x<view.left-1||x>width-view.right+1)continue;
+  const spanY=(t1-t0)/315576e5;
+  const tickStepMs=spanY>4?2*315576e5:spanY>1.5?315576e5:spanY>0.6?157788e5:spanY>0.25?78894e5:26298e5;
+  const firstTick=Math.ceil(t0/tickStepMs)*tickStepMs;
+  for(let tt=firstTick;tt<=t1;tt+=tickStepMs){const x=xFor(tt);
+    if(x<view.left+14||x>width-view.right-14)continue;
+    const d=new Date(tt);
+    const lab=spanY>1.5?String(d.getUTCFullYear())
+      :d.toLocaleDateString('en-US',{month:'short',year:'2-digit',timeZone:'UTC'});
     svg.append(mk('line',{class:'chart-grid-line',x1:x,x2:x,y1:view.top,y2:view.top+view.plotH}),
-      mk('text',{class:'chart-axis-label',x:Math.min(Math.max(x,20),width-20),y:height-8,'text-anchor':'middle'},String(yr)));}
+      mk('text',{class:'chart-axis-label',x,y:height-8,'text-anchor':'middle'},lab));}
   if(hm.scale==='bar'){
     /* Same readings as bars: one bar per monthly point (live point
        included), honest values on the linear domain, selected and
        live bars highlighted; scrub/hero/chip logic unchanged. */
     const baseY=view.top+view.plotH;
-    const spacing=pts.length>1?view.plotW/(pts.length-1):view.plotW;
+    const spacing=view.plotW*(26298e5/(t1-t0));
     const barW=Math.max(2,Math.min(14,spacing*0.72));
     pts.forEach((p,i)=>{
       const y=yFor(p.v);
-      svg.append(mk('rect',{class:`heat-mcap-bar${i===hm.sel?' is-selected':''}${p.live?' is-live':''}`,
+      plot.append(mk('rect',{class:`heat-mcap-bar${i===hm.sel?' is-selected':''}${p.live?' is-live':''}`,
         x:Math.min(Math.max(xFor(p.t)-barW/2,view.left),view.left+view.plotW-barW).toFixed(1),y:y.toFixed(1),width:barW.toFixed(1),
         height:Math.max(1,baseY-y).toFixed(1),rx:Math.min(2,barW/2)}));
     });
   }else{
     let line='';pts.forEach((p,i)=>{line+=`${i?'L':'M'}${xFor(p.t).toFixed(1)} ${yFor(p.v).toFixed(1)}`;});
-    svg.append(mk('path',{class:'peak-area',d:`${line}L${(view.left+view.plotW).toFixed(1)} ${view.top+view.plotH}L${view.left} ${view.top+view.plotH}Z`,fill:'url(#heat-mcap-gradient)'}),
+    plot.append(mk('path',{class:'peak-area',d:`${line}L${(view.left+view.plotW).toFixed(1)} ${view.top+view.plotH}L${view.left} ${view.top+view.plotH}Z`,fill:'url(#heat-mcap-gradient)'}),
       mk('path',{class:'moment-line peak-line',d:line}));
   }
   /* Live mark: dashed guide + pulsing halo + dot + value chip,
      chip clamped inside the plot so it never clips the phone edge. */
   const mx=xFor(terminal.t),my=yFor(terminal.v);
-  svg.append(mk('line',{class:'heat-mcap-mark-line',x1:mx,x2:mx,y1:view.top,y2:view.top+view.plotH}),
+  plot.append(mk('line',{class:'heat-mcap-mark-line',x1:mx,x2:mx,y1:view.top,y2:view.top+view.plotH}),
     mk('circle',{class:'heat-mcap-mark-halo',cx:mx,cy:my,r:11}),
     mk('circle',{class:'heat-mcap-mark-dot',cx:mx,cy:my,r:5}));
+  if(hm.sel!==pts.length-1){
+    plot.append(mk('circle',{class:'peak-sel-ring',cx:xFor(sel.t),cy:yFor(sel.v),r:11}),
+      mk('circle',{class:'peak-sel-dot',cx:xFor(sel.t),cy:yFor(sel.v),r:6}));
+  }
+  svg.append(plot);
   const chipText=`${terminal.live?(hm.live?.isCategoryTotal===false?'Basket ':'Live '):'Snapshot '}${fmtUsd(terminal.v)}`;
   const chipW=chipText.length*6.8+18,chipH=22;
   const chipX=Math.min(Math.max(mx-chipW/2,view.left),width-view.right-chipW);
-  const chipY=Math.max(view.top-4,my-chipH-14);
+  const chipY=Math.min(Math.max(my-chipH-14,view.top-4),view.top+view.plotH-chipH);
   svg.append(mk('rect',{class:'heat-mcap-chip',x:chipX,y:chipY,width:chipW,height:chipH,rx:11}),
     mk('text',{class:'heat-mcap-chip-text',x:chipX+chipW/2,y:chipY+15,'text-anchor':'middle'},chipText));
-  if(hm.sel!==pts.length-1){
-    svg.append(mk('circle',{class:'peak-sel-ring',cx:xFor(sel.t),cy:yFor(sel.v),r:11}),
-      mk('circle',{class:'peak-sel-dot',cx:xFor(sel.t),cy:yFor(sel.v),r:6}));
-  }
-  const pick=(clientX)=>{const r=svg.getBoundingClientRect();
-    const x=(clientX-r.left)/r.width*width;
-    let best=0,bd=Infinity;pts.forEach((p,i)=>{const d=Math.abs(xFor(p.t)-x);if(d<bd){bd=d;best=i;}});
+  /* Interactive: drag scrubs at full span, pans when zoomed;
+     pinch / wheel zoom around the pointer, double-tap/click
+     resets. Window clamped to the data range; renders are
+     rAF-coalesced and the rect is cached per gesture. */
+  const MIN_SPAN=90*864e5;
+  const setZoom=(start,span)=>{
+    const full=full1-full0;
+    const cs=Math.min(Math.max(span,Math.min(MIN_SPAN,full)),full);
+    const c0=Math.min(Math.max(start,full0),full1-cs);
+    hm.zoom=cs>=full?null:{t0:c0,t1:c0+cs};
+  };
+  const pointers=new Map();let gesture=null,rect=null,lastTap=0;
+  const toX=(clientX)=>(clientX-rect.left)/rect.width*width;
+  const timeAt=(clientX)=>t0+((toX(clientX)-view.left)/view.plotW)*(t1-t0);
+  const pick=(clientX)=>{
+    const tt=timeAt(clientX);let best=0,bd=Infinity;
+    pts.forEach((p,i)=>{const d=Math.abs(p.t-tt);if(d<bd){bd=d;best=i;}});
     hm.follow=best===pts.length-1;
-    if(best!==hm.sel){hm.sel=best;renderHeatMcap();}};
-  let scrubbing=false;
-  svg.addEventListener('pointerdown',(e)=>{scrubbing=true;svg.setPointerCapture?.(e.pointerId);pick(e.clientX);});
-  svg.addEventListener('pointermove',(e)=>{if(scrubbing)pick(e.clientX);});
-  svg.addEventListener('pointerup',()=>{scrubbing=false;});
-  svg.addEventListener('dblclick',()=>{hm.follow=true;hm.sel=pts.length-1;renderHeatMcap();});
+    if(best!==hm.sel){hm.sel=best;hmSchedule();}
+  };
+  svg.addEventListener('pointerdown',(e)=>{
+    rect=svg.getBoundingClientRect();
+    svg.setPointerCapture?.(e.pointerId);
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===2){
+      const [a,b]=[...pointers.values()];
+      gesture={kind:'pinch',d:Math.hypot(a.x-b.x,a.y-b.y),span:t1-t0,
+        midT:timeAt((a.x+b.x)/2),midX:(a.x+b.x)/2};
+    }else{
+      gesture={kind:'drag',x:e.clientX,moved:false,win:{t0,t1}};
+      if(!hm.zoom)pick(e.clientX);
+    }
+  });
+  svg.addEventListener('pointermove',(e)=>{
+    if(!pointers.has(e.pointerId)||!gesture)return;
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(gesture.kind==='pinch'&&pointers.size===2){
+      const [a,b]=[...pointers.values()];
+      const d=Math.max(10,Math.hypot(a.x-b.x,a.y-b.y));
+      const span=gesture.span*(gesture.d/d);
+      const midX=(a.x+b.x)/2;
+      const frac=(toX(midX)-view.left)/view.plotW;
+      setZoom(gesture.midT-frac*span,span);hmSchedule();
+    }else if(gesture.kind==='drag'){
+      const dx=e.clientX-gesture.x;
+      if(Math.abs(dx)>4)gesture.moved=true;
+      if(hm.zoom&&gesture.moved){
+        const dt=-(dx/rect.width*width)/view.plotW*(gesture.win.t1-gesture.win.t0);
+        setZoom(gesture.win.t0+dt,gesture.win.t1-gesture.win.t0);hmSchedule();
+      }else if(!hm.zoom)pick(e.clientX);
+    }
+  });
+  const endPointer=(e)=>{
+    const wasDrag=gesture?.kind==='drag'&&!gesture.moved;
+    pointers.delete(e.pointerId);
+    if(!pointers.size){
+      if(wasDrag&&e.type==='pointerup'){
+        const now=Date.now();
+        if(now-lastTap<350){hm.zoom=null;hm.follow=true;hm.sel=pts.length-1;lastTap=0;hmSchedule();}
+        else{lastTap=now;pick(e.clientX);}
+      }
+      gesture=null;
+    }else if(pointers.size===1){
+      const [a]=[...pointers.values()];
+      gesture={kind:'drag',x:a.x,moved:true,win:hm.zoom?{...hm.zoom}:{t0:full0,t1:full1}};
+    }
+  };
+  svg.addEventListener('pointerup',endPointer);
+  svg.addEventListener('pointercancel',endPointer);
+  svg.addEventListener('wheel',(e)=>{
+    e.preventDefault();rect=svg.getBoundingClientRect();
+    const span=(t1-t0)*Math.exp(e.deltaY*0.0015);
+    const frac=(toX(e.clientX)-view.left)/view.plotW;
+    setZoom(timeAt(e.clientX)-frac*span,span);hmSchedule();
+  },{passive:false});
+  svg.addEventListener('dblclick',()=>{hm.zoom=null;hm.follow=true;hm.sel=pts.length-1;hmSchedule();});
   svg.addEventListener('keydown',(e)=>{
     if(e.key==='ArrowLeft'){hm.follow=false;hm.sel=Math.max(0,hm.sel-1);renderHeatMcap();e.preventDefault();}
     if(e.key==='ArrowRight'){hm.sel=Math.min(pts.length-1,hm.sel+1);hm.follow=hm.sel===pts.length-1;renderHeatMcap();e.preventDefault();}});
