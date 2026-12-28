@@ -9,7 +9,7 @@
 
 import { fetchMemecoins, fetchMemeMarket } from './datasource.js';
 import { renderTreemap, renderDivLegend, renderCoinTable, CHANGE_FIELDS } from './treemap.js';
-import { tokenDetailHref } from './token-registry.js';
+import { tokenDetailHref, findToken } from './token-registry.js';
 import { fmtUsd, fmtUsdShort, fmtPct, el, debounce } from './utils.js';
 import { t } from './i18n.js';
 
@@ -41,6 +41,10 @@ function status(text, kind = 'busy', source = '') {
 
 const norm=(x)=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function matchCase(coin){return state.cases.find(c=>c.coingeckoId&&coin.id&&c.coingeckoId===coin.id)||state.cases.find(c=>norm(c.symbol)===norm(coin.sym)&&norm(c.name)===norm(coin.name))||null;}
+/* Case page slug differs from study id (official-trump -> trump);
+   registry articlePath is the real route, null when no page exists. */
+const caseHref=(c)=>c?findToken({id:c.coingeckoId||c.id})?.articlePath||null:null;
+const caseBtn=(c)=>{const h=caseHref(c);return h?`<a class="command-link" href="${esc(h)}">Cases →</a>`:'';};
 function visibleCoins(){let c=[...state.coins]; if(state.excl)c=c.filter(x=>!['DOGE','SHIB'].includes(x.sym)); return c;}
 function eraOf(c){const y=+(String(c.peakDate||'').slice(0,4)); return y<=2021?'2021':y<=2023?'2022-23':String(y);}
 function caseRows(){return state.cases.filter(c=>c.peakMarketCapUsd>0&&(state.era==='all'||eraOf(c)===state.era)).map(c=>{
@@ -103,8 +107,8 @@ const esc=(x)=>String(x??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'
 const sheetIcon=(src)=>/^https?:\/\//i.test(src||'')?`<img class="heat-sheet-icon" src="${esc(src)}" alt="" width="28" height="28" loading="lazy" onerror="this.remove()">`:'';
 function peekLive(coin){const c=matchCase(coin);const turn=coin.mcap?coin.vol/coin.mcap*100:null;
  const then=c?`<h4>Then vs Now</h4><dl class="tip-grid"><dt>Peak era</dt><dd>${esc(String(c.peakDate||'—').slice(0,4))}</dd><dt>Peak MCap</dt><dd class="num">${fmtUsd(c.peakMarketCapUsd)}</dd><dt>Current vs Peak</dt><dd class="num">${c.peakMarketCapUsd&&coin.mcap?fmtPct((coin.mcap/c.peakMarketCapUsd-1)*100,1):'—'}</dd></dl>`:'';
- openSheet(`<h3 class="heat-sheet-title">${sheetIcon(coin.image||c?.logo)}<span class="heat-sheet-name">${esc(coin.name)} <span>${esc(coin.sym)}</span></span></h3><dl class="tip-grid"><dt>MCap</dt><dd class="num">${fmtUsd(coin.mcap)}</dd><dt>24h Vol</dt><dd class="num">${fmtUsd(coin.vol)}</dd><dt>Vol/MCap</dt><dd class="num">${turn==null?'—':turn.toFixed(2)+'%'}</dd><dt>Price %</dt><dd class="num">${fmtPct(coin[CHANGE_FIELDS[state.changeField].key],1)}</dd><dt>% from ATH</dt><dd class="num">${fmtPct(coin.athPct,1)}</dd></dl>${then}<div class="heat-sheet-actions">${c?`<a class="command-link" href="/cases/${esc(c.id)}/">Open Case Study →</a>`:''}<a class="command-link" href="${tokenDetailHref(coin)}">Token page →</a></div>`);}
-function peekCase(row){const c=row._case;const live=state.coins.find(x=>(c.coingeckoId&&x.id===c.coingeckoId)||(norm(x.sym)===norm(c.symbol)&&norm(x.name)===norm(c.name)));openSheet(`<h3 class="heat-sheet-title">${sheetIcon(c.logo||live?.image)}<span class="heat-sheet-name">${esc(c.name)} <span>${esc(c.symbol)}</span></span></h3><dl class="tip-grid"><dt>Peak Date</dt><dd>${esc(c.peakDate||'—')}</dd><dt>Peak MCap</dt><dd class="num">${fmtUsd(c.peakMarketCapUsd)}</dd><dt>Chain</dt><dd>${esc(c.chain||'—')}</dd><dt>Survival</dt><dd>${row._live?'Still in live Top-40':row._dd==null?'Unmatched / Inactive':fmtPct(row._dd,1)+' vs peak'}</dd></dl><p class="heat-sheet-note">${esc(c.studyNote||c.currentStatus||'')}</p><div class="heat-sheet-actions"><a class="command-link" href="/cases/${esc(c.id)}/">Open Case Study →</a></div>`);}
+ openSheet(`<h3 class="heat-sheet-title">${sheetIcon(coin.image||c?.logo)}<span class="heat-sheet-name">${esc(coin.name)} <span>${esc(coin.sym)}</span></span></h3><dl class="tip-grid"><dt>MCap</dt><dd class="num">${fmtUsd(coin.mcap)}</dd><dt>24h Vol</dt><dd class="num">${fmtUsd(coin.vol)}</dd><dt>Vol/MCap</dt><dd class="num">${turn==null?'—':turn.toFixed(2)+'%'}</dd><dt>Price %</dt><dd class="num">${fmtPct(coin[CHANGE_FIELDS[state.changeField].key],1)}</dd><dt>% from ATH</dt><dd class="num">${fmtPct(coin.athPct,1)}</dd></dl>${then}<div class="heat-sheet-actions">${caseBtn(c)}<a class="command-link" href="${tokenDetailHref(coin)}">Token page →</a></div>`);}
+function peekCase(row){const c=row._case;const live=state.coins.find(x=>(c.coingeckoId&&x.id===c.coingeckoId)||(norm(x.sym)===norm(c.symbol)&&norm(x.name)===norm(c.name)));openSheet(`<h3 class="heat-sheet-title">${sheetIcon(c.logo||live?.image)}<span class="heat-sheet-name">${esc(c.name)} <span>${esc(c.symbol)}</span></span></h3><dl class="tip-grid"><dt>Peak Date</dt><dd>${esc(c.peakDate||'—')}</dd><dt>Peak MCap</dt><dd class="num">${fmtUsd(c.peakMarketCapUsd)}</dd><dt>Chain</dt><dd>${esc(c.chain||'—')}</dd><dt>Survival</dt><dd>${row._live?'Still in live Top-40':row._dd==null?'Unmatched / Inactive':fmtPct(row._dd,1)+' vs peak'}</dd></dl><p class="heat-sheet-note">${esc(c.studyNote||c.currentStatus||'')}</p><div class="heat-sheet-actions">${caseBtn(c)}</div>`);}
 /* ============================================================
    Total memecoin market cap chart (akk 26 Dec 2026): the Cases
    card brought to the top of /heatmap/ — historical CoinGecko
@@ -356,6 +360,18 @@ function renderHeatmap() {
 
 /* KPI strip above the legend: breadth + extremes for the visible
    basket, all from the same fetched rows (no extra requests). */
+const KPI_ICONS={
+ volume:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ largest:'<path d="M3 8l4 4 5-6 5 6 4-4v9H3z"/><path d="M3 21h18"/>',
+ up:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ turnover:'<path d="M17 3l4 4-4 4"/><path d="M21 7H8a5 5 0 0 0-5 5"/><path d="M7 21l-4-4 4-4"/><path d="M3 17h13a5 5 0 0 0 5-5"/>',
+ cases:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ live:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+ drawdown:'<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
+ chain:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 19"/>',
+};
+const kpiIcon=(name)=>{const d=document.createElement('span');d.className='heat-kpi-ico-svg';d.setAttribute('aria-hidden','true');
+ d.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${KPI_ICONS[name]||''}</svg>`;return d;};
 function renderHeatKpis(coins) {
   const g = $('memeKpis');
   if (!g) return;
@@ -370,9 +386,9 @@ function renderHeatKpis(coins) {
   const totalVol = top.reduce((sum, c) => sum + (c.vol || 0), 0);
   const upPct = withCh.length ? (gainers.length / withCh.length) * 100 : 0;
   g.innerHTML = '';
-  const card = (label, value, sub, coin) => {
+  const card = (label, value, sub, coin, icon) => {
     const node = el(coin ? 'button' : 'div', { class: 'heat-kpi', type: coin ? 'button' : null },
-      el('span', { class: 'heat-kpi-label' }, label),
+      el('span', { class: 'heat-kpi-label' }, icon?kpiIcon(icon):null, label),
       el('strong', { class: 'heat-kpi-value num' },
         coin?.image ? el('img',{class:'heat-kpi-ico',src:coin.image,alt:'',width:'22',height:'22',loading:'lazy',onerror:e=>{e.currentTarget.remove();}}) : null,
         value),
@@ -385,10 +401,10 @@ function renderHeatKpis(coins) {
   const outlier=[...top].filter(c=>c.mcap>0).sort((a,b)=>b.vol/b.mcap-a.vol/a.mcap)[0];
   const leader=[...top].sort((a,b)=>b.vol-a.vol)[0];
   g.append(
-    card('Basket Volume', fmtUsd(totalVol), `Top ${top.length} basket · Vol/MCap ${turn.toFixed(2)}% · ${label}`),
-    card('Largest Volume', leader?leader.sym:'—', leader?fmtUsd(leader.vol):'—', leader),
-    card('Coins Up', `${gainers.length}/${withCh.length}`, `${upPct.toFixed(0)}% up · ${t(field.labelKey, field.label)}`),
-    card('Top Turnover / Outlier', outlier?outlier.sym:'—', outlier?`Vol/MCap ${(outlier.vol/outlier.mcap*100).toFixed(2)}% · ${fmtPct(outlier[field.key],1)}`:'—', outlier),
+    card('Basket Volume', fmtUsd(totalVol), `Top ${top.length} basket · Vol/MCap ${turn.toFixed(2)}% · ${label}`, null, 'volume'),
+    card('Largest Volume', leader?leader.sym:'—', leader?fmtUsd(leader.vol):'—', leader, 'largest'),
+    card('Coins Up', `${gainers.length}/${withCh.length}`, `${upPct.toFixed(0)}% up · ${t(field.labelKey, field.label)}`, null, 'up'),
+    card('Top Turnover / Outlier', outlier?outlier.sym:'—', outlier?`Vol/MCap ${(outlier.vol/outlier.mcap*100).toFixed(2)}% · ${fmtPct(outlier[field.key],1)}`:'—', outlier, 'turnover'),
   );
   const bar = el('div', { class: 'heat-breadth-bar', 'aria-hidden': 'true' },
     el('span', { style: { width: `${upPct}%` } }));
@@ -400,11 +416,11 @@ function renderHistoryKpis(){const g=$('memeKpis');const rows=caseRows();const d
  const med=dds.length?dds[Math.floor(dds.length/2)]:null;
  const chains={};rows.forEach(r=>{if(r.chain)chains[r.chain]=(chains[r.chain]||0)+1;});
  const dom=Object.entries(chains).sort((a,b)=>b[1]-a[1])[0];
- g.innerHTML='';const card=(l,v,sub)=>el('div',{class:'heat-kpi'},el('span',{class:'heat-kpi-label'},l),el('strong',{class:'heat-kpi-value num'},v),el('span',{class:'heat-kpi-sub num'},sub));
- g.append(card('Cases Shown',String(rows.length),state.era==='all'?'All Eras':state.era),
-  card('Still in Live Top-40',String(rows.filter(r=>r._live).length),'matched live'),
-  card('Median Drawdown',med==null?'—':fmtPct(med,1),'vs individual peak'),
-  card('Dominant Chain',dom?dom[0]:'—',dom?`${dom[1]} cases`:'—'));}
+ g.innerHTML='';const card=(l,v,sub,icon)=>el('div',{class:'heat-kpi'},el('span',{class:'heat-kpi-label'},icon?kpiIcon(icon):null,l),el('strong',{class:'heat-kpi-value num'},v),el('span',{class:'heat-kpi-sub num'},sub));
+ g.append(card('Cases Shown',String(rows.length),state.era==='all'?'All Eras':state.era,'cases'),
+  card('Still in Live Top-40',String(rows.filter(r=>r._live).length),'matched live','live'),
+  card('Median Drawdown',med==null?'—':fmtPct(med,1),'vs individual peak','drawdown'),
+  card('Dominant Chain',dom?dom[0]:'—',dom?`${dom[1]} cases`:'—','chain'));}
 /* Kartu insight di bawah heatmap — dipindah dari app.js apa adanya. */
 function renderMemeInsights(coins) {
   const g = $('memeInsights');
@@ -422,16 +438,16 @@ function renderMemeInsights(coins) {
   const top3Share = totalVol > 0 ? top.slice(0, 3).reduce((s, c) => s + c.vol, 0) / totalVol : 0;
 
   const cards = [
-    { tag: t('home.memeVolTag'), big: fmtUsd(totalVol), sub: t('home.topCoins').replace('{count}', String(top.length)),
+    { icon:'volume', tag: t('home.memeVolTag'), big: fmtUsd(totalVol), sub: t('home.topCoins').replace('{count}', String(top.length)),
       body: t('home.memeVolBody')
         .replace('{pct}', (turnover * 100).toFixed(1))
         .replace('{total}', fmtUsd(totalMcap)) },
-    { tag: t('home.largestVolTag'), big: leader.sym, sub: fmtUsd(leader.vol),
+    { icon:'largest', coin:leader, tag: t('home.largestVolTag'), big: leader.sym, sub: fmtUsd(leader.vol),
       body: t('home.largestVolBody')
         .replace('{name}', leader.name)
         .replace('{pct}', ((leader.vol / totalVol) * 100).toFixed(1))
         .replace('{top3}', (top3Share * 100).toFixed(0)) },
-    { tag: t('home.coinsUpTag'), big: `${gainers}/${withCh.length}`, sub: t('home.overField').replace('{field}', fieldLabel),
+    { icon:'up', tag: t('home.coinsUpTag'), big: `${gainers}/${withCh.length}`, sub: t('home.overField').replace('{field}', fieldLabel),
       body: t('home.coinsUpBody')
         .replaceAll('{gainers}', String(gainers))
         .replace('{total}', String(withCh.length))
@@ -440,8 +456,10 @@ function renderMemeInsights(coins) {
 
   for (const c of cards) {
     g.append(el('article', { class: 'insight' },
-      el('span', { class: 'insight-tag' }, c.tag),
-      el('p', { class: 'insight-big' }, c.big),
+      el('span', { class: 'insight-tag' }, kpiIcon(c.icon), c.tag),
+      el('p', { class: 'insight-big' },
+        c.coin?.image ? el('img',{class:'heat-kpi-ico',src:c.coin.image,alt:'',width:'26',height:'26',loading:'lazy',onerror:e=>{e.currentTarget.remove();}}) : null,
+        c.big),
       el('p', { class: 'insight-sub' }, c.sub),
       el('p', { class: 'insight-body' }, c.body),
     ));
