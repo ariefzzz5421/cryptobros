@@ -1,0 +1,370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IceRoot · Crypto Bros</title><meta name="description" content="IceRoot tests native assets with recorded exits to other networks."><link rel="stylesheet" href="/assets/css/style.css?v=20261224a"><link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg"><style>
+*{box-sizing:border-box}body{color:var(--ink);margin:0;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.page-main{padding:24px 16px 40px;max-width:1280px;margin:auto}.muted{color:var(--muted);line-height:1.6}
+h1{font-size:clamp(30px,6vw,46px);margin:8px 0}.crumb{display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:13px}.crumb a{color:inherit}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:16px;padding:10px 12px;margin:18px 0}
+.bar b{margin-right:auto}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer;font-size:14px}
+.btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}.btn.icon{width:40px;padding:0}
+input,select{min-height:42px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 12px;font:600 14px Inter,sans-serif;max-width:100%}
+.filters{display:grid;gap:10px;margin:14px 0}.tabs{display:flex;flex-wrap:wrap;gap:7px}.tab{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer}.tab[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
+.frow{display:flex;flex-wrap:wrap;gap:8px}.frow input{flex:1 1 180px}.frow select{flex:1 1 130px}
+.grid{display:grid;gap:14px;margin-top:16px}@media(min-width:768px){.grid{grid-template-columns:1fr 1fr}}@media(min-width:1200px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.chead{display:flex;gap:10px;align-items:flex-start}.logo{width:44px;height:44px;border-radius:12px;object-fit:contain;background:var(--surface);border:1px solid var(--border);padding:5px;flex:none}
+.card h3{margin:0;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);line-height:1.55;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--border);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.cook{color:#10b981}.watchlist{color:#f59e0b}.skip{color:#f43f5e}.count{margin-left:auto;font-weight:800;font-size:12px;white-space:nowrap}
+.dots{font-size:13px;letter-spacing:2px}.est{font-size:13px;line-height:1.5}.est b{font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}.acts .primary{flex:1}
+dialog{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:18px;max-width:min(920px,94vw);width:920px;max-height:92dvh;padding:0}
+dialog::backdrop{background:rgb(0 0 0/.55)}.dlg{padding:18px;overflow:auto;max-height:92dvh}.dlg pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 'JetBrains Mono',monospace}
+.md{line-height:1.7;overflow-wrap:anywhere}.md table{display:block;overflow-x:auto;border-collapse:collapse}.md td,.md th{border:1px solid var(--border);padding:6px 9px}
+.score{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.score{grid-template-columns:repeat(5,1fr)}}
+.pillar{border:1px solid var(--border);border-radius:14px;padding:12px}.pillar p{color:var(--muted);font-size:13px;line-height:1.55}.pscore{font-variant-numeric:tabular-nums;font-weight:800}
+details{border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:14px;padding:0 14px;margin:8px 0}summary{cursor:pointer;font-weight:800;font-size:14.5px;min-height:44px;display:flex;align-items:center;gap:8px}details>p,details>ul{margin:0 0 12px;line-height:1.6}details>h3{margin:0 0 8px}
+@media(min-width:900px){.page-main{padding-bottom:56px}}
+.red li{margin:8px 0;line-height:1.6}.empty{color:var(--muted);padding:20px 0}
+
+/* Socials / sources / pie */
+.socials{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:flex-start}
+.soc{display:inline-flex;align-items:center;gap:6px;height:34px;min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:12.5px;line-height:1;text-decoration:none;transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s}
+.soc:hover{transform:translateY(-2px);border-color:var(--ink)}
+.soc svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soc svg.fill{fill:currentColor;stroke:none}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.src{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:7px 13px 7px 9px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:13px;text-decoration:none;transition:transform .2s,border-color .2s}
+.src:hover{transform:translateY(-2px);border-color:var(--ink)}
+.src img{width:20px;height:20px;border-radius:6px;object-fit:contain;background:#fff;padding:2px;flex:none}
+.src small{color:var(--muted);font-weight:600}
+.pie-wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:14px 0 6px}
+.pie{width:min(230px,72vw);height:auto;flex:none}
+.pie path{cursor:pointer;transition:opacity .25s,transform .25s;transform-origin:center}
+.pie path.dim{opacity:.28}
+.pie-legend{display:grid;gap:7px;flex:1 1 210px;min-width:min(210px,100%)}
+.pie-leg{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 12px;font:600 13.5px Inter,sans-serif;cursor:pointer}
+.pie-leg i{width:12px;height:12px;border-radius:4px;flex:none}
+.pie-leg b{margin-left:auto;font-variant-numeric:tabular-nums}
+.pie-leg[aria-pressed=true]{border-color:var(--ink)}
+.detail-head{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;margin-top:4px}.detail-head .logo{margin-top:2px}.detail-title{min-width:0}.detail-title h1{margin:0;line-height:1.08;overflow-wrap:anywhere}.detail-title p{margin:7px 0 0}.verdict-badge{display:grid;justify-items:center;gap:2px;min-width:68px;padding:8px 10px;border:1px solid currentColor;border-radius:14px;line-height:1;text-align:center}.verdict-badge b{font-size:13px;letter-spacing:.08em}.verdict-badge small{font-size:11px;font-weight:800;opacity:.82;font-variant-numeric:tabular-nums}.verdict-badge.cook{background:rgb(16 185 129/.1)}.verdict-badge.watchlist{background:rgb(245 158 11/.1)}@media(max-width:420px){.detail-head{grid-template-columns:40px minmax(0,1fr) auto;gap:10px}.detail-head .logo{width:40px;height:40px}.verdict-badge{min-width:60px;padding:7px 8px}}
+.chip.chain{display:inline-flex;align-items:center;gap:6px}.chip.chain img{width:15px;height:15px;border-radius:4px;object-fit:contain;background:#fff;padding:1px;flex:none}
+.grad-divider{height:2px;border-radius:999px;margin:30px 0 6px;background:linear-gradient(90deg,transparent,#2563eb 22%,#14b8a6 55%,#f59e0b 82%,transparent);opacity:.85}.sources-simple h2{margin-bottom:8px}.src-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}.src-row{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border-radius:12px;color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;transition:background .2s}.src-row:hover{background:var(--surface)}.src-row img{width:20px;height:20px;border-radius:6px;object-fit:contain;background:#fff;padding:2px;flex:none}.src-row .src-arrow{margin-left:auto;color:var(--muted);font-weight:700}
+.tok-visual{border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:18px;padding:6px 16px 14px;margin:12px 0}.tok-visual .pie-wrap{justify-content:center}.tok-visual h2{margin:14px 0 2px;text-align:center}.tok-visual .muted{text-align:center}
+.soc-api{border:0;background:none;border-radius:0;padding:0;margin:0}.soc-api summary{list-style:none;cursor:pointer;height:34px;min-height:34px;width:38px;justify-content:center;padding:0}.soc-api summary::-webkit-details-marker{display:none}.soc-api[open]{flex-basis:100%}.soc-api pre{margin-top:10px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-size:11px;line-height:1.55;max-height:340px;overflow:auto}
+.backer img{width:22px;height:22px;border-radius:50%;object-fit:contain;background:var(--surface);flex:none}.fund-row{border-left:3px solid transparent;padding-left:10px;margin-left:-13px}.fund-row[data-series=seed]{border-left-color:#14b8a6}.fund-row[data-series=strategic]{border-left-color:#8b5cf6}.fund-row[data-series=series-a]{border-left-color:#2563eb}.fund-row[data-series=series-b]{border-left-color:#f59e0b}.fund-row[data-series=community]{border-left-color:#ec4899}.fund-row[data-series=undisclosed]{border-left-color:#64748b}.fund-row[data-series=seed] .rd b{color:#14b8a6}.fund-row[data-series=strategic] .rd b{color:#8b5cf6}.fund-row[data-series=series-a] .rd b{color:#3b82f6}.fund-row[data-series=series-b] .rd b{color:#f59e0b}.fund-row[data-series=community] .rd b{color:#ec4899}.fund-row[data-series=undisclosed] .rd b{color:#94a3b8}.founder{display:flex;gap:12px;align-items:flex-start;padding:10px 0}.founder+.founder{border-top:1px solid var(--border)}.f-ava{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 13px Inter,sans-serif;background:var(--surface);border:1px solid var(--border)}.f-main{min-width:0;flex:1}.f-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.f-top b{font-size:15px}.f-main small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.f-link{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid var(--border);border-radius:50%;color:var(--ink);background:var(--surface)}.f-link svg{width:13px;height:13px;fill:currentColor}.f-unis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.uni{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:4px 10px 4px 6px;font-size:12px;font-weight:600;background:var(--surface)}.uni img{width:16px;height:16px;border-radius:50%;object-fit:contain}.f-team{border-top:1px solid var(--border);padding-top:10px}.f-team small{color:var(--muted);font-size:12.5px}
+
+/* v2 score radar */
+.cb-radar{--tier:#3b82f6;border:none;background:radial-gradient(120% 140% at 50% 0%,color-mix(in srgb,var(--tier) 12%,transparent),transparent 55%),var(--ambient-card);border-radius:20px;padding:14px 14px 16px;margin:10px 0 18px}
+.cb-radar-grid{display:grid;gap:6px;align-items:center}
+@media(min-width:760px){.cb-radar-grid{grid-template-columns:minmax(300px,420px) 1fr;gap:18px}}
+.cb-radar svg{width:100%;height:auto;display:block;overflow:visible}
+.cb-radar .ring{fill:none;stroke:var(--border);stroke-width:1}
+.cb-radar .ring.outer{stroke:color-mix(in srgb,var(--tier) 45%,var(--border))}
+.cb-radar .axis{stroke:var(--border);stroke-width:1}
+.cb-radar .poly{fill:color-mix(in srgb,var(--tier) 26%,transparent);stroke:var(--tier);stroke-width:2.2;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:cbRadarIn .9s cubic-bezier(.22,1,.36,1) both}
+.cb-radar .pt{fill:var(--surface);stroke:var(--tier);stroke-width:2.4;transition:r .2s}
+.cb-radar .pt.hot{r:7}
+.cb-radar .alab{fill:var(--muted);font:700 11px Inter,system-ui,sans-serif;text-anchor:middle}
+.cb-radar .aval{fill:var(--ink);font:800 12px Inter,system-ui,sans-serif;text-anchor:middle;font-variant-numeric:tabular-nums}
+.cb-radar .ctot{fill:var(--ink);font:900 25px Inter,system-ui,sans-serif;text-anchor:middle;font-variant-numeric:tabular-nums}
+.cb-radar .ctier{fill:var(--tier);font:800 9.5px Inter,system-ui,sans-serif;text-anchor:middle;letter-spacing:.08em}
+@keyframes cbRadarIn{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.cb-radar .poly{animation:none}}
+
+
+
+
+
+
+
+
+
+.cb-radar-next{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.cb-radar-next b{color:var(--ink)}.cb-radar-grid{max-width:540px;margin:0 auto}.cb-radar .pt,.cb-radar .alab,.cb-radar .aval{cursor:pointer}.cb-radar .pt.hot{fill:var(--tier);r:7}.cb-radar .axis.hot{stroke:var(--tier);stroke-width:2}.cb-radar text.hot{fill:var(--tier)}.cb-radar .hit{fill:transparent;cursor:pointer}.cb-radar .poly{cursor:pointer}.cb-radar .aicon{fill:none;stroke:var(--muted);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;cursor:pointer}.cb-radar .aicon.hot{stroke:var(--tier)}.cb-radar-tier{display:flex;justify-content:center;margin-top:2px}.cb-radar-tier span{border:1.5px solid var(--tier);color:var(--tier);border-radius:999px;padding:5px 16px;font:900 14px Inter,system-ui,sans-serif;letter-spacing:.06em}.cb-radar-score{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin-top:-14px}.cb-radar-num{display:flex;align-items:baseline;justify-content:center;gap:6px}.cb-radar-score b{font:900 30px Inter,system-ui,sans-serif;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}.cb-radar-score small{font:800 13px Inter,system-ui,sans-serif;color:var(--muted)}.cb-radar-score span{border:1.5px solid var(--tier);color:var(--tier);border-radius:999px;padding:5px 14px;font:900 14px Inter,system-ui,sans-serif;letter-spacing:.06em}.cb-radar-read{text-align:center;color:var(--muted);font:700 13px Inter,system-ui,sans-serif;margin:10px 0 0;min-height:18px}.cb-radar-read b{color:var(--ink)}.cb-radar-next{text-align:center;margin-top:6px}
+.founder{gap:14px;padding:12px 0}.f-top{gap:10px}.f-main small{margin-top:4px;line-height:1.5}.f-unis{gap:8px;margin-top:10px}.f-cos{margin-top:10px}.f-cos+.f-unis{margin-top:8px}.f-team{padding-bottom:14px}details>.founder:last-child{padding-bottom:14px}.uni{gap:7px;padding:5px 11px 5px 7px}.sec-ico{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;border:1px solid;flex:none}.sec-h{display:flex;align-items:center;gap:8px}
+.er-guide{max-width:820px}.er-guide h2{margin:26px 0 10px;font-size:22px}.er-steps{display:grid;gap:10px;padding:0;list-style:none;counter-reset:st}
+.er-steps li{counter-increment:st;border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:16px;padding:14px 16px 14px 58px;position:relative;line-height:1.6}
+.er-steps li::before{content:counter(st);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:#f97316;color:#fff;font-weight:800;display:grid;place-items:center}
+.er-box{border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:16px;padding:16px;line-height:1.65}
+.er-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}.er-meta div{border:1px solid var(--ambient-border);background:var(--ambient-card);border-radius:14px;padding:12px}
+.er-meta small{display:block;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.er-check{list-style:none;padding:0;display:grid;gap:8px}.er-check li{padding-left:28px;position:relative;line-height:1.55}.er-check li::before{content:"✓";position:absolute;left:2px;color:#22c55e;font-weight:800}
+.backbtn{margin-bottom:14px}
+
+/* radar-dash typography */
+.detail-title h1{letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:2px 0 8px}
+.detail-title .muted{font-size:15.5px;line-height:1.65;max-width:68ch;margin:0}
+.page-main h2.sec-h{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.25;margin:28px 0 12px}
+.page-main .chips{gap:7px}
+.page-main .chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;font-size:12px;line-height:1.2}
+.page-main .chip svg{flex:none}
+.er-box{font-size:15px;line-height:1.65}
+.er-steps li{font-size:15px;line-height:1.6}
+.er-check{margin:0;padding-left:20px;line-height:1.7}
+.alloc-pending{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:34px 16px}
+.alloc-pending .ap-dash{font:900 44px Inter,system-ui,sans-serif;line-height:1;color:var(--muted)}
+.alloc-pending b{font-size:16px;letter-spacing:.01em}
+.alloc-pending span{color:var(--muted);font-size:13.5px;line-height:1.55;max-width:42ch}
+details>summary{font-size:17px;font-weight:800;letter-spacing:-.01em}
+</style><script>try{var cbTheme=localStorage.getItem('heatmap-volume-theme');if(cbTheme!=='light'&&cbTheme!=='dark')cbTheme=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=cbTheme;document.documentElement.style.colorScheme=cbTheme}catch(e){}</script><link rel="stylesheet" href="/assets/css/brand-motion.css?v=20261224a"><script>try{var cbRoute=+sessionStorage.getItem('cb-route-loading');var cbPt=+sessionStorage.getItem('cb-pt');var cbReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(cbPt){sessionStorage.removeItem('cb-pt');if(Date.now()-cbPt<10000&&!cbReduced){document.documentElement.classList.add('pt-enter')}}if(cbRoute&&(cbRoute===1||Date.now()-cbRoute<10000)&&!cbReduced){document.documentElement.classList.add('cb-route-pending');setTimeout(function(){document.documentElement.classList.remove('cb-route-pending')},1800)}}catch(e){}</script><link rel="stylesheet" href="/assets/css/ui-upgrades.css?v=20261224a"><style>.review{padding:18px;border:1px solid var(--ambient-border);border-radius:16px;background:var(--ambient-card);margin:18px 0;line-height:1.6}.review p{margin:8px 0}.review .btn{margin-top:8px}.early-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px;margin:20px 0}.early-scores meter{width:100%;display:block}.page-main li{line-height:1.6;margin:8px 0}.page-main .chips{flex-wrap:wrap;margin-top:14px}.page-main .detail-head{display:flex;align-items:center;margin:20px 0 12px;gap:12px}.page-main .detail-head .twrap{flex:1}.page-main .detail-head .tierletter{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--surface);font-weight:800}.page-main .detail-head img{flex:none}.page-main .detail-head .cstatus{display:block;font-size:13px;line-height:1.55}.page-main .detail-head h1{margin:0 0 4px;overflow-wrap:anywhere}.page-main .detail-head h1{font-size:clamp(24px,5vw,36px)}.window-state{color:var(--muted);font-weight:700}.ended .window-state{color:#e11d48}.page-main [hidden]{display:none!important}.page-main a:not(.btn){overflow-wrap:anywhere}.twrap{min-width:0}</style></head><body><header class="site-head"><div class="wrap head-inner"><a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44"><div><h1>Crypto Bros</h1><p class="brand-sub">Crypto market research</p></div></a><nav class="primary-nav"></nav><div class="head-actions"><div class="site-search" data-site-search><button class="site-search-trigger" type="button" aria-label="Search Crypto Bros" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg></button></div><button class="nav-launcher" type="button" data-nav-toggle aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation"><span class="nav-launcher-bars" aria-hidden="true"><span></span><span></span><span></span></span></button></div></div></header>
+<main class="page-main"><a class="back-btn" href="/upcoming-project/?cat=early">← <span>Upcoming Project</span></a>
+<div class="detail-head"><img class="logo" src="https://www.google.com/s2/favicons?domain=iceroot.com&amp;sz=128" loading="lazy" onerror="this.remove()" alt=""><div class="twrap"><h1>IceRoot</h1><span class="cstatus window-state">Early Radar</span></div><span class="tierletter C" aria-label="Tier C">C</span></div><p class="muted route-bio">IceRoot tests native assets with recorded exits to other networks.</p><div class="chips"><span class="chip">IceRoot</span><span class="chip">PRE TGE</span><span class="chip">Budget unverified</span></div>
+<div class="review"><b>Research watchlist</b>
+<p>The revised plan reserves 20M ROOT for testnet and launch participation. Individual criteria, caps and address binding remain unpublished. No paid route.</p><p>Wait for binding instructions, earning rules and an end-to-end exit demonstration before the 5 Feb 2027 mainnet target.</p><p class="muted">Selection discretionary · Exit may fail</p><p><b>What would change the assessment</b> · Receiving systems cannot recognize an exit record.</p></div><h2>v2.1 Scorecard · 58/100 · Tier C</h2><div class="early-scores"><div><b>Founder</b> · 7/10<meter min="0" max="10" value="7"></meter></div><div><b>Originality</b> · 7/10<meter min="0" max="10" value="7"></meter></div><div><b>Product</b> · 6/10<meter min="0" max="10" value="6"></meter></div><div><b>Moat</b> · 5/10<meter min="0" max="10" value="5"></meter></div><div><b>Network</b> · 4/10<meter min="0" max="10" value="4"></meter></div><div><b>Revenue</b> · Unverified<meter min="0" max="10" value="0"></meter></div></div><p class="muted">Reviewed 28 Dec 2026 · Low confidence · Hype unmeasured · Founder B</p><details open><summary>Founder &amp; Track Record</summary><p>Nayiem Willems of Mono Labs previously founded Qredit, now Monolythium. IceRoot is a separate network. Independent adoption data is limited.</p></details><details><summary>Revenue vs. Equity</summary><p>Block rewards can fund development. Recurring customer revenue and margins are unknown.</p></details><details><summary>Tokenomics &amp; Unlocks</summary><p>The 23 December revision reserves 20M ROOT for testnet and launch participants. Selection is discretionary. No binding deadline is confirmed.</p></details><details><summary>First-Mover Analysis</summary><p>Issuance and exit records are native operations.</p></details><details><summary>Sources</summary><ul><li><a href="https://docs.iceroot.com/network/root/" target="_blank" rel="noopener noreferrer">ROOT distribution · participation pool ↗</a></li><li><a href="https://iceroot.com/blog/introducing-iceroot" target="_blank" rel="noopener noreferrer">Revised genesis plan ↗</a></li><li><a href="https://docs.iceroot.com/reference/whitepaper/" target="_blank" rel="noopener noreferrer">Asset issuance and exit design ↗</a></li><li><a href="https://nayiem.com/story/" target="_blank" rel="noopener noreferrer">Founder history ↗</a></li><li><a href="https://github.com/NayiemW" target="_blank" rel="noopener noreferrer">Mono Labs founder profile ↗</a></li><li><a href="https://docs.iceroot.com/getting-started/about/" target="_blank" rel="noopener noreferrer">Separate networks ↗</a></li><li><a href="https://iceroot.com/testnet" target="_blank" rel="noopener noreferrer">Public testnet ↗</a></li></ul></details><details id="api-json"><summary>API JSON</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  "slug": "iceroot",
+  "name": "IceRoot",
+  "chain": "IceRoot",
+  "endpoint": "/upcoming-project/iceroot/",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=iceroot.com&amp;sz=128",
+  "asOf": "2026-12-28",
+  "checkedAt": "2026-12-28",
+  "firstRecordedReview": "2026-12-28",
+  "category": "research",
+  "summary": "IceRoot tests native assets with recorded exits to other networks.",
+  "capitalTier": null,
+  "costType": null,
+  "capitalLabel": null,
+  "capitalEstimate": "Budget unverified",
+  "capitalEstimated": false,
+  "capitalIsEstimated": false,
+  "verdict": "watchlist",
+  "startIso": null,
+  "deadlineIso": null,
+  "deadlineDate": null,
+  "deadlineLabel": null,
+  "score100": 58,
+  "tier": "C",
+  "lifecycle": "pre_tge",
+  "methodologyVersion": "2.1",
+  "assessment": {
+    "track": "early",
+    "ratings": {
+      "founder": 7,
+      "originality": 7,
+      "product": 6,
+      "moat": 5,
+      "network": 4,
+      "revenue": null
+    },
+    "stage": "never",
+    "hype": {
+      "velocity": null,
+      "quality": null,
+      "breadth": null,
+      "conversion": null,
+      "persistence": null
+    },
+    "manipulation": false,
+    "verifiedCurrentMarketCapUSD": null,
+    "version": "2.1",
+    "confidence": "low",
+    "checks": {
+      "verifiedOpen": false,
+      "officialTerms": false,
+      "knownCost": false,
+      "eligible": false,
+      "safe": false,
+      "materialTerms": false,
+      "credibleArtifact": true,
+      "eligibleClaim": false
+    },
+    "projectType": "IceRoot",
+    "evidence": [
+      {
+        "factor": "founder",
+        "note": "Willems describes founding Qredit in 2018.",
+        "sourceUrls": [
+          "https://nayiem.com/story/",
+          "https://github.com/NayiemW"
+        ],
+        "observedAt": "2026-12-28T11:38:00+07:00"
+      },
+      {
+        "factor": "originality",
+        "note": "Issuance and exit records are native operations.",
+        "sourceUrls": [
+          "https://docs.iceroot.com/reference/whitepaper/",
+          "https://docs.iceroot.com/getting-started/about/"
+        ],
+        "observedAt": "2026-12-28T11:38:00+07:00"
+      },
+      {
+        "factor": "product",
+        "note": "Public testnet launched on 11 December.",
+        "sourceUrls": [
+          "https://iceroot.com/blog/introducing-iceroot",
+          "https://iceroot.com/testnet"
+        ],
+        "observedAt": "2026-12-28T11:38:00+07:00"
+      },
+      {
+        "factor": "moat",
+        "note": "Receiving networks must independently recognize exits.",
+        "sourceUrls": [
+          "https://docs.iceroot.com/reference/whitepaper/"
+        ],
+        "observedAt": "2026-12-28T11:38:00+07:00"
+      },
+      {
+        "factor": "network",
+        "note": "More supporting issuers could improve portability.",
+        "sourceUrls": [
+          "https://docs.iceroot.com/getting-started/about/"
+        ],
+        "observedAt": "2026-12-28T11:38:00+07:00"
+      },
+      {
+        "factor": "revenue",
+        "note": "Block subsidies do not establish paid demand.",
+        "sourceUrls": [
+          "https://docs.iceroot.com/network/root/"
+        ],
+        "observedAt": "2026-12-28T11:38:00+07:00"
+      },
+      {
+        "factor": "eligibility",
+        "note": "The revised plan reserves 20M ROOT for testnet and launch participation. Individual criteria, caps and address binding remain unpublished. No paid route.",
+        "sourceUrls": [
+          "https://docs.iceroot.com/network/root/"
+        ],
+        "observedAt": "2026-12-28T11:38:00+07:00"
+      }
+    ],
+    "verdict": "watchlist",
+    "milestone": "Wait for binding instructions, earning rules and an end-to-end exit demonstration before the 5 Feb 2027 mainnet target.",
+    "falsifier": "Receiving systems cannot recognize an exit record.",
+    "tokenConfirmed": true,
+    "rewardConfirmed": false,
+    "nftBenchmark": null,
+    "deadlineStatus": "unconfirmed",
+    "total": 58,
+    "tier": "C",
+    "founderGrade": "B",
+    "hypeScore": null,
+    "exception": false,
+    "earlyRadar": true,
+    "unknown": [
+      "revenue",
+      "hype.velocity",
+      "hype.quality",
+      "hype.breadth",
+      "hype.conversion",
+      "hype.persistence"
+    ],
+    "points": {
+      "founder": 17.5,
+      "originality": 17.5,
+      "product": 6,
+      "moat": 5,
+      "network": 2,
+      "revenue": 0,
+      "hype": 0,
+      "stage": 10
+    }
+  },
+  "assessmentStatus": "v2_scored",
+  "farmPlan": {
+    "checkedAt": "2026-12-28T11:38:00+07:00",
+    "earningStatus": "unverified",
+    "incentive": "speculative",
+    "newUserEligible": null,
+    "eligibilityConditions": [
+      "The revised plan reserves 20M ROOT for testnet and launch participation. Individual criteria, caps and address binding remain unpublished. No paid route."
+    ],
+    "snapshotIso": null,
+    "deadlineIso": null,
+    "officialMinimumUSD": null,
+    "decision": "watch",
+    "reason": "The revised plan reserves 20M ROOT for testnet and launch participation. Individual criteria, caps and address binding remain unpublished. No paid route.",
+    "selectedRouteId": null,
+    "routes": [],
+    "stopConditions": [
+      "Stop if eligibility is unclear or an unexpected payment is requested."
+    ],
+    "nextCheck": "Wait for binding instructions, earning rules and an end-to-end exit demonstration before the 5 Feb 2027 mainnet target.",
+    "historicalComparisons": [],
+    "sourceUrls": [
+      "https://docs.iceroot.com/network/root/",
+      "https://iceroot.com/blog/introducing-iceroot",
+      "https://docs.iceroot.com/reference/whitepaper/",
+      "https://nayiem.com/story/",
+      "https://github.com/NayiemW",
+      "https://docs.iceroot.com/getting-started/about/",
+      "https://iceroot.com/testnet"
+    ]
+  },
+  "actionChecklist": [
+    "The revised plan reserves 20M ROOT for testnet and launch participation. Individual criteria, caps and address binding remain unpublished. No paid route.",
+    "Wait for binding instructions, earning rules and an end-to-end exit demonstration before the 5 Feb 2027 mainnet target."
+  ],
+  "riskFlags": [
+    "Selection discretionary",
+    "Exit may fail"
+  ],
+  "sources": [
+    {
+      "label": "ROOT distribution · participation pool",
+      "type": "official",
+      "url": "https://docs.iceroot.com/network/root/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "label": "Revised genesis plan",
+      "type": "official",
+      "url": "https://iceroot.com/blog/introducing-iceroot",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "label": "Asset issuance and exit design",
+      "type": "official",
+      "url": "https://docs.iceroot.com/reference/whitepaper/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "label": "Founder history",
+      "type": "official",
+      "url": "https://nayiem.com/story/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "label": "Mono Labs founder profile",
+      "type": "official",
+      "url": "https://github.com/NayiemW",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "label": "Separate networks",
+      "type": "official",
+      "url": "https://docs.iceroot.com/getting-started/about/",
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "label": "Public testnet",
+      "type": "official",
+      "url": "https://iceroot.com/testnet",
+      "checkedAt": "2026-12-28"
+    }
+  ],
+  "officialUrl": null,
+  "officialLinks": {
+    "website": null,
+    "docs": "https://docs.iceroot.com/network/root/"
+  },
+  "founder": "Nayiem Willems of Mono Labs previously founded Qredit, now Monolythium. IceRoot is a separate network. Independent adoption data is limited.",
+  "revenueModel": "Block rewards can fund development. Recurring customer revenue and margins are unknown.",
+  "tokenomics": "The 23 December revision reserves 20M ROOT for testnet and launch participants. Selection is discretionary. No binding deadline is confirmed.",
+  "firstMoverReason": "Issuance and exit records are native operations.",
+  "firstMoverVerdict": null,
+  "estimatedValue": {
+    "label": null,
+    "basis": "unverified"
+  },
+  "rewardEstimate": "No individual payout estimate.",
+  "flowSteps": [],
+  "scores": {
+    "product": "warn",
+    "revenue": null,
+    "founder": "pass",
+    "originality": "pass",
+    "tokenomics": null
+  }
+}</pre></details></main><script src="/assets/js/upcoming-windows.js" defer></script><footer class="site-foot wrap"><div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer><script type="module" src="/assets/js/theme.js?v=20261224a"></script><div class="cb-route-loader is-arrival" data-route-loader-static aria-hidden="true"><span class="cb-route-bar"></span><div class="cb-route-matrix"><span class="cb-matrix-loader" role="status" aria-label="Loading page"><span class="cb-logo-matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></div></div></body></html>
