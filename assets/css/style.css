@@ -9453,3 +9453,17 @@ body:has(#heatmap) .site-foot{margin-top:12px}
   .payments-hero .pay-kpi-list strong { font-size: 20px; }
   .payments-hero .pay-kpi-list .pay-kpi-main small { font-size: 12.5px; line-height: 1.4; }
 }
+
+/* Cases segmented sort box: Peak Mcap | Oldest, one split pill. */
+.study-sort-box{display:inline-flex;flex:none;padding:3px;gap:3px;border:1px solid var(--border);border-radius:14px;background:var(--plane)}
+.study-sort-segment{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-size:13px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .18s ease,color .18s ease,transform .16s ease,box-shadow .18s ease}
+.study-sort-segment .case-btn-icon{width:16px;height:16px}
+.study-sort-segment:hover{color:var(--ink)}
+.study-sort-segment:active{transform:scale(.97)}
+.study-sort-segment.is-active{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 8px 20px rgb(37 99 235/.35)}
+.study-sort-segment:focus-visible{outline:2px solid var(--chart-1,#3b82f6);outline-offset:2px}
+@media(max-width:640px){
+ .study-filters{flex-wrap:wrap!important}
+ .study-sort-box{order:3;flex:1 1 100%}
+ .study-sort-segment{flex:1;justify-content:center;min-height:42px}
+}

@@ -30,6 +30,8 @@ const CASE_ICONS = {
   arrowRight: '<path d="M4 12h15M13 6l6 6-6 6"/>',
   external: '<path d="M14 4h6v6M20 4 11 13M19 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5.5"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  crown: '<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 9H4.6Z"/><path d="M5 20.5h14"/>',
+  history: '<path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 22v-5h5"/><path d="M12 8v4.5l3 2"/>',
 };
 function caseIcon(name, className = 'case-btn-icon') {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -329,7 +331,27 @@ function renderFilters() {
   });
 
   const searchWrap = el('span', { class: 'study-search-wrap' }, caseIcon('search', 'case-btn-icon study-search-icon'), search);
-  $('studyFilters').replaceChildren(searchWrap, filterBtn);
+
+  /* Segmented sort box, split in two: Peak Mcap (default, peak desc)
+     and Oldest (launch date, oldest first). It drives the same
+     state.sort the table headers use, so search/filters/show-more
+     and the count all stay in step. */
+  const segment = (mode, icon, label) => {
+    const btn = el('button', {
+      class: 'study-sort-segment', type: 'button', 'data-sort-mode': mode,
+      'aria-pressed': String(sortMode() === mode),
+    }, caseIcon(icon), el('span', {}, label));
+    btn.addEventListener('click', () => {
+      state.sort = mode === 'oldest' ? { key: 'launch', dir: 1 } : { key: 'peak', dir: -1 };
+      renderBoard();
+    });
+    return btn;
+  };
+  const sortBox = el('div', { class: 'study-sort-box', role: 'group', 'aria-label': t('cases.sortBy', 'Sort by') },
+    segment('peak', 'crown', t('cases.peakMcap', 'Peak Mcap')),
+    segment('oldest', 'history', t('cases.oldest', 'Oldest')),
+  );
+  $('studyFilters').replaceChildren(searchWrap, sortBox, filterBtn);
   document.body.append(backdrop, sheet);
 }
 
@@ -345,13 +367,19 @@ function filteredRows() {
   });
 }
 
+const sortMode = () => (state.sort.key === 'launch' && state.sort.dir === 1
+  ? 'oldest'
+  : state.sort.key === 'peak' && state.sort.dir === -1 ? 'peak' : '');
+
 function sortedRows(rows) {
   const { key, dir } = state.sort;
   const valueOf = (row) => (key === 'peak'
     ? row.peakMarketCapUsd
     : key === 'current'
       ? row.currentMarketCapUsd
-      : crossedOf(row));
+      : key === 'launch'
+        ? (row.launchAt || null)
+        : crossedOf(row));
   return [...rows].sort((a, b) => {
     const va = valueOf(a);
     const vb = valueOf(b);
@@ -360,7 +388,8 @@ function sortedRows(rows) {
     if (va == null && vb == null) return 0;
     if (va == null) return 1;
     if (vb == null) return -1;
-    return (va < vb ? -1 : va > vb ? 1 : 0) * dir;
+    const cmp = (va < vb ? -1 : va > vb ? 1 : 0) * dir;
+    return cmp || ((b.peakMarketCapUsd ?? -1) - (a.peakMarketCapUsd ?? -1));
   });
 }
 
@@ -405,6 +434,11 @@ function coinMark(row) {
 
 function renderBoard() {
   if (!state.data) return;
+  document.querySelectorAll('.study-sort-segment').forEach((btn) => {
+    const active = btn.dataset.sortMode === sortMode();
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
   const rows = sortedRows(filteredRows());
   /* Preview cap: the board opens with 20 rows and grows via the Show
      more button, so the page does not run to 217 rows on first scroll.
