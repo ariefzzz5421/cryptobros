@@ -462,6 +462,11 @@ function renderChart(holder, section, item, series, counter, livePrice) {
       chips.push({ x: mx, kind, labelText });
     };
     drawMarker(markerIndex, 'airdrop', `${t('case.airdropMarker')} · ${fmtAirdropDate(item.airdropDate)}`);
+    /* Peak marker: highest close inside the visible window. */
+    const peakIndex = view.reduce((best, row, i) => row[1] > view[best][1] ? i : best, 0);
+    const [peakTs, peakValue] = view[peakIndex];
+    root.append(svgNode('circle', { cx: x(peakTs), cy: y(peakValue), r: 5, fill: '#f59e0b', stroke: 'var(--surface,#11141B)', 'stroke-width': 2, class: 'price-peak-dot' }));
+    chips.push({ x: x(peakTs), kind: 'peak', labelText: `Peak ${fmtPrice(peakValue)} · ${fmtDay(peakTs)}` });
     if (claimIndex >= 0) {
       drawMarker(claimIndex, 'claim-end', `${t('case.claimEndMarker')} · ${fmtAirdropDate(item.claimEnd)}`);
     }
