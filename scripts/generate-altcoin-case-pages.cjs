@@ -89,11 +89,12 @@ const chainLogoOf=(()=>{try{
 const chainImg=(r)=>{const l=chainLogoOf(r);return l?`<img class="pill-logo" src="${esc(l)}" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">`:'';};
 const metaPills=(r,i)=>`<div class="doc-meta"><span class="pill">${svgIc(CROWN)}#${i+1} by peak</span><span class="pill ghost">${statusIcon(statusOf(r))}${esc(statusOf(r))}</span><span class="pill ghost">${catIcon(r.category)}${esc(r.category)}</span><span class="pill ghost">${chainImg(r)}${esc(r.chain)}</span></div>`;
 const summaryStats=(r)=>`<div class="detail-stats case-facts"><div class="stat"><span class="stat-l">${catIcon(r.category)}Category</span><span class="stat-v">${esc(r.category)}</span></div><div class="stat"><span class="stat-l">${chainImg(r)}Chain</span><span class="stat-v">${chainImg(r)}${esc(r.chain)}</span></div><div class="stat"><span class="stat-l">${statusIcon(statusOf(r))}Status</span><span class="stat-v">${esc(statusOf(r))}</span></div><div class="stat"><span class="stat-l">${svgIc(CAT_ICONS.chart)}Peak</span><span class="stat-v">${fmt(r.peakMarketCapUsd)}</span><small>${esc(fmtDate(r.peakDate))}</small></div></div>`;
-const founderSection=(r)=>{const tl=r.founderTimeline||[];if(!r.founder&&!tl.length)return '';
- const name=r.founder||'Founder';
- const avatar=r.logo?`<img src="${esc(r.logo)}" alt="" width="52" height="52" loading="lazy" onerror="this.remove()">`:`<span class="alt-founder-mono">${esc(String(name).trim()[0].toUpperCase())}</span>`;
- const rows=tl.length?`<p class="alt-ft-label">Timeline</p><div class="alt-ft">${tl.map((t,j)=>`<div class="alt-ft-row"><span class="alt-ft-ic">${j===tl.length-1&&r.logo?`<img src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:svgIc(USER_IC)}</span><div class="alt-ft-card"><div><strong>${esc(t.event)}</strong><small>${esc(t.date)}</small></div>${j===tl.length-1?'<span class="alt-ft-now">Now</span>':''}</div></div>`).join('')}</div>`:'';
- return `<section class="panel doc-section"><div class="alt-founder-head"><span class="alt-fh-ic">${svgIc(USER_IC)}</span><h2 style="margin:0">Founder &amp; Track Record</h2></div><div class="alt-founder-person">${avatar}<div><strong>${esc(name)}</strong><small>Founder · ${esc(r.name)}</small></div></div>${rows}<p class="doc-note">Sourced founder record only; unknown fields are hidden, never guessed.</p></section>\n`;};
+const founderSection=(r)=>{const tl=r.founderTimeline||[];const people=r.founders||[];if(!people.length&&!r.founder&&!tl.length)return '';
+ const initials=(n)=>String(n).replace(/\([^)]*\)/g,'').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+ const cards=people.length?`<div class="alt-founder-grid">${people.map(f=>`<article class="alt-founder-card"><div class="alt-founder-person"><span class="alt-founder-mono">${esc(initials(f.name))}</span><div><strong>${esc(f.name)}</strong><small>${esc(f.role||('Founder · '+r.name))}</small></div></div><dl class="alt-founder-facts"><div><dt>🎓 Education</dt><dd>${esc(f.education||'—')}</dd></div><div><dt>💼 Before</dt><dd>${esc(f.priorWork||'—')}</dd></div><div><dt>🏆 Track record</dt><dd>${esc(f.trackRecord||'—')}</dd></div></dl></article>`).join('')}</div>`
+  :`<div class="alt-founder-person"><span class="alt-founder-mono">${esc(String(r.founder||'F').trim()[0].toUpperCase())}</span><div><strong>${esc(r.founder||'Founder')}</strong><small>Founder · ${esc(r.name)}</small></div></div>`;
+ const rows=tl.length?`<p class="alt-ft-label">Timeline</p><div class="alt-ft">${tl.map((x,j)=>`<div class="alt-ft-row"><span class="alt-ft-ic">${j===tl.length-1&&r.logo?`<img src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:svgIc(USER_IC)}</span><div class="alt-ft-card"><div><strong>${esc(x.event)}</strong><small>${esc(x.date)}</small></div>${j===tl.length-1?'<span class="alt-ft-now">Now</span>':''}</div></div>`).join('')}</div>`:'';
+ return `<section class="panel doc-section"><div class="alt-founder-head"><span class="alt-fh-ic">${svgIc(USER_IC)}</span><h2 style="margin:0">Founder &amp; Track Record</h2></div>${cards}${rows}<p class="doc-note">Sourced founder record only; unknown fields show —, never guessed.</p></section>\n`;};
 
 const template = (r, i) => {
   const prev = cases[i - 1], next = cases[i + 1];
@@ -225,6 +226,13 @@ const template = (r, i) => {
 .alt-founder-mono{display:grid;place-items:center;background:var(--surface-2,#1c2333);font-weight:800;font-size:19px}
 .alt-founder-person strong{font-size:18px;display:block}
 .alt-founder-person small{color:var(--muted)}
+.alt-founder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0 4px}
+.alt-founder-card{border:1px solid var(--border);border-radius:16px;padding:16px;background:var(--surface-2,rgba(127,127,127,.06))}
+.alt-founder-card .alt-founder-person{margin:0 0 12px;align-items:flex-start}
+.alt-founder-facts{display:grid;gap:10px;margin:0}
+.alt-founder-facts div{border-top:1px solid var(--border);padding-top:9px}
+.alt-founder-facts dt{color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:750;margin-bottom:3px}
+.alt-founder-facts dd{margin:0;line-height:1.45}
 .alt-ft-label{color:var(--muted);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin:18px 0 10px}
 .alt-ft{display:grid;gap:0}
 .alt-ft-row{position:relative;display:flex;gap:14px;padding:0 0 14px 0}
