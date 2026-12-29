@@ -178,6 +178,30 @@ if (el && raw) {
       <div class="alt-price-footer">${cgSource}</div></section>`
     : `<section class="panel doc-section"><h2>Price history</h2>${priceSummary}
       <p class="panel-sub">Live price unavailable — not listed on CoinGecko. Peak above is sourced.</p></section>`;
+
+  /* Key market facts: relevant icons + Price ATH / Price now above Peak mcap */
+  (() => {
+    const head = [...document.querySelectorAll('h2')].find(h => h.textContent.trim() === 'Key market facts');
+    const grid = head?.parentElement?.querySelector('.detail-stats.case-facts');
+    if (!grid || grid.dataset.altFacts) return;
+    grid.dataset.altFacts = '1';
+    const factIcon = label => /peak market/i.test(label) ? ICONS.peak
+      : /peak date|launch date/i.test(label) ? ICONS.calendar
+      : /current market/i.test(label) ? ICONS.chart
+      : /from peak/i.test(label) ? ICONS.pulse
+      : /crossed/i.test(label) ? ICONS.target
+      : /status/i.test(label) ? ICONS.pulse
+      : /category/i.test(label) ? ICONS.layers : ICONS.coin;
+    grid.querySelectorAll('.stat-l').forEach(l => {
+      if (!l.querySelector('svg,img')) l.insertAdjacentHTML('afterbegin', icon(factIcon(l.textContent), 'alt-fact-ic'));
+    });
+    grid.insertAdjacentHTML('afterbegin',
+      `<div class="stat"><span class="stat-l">${icon(ICONS.trophy,'alt-fact-ic')}Price ATH</span><span class="stat-v num" id="altFactAth">${p.athPriceUsd != null ? price(p.athPriceUsd) : (p.coingeckoId ? '…' : '—')}</span>${p.athDate ? `<small>${esc(p.athDate)}</small>` : ''}</div>` +
+      `<div class="stat"><span class="stat-l">${icon(ICONS.pulse,'alt-fact-ic')}Price now</span><span class="stat-v num" id="altFactNow">${p.coingeckoId ? '…' : '—'}</span></div>`);
+    const st = document.createElement('style');
+    st.textContent = '.case-facts .stat-l{display:inline-flex;align-items:center;gap:6px}.alt-fact-ic{width:14px;height:14px;flex:none}';
+    document.head.appendChild(st);
+  })();
   el.innerHTML = html;
   const priceEl = document.getElementById('altPrice');
   if (priceEl) priceEl.innerHTML = priceHtml; else el.insertAdjacentHTML('beforeend', priceHtml);
@@ -221,6 +245,8 @@ if (el && raw) {
           const ah = document.getElementById('altAthPrice');
           if (ah) ah.innerHTML = athVal(); }
         const lp = document.getElementById('altLivePrice'); if (lp) lp.textContent = price(livePx ?? pts[pts.length-1][1]);
+        const fn = document.getElementById('altFactNow'); if (fn) fn.textContent = price(livePx ?? pts[pts.length-1][1]);
+        const fa = document.getElementById('altFactAth'); if (fa && p.athPriceUsd != null) fa.textContent = price(p.athPriceUsd);
         const ch = document.getElementById('altLiveChange');
         if (ch && Number.isFinite(mkt?.price_change_percentage_24h)) { const v=mkt.price_change_percentage_24h; ch.textContent=`${v>=0?'+':''}${v.toFixed(2)}% 24h`; ch.style.color=v>=0?'#22c55e':'#ef4444'; }
         const W=960,H=540,P=84, vals=pts.map(x=>x[1]);
