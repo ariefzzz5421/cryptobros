@@ -1,6 +1,6 @@
 {
  "snapshot": "29 Dec 2026",
- "coverage": "Verified batches 1-4: 140 cases. Not exhaustive — long-tail still pending; exact crossing dates mostly unverified (—). FDV-only crossings excluded (e.g. ONT, ALT, PIXEL, PORTAL).",
+ "coverage": "Verified batches 1-4: 140 cases. Not exhaustive — long-tail still pending. Crossed $1B researched 29 Dec 2026 from historical daily market cap (CoinMarketCap; Coinranking for WBT; contemporaneous reporting for IP): 139/140 dated. FXS circulating market cap never verified ≥$1B on CMC (max ~$934M, 7 Feb 2023; reported peak is total-supply basis) — crossedAt stays —. FDV-only crossings excluded (e.g. ONT, ALT, PIXEL, PORTAL).",
  "rejected": [
   {
    "name": "Bitcoin (BTC)",
@@ -36,17 +36,18 @@
    "name": "Ethereum",
    "symbol": "ETH",
    "launchDate": "2015-07-30",
-   "crossedAt": "—",
+   "crossedAt": "2016-03-12",
    "peakMarketCapUsd": 583000000000,
    "peakDate": "2025-08",
    "currentMarketCapUsd": 192587276340,
    "category": "Smart-contract L1",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628",
-   "basis": "Sourced peak mcap (CMC weekly-high series)",
+   "basis": "Sourced peak mcap (CMC weekly-high series) Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/ethereum/"
    ],
    "founder": "Vitalik Buterin (co-founders incl. Gavin Wood, Joseph Lubin, Charles Hoskinson)",
    "funding": "~$18M public crowdsale, 2014",
@@ -386,17 +387,18 @@
    "name": "XRP",
    "symbol": "XRP",
    "launchDate": "2013-08",
-   "crossedAt": "—",
+   "crossedAt": "2017-04-02",
    "peakMarketCapUsd": 210000000000,
    "peakDate": "2025-07",
    "currentMarketCapUsd": 49136507149,
    "category": "Payments",
    "chain": "XRP Ledger",
    "logo": "https://coin-images.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png?1696501442",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/xrp/"
    ],
    "founder": "Jed McCaleb, Chris Larsen, Arthur Britto (XRP Ledger also David Schwartz)",
    "vc": "Andreessen Horowitz, Google Ventures, IDG Capital, Lightspeed, SBI Holdings, Tetragon (Ripple Labs investors)",
@@ -648,17 +650,18 @@
    "name": "BNB",
    "symbol": "BNB",
    "launchDate": "2017-07",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-27",
    "peakMarketCapUsd": 182000000000,
    "peakDate": "2025-10",
    "currentMarketCapUsd": 60782156045,
    "category": "Exchange + L1",
    "chain": "BNB Chain",
    "logo": "https://coin-images.coingecko.com/coins/images/825/large/bnb-icon2_2x.png?1696501970",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/bnb/"
    ],
    "founder": "Changpeng Zhao (CZ), Yi He",
    "funding": "~$15M BNB ICO, 2017 (Forbes later disputed actual amount raised)",
@@ -786,17 +789,18 @@
    "name": "Solana",
    "symbol": "SOL",
    "launchDate": "2020-03-16",
-   "crossedAt": "—",
+   "crossedAt": "2021-01-26",
    "peakMarketCapUsd": 78000000000,
    "peakDate": "2021-11",
    "currentMarketCapUsd": 35723499515,
    "category": "Smart-contract L1",
    "chain": "Solana",
    "logo": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
-   "basis": "2021-cycle sourced peak; later ATH price 2025, peak mcap seam flagged",
+   "basis": "2021-cycle sourced peak; later ATH price 2025, peak mcap seam flagged Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/solana/"
    ],
    "founder": "Anatoly Yakovenko, Raj Gokal",
    "vc": "Multicoin Capital, Andreessen Horowitz (a16z), Polychain Capital",
@@ -994,17 +998,18 @@
    "name": "Cardano",
    "symbol": "ADA",
    "launchDate": "2017-09",
-   "crossedAt": "—",
+   "crossedAt": "2017-11-27",
    "peakMarketCapUsd": 95000000000,
    "peakDate": "2021-09",
    "currentMarketCapUsd": 4631731882,
    "category": "Smart-contract L1",
    "chain": "Cardano",
    "logo": "https://coin-images.coingecko.com/coins/images/975/large/cardano.png?1696502090",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/cardano/"
    ],
    "founder": "Charles Hoskinson (IOHK co-founded with Jeremy Wood)",
    "vc": "None pursued for Cardano, per Hoskinson",
@@ -1149,17 +1154,18 @@
    "name": "TRON",
    "symbol": "TRX",
    "launchDate": "2017",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-13",
    "peakMarketCapUsd": 36800000000,
    "peakDate": "2024-12",
    "currentMarketCapUsd": 27045447274,
    "category": "Smart-contract L1",
    "chain": "TRON",
    "logo": "https://coin-images.coingecko.com/coins/images/1094/large/photo_2026-04-13_09-59-16.png?1776048311",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/tron/"
    ],
    "coingeckoId": "tron",
    "fundingRounds": [
@@ -1255,17 +1261,18 @@
    "name": "Bitcoin Cash",
    "symbol": "BCH",
    "launchDate": "2017-08-01",
-   "crossedAt": "—",
+   "crossedAt": "2017-08-01",
    "peakMarketCapUsd": 60000000000,
    "peakDate": "2017-12-20",
    "currentMarketCapUsd": 3705375027,
    "category": "Payments",
    "chain": "Bitcoin Cash",
    "logo": "https://coin-images.coingecko.com/coins/images/780/large/bitcoin-cash-circle.png?1696501932",
-   "basis": "Reported >$60B at ATH; shown as lower bound",
+   "basis": "Reported >$60B at ATH; shown as lower bound Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.theblock.co/price/bitcoin-cash",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/bitcoin-cash/"
    ],
    "founder": "No single founder; Bitcoin ABC led by Amaury Séchet, backed publicly by Roger Ver / Bitmain's Jihan Wu",
    "funding": "No ICO/token sale at 2017 hard fork",
@@ -1400,17 +1407,18 @@
    "name": "Hyperliquid",
    "symbol": "HYPE",
    "launchDate": "2024-11-29",
-   "crossedAt": "—",
+   "crossedAt": "2024-12-02",
    "peakMarketCapUsd": 20380000000,
    "peakDate": "2026-09-19",
    "currentMarketCapUsd": 16239942756,
    "category": "Perps DEX L1",
    "chain": "Hyperliquid",
    "logo": "https://coin-images.coingecko.com/coins/images/50882/large/hyperliquid.jpg?1729431300",
-   "basis": "Snapshot mcap near ATH; exact peak —",
+   "basis": "Snapshot mcap near ATH; exact peak — Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.geckoscreener.com/blog/hype-coin-hyperliquid-market-cap-status-plans",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/hyperliquid/"
    ],
    "founder": "Jeff Yan, iliensinc (pseudonymous co-founder)",
    "vc": "None — self-funded, no external capital",
@@ -1535,17 +1543,18 @@
    "name": "Chainlink",
    "symbol": "LINK",
    "launchDate": "2017-09",
-   "crossedAt": "—",
+   "crossedAt": "2019-06-28",
    "peakMarketCapUsd": 21900000000,
    "peakDate": "2021-05",
    "currentMarketCapUsd": 5862297747,
    "category": "Oracle",
    "chain": "Ethereum / multichain",
    "logo": "https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/chainlink/"
    ],
    "coingeckoId": "chainlink",
    "fundingRounds": [
@@ -1748,17 +1757,18 @@
    "name": "Stellar",
    "symbol": "XLM",
    "launchDate": "2014-07",
-   "crossedAt": "—",
+   "crossedAt": "2017-11-27",
    "peakMarketCapUsd": 17100000000,
    "peakDate": "2024-12",
    "currentMarketCapUsd": 3978627976,
    "category": "Payments",
    "chain": "Stellar",
    "logo": "https://coin-images.coingecko.com/coins/images/100/large/fmpFRHHQ_400x400.jpg?1735231350",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/stellar/"
    ],
    "founder": "Jed McCaleb, Joyce Kim",
    "vc": "Stripe (seed backer)",
@@ -1857,17 +1867,18 @@
    "name": "Monero",
    "symbol": "XMR",
    "launchDate": "2014-04-18",
-   "crossedAt": "—",
+   "crossedAt": "2017-08-21",
    "peakMarketCapUsd": 13200000000,
    "peakDate": "2026-01",
    "currentMarketCapUsd": 7392976022,
    "category": "Privacy",
    "chain": "Monero",
    "logo": "https://coin-images.coingecko.com/coins/images/69/large/monero_logo.png?1696501460",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/monero/"
    ],
    "founder": "Launched as BitMonero by pseudonymous 'thankful_for_today' (2014), then community-forked; CryptoNote paper by pseudonymous Nicolas van Saberhagen",
    "vc": "None — no premine, ICO, or founder allocation; donation/CCS-funded",
@@ -1938,17 +1949,18 @@
    "name": "Zcash",
    "symbol": "ZEC",
    "launchDate": "2016-10-28",
-   "crossedAt": "—",
+   "crossedAt": "2017-11-28",
    "peakMarketCapUsd": 27900000000,
    "peakDate": "2026-09",
    "currentMarketCapUsd": 13940561413,
    "category": "Privacy",
    "chain": "Zcash",
    "logo": "https://coin-images.coingecko.com/coins/images/486/large/Brandmark-Yellow_%281%29.png?1785810558",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/zcash/"
    ],
    "founder": "Zooko Wilcox-O'Hearn (Electric Coin Company)",
    "vc": "Early investors incl. Naval Ravikant, Roger Ver, Erik Voorhees",
@@ -2053,17 +2065,18 @@
    "name": "Polkadot",
    "symbol": "DOT",
    "launchDate": "2020-05-26",
-   "crossedAt": "—",
+   "crossedAt": "2020-09-02",
    "peakMarketCapUsd": 53200000000,
    "peakDate": "2021-11",
    "currentMarketCapUsd": 888320889,
    "category": "Interoperability L0",
    "chain": "Polkadot",
    "logo": "https://coin-images.coingecko.com/coins/images/12171/large/polkadot.jpg?1766533446",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/polkadot-new/"
    ],
    "founder": "Gavin Wood, Robert Habermeier, Peter Czaban",
    "funding": "$144.3M ICO Oct 2017; $43M private token sale 2019",
@@ -2236,17 +2249,18 @@
    "name": "Avalanche",
    "symbol": "AVAX",
    "launchDate": "2020-09",
-   "crossedAt": "—",
+   "crossedAt": "2021-01-17",
    "peakMarketCapUsd": 30100000000,
    "peakDate": "2021-11",
    "currentMarketCapUsd": 2505610571,
    "category": "Smart-contract L1",
    "chain": "Avalanche",
    "logo": "https://coin-images.coingecko.com/coins/images/12559/large/Avalanche_Circle_RedWhite_Trans.png?1696512369",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/avalanche/"
    ],
    "founder": "Emin Gün Sirer (Ava Labs, with Kevin Sekniqi, Maofan 'Ted' Yin)",
    "vc": "Andreessen Horowitz, Polychain Capital, Initialized Capital, Galaxy Digital, Bitmain, Dragonfly, Three Arrows Capital",
@@ -2472,17 +2486,18 @@
    "name": "Uniswap",
    "symbol": "UNI",
    "launchDate": "2020-09-16",
-   "crossedAt": "—",
+   "crossedAt": "2020-12-19",
    "peakMarketCapUsd": 22600000000,
    "peakDate": "2021-05",
    "currentMarketCapUsd": 2799958883,
    "category": "DEX",
    "chain": "Ethereum / multichain",
    "logo": "https://coin-images.coingecko.com/coins/images/12504/large/uniswap-logo.png?1720676669",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/uniswap/"
    ],
    "coingeckoId": "uniswap",
    "fundingRounds": [
@@ -2597,17 +2612,18 @@
    "name": "NEAR Protocol",
    "symbol": "NEAR",
    "launchDate": "2020-09",
-   "crossedAt": "—",
+   "crossedAt": "2020-10-14",
    "peakMarketCapUsd": 12400000000,
    "peakDate": "2022-01",
    "currentMarketCapUsd": 2904411797,
    "category": "Smart-contract L1",
    "chain": "NEAR",
    "logo": "https://coin-images.coingecko.com/coins/images/10365/large/near.jpg?1696510367",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/near-protocol/"
    ],
    "founder": "Illia Polosukhin, Alexander Skidanov",
    "vc": "a16z, Pantera Capital, Coinbase Ventures, Multicoin Capital, Three Arrows Capital, Tiger Global",
@@ -2693,17 +2709,18 @@
    "name": "Polygon",
    "symbol": "POL",
    "launchDate": "2019",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-28",
    "peakMarketCapUsd": 20000000000,
    "peakDate": "2021-12-27",
    "currentMarketCapUsd": 587878667,
    "category": "Ethereum scaling",
    "chain": "Polygon",
    "logo": "https://coin-images.coingecko.com/coins/images/32440/large/pol.png?1759114181",
-   "basis": "Derived approx. ex-MATIC peak range $20-23B; lower bound",
+   "basis": "Derived approx. ex-MATIC peak range $20-23B; lower bound Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://milkroad.com/all-time-highs/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/polygon/"
    ],
    "founder": "Jaynti Kanani, Sandeep Nailwal, Anurag Arjun, Mihailo Bjelic (as Matic Network)",
    "vc": "Sequoia Capital India (lead), SoftBank Vision Fund 2, Tiger Global, Galaxy Digital, Republic Capital",
@@ -2945,17 +2962,18 @@
    "name": "Aave",
    "symbol": "AAVE",
    "launchDate": "2020-10",
-   "crossedAt": "—",
+   "crossedAt": "2020-12-02",
    "peakMarketCapUsd": 8000000000,
    "peakDate": "2021-05-18",
    "currentMarketCapUsd": 1488908762,
    "category": "Lending",
    "chain": "Ethereum / multichain",
    "logo": "https://coin-images.coingecko.com/coins/images/12645/large/aave-token-round.png?1720472354",
-   "basis": "Derived ATH price x then supply, approx.",
+   "basis": "Derived ATH price x then supply, approx. Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/coin/aave-new",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/aave/"
    ],
    "coingeckoId": "aave",
    "former": {
@@ -2967,17 +2985,18 @@
    "name": "Terra Classic",
    "symbol": "LUNC",
    "launchDate": "2019",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-02",
    "peakMarketCapUsd": 41000000000,
    "peakDate": "2022-04-05",
    "currentMarketCapUsd": 190272048,
    "category": "Smart-contract L1",
    "chain": "Terra Classic",
    "logo": "https://coin-images.coingecko.com/coins/images/8284/large/01_LunaClassic_color.png?1696508486",
-   "basis": "Original LUNA peak; collapsed May 2022, now LUNC",
+   "basis": "Original LUNA peak; collapsed May 2022, now LUNC Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/education/terra-luna-collapse",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/terra-luna/"
    ],
    "coingeckoId": "terra-luna",
    "fundingRounds": [
@@ -3240,17 +3259,18 @@
    "name": "Filecoin",
    "symbol": "FIL",
    "launchDate": "2020-10",
-   "crossedAt": "—",
+   "crossedAt": "2020-11-14",
    "peakMarketCapUsd": 15600000000,
    "peakDate": "2021-04-01",
    "currentMarketCapUsd": 362957677,
    "category": "Storage",
    "chain": "Filecoin",
    "logo": "https://coin-images.coingecko.com/coins/images/12817/large/filecoin.png?1696512609",
-   "basis": "Derived ATH x then-circulating ~66M",
+   "basis": "Derived ATH x then-circulating ~66M Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.blockchain.com/explorer/assets/fil",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/filecoin/"
    ],
    "founder": "Juan Benet (Protocol Labs)",
    "vc": "Sequoia Capital, Andreessen Horowitz, Union Square Ventures (presale)",
@@ -3312,17 +3332,18 @@
    "name": "EOS / Vaulta",
    "symbol": "A",
    "launchDate": "2017-07",
-   "crossedAt": "—",
+   "crossedAt": "2017-11-25",
    "peakMarketCapUsd": 20700000000,
    "peakDate": "2018-04-29",
    "currentMarketCapUsd": 91148845,
    "category": "Smart-contract L1",
    "chain": "Vaulta",
    "logo": "https://coin-images.coingecko.com/coins/images/55616/large/Vaulta_CEX_Icon_Circle_-_cmc.png?1746859132",
-   "basis": "Derived ATH x then supply range; rebranded 2025",
+   "basis": "Derived ATH x then supply range; rebranded 2025 Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://Coinpaprika.com/coin/eos-eos/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/eos/"
    ],
    "coingeckoId": "eos",
    "fundingRounds": [
@@ -3459,17 +3480,18 @@
    "name": "VeChain",
    "symbol": "VET",
    "launchDate": "2017-08",
-   "crossedAt": "—",
+   "crossedAt": "2018-09-01",
    "peakMarketCapUsd": 18700000000,
    "peakDate": "2021-04-18",
    "currentMarketCapUsd": 350215045,
    "category": "Supply-chain L1",
    "chain": "VeChainThor",
    "logo": "https://coin-images.coingecko.com/coins/images/1167/large/VET.png?1742383283",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/vechain/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/vechain/"
    ],
    "founder": "Sunny Lu, Jay/Zhen Zhang",
    "vc": "Fenbushi Capital (early); PwC, DNV GL, Haitao Capital, BlockVC, IOSG Ventures (2018)",
@@ -3562,17 +3584,18 @@
    "name": "NEM",
    "symbol": "XEM",
    "launchDate": "2015-03",
-   "crossedAt": "—",
+   "crossedAt": "2017-05-08",
    "peakMarketCapUsd": 16800000000,
    "peakDate": "2018-01-06",
    "currentMarketCapUsd": 2620000,
    "category": "Enterprise L1",
    "chain": "NEM",
    "logo": "https://coin-images.coingecko.com/coins/images/242/large/NEM_WC_Logo_200px.png?1696501595",
-   "basis": "Derived ATH x 9B supply; CMC variant conflicts",
+   "basis": "Derived ATH x 9B supply; CMC variant conflicts Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coincodex.com/crypto/nem/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/nem/"
    ],
    "coingeckoId": "nem"
   },
@@ -3580,17 +3603,18 @@
    "name": "IOTA",
    "symbol": "IOTA",
    "launchDate": "2017-06-12",
-   "crossedAt": "—",
+   "crossedAt": "2017-06-13",
    "peakMarketCapUsd": 14600000000,
    "peakDate": "2017-12-18",
    "currentMarketCapUsd": 110625802,
    "category": "IoT DAG L1",
    "chain": "IOTA",
    "logo": "https://coin-images.coingecko.com/coins/images/692/large/IOTA_Thumbnail_%281%29.png?1743772896",
-   "basis": "Derived ATH x then supply; later rebased",
+   "basis": "Derived ATH x then supply; later rebased Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptocoins.top/coin/iota",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/iota/"
    ],
    "founder": "David Sønstebø, Dominik Schiener, Sergey Ivancheglo, Serguei Popov",
    "vc": "Robert Bosch Venture Capital (token investor, amount undisclosed)",
@@ -3736,17 +3760,18 @@
    "name": "NEO",
    "symbol": "NEO",
    "launchDate": "2016-10",
-   "crossedAt": "—",
+   "crossedAt": "2017-08-09",
    "peakMarketCapUsd": 12900000000,
    "peakDate": "2018-01-14",
    "currentMarketCapUsd": 98475019,
    "category": "Smart-contract L1",
    "chain": "NEO",
    "logo": "https://coin-images.coingecko.com/coins/images/480/large/NEO_512_512.png?1696501735",
-   "basis": "Derived ATH x then circulating",
+   "basis": "Derived ATH x then circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/neo/"
    ],
    "founder": "Da Hongfei, Erik Zhang (as Antshares)",
    "funding": "$4.65M ICO, 2016",
@@ -3843,17 +3868,18 @@
    "name": "Ethereum Classic",
    "symbol": "ETC",
    "launchDate": "2016-07-20",
-   "crossedAt": "—",
+   "crossedAt": "2017-05-23",
    "peakMarketCapUsd": 14800000000,
    "peakDate": "2021-05-06",
    "currentMarketCapUsd": 749016461,
    "category": "Smart-contract L1",
    "chain": "Ethereum Classic",
    "logo": "https://coin-images.coingecko.com/coins/images/453/large/ethereum-classic-logo.png?1696501717",
-   "basis": "Reported peak range $14.8B to >$15B; lower bound",
+   "basis": "Reported peak range $14.8B to >$15B; lower bound Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.bestchange.com/blog/ethereum-classic-coin",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/ethereum-classic/"
    ],
    "coingeckoId": "ethereum-classic",
    "former": {
@@ -3865,17 +3891,18 @@
    "name": "Dash",
    "symbol": "DASH",
    "launchDate": "2014-01",
-   "crossedAt": "—",
+   "crossedAt": "2017-05-23",
    "peakMarketCapUsd": 11700000000,
    "peakDate": "2017-12-19",
    "currentMarketCapUsd": 368629365,
    "category": "Payments",
    "chain": "Dash",
    "logo": "https://coin-images.coingecko.com/coins/images/19/large/dash-logo.png?1696501423",
-   "basis": "Derived ATH x then supply, upper approx.",
+   "basis": "Derived ATH x then supply, upper approx. Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/dash/"
    ],
    "founder": "Evan Duffield",
    "vc": "None — self-funded via on-chain treasury/block-reward budget",
@@ -3928,17 +3955,18 @@
    "name": "Qtum",
    "symbol": "QTUM",
    "launchDate": "2017-05",
-   "crossedAt": "—",
+   "crossedAt": "2017-08-29",
    "peakMarketCapUsd": 7400000000,
    "peakDate": "2018-01-05",
    "currentMarketCapUsd": 58397701,
    "category": "Smart-contract L1",
    "chain": "Qtum",
    "logo": "https://coin-images.coingecko.com/coins/images/684/large/Qtum_Logo_blue_CG.png?1696501874",
-   "basis": "Derived ATH x then supply",
+   "basis": "Derived ATH x then supply Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/qtum/"
    ],
    "coingeckoId": "qtum"
   },
@@ -3946,17 +3974,18 @@
    "name": "Nano",
    "symbol": "XNO",
    "launchDate": "2015-10",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-26",
    "peakMarketCapUsd": 4490000000,
    "peakDate": "2018-01-01",
    "currentMarketCapUsd": 28000000,
    "category": "Payments",
    "chain": "Nano",
    "logo": "https://coin-images.coingecko.com/coins/images/756/large/nano.png?1696501910",
-   "basis": "Derived ATH x fixed supply",
+   "basis": "Derived ATH x fixed supply Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://digitalassetdatabase.com/assets/nano",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/nano/"
    ],
    "coingeckoId": "nano",
    "former": {
@@ -3968,17 +3997,18 @@
    "name": "Theta Network",
    "symbol": "THETA",
    "launchDate": "2019-03-15",
-   "crossedAt": "—",
+   "crossedAt": "2020-12-22",
    "peakMarketCapUsd": 6951000000,
    "peakDate": "2021-08-26",
    "currentMarketCapUsd": 105062184,
    "category": "Media / edge compute",
    "chain": "Theta",
    "logo": "https://coin-images.coingecko.com/coins/images/2538/large/theta-token-logo.png?1696503349",
-   "basis": "Verified snapshot mcap; exact peak —",
+   "basis": "Verified snapshot mcap; exact peak — Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.valuewalk.com/ten-top-nft-protocols-and-tokens/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/theta-network/"
    ],
    "coingeckoId": "theta-token"
   },
@@ -3986,17 +4016,18 @@
    "name": "Axie Infinity",
    "symbol": "AXS",
    "launchDate": "2020",
-   "crossedAt": "—",
+   "crossedAt": "2021-07-09",
    "peakMarketCapUsd": 8580000000,
    "peakDate": "2021-11-06",
    "currentMarketCapUsd": 92403130,
    "category": "GameFi",
    "chain": "Ronin",
    "logo": "https://coin-images.coingecko.com/coins/images/13029/large/axie_infinity_logo.png?1696512817",
-   "basis": "Sourced peak mcap",
+   "basis": "Sourced peak mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://artvoice.com/top-5-metaverse-crypto-coins",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/axie-infinity/"
    ],
    "coingeckoId": "axie-infinity"
   },
@@ -4004,17 +4035,18 @@
    "name": "The Sandbox",
    "symbol": "SAND",
    "launchDate": "2020",
-   "crossedAt": "—",
+   "crossedAt": "2021-10-29",
    "peakMarketCapUsd": 7000000000,
    "peakDate": "2021-11-25",
    "currentMarketCapUsd": 79975269,
    "category": "Metaverse",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/12129/large/sandbox_logo.jpg?1696511971",
-   "basis": "Derived lower bound >$7B",
+   "basis": "Derived lower bound >$7B Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://artvoice.com/top-5-metaverse-crypto-coins",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/the-sandbox/"
    ],
    "coingeckoId": "the-sandbox"
   },
@@ -4022,17 +4054,18 @@
    "name": "Decentraland",
    "symbol": "MANA",
    "launchDate": "2017",
-   "crossedAt": "—",
+   "crossedAt": "2021-03-12",
    "peakMarketCapUsd": 6000000000,
    "peakDate": "2021-11-25",
    "currentMarketCapUsd": 89442099,
    "category": "Metaverse",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/878/large/decentraland-mana.png?1696502010",
-   "basis": "Derived lower bound; source conflict flagged",
+   "basis": "Derived lower bound; source conflict flagged Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.theblock.co/price/decentraland",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/decentraland/"
    ],
    "coingeckoId": "decentraland"
   },
@@ -4040,17 +4073,18 @@
    "name": "Sui",
    "symbol": "SUI",
    "launchDate": "2023-05-03",
-   "crossedAt": "—",
+   "crossedAt": "2024-01-11",
    "peakMarketCapUsd": 15300000000,
    "peakDate": "2025-01-07",
    "currentMarketCapUsd": 2303565865,
    "category": "Smart-contract L1",
    "chain": "Sui",
    "logo": "https://coin-images.coingecko.com/coins/images/26375/large/sui-ocean-square.png?1727791290",
-   "basis": "Sourced peak snapshot",
+   "basis": "Sourced peak snapshot Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptonews.com.au/news/sui-makes-new-all-time-high-moves-to-twelfth-spot-in-market-cap-125587/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/sui/"
    ],
    "founder": "Evan Cheng, Sam Blackshear, Adeniyi Abiodun, George Danezis, Kostas Chalkias (Mysten Labs)",
    "vc": "a16z (Series A lead), FTX Ventures (Series B lead), Jump Crypto, Lightspeed, Coinbase Ventures, Binance Labs, Circle Ventures, Franklin Templeton",
@@ -4272,17 +4306,18 @@
    "name": "Arbitrum",
    "symbol": "ARB",
    "launchDate": "2023-03",
-   "crossedAt": "—",
+   "crossedAt": "2023-03-23",
    "peakMarketCapUsd": 3900000000,
    "peakDate": "2024-04-02",
    "currentMarketCapUsd": 709741816,
    "category": "Ethereum L2",
    "chain": "Arbitrum One",
    "logo": "https://coin-images.coingecko.com/coins/images/16547/large/arb.jpg?1721358242",
-   "basis": "Snapshot mcap; unlock seam flagged",
+   "basis": "Snapshot mcap; unlock seam flagged Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.altcoinbuzz.io/price/arbitrum",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/arbitrum/"
    ],
    "founder": "Steven Goldfeder, Ed Felten, Harry Kalodner (Offchain Labs)",
    "vc": "Pantera Capital (seed lead), Lightspeed Venture Partners (Series B lead), Polychain Capital, Ribbit Capital, Redpoint Ventures",
@@ -4428,17 +4463,18 @@
    "name": "Optimism",
    "symbol": "OP",
    "launchDate": "2022-05-31",
-   "crossedAt": "—",
+   "crossedAt": "2023-07-19",
    "peakMarketCapUsd": 4510000000,
    "peakDate": "2024-03-06",
    "currentMarketCapUsd": 139259200,
    "category": "Ethereum L2",
    "chain": "OP Stack",
    "logo": "https://coin-images.coingecko.com/coins/images/25244/large/Token.png?1774456081",
-   "basis": "ATH-mcap sourced",
+   "basis": "ATH-mcap sourced Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/op-vs-arb",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/optimism-ethereum/"
    ],
    "coingeckoId": "optimism"
   },
@@ -4446,17 +4482,18 @@
    "name": "Aptos",
    "symbol": "APT",
    "launchDate": "2022-10",
-   "crossedAt": "—",
+   "crossedAt": "2022-10-22",
    "peakMarketCapUsd": 2930000000,
    "peakDate": "2023-01-26",
    "currentMarketCapUsd": 295070941,
    "category": "Smart-contract L1",
    "chain": "Aptos",
    "logo": "https://coin-images.coingecko.com/coins/images/26455/large/Aptos-Network-Profile-Picture_%281%29.png?1788259511",
-   "basis": "ATH-mcap sourced",
+   "basis": "ATH-mcap sourced Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/sui-vs-apt",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/aptos/"
    ],
    "founder": "Mo Shaikh, Avery Ching (Aptos Labs)",
    "vc": "a16z, FTX Ventures, Jump Crypto, Multicoin Capital, Binance Labs, Coinbase Ventures",
@@ -4559,17 +4596,18 @@
    "name": "Sei",
    "symbol": "SEI",
    "launchDate": "2023-08",
-   "crossedAt": "—",
+   "crossedAt": "2023-12-26",
    "peakMarketCapUsd": 2780000000,
    "peakDate": "2024-03-15",
    "currentMarketCapUsd": 195995530,
    "category": "Smart-contract L1",
    "chain": "Sei",
    "logo": "https://coin-images.coingecko.com/coins/images/28205/large/SEI_2x.png?1794394439",
-   "basis": "ATH-mcap sourced",
+   "basis": "ATH-mcap sourced Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/sei-vs-bnb",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/sei/"
    ],
    "founder": "Jayendra Jog, Jeff Feng (Sei Labs)",
    "vc": "Multicoin Capital, Coinbase Ventures, Delphi Digital, Jump Crypto, Distributed Global, Flow Traders",
@@ -4660,17 +4698,18 @@
    "name": "Celestia",
    "symbol": "TIA",
    "launchDate": "2023-10-31",
-   "crossedAt": "—",
+   "crossedAt": "2023-11-18",
    "peakMarketCapUsd": 4099999999,
    "peakDate": "2024-02",
    "currentMarketCapUsd": 235198292,
    "category": "Modular DA",
    "chain": "Celestia",
    "logo": "https://coin-images.coingecko.com/coins/images/31967/large/tia.jpg?1696530772",
-   "basis": "Approx. sourced peak",
+   "basis": "Approx. sourced peak Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.shironeko.gg/tia-price-prediction/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/celestia/"
    ],
    "founder": "Mustafa Al-Bassam, Ismail Khoffi, John Adler, Nick White",
    "vc": "Bain Capital Crypto, Polychain Capital, Placeholder, Galaxy, Delphi Digital, Blockchain Capital",
@@ -4840,17 +4879,18 @@
    "name": "Injective",
    "symbol": "INJ",
    "launchDate": "2020",
-   "crossedAt": "—",
+   "crossedAt": "2023-10-25",
    "peakMarketCapUsd": 4250000000,
    "peakDate": "2024-03-14",
    "currentMarketCapUsd": 495695345,
    "category": "DeFi L1",
    "chain": "Injective",
    "logo": "https://coin-images.coingecko.com/coins/images/12882/large/Other_200x200.png?1738782212",
-   "basis": "ATH-mcap sourced",
+   "basis": "ATH-mcap sourced Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/inj-vs-ena",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/injective/"
    ],
    "founder": "Eric Chen, Albert Chon (Injective Labs, Binance Labs-incubated)",
    "vc": "Binance Labs, Pantera Capital, Jump Crypto, BH Digital, BlockTower, Hashed, Mark Cuban",
@@ -4941,17 +4981,18 @@
    "name": "Ethena",
    "symbol": "ENA",
    "launchDate": "2024-04-02",
-   "crossedAt": "—",
+   "crossedAt": "2024-04-02",
    "peakMarketCapUsd": 2080000000,
    "peakDate": "2024-04-11",
    "currentMarketCapUsd": 1678395140,
    "category": "Synthetic dollar",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/36530/large/ethena.png?1711701436",
-   "basis": "ATH-mcap sourced; USDe stablecoin excluded separately",
+   "basis": "ATH-mcap sourced; USDe stablecoin excluded separately Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/inj-vs-ena",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/ethena/"
    ],
    "coingeckoId": "ethena"
   },
@@ -4959,17 +5000,18 @@
    "name": "World",
    "symbol": "WLD",
    "launchDate": "2023-07",
-   "crossedAt": "—",
+   "crossedAt": "2024-02-22",
    "peakMarketCapUsd": 1740000000,
    "peakDate": "2024-03-09",
    "currentMarketCapUsd": 947899681,
    "category": "Identity",
    "chain": "World Chain",
    "logo": "https://coin-images.coingecko.com/coins/images/31069/large/worldcoin.jpeg?1696529903",
-   "basis": "ATH-mcap; later supply seam flagged",
+   "basis": "ATH-mcap; later supply seam flagged Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/wld-vs-tao",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies//"
    ],
    "coingeckoId": "worldcoin-wld",
    "former": {
@@ -4981,17 +5023,18 @@
    "name": "Bittensor",
    "symbol": "TAO",
    "launchDate": "2023",
-   "crossedAt": "—",
+   "crossedAt": "2023-11-21",
    "peakMarketCapUsd": 4520000000,
    "peakDate": "2024-03-07",
    "currentMarketCapUsd": 2079661018,
    "category": "AI",
    "chain": "Bittensor",
    "logo": "https://coin-images.coingecko.com/coins/images/28452/large/ARUsPeNQ_400x400.jpeg?1696527447",
-   "basis": "ATH-mcap sourced",
+   "basis": "ATH-mcap sourced Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/wld-vs-tao",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/bittensor/"
    ],
    "coingeckoId": "bittensor"
   },
@@ -4999,17 +5042,18 @@
    "name": "Mantle",
    "symbol": "MNT",
    "launchDate": "2023-07-17",
-   "crossedAt": "—",
+   "crossedAt": "2023-07-25",
    "peakMarketCapUsd": 8750000000,
    "peakDate": "2025-10-08",
    "currentMarketCapUsd": 612993551,
    "category": "Ethereum L2",
    "chain": "Mantle",
    "logo": "https://coin-images.coingecko.com/coins/images/30980/large/MNT_Token_Logo.png?1765516974",
-   "basis": "ATH-mcap derived flagged in research",
+   "basis": "ATH-mcap derived flagged in research Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/mnt-vs-hype",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/mantle/"
    ],
    "vc": "Bybit (largest backer), Founders Fund, Pantera Capital, Dragonfly Capital, Jump Capital",
    "funding": "$230M BitDAO private token sale, Jun 2021 (BitDAO merged/rebranded to Mantle 2023)",
@@ -5022,17 +5066,18 @@
    "name": "MANTRA",
    "symbol": "OM",
    "launchDate": "2020",
-   "crossedAt": "—",
+   "crossedAt": "2024-07-15",
    "peakMarketCapUsd": 6090000000,
    "peakDate": "2025-04",
    "currentMarketCapUsd": 440000000,
    "category": "RWA L1",
    "chain": "MANTRA",
    "logo": "https://icons.llamao.fi/icons/chains/rsz_mantra.jpg",
-   "basis": "Pre-crash peak snapshot",
+   "basis": "Pre-crash peak snapshot Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://Cointelegraph.com/news/mantra-om-token-collapsed-24-hours",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/mantra/"
    ],
    "coingeckoId": "mantra",
    "former": {
@@ -5044,17 +5089,18 @@
    "name": "FTX Token",
    "symbol": "FTT",
    "launchDate": "2019",
-   "crossedAt": "—",
+   "crossedAt": "2021-01-18",
    "peakMarketCapUsd": 5100000000,
    "peakDate": "2022-11-02",
    "currentMarketCapUsd": 80000000,
    "category": "Exchange token",
    "chain": "Ethereum / Solana",
    "logo": "https://coin-images.coingecko.com/coins/images/9026/large/F.png?1696509161",
-   "basis": "Circulating value reported pre-collapse; exact peak —",
+   "basis": "Circulating value reported pre-collapse; exact peak — Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://en.wikipedia.org/wiki/FTX_(company)",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/ftx-token/"
    ],
    "coingeckoId": "ftx-token"
   },
@@ -5062,17 +5108,18 @@
    "name": "Cosmos Hub",
    "symbol": "ATOM",
    "launchDate": "2019-03-13",
-   "crossedAt": "—",
+   "crossedAt": "2019-05-03",
    "peakMarketCapUsd": null,
    "peakDate": "2021-09-20",
    "currentMarketCapUsd": 495632866,
    "category": "Interoperability",
    "chain": "Cosmos Hub",
    "logo": "https://coin-images.coingecko.com/coins/images/1481/large/cosmos_hub.png?1696502525",
-   "basis": "ATH $44.69 sourced; exact peak mcap —",
+   "basis": "ATH $44.69 sourced; exact peak mcap — Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://en.wikipedia.org/wiki/Cosmos_(network)",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/cosmos/"
    ],
    "founder": "Jae Kwon, Ethan Buchman (Tendermint / Interchain Foundation)",
    "funding": "~$17M ATOM ICO Apr 2017; $9M Tendermint Series A 2019",
@@ -5167,17 +5214,18 @@
    "name": "Algorand",
    "symbol": "ALGO",
    "launchDate": "2019-06",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-05",
    "peakMarketCapUsd": null,
    "peakDate": null,
    "currentMarketCapUsd": 975726298,
    "category": "Smart-contract L1",
    "chain": "Algorand",
    "logo": "https://coin-images.coingecko.com/coins/images/4380/large/download.png?1696504978",
-   "basis": "Exact peak mcap —; >$1B verified in research",
+   "basis": "Exact peak mcap —; >$1B verified in research Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://en.wikipedia.org/wiki/Algorand",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/algorand/"
    ],
    "founder": "Silvio Micali",
    "vc": "Pillar, Union Square Ventures, Slow Ventures, Lemniscap, NGC Ventures",
@@ -5231,17 +5279,18 @@
    "name": "Starknet",
    "symbol": "STRK",
    "launchDate": "2024-02",
-   "crossedAt": "—",
+   "crossedAt": "2024-02-20",
    "peakMarketCapUsd": null,
    "peakDate": "2024-02-20",
    "currentMarketCapUsd": 440402347,
    "category": "ZK L2",
    "chain": "Starknet",
    "logo": "https://coin-images.coingecko.com/coins/images/26433/large/starknet.png?1696525507",
-   "basis": "Exact peak —; ATH price sources conflict",
+   "basis": "Exact peak —; ATH price sources conflict Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.coingecko.com/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/starknet-token/"
    ],
    "coingeckoId": "starknet"
   },
@@ -5249,17 +5298,18 @@
    "name": "Jupiter",
    "symbol": "JUP",
    "launchDate": "2024-01-31",
-   "crossedAt": "—",
+   "crossedAt": "2024-03-07",
    "peakMarketCapUsd": null,
    "peakDate": "2024-01-31",
    "currentMarketCapUsd": 648569922,
    "category": "DEX aggregator",
    "chain": "Solana",
    "logo": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
-   "basis": "Exact peak —; derived >$1B at launch float",
+   "basis": "Exact peak —; derived >$1B at launch float Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://gemjournal.de/en/crypto/jupiter/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/jupiter-ag/"
    ],
    "coingeckoId": "jupiter-exchange-solana"
   },
@@ -5267,17 +5317,18 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "launchDate": "2024-01",
-   "crossedAt": "—",
+   "crossedAt": "2024-03-21",
    "peakMarketCapUsd": null,
    "peakDate": "2024-12-15",
    "currentMarketCapUsd": 721391466,
    "category": "RWA",
    "chain": "Ethereum / Solana",
    "logo": "https://coin-images.coingecko.com/coins/images/26580/large/ONDO.png?1696525656",
-   "basis": "Exact peak —; derived >$1B, unlock seam",
+   "basis": "Exact peak —; derived >$1B, unlock seam Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://marketorbs.com/coins/ondo-finance",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/ondo-finance/"
    ],
    "coingeckoId": "ondo-finance"
   },
@@ -5285,17 +5336,18 @@
    "name": "Pyth Network",
    "symbol": "PYTH",
    "launchDate": "2023-11",
-   "crossedAt": "—",
+   "crossedAt": "2024-02-27",
    "peakMarketCapUsd": null,
    "peakDate": "2024-03-15",
    "currentMarketCapUsd": 294072373,
    "category": "Oracle",
    "chain": "Solana / multichain",
    "logo": "https://coin-images.coingecko.com/coins/images/31924/large/pyth.png?1701245725",
-   "basis": "Exact peak —; derived >$1B",
+   "basis": "Exact peak —; derived >$1B Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.blockchain.com/explorer/assets/pyth",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/pyth-network/"
    ],
    "coingeckoId": "pyth-network"
   },
@@ -5321,17 +5373,18 @@
    "name": "Hedera",
    "symbol": "HBAR",
    "launchDate": "2019",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-15",
    "peakMarketCapUsd": 14400000000,
    "peakDate": "2025-01",
    "currentMarketCapUsd": 1990000000,
    "category": "Layer 1",
    "chain": "Hedera",
    "logo": "https://coin-images.coingecko.com/coins/images/3688/large/hbar.png?1696504364",
-   "basis": "Reported peak mcap Jan 2025 (ATH price 2021, peak mcap later after unlocks)",
+   "basis": "Reported peak mcap Jan 2025 (ATH price 2021, peak mcap later after unlocks) Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/coin/hbar-hedera-hashgraph",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/hedera/"
    ],
    "coingeckoId": "hedera-hashgraph"
   },
@@ -5339,17 +5392,18 @@
    "name": "MultiversX",
    "symbol": "EGLD",
    "launchDate": "2019",
-   "crossedAt": "—",
+   "crossedAt": "2021-01-29",
    "peakMarketCapUsd": 9810000000,
    "peakDate": "2021-11-23",
    "currentMarketCapUsd": 76480000,
    "category": "Layer 1",
    "chain": "MultiversX",
    "logo": "https://coin-images.coingecko.com/coins/images/12335/large/egld-token-logo.png?1696512162",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/multiversx-egld/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/multiversx-egld/"
    ],
    "coingeckoId": "elrond-erd-2",
    "former": {
@@ -5361,17 +5415,18 @@
    "name": "Fantom (Sonic)",
    "symbol": "FTM",
    "launchDate": "2018-10-30",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-22",
    "peakMarketCapUsd": 8800000000,
    "peakDate": "2021-10-28",
    "currentMarketCapUsd": 69905300,
    "category": "Layer 1",
    "chain": "Fantom/Sonic",
    "logo": "https://coin-images.coingecko.com/coins/images/4001/large/Fantom_round.png",
-   "basis": "Reported peak near $8.8B",
+   "basis": "Reported peak near $8.8B Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/coin/ftm-fantom",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/fantom/"
    ],
    "coingeckoId": "fantom",
    "former": {
@@ -5383,17 +5438,18 @@
    "name": "Bitcoin Gold",
    "symbol": "BTG",
    "launchDate": "2017-10-24",
-   "crossedAt": "—",
+   "crossedAt": "2017-11-25",
    "peakMarketCapUsd": 7668000000,
    "peakDate": "2017-12-19",
    "currentMarketCapUsd": 4530000,
    "category": "Payments fork",
    "chain": "Bitcoin Gold",
    "logo": "https://cdn.jsdelivr.net/gh/trustwallet/assets@master/blockchains/bitcoingold/info/logo.png",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://digitalcoinprice.com/coins/bitcoin-gold",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/bitcoin-gold/"
    ],
    "former": {
     "name": "Bitcoin Gold",
@@ -5404,17 +5460,18 @@
    "name": "Tezos",
    "symbol": "XTZ",
    "launchDate": "2018-06-30",
-   "crossedAt": "—",
+   "crossedAt": "2018-07-04",
    "peakMarketCapUsd": 7380000000,
    "peakDate": "2021-10-04",
    "currentMarketCapUsd": 197000000,
    "category": "Layer 1",
    "chain": "Tezos",
    "logo": "https://coin-images.coingecko.com/coins/images/976/large/Tezos-logo.png?1696502091",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/tezos/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/tezos/"
    ],
    "coingeckoId": "tezos"
   },
@@ -5422,17 +5479,18 @@
    "name": "Bitcoin SV",
    "symbol": "BSV",
    "launchDate": "2018-11",
-   "crossedAt": "—",
+   "crossedAt": "2018-11-26",
    "peakMarketCapUsd": 6790000000,
    "peakDate": "2021-04-16",
    "currentMarketCapUsd": 278000000,
    "category": "Payments fork",
    "chain": "Bitcoin SV",
    "logo": "https://coin-images.coingecko.com/coins/images/6799/large/BSV.png?1696507128",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/bitcoin-sv/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/bitcoin-sv/"
    ],
    "coingeckoId": "bitcoin-cash-sv",
    "former": {
@@ -5444,17 +5502,18 @@
    "name": "Waves",
    "symbol": "WAVES",
    "launchDate": "2016-04-12",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-11",
    "peakMarketCapUsd": 6130000000,
    "peakDate": "2022-03-31",
    "currentMarketCapUsd": 8190000,
    "category": "Layer 1",
    "chain": "Waves",
    "logo": "https://coin-images.coingecko.com/coins/images/425/large/waves.png?1696501700",
-   "basis": "Derived ATH $61.30 x 100M circulating",
+   "basis": "Derived ATH $61.30 x 100M circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/coin/waves-waves",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/waves/"
    ],
    "coingeckoId": "waves"
   },
@@ -5462,17 +5521,18 @@
    "name": "Maker (Sky)",
    "symbol": "MKR",
    "launchDate": "2017-01-30",
-   "crossedAt": "—",
+   "crossedAt": "2018-01-18",
    "peakMarketCapUsd": 5580000000,
    "peakDate": "2021-05-03",
    "currentMarketCapUsd": 1010000000,
    "category": "DeFi governance",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/1364/large/Mark_Maker.png?1696502423",
-   "basis": "Derived approx ATH x contemporaneous circulating; current = SKY successor",
+   "basis": "Derived approx ATH x contemporaneous circulating; current = SKY successor Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/maker/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/maker/"
    ],
    "coingeckoId": "maker",
    "former": {
@@ -5484,17 +5544,18 @@
    "name": "Holo",
    "symbol": "HOT",
    "launchDate": "2018-04-30",
-   "crossedAt": "—",
+   "crossedAt": "2021-03-14",
    "peakMarketCapUsd": 5550000000,
    "peakDate": "2021-04-05",
    "currentMarketCapUsd": 46500000,
    "category": "Distributed hosting",
    "chain": "Ethereum/Holochain",
    "logo": "https://coin-images.coingecko.com/coins/images/3348/large/hot-mark-med.png?1747766692",
-   "basis": "Derived ATH x near-fixed circulating",
+   "basis": "Derived ATH x near-fixed circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/holo/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/holo/"
    ],
    "coingeckoId": "holotoken"
   },
@@ -5502,17 +5563,18 @@
    "name": "ICON",
    "symbol": "ICX",
    "launchDate": "2018-01",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-25",
    "peakMarketCapUsd": 5020000000,
    "peakDate": "2018-01-08",
    "currentMarketCapUsd": 3290000,
    "category": "Layer 1",
    "chain": "ICON",
    "logo": "https://coin-images.coingecko.com/coins/images/1060/large/ICON-symbol-coingecko_latest.png?1706638336",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/icon/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/icon/"
    ],
    "coingeckoId": "icon",
    "former": {
@@ -5524,17 +5586,18 @@
    "name": "Helium",
    "symbol": "HNT",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-04-02",
    "peakMarketCapUsd": 4910000000,
    "peakDate": "2021-11-12",
    "currentMarketCapUsd": 30690000,
    "category": "DePIN",
    "chain": "Helium/Solana",
    "logo": "https://coin-images.coingecko.com/coins/images/4284/large/helium_logo_use.png?1748092589",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/helium/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/helium/"
    ],
    "coingeckoId": "helium",
    "former": {
@@ -5546,17 +5609,18 @@
    "name": "THORChain",
    "symbol": "RUNE",
    "launchDate": "2019",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-19",
    "peakMarketCapUsd": 4840000000,
    "peakDate": "2021-05-19",
    "currentMarketCapUsd": 158990976,
    "category": "Cross-chain DEX",
    "chain": "THORChain",
    "logo": "https://coin-images.coingecko.com/coins/images/6595/large/THORChain_RUNE_Token.png?1782452363",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/thorchain/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/thorchain/"
    ],
    "coingeckoId": "thorchain"
   },
@@ -5564,17 +5628,18 @@
    "name": "Enjin Coin",
    "symbol": "ENJ",
    "launchDate": "2017-10-02",
-   "crossedAt": "—",
+   "crossedAt": "2021-03-04",
    "peakMarketCapUsd": 4200000000,
    "peakDate": "2021-11-25",
    "currentMarketCapUsd": 30300000,
    "category": "Gaming/NFT",
    "chain": "Ethereum/Enjin",
    "logo": "https://coin-images.coingecko.com/coins/images/1102/large/Symbol_Only_-_Purple.png?1709725966",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/coin/enj-enjin-coin",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/enjin-coin/"
    ],
    "coingeckoId": "enjincoin"
   },
@@ -5582,17 +5647,18 @@
    "name": "Lisk",
    "symbol": "LSK",
    "launchDate": "2016-04-05",
-   "crossedAt": "—",
+   "crossedAt": "2017-11-18",
    "peakMarketCapUsd": 4110000000,
    "peakDate": "2018-01-07",
    "currentMarketCapUsd": 21900000,
    "category": "Layer 1",
    "chain": "Lisk",
    "logo": "https://coin-images.coingecko.com/coins/images/385/large/LSK-logo.png?1788508326",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/lisk/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/lisk/"
    ],
    "coingeckoId": "lisk",
    "former": {
@@ -5604,17 +5670,18 @@
    "name": "Chiliz",
    "symbol": "CHZ",
    "launchDate": "2019-07-01",
-   "crossedAt": "—",
+   "crossedAt": "2021-03-08",
    "peakMarketCapUsd": 3900000000,
    "peakDate": "2021-03-13",
    "currentMarketCapUsd": 67110000,
    "category": "Fan tokens",
    "chain": "Chiliz Chain",
    "logo": "https://coin-images.coingecko.com/coins/images/8834/large/CHZ_Token_updated.png?1696508986",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/chiliz/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/chiliz/"
    ],
    "coingeckoId": "chiliz"
   },
@@ -5622,17 +5689,18 @@
    "name": "Verge",
    "symbol": "XVG",
    "launchDate": "2014",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-19",
    "peakMarketCapUsd": 3810000000,
    "peakDate": "2017-12-23",
    "currentMarketCapUsd": 24000000,
    "category": "Privacy payments",
    "chain": "Verge",
    "logo": "https://coin-images.coingecko.com/coins/images/203/large/Verge_Coin_%28native%29_icon_200x200.jpg?1699220755",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/coin/xvg-verge",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/verge/"
    ],
    "coingeckoId": "verge"
   },
@@ -5640,17 +5708,18 @@
    "name": "Decred",
    "symbol": "DCR",
    "launchDate": "2016",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-06",
    "peakMarketCapUsd": 3140000000,
    "peakDate": "2021-04-16",
    "currentMarketCapUsd": 134500000,
    "category": "Layer 1",
    "chain": "Decred",
    "logo": "https://coin-images.coingecko.com/coins/images/329/large/dcr.png?1762890696",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/decred/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/decred/"
    ],
    "coingeckoId": "decred"
   },
@@ -5658,17 +5727,18 @@
    "name": "Siacoin",
    "symbol": "SC",
    "launchDate": "2015",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-24",
    "peakMarketCapUsd": 2990000000,
    "peakDate": "2018-01-06",
    "currentMarketCapUsd": 24000000,
    "category": "Storage",
    "chain": "Sia",
    "logo": "https://coin-images.coingecko.com/coins/images/289/large/shard_transparent_200.png?1752867579",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/coin/sc-siacoin",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/siacoin/"
    ],
    "coingeckoId": "siacoin",
    "former": {
@@ -5680,17 +5750,18 @@
    "name": "OMG Network",
    "symbol": "OMG",
    "launchDate": "2017-06-23",
-   "crossedAt": "—",
+   "crossedAt": "2017-08-30",
    "peakMarketCapUsd": 2890000000,
    "peakDate": "2018-01-08",
    "currentMarketCapUsd": 4370000,
    "category": "Layer 2/payments",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/776/large/OMG_Network.jpg?1696501928",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/omg-network/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/omg/"
    ],
    "coingeckoId": "omisego",
    "former": {
@@ -5702,17 +5773,18 @@
    "name": "Basic Attention Token",
    "symbol": "BAT",
    "launchDate": "2017-05-31",
-   "crossedAt": "—",
+   "crossedAt": "2021-03-03",
    "peakMarketCapUsd": 2850000000,
    "peakDate": "2021-11-28",
    "currentMarketCapUsd": 92100000,
    "category": "Advertising",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/677/large/basic-attention-token.png?1696501867",
-   "basis": "Derived approx ATH x capped circulating",
+   "basis": "Derived approx ATH x capped circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/basic-attention-token/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/basic-attention-token/"
    ],
    "coingeckoId": "basic-attention-token"
   },
@@ -5720,17 +5792,18 @@
    "name": "Populous",
    "symbol": "PPT",
    "launchDate": "2017-04-12",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-08",
    "peakMarketCapUsd": 2783000000,
    "peakDate": "2018-01-27",
    "currentMarketCapUsd": 5170000,
    "category": "Invoice financing",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/753/large/populous.png?1696501907",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/coin/ppt-populous",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/populous/"
    ],
    "coingeckoId": "populous"
   },
@@ -5738,17 +5811,18 @@
    "name": "Zilliqa",
    "symbol": "ZIL",
    "launchDate": "2018-01-25",
-   "crossedAt": "—",
+   "crossedAt": "2018-05-05",
    "peakMarketCapUsd": 2540000000,
    "peakDate": "2021-05-06",
    "currentMarketCapUsd": 19200000,
    "category": "Layer 1",
    "chain": "Zilliqa",
    "logo": "https://coin-images.coingecko.com/coins/images/2687/large/Zilliqa-logo.png?1696503475",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/zilliqa/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/zilliqa/"
    ],
    "coingeckoId": "zilliqa"
   },
@@ -5756,17 +5830,18 @@
    "name": "BitShares",
    "symbol": "BTS",
    "launchDate": "2014-07-19",
-   "crossedAt": "—",
+   "crossedAt": "2017-06-11",
    "peakMarketCapUsd": 2410000000,
    "peakDate": "2018-01-03",
    "currentMarketCapUsd": 263900,
    "category": "DEX platform",
    "chain": "BitShares",
    "logo": "https://coin-images.coingecko.com/coins/images/95/large/bts.png",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/bitshares/"
    ],
    "coingeckoId": "bitshares",
    "former": {
@@ -5778,17 +5853,18 @@
    "name": "Status",
    "symbol": "SNT",
    "launchDate": "2017-06-21",
-   "crossedAt": "—",
+   "crossedAt": "2018-01-02",
    "peakMarketCapUsd": 2380000000,
    "peakDate": "2018-01-03",
    "currentMarketCapUsd": 23600000,
    "category": "Messaging/wallet",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/779/large/status.png?1696501931",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/status/"
    ],
    "coingeckoId": "status"
   },
@@ -5796,17 +5872,18 @@
    "name": "Stratis (Xertra)",
    "symbol": "STRAT",
    "launchDate": "2016-06-14",
-   "crossedAt": "—",
+   "crossedAt": "2017-06-04",
    "peakMarketCapUsd": 2240000000,
    "peakDate": "2018-01-08",
    "currentMarketCapUsd": 12600000,
    "category": "Layer 1",
    "chain": "Stratis/Xertra",
    "logo": "https://coin-images.coingecko.com/coins/images/531/large/Xertra_Logo_200x200.png?1761277005",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/coin/strax-stratis",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/stratis/"
    ],
    "coingeckoId": "stratis"
   },
@@ -5814,34 +5891,36 @@
    "name": "Nxt",
    "symbol": "NXT",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-20",
    "peakMarketCapUsd": 2160000000,
    "peakDate": "2017-12-23",
    "currentMarketCapUsd": 1449117,
    "category": "Layer 1",
    "chain": "Nxt",
    "logo": "https://coin-images.coingecko.com/coins/images/102173238/large/COIN_icon_nexst_green_%281%29.png?1778591992",
-   "basis": "Derived approx ATH x genesis supply",
+   "basis": "Derived approx ATH x genesis supply Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://awebanalysis.com/en/coin-details/nxt/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/nxt/"
    ]
   },
   {
    "name": "DigiByte",
    "symbol": "DGB",
    "launchDate": "2014",
-   "crossedAt": "—",
+   "crossedAt": "2018-01-05",
    "peakMarketCapUsd": 2150000000,
    "peakDate": "2021-04-30",
    "currentMarketCapUsd": 41210000,
    "category": "Payments",
    "chain": "DigiByte",
    "logo": "https://coin-images.coingecko.com/coins/images/63/large/digibyte.png?1696501454",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/dgb-vs-eth",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/digibyte/"
    ],
    "coingeckoId": "digibyte"
   },
@@ -5849,17 +5928,18 @@
    "name": "Steem",
    "symbol": "STEEM",
    "launchDate": "2016-04-18",
-   "crossedAt": "—",
+   "crossedAt": "2018-01-02",
    "peakMarketCapUsd": 2040000000,
    "peakDate": "2018-01-03",
    "currentMarketCapUsd": 23200000,
    "category": "Social platform",
    "chain": "Steem",
    "logo": "https://coin-images.coingecko.com/coins/images/398/large/steem.png?1696501691",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/steem/"
    ],
    "coingeckoId": "steem"
   },
@@ -5867,17 +5947,18 @@
    "name": "Ardor",
    "symbol": "ARDR",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-12",
    "peakMarketCapUsd": 2040000000,
    "peakDate": "2018-01-13",
    "currentMarketCapUsd": 18000000,
    "category": "Child chains",
    "chain": "Ardor",
    "logo": "https://coin-images.coingecko.com/coins/images/525/large/Ardor_Vertical_1.png?1696501746",
-   "basis": "Derived approx ATH x contemporaneous circulating",
+   "basis": "Derived approx ATH x contemporaneous circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/coin/ardr-ardor",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/ardor/"
    ],
    "coingeckoId": "ardor"
   },
@@ -5885,17 +5966,18 @@
    "name": "Augur",
    "symbol": "REP",
    "launchDate": "2015-10-27",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-19",
    "peakMarketCapUsd": 1356000000,
    "peakDate": "2018-01-11",
    "currentMarketCapUsd": 1550000,
    "category": "Prediction market",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/309/large/REPv2_Icon_-_Full_Color_over_Black.png",
-   "basis": "Derived ATH x 11M supply",
+   "basis": "Derived ATH x 11M supply Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://digitalcoinprice.com/coins/augur",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/augur/"
    ],
    "coingeckoId": "augur"
   },
@@ -5903,17 +5985,18 @@
    "name": "0x Protocol",
    "symbol": "ZRX",
    "launchDate": "2017-08-15",
-   "crossedAt": "—",
+   "crossedAt": "2018-01-09",
    "peakMarketCapUsd": 1260000000,
    "peakDate": "2018-01-12",
    "currentMarketCapUsd": 50900000,
    "category": "DEX protocol",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/863/large/0x.png?1696501996",
-   "basis": "Derived approx ATH x contemporaneous circulating (2018 basis)",
+   "basis": "Derived approx ATH x contemporaneous circulating (2018 basis) Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/0x/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/0x/"
    ],
    "coingeckoId": "0x"
   },
@@ -5921,17 +6004,18 @@
    "name": "Komodo",
    "symbol": "KMD",
    "launchDate": "2016-09-14",
-   "crossedAt": "—",
+   "crossedAt": "2017-12-21",
    "peakMarketCapUsd": 1190000000,
    "peakDate": "2017-12-21",
    "currentMarketCapUsd": 762010,
    "category": "Layer 1",
    "chain": "Komodo",
    "logo": "https://coin-images.coingecko.com/coins/images/611/large/Icon-Light-500.png",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/komodo/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/komodo/"
    ],
    "coingeckoId": "komodo"
   },
@@ -5939,17 +6023,18 @@
    "name": "Ravencoin",
    "symbol": "RVN",
    "launchDate": "2018-01-03",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-19",
    "peakMarketCapUsd": 1160000000,
    "peakDate": "2021-02-20",
    "currentMarketCapUsd": 8050000,
    "category": "Asset issuance",
    "chain": "Ravencoin",
    "logo": "https://coin-images.coingecko.com/coins/images/3412/large/ravencoin.png?1696504108",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/ravencoin/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/ravencoin/"
    ],
    "coingeckoId": "ravencoin"
   },
@@ -5957,17 +6042,18 @@
    "name": "Gala",
    "symbol": "GALA",
    "launchDate": "2020-09-01",
-   "crossedAt": "—",
+   "crossedAt": "2021-11-17",
    "peakMarketCapUsd": 5410000000,
    "peakDate": "2021-11-26",
    "currentMarketCapUsd": 43100000,
    "category": "GameFi",
    "chain": "Ethereum/GalaChain",
    "logo": "https://coin-images.coingecko.com/coins/images/12493/large/GALA_token_image_-_200PNG.png?1709725869",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coincodex.com/crypto/gala",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/gala/"
    ],
    "coingeckoId": "gala"
   },
@@ -6011,17 +6097,18 @@
    "name": "Osmosis",
    "symbol": "OSMO",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2022-01-28",
    "peakMarketCapUsd": 3480000000,
    "peakDate": null,
    "currentMarketCapUsd": 14770000,
    "category": "DeFi DEX",
    "chain": "Osmosis",
    "logo": "https://coin-images.coingecko.com/coins/images/16724/large/osmo.png?1696516298",
-   "basis": "Reported ATH mcap, peak date unverified",
+   "basis": "Reported ATH mcap, peak date unverified Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/osmo-vs-btc",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/osmosis/"
    ],
    "coingeckoId": "osmosis"
   },
@@ -6029,17 +6116,18 @@
    "name": "Harmony",
    "symbol": "ONE",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-03-19",
    "peakMarketCapUsd": 3720000000,
    "peakDate": "2021-10-26",
    "currentMarketCapUsd": 13070000,
    "category": "Layer 1",
    "chain": "Harmony",
    "logo": "https://coin-images.coingecko.com/coins/images/4344/large/Y88JAze.png?1696504947",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://digitalassetdatabase.com/assets/harmony/price",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/harmony/"
    ],
    "coingeckoId": "harmony",
    "former": {
@@ -6051,17 +6139,18 @@
    "name": "Illuvium",
    "symbol": "ILV",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-11-25",
    "peakMarketCapUsd": 1100000000,
    "peakDate": "2021-11-30",
    "currentMarketCapUsd": 15380000,
    "category": "GameFi",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/14468/large/logo-200x200.png?1696514154",
-   "basis": "Reported ATH mcap just above threshold",
+   "basis": "Reported ATH mcap just above threshold Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/ilv-vs-ltc",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/illuvium/"
    ],
    "coingeckoId": "illuvium"
   },
@@ -6069,17 +6158,18 @@
    "name": "The Graph",
    "symbol": "GRT",
    "launchDate": "2020-12-17",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-03",
    "peakMarketCapUsd": 3690000000,
    "peakDate": "2024-03-04",
    "currentMarketCapUsd": 154000000,
    "category": "Indexing",
    "chain": "Ethereum/Arbitrum",
    "logo": "https://coin-images.coingecko.com/coins/images/13397/large/Graph_Token.png?1696513159",
-   "basis": "Weekly mcap table peak",
+   "basis": "Weekly mcap table peak Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinranking.com/coin/qhd1biQ7M+thegraph-grt/historical-data?unit=weeks&page=3",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/the-graph/"
    ],
    "coingeckoId": "the-graph",
    "foundedDate": "2018",
@@ -6092,17 +6182,18 @@
    "name": "Loopring",
    "symbol": "LRC",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2018-01-09",
    "peakMarketCapUsd": 1332945656,
    "peakDate": "2022-01-30",
    "currentMarketCapUsd": null,
    "category": "Layer 2 DEX",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/913/large/LRC.png?1696502034",
-   "basis": "Reported snapshot mcap lower bound",
+   "basis": "Reported snapshot mcap lower bound Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://digitalassetdatabase.com/assets/loopring/price",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/loopring/"
    ],
    "coingeckoId": "loopring"
   },
@@ -6110,17 +6201,18 @@
    "name": "Curve DAO",
    "symbol": "CRV",
    "launchDate": "2020-08",
-   "crossedAt": "—",
+   "crossedAt": "2021-04-15",
    "peakMarketCapUsd": 1200000000,
    "peakDate": "2022-01-28",
    "currentMarketCapUsd": 210000000,
    "category": "DeFi DEX",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/12124/large/Curve.png?1696511967",
-   "basis": "Reported >$1.2B snapshot lower bound",
+   "basis": "Reported >$1.2B snapshot lower bound Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.valuewalk.com/biggest-decentralized-exchange-cryptocurrencies/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/curve-dao-token/"
    ],
    "coingeckoId": "curve-dao-token"
   },
@@ -6128,17 +6220,18 @@
    "name": "Synthetix",
    "symbol": "SNX",
    "launchDate": "2017-09",
-   "crossedAt": "—",
+   "crossedAt": "2021-01-03",
    "peakMarketCapUsd": 3840000000,
    "peakDate": "2021-02-13",
    "currentMarketCapUsd": null,
    "category": "DeFi derivatives",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/3406/large/SNX.png?1696504103",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/snx-vs-btc",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/synthetix/"
    ],
    "coingeckoId": "havven"
   },
@@ -6146,17 +6239,18 @@
    "name": "Compound",
    "symbol": "COMP",
    "launchDate": "2020-06-15",
-   "crossedAt": "—",
+   "crossedAt": "2021-01-18",
    "peakMarketCapUsd": 4390000000,
    "peakDate": "2021-05-11",
    "currentMarketCapUsd": 97450000,
    "category": "DeFi lending",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/10775/large/COMP.png?1696510737",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/compound/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/compound/"
    ],
    "coingeckoId": "compound-governance-token"
   },
@@ -6164,17 +6258,18 @@
    "name": "Immutable",
    "symbol": "IMX",
    "launchDate": "2021-11-05",
-   "crossedAt": "—",
+   "crossedAt": "2021-11-12",
    "peakMarketCapUsd": 5000000000,
    "peakDate": "2021-11-25",
    "currentMarketCapUsd": 62980000,
    "category": "Gaming zk-rollup",
    "chain": "Ethereum/Immutable",
    "logo": "https://coin-images.coingecko.com/coins/images/17233/large/immutableX-symbol-BLK-RGB.png?1696516787",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coincodex.com/crypto/immutable-x/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/immutable-x/"
    ],
    "coingeckoId": "immutable-x"
   },
@@ -6182,17 +6277,18 @@
    "name": "dYdX",
    "symbol": "DYDX",
    "launchDate": "2021-09-08",
-   "crossedAt": "—",
+   "crossedAt": "2021-09-26",
    "peakMarketCapUsd": 3000000000,
    "peakDate": "2021-11",
    "currentMarketCapUsd": 43690000,
    "category": "DeFi perps",
    "chain": "Ethereum/dYdX Chain",
    "logo": "https://coin-images.coingecko.com/coins/images/32594/large/dydx.png?1698673495",
-   "basis": "Reported peak mcap Nov 2021",
+   "basis": "Reported peak mcap Nov 2021 Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://decrypt.co/price/dydx",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/dydx/"
    ],
    "coingeckoId": "dydx-chain"
   },
@@ -6200,17 +6296,18 @@
    "name": "Ren",
    "symbol": "REN",
    "launchDate": "2018-02-22",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-12",
    "peakMarketCapUsd": 1500000000,
    "peakDate": "2021-02-20",
    "currentMarketCapUsd": 1380000,
    "category": "Interoperability",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/3139/large/REN.png?1696503862",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/republic-protocol/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/ren/"
    ],
    "coingeckoId": "republic-protocol",
    "former": {
@@ -6222,17 +6319,18 @@
    "name": "STEPN",
    "symbol": "GMT",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2022-03-29",
    "peakMarketCapUsd": 2280000000,
    "peakDate": "2022-04-27",
    "currentMarketCapUsd": 13010000,
    "category": "Move-to-earn",
    "chain": "Solana",
    "logo": "https://coin-images.coingecko.com/coins/images/23597/large/token-gmt-200x200.png?1703153841",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://altcoincompare.com/gmt-vs-gomining",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/green-metaverse-token/"
    ],
    "coingeckoId": "stepn"
   },
@@ -6240,17 +6338,18 @@
    "name": "Arweave",
    "symbol": "AR",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-03-31",
    "peakMarketCapUsd": 4010000000,
    "peakDate": "2021-11-04",
    "currentMarketCapUsd": 130520000,
    "category": "Permanent storage",
    "chain": "Arweave",
    "logo": "https://coin-images.coingecko.com/coins/images/4343/large/oRt6SiEN_400x400.jpg?1696504946",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coincodex.com/crypto/arweave",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/arweave/"
    ],
    "coingeckoId": "arweave"
   },
@@ -6258,17 +6357,18 @@
    "name": "Oasis",
    "symbol": "ROSE",
    "launchDate": "2020-11-19",
-   "crossedAt": "—",
+   "crossedAt": "2021-11-20",
    "peakMarketCapUsd": 1970000000,
    "peakDate": "2022-01-14",
    "currentMarketCapUsd": 26500000,
    "category": "Layer 1 privacy",
    "chain": "Oasis",
    "logo": "https://coin-images.coingecko.com/coins/images/13162/large/200x200_%28Rounded%29.png?1743579893",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://nowprice.io/crypto/oasis-network",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/oasis-network/"
    ],
    "coingeckoId": "oasis-network",
    "former": {
@@ -6280,17 +6380,18 @@
    "name": "PancakeSwap",
    "symbol": "CAKE",
    "launchDate": "2020-09",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-17",
    "peakMarketCapUsd": 6750000000,
    "peakDate": "2021-04-30",
    "currentMarketCapUsd": 469620000,
    "category": "DeFi DEX",
    "chain": "BNB Chain",
    "logo": "https://coin-images.coingecko.com/coins/images/12632/large/pancakeswap-cake-logo_%281%29.png?1696512440",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.coinlore.com/coin/pancakeswap",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/pancakeswap/"
    ],
    "coingeckoId": "pancakeswap-token"
   },
@@ -6298,17 +6399,18 @@
    "name": "Kusama",
    "symbol": "KSM",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-03",
    "peakMarketCapUsd": 5190000000,
    "peakDate": "2021-05-18",
    "currentMarketCapUsd": 38340000,
    "category": "Relay chain",
    "chain": "Kusama",
    "logo": "https://coin-images.coingecko.com/coins/images/9568/large/m4zRhP5e_400x400.jpg?1696509648",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/kusama/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/kusama/"
    ],
    "coingeckoId": "kusama"
   },
@@ -6338,17 +6440,18 @@
    "name": "IoTeX",
    "symbol": "IOTX",
    "launchDate": "2018-05",
-   "crossedAt": "—",
+   "crossedAt": "2021-08-12",
    "peakMarketCapUsd": 2020000000,
    "peakDate": "2021-11-13",
    "currentMarketCapUsd": 23520000,
    "category": "DePIN Layer 1",
    "chain": "IoTeX",
    "logo": "https://coin-images.coingecko.com/coins/images/3334/large/20250731-171811.png?1754021073",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coincodex.com/crypto/iotex/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/iotex/"
    ],
    "coingeckoId": "iotex"
   },
@@ -6356,17 +6459,18 @@
    "name": "Convex Finance",
    "symbol": "CVX",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-10-29",
    "peakMarketCapUsd": 2170000000,
    "peakDate": "2022-01-01",
    "currentMarketCapUsd": 78890000,
    "category": "DeFi yield",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/15585/large/convex.png?1696515221",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/convex-finance/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/convex-finance/"
    ],
    "coingeckoId": "convex-finance"
   },
@@ -6374,17 +6478,18 @@
    "name": "Ankr",
    "symbol": "ANKR",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-03-27",
    "peakMarketCapUsd": 1230000000,
    "peakDate": "2021-03-28",
    "currentMarketCapUsd": 24750000,
    "category": "Infrastructure",
    "chain": "Ethereum/Ankr",
    "logo": "https://coin-images.coingecko.com/coins/images/4324/large/Ankr_Blue_Symbol.png?1754623142",
-   "basis": "Reported ATH mcap",
+   "basis": "Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/ankr-network/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/ankr/"
    ],
    "coingeckoId": "ankr"
   },
@@ -6392,17 +6497,18 @@
    "name": "Toncoin (Gram)",
    "symbol": "TON",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-12-23",
    "peakMarketCapUsd": 19000000000,
    "peakDate": "2024-06-15",
    "currentMarketCapUsd": 2070000000,
    "category": "Layer 1",
    "chain": "TON",
    "logo": "https://coin-images.coingecko.com/coins/images/12260/large/D919x5-s_400x400.png?1696512091",
-   "basis": "Sourced exceeding $19B at ATH",
+   "basis": "Sourced exceeding $19B at ATH Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptopotato.com/ton-blockchains-tvl-doubles-in-three-weeks-reaching-record-high/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/gram/"
    ],
    "coingeckoId": "the-open-network"
   },
@@ -6410,17 +6516,18 @@
    "name": "Kaspa",
    "symbol": "KAS",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2023-08-06",
    "peakMarketCapUsd": 5000000000,
    "peakDate": "2024-07-31",
    "currentMarketCapUsd": 630000000,
    "category": "PoW BlockDAG",
    "chain": "Kaspa",
    "logo": "https://coin-images.coingecko.com/coins/images/25751/large/kaspa-icon-exchanges.png?1696524837",
-   "basis": "Sourced approx at ATH",
+   "basis": "Sourced approx at ATH Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.theblock.co/price/kaspa",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/kaspa/"
    ],
    "coingeckoId": "kaspa"
   },
@@ -6428,17 +6535,18 @@
    "name": "Cronos",
    "symbol": "CRO",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2020-05-02",
    "peakMarketCapUsd": 13300000000,
    "peakDate": "2025-08",
    "currentMarketCapUsd": 1720000000,
    "category": "Exchange token",
    "chain": "Cronos",
    "logo": "https://coin-images.coingecko.com/coins/images/7310/large/CRO.png?1794186148",
-   "basis": "Sourced nearly $13.3B, supply basis flagged (reserve re-mint)",
+   "basis": "Sourced nearly $13.3B, supply basis flagged (reserve re-mint) Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.thestreet.com/crypto/business/cronos-wipes-out-6-billion-after-trump-news",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/cronos/"
    ],
    "coingeckoId": "crypto-com-chain",
    "former": {
@@ -6450,17 +6558,18 @@
    "name": "UNUS SED LEO",
    "symbol": "LEO",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2019-06-19",
    "peakMarketCapUsd": 9130000000,
    "peakDate": "2025-11",
    "currentMarketCapUsd": 8210000000,
    "category": "Exchange token",
    "chain": "Bitfinex",
    "logo": "https://coin-images.coingecko.com/coins/images/8418/large/leo-token.png?1696508607",
-   "basis": "Monthly mcap table",
+   "basis": "Monthly mcap table Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinranking.com/coin/mqtUpyBxu8O8+leo-leo/historical-data?unit=months",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/unus-sed-leo/"
    ],
    "coingeckoId": "leo-token"
   },
@@ -6468,17 +6577,18 @@
    "name": "WhiteBIT Coin",
    "symbol": "WBT",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2024-01-11",
    "peakMarketCapUsd": 12470000000,
    "peakDate": "2025-11",
    "currentMarketCapUsd": 5830000000,
    "category": "Exchange token",
    "chain": "Whitechain",
    "logo": "https://coin-images.coingecko.com/coins/images/27045/large/wbt_token.png?1696526096",
-   "basis": "Monthly mcap table, low float flagged",
+   "basis": "Monthly mcap table, low float flagged Crossed $1B = first daily close ≥$1B (sourced historical market cap).",
    "sources": [
     "https://coinranking.com/coin/GE4c3_TbB+whitebitcoin-wbt/historical-data?unit=months&page=1",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinranking.com/coin/GE4c3_TbB+whitebitcoin-wbt/historical-data?unit=days&page=22"
    ],
    "coingeckoId": "whitebit"
   },
@@ -6486,17 +6596,18 @@
    "name": "Bitget Token",
    "symbol": "BGB",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2024-02-14",
    "peakMarketCapUsd": 12700000000,
    "peakDate": "2024-12-31",
    "currentMarketCapUsd": 848000000,
    "category": "Exchange token",
    "chain": "Bitget/Morph",
    "logo": "https://coin-images.coingecko.com/coins/images/11610/large/Bitget_logo.png?1736925727",
-   "basis": "Sourced above $12.7B, burn supply basis flagged",
+   "basis": "Sourced above $12.7B, burn supply basis flagged Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://en.cryptonomist.ch/2025/04/17/bitget-completes-the-burn-of-30-million-bgb-tokens-approximately-130-million-dollars/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/bitget-token-new/"
    ],
    "coingeckoId": "bitget-token"
   },
@@ -6504,17 +6615,18 @@
    "name": "OKB",
    "symbol": "OKB",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-02-19",
    "peakMarketCapUsd": 4800000000,
    "peakDate": "2025-10-04",
    "currentMarketCapUsd": 1780000000,
    "category": "Exchange token",
    "chain": "OKX/X Layer",
    "logo": "https://coin-images.coingecko.com/coins/images/4463/large/WeChat_Image_20220118095654.png?1696505053",
-   "basis": "Derived ATH x 21M fixed supply, ATH conflict flagged",
+   "basis": "Derived ATH x 21M fixed supply, ATH conflict flagged Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptoslate.com/coins/okb/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/okb/"
    ],
    "coingeckoId": "okb"
   },
@@ -6522,17 +6634,18 @@
    "name": "GateToken",
    "symbol": "GT",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2024-03-31",
    "peakMarketCapUsd": 2700000000,
    "peakDate": "2025-01-25",
    "currentMarketCapUsd": 652670000,
    "category": "Exchange token",
    "chain": "GateChain",
    "logo": "https://coin-images.coingecko.com/coins/images/8183/large/200X200.png?1735246724",
-   "basis": "Derived ATH x approx supply range",
+   "basis": "Derived ATH x approx supply range Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coinpaprika.com/coin/gt-gatechain-token",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/gatetoken/"
    ],
    "coingeckoId": "gatechain-token"
   },
@@ -6540,17 +6653,18 @@
    "name": "KuCoin Token",
    "symbol": "KCS",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2018-01-06",
    "peakMarketCapUsd": 1020000000,
    "peakDate": "2026-10-26",
    "currentMarketCapUsd": 388000000,
    "category": "Exchange token",
    "chain": "KuCoin/KCC",
    "logo": "https://coin-images.coingecko.com/coins/images/1047/large/sa9z79.png?1696502152",
-   "basis": "Dated snapshot verifies crossing, exact peak unverified",
+   "basis": "Dated snapshot verifies crossing, exact peak unverified Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.cryptensive.com/projects/reviews/kucoin-token/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/kucoin-token/"
    ],
    "coingeckoId": "kucoin-shares"
   },
@@ -6558,17 +6672,18 @@
    "name": "Quant",
    "symbol": "QNT",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-06-25",
    "peakMarketCapUsd": 1660000000,
    "peakDate": "2026-12-28",
    "currentMarketCapUsd": 1660000000,
    "category": "Interoperability",
    "chain": "Ethereum/Overledger",
    "logo": "https://coin-images.coingecko.com/coins/images/3370/large/5ZOu7brX_400x400.jpg?1696504070",
-   "basis": "Current snapshot only, exact peak unverified",
+   "basis": "Current snapshot only, exact peak unverified Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.blockchain.com/explorer/assets/qnt",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/quant/"
    ],
    "coingeckoId": "quant-network"
   },
@@ -6576,17 +6691,18 @@
    "name": "Render",
    "symbol": "RENDER",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-11-18",
    "peakMarketCapUsd": 5000000000,
    "peakDate": "2024-03-17",
    "currentMarketCapUsd": 544000000,
    "category": "DePIN GPU",
    "chain": "Render Network",
    "logo": "https://coin-images.coingecko.com/coins/images/11636/large/rndr.png?1696511529",
-   "basis": "Sourced past $5B at ATH",
+   "basis": "Sourced past $5B at ATH Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://marketorbs.com/coins/render-token",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/render/"
    ],
    "coingeckoId": "render-token",
    "foundedDate": "2017",
@@ -6603,17 +6719,18 @@
    "name": "Fetch.ai / ASI",
    "symbol": "FET",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2024-02-28",
    "peakMarketCapUsd": 3600000000,
    "peakDate": "2024-06",
    "currentMarketCapUsd": 186000000,
    "category": "AI agents",
    "chain": "Fetch/Cosmos",
    "logo": "https://coin-images.coingecko.com/coins/images/5681/large/ASI.png?1719827289",
-   "basis": "Sourced snapshot after ATH, exact peak unverified",
+   "basis": "Sourced snapshot after ATH, exact peak unverified Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://blockbriefly.com/news/ai-tokens-see-significant-surge-led-by-fetchai-and-render-network",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/artificial-superintelligence-alliance/"
    ],
    "coingeckoId": "fetch-ai",
    "foundedDate": "2017",
@@ -6630,17 +6747,18 @@
    "name": "Stacks",
    "symbol": "STX",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-03-15",
    "peakMarketCapUsd": 2000000000,
    "peakDate": "2023",
    "currentMarketCapUsd": 360000000,
    "category": "Bitcoin Layer 2",
    "chain": "Stacks",
    "logo": "https://coin-images.coingecko.com/coins/images/2069/large/Stacks_Logo_png.png?1709979332",
-   "basis": "Sourced reached $2B Q4 2023, exact peak unverified",
+   "basis": "Sourced reached $2B Q4 2023, exact peak unverified Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://cryptobriefing.com/bitcoin-structure-stacks-14-growth-messari/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/stacks/"
    ],
    "coingeckoId": "blockstack",
    "former": {
@@ -6652,17 +6770,18 @@
    "name": "Lido DAO",
    "symbol": "LDO",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2022-04-27",
    "peakMarketCapUsd": 1900000000,
    "peakDate": "2024",
    "currentMarketCapUsd": 176000000,
    "category": "Liquid staking",
    "chain": "Ethereum",
    "logo": "https://coin-images.coingecko.com/coins/images/13573/large/Lido_DAO.png?1696513326",
-   "basis": "Sourced table approx Q1 2024",
+   "basis": "Sourced table approx Q1 2024 Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.abcmoney.co.uk/2024/12/ldo-token-gains-traction-as-staking-solution-grows/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/lido-dao/"
    ],
    "coingeckoId": "lido-dao"
   },
@@ -6670,17 +6789,18 @@
    "name": "Flow",
    "symbol": "FLOW",
    "launchDate": "2020-05-15",
-   "crossedAt": "—",
+   "crossedAt": "2021-03-10",
    "peakMarketCapUsd": 2010000000,
    "peakDate": "2024",
    "currentMarketCapUsd": 20000000,
    "category": "Layer 1 consumer",
    "chain": "Flow",
    "logo": "https://coin-images.coingecko.com/coins/images/13446/large/5f6294c0c7a8cda55cb1c936_Flow_Wordmark.png?1696513210",
-   "basis": "Sourced snapshot price x circulating",
+   "basis": "Sourced snapshot price x circulating Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://app.blockworks.com/report/state-of-flow-q4-2024",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/flow/"
    ],
    "coingeckoId": "flow"
   },
@@ -6688,17 +6808,18 @@
    "name": "Conflux",
    "symbol": "CFX",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-03-26",
    "peakMarketCapUsd": 2000000000,
    "peakDate": "2024-03",
    "currentMarketCapUsd": 154000000,
    "category": "Layer 1",
    "chain": "Conflux",
    "logo": "https://coin-images.coingecko.com/coins/images/13079/large/3vuYMbjN.png?1696512867",
-   "basis": "Sourced highs of $2B",
+   "basis": "Sourced highs of $2B Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.thecoinrepublic.com/2024/06/01/conflux-liquid-staking-pools-decline-along-with-the-price/?amp",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/conflux-network/"
    ],
    "coingeckoId": "conflux-token"
   },
@@ -6706,17 +6827,18 @@
    "name": "XDC Network",
    "symbol": "XDC",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2021-04-13",
    "peakMarketCapUsd": 1450000000,
    "peakDate": "2025-02-05",
    "currentMarketCapUsd": 520000000,
    "category": "Enterprise RWA",
    "chain": "XDC Network",
    "logo": "https://coin-images.coingecko.com/coins/images/2912/large/xdc-icon.png?1696503661",
-   "basis": "Sourced snapshot, exact peak unverified",
+   "basis": "Sourced snapshot, exact peak unverified Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.rain.com/price/xdc-network",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/xdc-network/"
    ],
    "coingeckoId": "xdce-crowd-sale",
    "former": {
@@ -6782,17 +6904,18 @@
    "name": "Morpho",
    "symbol": "MORPHO",
    "launchDate": "—",
-   "crossedAt": "—",
+   "crossedAt": "2026-05-05",
    "peakMarketCapUsd": 3800000000,
    "peakDate": "2025-01-18",
    "currentMarketCapUsd": 1070000000,
    "category": "Lending DeFi",
    "chain": "Ethereum/Base",
    "logo": "https://coin-images.coingecko.com/coins/images/29837/large/Morpho-token-icon.png?1726771230",
-   "basis": "Table peak supply basis suspect flagged; current >$1B independently verifies",
+   "basis": "Table peak supply basis suspect flagged; current >$1B independently verifies Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://coincodex.com/crypto/morpho/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/morpho/"
    ],
    "coingeckoId": "morpho"
   },
@@ -6818,34 +6941,36 @@
    "name": "Story Protocol",
    "symbol": "IP",
    "launchDate": "2025-02-13",
-   "crossedAt": "—",
+   "crossedAt": "2025-02-21",
    "peakMarketCapUsd": 4260000000,
    "peakDate": "2025-09-23",
    "currentMarketCapUsd": 122000000,
    "category": "IP/AI Layer 1",
    "chain": "Story",
    "logo": "https://icons.llamao.fi/icons/chains/rsz_story.jpg",
-   "basis": "Sourced snapshot range flagged",
+   "basis": "Sourced snapshot range flagged Crossed $1B = first daily close ≥$1B (sourced historical market cap).",
    "sources": [
     "https://phemex.com/blogs/story-ip-crypto-price-prediction-2025",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://decrypt.co/307135/story-protocol-ip-token-surges"
    ]
   },
   {
    "name": "Pi Network",
    "symbol": "PI",
    "launchDate": "2025-02-20",
-   "crossedAt": "—",
+   "crossedAt": "2025-02-28",
    "peakMarketCapUsd": 12260000000,
    "peakDate": "2025-03-13",
    "currentMarketCapUsd": 554000000,
    "category": "Mobile mining Layer 1",
    "chain": "Pi Network",
    "logo": "https://coin-images.coingecko.com/coins/images/54342/large/pi_network.jpg?1739347576",
-   "basis": "Sourced snapshot",
+   "basis": "Sourced snapshot Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://arbiterz.com/pi-networks-pi-token-surges-13-ahead-of-pi-day-can-the-rally-sustain/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/pi/"
    ],
    "coingeckoId": "pi-network"
   },
@@ -6853,17 +6978,18 @@
    "name": "Aster",
    "symbol": "ASTER",
    "launchDate": "2025-09-17",
-   "crossedAt": "—",
+   "crossedAt": "2025-09-18",
    "peakMarketCapUsd": 2600000000,
    "peakDate": "2025-09-24",
    "currentMarketCapUsd": 1010000000,
    "category": "Perpetual DEX",
    "chain": "BNB Chain",
    "logo": "https://coin-images.coingecko.com/coins/images/69040/large/_ASTER.png?1757326782",
-   "basis": "Sourced conservative float basis, conflict flagged",
+   "basis": "Sourced conservative float basis, conflict flagged Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://www.ccn.com/education/crypto/aster-defi-perpetual-futures-vs-hyperliquid-explained/",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/aster/"
    ],
    "coingeckoId": "aster-2"
   },
@@ -6925,17 +7051,18 @@
    "name": "Dymension",
    "symbol": "DYM",
    "launchDate": "2024-02-06",
-   "crossedAt": "—",
+   "crossedAt": "2024-02-08",
    "peakMarketCapUsd": 1020000000,
    "peakDate": "2024-02-14",
    "currentMarketCapUsd": 6710000,
    "category": "Modular Layer 1",
    "chain": "Dymension",
    "logo": "https://coin-images.coingecko.com/coins/images/34182/large/dym.png?1704253006",
-   "basis": "Sourced mcap on 146M circulating, FDV separate",
+   "basis": "Sourced mcap on 146M circulating, FDV separate Crossed $1B = first daily close ≥$1B (CMC historical market cap).",
    "sources": [
     "https://decrypt.co/216228/dymension-first-day-gains-big-brain-staking?amp=1",
-    "https://www.coingecko.com/"
+    "https://www.coingecko.com/",
+    "https://coinmarketcap.com/currencies/dymension/"
    ],
    "coingeckoId": "dymension"
   }

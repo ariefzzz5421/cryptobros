@@ -2004,6 +2004,7 @@ section.panel.doc-flat:not(.is-open) { gap: 0; }
 }
 .study-count { margin: 0 0 var(--space-2); color: var(--muted); font-size: 13px; }
 .study-table { min-width: 780px; }
+.study-table th { font-weight: 800; }
 .study-table .study-date { white-space: nowrap; }
 .th-sort {
   display: inline-flex;

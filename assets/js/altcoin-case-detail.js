@@ -284,33 +284,64 @@ if (el && raw) {
         const fa = document.getElementById('altFactAth'); if (fa && p.athPriceUsd != null) fa.textContent = price(p.athPriceUsd);
         const ch = document.getElementById('altLiveChange');
         if (ch && Number.isFinite(mkt?.price_change_percentage_24h)) { const v=mkt.price_change_percentage_24h; ch.textContent=`${v>=0?'+':''}${v.toFixed(2)}% 24h`; ch.style.color=v>=0?'#22c55e':'#ef4444'; }
-        const W=960,H=540,P=84,B=H-36, vals=pts.map(x=>x[1]), t0=pts[0][0], t1=pts[pts.length-1][0];
-        const rawMax=Math.max(...vals), rawMin=Math.min(...vals), pad=(rawMax-rawMin)*0.08||rawMax*0.05||1, max=rawMax+pad, min=Math.max(0,rawMin-pad);
-        const XT=t=>P+(t-t0)/Math.max(1,t1-t0)*(W-2*P), X=i=>XT(pts[i][0]), Y=v=>B-((v-min)/(max-min))*(B-64);
-        const line=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' ');
-        chartEl.innerHTML=`<svg id="altPxSvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair" role="img" aria-label="Price history chart">
-          <path d="${line} L${X(pts.length-1)},${B} L${P},${B} Z" fill="var(--chart-1,#3b82f6)" opacity=".13"/>
-          <path d="${line}" fill="none" stroke="var(--chart-1,#3b82f6)" stroke-width="2.5" stroke-linejoin="round"/>
-          ${(()=>{const at=p.athDate?Date.parse(p.athDate):NaN;return p.athPriceUsd&&!(at>=t0&&at<=t1)?`<text x="${W-P}" y="30" text-anchor="end" fill="#f59e0b" font-size="15" font-weight="800">ATH ${price(p.athPriceUsd)}${p.athDate?' · '+p.athDate.slice(0,4):''} ↑</text>`:''})()}
-          ${[0,.25,.5,.75,1].map(f=>{const v=min+(max-min)*f;return `<line x1="${P}" x2="${W-P}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)" stroke-dasharray="3 5" opacity=".7"/><text x="${P-6}" y="${Y(v)+4}" text-anchor="end" fill="var(--muted)" font-size="17" font-weight="700">${price(v)}</text>`}).join('')}
-          <line x1="${P}" x2="${P}" y1="40" y2="${B}" stroke="var(--muted)" stroke-width="1.5" opacity=".55"/><line x1="${P}" x2="${W-P}" y1="${B}" y2="${B}" stroke="var(--muted)" stroke-width="1.5" opacity=".55"/>
-          ${(()=>{const at=p.athDate?Date.parse(p.athDate):NaN;
-            if(p.athPriceUsd&&at>=t0&&at<=t1){let ni=0;pts.forEach((x,i)=>{if(Math.abs(x[0]-at)<Math.abs(pts[ni][0]-at))ni=i});
-              const ax=XT(at),ay=Y(Math.min(max,Math.max(min,pts[ni][1])));
-              return `<line x1="${ax}" x2="${ax}" y1="40" y2="${B}" stroke="#f59e0b" stroke-dasharray="5 5" opacity=".85"/><circle cx="${ax}" cy="${ay}" r="7" fill="#f59e0b" stroke="var(--surface,#11141B)" stroke-width="2"/><text x="${Math.min(Math.max(ax,P+110),W-P-110)}" y="30" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800">ATH ${price(p.athPriceUsd)} · ${p.athDate.slice(0,4)}</text>`}
-            const pi=vals.indexOf(rawMax);return `<line x1="${X(pi)}" x2="${X(pi)}" y1="40" y2="${Y(rawMax)}" stroke="#f59e0b" stroke-dasharray="5 5"/><circle cx="${X(pi)}" cy="${Y(rawMax)}" r="7" fill="#f59e0b" stroke="var(--surface,#11141B)" stroke-width="2"/><text x="${Math.min(Math.max(X(pi),P+90),W-P-90)}" y="30" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800">Peak ${price(rawMax)} · ${new Date(pts[pi][0]).getUTCFullYear()}</text>`})()}
-          ${(()=>{const lv=livePx??pts[pts.length-1][1],lx=X(pts.length-1),ly=Y(Math.min(max,Math.max(min,lv))),label=price(lv),bw=Math.max(96,label.length*11+28),bx=lx-bw-20,by=Math.min(Math.max(ly-21,8),B-42);return `<g id="altLiveMarker"><polygon points="${bx+bw},${by+12} ${lx-9},${ly} ${bx+bw},${by+30}" fill="#22c55e"/><rect x="${bx}" y="${by}" width="${bw}" height="42" rx="10" fill="#22c55e"/><text x="${bx+bw/2}" y="${by+28}" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-variant-numeric="tabular-nums">${label}</text><circle cx="${lx}" cy="${ly}" r="13" fill="#22c55e" opacity=".25"/><circle cx="${lx}" cy="${ly}" r="7" fill="#22c55e" stroke="var(--surface,#11141B)" stroke-width="2.5"/></g>`})()}
-          <line id="altPxGuide" y1="40" y2="${B}" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>
-          <circle id="altPxDot" r="6" fill="var(--chart-1,#3b82f6)" stroke="var(--surface)" stroke-width="2" opacity="0"/>
-</svg>`;
-        const svg=document.getElementById('altPxSvg'),
-              guide=document.getElementById('altPxGuide'),dot=document.getElementById('altPxDot');
-        const show=i=>{guide.setAttribute('x1',X(i));guide.setAttribute('x2',X(i));guide.setAttribute('opacity','.7');
-          dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(pts[i][1]));dot.setAttribute('opacity','1');};
-        const pick=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;
-          const t=t0+(x-P)/(W-2*P)*(t1-t0);let ni=0;pts.forEach((q,i)=>{if(Math.abs(q[0]-t)<Math.abs(pts[ni][0]-t))ni=i});show(ni)};
-        svg.addEventListener('pointermove',pick); svg.addEventListener('pointerdown',pick);
-        show(pts.length-1);
+        /* TradingView Lightweight Charts v5 (standalone CDN, pinned) */
+        if (!window.LightweightCharts) {
+          await new Promise((res, rej) => { const sc = document.createElement('script');
+            sc.src = 'https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js';
+            sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+        }
+        const LC = window.LightweightCharts;
+        const byDay = new Map();
+        for (const [t, v] of pts) byDay.set(new Date(t).toISOString().slice(0,10), v);
+        const data = [...byDay.entries()].map(([time, value]) => ({ time, value }));
+        if (data.length < 2) throw 0;
+        chartEl.innerHTML = '<div id="altLwChart" style="width:100%;height:420px"></div>';
+        const cs = getComputedStyle(document.documentElement);
+        const ink = cs.getPropertyValue('--ink').trim() || '#e8eaf0';
+        const muted = cs.getPropertyValue('--muted').trim() || '#8b93a7';
+        const border = cs.getPropertyValue('--border').trim() || 'rgba(255,255,255,.1)';
+        const accent = cs.getPropertyValue('--chart-1').trim() || '#3b82f6';
+        const chart = LC.createChart(document.getElementById('altLwChart'), {
+          autoSize: true,
+          layout: { background: { type: 'solid', color: 'transparent' }, textColor: muted,
+            fontFamily: "'JetBrains Mono', monospace", fontSize: 12, attributionLogo: true },
+          grid: { vertLines: { visible: false }, horzLines: { color: border, style: LC.LineStyle.Dashed } },
+          rightPriceScale: { borderColor: border },
+          timeScale: { visible: false, borderColor: border },
+          crosshair: { mode: LC.CrosshairMode.Normal,
+            vertLine: { color: muted, style: LC.LineStyle.Dashed, labelBackgroundColor: accent },
+            horzLine: { color: muted, style: LC.LineStyle.Dashed, labelBackgroundColor: accent } },
+          localization: { priceFormatter: v => price(v) },
+          handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+          handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true },
+        });
+        const series = chart.addSeries(LC.AreaSeries, {
+          lineColor: accent, lineWidth: 2,
+          topColor: accent + '55', bottomColor: accent + '08',
+          priceLineVisible: false, lastValueVisible: false,
+          priceFormat: { type: 'custom', formatter: v => price(v) },
+        });
+        series.setData(data);
+        const t0 = data[0].time, t1 = data[data.length-1].time;
+        const markers = [];
+        const athIn = p.athDate && p.athDate >= t0 && p.athDate <= t1;
+        if (athIn && p.athPriceUsd) {
+          markers.push({ time: data.reduce((a,b)=>Math.abs(Date.parse(b.time)-Date.parse(p.athDate))<Math.abs(Date.parse(a.time)-Date.parse(p.athDate))?b:a, data[0]).time, position: 'aboveBar', shape: 'circle', color: '#f59e0b',
+            text: `ATH ${price(p.athPriceUsd)} · ${p.athDate.slice(0,4)}` });
+        } else {
+          const pk = data.reduce((a,b)=>b.value>a.value?b:a, data[0]);
+          markers.push({ time: pk.time, position: 'aboveBar', shape: 'circle', color: '#f59e0b',
+            text: `Peak ${price(pk.value)} · ${pk.time.slice(0,4)}` });
+          if (p.athPriceUsd) series.createPriceLine({ price: p.athPriceUsd, color: '#f59e0b',
+            lineWidth: 1, lineStyle: LC.LineStyle.Dashed, axisLabelVisible: true,
+            title: `ATH ${price(p.athPriceUsd)}${p.athDate ? ' · ' + p.athDate.slice(0,4) : ''}` });
+        }
+        const lv = livePx ?? data[data.length-1].value;
+        markers.push({ time: t1, position: 'aboveBar', shape: 'circle', color: '#22c55e' });
+        LC.createSeriesMarkers(series, markers);
+        series.createPriceLine({ price: lv, color: '#22c55e', lineWidth: 1,
+          lineStyle: LC.LineStyle.Dotted, axisLabelVisible: true, title: 'Live' });
+        chart.timeScale().fitContent();
       } catch { chartEl.innerHTML='<p class="panel-sub">Price history unavailable right now — peak above is sourced.</p>'; }
     };
     document.getElementById('altTfSelect')?.addEventListener('change',e=>draw(e.target.value==='max'?'max':+e.target.value));
