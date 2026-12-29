@@ -26,6 +26,25 @@
 .alt-pn img,.alt-pn .mono{width:30px;height:30px;border-radius:50%;flex:none}
 .alt-pn .mono{display:grid;place-items:center;background:var(--surface-2,#1c2333);font-size:11px}
 .alt-pn-arrow{color:var(--muted)}
+.alt-ref-list{display:grid;gap:0}
+.alt-ref-row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:12px 0;border-top:1px solid var(--border)}
+.alt-ref-row small{display:block;color:var(--muted)}
+.alt-ref-amt{font-weight:800;font-variant-numeric:tabular-nums}
+.alt-ref-backers{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.alt-pie-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.alt-pie{width:190px;height:190px;flex:none}
+.alt-pie-seg{cursor:pointer;transition:opacity .15s}
+.alt-pie-legend{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1;min-width:210px}
+.alt-pie-legend li{display:flex;align-items:center;gap:9px;cursor:pointer;padding:5px 8px;border-radius:9px}
+.alt-pie-legend li.is-active{background:var(--surface-2,#1c2333)}
+.alt-pie-legend strong{margin-left:auto;font-variant-numeric:tabular-nums}
+.alt-dot{width:11px;height:11px;border-radius:3px;flex:none}
+.alt-price-head{display:flex;gap:26px;align-items:end;flex-wrap:wrap;margin-bottom:8px}
+.alt-price-head small{display:block;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:650}
+.alt-price-head strong{font-size:21px;font-variant-numeric:tabular-nums}
+.alt-range{margin-left:auto;display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.alt-range button{border:0;background:transparent;color:var(--muted);padding:8px 14px;font-weight:700;cursor:pointer}
+.alt-range button.is-active{background:var(--chart-1,#3b82f6);color:#fff}
 </style></head><body>
 <a class="skip" href="#article">Skip to the case</a>
 <header class="site-head"><div class="wrap head-inner">
@@ -65,6 +84,8 @@
 <div class="stat"><span class="stat-l">Status</span><span class="stat-v">Below now</span></div>
 <div class="stat"><span class="stat-l">Category / chain</span><span class="stat-v">PoW BlockDAG · Kaspa</span></div>
 </div></section>
+<div id="altRef"></div>
+<script type="application/json" id="altProfile">{"coingeckoId": null, "fundingRounds": null, "founderTimeline": null, "tokenomics": null, "athPriceUsd": null, "athDate": null}</script>
 <section class="panel doc-section"><h2>Method &amp; basis</h2>
 <p>Sourced approx at ATH</p>
 
@@ -78,5 +99,6 @@
 </main>
 <footer class="site-foot wrap"><p><a href="/altcoin-cases/">Altcoin Cases</a> · <a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">CoinGecko</a> · <a href="https://coinmarketcap.com/" target="_blank" rel="noreferrer">CoinMarketCap</a></p>
 <div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
+<script type="module" src="/assets/js/altcoin-case-detail.js"></script>
 <script type="module" src="/assets/js/theme.js"></script>
 </body></html>

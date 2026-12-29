@@ -51,8 +51,48 @@
    "founder": "Vitalik Buterin (co-founders incl. Gavin Wood, Joseph Lubin, Charles Hoskinson)",
    "funding": "~$18M public crowdsale, 2014",
    "profileSources": [
-    "https://ethereum.org/ethereum-history-founder-and-ownership/"
-   ]
+    "https://ethereum.org/ethereum-history-founder-and-ownership/",
+    "https://coinmetrics.substack.com/p/state-of-the-network-issue-164"
+   ],
+   "coingeckoId": "ethereum",
+   "fundingRounds": [
+    {
+     "date": "2014-07-22/2014-09-02",
+     "round": "Crowdsale/ICO",
+     "amountUsd": 18500000,
+     "backers": []
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2013-11",
+     "event": "Vitalik Buterin shares Ethereum whitepaper"
+    },
+    {
+     "date": "2014-01",
+     "event": "Ethereum announced at North American Bitcoin Conference, Miami; co-founders include Gavin Wood, Joseph Lubin, Charles Hoskinson, Anthony Di Iorio, Mihai Alisie, Amir Chetrit, Jeffrey Wilcke"
+    },
+    {
+     "date": "2015-07-30",
+     "event": "Mainnet Frontier launch, genesis block mined"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Public sale (genesis)",
+     "pct": 83.5
+    },
+    {
+     "label": "Early contributors (genesis)",
+     "pct": 8.3
+    },
+    {
+     "label": "Ethereum Foundation endowment (genesis)",
+     "pct": 8.3
+    }
+   ],
+   "athPriceUsd": 4946.05,
+   "athDate": "2025-08-24"
   },
   {
    "name": "XRP",
@@ -75,8 +115,90 @@
    "funding": "Ripple Labs: $9M in 2013 rounds; $32M Series A 2015; $55M Series B 2016; $200M Series C 2019",
    "profileSources": [
     "https://legalclarity.org/who-owns-ripple-labs-founders-investors-equity/",
-    "https://microventures.com/microventures-portfolio-company-ripple-labs-history-and-milestones"
-   ]
+    "https://microventures.com/microventures-portfolio-company-ripple-labs-history-and-milestones",
+    "https://ripple.com/insights/the-stand-is-finally-out-of-tacos/",
+    "https://en.m.wikipedia.org/wiki/Ripple_Labs"
+   ],
+   "coingeckoId": "ripple",
+   "fundingRounds": [
+    {
+     "date": "2013-04",
+     "round": "Angel (Ripple equity)",
+     "amountUsd": 2500000,
+     "backers": [
+      "Andreessen Horowitz",
+      "FF Angel LLC",
+      "Lightspeed Venture Partners",
+      "Pantera Capital"
+     ]
+    },
+    {
+     "date": "2013-05",
+     "round": "Angel (Ripple equity)",
+     "amountUsd": 3000000,
+     "backers": [
+      "Google Ventures",
+      "IDG Capital Partners"
+     ]
+    },
+    {
+     "date": "2015-05",
+     "round": "Series A (Ripple equity)",
+     "amountUsd": 28000000,
+     "backers": [
+      "IDG Capital Partners",
+      "Seagate Technology",
+      "AME Cloud Ventures"
+     ]
+    },
+    {
+     "date": "2016-09",
+     "round": "Series B (Ripple equity)",
+     "amountUsd": 55000000,
+     "backers": [
+      "Standard Chartered",
+      "Accenture",
+      "SBI Holdings",
+      "CME Group"
+     ]
+    },
+    {
+     "date": "2019-12",
+     "round": "Series C (Ripple equity)",
+     "amountUsd": 200000000,
+     "backers": [
+      "Tetragon",
+      "SBI Holdings",
+      "Route 66 Ventures"
+     ]
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2011",
+     "event": "David Schwartz, Jed McCaleb and Arthur Britto begin developing XRP Ledger"
+    },
+    {
+     "date": "2012-06",
+     "event": "XRP Ledger launches; 100B XRP created at genesis"
+    },
+    {
+     "date": "2012-09",
+     "event": "Jed McCaleb, Arthur Britto and Chris Larsen form NewCoin/OpenCoin (later Ripple)"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Ripple/OpenCoin",
+     "pct": 80
+    },
+    {
+     "label": "Founders retained",
+     "pct": 20
+    }
+   ],
+   "athPriceUsd": 3.65,
+   "athDate": "2025-07-17"
   },
   {
    "name": "BNB",
@@ -98,8 +220,48 @@
    "funding": "~$15M BNB ICO, 2017 (Forbes later disputed actual amount raised)",
    "profileSources": [
     "https://corpdigest.com/company/binance/founders",
-    "https://cryptoslate.com/report-finds-that-binance-only-distributed-10-of-promised-bnb-tokens-during-ico/"
-   ]
+    "https://cryptoslate.com/report-finds-that-binance-only-distributed-10-of-promised-bnb-tokens-during-ico/",
+    "https://en.wikipedia.org/wiki/Binance"
+   ],
+   "coingeckoId": "binancecoin",
+   "fundingRounds": [
+    {
+     "date": "2017-06-26/2017-07-03",
+     "round": "ICO",
+     "amountUsd": 15000000,
+     "backers": []
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2017-07",
+     "event": "Changpeng Zhao (CZ) and Yi He found Binance"
+    },
+    {
+     "date": "2017-07-14",
+     "event": "Binance exchange launches after BNB ICO"
+    },
+    {
+     "date": "2019-04",
+     "event": "BNB moves from Ethereum to Binance Chain"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Public ICO sale",
+     "pct": 50
+    },
+    {
+     "label": "Founding team",
+     "pct": 40
+    },
+    {
+     "label": "Angel investors",
+     "pct": 10
+    }
+   ],
+   "athPriceUsd": 1369.99,
+   "athDate": "2025-10-13"
   },
   {
    "name": "Solana",
@@ -122,8 +284,103 @@
    "funding": "$20M Series A 2019; $314.15M private token sale 2021",
    "profileSources": [
     "https://www.clay.com/dossier/solana-funding",
-    "https://settervc.com/company/solana-labs"
-   ]
+    "https://settervc.com/company/solana-labs",
+    "https://insights4vc.substack.com/p/solana-q3-2024-ecosystem-overview"
+   ],
+   "coingeckoId": "solana",
+   "fundingRounds": [
+    {
+     "date": "2018-03",
+     "round": "Seed sale",
+     "amountUsd": 3170000,
+     "backers": [
+      "Multicoin Capital",
+      "Foundation Capital",
+      "CoinFund"
+     ]
+    },
+    {
+     "date": "2018-06",
+     "round": "Founding sale",
+     "amountUsd": 12630000,
+     "backers": [
+      "Jump Crypto",
+      "BlockTower Capital"
+     ]
+    },
+    {
+     "date": "2019-07",
+     "round": "Series A (announced)",
+     "amountUsd": 20000000,
+     "backers": [
+      "Multicoin Capital",
+      "Distributed Global",
+      "Slow Ventures"
+     ]
+    },
+    {
+     "date": "2021-06-09",
+     "round": "Private token sale",
+     "amountUsd": 314150000,
+     "backers": [
+      "Andreessen Horowitz (a16z)",
+      "Polychain Capital",
+      "Multicoin Capital",
+      "Alameda Research",
+      "Jump Trading"
+     ]
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2017-11",
+     "event": "Anatoly Yakovenko publishes Proof of History whitepaper"
+    },
+    {
+     "date": "2018-03",
+     "event": "Project renamed Solana; Solana Labs founded with Raj Gokal"
+    },
+    {
+     "date": "2020-03-16",
+     "event": "Mainnet beta launches"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Community reserve",
+     "pct": 38.9
+    },
+    {
+     "label": "Seed round",
+     "pct": 16.2
+    },
+    {
+     "label": "Founding round",
+     "pct": 12.9
+    },
+    {
+     "label": "Team",
+     "pct": 12.8
+    },
+    {
+     "label": "Solana Foundation",
+     "pct": 10.5
+    },
+    {
+     "label": "Validator round",
+     "pct": 5.2
+    },
+    {
+     "label": "Strategic round",
+     "pct": 1.9
+    },
+    {
+     "label": "Public CoinList auction",
+     "pct": 1.6
+    }
+   ],
+   "athPriceUsd": 293.31,
+   "athDate": "2025-01-19"
   },
   {
    "name": "Cardano",
@@ -146,8 +403,52 @@
    "funding": "~$62M ADA voucher sale, 2015-early 2017",
    "profileSources": [
     "https://en.wikipedia.org/wiki/Charles_Hoskinson",
-    "https://whatiscardano.com/"
-   ]
+    "https://whatiscardano.com/",
+    "https://cardano.org/genesis/"
+   ],
+   "coingeckoId": "cardano",
+   "fundingRounds": [
+    {
+     "date": "2015-09/2017-01",
+     "round": "Public voucher sale/ICO",
+     "amountUsd": 62236134,
+     "backers": []
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2015",
+     "event": "Charles Hoskinson and Jeremy Wood co-found IOHK and start Cardano"
+    },
+    {
+     "date": "2017-09-29",
+     "event": "Cardano mainnet (Byron) publicly launches"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Public sale",
+     "pct": 57.62
+    },
+    {
+     "label": "Reserve for staking/treasury",
+     "pct": 30.86
+    },
+    {
+     "label": "IOHK/Input Output",
+     "pct": 5.47
+    },
+    {
+     "label": "EMURGO",
+     "pct": 4.61
+    },
+    {
+     "label": "Cardano Foundation",
+     "pct": 1.44
+    }
+   ],
+   "athPriceUsd": 3.09,
+   "athDate": "2021-09-01"
   },
   {
    "name": "TRON",
@@ -164,6 +465,48 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "coingeckoId": "tron",
+   "fundingRounds": [
+    {
+     "date": "2017-09",
+     "round": "ICO",
+     "amountUsd": 70000000,
+     "backers": []
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2017-07",
+     "event": "Justin Sun sets up TRON Foundation in Singapore"
+    },
+    {
+     "date": "2018-06-25",
+     "event": "TRON mainnet genesis block; TRX migrates from Ethereum"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Public offering / ICO",
+     "pct": 40
+    },
+    {
+     "label": "TRON Foundation and ecosystem",
+     "pct": 35
+    },
+    {
+     "label": "Private offering",
+     "pct": 15
+    },
+    {
+     "label": "Peiwo Huanle Technology",
+     "pct": 10
+    }
+   ],
+   "athPriceUsd": 0.4313,
+   "athDate": "2024-12-03",
+   "profileSources": [
+    "https://cdn.sanity.io/files/51n36hrp/facade/c82d84daa29e59f3c9f6b0cbdfd5467bbaae6b26.pdf"
    ]
   },
   {
@@ -186,8 +529,24 @@
    "funding": "No ICO/token sale at 2017 hard fork",
    "profileSources": [
     "https://blockexplorer.cash/blog/who-created-bitcoin-cash",
-    "https://rc.altfins.com/crypto-screener/bch-bitcoin_cash"
-   ]
+    "https://rc.altfins.com/crypto-screener/bch-bitcoin_cash",
+    "https://bitcoin-takeover.com/wiki/bitcoin-cash/"
+   ],
+   "coingeckoId": "bitcoin-cash",
+   "fundingRounds": [],
+   "founderTimeline": [
+    {
+     "date": "2017-08-01",
+     "event": "Bitcoin Cash forks from Bitcoin at block 478,559; no single founder, led by Bitcoin ABC developers (Amaury Séchet)"
+    },
+    {
+     "date": "2018-11-15",
+     "event": "Bitcoin SV splits from Bitcoin Cash"
+    }
+   ],
+   "tokenomics": [],
+   "athPriceUsd": 3785.82,
+   "athDate": "2017-12-19"
   },
   {
    "name": "Hyperliquid",
@@ -209,8 +568,49 @@
    "vc": "None — self-funded, no external capital",
    "profileSources": [
     "https://metlabs.io/en/blog/who-is-jeff-yan-hyperliquid-founder/",
-    "https://metamask.com/news/what-is-hyperliquid"
-   ]
+    "https://metamask.com/news/what-is-hyperliquid",
+    "https://nioc.net/coins/hyperliquid/"
+   ],
+   "coingeckoId": "hyperliquid",
+   "fundingRounds": [],
+   "founderTimeline": [
+    {
+     "date": "2022",
+     "event": "Jeff Yan and iliensinc founded Hyperliquid; team self-funded, no venture capital"
+    },
+    {
+     "date": "2024-11-29",
+     "event": "HYPE genesis distribution, no VC/private-investor allocation"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Genesis distribution",
+     "pct": 31
+    },
+    {
+     "label": "Future emissions and community rewards",
+     "pct": 38.888
+    },
+    {
+     "label": "Core contributors",
+     "pct": 23.8
+    },
+    {
+     "label": "Hyper Foundation",
+     "pct": 6
+    },
+    {
+     "label": "Community grants",
+     "pct": 0.3
+    },
+    {
+     "label": "HIP-2",
+     "pct": 0.012
+    }
+   ],
+   "athPriceUsd": 97.96,
+   "athDate": "2026-09-23"
   },
   {
    "name": "Chainlink",
@@ -227,6 +627,44 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "coingeckoId": "chainlink",
+   "fundingRounds": [
+    {
+     "date": "2017-09",
+     "round": "ICO / token sale",
+     "amountUsd": 32000000,
+     "backers": []
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2014-09",
+     "event": "Sergey Nazarov and Steve Ellis co-founded SmartContract.com"
+    },
+    {
+     "date": "2019-05-30",
+     "event": "Chainlink main network launched"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Token sale",
+     "pct": 35
+    },
+    {
+     "label": "Node operators and ecosystem incentives",
+     "pct": 35
+    },
+    {
+     "label": "Company / team",
+     "pct": 30
+    }
+   ],
+   "athPriceUsd": 52.7,
+   "athDate": "2021-05-09",
+   "profileSources": [
+    "https://bravenewcoin.com/insights/chainlink-price-analysis-a-new-link-usd-record-high-nears"
    ]
   },
   {
@@ -249,8 +687,24 @@
    "vc": "None — no ICO or VC funding at launch",
    "profileSources": [
     "https://litecoin84.substack.com/p/why-litecoins-decentralization-matters",
-    "https://metlabs.io/en/blog/who-is-charlie-lee-litecoin-creator/"
-   ]
+    "https://metlabs.io/en/blog/who-is-charlie-lee-litecoin-creator/",
+    "https://cryptogloss.io/glossary/ltc/"
+   ],
+   "coingeckoId": "litecoin",
+   "fundingRounds": [],
+   "founderTimeline": [
+    {
+     "date": "2011-10-09",
+     "event": "Charlie Lee announced Litecoin on BitcoinTalk"
+    },
+    {
+     "date": "2011-10-13",
+     "event": "Litecoin network launched"
+    }
+   ],
+   "tokenomics": [],
+   "athPriceUsd": 410.26,
+   "athDate": "2021-05-09"
   },
   {
    "name": "Stellar",
@@ -321,7 +775,59 @@
    "profileSources": [
     "https://en.wikipedia.org/wiki/Zcash",
     "https://en.coinqm.com/news/386871.html"
-   ]
+   ],
+   "coingeckoId": "zcash",
+   "fundingRounds": [
+    {
+     "date": "2016-09-23",
+     "round": "Equity round (Zcash Company)",
+     "amountUsd": 2000000,
+     "backers": [
+      "Digital Currency Group",
+      "Roger Ver",
+      "Fenbushi",
+      "Shapeshift"
+     ]
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2013",
+     "event": "Matthew Green, Ian Miers and Christina Garman develop Zerocoin at Johns Hopkins"
+    },
+    {
+     "date": "2015",
+     "event": "Zerocoin Electric Coin Company formed, led by Zooko Wilcox-O'Hearn"
+    },
+    {
+     "date": "2016-10-28",
+     "event": "Zcash network launches"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Miners",
+     "pct": 90
+    },
+    {
+     "label": "Founders, employees and advisors",
+     "pct": 5.72
+    },
+    {
+     "label": "Investors",
+     "pct": 1.65
+    },
+    {
+     "label": "Zcash Foundation",
+     "pct": 1.44
+    },
+    {
+     "label": "Zcash Company strategic reserve",
+     "pct": 1.19
+    }
+   ],
+   "athPriceUsd": 3191.93,
+   "athDate": "2016-10-28"
   },
   {
    "name": "Polkadot",
@@ -342,8 +848,52 @@
    "founder": "Gavin Wood, Robert Habermeier, Peter Czaban",
    "funding": "$144.3M ICO Oct 2017; $43M private token sale 2019",
    "profileSources": [
-    "https://en.wikipedia.org/wiki/Polkadot_(cryptocurrency)"
-   ]
+    "https://en.wikipedia.org/wiki/Polkadot_(cryptocurrency)",
+    "https://www.gemini.com/cryptopedia/decentralized-internet-polkadot-blockchain"
+   ],
+   "coingeckoId": "polkadot",
+   "fundingRounds": [
+    {
+     "date": "2017-10",
+     "round": "ICO / public token sale",
+     "amountUsd": 145000000,
+     "backers": []
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2016-10",
+     "event": "Gavin Wood publishes the Polkadot whitepaper"
+    },
+    {
+     "date": "2020-05-26",
+     "event": "Polkadot mainnet launches"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "2017 token sale investors",
+     "pct": 50
+    },
+    {
+     "label": "Web3 Foundation",
+     "pct": 30
+    },
+    {
+     "label": "Retained by Foundation",
+     "pct": 11.6
+    },
+    {
+     "label": "2019 private sale investors",
+     "pct": 5
+    },
+    {
+     "label": "2020 token sale investors",
+     "pct": 3.4
+    }
+   ],
+   "athPriceUsd": 54.98,
+   "athDate": "2021-11-04"
   },
   {
    "name": "Avalanche",
@@ -366,8 +916,98 @@
    "funding": "$6M Series A 2019; $12M private sale 2020; $42M public sale 2020; $230M private AVAX sale 2021",
    "profileSources": [
     "https://support.avax.network/en/articles/4051487-who-is-ava-labs",
-    "https://en.wikipedia.org/wiki/Avalanche_(blockchain_platform)"
-   ]
+    "https://en.wikipedia.org/wiki/Avalanche_(blockchain_platform)",
+    "https://cointelegraph.com/news/galaxy-digital-and-bitmain-lead-ava-projects-12m-private-token-sale"
+   ],
+   "coingeckoId": "avalanche-2",
+   "fundingRounds": [
+    {
+     "date": "2019-02",
+     "round": "Seed / Series A (Ava Labs)",
+     "amountUsd": 6000000,
+     "backers": [
+      "Andreessen Horowitz",
+      "Polychain Capital",
+      "Initialized Capital"
+     ]
+    },
+    {
+     "date": "2020-06-25",
+     "round": "Private token sale",
+     "amountUsd": 12000000,
+     "backers": [
+      "Galaxy Digital",
+      "Bitmain",
+      "Dragonfly Capital"
+     ]
+    },
+    {
+     "date": "2020-07-15",
+     "round": "Public token sale",
+     "amountUsd": 42000000,
+     "backers": []
+    },
+    {
+     "date": "2021-09",
+     "round": "Private AVAX sale",
+     "amountUsd": 230000000,
+     "backers": [
+      "Polychain Capital",
+      "Three Arrows Capital",
+      "Dragonfly Capital"
+     ]
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2018",
+     "event": "Emin Gün Sirer co-founds Ava Labs with Kevin Sekniqi and Ted Yin"
+    },
+    {
+     "date": "2020-09-21",
+     "event": "Avalanche mainnet launches"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Staking rewards pool",
+     "pct": 50
+    },
+    {
+     "label": "Founding team and Ava Labs",
+     "pct": 10
+    },
+    {
+     "label": "Avalanche Foundation",
+     "pct": 9.26
+    },
+    {
+     "label": "Public sale option A2",
+     "pct": 8.3
+    },
+    {
+     "label": "Community and development endowment",
+     "pct": 7
+    },
+    {
+     "label": "Strategic partners",
+     "pct": 5
+    },
+    {
+     "label": "Private sale purchasers",
+     "pct": 3.5
+    },
+    {
+     "label": "Airdrop",
+     "pct": 2.5
+    },
+    {
+     "label": "Other genesis allocations",
+     "pct": 4.44
+    }
+   ],
+   "athPriceUsd": 144.96,
+   "athDate": "2021-11-21"
   },
   {
    "name": "Uniswap",
@@ -384,6 +1024,71 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "coingeckoId": "uniswap",
+   "fundingRounds": [
+    {
+     "date": "2019-04",
+     "round": "Seed",
+     "amountUsd": 1800000,
+     "backers": [
+      "Paradigm"
+     ]
+    },
+    {
+     "date": "2020-08",
+     "round": "Series A",
+     "amountUsd": 11000000,
+     "backers": [
+      "Andreessen Horowitz (a16z)",
+      "USV",
+      "Paradigm"
+     ]
+    },
+    {
+     "date": "2022-10-13",
+     "round": "Series B",
+     "amountUsd": 165000000,
+     "backers": [
+      "Polychain Capital",
+      "a16z crypto",
+      "Paradigm",
+      "Variant"
+     ]
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2018-11-02",
+     "event": "Hayden Adams launched Uniswap v1"
+    },
+    {
+     "date": "2020-09-16",
+     "event": "UNI governance token launched with retroactive distribution"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Community",
+     "pct": 60
+    },
+    {
+     "label": "Team and future employees",
+     "pct": 21.266
+    },
+    {
+     "label": "Investors",
+     "pct": 18.044
+    },
+    {
+     "label": "Advisors",
+     "pct": 0.69
+    }
+   ],
+   "athPriceUsd": 44.92,
+   "athDate": "2021-05-02",
+   "profileSources": [
+    "https://www.clay.com/dossier/uniswap-labs-funding"
    ]
   },
   {
@@ -430,8 +1135,77 @@
    "vc": "Sequoia Capital India (lead), SoftBank Vision Fund 2, Tiger Global, Galaxy Digital, Republic Capital",
    "funding": "$450M private token sale, Feb 2022",
    "profileSources": [
-    "https://cointelegraph.com/news/polygon-raises-450m-in-sequoia-led-funding-round"
-   ]
+    "https://cointelegraph.com/news/polygon-raises-450m-in-sequoia-led-funding-round",
+    "https://www.binance.bh/en/research/projects/matic-network"
+   ],
+   "coingeckoId": "polygon-ecosystem-token",
+   "fundingRounds": [
+    {
+     "date": "2019-04",
+     "round": "Binance Launchpad IEO (MATIC)",
+     "amountUsd": 5000000,
+     "backers": [
+      "Binance Launchpad"
+     ]
+    },
+    {
+     "date": "2022-02-07",
+     "round": "Private token sale (MATIC)",
+     "amountUsd": 450000000,
+     "backers": [
+      "Sequoia Capital India",
+      "SoftBank Vision Fund 2",
+      "Tiger Global",
+      "Galaxy Digital"
+     ]
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2017",
+     "event": "Jaynti Kanani, Sandeep Nailwal and Anurag Arjun founded Matic Network"
+    },
+    {
+     "date": "2021-02-09",
+     "event": "Matic Network renamed Polygon"
+    },
+    {
+     "date": "2024-09-04",
+     "event": "MATIC-to-POL migration began"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Ecosystem",
+     "pct": 23.33
+    },
+    {
+     "label": "Foundation",
+     "pct": 21.86
+    },
+    {
+     "label": "Binance Launchpad sale",
+     "pct": 19
+    },
+    {
+     "label": "Team",
+     "pct": 16
+    },
+    {
+     "label": "Staking rewards / network operations",
+     "pct": 12
+    },
+    {
+     "label": "Advisors",
+     "pct": 4
+    },
+    {
+     "label": "Private sale",
+     "pct": 3.8
+    }
+   ],
+   "athPriceUsd": 1.29,
+   "athDate": "2024-03-13"
   },
   {
    "name": "Aave",
@@ -465,6 +1239,77 @@
    "sources": [
     "https://coinpaprika.com/education/terra-luna-collapse",
     "https://www.coingecko.com/"
+   ],
+   "coingeckoId": "terra-luna",
+   "fundingRounds": [
+    {
+     "date": "2018-08",
+     "round": "Seed / private token sale",
+     "amountUsd": 32000000,
+     "backers": [
+      "Binance Labs",
+      "OKEx",
+      "Huobi Capital",
+      "Polychain Capital",
+      "Hashed"
+     ]
+    },
+    {
+     "date": "2021-01-26",
+     "round": "Growth fundraising round",
+     "amountUsd": 25000000,
+     "backers": [
+      "Galaxy Digital",
+      "Coinbase Ventures",
+      "Pantera Capital",
+      "Hashed"
+     ]
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2018-01",
+     "event": "Do Kwon and Daniel Shin found Terraform Labs"
+    },
+    {
+     "date": "2019-04",
+     "event": "Terra mainnet launches"
+    },
+    {
+     "date": "2022-05",
+     "event": "UST collapse; original chain becomes Terra Classic (LUNC)"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Project backers",
+     "pct": 26
+    },
+    {
+     "label": "Employees and contributors",
+     "pct": 20
+    },
+    {
+     "label": "Terra Alliance",
+     "pct": 20
+    },
+    {
+     "label": "Price stability reserves",
+     "pct": 20
+    },
+    {
+     "label": "Terraform Labs",
+     "pct": 10
+    },
+    {
+     "label": "Genesis liquidity",
+     "pct": 4
+    }
+   ],
+   "athPriceUsd": 119.18,
+   "athDate": "2022-04-05",
+   "profileSources": [
+    "https://decrypt.co/101074/terra-crashed-spectacularly-heres-how-it-launched?amp=1"
    ]
   },
   {
@@ -487,8 +1332,83 @@
    "vc": "Andreessen Horowitz (a16z crypto), Polychain Capital",
    "funding": "Over $195M total by Aug 2018 ($61M + $102M rounds in 2018)",
    "profileSources": [
-    "https://www.edgepedia.org/dfinity"
-   ]
+    "https://www.edgepedia.org/dfinity",
+    "https://techcrunch.com/2018/08/29/dfinity/"
+   ],
+   "coingeckoId": "internet-computer",
+   "fundingRounds": [
+    {
+     "date": "2018-02-07",
+     "round": "Strategic round",
+     "amountUsd": 61000000,
+     "backers": [
+      "Andreessen Horowitz",
+      "Polychain Capital"
+     ]
+    },
+    {
+     "date": "2018-08-29",
+     "round": "Presale / private token sale",
+     "amountUsd": 102000000,
+     "backers": [
+      "Andreessen Horowitz (a16z crypto)",
+      "Polychain Capital",
+      "Multicoin Capital",
+      "Scalar Capital",
+      "SV Angel"
+     ]
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2016",
+     "event": "Dominic Williams founds DFINITY Foundation"
+    },
+    {
+     "date": "2021-05-10",
+     "event": "Internet Computer Mercury mainnet / Genesis launch"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Seed donators",
+     "pct": 24.72
+    },
+    {
+     "label": "DFINITY Foundation",
+     "pct": 23.86
+    },
+    {
+     "label": "Team members",
+     "pct": 18
+    },
+    {
+     "label": "Early participants",
+     "pct": 9.5
+    },
+    {
+     "label": "Presale",
+     "pct": 7
+    },
+    {
+     "label": "Strategic",
+     "pct": 7
+    },
+    {
+     "label": "Internet Computer Association",
+     "pct": 4.26
+    },
+    {
+     "label": "Strategic partnerships",
+     "pct": 3.79
+    },
+    {
+     "label": "Advisors and other",
+     "pct": 2.4
+    }
+   ],
+   "athPriceUsd": 700.65,
+   "athDate": "2021-05-10"
   },
   {
    "name": "Filecoin",
@@ -529,6 +1449,44 @@
    "sources": [
     "https://Coinpaprika.com/coin/eos-eos/",
     "https://www.coingecko.com/"
+   ],
+   "coingeckoId": "eos",
+   "fundingRounds": [
+    {
+     "date": "2017-06-26",
+     "round": "ICO / token sale (EOS, Block.one)",
+     "amountUsd": 4100000000,
+     "backers": []
+    }
+   ],
+   "founderTimeline": [
+    {
+     "date": "2017",
+     "event": "Daniel Larimer partnered with Brendan Blumer to form Block.one"
+    },
+    {
+     "date": "2018-06",
+     "event": "EOS mainnet launched"
+    },
+    {
+     "date": "2025-05-14",
+     "event": "EOS-to-A swap opened as EOS Network rebranded to Vaulta"
+    }
+   ],
+   "tokenomics": [
+    {
+     "label": "Token sale (original EOS)",
+     "pct": 90
+    },
+    {
+     "label": "Block.one (original EOS)",
+     "pct": 10
+    }
+   ],
+   "athPriceUsd": 22.89,
+   "athDate": "2018-04-29",
+   "profileSources": [
+    "https://en.wikipedia.org/wiki/EOS.IO"
    ]
   },
   {
