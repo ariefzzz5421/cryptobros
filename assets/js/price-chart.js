@@ -24,9 +24,9 @@ export function ensurePriceChartCss() {
 .readout .ro-sep{opacity:.45;font-weight:400}
 .pct-up{color:#16a34a}.pct-down{color:#dc2626}
 .price-tip .pct-up,.price-tip .pct-down{font-weight:700}
-.price-wrap{position:relative;margin-inline:0}
+.price-wrap{position:relative;margin-inline:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .price-wrap.loading .price-svg{opacity:.35}
-.price-svg{width:100%;height:auto;display:block;touch-action:none;cursor:grab;outline:none}
+.price-svg{width:100%;height:auto;display:block;touch-action:pan-x pan-y;cursor:grab;outline:none}
 .price-svg:focus-visible{outline:2px solid #3B82F6;outline-offset:2px;border-radius:8px}
 .price-tip{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;line-height:1.45;white-space:nowrap;opacity:0;transition:opacity .12s ease;box-shadow:0 8px 24px rgb(0 0 0/.45)}
 .price-tip.on{opacity:1}
@@ -46,13 +46,15 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   ensurePriceChartCss();
   if (!box) return false;
   const pts = (points || []).filter(p => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]));
-  if (sourceEl) sourceEl.innerHTML = `Source: <a href="${esc(sourceUrl || 'https://www.coingecko.com')}" target="_blank" rel="noopener">${esc(sourceName || 'CoinGecko')}</a>`;
+  if (sourceEl) { const su = sourceUrl || 'https://www.coingecko.com'; let fav = ''; try { fav = new URL(su).origin + '/favicon.ico'; } catch {}
+    sourceEl.innerHTML = `<a href="${esc(su)}" target="_blank" rel="noopener" title="Source: ${esc(sourceName || 'CoinGecko')}" aria-label="Source: ${esc(sourceName || 'CoinGecko')}" style="display:inline-flex;align-items:center"><img src="${esc(fav)}" alt="${esc(sourceName || 'CoinGecko')}" width="22" height="22" style="width:22px;height:22px;border-radius:6px;object-fit:contain" onerror="this.parentElement.textContent='${esc(sourceName || 'CoinGecko')}'"></a>`; }
   if (pts.length < 2) {
     box.innerHTML = '<div class="chart-empty">No price history for this range.</div>';
     if (readout) readout.textContent = '—';
     return false;
   }
-  const W = Math.max(280, box.clientWidth || 720);
+  const clientW = box.clientWidth || 720;
+  const W = clientW < 520 ? 640 : Math.max(280, clientW); /* wide on phone: dates never overlap, drag/scroll sideways */
   const H = W < 520 ? 300 : 380, L = 68, R = 28, T = 16, B = 34;
   const plotW = W - L - R, plotH = H - T - B;
   const x0 = pts[0][0], x1 = pts[pts.length - 1][0], fullSpan = Math.max(1, x1 - x0);
@@ -79,7 +81,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     return d.toLocaleDateString('en', { day: 'numeric', month: 'short' });
   };
   box.innerHTML = `<div class="price-wrap">
-    <svg class="price-svg" viewBox="0 0 ${W} ${H}" role="img" tabindex="0"
+    <svg class="price-svg" style="width:${W}px;min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" tabindex="0"
       aria-label="${esc(symbol || '')} price chart, ${esc(label)}. Scroll or pinch to zoom, drag to pan, tap to inspect.">
       <g class="price-grid"></g>
       <g class="price-xlabels"></g>
@@ -87,8 +89,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       <g clip-path="url(#price-clip-${viewKey.replace(/[^a-z0-9]/gi, '')})">
         <path class="price-area" fill="${color}" opacity="0.09"></path>
         <path class="price-line" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
-        <g class="price-peak"></g>
-        <g class="price-ath"></g>
+        <g class="price-milestone"></g>
       </g>
       <line class="cross-v" y1="${T}" y2="${H - B}" style="stroke:var(--ink)" stroke-width="1" opacity="0.5"></line>
       <line class="cross-h" x1="${L}" x2="${W - R}" style="stroke:var(--ink)" stroke-width="1" opacity="0.3"></line>
@@ -99,10 +100,10 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     <div class="price-tip" aria-hidden="true"></div>
   </div>`;
   const svg = box.querySelector('svg'), tip = box.querySelector('.price-tip');
+  const wrapEl = box.querySelector('.price-wrap'); if (wrapEl && W > clientW) requestAnimationFrame(() => { wrapEl.scrollLeft = wrapEl.scrollWidth; });
   const gridEl = box.querySelector('.price-grid'), xEl = box.querySelector('.price-xlabels');
   const areaEl = box.querySelector('.price-area'), lineEl = box.querySelector('.price-line');
-  const athEl = box.querySelector('.price-ath');
-  const peakEl = box.querySelector('.price-peak');
+  const mileEl = box.querySelector('.price-milestone');
   const dot = box.querySelector('.price-dot'), cv = box.querySelector('.cross-v'), ch = box.querySelector('.cross-h');
   const nowChip = box.querySelector('.price-now-chip'), nowHalo = box.querySelector('.price-now-halo');
   const valueAt = ts => {
@@ -162,28 +163,24 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       const v = vx0 + (vx1 - vx0) * f;
       return `<text x="${clamp(X(v), L, W - R).toFixed(1)}" y="${H - 12}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === fractions.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`;
     }).join('');
-    /* ATH milestone: dashed vertical + dot + clamped label, only when
-       the sourced ATH date falls inside the visible window. */
-    if (ath?.timeMs >= vx0 && ath.timeMs <= vx1 && Number.isFinite(ath.value)) {
-      const ax = X(ath.timeMs), ay = clamp(Y(Math.min(ath.value, y1)), T + 6, H - B);
-      const anchor = ax < L + plotW * 0.25 ? 'start' : ax > L + plotW * 0.75 ? 'end' : 'middle';
-      const lx = anchor === 'start' ? ax + 6 : anchor === 'end' ? ax - 6 : ax;
-      athEl.innerHTML = `<line x1="${ax.toFixed(1)}" x2="${ax.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4 4" opacity="0.8"></line>
-        <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="4.5" fill="#f59e0b" stroke="#0b0e13" stroke-width="2"></circle>
-        <text x="${lx.toFixed(1)}" y="${T + 12}" fill="#f59e0b" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" text-anchor="${anchor}">ATH ${fmtPrice(ath.value)} · ${new Date(ath.timeMs).getUTCFullYear()}</text>`;
-    } else athEl.innerHTML = '';
-    /* Peak milestone (peak market-cap date): dashed vertical + dot on
-       the curve at that date + clamped label, only in visible window.
-       Label drops one row when ATH marker is near, so they never collide. */
-    if (peak?.timeMs >= vx0 && peak.timeMs <= vx1 && peak.label) {
-      const px = X(peak.timeMs), py = clamp(Y(valueAt(peak.timeMs)), T + 6, H - B);
-      const anchor = px < L + plotW * 0.25 ? 'start' : px > L + plotW * 0.75 ? 'end' : 'middle';
-      const lx = anchor === 'start' ? px + 6 : anchor === 'end' ? px - 6 : px;
-      const athNear = ath?.timeMs >= vx0 && ath.timeMs <= vx1 && Math.abs(X(ath.timeMs) - px) < 150;
-      peakEl.innerHTML = `<line x1="${px.toFixed(1)}" x2="${px.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="4 4" opacity="0.85"></line>
-        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="#8b5cf6" stroke="#0b0e13" stroke-width="2"></circle>
-        <text x="${lx.toFixed(1)}" y="${T + (athNear ? 27 : 12)}" fill="#8b5cf6" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" text-anchor="${anchor}">${esc(peak.label)} · ${new Date(peak.timeMs).getUTCFullYear()}</text>`;
-    } else peakEl.innerHTML = '';
+    /* ATH + Peak merged into ONE marker line (they sit in the same
+       era and two labels collide): single dashed line + dot, label
+       to the RIGHT of the line: ATH price · year · Peak mcap. */
+    const athIn = ath?.timeMs >= vx0 && ath.timeMs <= vx1 && Number.isFinite(ath.value);
+    const peakIn = peak?.timeMs >= vx0 && peak.timeMs <= vx1 && peak.label;
+    if (athIn || peakIn) {
+      const mt = athIn ? ath.timeMs : peak.timeMs;
+      const mx = X(mt), my = clamp(Y(athIn ? Math.min(ath.value, y1) : valueAt(peak.timeMs)), T + 6, H - B);
+      const parts = [];
+      if (athIn) parts.push(`<tspan fill="#f59e0b">ATH ${fmtPrice(ath.value)} · ${new Date(ath.timeMs).getUTCFullYear()}</tspan>`);
+      if (peakIn) parts.push(`<tspan fill="#8b5cf6">${athIn ? ' · ' : ''}${esc(peak.label)}${athIn ? '' : ' · ' + new Date(peak.timeMs).getUTCFullYear()}</tspan>`);
+      const plain = (athIn ? `ATH ${fmtPrice(ath.value)} · ${new Date(ath.timeMs).getUTCFullYear()}` : '') + (peakIn ? `${athIn ? ' · ' : ''}${peak.label}${athIn ? '' : ' · ' + new Date(peak.timeMs).getUTCFullYear()}` : '');
+      const estW = plain.length * 7.2;
+      const lx = clamp(mx + 8, L + 4, Math.max(L + 4, W - R - estW));
+      mileEl.innerHTML = `<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.85"></line>
+        <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4.5" fill="#f59e0b" stroke="#0b0e13" stroke-width="2"></circle>
+        <text x="${lx.toFixed(1)}" y="${T + 12}" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700">${parts.join('')}</text>`;
+    } else mileEl.innerHTML = '';
     const lastP = pts[pts.length - 1], nowVisible = lastP[0] >= vx0 && lastP[0] <= vx1;
     nowHalo.style.display = nowVisible ? '' : 'none';
     nowChip.style.display = nowVisible ? '' : 'none';
@@ -279,7 +276,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   });
   update();
   box._ro?.disconnect();
-  let lastW = W;
+  let lastW = clientW;
   box._ro = new ResizeObserver(() => {
     const w = box.clientWidth;
     if (w && Math.abs(w - lastW) > 24) { lastW = w; drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak }); }
