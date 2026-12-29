@@ -227,15 +227,22 @@ if (el && raw) {
       ${docs ? `<div class="alt-tok-src"><a class="alt-source" href="${esc(docs.url)}" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=${esc(docs.domain)}&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>Official docs · ${esc(docs.domain)}</span></a></div>` : ''}
       </section>`;
   }
-  if (p.coingeckoId) {
-    html += `<section class="panel doc-section"><h2>Price history</h2>
+  const fmtMcap = v => v == null ? '—' : '$' + (v >= 1e12 ? (v/1e12).toFixed(2)+'T' : v >= 1e9 ? (v/1e9).toFixed(2)+'B' : v >= 1e6 ? (v/1e6).toFixed(1)+'M' : Math.round(v).toLocaleString());
+  const priceHtml = p.coingeckoId
+    ? `<section class="panel doc-section"><h2>Price history</h2>
       <div class="alt-price-head"><div><small>Live</small><strong id="altLivePrice">…</strong></div>
-      <div><small>All-time high</small><strong>${price(p.athPriceUsd)}${p.athDate?` <span class="muted">${esc(p.athDate)}</span>`:''}</strong></div>
+      <div><small>All-time high</small><strong id="altAthPrice">${price(p.athPriceUsd)}${p.athDate?` <span class="muted">${esc(p.athDate)}</span>`:''}</strong></div>
+      <div><small>Peak market cap</small><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate?` <span class="muted">${esc(p.peakDate)}</span>`:''}</strong></div>
       <div class="alt-range" role="group" aria-label="Chart range">${[30,90,365].map(d=>`<button data-days="${d}" class="${d===365?'is-active':''}">${d===365?'1Y':d+'D'}</button>`).join('')}</div></div>
       <div id="altPriceChart"><p class="panel-sub">Loading price history…</p></div>
-      <p class="doc-note">CoinGecko market chart; dashed line = sourced ATH. Scrub / hover / tap.</p></section>`;
-  }
+      <p class="doc-note">CoinGecko market chart; dashed line = all-time high. Scrub / hover / tap.</p></section>`
+    : `<section class="panel doc-section"><h2>Price history</h2>
+      <div class="alt-price-head"><div><small>Live</small><strong>—</strong></div>
+      <div><small>Peak market cap</small><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate?` <span class="muted">${esc(p.peakDate)}</span>`:''}</strong></div></div>
+      <p class="panel-sub">Live price unavailable — not listed on CoinGecko. Peak above is sourced.</p></section>`;
   el.innerHTML = html;
+  const priceEl = document.getElementById('altPrice');
+  if (priceEl) priceEl.innerHTML = priceHtml; else el.insertAdjacentHTML('beforeend', priceHtml);
 
   /* Pie interaction */
   const center = document.getElementById('altPieCenter');
@@ -260,11 +267,15 @@ if (el && raw) {
       try {
         const [hist, live] = await Promise.all([
           fetch(`https://api.coingecko.com/api/v3/coins/${p.coingeckoId}/market_chart?vs_currency=usd&days=${days}`).then(r=>{if(!r.ok)throw 0;return r.json()}),
-          fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${p.coingeckoId}&vs_currencies=usd`).then(r=>r.json()).catch(()=>null),
+          fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${p.coingeckoId}`).then(r=>r.json()).catch(()=>null),
         ]);
         const pts = (hist.prices||[]).filter((_,i,a)=>i%Math.ceil(a.length/240)===0||i===a.length-1);
         if (!pts.length) throw 0;
-        const livePx = live?.[p.coingeckoId]?.usd;
+        const mkt = Array.isArray(live) ? live[0] : null;
+        const livePx = mkt?.current_price;
+        if (p.athPriceUsd == null && mkt?.ath != null) { p.athPriceUsd = mkt.ath; p.athDate = (mkt.ath_date||'').slice(0,10) || null;
+          const ah = document.getElementById('altAthPrice');
+          if (ah) ah.innerHTML = price(p.athPriceUsd) + (p.athDate ? ` <span class="muted">${esc(p.athDate)}</span>` : ''); }
         const lp = document.getElementById('altLivePrice'); if (lp) lp.textContent = price(livePx ?? pts[pts.length-1][1]);
         const W=900,H=280,P=44, vals=pts.map(x=>x[1]);
         const max=Math.max(...vals, p.athPriceUsd||0)*1.05, min=Math.min(...vals)*0.95;
@@ -288,10 +299,10 @@ if (el && raw) {
           show(Math.max(0,Math.min(pts.length-1,Math.round((x-P)/(W-2*P)*(pts.length-1)))))};
         svg.addEventListener('pointermove',pick); svg.addEventListener('pointerdown',pick);
         show(pts.length-1);
-      } catch { chartEl.innerHTML='<p class="panel-sub">Price history unavailable right now — ATH above is sourced.</p>'; }
+      } catch { chartEl.innerHTML='<p class="panel-sub">Price history unavailable right now — peak above is sourced.</p>'; }
     };
-    el.querySelectorAll('.alt-range button').forEach(b=>b.onclick=()=>{
-      el.querySelectorAll('.alt-range button').forEach(x=>x.classList.toggle('is-active',x===b)); draw(+b.dataset.days);});
+    document.querySelectorAll('.alt-range button').forEach(b=>b.onclick=()=>{
+      document.querySelectorAll('.alt-range button').forEach(x=>x.classList.toggle('is-active',x===b)); draw(+b.dataset.days);});
     draw(365);
   }
 }

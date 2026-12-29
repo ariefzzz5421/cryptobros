@@ -267,11 +267,8 @@ ${timeline}</section>
 <div class="stat"><span class="stat-l">Category / chain</span><span class="stat-v">${esc(r.category)} · ${esc(r.chain)}</span></div>
 </div></section>
 <div id="altRef"></div>
-<script type="application/json" id="altProfile">${JSON.stringify({coingeckoId:r.coingeckoId||null,fundingRounds:r.fundingRounds||[],founderTimeline:r.founderTimeline||[],tokenomics:r.tokenomics||[],athPriceUsd:r.athPriceUsd??null,athDate:r.athDate||null}).replace(/</g,'\\u003c')}</script>
-<section class="panel doc-section"><h2>Method &amp; basis</h2>
-<p>${esc(r.basis || 'Sourced peak market cap')}</p>
-${r.note ? `<p>${esc(r.note)}</p>` : ''}
-<p class="doc-note">Current values are a dated snapshot (${esc(data.snapshot || '—')}), not live. Derived peaks are flagged above; conflicting bases are flagged, not blended.</p></section>
+<script type="application/json" id="altProfile">${JSON.stringify({coingeckoId:r.coingeckoId||null,fundingRounds:r.fundingRounds||[],founderTimeline:r.founderTimeline||[],tokenomics:r.tokenomics||[],athPriceUsd:r.athPriceUsd??null,athDate:r.athDate||null,symbol:r.symbol,peakMarketCapUsd:r.peakMarketCapUsd??null,peakDate:r.peakDate||null}).replace(/</g,'\\u003c')}</script>
+<div id="altPrice"></div>
 <section class="panel source-panel"><div><h2>Sources</h2></div>
 <div class="alt-sources">${[...(r.sources || []), ...(r.profileSources || [])].map(sourceChip).join('') || '<span>—</span>'}</div></section>
 <nav class="alt-prevnext" aria-label="More altcoin cases">
