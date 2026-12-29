@@ -17,7 +17,7 @@ export function ensurePriceChartCss() {
   st.id = 'priceChartCss';
   st.textContent = `
 .range-select select{min-height:38px;padding:7px 34px 7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
-.chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:nowrap;margin:0 0 4px}.chart-head h2,.chart-head h3{margin:0}.chart-head .range-select{margin-left:auto;flex:none}
 .readout{min-height:22px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:700;overflow-wrap:anywhere}
 .readout .ro-item{display:inline-flex;align-items:center;gap:5px}
 .readout .ro-ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
