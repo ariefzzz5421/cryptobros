@@ -3,7 +3,7 @@
    per page from sourced research; unavailable fields are hidden, never
    invented. Live price/history: CoinGecko public API.
    Backer marks: official firm icons via vc-logos.js registry. */
-import { vcLogoUrl } from './vc-logos.js';
+import { fundingSectionHtml, ensureFundingCss } from './funding-section.js';
 
 /* Sourced supply basis + official docs for tokenomics amounts.
    Amounts under each % are derived (pct × basis) and flagged as such
@@ -84,110 +84,10 @@ if (el && raw) {
     if (/token|sale/.test(n)) return ICONS.coin;
     return ICONS.wallet;
   };
-  /* Official-domain overrides for backers missing from vc-logos.js
-     (verified 2026-12-29). Defunct firms with no live official mark
-     (e.g. Alameda Research) keep the monogram tile. */
-  const VC_EXTRA = {
-    'Foundation Capital': 'foundationcapital.com',
-    'Distributed Global': 'distributedglobal.com',
-    'Slow Ventures': 'slow.co',
-    'Andreessen Horowitz (a16z)': 'a16z.com',
-    'Polychain Capital': 'polychain.capital',
-    'Binance Labs': 'labs.binance.com',
-    'Coinbase Ventures': 'coinbase.com',
-    'FF Angel LLC': 'foundersfund.com',
-    'Google Ventures': 'gv.com',
-    'IDG Capital Partners': 'idgcapital.com',
-    'Seagate Technology': 'seagate.com',
-    'AME Cloud Ventures': 'amecloudventures.com',
-    'Standard Chartered': 'sc.com',
-    'Accenture': 'accenture.com',
-    'SBI Holdings': 'sbigroup.co.jp',
-    'CME Group': 'cmegroup.com',
-    'Tetragon': 'tetragoninv.com',
-    'Route 66 Ventures': 'route66ventures.com',
-    'Fenbushi': 'fenbushi.vc',
-    'Shapeshift': 'shapeshift.com',
-    'Initialized Capital': 'initialized.com',
-    'Bitmain': 'bitmain.com',
-    'USV': 'usv.com',
-    'Binance Launchpad': 'binance.com',
-    'Sequoia Capital India': 'sequoiacap.com',
-    'SoftBank Vision Fund 2': 'softbank.com',
-    'OKEx': 'okx.com',
-    'Huobi Capital': 'htx.com',
-    'Andreessen Horowitz (a16z crypto)': 'a16z.com',
-  };
-  const backerPill = name => {
-    const clean = String(name).trim();
-    const domain = VC_EXTRA[clean];
-    const url = domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128`
-      : vcLogoUrl(clean) || vcLogoUrl(clean.replace(/\s*\([^)]*\)\s*$/, ''));
-    const initials = clean.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-    const mark = url
-      ? `<img class="alt-fund-logo" src="${url}" alt="" width="20" height="20" loading="lazy" data-i="${esc(initials)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'alt-fund-mono',textContent:this.dataset.i}))">`
-      : `<span class="alt-fund-mono">${esc(initials)}</span>`;
-    return `<span class="alt-fund-backer">${mark}<span>${esc(clean)}</span></span>`;
-  };
-
   if (!document.getElementById('altFundCss')) {
     const style = document.createElement('style');
     style.id = 'altFundCss';
     style.textContent = `
-.alt-fund-head{display:flex;align-items:center;gap:10px}
-.alt-fund-head .alt-fund-hic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid var(--border);color:#22c55e;background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(59,130,246,.14))}
-.alt-fund-head .alt-fund-hic svg{width:20px;height:20px}
-.alt-fund-total{margin:14px 0 12px;border:1px solid var(--border);border-radius:16px;padding:16px 18px;background:linear-gradient(120deg,rgba(34,197,94,.22),rgba(14,165,164,.14) 45%,rgba(59,130,246,.20))}
-.alt-fund-total small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
-.alt-fund-total strong{display:block;font-size:34px;line-height:1.1;font-weight:850;font-variant-numeric:tabular-nums;margin:2px 0}
-.alt-fund-total .alt-fund-sub{color:var(--muted);font-size:13px}
-.alt-fund-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.alt-fund-grid div{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:rgba(10,14,24,.35)}
-.alt-fund-grid b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-.alt-fund-list{display:grid;gap:10px}
-.alt-fund-row{position:relative;border:1px solid var(--border);border-radius:16px;padding:14px 16px 14px 18px;overflow:hidden}
-.alt-fund-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--fund-accent,#3b82f6)}
-.alt-fund-row:nth-child(6n+1){--fund-accent:#22c55e;background:linear-gradient(115deg,rgba(34,197,94,.16),transparent 55%)}
-.alt-fund-row:nth-child(6n+2){--fund-accent:#3b82f6;background:linear-gradient(115deg,rgba(59,130,246,.16),transparent 55%)}
-.alt-fund-row:nth-child(6n+3){--fund-accent:#8b5cf6;background:linear-gradient(115deg,rgba(139,92,246,.16),transparent 55%)}
-.alt-fund-row:nth-child(6n+4){--fund-accent:#f59e0b;background:linear-gradient(115deg,rgba(245,158,11,.15),transparent 55%)}
-.alt-fund-row:nth-child(6n+5){--fund-accent:#ec4899;background:linear-gradient(115deg,rgba(236,72,153,.14),transparent 55%)}
-.alt-fund-row:nth-child(6n+6){--fund-accent:#06b6d4;background:linear-gradient(115deg,rgba(6,182,212,.15),transparent 55%)}
-.alt-fund-top{display:flex;align-items:flex-start;gap:12px}
-.alt-fund-ric{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--border);color:var(--fund-accent);background:rgba(10,14,24,.4)}
-.alt-fund-ric svg{width:20px;height:20px}
-.alt-fund-name{font-weight:800;font-size:16px}
-.alt-fund-date{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:13px;margin-top:2px}
-.alt-fund-date svg{width:13px;height:13px}
-.alt-fund-amt{margin-left:auto;text-align:right;font-weight:850;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.alt-fund-share{display:block;color:var(--muted);font-size:12px;font-weight:650}
-.alt-fund-bar{height:5px;border-radius:99px;background:rgba(148,163,184,.18);margin:12px 0 10px;overflow:hidden}
-.alt-fund-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--fund-accent),#22c55e)}
-.alt-fund-backers{display:flex;flex-wrap:wrap;gap:7px}
-.alt-fund-backer{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border:1px solid var(--border);border-radius:999px;font-size:13px;font-weight:650;background:rgba(10,14,24,.35)}
-.alt-fund-logo{width:20px;height:20px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
-.alt-fund-mono{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;flex:none;background:linear-gradient(135deg,#334155,#1e293b);color:#e2e8f0;font-size:9px;font-weight:800}
-.alt-fund2-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.alt-fund2-raised{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:5px 14px 5px 6px;font-size:13px;color:var(--muted);background:rgba(10,14,24,.35)}
-.alt-fund2-raised img{width:22px;height:22px;border-radius:50%;object-fit:cover}
-.alt-fund2-raised b{color:var(--ink);font-weight:800}
-.alt-fund2-stats{display:grid;grid-template-columns:1.4fr 1fr 1.4fr;gap:10px;margin:16px 0 14px}
-.alt-fund2-stats>div{border:1px solid var(--border);border-radius:14px;padding:12px 14px;background:linear-gradient(120deg,rgba(34,197,94,.14),rgba(59,130,246,.10))}
-.alt-fund2-stats small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
-.alt-fund2-stats b{display:block;font-size:24px;line-height:1.15;font-weight:850;font-variant-numeric:tabular-nums;margin-top:2px}
-.alt-fund2-stats span{color:var(--muted);font-size:12.5px}
-.alt-fund2-note{color:var(--muted);font-size:12.5px;margin:-6px 0 12px}
-.alt-fund2-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
-.alt-fund2-table th{text-align:left;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;background:rgba(148,163,184,.08);border-bottom:1px solid var(--border)}
-.alt-fund2-table td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top}
-.alt-fund2-table tr:last-child td{border-bottom:0}
-.alt-fund2-round{display:flex;gap:10px;align-items:flex-start;min-width:150px}
-.alt-fund2-amt{font-weight:850;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.alt-fund2-amt span{display:block;color:var(--muted);font-size:12px;font-weight:650}
-@media(max-width:640px){.alt-fund2-stats{grid-template-columns:1fr 1fr}.alt-fund2-stats>div:first-child{grid-column:1/-1}
-.alt-fund2-table thead{display:none}.alt-fund2-table,.alt-fund2-table tbody,.alt-fund2-table tr,.alt-fund2-table td{display:block;width:100%}
-.alt-fund2-table tr{padding:12px 14px;border-bottom:1px solid var(--border)}.alt-fund2-table tr:last-child{border-bottom:0}
-.alt-fund2-table td{border:0;padding:0}.alt-fund2-table td:nth-child(2){margin:8px 0}.alt-fund2-round{min-width:0}}
 .alt-tok-title{text-align:center}
 .alt-tok-wrap{display:grid;justify-items:center;gap:18px;text-align:center}
 .alt-tok-pie{width:220px;height:220px}
@@ -203,7 +103,7 @@ if (el && raw) {
 .alt-tok-legend strong{display:block;font-variant-numeric:tabular-nums}
 .alt-tok-legend small{display:block;color:var(--muted);font-variant-numeric:tabular-nums}
 .alt-tok-src{display:flex;justify-content:center;margin-top:14px}
-@media(max-width:560px){.alt-fund-grid{grid-template-columns:1fr 1fr}.alt-fund-total strong{font-size:29px}.alt-fund-amt{font-size:17px}}
+
 .alt-price-head{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;align-items:end;margin-bottom:10px}
 .alt-price-head>div{min-width:0}
 .alt-price-head small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
@@ -225,30 +125,8 @@ if (el && raw) {
   let html = '';
 
   if (p.fundingRounds?.length) {
-    const rounds = p.fundingRounds;
-    const disclosed = rounds.filter(r => Number.isFinite(r.amountUsd));
-    const total = disclosed.reduce((a, r) => a + r.amountUsd, 0);
-    const latest = rounds[rounds.length - 1];
-    const projName = (document.querySelector('h1')?.textContent || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
-    const projLogo = document.querySelector('.doc-logo')?.src || p.logo || '';
-    html += `<section class="panel doc-section">
-      <div class="alt-fund2-head"><div class="alt-fund-head"><span class="alt-fund-hic">${icon(ICONS.wallet)}</span><h2 style="margin:0">Funding</h2></div>
-      ${projName ? `<span class="alt-fund2-raised">${projLogo ? `<img src="${esc(projLogo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}Raised by <b>${esc(projName)}</b></span>` : ''}</div>
-      <div class="alt-fund2-stats">
-        <div><small>Total Raised</small><b>${money(total)}</b><span>${disclosed.length} disclosed round${disclosed.length === 1 ? '' : 's'}</span></div>
-        <div><small>Rounds</small><b>${rounds.length}</b><span>sourced rounds</span></div>
-        <div><small>Latest</small><b>${esc(latest.round)}</b><span>${esc(latest.date)}</span></div>
-      </div>
-      ${disclosed.length < rounds.length ? `<p class="alt-fund2-note">${rounds.length - disclosed.length} round${rounds.length - disclosed.length === 1 ? '' : 's'} undisclosed, excluded from Total Raised.</p>` : ''}
-      <table class="alt-fund2-table"><thead><tr><th>Round</th><th>Amount</th><th>Backers</th></tr></thead><tbody>` +
-      rounds.map(r => `<tr>
-        <td><div class="alt-fund2-round"><span class="alt-fund-ric">${icon(roundIcon(r.round))}</span>
-        <div><div class="alt-fund-name">${esc(r.round)}</div>
-        <div class="alt-fund-date">${icon(ICONS.calendar)}${esc(r.date)}</div></div></div></td>
-        <td><div class="alt-fund2-amt">${money(r.amountUsd)}${total && Number.isFinite(r.amountUsd) ? `<span>${(r.amountUsd / total * 100).toFixed(1)}% of total</span>` : ''}</div></td>
-        <td><div class="alt-fund-backers">${(r.backers || []).map(backerPill).join('') || '<span class="muted">Backers —</span>'}</div></td>
-      </tr>`).join('') +
-      `</tbody></table></section>`;
+    ensureFundingCss();
+    html += `<section class="panel doc-section">${fundingSectionHtml({ entity: p.raisedBy || null, rounds: p.fundingRounds })}</section>`;
   }
   if (p.tokenomics?.length) {
     const total = p.tokenomics.reduce((a,t)=>a+(t.pct||0),0);

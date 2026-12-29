@@ -17,7 +17,7 @@ import {
 } from './airdrop-config.js';
 import { airdropLogoUrl, airdropInitials, ALL_TIME_AIRDROP_TOP_30 } from './airdrop-leaderboard.js';
 import { chainIcon, chainChip } from './chain-icons.js';
-import { vcLogoUrl } from './vc-logos.js';
+import { fundingSectionHtml, ensureFundingCss } from './funding-section.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -303,144 +303,45 @@ function renderAllocation(item) {
    table. Names and figures are data, never translated; only the
    chrome goes through the dictionary (data-no-i18n, like the
    allocation block, so the phrase translator leaves names alone). */
-function fmtFundingUsd(value) {
-  if (!Number.isFinite(value)) return t('common.unavailable');
-  const trim = (n) => n.toLocaleString(localeTag(), { maximumFractionDigits: 2 });
-  if (value >= 1e9) return `$${trim(value / 1e9)}B`;
-  if (value >= 1e6) return `$${trim(value / 1e6)}M`;
-  return `$${value.toLocaleString(localeTag())}`;
-}
-
-function backerMonogram(name) {
-  const words = String(name).replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean);
-  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return '—';
-}
-
-function backerChip(name, isLead) {
-  const src = vcLogoUrl(name);
-  let tile;
-  if (src) {
-    /* The firm's official mark sits over its monogram: if the image
-       fails, the wrap flips to is-fallback and the monogram shows —
-       the same failure mode as the project logos (projectLogo). A
-       backer the registry has not verified keeps the monogram alone. */
-    tile = el('span', { class: 'backer-logo', 'aria-hidden': 'true' },
-      el('span', { class: 'backer-logo-fallback' }, backerMonogram(name)),
-    );
-    tile.prepend(el('img', {
-      src,
-      alt: '',
-      width: '20',
-      height: '20',
-      loading: 'lazy',
-      decoding: 'async',
-      onerror: () => tile.classList.add('is-fallback'),
-    }));
-  } else {
-    tile = el('span', { class: 'backer-mono', 'aria-hidden': 'true' }, backerMonogram(name));
-  }
-  return el('span', { class: `backer-chip${isLead ? ' is-lead' : ''}` },
-    tile,
-    el('span', { class: 'backer-name' }, name),
-    isLead ? el('span', { class: 'lead-tag' }, t('case.fundingLead')) : null,
-  );
-}
-
-/* Funding series colour grading key: maps a round name to the
-   data-series slug the global CSS grades by colour. */
-function fundingSeriesKey(name) {
-  const n = String(name || '').toLowerCase();
-  if (n.includes('pre-seed') || n.includes('preseed')) return 'pre-seed';
-  if (n.includes('seed')) return 'seed';
-  if (n.includes('strategic')) return 'strategic';
-  if (n.includes('series a')) return 'series-a';
-  if (n.includes('series b')) return 'series-b';
-  if (n.includes('series c')) return 'series-c';
-  if (n.includes('series d')) return 'series-d';
-  if (n.includes('community') || n.includes('public sale') || n.includes('token sale')) return 'community';
-  if (n.includes('grant')) return 'grant';
-  return 'undisclosed';
-}
-
 function renderFunding(item) {
   document.getElementById('fundingSection')?.remove();
   const funding = item.funding;
   if (!funding) return;
-
-  const children = [el('h2', {}, t('case.fundingTitle'))];
-  if (funding.entity) {
-    children.push(el('p', { class: 'funding-entity' },
-      t('case.fundingRaisedBy').replace('{entity}', funding.entity)));
-  }
-
-  if (funding.none) {
-    children.push(el('p', { class: 'doc-lead funding-none' }, t('case.fundingNone')));
-  } else {
-    const rounds = funding.rounds || [];
-    const latest = rounds[rounds.length - 1];
-    children.push(el('div', { class: 'evidence-grid funding-stats' },
-      statCard({
-        label: t('case.fundingTotal'),
-        value: fmtFundingUsd(funding.totalRaisedUsd),
-        sub: funding.totalRaisedUsd != null ? t('case.fundingDisclosed') : null,
-        tone: 'accent',
-      }),
-      statCard({ label: t('case.fundingRounds'), value: String(rounds.length) }),
-      latest ? statCard({
-        label: t('case.fundingLatest'),
-        value: latest.name,
-        sub: latest.date ? fmtAirdropDate(latest.date) : null,
-      }) : null,
-    ));
-
-    const bodyRows = rounds.map((round) => {
-      const leads = new Set(round.lead || []);
-      const ordered = [...(round.backers || [])].sort(
-        (a, b) => Number(leads.has(b)) - Number(leads.has(a)));
-      return el('tr', { 'data-series': fundingSeriesKey(round.name) },
-        el('td', { class: 'funding-round-cell' },
-          el('span', { class: 'funding-round-name' }, round.name),
-          el('span', { class: 'funding-date-sub num' },
-            round.date ? fmtAirdropDate(round.date) : '—'),
-        ),
-        el('td', { class: 'funding-date-cell num' },
-          round.date ? fmtAirdropDate(round.date) : '—'),
-        el('td', { class: 'funding-amount num' },
-          round.amountUsd != null ? fmtFundingUsd(round.amountUsd) : '—'),
-        el('td', { class: 'funding-backers' },
-          ordered.length
-            ? el('span', { class: 'backer-chips' },
-              ...ordered.map((name) => backerChip(name, leads.has(name))))
-            : '—'),
-      );
-    });
-
-    children.push(el('div', { class: 'funding-table-wrap' },
-      el('table', { class: 'data-table funding-table' },
-        el('thead', {}, el('tr', {},
-          el('th', {}, t('case.fundingRoundCol')),
-          el('th', { class: 'funding-date-cell' }, t('case.fundingDateCol')),
-          el('th', { class: 'r' }, t('case.fundingAmountCol')),
-          el('th', {}, t('case.fundingBackersCol')),
-        )),
-        el('tbody', {}, ...bodyRows),
-      ),
-    ));
-  }
-
+  ensureFundingCss();
   const section = el('section', {
     class: 'panel doc-section funding-section', id: 'fundingSection', 'data-no-i18n': true,
-  }, ...children);
-
-  const anchor = $('tokenomicsSection');
-  if (anchor) {
-    anchor.after(section);
-    return;
+  });
+  if (funding.none) {
+    section.innerHTML = fundingSectionHtml({ entity: funding.entity || null, rounds: [], labels: fundingLabels() })
+      .replace(/<div class="fund-summary">[\s\S]*$/, '');
+    section.append(el('p', { class: 'doc-lead funding-none' }, t('case.fundingNone')));
+  } else {
+    section.innerHTML = fundingSectionHtml({
+      entity: funding.entity || null,
+      rounds: funding.rounds || [],
+      totalRaisedUsd: funding.totalRaisedUsd,
+      labels: fundingLabels(),
+    });
   }
+  const anchor = $('tokenomicsSection');
+  if (anchor) { anchor.after(section); return; }
   const price = $('priceSection');
   if (price) price.before(section);
+}
+
+function fundingLabels() {
+  return {
+    title: t('case.fundingTitle'),
+    raisedBy: t('case.fundingRaisedBy'),
+    total: t('case.fundingTotal'),
+    disclosed: t('case.fundingDisclosed'),
+    rounds: t('case.fundingRounds'),
+    latest: t('case.fundingLatest'),
+    roundCol: t('case.fundingRoundCol'),
+    amountCol: t('case.fundingAmountCol'),
+    backersCol: t('case.fundingBackersCol'),
+    lead: t('case.fundingLead'),
+  };
 }
 
 

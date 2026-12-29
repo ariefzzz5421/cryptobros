@@ -198,7 +198,8 @@
         }
       ],
       "athPriceUsd": 3.65,
-      "athDate": "2025-07-17"
+      "athDate": "2025-07-17",
+      "raisedBy": "Ripple"
     },
     {
       "name": "BNB",
@@ -829,7 +830,8 @@
         }
       ],
       "athPriceUsd": 3191.93,
-      "athDate": "2016-10-28"
+      "athDate": "2016-10-28",
+      "raisedBy": "Zcash Company"
     },
     {
       "name": "Polkadot",
@@ -1009,7 +1011,8 @@
         }
       ],
       "athPriceUsd": 144.96,
-      "athDate": "2021-11-21"
+      "athDate": "2021-11-21",
+      "raisedBy": "Ava Labs"
     },
     {
       "name": "Uniswap",
@@ -1412,7 +1415,8 @@
         }
       ],
       "athPriceUsd": 700.65,
-      "athDate": "2021-05-10"
+      "athDate": "2021-05-10",
+      "raisedBy": "DFINITY Foundation"
     },
     {
       "name": "Filecoin",
@@ -1492,7 +1496,8 @@
       "athDate": "2018-04-29",
       "profileSources": [
         "https://en.wikipedia.org/wiki/EOS.IO"
-      ]
+      ],
+      "raisedBy": "Block.one"
     },
     {
       "name": "VeChain",
