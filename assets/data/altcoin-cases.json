@@ -57,7 +57,8 @@
     "https://en.m.wikipedia.org/wiki/Gavin_Wood",
     "https://en.wikipedia.org/wiki/Charles_Hoskinson",
     "https://ethereum.org/ethereum-history-founder-and-ownership/",
-    "https://www.ledger.com/academy/topics/blockchain/ethereum-founder"
+    "https://www.ledger.com/academy/topics/blockchain/ethereum-founder",
+    "https://ethereum.org/en/history/"
    ],
    "coingeckoId": "ethereum",
    "fundingRounds": [
@@ -362,7 +363,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2013",
+   "tgeDate": "2015-07-30"
   },
   {
    "name": "XRP",
@@ -391,7 +394,8 @@
     "https://katzwallet.com/learn/who-founded-ripple",
     "https://legalclarity.org/who-owns-ripple-labs-founders-investors-equity/",
     "https://microventures.com/microventures-portfolio-company-ripple-labs-history-and-milestones",
-    "https://ripple.com/insights/the-stand-is-finally-out-of-tacos/"
+    "https://ripple.com/insights/the-stand-is-finally-out-of-tacos/",
+    "https://en.wikipedia.org/wiki/XRP_Ledger"
    ],
    "coingeckoId": "ripple",
    "fundingRounds": [
@@ -611,7 +615,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2012",
+   "tgeDate": "2012"
   },
   {
    "name": "BNB",
@@ -747,7 +753,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2017",
+   "tgeDate": "2017-07"
   },
   {
    "name": "Solana",
@@ -773,7 +781,8 @@
     "https://metlabs.io/en/blog/who-is-anatoly-yakovenko-solana-founder/",
     "https://settervc.com/company/solana-labs",
     "https://techcrunch.com/author/raj-gokal/",
-    "https://www.clay.com/dossier/solana-funding"
+    "https://www.clay.com/dossier/solana-funding",
+    "https://en.wikipedia.org/wiki/Solana_(blockchain_platform)"
    ],
    "coingeckoId": "solana",
    "fundingRounds": [
@@ -952,7 +961,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2017",
+   "tgeDate": "2020-03-16"
   },
   {
    "name": "Cardano",
@@ -977,7 +988,8 @@
     "https://cardano.org/genesis/",
     "https://cryptoadventure.com/people/jeremy-wood/",
     "https://en.wikipedia.org/wiki/Charles_Hoskinson",
-    "https://whatiscardano.com/"
+    "https://whatiscardano.com/",
+    "https://en.wikipedia.org/wiki/Cardano_(blockchain_platform)"
    ],
    "coingeckoId": "cardano",
    "fundingRounds": [
@@ -1104,7 +1116,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2015",
+   "tgeDate": "2017-09-29"
   },
   {
    "name": "TRON",
@@ -1163,7 +1177,8 @@
    "athDate": "2024-12-03",
    "profileSources": [
     "https://cdn.sanity.io/files/51n36hrp/facade/c82d84daa29e59f3c9f6b0cbdfd5467bbaae6b26.pdf",
-    "https://cryptoslate.com/people/justin-sun/"
+    "https://cryptoslate.com/people/justin-sun/",
+    "https://en.wikipedia.org/wiki/Tron_(blockchain)"
    ],
    "founders": [
     {
@@ -1207,7 +1222,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2017",
+   "tgeDate": "2017-09"
   },
   {
    "name": "Bitcoin Cash",
@@ -1233,7 +1250,8 @@
     "https://blockexplorer.cash/blog/who-created-bitcoin-cash",
     "https://cryptoslate.com/people/roger-ver/",
     "https://ir.bitdeer.com/board-member/jihan-wu",
-    "https://rc.altfins.com/crypto-screener/bch-bitcoin_cash"
+    "https://rc.altfins.com/crypto-screener/bch-bitcoin_cash",
+    "https://en.wikipedia.org/wiki/Bitcoin_Cash"
    ],
    "coingeckoId": "bitcoin-cash",
    "fundingRounds": [],
@@ -1349,7 +1367,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2017",
+   "tgeDate": "2017-08-01"
   },
   {
    "name": "Hyperliquid",
@@ -1374,7 +1394,8 @@
     "https://metamask.com/news/what-is-hyperliquid",
     "https://metlabs.io/en/blog/who-is-jeff-yan-hyperliquid-founder/",
     "https://nioc.net/coins/hyperliquid/",
-    "https://www.datawallet.com/crypto/who-is-jeff-yan-hyperliquid"
+    "https://www.datawallet.com/crypto/who-is-jeff-yan-hyperliquid",
+    "https://hyperliquid.gitbook.io/hyperliquid-docs"
    ],
    "coingeckoId": "hyperliquid",
    "fundingRounds": [],
@@ -1476,7 +1497,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2022",
+   "tgeDate": "2024-11-29"
   },
   {
    "name": "Chainlink",
@@ -1532,7 +1555,8 @@
    "profileSources": [
     "https://bravenewcoin.com/insights/chainlink-price-analysis-a-new-link-usd-record-high-nears",
     "https://en.wikipedia.org/wiki/Sergey_Nazarov_(businessman)",
-    "https://iq.wiki/wiki/steve-ellis"
+    "https://iq.wiki/wiki/steve-ellis",
+    "https://en.wikipedia.org/wiki/Chainlink_(blockchain)"
    ],
    "founders": [
     {
@@ -1604,7 +1628,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2017",
+   "tgeDate": "2017-09"
   },
   {
    "name": "Litecoin",
@@ -1628,7 +1654,8 @@
     "https://cryptogloss.io/glossary/ltc/",
     "https://en.wikipedia.org/wiki/Charlie_Lee_(computer_scientist)",
     "https://litecoin84.substack.com/p/why-litecoins-decentralization-matters",
-    "https://metlabs.io/en/blog/who-is-charlie-lee-litecoin-creator/"
+    "https://metlabs.io/en/blog/who-is-charlie-lee-litecoin-creator/",
+    "https://en.wikipedia.org/wiki/Litecoin"
    ],
    "coingeckoId": "litecoin",
    "fundingRounds": [],
@@ -1683,7 +1710,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2011",
+   "tgeDate": "2011-10-07"
   },
   {
    "name": "Stellar",
@@ -1790,7 +1819,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2014",
+   "tgeDate": "2014-07-31"
   },
   {
    "name": "Monero",
@@ -1813,7 +1844,8 @@
    "profileSources": [
     "https://en.wikipedia.org/wiki/Monero_(cryptocurrency)",
     "https://whatismonero.com/",
-    "https://www.shironeko.gg/what-is-monero/"
+    "https://www.shironeko.gg/what-is-monero/",
+    "https://en.wikipedia.org/wiki/Monero"
    ],
    "coingeckoId": "monero",
    "founders": [
@@ -1864,7 +1896,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2014-04",
+   "tgeDate": "2014-04-18"
   },
   {
    "name": "Zcash",
@@ -1977,7 +2011,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2015",
+   "tgeDate": "2016-10-28"
   },
   {
    "name": "Polkadot",
@@ -2158,7 +2194,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2016",
+   "tgeDate": "2020-05-26"
   },
   {
    "name": "Avalanche",
@@ -2392,7 +2430,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2018",
+   "tgeDate": "2020-09-21"
   },
   {
    "name": "Uniswap",
@@ -2474,7 +2514,8 @@
    "athDate": "2021-05-02",
    "profileSources": [
     "https://cryptoslate.com/people/hayden-adams/",
-    "https://www.clay.com/dossier/uniswap-labs-funding"
+    "https://www.clay.com/dossier/uniswap-labs-funding",
+    "https://en.wikipedia.org/wiki/Uniswap"
    ],
    "founders": [
     {
@@ -2514,7 +2555,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2018",
+   "tgeDate": "2020-09-16"
   },
   {
    "name": "NEAR Protocol",
@@ -2538,7 +2581,8 @@
    "profileSources": [
     "https://defillama.com/chain/near",
     "https://en.wikipedia.org/wiki/NEAR_(blockchain_platform)",
-    "https://www.near.org/roadmap-history"
+    "https://www.near.org/roadmap-history",
+    "https://en.wikipedia.org/wiki/Near_Protocol"
    ],
    "coingeckoId": "near",
    "founders": [
@@ -2607,7 +2651,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2018",
+   "tgeDate": "2020-04-22"
   },
   {
    "name": "Polygon",
@@ -2633,7 +2679,8 @@
     "https://cointelegraph.com/news/polygon-raises-450m-in-sequoia-led-funding-round",
     "https://www.binance.bh/en/research/projects/matic-network",
     "https://www.iq.wiki/wiki/mihailo-bjelic",
-    "https://www.techcircle.in/2021/08/03/polygon-s-sandeep-nailwal-on-making-decentralized-apps-with-layer-2-scaling"
+    "https://www.techcircle.in/2021/08/03/polygon-s-sandeep-nailwal-on-making-decentralized-apps-with-layer-2-scaling",
+    "https://en.wikipedia.org/wiki/Polygon_(blockchain)"
    ],
    "coingeckoId": "polygon-ecosystem-token",
    "fundingRounds": [
@@ -2847,7 +2894,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2017",
+   "tgeDate": "2019-04"
   },
   {
    "name": "Aave",
@@ -2953,7 +3002,8 @@
    "athDate": "2022-04-05",
    "profileSources": [
     "https://decrypt.co/101074/terra-crashed-spectacularly-heres-how-it-launched?amp=1",
-    "https://en.wikipedia.org/wiki/Do_Kwon"
+    "https://en.wikipedia.org/wiki/Do_Kwon",
+    "https://en.wikipedia.org/wiki/Terra_(blockchain)"
    ],
    "founders": [
     {
@@ -2993,7 +3043,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2018",
+   "tgeDate": "2019-04-23"
   },
   {
    "name": "Internet Computer",
@@ -3017,7 +3069,8 @@
    "profileSources": [
     "https://techcrunch.com/2018/08/29/dfinity/",
     "https://www.edgepedia.org/dfinity",
-    "https://www.iq.wiki/wiki/dominic-williams"
+    "https://www.iq.wiki/wiki/dominic-williams",
+    "https://en.wikipedia.org/wiki/Internet_Computer"
    ],
    "coingeckoId": "internet-computer",
    "fundingRounds": [
@@ -3123,7 +3176,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2016",
+   "tgeDate": "2021-05-10"
   },
   {
    "name": "Filecoin",
@@ -3147,7 +3202,8 @@
    "profileSources": [
     "https://filecoin.tokyo/en/roadmap",
     "https://research.protocol.ai/authors/juan-benet/",
-    "https://www.coindesk.com/markets/2017/09/07/257-million-filecoin-breaks-all-time-record-for-ico-funding"
+    "https://www.coindesk.com/markets/2017/09/07/257-million-filecoin-breaks-all-time-record-for-ico-funding",
+    "https://en.wikipedia.org/wiki/Filecoin"
    ],
    "coingeckoId": "filecoin",
    "founders": [
@@ -3192,7 +3248,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2014",
+   "tgeDate": "2020-10-15"
   },
   {
    "name": "EOS / Vaulta",
@@ -3328,7 +3386,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2017",
+   "tgeDate": "2018-06-01"
   },
   {
    "name": "VeChain",
@@ -3352,7 +3412,8 @@
    "profileSources": [
     "https://cointelegraph-projects.com/top100/2023/sunny-lu/",
     "https://forklog.com/en/what-is-vechain-and-the-vet-cryptocurrency/",
-    "https://www.ababnews.com/en/depth/vechain-sunny-lu"
+    "https://www.ababnews.com/en/depth/vechain-sunny-lu",
+    "https://en.wikipedia.org/wiki/VeChain"
    ],
    "coingeckoId": "vechain",
    "founders": [
@@ -3424,7 +3485,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2015",
+   "tgeDate": "2017-08"
   },
   {
    "name": "NEM",
@@ -3577,7 +3640,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2015",
+   "tgeDate": "2016-07-11"
   },
   {
    "name": "NEO",
@@ -3673,7 +3738,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2014",
+   "tgeDate": "2016-10-17"
   },
   {
    "name": "Ethereum Classic",
@@ -3713,7 +3780,8 @@
    "vc": "None — self-funded via on-chain treasury/block-reward budget",
    "profileSources": [
     "https://forklog.com/en/what-is-the-dash-cryptocurrency-and-how-does-it-work/",
-    "https://www.iq.wiki/wiki/evan-duffield"
+    "https://www.iq.wiki/wiki/evan-duffield",
+    "https://en.wikipedia.org/wiki/Dash_(cryptocurrency)"
    ],
    "coingeckoId": "dash",
    "founders": [
@@ -3747,7 +3815,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2014",
+   "tgeDate": "2014-01-18"
   },
   {
    "name": "Qtum",
@@ -3883,7 +3953,8 @@
     "https://www.sui.io/author/evan-cheng",
     "https://www.sui.io/author/george-danezis",
     "https://www.sui.io/author/kostas-chalkias",
-    "https://www.sui.io/author/sam-blackshear"
+    "https://www.sui.io/author/sam-blackshear",
+    "https://en.wikipedia.org/wiki/Sui_(blockchain)"
    ],
    "coingeckoId": "sui",
    "founders": [
@@ -4084,7 +4155,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2021-09",
+   "tgeDate": "2023-05-03"
   },
   {
    "name": "Arbitrum",
@@ -4110,7 +4183,8 @@
     "https://cointelegraph-projects.com/top100/2023/steven-goldfeder/",
     "https://defillama.com/pre-ipo/offchain-labs",
     "https://forklog.com/en/what-is-arbitrum/",
-    "https://iq.wiki/wiki/harry-kalodner"
+    "https://iq.wiki/wiki/harry-kalodner",
+    "https://en.wikipedia.org/wiki/Arbitrum"
    ],
    "coingeckoId": "arbitrum",
    "founders": [
@@ -4237,7 +4311,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2018",
+   "tgeDate": "2023-03-23"
   },
   {
    "name": "Optimism",
@@ -4279,7 +4355,8 @@
    "profileSources": [
     "https://agriculture.house.gov/uploadedfiles/testimony-package_ching_06.04.2025.pdf",
     "https://moshaikh.com/about",
-    "https://www.descubre.vc/en/aptos-labs"
+    "https://www.descubre.vc/en/aptos-labs",
+    "https://en.wikipedia.org/wiki/Aptos_(blockchain)"
    ],
    "coingeckoId": "aptos",
    "founders": [
@@ -4365,7 +4442,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2021",
+   "tgeDate": "2022-10-17"
   },
   {
    "name": "Sei",
@@ -4389,7 +4468,8 @@
    "profileSources": [
     "https://blockworks.com/news/sei-labs-crypto-funding-standout",
     "https://dealroom.co/people/jayendra-jog/",
-    "https://indodax.com/academy/en/jeff-feng-sei-network-profile/"
+    "https://indodax.com/academy/en/jeff-feng-sei-network-profile/",
+    "https://en.wikipedia.org/wiki/Sei_Network"
    ],
    "coingeckoId": "sei-network",
    "founders": [
@@ -4463,7 +4543,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2022",
+   "tgeDate": "2023-08-15"
   },
   {
    "name": "Celestia",
@@ -4488,7 +4570,8 @@
     "https://blog.celestia.org/celestia-closes-1-5m-seed-fundraise-from-interchain-foundation-binance-labs-maven-11-capital-kr1-and-others/",
     "https://blog.celestia.org/celestia-raises-55m-to-launch-modular-blockchain-network/",
     "https://celestia.org/about/",
-    "https://cryptoslate.com/people/ismail-khoffi/"
+    "https://cryptoslate.com/people/ismail-khoffi/",
+    "https://en.wikipedia.org/wiki/Celestia_(blockchain)"
    ],
    "coingeckoId": "celestia",
    "founders": [
@@ -4640,7 +4723,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2019",
+   "tgeDate": "2023-10-31"
   },
   {
    "name": "Injective",
@@ -4664,7 +4749,8 @@
    "profileSources": [
     "https://en.wikipedia.org/wiki/Eric_Chen",
     "https://iq-wiki-ui.vercel.app/wiki/albert-chon",
-    "https://www.descubre.vc/en/injective-labs"
+    "https://www.descubre.vc/en/injective-labs",
+    "https://en.wikipedia.org/wiki/Injective_(blockchain)"
    ],
    "coingeckoId": "injective-protocol",
    "founders": [
@@ -4733,7 +4819,9 @@
       }
      ]
     }
-   ]
+   ],
+   "foundedDate": "2018",
+   "tgeDate": "2020-10-21"
   },
   {
    "name": "Ethena",
@@ -5823,7 +5911,12 @@
     "https://coinranking.com/coin/qhd1biQ7M+thegraph-grt/historical-data?unit=weeks&page=3",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "the-graph"
+   "coingeckoId": "the-graph",
+   "foundedDate": "2018",
+   "tgeDate": "2020-12-17",
+   "profileSources": [
+    "https://en.wikipedia.org/wiki/The_Graph_(blockchain)"
+   ]
   },
   {
    "name": "Loopring",
@@ -6309,7 +6402,12 @@
     "https://marketorbs.com/coins/render-token",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "render-token"
+   "coingeckoId": "render-token",
+   "foundedDate": "2017",
+   "tgeDate": "2017-10",
+   "profileSources": [
+    "https://en.wikipedia.org/wiki/Render_Network"
+   ]
   },
   {
    "name": "Fetch.ai / ASI",
@@ -6327,7 +6425,12 @@
     "https://blockbriefly.com/news/ai-tokens-see-significant-surge-led-by-fetchai-and-render-network",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "fetch-ai"
+   "coingeckoId": "fetch-ai",
+   "foundedDate": "2017",
+   "tgeDate": "2019-02-25",
+   "profileSources": [
+    "https://en.wikipedia.org/wiki/Fetch.ai"
+   ]
   },
   {
    "name": "Stacks",

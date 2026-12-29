@@ -173,9 +173,9 @@ if (el && raw) {
       ${p.coingeckoId ? `<div><small>${icon(ICONS.trophy)}All-time high</small><div class="alt-price-val"><strong id="altAthPrice">${athVal()}</strong></div></div>` : ''}
     </div>`;
   const priceHtml = p.coingeckoId
-    ? `<section class="panel doc-section"><div class="alt-price-title-row"><h2>Price history</h2><label class="alt-range-box">${icon(ICONS.clock)}<select id="altTfSelect" aria-label="Chart timeframe"><option value="30">30D</option><option value="90">90D</option><option value="365">1Y</option><option value="max" selected>Max</option></select></label></div>${priceSummary}
+    ? `<section class="panel doc-section"><div class="alt-price-title-row"><h2>Price history</h2><label class="alt-range-box">${icon(ICONS.clock)}<select id="altTfSelect" aria-label="Chart timeframe"><option value="7">1W</option><option value="30">30D</option><option value="90">90D</option><option value="365">1Y</option><option value="1825">5Y</option><option value="max" selected>MAX</option></select></label></div>${priceSummary}
       <div id="altPriceChart"><p class="panel-sub">Loading price history…</p></div>
-      <div class="alt-price-footer"><span id="altPriceCoverage"></span>${cgSource}</div></section>`
+      <div class="alt-price-footer">${cgSource}</div></section>`
     : `<section class="panel doc-section"><h2>Price history</h2>${priceSummary}
       <p class="panel-sub">Live price unavailable — not listed on CoinGecko. Peak above is sourced.</p></section>`;
   el.innerHTML = html;
@@ -210,7 +210,7 @@ if (el && raw) {
       chartEl.innerHTML = '<p class="panel-sub">Loading price history…</p>';
       try {
         const [hist, live] = await Promise.all([
-          fetch(`https://api.coingecko.com/api/v3/coins/${p.coingeckoId}/market_chart?vs_currency=usd&days=${days}`).then(async r=>{if(r.ok)return r.json();if(days==='max')return fetch(`https://api.coingecko.com/api/v3/coins/${p.coingeckoId}/market_chart?vs_currency=usd&days=365`).then(x=>{if(!x.ok)throw 0;return x.json()});throw 0}),
+          fetch(`https://api.coingecko.com/api/v3/coins/${p.coingeckoId}/market_chart?vs_currency=usd&days=${days}`).then(async r=>{if(r.ok)return r.json();if(days==='max'||days>365)return fetch(`https://api.coingecko.com/api/v3/coins/${p.coingeckoId}/market_chart?vs_currency=usd&days=365`).then(x=>{if(!x.ok)throw 0;return x.json()});throw 0}),
           fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${p.coingeckoId}`).then(r=>r.json()).catch(()=>null),
         ]);
         const pts = (hist.prices||[]).filter((_,i,a)=>i%Math.ceil(a.length/240)===0||i===a.length-1);
@@ -223,19 +223,18 @@ if (el && raw) {
         const lp = document.getElementById('altLivePrice'); if (lp) lp.textContent = price(livePx ?? pts[pts.length-1][1]);
         const ch = document.getElementById('altLiveChange');
         if (ch && Number.isFinite(mkt?.price_change_percentage_24h)) { const v=mkt.price_change_percentage_24h; ch.textContent=`${v>=0?'+':''}${v.toFixed(2)}% 24h`; ch.style.color=v>=0?'#22c55e':'#ef4444'; }
-        const cov = document.getElementById('altPriceCoverage');
-        if (cov) cov.textContent = `${new Date(pts[0][0]).toISOString().slice(0,10)} – ${new Date(pts[pts.length-1][0]).toISOString().slice(0,10)} · ${days==='max'?'Max available':days===365?'1Y':days+'D'} window`;
-        const W=960,H=420,P=76, vals=pts.map(x=>x[1]);
+        const W=960,H=540,P=84, vals=pts.map(x=>x[1]);
         const rawMax=Math.max(...vals), rawMin=Math.min(...vals), pad=(rawMax-rawMin)*0.08||rawMax*0.05||1, max=rawMax+pad, min=Math.max(0,rawMin-pad);
         const X=i=>P+i*(W-2*P)/(pts.length-1), Y=v=>H-P-((v-min)/(max-min))*(H-2*P);
         const line=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' ');
         chartEl.innerHTML=`<svg id="altPxSvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair" role="img" aria-label="Price history chart">
           <path d="${line} L${X(pts.length-1)},${H-P} L${P},${H-P} Z" fill="var(--chart-1,#3b82f6)" opacity=".13"/>
           <path d="${line}" fill="none" stroke="var(--chart-1,#3b82f6)" stroke-width="2.5" stroke-linejoin="round"/>
-          ${p.athPriceUsd&&p.athPriceUsd<=max&&p.athPriceUsd>=min?`<line x1="${P}" x2="${W-P}" y1="${Y(p.athPriceUsd)}" y2="${Y(p.athPriceUsd)}" stroke="#f59e0b" stroke-dasharray="6 5"/><text x="${W-P}" y="${Y(p.athPriceUsd)-8}" text-anchor="end" fill="#f59e0b" font-size="12" font-weight="700">ATH ${price(p.athPriceUsd)}</text>`:p.athPriceUsd?`<text x="${W-P}" y="${P-18}" text-anchor="end" fill="#f59e0b" font-size="12" font-weight="700">ATH ${price(p.athPriceUsd)} ↑</text>`:''}
-          ${[0,.25,.5,.75,1].map(f=>{const v=min+(max-min)*f;return `<line x1="${P}" x2="${W-P}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)" stroke-dasharray="3 5" opacity=".7"/><text x="${P-6}" y="${Y(v)+4}" text-anchor="end" fill="var(--muted)" font-size="14">${price(v)}</text>`}).join('')}
-          ${[0,.25,.5,.75,1].map(f=>{const i=Math.round(f*(pts.length-1));return `<text x="${X(i)}" y="${H-12}" text-anchor="middle" fill="var(--muted)" font-size="14">${new Date(pts[i][0]).toISOString().slice(0,10)}</text>`}).join('')}
-          ${(()=>{const pi=vals.indexOf(rawMax);return `<line x1="${X(pi)}" x2="${X(pi)}" y1="34" y2="${Y(rawMax)}" stroke="#f59e0b" stroke-dasharray="5 5"/><circle cx="${X(pi)}" cy="${Y(rawMax)}" r="7" fill="#f59e0b" stroke="var(--surface,#11141B)" stroke-width="2"/><text x="${Math.min(Math.max(X(pi),P+70),W-P-70)}" y="${Y(rawMax)-14}" text-anchor="middle" fill="#f59e0b" font-size="15" font-weight="800">Peak ${price(rawMax)} · ${new Date(pts[pi][0]).getUTCFullYear()}</text>`})()}
+          ${p.athPriceUsd&&p.athPriceUsd<=max&&p.athPriceUsd>=min?`<line x1="${P}" x2="${W-P}" y1="${Y(p.athPriceUsd)}" y2="${Y(p.athPriceUsd)}" stroke="#f59e0b" stroke-dasharray="6 5"/><text x="${W-P}" y="${Y(p.athPriceUsd)-8}" text-anchor="end" fill="#f59e0b" font-size="15" font-weight="800">ATH ${price(p.athPriceUsd)}</text>`:p.athPriceUsd?`<text x="${W-P}" y="${P-18}" text-anchor="end" fill="#f59e0b" font-size="15" font-weight="800">ATH ${price(p.athPriceUsd)} ↑</text>`:''}
+          ${[0,.25,.5,.75,1].map(f=>{const v=min+(max-min)*f;return `<line x1="${P}" x2="${W-P}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)" stroke-dasharray="3 5" opacity=".7"/><text x="${P-6}" y="${Y(v)+4}" text-anchor="end" fill="var(--muted)" font-size="17" font-weight="700">${price(v)}</text>`}).join('')}
+          ${[0,.25,.5,.75,1].map(f=>{const i=Math.round(f*(pts.length-1));return `<text x="${X(i)}" y="${H-12}" text-anchor="middle" fill="var(--muted)" font-size="17" font-weight="700">${new Date(pts[i][0]).toISOString().slice(0,10)}</text>`}).join('')}
+          ${(()=>{const pi=vals.indexOf(rawMax);return `<line x1="${X(pi)}" x2="${X(pi)}" y1="34" y2="${Y(rawMax)}" stroke="#f59e0b" stroke-dasharray="5 5"/><circle cx="${X(pi)}" cy="${Y(rawMax)}" r="7" fill="#f59e0b" stroke="var(--surface,#11141B)" stroke-width="2"/><text x="${Math.min(Math.max(X(pi),P+70),W-P-70)}" y="${Y(rawMax)-14}" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800">Peak ${price(rawMax)} · ${new Date(pts[pi][0]).getUTCFullYear()}</text>`})()}
+          ${(()=>{const lv=livePx??pts[pts.length-1][1],lx=X(pts.length-1),ly=Y(Math.min(max,Math.max(min,lv))),label=price(lv),bw=Math.max(96,label.length*11+28),bx=lx-bw-20,by=Math.min(Math.max(ly-21,8),H-P-42);return `<g id="altLiveMarker"><polygon points="${bx+bw},${by+12} ${lx-9},${ly} ${bx+bw},${by+30}" fill="#22c55e"/><rect x="${bx}" y="${by}" width="${bw}" height="42" rx="10" fill="#22c55e"/><text x="${bx+bw/2}" y="${by+28}" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-variant-numeric="tabular-nums">${label}</text><circle cx="${lx}" cy="${ly}" r="13" fill="#22c55e" opacity=".25"/><circle cx="${lx}" cy="${ly}" r="7" fill="#22c55e" stroke="var(--surface,#11141B)" stroke-width="2.5"/></g>`})()}
           <line id="altPxGuide" y1="${P-10}" y2="${H-P}" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>
           <circle id="altPxDot" r="6" fill="var(--chart-1,#3b82f6)" stroke="var(--surface)" stroke-width="2" opacity="0"/>
 </svg>`;

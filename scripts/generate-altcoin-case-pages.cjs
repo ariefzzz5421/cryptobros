@@ -88,7 +88,7 @@ const chainLogoOf=(()=>{try{
 }catch{return (r)=>r.logo||null;}})();
 const chainImg=(r)=>{const l=chainLogoOf(r);return l?`<img class="pill-logo" src="${esc(l)}" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">`:'';};
 const metaPills=(r,i)=>`<div class="doc-meta"><span class="pill">${svgIc(CROWN)}#${i+1} by peak</span><span class="pill ghost">${statusIcon(statusOf(r))}${esc(statusOf(r))}</span><span class="pill ghost">${catIcon(r.category)}${esc(r.category)}</span><span class="pill ghost">${chainImg(r)}${esc(r.chain)}</span></div>`;
-const summaryStats=(r)=>`<div class="detail-stats case-facts"><div class="stat"><span class="stat-l">${catIcon(r.category)}Category</span><span class="stat-v">${esc(r.category)}</span></div><div class="stat"><span class="stat-l">${chainImg(r)}Chain</span><span class="stat-v">${chainImg(r)}${esc(r.chain)}</span></div><div class="stat"><span class="stat-l">${statusIcon(statusOf(r))}Status</span><span class="stat-v">${esc(statusOf(r))}</span></div><div class="stat"><span class="stat-l">${svgIc(CAT_ICONS.chart)}Peak</span><span class="stat-v">${fmt(r.peakMarketCapUsd)}</span><small>${esc(fmtDate(r.peakDate))}</small></div></div>`;
+const summaryStats=(r)=>`<div class="detail-stats case-facts"><div class="stat"><span class="stat-l">${catIcon(r.category)}Category</span><span class="stat-v">${esc(r.category)}</span></div><div class="stat"><span class="stat-l">${chainImg(r)}Chain</span><span class="stat-v">${chainImg(r)}${esc(r.chain)}</span></div><div class="stat"><span class="stat-l">${statusIcon(statusOf(r))}Status</span><span class="stat-v">${esc(statusOf(r))}</span></div><div class="stat"><span class="stat-l">${svgIc(CAT_ICONS.chart)}Peak</span><span class="stat-v">${fmt(r.peakMarketCapUsd)}</span><small>${esc(fmtDate(r.peakDate))}</small></div></div><div class="alt-founded-tge"><div class="alt-ftge-cell"><span class="alt-ftge-l">${svgIc('<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')}Founded</span><strong>${esc(fmtDate(r.foundedDate))}</strong></div><div class="alt-ftge-cell"><span class="alt-ftge-l">${svgIc(CAT_ICONS.rocket)}TGE</span><strong>${esc(fmtDate(r.tgeDate))}</strong></div></div>`;
 const founderSection=(r)=>{const tl=r.founderTimeline||[];const people=r.founders||[];if(!people.length&&!r.founder&&!tl.length)return '';
  const initials=(n)=>String(n).replace(/\([^)]*\)/g,'').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
  const X_IC='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L2.7 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>';
@@ -257,6 +257,11 @@ const template = (r, i) => {
 .alt-ft-card{flex:1;min-width:0;border:1px solid var(--border);border-radius:14px;padding:13px 15px;display:flex;gap:10px;align-items:flex-start}
 .alt-ft-card small{color:var(--muted);display:block;margin-top:3px}
 .alt-ft-now{margin-left:auto;flex:none;background:linear-gradient(90deg,#2563eb,#0ea5a4);color:#fff;border-radius:999px;padding:5px 14px;font-weight:750;font-size:13px}
+.alt-founded-tge{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:12px}
+.alt-ftge-cell{padding:13px 16px;display:grid;gap:3px;min-width:0}
+.alt-ftge-cell+.alt-ftge-cell{border-left:1px solid var(--border)}
+.alt-ftge-l{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.alt-ftge-cell strong{font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 </style></head><body>
 <a class="skip" href="#article">Skip to the case</a>
 <header class="site-head"><div class="wrap head-inner">
