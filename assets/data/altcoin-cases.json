@@ -641,8 +641,8 @@
      ]
     }
    ],
-   "foundedDate": "2012",
-   "tgeDate": "2012"
+   "foundedDate": "2012-09",
+   "tgeDate": "2012-06"
   },
   {
    "name": "BNB",
@@ -1143,7 +1143,7 @@
     }
    ],
    "foundedDate": "2015",
-   "tgeDate": "2017-09-29"
+   "tgeDate": "2017-09-23"
   },
   {
    "name": "TRON",
@@ -1248,8 +1248,8 @@
      ]
     }
    ],
-   "foundedDate": "2017",
-   "tgeDate": "2017-09"
+   "foundedDate": "2017-07",
+   "tgeDate": "2017-08"
   },
   {
    "name": "Bitcoin Cash",
@@ -1659,7 +1659,7 @@
      ]
     }
    ],
-   "foundedDate": "2017",
+   "foundedDate": "2014-09",
    "tgeDate": "2017-09"
   },
   {
@@ -1741,8 +1741,8 @@
      ]
     }
    ],
-   "foundedDate": "2011",
-   "tgeDate": "2011-10-07"
+   "foundedDate": "2011-10",
+   "tgeDate": "2011-10-13"
   },
   {
    "name": "Stellar",
@@ -3091,8 +3091,8 @@
      ]
     }
    ],
-   "foundedDate": "2018",
-   "tgeDate": "2019-04-23",
+   "foundedDate": "2018-01",
+   "tgeDate": "2019-04-24",
    "former": {
     "name": "Terra (LUNA)",
     "domain": "terra.money"
@@ -3233,7 +3233,7 @@
      ]
     }
    ],
-   "foundedDate": "2016",
+   "foundedDate": "2016-10",
    "tgeDate": "2021-05-10"
   },
   {
@@ -3305,7 +3305,7 @@
      ]
     }
    ],
-   "foundedDate": "2014",
+   "foundedDate": "2014-05",
    "tgeDate": "2020-10-15"
   },
   {
@@ -3448,8 +3448,8 @@
      ]
     }
    ],
-   "foundedDate": "2017",
-   "tgeDate": "2018-06-01",
+   "foundedDate": "2016",
+   "tgeDate": "2018-06-14",
    "former": {
     "name": "EOS",
     "domain": "eos.io"
@@ -3552,7 +3552,7 @@
     }
    ],
    "foundedDate": "2015",
-   "tgeDate": "2017-08",
+   "tgeDate": "2018-06-30",
    "former": {
     "name": "VeChain VEN",
     "domain": "vechain.org"
