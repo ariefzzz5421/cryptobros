@@ -15,6 +15,83 @@ const hostOf = (s) => { try { return new URL(s).hostname.replace(/^www\./, ''); 
 const sourceChip = (s) => `<a class="alt-source" href="${esc(s)}" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=${esc(hostOf(s))}&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>${esc(hostOf(s))}</span></a>`;
 const pnCard = (c, dir) => c ? `<a class="alt-pn ${dir}" href="/altcoin-cases/${c._slug}/" aria-label="${dir === 'prev' ? 'Previous' : 'Next'} case ${esc(c.name)}">${dir === 'prev' ? '<span class="alt-pn-arrow">←</span>' : ''}${c.logo ? `<img src="${esc(c.logo)}" alt="" width="30" height="30" loading="lazy" onerror="this.remove()">` : `<span class="mono">${esc(String(c.symbol || '?').slice(0, 2))}</span>`}<span>$${esc(c.symbol)}</span>${dir === 'next' ? '<span class="alt-pn-arrow">→</span>' : ''}</a>` : '<span></span>';
 
+const CAT_ICONS={
+ layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+ exchange:'<path d="M4 7h13l-3-3M20 17H7l3 3"/>',
+ payments:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M2.5 10h19"/>',
+ defi:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/>',
+ game:'<path d="M6 9h12a4 4 0 0 1 4 4.6c0 2-1.6 3.4-3.4 3.4-1 0-1.9-.5-2.6-1.3H7.9c-.6.8-1.5 1.3-2.5 1.3C3.6 17 2 15.6 2 13.6A4 4 0 0 1 6 9Z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16" cy="12" r=".6"/><circle cx="18.5" cy="14.5" r=".6"/>',
+ oracle:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+ privacy:'<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6Z"/><path d="m9.5 12 2 2 3.5-4"/>',
+ storage:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6L12.5 17.5"/>',
+ ai:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 2.5V7M12 17v4.5M2.5 12H7M17 12h4.5M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ building:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1.5 1.5 0 0 1 1.5 1.5V21M2.5 21h19"/><path d="M8 7h2M8 11h2M8 15h2M12 7h.01M12 11h.01M12 15h.01"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>',
+ identity:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+ chart:'<path d="M4 4v16h16"/><path d="m7 14 4-4 3 3 5-6"/>',
+ users:'<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.6a3.5 3.5 0 0 1 0 5.8M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/>',
+ message:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 11h7M8.5 14h4"/>',
+ mega:'<path d="m3 11 14-5v12L3 13Z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5M20 9a4 4 0 0 1 0 6"/>',
+ heart:'<path d="M12 20.5S4 15.5 4 9.8A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z"/>',
+ box:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+ wifi:'<path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10 10 0 0 1 13 0M8.6 16a5.5 5.5 0 0 1 6.8 0"/><circle cx="12" cy="19.5" r="1"/>',
+ play:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10.5 9.5 5 2.5-5 2.5Z"/>',
+ dollar:'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 8.8c-.6-1-1.7-1.4-3-1.4-1.8 0-3 .9-3 2.2 0 3 6.2 1.5 6.2 4.2 0 1.4-1.4 2.3-3.2 2.3-1.4 0-2.6-.6-3.2-1.7"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+ droplet:'<path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5Z"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+ rocket:'<path d="M12 15c5-3.5 6.5-8.5 6.5-12.5C15 2.5 9.5 4 6 9.5L3.5 12l3.5-.5c.5 1.5 1.5 2.5 3 3l-.5 3.5Z"/><circle cx="14" cy="8" r="1.8"/><path d="M5 15c-1.5 1-2.5 3.5-2.5 6 2.5 0 5-1 6-2.5"/>',
+ activity:'<path d="M3 12h4l2.5-6 4 12L16 12h5"/>',
+ archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9M10 13h4"/>',
+ hub:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m6.5 6.5 3.5 3.5M17.5 6.5 14 10M6.5 17.5 10 14M17.5 17.5 14 14"/>',
+ branch:'<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M6 7.5v9M18 9.5c0 4-6 3.5-9 6"/>',
+ file:'<path d="M6 2.5h8L19 7.5v14H6Z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/>',
+ antenna:'<path d="M12 21v-8"/><circle cx="12" cy="10" r="1.6"/><path d="M7.5 5.5a6.5 6.5 0 0 0 0 9M16.5 5.5a6.5 6.5 0 0 1 0 9M5 3a10 10 0 0 0 0 14M19 3a10 10 0 0 1 0 14"/>',
+};
+const svgIc=(paths)=>`<svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const catIcon=(cat)=>{const c=String(cat||'').toLowerCase();
+ const pick=/game|metaverse|move-to-earn/.test(c)?'game':/privacy/.test(c)?'privacy':/oracle/.test(c)?'oracle'
+ :/storage|hosting/.test(c)?'storage':/exchange/.test(c)?'exchange':/payment/.test(c)?'payments'
+ :/defi|dex|lending|yield|perps|derivative|liquid staking/.test(c)?'defi':/ai/.test(c)?'ai'
+ :/rwa|enterprise|supply|invoice/.test(c)?'building':/depin/.test(c)?'antenna':/identity/.test(c)?'identity'
+ :/prediction/.test(c)?'chart':/social/.test(c)?'users':/messaging|wallet/.test(c)?'message'
+ :/advertising/.test(c)?'mega':/fan/.test(c)?'heart':/iot/.test(c)?'wifi':/media/.test(c)?'play'
+ :/synthetic|stablecoin/.test(c)?'dollar':/indexing/.test(c)?'search':/mobile/.test(c)?'phone'
+ :/launchpad/.test(c)?'rocket':/permanent/.test(c)?'archive':/relay/.test(c)?'hub':/child/.test(c)?'branch'
+ :/interoperab|cross-chain|messaging/.test(c)?'link':/compute|modular|infrastructure|dag|layer|l1|l2|scaling|zk/.test(c)?'layers':'globe';
+ return svgIc(CAT_ICONS[pick]);};
+const CROWN='<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6Z"/><path d="M5 21h14"/>';
+const USER_IC='<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>';
+const statusIcon=(st)=>svgIc(st.startsWith('Still')?'<path d="m4 17 6-6 4 4 6-7"/><path d="M14 8h6v6"/>':st.startsWith('Below')?'<path d="m4 7 6 6 4-4 6 7"/><path d="M14 16h6v-6"/>':'<path d="M3 12h4l2.5-6 4 12L16 12h5"/>');
+/* Official chain marks: parsed from the shared registry + altcoin page
+   extras so masthead pills wear the same logos as the table. */
+const chainLogoOf=(()=>{try{
+ const cb=fs.readFileSync(path.join(root,'assets/js/chain-brands.js'),'utf8');
+ const pg=fs.readFileSync(path.join(root,'assets/js/altcoin-cases-page.js'),'utf8');
+ const CHAINS={},ALIASES={},EXTRA={};
+ for(const m of cb.matchAll(/(?:'([^']+)'|(\w+)):\s*\{\s*logo:\s*(?:'([^']+)'|`\$\{LLAMA_CHAIN\}([^`]+)`)/g))
+   CHAINS[m[1]||m[2]]=m[3]||('https://icons.llamao.fi/icons/chains/'+m[4]);
+ const am=cb.match(/const ALIASES = new Map\(Object\.entries\(\{([\s\S]*?)\}\)\);/);
+ if(am)for(const m of am[1].matchAll(/(?:'([^']+)'|([\w-]+)):\s*'([^']+)'/g))ALIASES[(m[1]||m[2]).toLowerCase()]=m[3];
+ const LL='https://icons.llamao.fi/icons/chains/rsz_',CG='https://coin-images.coingecko.com/coins/images/';
+ const cl=pg.match(/const CHAIN_LOGOS=\{([\s\S]*?)\n\};/);
+ if(cl)for(const m of cl[1].matchAll(/'([^']+)':(?:LL\+'([^']+)'|CG\+'([^']+)'|'([^']+)')/g))
+   EXTRA[m[1]]=m[2]?LL+m[2]:m[3]?CG+m[3]:m[4];
+ return (r)=>{for(const part of String(r.chain||'').split('/').map(x=>x.trim())){
+   const canon=ALIASES[part.toLowerCase()]||(CHAINS[part]?part:null);
+   if(canon&&CHAINS[canon])return CHAINS[canon];
+   if(EXTRA[part])return EXTRA[part];}return r.logo||null;};
+}catch{return (r)=>r.logo||null;}})();
+const chainImg=(r)=>{const l=chainLogoOf(r);return l?`<img class="pill-logo" src="${esc(l)}" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">`:'';};
+const metaPills=(r,i)=>`<div class="doc-meta"><span class="pill">${svgIc(CROWN)}#${i+1} by peak</span><span class="pill ghost">${statusIcon(statusOf(r))}${esc(statusOf(r))}</span><span class="pill ghost">${catIcon(r.category)}${esc(r.category)}</span><span class="pill ghost">${chainImg(r)}${esc(r.chain)}</span></div>`;
+const summaryStats=(r)=>`<div class="detail-stats case-facts"><div class="stat"><span class="stat-l">${catIcon(r.category)}Category</span><span class="stat-v">${esc(r.category)}</span></div><div class="stat"><span class="stat-l">${chainImg(r)}Chain</span><span class="stat-v">${chainImg(r)}${esc(r.chain)}</span></div><div class="stat"><span class="stat-l">${statusIcon(statusOf(r))}Status</span><span class="stat-v">${esc(statusOf(r))}</span></div></div>`;
+const founderSection=(r)=>{const tl=r.founderTimeline||[];if(!r.founder&&!tl.length)return '';
+ const name=r.founder||'Founder';
+ const avatar=r.logo?`<img src="${esc(r.logo)}" alt="" width="52" height="52" loading="lazy" onerror="this.remove()">`:`<span class="alt-founder-mono">${esc(String(name).trim()[0].toUpperCase())}</span>`;
+ const rows=tl.length?`<p class="alt-ft-label">Timeline</p><div class="alt-ft">${tl.map((t,j)=>`<div class="alt-ft-row"><span class="alt-ft-ic">${j===tl.length-1&&r.logo?`<img src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:svgIc(USER_IC)}</span><div class="alt-ft-card"><div><strong>${esc(t.event)}</strong><small>${esc(t.date)}</small></div>${j===tl.length-1?'<span class="alt-ft-now">Now</span>':''}</div></div>`).join('')}</div>`:'';
+ return `<section class="panel doc-section"><div class="alt-founder-head"><span class="alt-fh-ic">${svgIc(USER_IC)}</span><h2 style="margin:0">Founder &amp; Track Record</h2></div><div class="alt-founder-person">${avatar}<div><strong>${esc(name)}</strong><small>Founder · ${esc(r.name)}</small></div></div>${rows}<p class="doc-note">Sourced founder record only; unknown fields are hidden, never guessed.</p></section>\n`;};
+
 const template = (r, i) => {
   const prev = cases[i - 1], next = cases[i + 1];
   const dd = r.peakMarketCapUsd && r.currentMarketCapUsd != null ? ((r.currentMarketCapUsd / r.peakMarketCapUsd - 1) * 100).toFixed(1) + '%' : '—';
@@ -71,6 +148,30 @@ const template = (r, i) => {
 .alt-range{margin-left:auto;display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
 .alt-range button{border:0;background:transparent;color:var(--muted);padding:8px 14px;font-weight:700;cursor:pointer}
 .alt-range button.is-active{background:var(--chart-1,#3b82f6);color:#fff}
+.doc-meta .pill{display:inline-flex;align-items:center;gap:6px}
+.pill-ic{width:14px;height:14px;flex:none}
+.pill-logo{width:16px;height:16px;border-radius:50%;flex:none;object-fit:cover}
+.stat-l{display:flex;align-items:center;gap:6px}
+.stat-v .pill-logo{vertical-align:-3px;margin-right:6px}
+.alt-founder-head{display:flex;align-items:center;gap:10px}
+.alt-founder-head .alt-fh-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid var(--border);color:var(--chart-1,#3b82f6)}
+.alt-founder-head .alt-fh-ic svg{width:20px;height:20px}
+.alt-founder-person{display:flex;align-items:center;gap:14px;margin:16px 0 4px}
+.alt-founder-person img,.alt-founder-mono{width:52px;height:52px;border-radius:50%;flex:none;object-fit:cover}
+.alt-founder-mono{display:grid;place-items:center;background:var(--surface-2,#1c2333);font-weight:800;font-size:19px}
+.alt-founder-person strong{font-size:18px;display:block}
+.alt-founder-person small{color:var(--muted)}
+.alt-ft-label{color:var(--muted);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin:18px 0 10px}
+.alt-ft{display:grid;gap:0}
+.alt-ft-row{position:relative;display:flex;gap:14px;padding:0 0 14px 0}
+.alt-ft-row::before{content:"";position:absolute;left:25px;top:54px;bottom:-2px;width:2px;background:var(--chart-1,#3b82f6);opacity:.55}
+.alt-ft-row:last-child::before{display:none}
+.alt-ft-ic{width:52px;height:52px;flex:none;display:grid;place-items:center;border:1px solid var(--border);border-radius:14px;background:var(--surface-2,#141a28);overflow:hidden}
+.alt-ft-ic img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.alt-ft-ic svg{width:22px;height:22px;color:var(--chart-1,#3b82f6)}
+.alt-ft-card{flex:1;min-width:0;border:1px solid var(--border);border-radius:14px;padding:13px 15px;display:flex;gap:10px;align-items:flex-start}
+.alt-ft-card small{color:var(--muted);display:block;margin-top:3px}
+.alt-ft-now{margin-left:auto;flex:none;background:linear-gradient(90deg,#2563eb,#0ea5a4);color:#fff;border-radius:999px;padding:5px 14px;font-weight:750;font-size:13px}
 </style></head><body>
 <a class="skip" href="#article">Skip to the case</a>
 <header class="site-head"><div class="wrap head-inner">
@@ -82,19 +183,12 @@ const template = (r, i) => {
 ${r.logo ? `<img class="doc-logo" src="${esc(r.logo)}" alt="${esc(r.name)} logo" width="104" height="104" decoding="async" onerror="this.remove()">` : ''}
 <h2 class="doc-title">${esc(r.name)} <span class="doc-sym">$${esc(r.symbol)}</span></h2>
 <p class="doc-standfirst">${esc(r.category)} · ${esc(r.chain)} — verified to have crossed <strong>$1B market cap</strong>, peaking at <strong>${fmt(r.peakMarketCapUsd)}</strong>${r.peakDate ? ' in ' + esc(r.peakDate) : ''}.</p>
-<div class="doc-meta"><span class="pill">#${i + 1} by peak</span><span class="pill ghost">${esc(statusOf(r))}</span><span class="pill ghost">${esc(r.category)}</span><span class="pill ghost">${esc(r.chain)}</span></div>
+${metaPills(r, i)}
 </header>
 <section class="panel doc-section"><h2>Summary</h2>
 <div class="doc-prose"><p>${esc(r.summary || `${r.name} ($${r.symbol}) is a ${String(r.category).toLowerCase()} project on ${r.chain}, launched ${r.launchDate || '—'}. It is in Altcoin Cases because its market cap verifiably crossed $1B, peaking at ${fmt(r.peakMarketCapUsd)}${r.peakDate ? ' in ' + r.peakDate : ''} (${r.basis || 'sourced peak market cap'}). At the ${data.snapshot || '—'} snapshot it stood at ${fmt(r.currentMarketCapUsd)} (${dd} from peak), status ${statusOf(r)}.`)}</p></div>
-<div class="detail-stats case-facts">
-<div class="stat"><span class="stat-l">Founder</span><span class="stat-v">${esc(r.founder || '—')}</span></div>
-<div class="stat"><span class="stat-l">VC / backers</span><span class="stat-v">${esc(r.vc || '—')}</span></div>
-<div class="stat"><span class="stat-l">Funding</span><span class="stat-v">${esc(r.funding || '—')}</span></div>
-<div class="stat"><span class="stat-l">Category</span><span class="stat-v">${esc(r.category)}</span></div>
-<div class="stat"><span class="stat-l">Chain</span><span class="stat-v">${esc(r.chain)}</span></div>
-<div class="stat"><span class="stat-l">Status</span><span class="stat-v">${esc(statusOf(r))}</span></div>
-</div>
-<p class="doc-note">Founder, VC and funding are shown only when sourced; unknown fields show —, never guessed.</p></section>
+${summaryStats(r)}</section>
+${founderSection(r)}
 <section class="panel doc-section"><h2>Key dates</h2>
 <div class="alt-timeline">${dates.map(([l, d, s]) => `<div class="alt-tl"><small>${l}</small><strong>${esc(d)}</strong><span>${esc(s)}</span></div>`).join('')}</div>
 <p class="doc-note">Exact $1B crossing dates are shown only when sourced; otherwise —, never guessed.</p></section>

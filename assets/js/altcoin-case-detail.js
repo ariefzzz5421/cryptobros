@@ -1,4 +1,4 @@
-/* Altcoin case reference sections: funding rounds, founder timeline,
+/* Altcoin case reference sections: funding rounds,
    tokenomics allocation pie, price history (ATH + live). Data is embedded
    per page from sourced research; unavailable fields are hidden, never
    invented. Live price/history: CoinGecko public API. */
@@ -15,11 +15,6 @@ if (el && raw) {
   if (p.fundingRounds?.length) {
     html += `<section class="panel doc-section"><h2>Funding rounds &amp; backers</h2><div class="alt-ref-list">` +
       p.fundingRounds.map(r => `<div class="alt-ref-row"><div><strong>${esc(r.round)}</strong><small>${esc(r.date)}</small></div><div class="alt-ref-amt">${money(r.amountUsd)}</div><div class="alt-ref-backers">${(r.backers||[]).map(b=>`<span class="pill ghost">${esc(b)}</span>`).join('') || '<span class="muted">Backers —</span>'}</div></div>`).join('') +
-      `</div></section>`;
-  }
-  if (p.founderTimeline?.length) {
-    html += `<section class="panel doc-section"><h2>Founder track</h2><div class="alt-timeline">` +
-      p.founderTimeline.map(t => `<div class="alt-tl"><small>${esc(t.date)}</small><span>${esc(t.event)}</span></div>`).join('') +
       `</div></section>`;
   }
   if (p.tokenomics?.length) {
