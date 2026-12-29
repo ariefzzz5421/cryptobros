@@ -55,7 +55,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   }
   const clientW = box.clientWidth || 720;
   const W = clientW < 520 ? 640 : Math.max(280, clientW); /* wide on phone: dates never overlap, drag/scroll sideways */
-  const H = W < 520 ? 300 : 380, L = 68, R = 28, T = 16, B = 34;
+  const H = W < 520 ? 300 : 380, L = 68, R = 64, T = 16, B = 34; /* wide right gutter: terminal dot + price chip never touch the column border */
   const plotW = W - L - R, plotH = H - T - B;
   const x0 = pts[0][0], x1 = pts[pts.length - 1][0], fullSpan = Math.max(1, x1 - x0);
   const viewKey = `${label}|${pts.length}|${x0}|${x1}`;
@@ -141,7 +141,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       const r = svg.getBoundingClientRect();
       tip.innerHTML = `<b>${fmtPrice(p[1])}</b><span>${fmtDate(p[0], true)} · </span><span class="${chg >= 0 ? 'pct-up' : 'pct-down'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
       const half = (tip.offsetWidth || 144) / 2;
-      tip.style.left = clamp(X(p[0]) / W * r.width, L / W * r.width + half + 12, Math.max(L / W * r.width + half + 12, (W - R) / W * r.width - half - 12)) + 'px';
+      tip.style.left = clamp(X(p[0]) / W * r.width, L / W * r.width + half + 24, Math.max(L / W * r.width + half + 24, (W - R) / W * r.width - half - 24)) + 'px';
       tip.style.top = clamp(Y(p[1]) / H * r.height, (tip.offsetHeight || 54) + 18, r.height) + 'px';
       tip.classList.add('on');
     } else tip.classList.remove('on');
@@ -189,7 +189,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       nowHalo.setAttribute('cx', nx.toFixed(1)); nowHalo.setAttribute('cy', ny.toFixed(1));
       const r = svg.getBoundingClientRect();
       const chipHalf = (nowChip.offsetWidth || 96) / 2;
-      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, (r.width ? L / W * r.width : L) + chipHalf + 12, Math.max((r.width ? L / W * r.width : L) + chipHalf + 12, (r.width ? (W - R) / W * r.width : W - R) - chipHalf - 12)) + 'px';
+      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, (r.width ? L / W * r.width : L) + chipHalf + 24, Math.max((r.width ? L / W * r.width : L) + chipHalf + 24, (r.width ? (W - R) / W * r.width : W - R) - chipHalf - 24)) + 'px';
       nowChip.style.top = (r.height ? clamp(ny / H * r.height, (nowChip.offsetHeight || 28) + 18, r.height) : ny) + 'px';
     }
     show(idx, false);
