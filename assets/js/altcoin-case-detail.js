@@ -112,14 +112,14 @@ if (el && raw) {
 .alt-price-val{display:flex;align-items:center;gap:9px;margin-top:3px}
 .alt-price-val img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 .alt-price-head strong{font-size:clamp(18px,5vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap}
-.alt-price-head strong .alt-ath-date{font-size:inherit;color:var(--muted);font-weight:650}
+.alt-price-head strong .alt-ath-date{font-size:inherit;color:var(--muted);font-weight:400}
 .alt-range-box{display:flex;align-items:center;gap:8px;justify-self:end;border:1px solid var(--border);border-radius:12px;padding:4px 6px 4px 12px;background:rgba(10,14,24,.35)}
 .alt-range-box svg{width:16px;height:16px;color:var(--muted);flex:none}
 .alt-range-box select{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:750;padding:7px 22px 7px 2px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 .alt-range-box select option{color:#111}
 .alt-price-src{display:flex;justify-content:flex-start;margin-top:8px}
 @media(max-width:560px){.alt-price-head{gap:12px}.alt-range-box{justify-self:start}}
-.alt-price-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.alt-price-title-row h2{margin:0}.alt-ath-date{font-size:1em}.alt-price-summary{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:14px 0}
+.alt-price-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.alt-price-title-row h2{margin:0}.alt-ath-date{font-size:1em;font-weight:400}.alt-price-summary{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:14px 0}
 .alt-price-summary>div{padding:13px 18px;background:var(--surface,#11141B)}
 .alt-price-summary>div+div{border-top:1px solid var(--border)}
 .alt-price-summary .alt-price-live-row{background:rgba(100,116,139,.15)}
@@ -165,12 +165,13 @@ if (el && raw) {
   }
   const fmtMcap = v => v == null ? '—' : '$' + (v >= 1e12 ? (v/1e12).toFixed(2)+'T' : v >= 1e9 ? (v/1e9).toFixed(2)+'B' : v >= 1e6 ? (v/1e6).toFixed(1)+'M' : Math.round(v).toLocaleString());
   const tokenLogo = document.querySelector('.doc-logo')?.src || p.logo || '';
-  const athVal = () => `${price(p.athPriceUsd)}${p.athDate ? ` <span class="alt-ath-date">(${esc(p.athDate)})</span>` : ''}`;
+  const fmtParenDate = d => { const m = String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (m) return `${m[3]}-${m[2]}-${m[1]}`; const m2 = String(d||'').match(/^(\d{4})-(\d{2})$/); return m2 ? `${m2[2]}-${m2[1]}` : d; };
+  const athVal = () => `${price(p.athPriceUsd)}${p.athDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.athDate))})</span>` : ''}`;
   const cgSource = `<div class="alt-price-src"><a class="alt-source" href="https://www.coingecko.com" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coingecko.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>Source · CoinGecko</span></a></div>`;
   const priceSummary = `<div class="alt-price-summary">
       <div class="alt-price-live-row"><small><span class="alt-live-dot"></span>${icon(ICONS.pulse)}Live</small><div class="alt-price-val">${tokenLogo ? `<img src="${esc(tokenLogo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<strong id="altLivePrice">${p.coingeckoId ? '…' : '—'}</strong><span id="altLiveChange" class="panel-sub"></span></div></div>
-      <div><small>${icon(ICONS.peak)}Peak market cap</small><div class="alt-price-val"><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate ? ` <span class="alt-ath-date">(${esc(p.peakDate)})</span>` : ''}</strong></div></div>
-      ${p.coingeckoId ? `<div><small>${icon(ICONS.trophy)}All-time high</small><div class="alt-price-val"><strong id="altAthPrice">${athVal()}</strong></div></div>` : ''}
+      <div><small>${icon(ICONS.peak)}Peak market cap</small><div class="alt-price-val"><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.peakDate))})</span>` : ''}</strong></div></div>
+      ${p.coingeckoId ? `<div><small>${icon(ICONS.trophy)}PRICE ALL-TIME HIGH</small><div class="alt-price-val"><strong id="altAthPrice">${athVal()}</strong></div></div>` : ''}
     </div>`;
   const priceHtml = p.coingeckoId
     ? `<section class="panel doc-section"><div class="alt-price-title-row"><h2>Price history</h2><label class="alt-range-box">${icon(ICONS.clock)}<select id="altTfSelect" aria-label="Chart timeframe"><option value="7">1W</option><option value="30">30D</option><option value="90">90D</option><option value="365">1Y</option><option value="1825">5Y</option><option value="max" selected>MAX</option></select></label></div>${priceSummary}
@@ -196,7 +197,7 @@ if (el && raw) {
       if (!l.querySelector('svg,img')) l.insertAdjacentHTML('afterbegin', icon(factIcon(l.textContent), 'alt-fact-ic'));
     });
     grid.insertAdjacentHTML('afterbegin',
-      `<div class="stat"><span class="stat-l">${icon(ICONS.trophy,'alt-fact-ic')}Price ATH</span><span class="stat-v num" id="altFactAth">${p.athPriceUsd != null ? price(p.athPriceUsd) : (p.coingeckoId ? '…' : '—')}</span>${p.athDate ? `<small>${esc(p.athDate)}</small>` : ''}</div>` +
+      `<div class="stat"><span class="stat-l">${icon(ICONS.trophy,'alt-fact-ic')}PRICE ALL-TIME HIGH</span><span class="stat-v num" id="altFactAth">${p.athPriceUsd != null ? price(p.athPriceUsd) : (p.coingeckoId ? '…' : '—')}</span>${p.athDate ? `<small>${esc(p.athDate)}</small>` : ''}</div>` +
       `<div class="stat"><span class="stat-l">${icon(ICONS.pulse,'alt-fact-ic')}Price now</span><span class="stat-v num" id="altFactNow">${p.coingeckoId ? '…' : '—'}</span></div>`);
     const st = document.createElement('style');
     st.textContent = '.case-facts .stat-l{display:inline-flex;align-items:center;gap:6px}.alt-fact-ic{width:14px;height:14px;flex:none}';
