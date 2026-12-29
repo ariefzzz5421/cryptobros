@@ -105,7 +105,7 @@
      "name": "Vitalik Buterin",
      "role": "Co-founder · whitepaper author",
      "education": "University of Waterloo, Computer Science (2012–2013, no degree)",
-     "priorWork": "Bitcoin Magazine co-founder/writer",
+     "priorWork": "Bitcoin Magazine co-founder/writer (2011–2013)",
      "trackRecord": "Wrote Ethereum whitepaper Nov 2013; co-founded Bitcoin Magazine 2011",
      "sources": [
       "https://www.ledger.com/academy/topics/blockchain/ethereum-founder",
@@ -136,13 +136,14 @@
        "name": "Bitcoin Magazine",
        "domain": "bitcoinmagazine.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/vitalik-buterin-267a7450"
     },
     {
      "name": "Gavin Wood",
      "role": "Co-founder · first CTO",
-     "education": "University of York, MEng (2002), PhD Computer Science (2005)",
-     "priorWork": "Microsoft research scientist/consultant",
+     "education": "University of York, MEng (1998–2002); University of York, PhD Computer Science (2002–2005)",
+     "priorWork": "Microsoft research scientist/consultant (2007–2011)",
      "trackRecord": "Wrote Yellow Paper; helped build Solidity/EVM; later Parity + Polkadot",
      "sources": [
       "https://en.m.wikipedia.org/wiki/Gavin_Wood",
@@ -177,13 +178,14 @@
        "name": "Solidity",
        "domain": "soliditylang.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/gavin-wood-88843316"
     },
     {
      "name": "Joseph Lubin",
      "role": "Co-founder",
-     "education": "Princeton, Electrical Engineering & Computer Science",
-     "priorWork": "Goldman Sachs VP Technology; hedge fund operator",
+     "education": "Princeton, Electrical Engineering & Computer Science (1982–1987)",
+     "priorWork": "Goldman Sachs VP Technology (1999–2001); hedge fund operator",
      "trackRecord": "Co-founded Ethereum 2014; founded ConsenSys 2015",
      "sources": [
       "https://consensys.com/about/joseph-lubin-founder-of-consensys",
@@ -214,12 +216,13 @@
        "name": "ConsenSys",
        "domain": "consensys.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/joseph-lubin-48406489"
     },
     {
      "name": "Charles Hoskinson",
      "role": "Co-founder · early CEO",
-     "education": "Metropolitan State Denver / CU Boulder, mathematics (no degree)",
+     "education": "Metropolitan State Denver, mathematics (2006–2008, 2012–2014, no degree); CU Boulder, mathematics (2009–2011, no degree)",
      "priorWork": "Bitcoin Education Project; Invictus Innovations",
      "trackRecord": "Early Ethereum CEO, left 2014; co-founded IOHK/Cardano",
      "sources": [
@@ -267,13 +270,14 @@
        "name": "IOHK",
        "domain": "iog.io"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/charleshoskinson"
     },
     {
      "name": "Mihai Alisie",
      "role": "Co-founder",
-     "education": "Cybernetic Economics graduate (school —)",
-     "priorWork": "Bitcoin Magazine co-founder; Egora",
+     "education": "Lucian Blaga University of Sibiu, Cybernetics/Economic Informatics (2007–2010)",
+     "priorWork": "Bitcoin Magazine co-founder (2011–2013); Egora",
      "trackRecord": "Helped Swiss incorporation/banking for pre-sale; later AKASHA",
      "sources": [
       "https://coinmarketcap.com/academy/article/who-founded-ethereum",
@@ -308,8 +312,8 @@
     {
      "name": "Anthony Di Iorio",
      "role": "Co-founder",
-     "education": "—",
-     "priorWork": "Marketing/ventures; geothermal investment",
+     "education": "Ryerson University, B.Comm Marketing (1994–1998)",
+     "priorWork": "CityDrill Geothermal founder (2007); Kryptokit founder (2013); marketing/ventures",
      "trackRecord": "Helped fund/organize early Ethereum; later Decentral/Jaxx",
      "sources": [
       "https://www.ledger.com/academy/topics/blockchain/ethereum-founder",
@@ -339,7 +343,8 @@
        "name": "Jaxx",
        "domain": "jaxx.io"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/anthonydiiorio1"
     },
     {
      "name": "Amir Chetrit",
@@ -374,7 +379,7 @@
     {
      "name": "Jeffrey Wilcke",
      "role": "Co-founder",
-     "education": "—",
+     "education": "HKU University of the Arts Utrecht (2003–2006)",
      "priorWork": "Mastercoin programmer",
      "trackRecord": "Built early Go Ethereum/Geth client",
      "sources": [
@@ -524,7 +529,7 @@
      "name": "Jed McCaleb",
      "role": "XRP Ledger co-creator · Ripple co-founder",
      "education": "UC Berkeley (left, no degree)",
-     "priorWork": "eDonkey2000; Mt. Gox creator",
+     "priorWork": "eDonkey2000 (2000); Mt. Gox creator (2010–2011)",
      "trackRecord": "Co-developed XRP Ledger; Ripple 2012; Stellar 2014",
      "sources": [
       "https://en.wikipedia.org/wiki/Jed_McCaleb",
@@ -559,13 +564,14 @@
        "name": "Ripple",
        "domain": "ripple.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/jed-mccaleb-4052a4"
     },
     {
      "name": "Chris Larsen",
      "role": "Ripple co-founder",
      "education": "San Francisco State BS 1984; Stanford MBA 1991",
-     "priorWork": "E-Loan and Prosper co-founder",
+     "priorWork": "E-Loan co-founder/CEO (until 2005); Prosper co-founder/CEO (until 2012)",
      "trackRecord": "E-Loan IPO 1999; co-founded OpenCoin/Ripple 2012",
      "sources": [
       "https://katzwallet.com/learn/who-founded-ripple",
@@ -648,8 +654,8 @@
     {
      "name": "David Schwartz",
      "role": "XRP Ledger co-creator · Ripple CTO emeritus",
-     "education": "University of Houston, electrical engineering studies",
-     "priorWork": "WebMaster CTO; encrypted storage/messaging",
+     "education": "University of Houston, electrical engineering (1986–1990)",
+     "priorWork": "WebMaster CTO (2001–2011); encrypted storage/messaging",
      "trackRecord": "Co-developed XRP Ledger; co-authored consensus paper 2014",
      "sources": [
       "https://cryptoadventure.com/people/david-schwartz/",
@@ -676,7 +682,8 @@
        "name": "XRP Ledger",
        "domain": "xrpl.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/sjoelkatz"
     }
    ],
    "foundedDate": "2012-09",
@@ -751,7 +758,7 @@
      "name": "Changpeng Zhao (CZ)",
      "role": "Binance co-founder · CEO 2017–2023",
      "education": "McGill, Computer Science",
-     "priorWork": "Bloomberg Tradebook; Fusion Systems; OKCoin CTO",
+     "priorWork": "Bloomberg Tradebook (2001–2005); Fusion Systems (2005); OKCoin CTO (2014–2015)",
      "trackRecord": "Founded Fusion Systems 2005; co-founded Binance 2017",
      "sources": [
       "https://corpdigest.com/company/binance/founders",
@@ -794,13 +801,14 @@
        "name": "Fusion Systems",
        "domain": "fusion-systems.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/cpzhao"
     },
     {
      "name": "Yi He",
      "role": "Binance co-founder",
      "education": "Institute of Psychology CAS, master's studies (incomplete)",
-     "priorWork": "China Travel TV; OKCoin co-founder; Yixia VP",
+     "priorWork": "China Travel TV host (2012–2014); OKCoin VP marketing (2014–2015); Yixia VP (2015–2017)",
      "trackRecord": "Co-founded OKCoin 2014 and Binance 2017; led marketing/Labs",
      "sources": [
       "https://forklog.com/en/yi-he-the-influential-force-behind-binance/",
@@ -963,8 +971,8 @@
     {
      "name": "Anatoly Yakovenko",
      "role": "Co-founder · Solana Labs CEO",
-     "education": "UIUC, BS Computer Science",
-     "priorWork": "Qualcomm 10+ years; Mesosphere; Dropbox",
+     "education": "UIUC, BS Computer Science (1999–2003)",
+     "priorWork": "Qualcomm (2003–2016); Mesosphere (2016–2017); Dropbox (2017)",
      "trackRecord": "Authored Proof of History whitepaper 2017",
      "sources": [
       "https://metlabs.io/en/blog/who-is-anatoly-yakovenko-solana-founder/",
@@ -999,13 +1007,14 @@
        "name": "Solana",
        "domain": "solana.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/anatoly-yakovenko"
     },
     {
      "name": "Raj Gokal",
      "role": "Co-founder · COO",
-     "education": "Wharton, BS Economics",
-     "priorWork": "General Catalyst; Sano co-founder; Omada Health",
+     "education": "Wharton, BS Economics (2010)",
+     "priorWork": "General Catalyst (2011); Sano co-founder (2011); Omada Health product",
      "trackRecord": "Co-founded Sano; product at Omada; Solana operations",
      "sources": [
       "https://techcrunch.com/author/raj-gokal/",
@@ -1048,7 +1057,8 @@
        "name": "Sano",
        "domain": "sano.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/rajgokal"
     }
    ],
    "foundedDate": "2017",
@@ -1128,7 +1138,7 @@
     {
      "name": "Charles Hoskinson",
      "role": "Co-founder · Input Output CEO",
-     "education": "Metropolitan State Denver / CU Boulder, mathematics (no degree)",
+     "education": "Metropolitan State Denver, mathematics (2006–2008, 2012–2014, no degree); CU Boulder, mathematics (2009–2011, no degree)",
      "priorWork": "Ethereum co-founder; Bitcoin Education Project",
      "trackRecord": "Co-founded Input Output 2015; Cardano mainnet 2017",
      "sources": [
@@ -1168,13 +1178,14 @@
        "name": "IOHK",
        "domain": "iog.io"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/charleshoskinson"
     },
     {
      "name": "Jeremy Wood",
      "role": "Co-founder · Input Output",
-     "education": "IUPUI, BA English 2007",
-     "priorWork": "English education in Osaka; Ethereum operations",
+     "education": "IUPUI, BA English (2002–2007)",
+     "priorWork": "English education in Osaka (2008–2014); Ethereum operations (2013–2014)",
      "trackRecord": "Co-founded Input Output 2015; Cardano strategy",
      "sources": [
       "https://cryptoadventure.com/people/jeremy-wood/",
@@ -1275,8 +1286,8 @@
     {
      "name": "Justin Sun",
      "role": "Founder, TRON",
-     "education": "Peking University BA History; University of Pennsylvania MA",
-     "priorWork": "Ripple Greater China chief rep; Peiwo founder",
+     "education": "Peking University, BA History (2011); University of Pennsylvania, MA (2013)",
+     "priorWork": "Ripple Greater China chief rep (2013–2015); Peiwo founder (2014)",
      "trackRecord": "Founded TRON 2017; acquired BitTorrent 2018",
      "sources": [
       "https://cryptoslate.com/people/justin-sun/",
@@ -1315,7 +1326,8 @@
        "name": "BitTorrent",
        "domain": "bittorrent.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/justinsuntron"
     }
    ],
    "foundedDate": "2017-07",
@@ -1400,8 +1412,8 @@
     {
      "name": "Roger Ver",
      "role": "Public advocate (not creator)",
-     "education": "De Anza College (no degree)",
-     "priorWork": "Memory Dealers CEO; early Bitcoin investor",
+     "education": "De Anza College (1997–1999, no degree)",
+     "priorWork": "Memory Dealers CEO (1999–2012); early Bitcoin investor",
      "trackRecord": "Early investor BitInstant/Kraken/Bitpay; promoted BCH via Bitcoin.com",
      "sources": [
       "https://cryptoslate.com/people/roger-ver/",
@@ -1440,12 +1452,13 @@
        "name": "BitPay",
        "domain": "bitpay.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/rogerver"
     },
     {
      "name": "Jihan Wu",
      "role": "Mining backer via Bitmain (not protocol founder)",
-     "education": "Peking University, Economics + Psychology 2009",
+     "education": "Peking University, Economics + Psychology (2009)",
      "priorWork": "Private equity analyst; Bitmain co-founder",
      "trackRecord": "Co-founded Bitmain 2013; hashpower support at launch",
      "sources": [
@@ -1477,7 +1490,8 @@
        "name": "Bitmain",
        "domain": "bitmain.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/jihan-wu-7a276218"
     }
    ],
    "foundedDate": "2017",
@@ -1555,7 +1569,7 @@
      "name": "Jeff Yan",
      "role": "Co-founder · Hyperliquid Labs",
      "education": "Harvard, Mathematics + MS Computer Science 2017",
-     "priorWork": "Hudson River Trading; Chameleon Trading founder",
+     "priorWork": "Hudson River Trading (2017–2018); Chameleon Trading founder",
      "trackRecord": "Physics Olympiad gold 2013; built Hyperliquid without VC",
      "sources": [
       "https://www.datawallet.com/crypto/who-is-jeff-yan-hyperliquid",
@@ -1586,7 +1600,8 @@
        "name": "Hyperliquid",
        "domain": "hyperliquid.xyz"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/jeffrey-yan-a8862871"
     },
     {
      "name": "iliensinc",
@@ -1725,13 +1740,14 @@
        "domain": "chain.link",
        "name": "Chainlink"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/sergeydnazarov"
     },
     {
      "name": "Steve Ellis",
      "role": "Co-founder · Chainlink Labs CTO",
      "education": "NYU, BS Computer Science 2010",
-     "priorWork": "Pivotal Labs; Secure Asset Exchange",
+     "priorWork": "Pivotal Labs (2010–2013); Secure Asset Exchange",
      "trackRecord": "Led Chainlink engineering; whitepaper co-author 2017",
      "sources": [
       "https://iq.wiki/wiki/steve-ellis",
@@ -1761,7 +1777,8 @@
        "domain": "chain.link",
        "name": "Chainlink"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/steveellis0606"
     }
    ],
    "foundedDate": "2014-09",
@@ -1812,7 +1829,7 @@
      "name": "Charlie Lee",
      "role": "Creator · Litecoin Foundation",
      "education": "MIT, BS 1999 + MEng Computer Science 2000",
-     "priorWork": "Google engineer; Coinbase engineering director",
+     "priorWork": "Google engineer (2007–2013); Coinbase engineering director (2013–2017)",
      "trackRecord": "Released Litecoin Oct 2011; full-time Litecoin from 2017",
      "sources": [
       "https://en.wikipedia.org/wiki/Charlie_Lee_(computer_scientist)",
@@ -1843,7 +1860,8 @@
        "name": "Litecoin",
        "domain": "litecoin.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/chocobo"
     }
    ],
    "foundedDate": "2011-10",
@@ -1881,7 +1899,7 @@
      "name": "Jed McCaleb",
      "role": "Co-founder",
      "education": "UC Berkeley (left, no degree)",
-     "priorWork": "eDonkey2000; Mt. Gox; Ripple",
+     "priorWork": "eDonkey2000 (2000); Mt. Gox creator (2010–2011)",
      "trackRecord": "Co-founded Stellar 2014 after Ripple",
      "sources": [
       "https://en.wikipedia.org/wiki/Jed_McCaleb",
@@ -1916,13 +1934,14 @@
        "name": "Ripple",
        "domain": "ripple.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/jed-mccaleb-4052a4"
     },
     {
      "name": "Joyce Kim",
      "role": "Co-founder · first executive director",
      "education": "Cornell BS; Harvard MA; Columbia JD",
-     "priorWork": "M&A attorney; Soompi CEO; Freestyle Capital",
+     "priorWork": "Soompi CEO (2006); M&A attorney; Freestyle Capital (2013)",
      "trackRecord": "Soompi acquired 2011; co-founded Stellar 2014",
      "sources": [
       "https://cryptoadventure.com/people/joyce-kim/",
@@ -2131,7 +2150,7 @@
     {
      "name": "Zooko Wilcox-O'Hearn",
      "role": "Founder · Electric Coin Co. CEO to 2023",
-     "education": "CU Boulder, BS Computer Science 1998",
+     "education": "CU Boulder, BS Computer Science (1996)",
      "priorWork": "DigiCash; Tahoe-LAFS; Least Authority",
      "trackRecord": "Founded ECC 2015; Zcash launched 2016; BLAKE2 co-creator",
      "sources": [
@@ -2171,7 +2190,8 @@
        "name": "Zcash",
        "domain": "z.cash"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/zooko"
     }
    ],
    "foundedDate": "2015",
@@ -2250,8 +2270,8 @@
     {
      "name": "Gavin Wood",
      "role": "Co-founder · Web3 Foundation president",
-     "education": "University of York, MEng 2002, PhD 2005",
-     "priorWork": "Microsoft research; Ethereum CTO; Parity founder",
+     "education": "University of York, MEng (1998–2002); University of York, PhD Computer Science (2002–2005)",
+     "priorWork": "Microsoft research scientist/consultant (2007–2011)",
      "trackRecord": "Coined Web 3.0; Polkadot whitepaper 2016",
      "sources": [
       "https://en.m.wikipedia.org/wiki/Gavin_Wood",
@@ -2290,13 +2310,14 @@
        "name": "Polkadot",
        "domain": "polkadot.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/gavin-wood-88843316"
     },
     {
      "name": "Robert Habermeier",
      "role": "Co-founder · consensus lead",
      "education": "—",
-     "priorWork": "Parity Ethereum core developer; Rust contributor",
+     "priorWork": "Parity Ethereum core developer (until 2023); Rust contributor",
      "trackRecord": "Co-designed relay chain; Thiel Fellow 2018",
      "sources": [
       "https://developers.polkadot.com/blog/polkadot-co-founder-robert-habermeier-named-2018-thiel-fellow/",
@@ -2337,7 +2358,7 @@
      "name": "Peter Czaban",
      "role": "Co-founder · Web3 Foundation",
      "education": "Oxford, Master's in Engineering",
-     "priorWork": "Defense/finance/data analytics; Parity consensus",
+     "priorWork": "Web3 Foundation Executive Director (2017–2020); defense/finance/data analytics; Parity consensus",
      "trackRecord": "Co-founded Polkadot; led Web3 Foundation",
      "sources": [
       "https://www.iq.wiki/wiki/polkadot",
@@ -2494,8 +2515,8 @@
     {
      "name": "Emin Gün Sirer",
      "role": "Co-founder · Ava Labs CEO",
-     "education": "Princeton BSE 1993; University of Washington MS/PhD",
-     "priorWork": "Cornell professor; IC3 co-director",
+     "education": "Princeton, BSE (1993); University of Washington, MS/PhD (PhD 2002)",
+     "priorWork": "Cornell professor (2001–2021); IC3 co-director",
      "trackRecord": "KARMA 2003; selfish-mining research; Avalanche 2020",
      "sources": [
       "https://news.cornell.edu/stories/2020/08/blockchain-startup-raises-quick-42m-first-sale",
@@ -2534,13 +2555,14 @@
        "name": "Avalanche",
        "domain": "avax.network"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/emin-gun-sirer-0a921a4"
     },
     {
      "name": "Kevin Sekniqi",
      "role": "Co-founder · Ava Labs COO",
-     "education": "Cornell, MS 2018, PhD Computer Science 2020",
-     "priorWork": "Microsoft; NASA JPL researcher",
+     "education": "Cornell, MS (2018); Cornell, PhD Computer Science (2020)",
+     "priorWork": "Microsoft researcher (2017); NASA JPL researcher",
      "trackRecord": "Co-founded Ava Labs as Cornell doctoral student",
      "sources": [
       "https://news.cornell.edu/stories/2020/08/blockchain-startup-raises-quick-42m-first-sale",
@@ -2575,13 +2597,14 @@
        "name": "Ava Labs",
        "domain": "avalabs.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/sekniqi"
     },
     {
      "name": "Maofan 'Ted' Yin",
      "role": "Co-founder · Chief Protocol Architect to 2022",
-     "education": "Shanghai Jiao Tong BSE; Cornell MS/PhD",
-     "priorWork": "VMware Research intern, HotStuff BFT",
+     "education": "Shanghai Jiao Tong, BSE CS (2016); Cornell, MS (2019); Cornell, PhD (2016–2021)",
+     "priorWork": "VMware Research intern, HotStuff BFT (2018)",
      "trackRecord": "HotStuff co-author; Snow/Avalanche consensus research",
      "sources": [
       "https://www.cs.cornell.edu/~tedyin",
@@ -2612,7 +2635,8 @@
        "name": "Avalanche",
        "domain": "avax.network"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/maofanyin"
     }
    ],
    "foundedDate": "2018",
@@ -2706,8 +2730,8 @@
     {
      "name": "Hayden Adams",
      "role": "Creator · Uniswap Labs CEO",
-     "education": "Stony Brook, Mechanical Engineering 2016",
-     "priorWork": "Columbia Medical Center; Siemens engineer",
+     "education": "Stony Brook, Mechanical Engineering (2012–2016)",
+     "priorWork": "Siemens engineer (2016–2017); Columbia Medical Center",
      "trackRecord": "Built Uniswap v1 Nov 2018; popularized AMM pools",
      "sources": [
       "https://cryptoslate.com/people/hayden-adams/",
@@ -2738,7 +2762,8 @@
        "name": "Uniswap",
        "domain": "uniswap.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/haydenadams"
     }
    ],
    "foundedDate": "2018",
@@ -2776,7 +2801,7 @@
      "name": "Illia Polosukhin",
      "role": "Co-founder",
      "education": "Kharkiv Polytechnic, Applied Math & CS master's",
-     "priorWork": "Google Research engineering manager, TensorFlow",
+     "priorWork": "Google Research engineering manager, TensorFlow (2014–2017)",
      "trackRecord": "Co-author 'Attention Is All You Need' 2017; NEAR mainnet 2020",
      "sources": [
       "https://www.near.org/roadmap-history",
@@ -2807,13 +2832,14 @@
        "name": "NEAR",
        "domain": "near.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/illia-polosukhin-77b6538"
     },
     {
      "name": "Alexander Skidanov",
      "role": "Co-founder",
      "education": "—",
-     "priorWork": "Microsoft engineer; MemSQL first engineer/director",
+     "priorWork": "Microsoft engineer (2009–2011); MemSQL first engineer/director (2011–2016)",
      "trackRecord": "Built production distributed database; Nightshade co-author",
      "sources": [
       "https://www.near.org/roadmap-history",
@@ -2843,7 +2869,8 @@
        "name": "NEAR Protocol",
        "domain": "near.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/skidanovalex"
     }
    ],
    "foundedDate": "2018",
@@ -2949,8 +2976,8 @@
     {
      "name": "Jaynti Kanani",
      "role": "Co-founder (left 2023)",
-     "education": "Dharmsinh Desai, Computer Engineering 2011",
-     "priorWork": "Persistent Systems; Housing.com",
+     "education": "Dharmsinh Desai, Computer Engineering (2011)",
+     "priorWork": "Persistent Systems (2011); Housing.com (2014–2017)",
      "trackRecord": "Early Plasma research; co-founded Matic 2017",
      "sources": [
       "https://academy.youngplatform.com/en/crypto-heroes/polygon-success-story-3-matic-founders/",
@@ -2981,13 +3008,14 @@
        "name": "Polygon",
        "domain": "polygon.technology"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/jdkanani"
     },
     {
      "name": "Sandeep Nailwal",
      "role": "Co-founder · Polygon CEO",
-     "education": "GGSIPU BTech; NITIE Mumbai MBA 2014",
-     "priorWork": "Deloitte; Welspun CTO; ScopeWeaver founder",
+     "education": "GGSIPU, BTech; NITIE Mumbai, MBA (2012–2014)",
+     "priorWork": "Deloitte (2014–2015); Welspun CTO (2015–2016); ScopeWeaver founder",
      "trackRecord": "Co-founded Matic 2017; India Crypto Covid Relief 2021",
      "sources": [
       "https://www.techcircle.in/2021/08/03/polygon-s-sandeep-nailwal-on-making-decentralized-apps-with-layer-2-scaling",
@@ -3026,13 +3054,14 @@
        "name": "Polygon",
        "domain": "polygon.technology"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/sandeep-nailwal-60709a33"
     },
     {
      "name": "Anurag Arjun",
      "role": "Co-founder (left 2023, Avail)",
-     "education": "Nirma Institute, Computer Engineering",
-     "priorWork": "Cognizant; Dexter/Iris product; health startups",
+     "education": "Nirma Institute, Computer Engineering (2002–2006)",
+     "priorWork": "Cognizant (2006–2008); Dexter/Iris product (2008–2017); health startups",
      "trackRecord": "Matic product lead 2017; founded Avail 2023",
      "sources": [
       "https://academy.youngplatform.com/en/crypto-heroes/polygon-success-story-3-matic-founders/",
@@ -3067,7 +3096,8 @@
        "name": "Avail",
        "domain": "availproject.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/anuragarjun"
     },
     {
      "name": "Mihailo Bjelic",
@@ -3100,7 +3130,8 @@
        "name": "Polygon",
        "domain": "polygon.technology"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/mihailo-bjelic-33aaa764"
     }
    ],
    "foundedDate": "2017",
@@ -3227,8 +3258,8 @@
     {
      "name": "Do Kwon",
      "role": "Co-founder · former Terraform Labs CEO",
-     "education": "Stanford, BS Computer Science 2015",
-     "priorWork": "Apple/Microsoft internships; Anyfi founder",
+     "education": "Stanford, BS Computer Science (2010–2015)",
+     "priorWork": "Apple/Microsoft internships (2012/2015); Anyfi founder (2016–2017)",
      "trackRecord": "Terraform 2018; UST/LUNA collapse May 2022; sentenced 15 years Dec 2025",
      "sources": [
       "https://en.wikipedia.org/wiki/Do_Kwon",
@@ -3267,7 +3298,8 @@
        "name": "Terra",
        "domain": "terra.money"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/do-kwon"
     }
    ],
    "foundedDate": "2018-01",
@@ -3381,8 +3413,8 @@
     {
      "name": "Dominic Williams",
      "role": "Founder · DFINITY president/chief scientist",
-     "education": "King's College London, CS first-class honours",
-     "priorWork": "Smartdrivez; System 7; Fight My Monster; String Labs",
+     "education": "King's College London, CS first-class honours (1992–1995)",
+     "priorWork": "Fight My Monster founder (2010); String Labs President/CTO (2015–2018); Smartdrivez; System 7",
      "trackRecord": "Founded DFINITY 2016; Internet Computer launched 2021",
      "sources": [
       "https://www.iq.wiki/wiki/dominic-williams",
@@ -3413,7 +3445,8 @@
        "name": "DFINITY",
        "domain": "dfinity.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/thedwilliams"
     }
    ],
    "foundedDate": "2016-10",
@@ -3451,7 +3484,7 @@
      "name": "Juan Benet",
      "role": "Founder · Protocol Labs CEO",
      "education": "Stanford, BS 2010 + MS Computer Science 2012",
-     "priorWork": "Loki Studios co-founder/CTO (acquired Yahoo)",
+     "priorWork": "Loki Studios co-founder/CTO (2010, acquired Yahoo)",
      "trackRecord": "IPFS 2014; Filecoin sale $205.8M 2017, mainnet 2020",
      "sources": [
       "https://research.protocol.ai/authors/juan-benet/",
@@ -3490,7 +3523,8 @@
        "name": "Filecoin",
        "domain": "filecoin.io"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/jbenetcs"
     }
    ],
    "foundedDate": "2014-05",
@@ -3559,7 +3593,7 @@
      "name": "Brendan Blumer",
      "role": "Original EOS/Block.one co-founder",
      "education": "University degree —",
-     "priorWork": "Gamecliff; Okay.com; ii5",
+     "priorWork": "Gamecliff (2001–2005); Okay.com (2009–2013); ii5 (2013–2017)",
      "trackRecord": "Block.one EOS ICO $4B+; later Bullish co-founder",
      "sources": [
       "https://en.wikipedia.org/wiki/Brendan_Blumer",
@@ -3593,13 +3627,14 @@
        "name": "Bullish",
        "domain": "bullish.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/brendanblumer"
     },
     {
      "name": "Daniel Larimer",
      "role": "Original EOS/Block.one CTO to 2020",
-     "education": "Virginia Tech, Computer Science 2003",
-     "priorWork": "BitShares and Steem co-founder",
+     "education": "Virginia Tech, Computer Science (2000–2003)",
+     "priorWork": "Invictus Innovations CEO (2013–2015); Steem CTO (2016–2017); BitShares co-founder",
      "trackRecord": "Invented DPoS/Graphene; led EOS.IO development",
      "sources": [
       "https://MarketsWiki.com/wiki/Dan_Larimer",
@@ -3638,7 +3673,8 @@
        "name": "Steem",
        "domain": "steemit.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/daniel-larimer-0a367089"
     }
    ],
    "foundedDate": "2016",
@@ -3680,7 +3716,7 @@
      "name": "Sunny Lu",
      "role": "Co-founder · CEO",
      "education": "Shanghai Jiao Tong, Electronics & Communication 2002",
-     "priorWork": "Louis Vuitton China CIO; Fortune 500 IT",
+     "priorWork": "Louis Vuitton China CIO (2010–2015); Fortune 500 IT",
      "trackRecord": "Launched VeChain 2015; VeChainThor mainnet 2018",
      "sources": [
       "https://cointelegraph-projects.com/top100/2023/sunny-lu/",
@@ -3707,7 +3743,8 @@
        "domain": "vechain.org",
        "name": "VeChain"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/sunny-lu-55456915"
     },
     {
      "name": "Jay Zhang",
@@ -3742,7 +3779,8 @@
        "name": "VeChain",
        "domain": "vechain.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/jie-zhang-9426a74a"
     }
    ],
    "foundedDate": "2015",
@@ -3831,7 +3869,7 @@
      "name": "Dominik Schiener",
      "role": "Co-founder · Foundation chairman",
      "education": "—",
-     "priorWork": "Fileyy founder; Bithaus/Finhaus co-founder",
+     "priorWork": "Fileyy founder (2012–2013); Bithaus co-founder (2014–2015); Finhaus co-founder (2015–2016)",
      "trackRecord": "Co-founded IOTA 2015 and Foundation 2017",
      "sources": [
       "https://cryptoslate.com/people/dominik-schiener/",
@@ -3853,7 +3891,8 @@
        "name": "IOTA",
        "domain": "iota.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/schiener"
     },
     {
      "name": "Sergey Ivancheglo",
@@ -3895,7 +3934,7 @@
      "name": "Serguei Popov",
      "role": "Co-founder · Tangle whitepaper author",
      "education": "Moscow State, diploma 1994, PhD Mathematics 1997",
-     "priorWork": "Professor Campinas; University of Porto researcher",
+     "priorWork": "Professor Campinas (2009–2020); University of Porto researcher",
      "trackRecord": "Wrote IOTA Tangle whitepaper 2016",
      "sources": [
       "https://blog.iota.org/serguei-popov-joins-the-iota-supervisory-board/",
@@ -3965,8 +4004,8 @@
     {
      "name": "Da Hongfei",
      "role": "Co-founder · NGD CEO",
-     "education": "South China Univ. of Technology, BA 2001",
-     "priorWork": "IntPass Consulting CEO",
+     "education": "South China Univ. of Technology, BA (1997–2001)",
+     "priorWork": "IntPass Consulting CEO (2005–2013)",
      "trackRecord": "Antshares 2014 → NEO 2017; Onchain co-founder",
      "sources": [
       "https://cryptoslate.com/people/da-hongfei/",
@@ -4005,13 +4044,14 @@
        "name": "Antshares",
        "domain": "antshares.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/dahongfei"
     },
     {
      "name": "Erik Zhang",
      "role": "Co-founder · core developer",
      "education": "Shanghai University, information security 2009",
-     "priorWork": "InfoSec industry; Shanda Games; Huobi",
+     "priorWork": "Shanda Games (2013); InfoSec industry; Huobi",
      "trackRecord": "Created dBFT consensus; NEO technical lead",
      "sources": [
       "https://decrypt.co/7026/erik-zhang-neo-co-founder-interview-profile",
@@ -4042,7 +4082,8 @@
        "name": "NEO",
        "domain": "neo.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/erik-zhang-5a6b14ab"
     }
    ],
    "foundedDate": "2014",
@@ -4296,8 +4337,8 @@
     {
      "name": "Evan Cheng",
      "role": "Co-founder · Mysten Labs CEO",
-     "education": "Marietta BS CS/Math; Syracuse MS CS",
-     "priorWork": "Apple LLVM; Meta/Novi engineering director",
+     "education": "Marietta, BS CS/Math (1989–1992); Syracuse, MS CS (1992–1996)",
+     "priorWork": "Apple LLVM (2005–2015); Meta/Novi engineering director (2015–2021)",
      "trackRecord": "ACM Software System Award for LLVM; Mysten 2021",
      "sources": [
       "https://www.sui.io/author/evan-cheng",
@@ -4340,13 +4381,14 @@
        "name": "Sui",
        "domain": "sui.io"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/chengevan"
     },
     {
      "name": "Sam Blackshear",
      "role": "Co-founder · CTO",
-     "education": "Williams BA CS/Philosophy; CU Boulder PhD",
-     "priorWork": "Meta/Novi principal engineer",
+     "education": "Williams, BA CS/Philosophy; CU Boulder, PhD (2010–2015)",
+     "priorWork": "Meta/Novi principal engineer (2015–2021)",
      "trackRecord": "Created Move language for Diem",
      "sources": [
       "https://www.sui.io/author/sam-blackshear",
@@ -4385,13 +4427,14 @@
        "domain": "move-language.github.io",
        "name": "Move"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/sam-blackshear-599b3965"
     },
     {
      "name": "Adeniyi Abiodun",
      "role": "Co-founder · CPO",
-     "education": "Queen Mary London, BEng Electrical/Electronics",
-     "priorWork": "HSBC/JPMorgan; Oracle; VMware; Meta/Novi",
+     "education": "Queen Mary London, BEng Electrical/Electronics (2001–2005)",
+     "priorWork": "HSBC/JPMorgan; Oracle (2017–2018); VMware (2019); Meta/Novi (2019–2021)",
      "trackRecord": "CloudHashing/PeerNova co-founder; Mysten 2021",
      "sources": [
       "https://cryptoslate.com/people/adeniyi-abiodun/",
@@ -4446,13 +4489,14 @@
        "name": "Mysten Labs",
        "domain": "mystenlabs.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/emmanuel-abiodun"
     },
     {
      "name": "George Danezis",
      "role": "Co-founder · Chief Scientist",
-     "education": "Cambridge BA CS, PhD Security/Cryptography",
-     "priorWork": "Microsoft Research; UCL professor; Chainspace",
+     "education": "Cambridge, BA CS (1997–2000); Cambridge, PhD Security/Cryptography (2000–2004)",
+     "priorWork": "Microsoft Research (2007–2013); UCL professor (2013– ); Chainspace",
      "trackRecord": "Chainspace acquired Meta 2019; Sui consensus research",
      "sources": [
       "https://www.sui.io/author/george-danezis",
@@ -4487,13 +4531,14 @@
        "name": "Sui",
        "domain": "sui.io"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/gdanezis"
     },
     {
      "name": "Kostas Chalkias",
      "role": "Co-founder · Chief Cryptographer",
-     "education": "University of Macedonia BSc/MSc/PhD",
-     "priorWork": "R3 Corda; Meta Libra/Diem lead cryptographer",
+     "education": "University of Macedonia, BSc (2000–2004); University of Macedonia, MSc (2004–2006); University of Macedonia, PhD (2006–2010)",
+     "priorWork": "R3 Corda (2017); Meta Libra/Diem lead cryptographer (2019)",
      "trackRecord": "zkLogin co-author; Diem/WhatsApp payments crypto",
      "sources": [
       "https://www.sui.io/author/kostas-chalkias",
@@ -4536,7 +4581,8 @@
        "name": "Sui",
        "domain": "sui.io"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/chalkiaskostas"
     }
    ],
    "foundedDate": "2021-09",
@@ -4575,7 +4621,7 @@
     {
      "name": "Steven Goldfeder",
      "role": "Co-founder · Offchain Labs CEO",
-     "education": "Yeshiva Math/CS; Princeton PhD CS 2018",
+     "education": "Yeshiva, Math/CS; Princeton, PhD CS (2013–2018)",
      "priorWork": "Cornell Tech IC3 postdoc; Google/Microsoft intern",
      "trackRecord": "Arbitrum paper 2018; Flash Boys 2.0 co-author",
      "sources": [
@@ -4615,13 +4661,14 @@
        "domain": "arbitrum.io",
        "name": "Arbitrum"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/sgoldfed"
     },
     {
      "name": "Ed Felten",
      "role": "Co-founder · Chief Scientist",
-     "education": "Caltech BS Physics 1985; UW MS/PhD CS",
-     "priorWork": "Princeton professor; FTC chief technologist; White House deputy CTO",
+     "education": "Caltech, BS Physics (1985); UW, MS (1991); UW, PhD CS (1993)",
+     "priorWork": "Princeton professor (1993–2021); FTC chief technologist; White House deputy CTO (2015–2017)",
      "trackRecord": "Arbitrum paper co-author; Offchain Labs 2018",
      "sources": [
       "https://citp.princeton.edu/people/ed-felten",
@@ -4660,12 +4707,13 @@
        "name": "Arbitrum",
        "domain": "arbitrum.io"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/ed-felten-275171"
     },
     {
      "name": "Harry Kalodner",
      "role": "Co-founder · CTO",
-     "education": "Princeton CS PhD candidate (completion —)",
+     "education": "Bowdoin, Mathematics/CS; Princeton, PhD CS (2020)",
      "priorWork": "Princeton researcher; Apple intern",
      "trackRecord": "First author Arbitrum paper + BlockSci",
      "sources": [
@@ -4697,7 +4745,8 @@
        "name": "BlockSci",
        "domain": "blocksci.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/hkalodner"
     }
    ],
    "foundedDate": "2018",
@@ -4754,7 +4803,7 @@
      "name": "Mo Shaikh",
      "role": "Co-founder · CEO to Dec 2024",
      "education": "Hunter College; Rochester Simon MBA",
-     "priorWork": "BlackRock/BCG; ConsenSys; Meta/Novi partnerships",
+     "priorWork": "BlackRock/BCG; ConsenSys/Meridio (2017); Meta/Novi partnerships (2020–2021)",
      "trackRecord": "Founded Meridio; co-founded Aptos 2021",
      "sources": [
       "https://moshaikh.com/about",
@@ -4797,13 +4846,14 @@
        "name": "Meridio",
        "domain": "meridio.co"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/moalishaikh"
     },
     {
      "name": "Avery Ching",
      "role": "Co-founder · CTO then CEO",
-     "education": "Northwestern BS 2002, PhD Computer Engineering 2007",
-     "priorWork": "Yahoo; Meta batch-processing/crypto tech lead",
+     "education": "Northwestern, BS (2002); Northwestern, PhD Computer Engineering (2002–2007)",
+     "priorWork": "Yahoo principal engineer; Meta batch-processing/crypto tech lead (2011–2021)",
      "trackRecord": "Led Meta Diem platform; Aptos CEO from Dec 2024",
      "sources": [
       "https://agriculture.house.gov/uploadedfiles/testimony-package_ching_06.04.2025.pdf",
@@ -4838,7 +4888,8 @@
        "name": "Diem",
        "domain": "diem.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/averyching"
     }
    ],
    "foundedDate": "2021",
@@ -4875,8 +4926,8 @@
     {
      "name": "Jayendra Jog",
      "role": "Co-founder",
-     "education": "UCLA, BS Computer Science 2018",
-     "priorWork": "Robinhood software engineer 2018–2021",
+     "education": "UCLA, BS Computer Science (2014–2018)",
+     "priorWork": "Robinhood software engineer (2018–2021)",
      "trackRecord": "KPCB Fellow 2017; co-founded Sei Labs 2021",
      "sources": [
       "https://dealroom.co/people/jayendra-jog/",
@@ -4907,13 +4958,14 @@
        "name": "KPCB",
        "domain": "kpcb.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/jayendrajog"
     },
     {
      "name": "Jeff Feng",
      "role": "Co-founder",
      "education": "UC Berkeley, BS Business Administration",
-     "priorWork": "Goldman Sachs TMT banker; Coatue investor",
+     "priorWork": "Goldman Sachs TMT banker (until 2020); Coatue investor (2020–2022)",
      "trackRecord": "Crypto/fintech investing; co-founded Sei 2021",
      "sources": [
       "https://indodax.com/academy/en/jeff-feng-sei-network-profile/",
@@ -4982,8 +5034,8 @@
     {
      "name": "Mustafa Al-Bassam",
      "role": "Co-founder · Foundation chairman/CEO",
-     "education": "King's College BSc CS; UCL PhD CS 2020",
-     "priorWork": "Chainspace co-founder",
+     "education": "King's College, BSc CS (2013–2016); UCL, PhD CS (2016–2020)",
+     "priorWork": "Chainspace co-founder (2018–2019)",
      "trackRecord": "Data-availability sampling research; Celestia 2019",
      "sources": [
       "https://celestia.org/about/",
@@ -5018,13 +5070,14 @@
        "name": "Chainspace",
        "domain": "chainspace.io"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/musalbas"
     },
     {
      "name": "Ismail Khoffi",
      "role": "Co-founder · founding CTO",
-     "education": "University of Bonn, Diplom Mathematics",
-     "priorWork": "Tendermint/Interchain; Google; EPFL",
+     "education": "University of Bonn, Diplom Mathematics (2003–2013)",
+     "priorWork": "Interchain Foundation (2019–2020); Informal Systems (2020–2021); Tendermint; Google; EPFL",
      "trackRecord": "Consensus engineering; co-founded Celestia 2019",
      "sources": [
       "https://cryptoslate.com/people/ismail-khoffi/",
@@ -5059,7 +5112,8 @@
        "name": "Celestia",
        "domain": "celestia.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/ismailkhoffi"
     },
     {
      "name": "John Adler",
@@ -5096,7 +5150,8 @@
        "name": "Celestia",
        "domain": "celestia.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/john-adler"
     },
     {
      "name": "Nick White",
@@ -5133,7 +5188,8 @@
        "name": "Celestia",
        "domain": "celestia.org"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/nickwh8te"
     }
    ],
    "foundedDate": "2019",
@@ -5171,7 +5227,7 @@
      "name": "Eric Chen",
      "role": "Co-founder · CEO",
      "education": "NYU finance/CS studies (completion —)",
-     "priorWork": "Innovating Capital researcher/venture partner",
+     "priorWork": "Innovating Capital researcher/venture partner (2017–2018)",
      "trackRecord": "Injective 2018, YC + Binance Labs; Forbes 30U30 2024",
      "sources": [
       "https://en.wikipedia.org/wiki/Eric_Chen",
@@ -5210,7 +5266,8 @@
        "name": "Forbes",
        "domain": "forbes.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/eric-chen-b12255421"
     },
     {
      "name": "Albert Chon",
@@ -5247,7 +5304,8 @@
        "name": "Injective",
        "domain": "injective.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/albertchon"
     }
    ],
    "foundedDate": "2018",
@@ -5409,8 +5467,8 @@
     {
      "name": "Jae Kwon",
      "role": "Tendermint creator · Cosmos co-founder",
-     "education": "Cornell, BS Computer Science 2005",
-     "priorWork": "Alexa/Yelp lead mobile; iDoneThis co-founder",
+     "education": "Cornell, BS Computer Science (2001–2005)",
+     "priorWork": "Alexa (2005–2007); Yelp lead mobile; iDoneThis co-founder (2011)",
      "trackRecord": "Tendermint paper 2014; Cosmos/Interchain Foundation",
      "sources": [
       "https://metlabs.io/en/blog/who-is-jae-kwon-cosmos-founder/",
@@ -5454,8 +5512,8 @@
     {
      "name": "Ethan Buchman",
      "role": "Co-founder · former Tendermint CTO",
-     "education": "University of Guelph BSc 2013, MASc 2016",
-     "priorWork": "Eris/Monax; Interchain Foundation; Informal Systems CEO",
+     "education": "University of Guelph, BSc (2010–2013); University of Guelph, MASc (2016)",
+     "priorWork": "Eris/Monax (2014–2016); Interchain Foundation; Informal Systems CEO",
      "trackRecord": "Cosmos concept 2016; Cosmos Hub/IBC development",
      "sources": [
       "https://iq.wiki/wiki/ethan-buchman",
@@ -5494,7 +5552,8 @@
        "name": "Informal Systems",
        "domain": "informal.systems"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/ethan-buchman-10b34944"
     }
    ]
   },
@@ -5527,8 +5586,8 @@
     {
      "name": "Silvio Micali",
      "role": "Founder · MIT Ford Professor",
-     "education": "Sapienza Laurea Mathematics 1978; UC Berkeley PhD CS",
-     "priorWork": "MIT faculty since 1983; CoreStreet/Peppercoin",
+     "education": "Sapienza, Laurea Mathematics (1978); UC Berkeley, PhD CS (1983)",
+     "priorWork": "MIT faculty (1983– ); CoreStreet/Peppercoin",
      "trackRecord": "Zero-knowledge proofs co-inventor; Turing Award 2012; Algorand 2017",
      "sources": [
       "https://people.csail.mit.edu/silvio/CV.pdf",
