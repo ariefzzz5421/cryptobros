@@ -306,21 +306,33 @@ window.addEventListener('localechange', () => {
   if (selected) renderDetail(selected);
 });
 
-/* Top 20 exchanges globally by reported 24h volume, from the same live
-   exchange set that feeds the globe. Volume is the hero number of each
-   row; share is of the tracked set's total reported volume. */
-function renderTopExchanges(exchanges) {
+/* Top 20 exchanges by volume with a real timeframe dropdown: 24H from
+   the same live CoinGecko set that feeds the globe; 7D/30D from
+   CoinPaprika's adjusted_volume_7d/30d (real reported windows, matched
+   back to the live set by name for logo/country/flag). */
+let lastExchanges = [];
+let topExTimeframe = '24h';
+let paprikaCache = null;
+const normName = (name) => String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+async function fetchPaprikaVolumes() {
+  if (paprikaCache) return paprikaCache;
+  const res = await fetch('https://api.coinpaprika.com/v1/exchanges');
+  if (!res.ok) throw new Error(`CoinPaprika ${res.status}`);
+  paprikaCache = await res.json();
+  return paprikaCache;
+}
+
+function renderTopExRows(rows, totalUsd) {
   const list = $('topExList');
-  if (!list) return;
-  const ranked = [...exchanges]
-    .filter((ex) => Number.isFinite(ex.volBtc) && ex.volBtc > 0)
-    .sort((a, b) => b.volBtc - a.volBtc);
-  const totalBtc = ranked.reduce((sum, ex) => sum + ex.volBtc, 0);
-  const top = ranked.slice(0, 20);
-  const maxBtc = top[0]?.volBtc || 1;
-  const meta = $('topExchangesMeta');
-  if (meta) meta.textContent = `reported 24h · ${fmtUsd(totalBtc * btcPrice, 1)} tracked`;
-  list.replaceChildren(...top.map((ex, i) => {
+  const maxUsd = rows[0]?.volUsd || 1;
+  const totalValue = $('topExTotalValue');
+  if (totalValue) totalValue.textContent = fmtUsd(totalUsd, 2);
+  const totalLabel = $('topExTotalLabel');
+  if (totalLabel) totalLabel.textContent = `Total volume · ${topExTimeframe.toUpperCase()}`;
+  const title = $('topExchangesTitle');
+  if (title) title.textContent = `Top 20 exchanges by global ${topExTimeframe.toUpperCase()} volume`;
+  list.replaceChildren(...rows.map((ex, i) => {
     const image = /^https?:\/\//i.test(ex.image || '') ? ex.image : '';
     const fallback = el('span', { class: 'exchange-logo-fallback top-ex-logo', 'aria-hidden': 'true' }, (ex.name || '?').slice(0, 1).toUpperCase());
     const logo = image ? el('img', { class: 'exchange-logo top-ex-logo', src: image, alt: '', width: '34', height: '34', loading: 'lazy',
@@ -330,14 +342,55 @@ function renderTopExchanges(exchanges) {
       ? el('a', { class: 'exchange-name-link top-ex-name', href: ex.url, target: '_blank', rel: 'noreferrer' }, ex.name)
       : el('strong', { class: 'top-ex-name' }, ex.name);
     const bar = el('span', { class: 'top-ex-bar', 'aria-hidden': 'true' });
-    bar.append(el('span', { style: { width: `${Math.max(1.5, (ex.volBtc / maxBtc) * 100)}%` } }));
+    bar.append(el('span', { style: { width: `${Math.max(1.5, (ex.volUsd / maxUsd) * 100)}%` } }));
+    const sub = el('span', { class: 'top-ex-sub num' });
+    if (ex.country) { const flag = flagImage(ex.country); if (flag) sub.append(flag); sub.append(`${ex.country} · `); }
+    sub.append(`${totalUsd ? ((ex.volUsd / totalUsd) * 100).toFixed(2) : '—'}% share`);
     return el('li', { class: `top-ex-row${i < 3 ? ' is-podium' : ''}` },
       el('span', { class: 'top-ex-rank num' }, String(i + 1)),
       logo, fallback,
-      el('span', { class: 'top-ex-main' }, name,
-        el('span', { class: 'top-ex-sub num' }, `${ex.country || '—'} · ${totalBtc ? ((ex.volBtc / totalBtc) * 100).toFixed(2) : '—'}% share`),
-        bar),
-      el('span', { class: 'top-ex-vol num' }, fmtUsd(ex.volBtc * btcPrice, 2)),
+      el('span', { class: 'top-ex-main' }, name, sub, bar),
+      el('span', { class: 'top-ex-vol num' }, fmtUsd(ex.volUsd, 2)),
     );
   }));
+}
+
+async function renderTopExchanges(exchanges) {
+  const list = $('topExList');
+  if (!list) return;
+  if (exchanges?.length) lastExchanges = exchanges;
+  const select = $('topExTimeframe');
+  if (select && !select.dataset.bound) {
+    select.dataset.bound = 'true';
+    select.addEventListener('change', () => {
+      topExTimeframe = select.value;
+      renderTopExchanges(lastExchanges);
+    });
+  }
+  if (topExTimeframe === '24h') {
+    const ranked = [...lastExchanges]
+      .filter((ex) => Number.isFinite(ex.volBtc) && ex.volBtc > 0)
+      .sort((a, b) => b.volBtc - a.volBtc);
+    const totalUsd = ranked.reduce((sum, ex) => sum + ex.volBtc, 0) * btcPrice;
+    renderTopExRows(ranked.slice(0, 20).map((ex) => ({ ...ex, volUsd: ex.volBtc * btcPrice })), totalUsd);
+    return;
+  }
+  const key = topExTimeframe === '7d' ? 'adjusted_volume_7d' : 'adjusted_volume_30d';
+  try {
+    const paprika = await fetchPaprikaVolumes();
+    if (topExTimeframe === '24h') return;
+    const byName = new Map(lastExchanges.map((ex) => [normName(ex.name), ex]));
+    const ranked = paprika
+      .map((ex) => ({ name: ex.name, volUsd: Number(ex.quotes?.USD?.[key]) || 0 }))
+      .filter((ex) => ex.volUsd > 0)
+      .sort((a, b) => b.volUsd - a.volUsd);
+    const totalUsd = ranked.reduce((sum, ex) => sum + ex.volUsd, 0);
+    renderTopExRows(ranked.slice(0, 20).map((ex) => {
+      const match = byName.get(normName(ex.name)) || {};
+      return { ...ex, image: match.image, url: match.url, country: match.country };
+    }), totalUsd);
+  } catch {
+    const totalValue = $('topExTotalValue');
+    if (totalValue) totalValue.textContent = '—';
+  }
 }
