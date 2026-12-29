@@ -114,6 +114,14 @@ export const ROUTE_COLUMNS = [
         /* a parachute — tokens dropped to a wide set of wallets */
         icon: 'M12 3a8 8 0 0 0-8 8h16a8 8 0 0 0-8-8zM4 11l5 4M20 11l-5 4M12 3v12M9 15h6l-1.5 6h-3z',
       },
+      {
+        href: '/profile/',
+        label: 'Profile',
+        labelId: 'Profil',
+        badge: 'New',
+        /* user circle — profile */
+        icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5.5 19a7 7 0 0 1 13 0',
+      },
     ],
   },
   {
