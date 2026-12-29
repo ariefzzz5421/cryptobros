@@ -24,7 +24,7 @@ export function ensurePriceChartCss() {
 .readout .ro-sep{opacity:.45;font-weight:400}
 .pct-up{color:#16a34a}.pct-down{color:#dc2626}
 .price-tip .pct-up,.price-tip .pct-down{font-weight:700}
-.price-wrap{position:relative;margin-inline:-6px}
+.price-wrap{position:relative;margin-inline:0}
 .price-wrap.loading .price-svg{opacity:.35}
 .price-svg{width:100%;height:auto;display:block;touch-action:none;cursor:grab;outline:none}
 .price-svg:focus-visible{outline:2px solid #3B82F6;outline-offset:2px;border-radius:8px}
@@ -53,7 +53,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     return false;
   }
   const W = Math.max(280, box.clientWidth || 720);
-  const H = W < 520 ? 300 : 380, L = 68, R = 14, T = 16, B = 34;
+  const H = W < 520 ? 300 : 380, L = 68, R = 28, T = 16, B = 34;
   const plotW = W - L - R, plotH = H - T - B;
   const x0 = pts[0][0], x1 = pts[pts.length - 1][0], fullSpan = Math.max(1, x1 - x0);
   const viewKey = `${label}|${pts.length}|${x0}|${x1}`;
@@ -140,7 +140,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       const r = svg.getBoundingClientRect();
       tip.innerHTML = `<b>${fmtPrice(p[1])}</b><span>${fmtDate(p[0], true)} · </span><span class="${chg >= 0 ? 'pct-up' : 'pct-down'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
       const half = (tip.offsetWidth || 144) / 2;
-      tip.style.left = clamp(X(p[0]) / W * r.width, L / W * r.width + half + 4, Math.max(L / W * r.width + half + 4, (W - R) / W * r.width - half - 4)) + 'px';
+      tip.style.left = clamp(X(p[0]) / W * r.width, L / W * r.width + half + 12, Math.max(L / W * r.width + half + 12, (W - R) / W * r.width - half - 12)) + 'px';
       tip.style.top = clamp(Y(p[1]) / H * r.height, (tip.offsetHeight || 54) + 18, r.height) + 'px';
       tip.classList.add('on');
     } else tip.classList.remove('on');
@@ -192,7 +192,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       nowHalo.setAttribute('cx', nx.toFixed(1)); nowHalo.setAttribute('cy', ny.toFixed(1));
       const r = svg.getBoundingClientRect();
       const chipHalf = (nowChip.offsetWidth || 96) / 2;
-      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, (r.width ? L / W * r.width : L) + chipHalf + 4, Math.max((r.width ? L / W * r.width : L) + chipHalf + 4, (r.width ? (W - R) / W * r.width : W - R) - chipHalf - 4)) + 'px';
+      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, (r.width ? L / W * r.width : L) + chipHalf + 12, Math.max((r.width ? L / W * r.width : L) + chipHalf + 12, (r.width ? (W - R) / W * r.width : W - R) - chipHalf - 12)) + 'px';
       nowChip.style.top = (r.height ? clamp(ny / H * r.height, (nowChip.offsetHeight || 28) + 18, r.height) : ny) + 'px';
     }
     show(idx, false);
