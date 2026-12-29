@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://cryptobros-maps.vercel.app/altcoin-cases/pancakeswap/">
 <link rel="stylesheet" href="/assets/css/style.css?v=20261228odo2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
 <style>
 .alt-kd{position:relative;overflow:hidden}
@@ -20,8 +20,8 @@
 .alt-info{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid currentColor;font-size:10px;font-style:italic;font-weight:700;cursor:help;position:relative;flex:none;vertical-align:2px}
 .alt-info::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);width:220px;padding:9px 11px;border-radius:10px;background:#0B0F17;border:1px solid rgba(255,255,255,.16);color:#E4E4E7;font:500 12px/1.45 Inter,sans-serif;font-style:normal;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5;text-align:left}
 .alt-info:hover::after,.alt-info:focus-visible::after{opacity:1}
-.alt-timeline{list-style:none;margin:20px 0 2px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.alt-tl{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.alt-timeline{list-style:none;margin:20px 0 2px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.alt-tl{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;text-align:center;padding:0 6px}
 .alt-rail{display:flex;width:28px;flex:none;flex-direction:column;align-items:center}
 .alt-node{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#11141B;border:1px solid rgba(255,255,255,.15);flex:none;position:relative;z-index:1}
 .alt-dot{width:10px;height:10px;border-radius:50%;background:#3B82F6;box-shadow:0 0 10px rgba(59,130,246,.65)}
@@ -29,30 +29,19 @@
 .alt-tl.is-peak .alt-node{background:#3B82F6;border-color:transparent;color:#fff;box-shadow:0 0 16px rgba(59,130,246,.5)}
 .alt-node svg{width:14px;height:14px}
 .alt-connector{display:none}
-@media (min-width:768px){
-.alt-tl:not(:last-child)::after{content:"";position:absolute;top:13.5px;left:36px;right:-10px;border-top:1.5px dashed rgba(255,255,255,.2)}
+.alt-tl:not(:last-child)::after{content:"";position:absolute;top:13.5px;left:calc(50% + 14px);right:calc(-50% + 14px);border-top:1.5px dashed rgba(255,255,255,.2)}
 .alt-tl:nth-child(2):not(:last-child)::after{border-top-color:rgba(59,130,246,.65)}
 .alt-tl.is-verified:nth-child(2)::after{border-top-style:solid;border-top-color:#3B82F6}
-}
-.alt-tl-body{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:28px}
+.alt-tl-body{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;min-height:28px}
 .alt-tl-body strong{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
 .alt-tl.is-unverified .alt-tl-body strong{color:var(--muted)}
-.alt-tl-label{font-family:Inter,sans-serif;color:var(--muted);font-size:13.5px;white-space:nowrap}
-.alt-peak-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border-radius:12px;border:1px solid rgba(59,130,246,.3);background:rgba(59,130,246,.08);padding:10px 14px;box-sizing:border-box}
-.alt-peak-stack{display:flex;flex-direction:column;gap:1px}
+.alt-tl-label{font-family:Inter,sans-serif;color:var(--muted);font-size:13.5px;font-weight:700;white-space:nowrap}
+.alt-peak-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;width:100%;border-radius:12px;border:1px solid rgba(59,130,246,.3);background:rgba(59,130,246,.08);padding:10px 14px;box-sizing:border-box}
+.alt-peak-stack{display:flex;flex-direction:column;align-items:center;gap:1px}
 .alt-peak-stack small{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#60A5FA;font-weight:700}
 .alt-peak-stack strong{font-family:"JetBrains Mono",monospace;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
 .alt-peak-pill{border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(11,15,23,.7);padding:4px 10px;font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:767px){
-.alt-timeline{grid-template-columns:1fr;gap:0;margin-top:16px}
-.alt-tl{flex-direction:row;align-items:stretch;gap:14px}
-.alt-rail{align-self:stretch}
-.alt-connector{display:block;width:0;flex:1;margin:4px 0;border-left:1.5px dashed rgba(255,255,255,.2)}
-.alt-connector.is-dashed-blue{border-left-color:rgba(59,130,246,.65)}
-.alt-connector.is-solid-blue{border-left-style:solid;border-left-color:#3B82F6}
-.alt-tl-body{padding:3px 0 22px}
-.alt-peak-card{margin-bottom:2px}
-}
+@media (max-width:767px){.alt-tl-body strong{font-size:13px}.alt-tl-label{font-size:12px;white-space:normal}.alt-peak-pill{font-size:12.5px}}
 :root[data-theme="light"] .alt-snapshot-pill{background:#fff;border-color:rgba(0,0,0,.1)}
 :root[data-theme="light"] .alt-node{background:#fff;border-color:rgba(0,0,0,.15)}
 :root[data-theme="light"] .alt-dot{background:#1D4ED8;box-shadow:0 0 10px rgba(29,78,216,.5)}
@@ -109,7 +98,7 @@
 .alt-founder-person img,.alt-founder-mono{width:52px;height:52px;border-radius:50%;flex:none;object-fit:cover}
 .alt-founder-mono{display:grid;place-items:center;background:var(--surface-2,#1c2333);font-weight:800;font-size:19px}
 .alt-founder-person strong{font-size:18px;display:block}
-.alt-founder-person small{color:var(--muted)}
+.alt-founder-person small{color:var(--muted);display:block;line-height:1.4}
 .alt-founder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0 4px}
 .alt-founder-card{border:1px solid var(--border);border-radius:16px;padding:16px;background:var(--surface-2,rgba(127,127,127,.06))}
 .alt-founder-card .alt-founder-person{margin:0 0 12px;align-items:flex-start}
@@ -124,6 +113,11 @@
 .alt-founder-x{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;color:var(--ink);font-size:12.5px;font-weight:650;text-decoration:none}
 .alt-founder-x svg{width:12px;height:12px;flex:none}
 .alt-founder-x:hover{border-color:var(--chart-1,#3b82f6);color:var(--chart-1,#3b82f6)}
+.alt-fact-row{padding:2px 0}
+.alt-fact-year{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.alt-founder-socials{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:10px}
+.alt-founder-socials .alt-founder-x{margin-top:0}
+.alt-founder-li svg{width:13px;height:13px;color:#0a66c2}
 .alt-orgs{display:inline-flex;gap:4px;flex:none;margin-top:1px}
 .alt-org{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;border:1px solid var(--border);background:#fff;overflow:hidden}
 .alt-org img{width:17px;height:17px;object-fit:contain;display:block}
@@ -138,12 +132,11 @@
 .alt-ft-card{flex:1;min-width:0;border:1px solid var(--border);border-radius:14px;padding:13px 15px;display:flex;gap:10px;align-items:flex-start}
 .alt-ft-card small{color:var(--muted);display:block;margin-top:3px}
 .alt-ft-now{margin-left:auto;flex:none;background:linear-gradient(90deg,#2563eb,#0ea5a4);color:#fff;border-radius:999px;padding:5px 14px;font-weight:750;font-size:13px}
-.alt-founded-tge{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:12px}
-.alt-ftge-cell{padding:13px 16px;display:grid;gap:3px;min-width:0}
-.alt-ftge-cell+.alt-ftge-cell{border-left:1px solid var(--border)}
+.alt-founded-tge{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.alt-ftge-cell{padding:13px 16px;display:grid;gap:3px;min-width:0;background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius-sm)}
 .alt-ftge-l{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
 .alt-ftge-cell strong{font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.alt-transition{display:flex;align-items:center;justify-content:center;gap:14px;border:1px solid var(--border);border-radius:14px;padding:11px 16px;margin-top:12px;flex-wrap:wrap}
+.alt-transition{display:flex;align-items:center;justify-content:flex-start;gap:10px;border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin-top:9px;flex-wrap:wrap;font-size:13.5px;font-weight:650;background:var(--surface,transparent)}
 .alt-trans-side{display:inline-flex;align-items:center;gap:8px;font-weight:700}
 .alt-trans-side img{width:22px;height:22px;border-radius:50%;object-fit:cover;background:#fff}
 .alt-trans-arrow{color:var(--muted);font-weight:800}
@@ -161,10 +154,10 @@
 <div class="doc-meta"><span class="pill"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6Z"/><path d="M5 21h14"/></svg>#49 by peak</span><span class="pill ghost"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 6 6 4-4 6 7"/><path d="M14 16h6v-6"/></svg>Below now</span><span class="pill ghost"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg>DeFi DEX</span><span class="pill ghost"><img class="pill-logo" src="/assets/img/chains/bnb.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">BNB Chain</span></div>
 </header>
 <section class="panel doc-section"><h2>Summary</h2>
-<div class="doc-prose"><p>PancakeSwap ($CAKE) is a defi dex project on BNB Chain, launched 2020-09. It is in Altcoin Cases because its market cap verifiably crossed $1B, peaking at $6.75B in 2021-04-30 (Reported ATH mcap). At the 29 Dec 2026 snapshot it stood at $469.6M (-93.0% from peak), status Below now.</p></div>
-<div class="detail-stats case-facts"><div class="stat"><span class="stat-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg>Category</span><span class="stat-v">DeFi DEX</span></div><div class="stat"><span class="stat-l"><img class="pill-logo" src="/assets/img/chains/bnb.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Chain</span><span class="stat-v"><img class="pill-logo" src="/assets/img/chains/bnb.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">BNB Chain</span></div><div class="stat"><span class="stat-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 6 6 4-4 6 7"/><path d="M14 16h6v-6"/></svg>Status</span><span class="stat-v">Below now</span></div><div class="stat"><span class="stat-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="m7 14 4-4 3 3 5-6"/></svg>Peak</span><span class="stat-v">$6.75B</span><small>Apr 30, 2021</small></div></div><div class="alt-founded-tge"><div class="alt-ftge-cell"><span class="alt-ftge-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Founded</span><strong>—</strong></div><div class="alt-ftge-cell"><span class="alt-ftge-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15c5-3.5 6.5-8.5 6.5-12.5C15 2.5 9.5 4 6 9.5L3.5 12l3.5-.5c.5 1.5 1.5 2.5 3 3l-.5 3.5Z"/><circle cx="14" cy="8" r="1.8"/><path d="M5 15c-1.5 1-2.5 3.5-2.5 6 2.5 0 5-1 6-2.5"/></svg>TGE</span><strong>—</strong></div></div></section>
+<div class="doc-prose"><p>PancakeSwap ($CAKE) is a defi dex project on BNB Chain, launched 2020-09. It is in Altcoin Cases because its market cap verifiably crossed $1B, peaking at $6.75B in 2021-04-30 (Reported ATH mcap Crossed $1B = first daily close ≥$1B (CMC historical market cap).). At the 29 Dec 2026 snapshot it stood at $469.6M (-93.0% from peak), status Below now.</p></div>
+<div class="alt-founded-tge"><div class="alt-ftge-cell"><span class="alt-ftge-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Founded</span><strong>—</strong></div><div class="alt-ftge-cell"><span class="alt-ftge-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15c5-3.5 6.5-8.5 6.5-12.5C15 2.5 9.5 4 6 9.5L3.5 12l3.5-.5c.5 1.5 1.5 2.5 3 3l-.5 3.5Z"/><circle cx="14" cy="8" r="1.8"/><path d="M5 15c-1.5 1-2.5 3.5-2.5 6 2.5 0 5-1 6-2.5"/></svg>TGE</span><strong>—</strong></div></div><div class="detail-stats case-facts"><div class="stat"><span class="stat-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg>Category</span><span class="stat-v">DeFi DEX</span></div><div class="stat"><span class="stat-l"><img class="pill-logo" src="/assets/img/chains/bnb.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Chain</span><span class="stat-v"><img class="pill-logo" src="/assets/img/chains/bnb.svg" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">BNB Chain</span></div><div class="stat"><span class="stat-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 6 6 4-4 6 7"/><path d="M14 16h6v-6"/></svg>Status</span><span class="stat-v">Below now</span></div><div class="stat"><span class="stat-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="m7 14 4-4 3 3 5-6"/></svg>Peak</span><span class="stat-v">$6.75B</span><small>Apr 30, 2021</small></div></div></section>
 
-<section class="panel doc-section alt-kd"><div class="alt-kd-head"><h2>Key dates</h2><span class="alt-snapshot-pill">Snapshot · Dec 29 <span class="alt-info" tabindex="0" role="note" aria-label="Dated snapshot, not live prices" data-tip="Dated snapshot, not live prices">i</span></span></div>
+<section class="panel doc-section alt-kd"><div class="alt-kd-head"><h2>Key dates</h2></div>
 <ol class="alt-timeline">
 <li class="alt-tl is-verified"><span class="alt-rail"><span class="alt-node" aria-hidden="true"><span class="alt-dot"></span></span><span class="alt-connector is-dashed-slate" aria-hidden="true"></span></span><div class="alt-tl-body"><strong>Sep 2020</strong><span class="alt-tl-label">Launch</span></div></li>
 <li class="alt-tl is-verified"><span class="alt-rail"><span class="alt-node" aria-hidden="true"><span class="alt-dot"></span></span><span class="alt-connector is-solid-blue" aria-hidden="true"></span></span><div class="alt-tl-body"><strong>Feb 17, 2021</strong><span class="alt-tl-label">Crossed $1B</span></div></li>
@@ -185,7 +178,7 @@
 <script type="application/json" id="altProfile">{"coingeckoId":"pancakeswap-token","fundingRounds":[],"raisedBy":null,"founderTimeline":[],"tokenomics":[],"athPriceUsd":null,"athDate":null,"symbol":"CAKE","peakMarketCapUsd":6750000000,"peakDate":"2021-04-30"}</script>
 <div id="altPrice"></div>
 <section class="panel source-panel"><div><h2>Sources</h2></div>
-<div class="alt-sources"><a class="alt-source" href="https://www.coinlore.com/coin/pancakeswap" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coinlore.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>coinlore.com</span></a><a class="alt-source" href="https://www.coingecko.com/" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coingecko.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>coingecko.com</span></a></div></section>
+<div class="alt-sources"><a class="alt-source" href="https://www.coinlore.com/coin/pancakeswap" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coinlore.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>coinlore.com</span></a><a class="alt-source" href="https://www.coingecko.com/" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coingecko.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>coingecko.com</span></a><a class="alt-source" href="https://coinmarketcap.com/currencies/pancakeswap/" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coinmarketcap.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>coinmarketcap.com</span></a></div></section>
 <nav class="alt-prevnext" aria-label="More altcoin cases">
 <a class="alt-pn prev" href="/altcoin-cases/bitcoin-sv/" aria-label="Previous case Bitcoin SV"><span class="alt-pn-arrow">←</span><img src="https://coin-images.coingecko.com/coins/images/6799/large/BSV.png?1696507128" alt="" width="30" height="30" loading="lazy" onerror="this.remove()"><span>$BSV</span></a>
 <a class="alt-pn next" href="/altcoin-cases/waves/" aria-label="Next case Waves"><img src="https://coin-images.coingecko.com/coins/images/425/large/waves.png?1696501700" alt="" width="30" height="30" loading="lazy" onerror="this.remove()"><span>$WAVES</span><span class="alt-pn-arrow">→</span></a>

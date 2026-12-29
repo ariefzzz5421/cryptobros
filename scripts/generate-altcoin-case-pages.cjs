@@ -147,8 +147,8 @@ const template = (r, i) => {
 .alt-info{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid currentColor;font-size:10px;font-style:italic;font-weight:700;cursor:help;position:relative;flex:none;vertical-align:2px}
 .alt-info::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);width:220px;padding:9px 11px;border-radius:10px;background:#0B0F17;border:1px solid rgba(255,255,255,.16);color:#E4E4E7;font:500 12px/1.45 Inter,sans-serif;font-style:normal;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5;text-align:left}
 .alt-info:hover::after,.alt-info:focus-visible::after{opacity:1}
-.alt-timeline{list-style:none;margin:20px 0 2px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.alt-tl{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.alt-timeline{list-style:none;margin:20px 0 2px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.alt-tl{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;text-align:center;padding:0 6px}
 .alt-rail{display:flex;width:28px;flex:none;flex-direction:column;align-items:center}
 .alt-node{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#11141B;border:1px solid rgba(255,255,255,.15);flex:none;position:relative;z-index:1}
 .alt-dot{width:10px;height:10px;border-radius:50%;background:#3B82F6;box-shadow:0 0 10px rgba(59,130,246,.65)}
@@ -156,30 +156,19 @@ const template = (r, i) => {
 .alt-tl.is-peak .alt-node{background:#3B82F6;border-color:transparent;color:#fff;box-shadow:0 0 16px rgba(59,130,246,.5)}
 .alt-node svg{width:14px;height:14px}
 .alt-connector{display:none}
-@media (min-width:768px){
-.alt-tl:not(:last-child)::after{content:"";position:absolute;top:13.5px;left:36px;right:-10px;border-top:1.5px dashed rgba(255,255,255,.2)}
+.alt-tl:not(:last-child)::after{content:"";position:absolute;top:13.5px;left:calc(50% + 14px);right:calc(-50% + 14px);border-top:1.5px dashed rgba(255,255,255,.2)}
 .alt-tl:nth-child(2):not(:last-child)::after{border-top-color:rgba(59,130,246,.65)}
 .alt-tl.is-verified:nth-child(2)::after{border-top-style:solid;border-top-color:#3B82F6}
-}
-.alt-tl-body{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:28px}
+.alt-tl-body{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;min-height:28px}
 .alt-tl-body strong{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
 .alt-tl.is-unverified .alt-tl-body strong{color:var(--muted)}
 .alt-tl-label{font-family:Inter,sans-serif;color:var(--muted);font-size:13.5px;font-weight:700;white-space:nowrap}
-.alt-peak-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border-radius:12px;border:1px solid rgba(59,130,246,.3);background:rgba(59,130,246,.08);padding:10px 14px;box-sizing:border-box}
-.alt-peak-stack{display:flex;flex-direction:column;gap:1px}
+.alt-peak-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;width:100%;border-radius:12px;border:1px solid rgba(59,130,246,.3);background:rgba(59,130,246,.08);padding:10px 14px;box-sizing:border-box}
+.alt-peak-stack{display:flex;flex-direction:column;align-items:center;gap:1px}
 .alt-peak-stack small{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#60A5FA;font-weight:700}
 .alt-peak-stack strong{font-family:"JetBrains Mono",monospace;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
 .alt-peak-pill{border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(11,15,23,.7);padding:4px 10px;font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:767px){
-.alt-timeline{grid-template-columns:1fr;gap:0;margin-top:16px}
-.alt-tl{flex-direction:row;align-items:stretch;gap:14px}
-.alt-rail{align-self:stretch}
-.alt-connector{display:block;width:0;flex:1;margin:4px 0;border-left:1.5px dashed rgba(255,255,255,.2)}
-.alt-connector.is-dashed-blue{border-left-color:rgba(59,130,246,.65)}
-.alt-connector.is-solid-blue{border-left-style:solid;border-left-color:#3B82F6}
-.alt-tl-body{padding:3px 0 22px}
-.alt-peak-card{margin-bottom:2px}
-}
+@media (max-width:767px){.alt-tl-body strong{font-size:13px}.alt-tl-label{font-size:12px;white-space:normal}.alt-peak-pill{font-size:12.5px}}
 :root[data-theme="light"] .alt-snapshot-pill{background:#fff;border-color:rgba(0,0,0,.1)}
 :root[data-theme="light"] .alt-node{background:#fff;border-color:rgba(0,0,0,.15)}
 :root[data-theme="light"] .alt-dot{background:#1D4ED8;box-shadow:0 0 10px rgba(29,78,216,.5)}
@@ -295,7 +284,7 @@ ${metaPills(r, i)}
 <div class="doc-prose"><p>${esc(r.summary || `${r.name} ($${r.symbol}) is a ${String(r.category).toLowerCase()} project on ${r.chain}, launched ${r.launchDate || '—'}. It is in Altcoin Cases because its market cap verifiably crossed $1B, peaking at ${fmt(r.peakMarketCapUsd)}${r.peakDate ? ' in ' + r.peakDate : ''} (${r.basis || 'sourced peak market cap'}). At the ${data.snapshot || '—'} snapshot it stood at ${fmt(r.currentMarketCapUsd)} (${dd} from peak), status ${statusOf(r)}.`)}</p></div>
 ${summaryStats(r)}</section>
 ${founderSection(r)}
-<section class="panel doc-section alt-kd"><div class="alt-kd-head"><h2>Key dates</h2><span class="alt-snapshot-pill">Snapshot · ${esc(fmtSnap(data.snapshot))} <span class="alt-info" tabindex="0" role="note" aria-label="Dated snapshot, not live prices" data-tip="Dated snapshot, not live prices">i</span></span></div>
+<section class="panel doc-section alt-kd"><div class="alt-kd-head"><h2>Key dates</h2></div>
 ${timeline}</section>
 <section class="panel doc-section"><h2>Key market facts</h2>
 <div class="detail-stats case-facts">
