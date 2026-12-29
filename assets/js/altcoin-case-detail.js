@@ -177,7 +177,7 @@ if (el && raw) {
     </div>`;
   const priceHtml = p.coingeckoId
     ? `<section class="panel doc-section"><div class="alt-price-title-row"><h2>Price history</h2><label class="alt-range-box">${icon(ICONS.clock)}<select id="altTfSelect" aria-label="Chart timeframe"><option value="7">1W</option><option value="30">30D</option><option value="90">90D</option><option value="365">1Y</option><option value="1825">5Y</option><option value="max" selected>MAX</option></select></label></div>${priceSummary}
-      <div id="altPriceChart"><p class="panel-sub">Loading price history…</p></div>
+      <div id="altPriceChart"><p class="panel-sub">Loading snapshot…</p></div>
       <div class="alt-price-footer">${cgSource}</div></section>`
     : `<section class="panel doc-section"><h2>Price history</h2>${priceSummary}
       <p class="panel-sub">Live price unavailable — not listed on CoinGecko. Peak above is sourced.</p></section>`;
@@ -238,66 +238,43 @@ if (el && raw) {
     el.querySelector('.alt-tok-wrap')?.addEventListener('pointerleave',()=>set(null));
   }
 
-  /* Price chart */
+  /* Price chart — snapshot-first: visitor loads read only the static
+     same-origin snapshot (data/price-snapshots/<slug>.json, refreshed
+     daily by scripts/refresh-price-snapshots.mjs). Zero runtime
+     CoinGecko/Kraken calls, so a 429/hang can never stick the card. */
   const chartEl = document.getElementById('altPriceChart');
   if (chartEl && p.coingeckoId) {
+    const slug = location.pathname.split('/').filter(Boolean).pop();
+    let snap = null;
     const draw = async days => {
-      chartEl.innerHTML = '<p class="panel-sub">Loading price history…</p>';
       try {
-        /* MAX/5Y: CoinGecko public API caps history at 365d, so use Kraken
-           15-day candles (monthly-scale, back to listing) for the long view;
-           fall back to CoinGecko 365d honestly when the pair is not on Kraken. */
-        const krakenHist = async () => {
-          const pairMap = {BTC:'XBTUSD',DOGE:'XDGUSD'};
-          const pair = pairMap[p.symbol] || ((p.symbol||'') + 'USD');
-          const r = await fetch(`https://api.kraken.com/0/public/OHLC?pair=${pair}&interval=21600`);
+        if (!snap) {
+          const r = await fetch(`/data/price-snapshots/${slug}.json`, { signal: AbortSignal.timeout(10000) });
           if (!r.ok) throw 0;
-          const j = await r.json();
-          const rows = j.result && Object.values(j.result).find(Array.isArray);
-          if (!rows || rows.length < 24) throw 0;
-          let prices = rows.map(c=>[c[0]*1000, parseFloat(c[4])]).filter(x=>x[1]>0);
-          if (days !== 'max') { const cut = Date.now() - days*864e5; prices = prices.filter(x=>x[0]>=cut); }
-          if (prices.length < 12) throw 0;
-          return {prices, src:'Kraken'};
-        };
-        const cgHist = async d => {
-          const r = await fetch(`https://api.coingecko.com/api/v3/coins/${p.coingeckoId}/market_chart?vs_currency=usd&days=${d}`);
-          if (!r.ok) throw 0;
-          const j = await r.json();
-          return {prices:j.prices||[], src:'CoinGecko'};
-        };
-        const [hist, live] = await Promise.all([
-          (days==='max'||days>365) ? krakenHist().catch(()=>cgHist(365)) : cgHist(days),
-          fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${p.coingeckoId}`).then(r=>r.json()).catch(()=>null),
-        ]);
+          snap = await r.json();
+        }
         const srcEl = document.getElementById('altPriceSrc');
-        if (srcEl) srcEl.textContent = 'Source · ' + hist.src;
-        const pts = (hist.prices||[]).filter((_,i,a)=>i%Math.ceil(a.length/360)===0||i===a.length-1);
-        if (!pts.length) throw 0;
-        const mkt = Array.isArray(live) ? live[0] : null;
-        const livePx = mkt?.current_price;
-        if (p.athPriceUsd == null && mkt?.ath != null) { p.athPriceUsd = mkt.ath; p.athDate = (mkt.ath_date||'').slice(0,10) || null;
-          const ah = document.getElementById('altAthPrice');
-          if (ah) ah.innerHTML = athVal(); }
-        const lp = document.getElementById('altLivePrice'); if (lp) lp.textContent = price(livePx ?? pts[pts.length-1][1]);
-        const fn = document.getElementById('altFactNow'); if (fn) fn.textContent = price(livePx ?? pts[pts.length-1][1]);
+        if (srcEl) srcEl.textContent = `Snapshot · ${String(snap.capturedAt||'').slice(0,10)} · Source · ${snap.source||'CoinGecko'}`;
+        const daily = snap.seriesDaily?.length ? snap.seriesDaily : snap.series;
+        let data = (days === 'max' || days > 365) ? snap.series : daily;
+        if (days !== 'max') { const cut = new Date(Date.now() - days*864e5).toISOString().slice(0,10); data = data.filter(x => x.time >= cut); }
+        if (!data || data.length < 2) throw 0;
+        if (p.athPriceUsd == null && snap.athPriceUsd != null) { p.athPriceUsd = snap.athPriceUsd; p.athDate = snap.athDate || null;
+          const ah = document.getElementById('altAthPrice'); if (ah) ah.innerHTML = athVal(); }
+        const livePx = snap.currentPriceUsd ?? data[data.length-1].value;
+        const lp = document.getElementById('altLivePrice'); if (lp) lp.textContent = price(livePx);
+        const fn = document.getElementById('altFactNow'); if (fn) fn.textContent = price(livePx);
         const fa = document.getElementById('altFactAth'); if (fa && p.athPriceUsd != null) fa.textContent = price(p.athPriceUsd);
         const ch = document.getElementById('altLiveChange');
-        if (ch && Number.isFinite(mkt?.price_change_percentage_24h)) { const v=mkt.price_change_percentage_24h; ch.textContent=`${v>=0?'+':''}${v.toFixed(2)}% 24h`; ch.style.color=v>=0?'#22c55e':'#ef4444'; }
-        /* TradingView Lightweight Charts v5 (standalone CDN, pinned) */
+        if (ch && Number.isFinite(snap.change24hPct)) { const v = snap.change24hPct; ch.textContent = `${v>=0?'+':''}${v.toFixed(2)}% 24h`; ch.style.color = v>=0 ? '#22c55e' : '#ef4444'; }
         if (!window.LightweightCharts) {
           await new Promise((res, rej) => { const sc = document.createElement('script');
             sc.src = 'https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js';
             sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
         }
         const LC = window.LightweightCharts;
-        const byDay = new Map();
-        for (const [t, v] of pts) byDay.set(new Date(t).toISOString().slice(0,10), v);
-        const data = [...byDay.entries()].map(([time, value]) => ({ time, value }));
-        if (data.length < 2) throw 0;
         chartEl.innerHTML = '<div id="altLwChart" style="width:100%;height:420px"></div>';
         const cs = getComputedStyle(document.documentElement);
-        const ink = cs.getPropertyValue('--ink').trim() || '#e8eaf0';
         const muted = cs.getPropertyValue('--muted').trim() || '#8b93a7';
         const border = cs.getPropertyValue('--border').trim() || 'rgba(255,255,255,.1)';
         const accent = cs.getPropertyValue('--chart-1').trim() || '#3b82f6';
@@ -336,15 +313,16 @@ if (el && raw) {
             lineWidth: 1, lineStyle: LC.LineStyle.Dashed, axisLabelVisible: true,
             title: `ATH ${price(p.athPriceUsd)}${p.athDate ? ' · ' + p.athDate.slice(0,4) : ''}` });
         }
-        const lv = livePx ?? data[data.length-1].value;
         markers.push({ time: t1, position: 'aboveBar', shape: 'circle', color: '#22c55e' });
         LC.createSeriesMarkers(series, markers);
-        series.createPriceLine({ price: lv, color: '#22c55e', lineWidth: 1,
-          lineStyle: LC.LineStyle.Dotted, axisLabelVisible: true, title: 'Live' });
+        series.createPriceLine({ price: livePx, color: '#22c55e', lineWidth: 1,
+          lineStyle: LC.LineStyle.Dotted, axisLabelVisible: true, title: 'Snapshot' });
         chart.timeScale().fitContent();
-      } catch { chartEl.innerHTML='<p class="panel-sub">Price history unavailable right now — peak above is sourced.</p>'; }
+      } catch { chartEl.innerHTML = '<p class="panel-sub">Price history unavailable right now — peak above is sourced.</p>';
+        const lp = document.getElementById('altLivePrice'); if (lp && lp.textContent === '…') lp.textContent = '—';
+        const fn = document.getElementById('altFactNow'); if (fn && fn.textContent === '…') fn.textContent = '—'; }
     };
-    document.getElementById('altTfSelect')?.addEventListener('change',e=>draw(e.target.value==='max'?'max':+e.target.value));
+    document.getElementById('altTfSelect')?.addEventListener('change', e => draw(e.target.value === 'max' ? 'max' : +e.target.value));
     draw('max');
   }
 }
