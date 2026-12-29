@@ -91,7 +91,10 @@ const metaPills=(r,i)=>`<div class="doc-meta"><span class="pill">${svgIc(CROWN)}
 const summaryStats=(r)=>`<div class="detail-stats case-facts"><div class="stat"><span class="stat-l">${catIcon(r.category)}Category</span><span class="stat-v">${esc(r.category)}</span></div><div class="stat"><span class="stat-l">${chainImg(r)}Chain</span><span class="stat-v">${chainImg(r)}${esc(r.chain)}</span></div><div class="stat"><span class="stat-l">${statusIcon(statusOf(r))}Status</span><span class="stat-v">${esc(statusOf(r))}</span></div><div class="stat"><span class="stat-l">${svgIc(CAT_ICONS.chart)}Peak</span><span class="stat-v">${fmt(r.peakMarketCapUsd)}</span><small>${esc(fmtDate(r.peakDate))}</small></div></div>`;
 const founderSection=(r)=>{const tl=r.founderTimeline||[];const people=r.founders||[];if(!people.length&&!r.founder&&!tl.length)return '';
  const initials=(n)=>String(n).replace(/\([^)]*\)/g,'').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
- const cards=people.length?`<div class="alt-founder-grid">${people.map(f=>`<article class="alt-founder-card"><div class="alt-founder-person"><span class="alt-founder-mono">${esc(initials(f.name))}</span><div><strong>${esc(f.name)}</strong><small>${esc(f.role||('Founder · '+r.name))}</small></div></div><dl class="alt-founder-facts"><div><dt>🎓 Education</dt><dd>${esc(f.education||'—')}</dd></div><div><dt>💼 Before</dt><dd>${esc(f.priorWork||'—')}</dd></div><div><dt>🏆 Track record</dt><dd>${esc(f.trackRecord||'—')}</dd></div></dl></article>`).join('')}</div>`
+ const X_IC='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L2.7 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>';
+ const orgIc=(orgs)=>{const list=(orgs||[]).filter(o=>o&&o.domain);return list.length?`<span class="alt-orgs">${list.map(o=>`<span class="alt-org" title="${esc(o.name||o.domain)}"><img src="https://www.google.com/s2/favicons?domain=${esc(o.domain)}&amp;sz=64" alt="${esc(o.name||o.domain)} logo" width="18" height="18" loading="lazy" onerror="this.parentNode.remove()"></span>`).join('')}</span>`:'';};
+ const fact=(label,orgs,text)=>`<div><dt>${label}</dt><dd>${orgIc(orgs)}<span>${esc(text||'—')}</span></dd></div>`;
+ const cards=people.length?`<div class="alt-founder-grid">${people.map(f=>`<article class="alt-founder-card"><div class="alt-founder-person"><span class="alt-founder-photo"><span class="alt-founder-mono">${esc(initials(f.name))}</span>${f.photo?`<img src="${esc(f.photo)}" alt="${esc(f.name)}" width="52" height="52" loading="lazy" onerror="this.remove()">`:''}</span><div class="alt-founder-id"><strong>${esc(f.name)}</strong><small>${esc(f.role||('Founder · '+r.name))}</small>${f.xHandle?`<a class="alt-founder-x" href="${esc(f.xUrl||('https://x.com/'+f.xHandle))}" target="_blank" rel="noreferrer">${X_IC}<span>@${esc(f.xHandle)}</span></a>`:''}</div></div><dl class="alt-founder-facts">${fact('🎓 Education',f.educationOrgs,f.education)}${fact('💼 Before',f.priorOrgs,f.priorWork)}${fact('🏆 Track record',f.trackOrgs,f.trackRecord)}</dl></article>`).join('')}</div>`
   :`<div class="alt-founder-person"><span class="alt-founder-mono">${esc(String(r.founder||'F').trim()[0].toUpperCase())}</span><div><strong>${esc(r.founder||'Founder')}</strong><small>Founder · ${esc(r.name)}</small></div></div>`;
  const rows=tl.length?`<p class="alt-ft-label">Timeline</p><div class="alt-ft">${tl.map((x,j)=>`<div class="alt-ft-row"><span class="alt-ft-ic">${j===tl.length-1&&r.logo?`<img src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:svgIc(USER_IC)}</span><div class="alt-ft-card"><div><strong>${esc(x.event)}</strong><small>${esc(x.date)}</small></div>${j===tl.length-1?'<span class="alt-ft-now">Now</span>':''}</div></div>`).join('')}</div>`:'';
  return `<section class="panel doc-section"><div class="alt-founder-head"><span class="alt-fh-ic">${svgIc(USER_IC)}</span><h2 style="margin:0">Founder &amp; Track Record</h2></div>${cards}${rows}<p class="doc-note">Sourced founder record only; unknown fields show —, never guessed.</p></section>\n`;};
@@ -232,7 +235,17 @@ const template = (r, i) => {
 .alt-founder-facts{display:grid;gap:10px;margin:0}
 .alt-founder-facts div{border-top:1px solid var(--border);padding-top:9px}
 .alt-founder-facts dt{color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:750;margin-bottom:3px}
-.alt-founder-facts dd{margin:0;line-height:1.45}
+.alt-founder-facts dd{margin:0;line-height:1.45;display:flex;align-items:flex-start;gap:8px}
+.alt-founder-photo{position:relative;width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;background:var(--surface-2,#1c2333)}
+.alt-founder-photo .alt-founder-mono{position:absolute;inset:0;width:100%;height:100%}
+.alt-founder-photo img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.alt-founder-id{min-width:0}
+.alt-founder-x{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;color:var(--ink);font-size:12.5px;font-weight:650;text-decoration:none}
+.alt-founder-x svg{width:12px;height:12px;flex:none}
+.alt-founder-x:hover{border-color:var(--chart-1,#3b82f6);color:var(--chart-1,#3b82f6)}
+.alt-orgs{display:inline-flex;gap:4px;flex:none;margin-top:1px}
+.alt-org{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;border:1px solid var(--border);background:#fff;overflow:hidden}
+.alt-org img{width:17px;height:17px;object-fit:contain;display:block}
 .alt-ft-label{color:var(--muted);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin:18px 0 10px}
 .alt-ft{display:grid;gap:0}
 .alt-ft-row{position:relative;display:flex;gap:14px;padding:0 0 14px 0}

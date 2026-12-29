@@ -116,7 +116,17 @@
 .alt-founder-facts{display:grid;gap:10px;margin:0}
 .alt-founder-facts div{border-top:1px solid var(--border);padding-top:9px}
 .alt-founder-facts dt{color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:750;margin-bottom:3px}
-.alt-founder-facts dd{margin:0;line-height:1.45}
+.alt-founder-facts dd{margin:0;line-height:1.45;display:flex;align-items:flex-start;gap:8px}
+.alt-founder-photo{position:relative;width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;background:var(--surface-2,#1c2333)}
+.alt-founder-photo .alt-founder-mono{position:absolute;inset:0;width:100%;height:100%}
+.alt-founder-photo img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.alt-founder-id{min-width:0}
+.alt-founder-x{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;color:var(--ink);font-size:12.5px;font-weight:650;text-decoration:none}
+.alt-founder-x svg{width:12px;height:12px;flex:none}
+.alt-founder-x:hover{border-color:var(--chart-1,#3b82f6);color:var(--chart-1,#3b82f6)}
+.alt-orgs{display:inline-flex;gap:4px;flex:none;margin-top:1px}
+.alt-org{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;border:1px solid var(--border);background:#fff;overflow:hidden}
+.alt-org img{width:17px;height:17px;object-fit:contain;display:block}
 .alt-ft-label{color:var(--muted);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin:18px 0 10px}
 .alt-ft{display:grid;gap:0}
 .alt-ft-row{position:relative;display:flex;gap:14px;padding:0 0 14px 0}
