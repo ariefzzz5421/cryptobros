@@ -106,19 +106,19 @@ function chart(){
  <path d="${line} L${X(pts.length-1)},${H-P} L${P},${H-P} Z" fill="var(--chart-1,#3b82f6)" opacity=".14"/>
  <path d="${line}" fill="none" stroke="var(--chart-1,#3b82f6)" stroke-width="3" stroke-linejoin="round"/>
  <line id="altChartGuide" y1="${P-8}" y2="${H-P}" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>
- ${pts.map((p,i)=>`<circle data-pt="${i}" cx="${X(i)}" cy="${Y(p.v)}" r="5" fill="var(--chart-1,#3b82f6)"><title>${p.y}: ${p.v} cumulative (+${p.n})</title></circle><text x="${X(i)}" y="${H-10}" text-anchor="middle" fill="var(--muted)" font-size="12">${p.y}</text><text x="${X(i)}" y="${Y(p.v)-12}" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">${p.v}</text>`).join('')}
+ ${pts.map((p,i)=>`<circle data-pt="${i}" cx="${X(i)}" cy="${Y(p.v)}" r="5" fill="var(--chart-1,#3b82f6)"><title>${p.y}: ${p.v} (+${p.n})</title></circle><text x="${X(i)}" y="${H-10}" text-anchor="middle" fill="var(--muted)" font-size="12">${p.y}</text><text x="${X(i)}" y="${Y(p.v)-12}" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">${p.v}</text>`).join('')}
  <circle id="altChartDot" r="8" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity="0"/></svg>
  <div id="altChartTip" class="panel-sub" role="status" aria-live="polite" style="min-height:44px;padding-top:8px"></div>`;
  const svg=$('altChartSvg'),tip=$('altChartTip'),guide=$('altChartGuide'),dot=$('altChartDot');
  const show=i=>{const p=pts[i];guide.setAttribute('x1',X(i));guide.setAttribute('x2',X(i));guide.setAttribute('opacity','.7');
   dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(p.v));dot.setAttribute('opacity','1');
-  tip.innerHTML=`<strong>${p.y}</strong> · <strong>${p.v}</strong> cumulative cases (+${p.n} that year): ${p.coins.map(r=>esc(r.symbol)).join(', ')}`;};
+  tip.innerHTML=`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><strong>${p.y}</strong><strong>${p.v}</strong><span>(+${p.n})</span>${p.coins.map(r=>`<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:999px">${r.logo?`<img src="${esc(r.logo)}" alt="" width="18" height="18" loading="lazy" decoding="async" style="width:18px;height:18px;border-radius:50%;object-fit:cover" onerror="this.remove()">`:''}<span>${esc(r.symbol)}</span></span>`).join('')}</div>`;};
  const pick=e=>{const rect=svg.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*W;
   let best=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(X(i)-x);if(d<bd){bd=d;best=i}});show(best)};
  svg.addEventListener('pointermove',pick);svg.addEventListener('pointerdown',pick);
  svg.addEventListener('pointerleave',()=>{guide.setAttribute('opacity','0');dot.setAttribute('opacity','0')});
  show(pts.length-1);
- $('altChartNote').textContent=`Cumulative verified cases by peak year (exact $1B crossing year where sourced). ${pts[pts.length-1].v} dated of ${DATA.length} cases · snapshot ${window.__ALT_SNAPSHOT||''} · drag / hover / tap the chart`;
+ const note=$('altChartNote');if(note){note.textContent='';note.hidden=true;note.style.display='none'}
 }
 const ROW_ICONS={
  launch:'<path d="M12 15c5-3.5 6.5-8.5 6.5-12.5C15 2.5 9.5 4 6 9.5L3.5 12l3.5-.5c.5 1.5 1.5 2.5 3 3l-.5 3.5Z"/><circle cx="14" cy="8" r="1.8"/><path d="M5 15c-1.5 1-2.5 3.5-2.5 6 2.5 0 5-1 6-2.5"/>',
