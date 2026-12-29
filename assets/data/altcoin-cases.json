@@ -1,10 +1,10 @@
 {
  "snapshot": "29 Dec 2026",
- "coverage": "Verified batch 1: 55 cases. Not exhaustive \u2014 hundreds of altcoins have crossed $1B FDV/mcap historically; exact crossing dates mostly unverified (\u2014). Remaining: long-tail 2017 ICOs, 2021 DeFi/GameFi, 2024-26 launches pending sourced peak prints.",
+ "coverage": "Verified batches 1-4: 140 cases. Not exhaustive — long-tail still pending; exact crossing dates mostly unverified (—). FDV-only crossings excluded (e.g. ONT, ALT, PIXEL, PORTAL).",
  "rejected": [
   {
    "name": "Bitcoin (BTC)",
-   "reason": "Excluded by scope \u2014 not an altcoin."
+   "reason": "Excluded by scope — not an altcoin."
   },
   {
    "name": "USDT / USDC / DAI / USDe / UST",
@@ -16,15 +16,19 @@
   },
   {
    "name": "DOGE / SHIB / PEPE / WIF / BONK etc.",
-   "reason": "Memecoins \u2014 covered by Memecoin Cases."
+   "reason": "Memecoins — covered by Memecoin Cases."
   },
   {
    "name": "ApeCoin (APE)",
    "reason": "Held out: NFT-ecosystem vs meme-adjacent classification pending."
   },
   {
-   "name": "VIRTUAL / BERA / MOVE / CEL",
-   "reason": "Held out of batch 1: peak-mcap source conflicts or exact peak unverified."
+   "name": "ONT / ALT / PIXEL / PORTAL / MODE / IO / BLAST",
+   "reason": "FDV crossed $1B or circulating mcap unverified below $1B — excluded."
+  },
+  {
+   "name": "PENDLE / EIGEN / ETHFI / MANTA / GRASS / KAITO",
+   "reason": "Borderline: contemporaneous circulating supply at peak unverified — held out."
   }
  ],
  "cases": [
@@ -32,7 +36,7 @@
    "name": "Ethereum",
    "symbol": "ETH",
    "launchDate": "2015-07-30",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 583000000000,
    "peakDate": "2025-08",
    "currentMarketCapUsd": 192587276340,
@@ -43,13 +47,18 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Vitalik Buterin (co-founders incl. Gavin Wood, Joseph Lubin, Charles Hoskinson)",
+   "funding": "~$18M public crowdsale, 2014",
+   "profileSources": [
+    "https://ethereum.org/ethereum-history-founder-and-ownership/"
    ]
   },
   {
    "name": "XRP",
    "symbol": "XRP",
    "launchDate": "2013-08",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 210000000000,
    "peakDate": "2025-07",
    "currentMarketCapUsd": 49136507149,
@@ -60,13 +69,20 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Jed McCaleb, Chris Larsen, Arthur Britto (XRP Ledger also David Schwartz)",
+   "vc": "Andreessen Horowitz, Google Ventures, IDG Capital, Lightspeed, SBI Holdings, Tetragon (Ripple Labs investors)",
+   "funding": "Ripple Labs: $9M in 2013 rounds; $32M Series A 2015; $55M Series B 2016; $200M Series C 2019",
+   "profileSources": [
+    "https://legalclarity.org/who-owns-ripple-labs-founders-investors-equity/",
+    "https://microventures.com/microventures-portfolio-company-ripple-labs-history-and-milestones"
    ]
   },
   {
    "name": "BNB",
    "symbol": "BNB",
    "launchDate": "2017-07",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 182000000000,
    "peakDate": "2025-10",
    "currentMarketCapUsd": 60782156045,
@@ -77,13 +93,19 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Changpeng Zhao (CZ), Yi He",
+   "funding": "~$15M BNB ICO, 2017 (Forbes later disputed actual amount raised)",
+   "profileSources": [
+    "https://corpdigest.com/company/binance/founders",
+    "https://cryptoslate.com/report-finds-that-binance-only-distributed-10-of-promised-bnb-tokens-during-ico/"
    ]
   },
   {
    "name": "Solana",
    "symbol": "SOL",
    "launchDate": "2020-03-16",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 78000000000,
    "peakDate": "2021-11",
    "currentMarketCapUsd": 35723499515,
@@ -94,13 +116,20 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Anatoly Yakovenko, Raj Gokal",
+   "vc": "Multicoin Capital, Andreessen Horowitz (a16z), Polychain Capital",
+   "funding": "$20M Series A 2019; $314.15M private token sale 2021",
+   "profileSources": [
+    "https://www.clay.com/dossier/solana-funding",
+    "https://settervc.com/company/solana-labs"
    ]
   },
   {
    "name": "Cardano",
    "symbol": "ADA",
    "launchDate": "2017-09",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 95000000000,
    "peakDate": "2021-09",
    "currentMarketCapUsd": 4631731882,
@@ -111,13 +140,20 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Charles Hoskinson (IOHK co-founded with Jeremy Wood)",
+   "vc": "None pursued for Cardano, per Hoskinson",
+   "funding": "~$62M ADA voucher sale, 2015-early 2017",
+   "profileSources": [
+    "https://en.wikipedia.org/wiki/Charles_Hoskinson",
+    "https://whatiscardano.com/"
    ]
   },
   {
    "name": "TRON",
    "symbol": "TRX",
    "launchDate": "2017",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 36800000000,
    "peakDate": "2024-12",
    "currentMarketCapUsd": 27045447274,
@@ -134,7 +170,7 @@
    "name": "Bitcoin Cash",
    "symbol": "BCH",
    "launchDate": "2017-08-01",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 60000000000,
    "peakDate": "2017-12-20",
    "currentMarketCapUsd": 3705375027,
@@ -145,30 +181,42 @@
    "sources": [
     "https://www.theblock.co/price/bitcoin-cash",
     "https://www.coingecko.com/"
+   ],
+   "founder": "No single founder; Bitcoin ABC led by Amaury Séchet, backed publicly by Roger Ver / Bitmain's Jihan Wu",
+   "funding": "No ICO/token sale at 2017 hard fork",
+   "profileSources": [
+    "https://blockexplorer.cash/blog/who-created-bitcoin-cash",
+    "https://rc.altfins.com/crypto-screener/bch-bitcoin_cash"
    ]
   },
   {
    "name": "Hyperliquid",
    "symbol": "HYPE",
    "launchDate": "2024-11-29",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 20380000000,
    "peakDate": "2026-09-19",
    "currentMarketCapUsd": 16239942756,
    "category": "Perps DEX L1",
    "chain": "Hyperliquid",
    "logo": "https://coin-images.coingecko.com/coins/images/50882/large/hyperliquid.jpg?1729431300",
-   "basis": "Snapshot mcap near ATH; exact peak \u2014",
+   "basis": "Snapshot mcap near ATH; exact peak —",
    "sources": [
     "https://www.geckoscreener.com/blog/hype-coin-hyperliquid-market-cap-status-plans",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Jeff Yan, iliensinc (pseudonymous co-founder)",
+   "vc": "None — self-funded, no external capital",
+   "profileSources": [
+    "https://metlabs.io/en/blog/who-is-jeff-yan-hyperliquid-founder/",
+    "https://metamask.com/news/what-is-hyperliquid"
    ]
   },
   {
    "name": "Chainlink",
    "symbol": "LINK",
    "launchDate": "2017-09",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 21900000000,
    "peakDate": "2021-05",
    "currentMarketCapUsd": 5862297747,
@@ -196,13 +244,19 @@
    "sources": [
     "https://en.cryptonomist.ch/2020/05/11/crypto-market-capitalization-2013/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Charlie Lee",
+   "vc": "None — no ICO or VC funding at launch",
+   "profileSources": [
+    "https://litecoin84.substack.com/p/why-litecoins-decentralization-matters",
+    "https://metlabs.io/en/blog/who-is-charlie-lee-litecoin-creator/"
    ]
   },
   {
    "name": "Stellar",
    "symbol": "XLM",
    "launchDate": "2014-07",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 17100000000,
    "peakDate": "2024-12",
    "currentMarketCapUsd": 3978627976,
@@ -213,13 +267,20 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Jed McCaleb, Joyce Kim",
+   "vc": "Stripe (seed backer)",
+   "funding": "$3M seed from Stripe, 2014",
+   "profileSources": [
+    "https://en.wikipedia.org/wiki/Stellar_(payment_network)",
+    "https://techcrunch.com/2014/07/31/stripe-backs-non-profit-decentralized-payment-network-stellar-from-mt-goxs-original-creator/"
    ]
   },
   {
    "name": "Monero",
    "symbol": "XMR",
    "launchDate": "2014-04-18",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 13200000000,
    "peakDate": "2026-01",
    "currentMarketCapUsd": 7392976022,
@@ -230,13 +291,19 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Launched as BitMonero by pseudonymous 'thankful_for_today' (2014), then community-forked; CryptoNote paper by pseudonymous Nicolas van Saberhagen",
+   "vc": "None — no premine, ICO, or founder allocation; donation/CCS-funded",
+   "profileSources": [
+    "https://whatismonero.com/",
+    "https://www.shironeko.gg/what-is-monero/"
    ]
   },
   {
    "name": "Zcash",
    "symbol": "ZEC",
    "launchDate": "2016-10-28",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 27900000000,
    "peakDate": "2026-09",
    "currentMarketCapUsd": 13940561413,
@@ -247,13 +314,20 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Zooko Wilcox-O'Hearn (Electric Coin Company)",
+   "vc": "Early investors incl. Naval Ravikant, Roger Ver, Erik Voorhees",
+   "funding": "~$3M initial equity financing, 2016",
+   "profileSources": [
+    "https://en.wikipedia.org/wiki/Zcash",
+    "https://en.coinqm.com/news/386871.html"
    ]
   },
   {
    "name": "Polkadot",
    "symbol": "DOT",
    "launchDate": "2020-05-26",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 53200000000,
    "peakDate": "2021-11",
    "currentMarketCapUsd": 888320889,
@@ -264,13 +338,18 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Gavin Wood, Robert Habermeier, Peter Czaban",
+   "funding": "$144.3M ICO Oct 2017; $43M private token sale 2019",
+   "profileSources": [
+    "https://en.wikipedia.org/wiki/Polkadot_(cryptocurrency)"
    ]
   },
   {
    "name": "Avalanche",
    "symbol": "AVAX",
    "launchDate": "2020-09",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 30100000000,
    "peakDate": "2021-11",
    "currentMarketCapUsd": 2505610571,
@@ -281,13 +360,20 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Emin Gün Sirer (Ava Labs, with Kevin Sekniqi, Maofan 'Ted' Yin)",
+   "vc": "Andreessen Horowitz, Polychain Capital, Initialized Capital, Galaxy Digital, Bitmain, Dragonfly, Three Arrows Capital",
+   "funding": "$6M Series A 2019; $12M private sale 2020; $42M public sale 2020; $230M private AVAX sale 2021",
+   "profileSources": [
+    "https://support.avax.network/en/articles/4051487-who-is-ava-labs",
+    "https://en.wikipedia.org/wiki/Avalanche_(blockchain_platform)"
    ]
   },
   {
    "name": "Uniswap",
    "symbol": "UNI",
    "launchDate": "2020-09-16",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 22600000000,
    "peakDate": "2021-05",
    "currentMarketCapUsd": 2799958883,
@@ -304,7 +390,7 @@
    "name": "NEAR Protocol",
    "symbol": "NEAR",
    "launchDate": "2020-09",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 12400000000,
    "peakDate": "2022-01",
    "currentMarketCapUsd": 2904411797,
@@ -315,13 +401,20 @@
    "sources": [
     "https://www.cryptensive.com/dashboards/market-cap-peaks/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Illia Polosukhin, Alexander Skidanov",
+   "vc": "a16z, Pantera Capital, Coinbase Ventures, Multicoin Capital, Three Arrows Capital, Tiger Global",
+   "funding": "$533.7M total raised per DefiLlama ($12.1M 2019; $21.6M 2020; $150M Jan 2022; $350M Apr 2022)",
+   "profileSources": [
+    "https://en.wikipedia.org/wiki/NEAR_(blockchain_platform)",
+    "https://defillama.com/chain/near"
    ]
   },
   {
    "name": "Polygon",
    "symbol": "POL",
    "launchDate": "2019",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 20000000000,
    "peakDate": "2021-12-27",
    "currentMarketCapUsd": 587878667,
@@ -332,13 +425,19 @@
    "sources": [
     "https://milkroad.com/all-time-highs/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Jaynti Kanani, Sandeep Nailwal, Anurag Arjun, Mihailo Bjelic (as Matic Network)",
+   "vc": "Sequoia Capital India (lead), SoftBank Vision Fund 2, Tiger Global, Galaxy Digital, Republic Capital",
+   "funding": "$450M private token sale, Feb 2022",
+   "profileSources": [
+    "https://cointelegraph.com/news/polygon-raises-450m-in-sequoia-led-funding-round"
    ]
   },
   {
    "name": "Aave",
    "symbol": "AAVE",
    "launchDate": "2020-10",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 8000000000,
    "peakDate": "2021-05-18",
    "currentMarketCapUsd": 1488908762,
@@ -355,7 +454,7 @@
    "name": "Terra Classic",
    "symbol": "LUNC",
    "launchDate": "2019",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 41000000000,
    "peakDate": "2022-04-05",
    "currentMarketCapUsd": 190272048,
@@ -383,13 +482,19 @@
    "sources": [
     "https://beincrypto.com/internet-computer-icp-market-value-reaches-45b/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Dominic Williams (DFINITY Foundation)",
+   "vc": "Andreessen Horowitz (a16z crypto), Polychain Capital",
+   "funding": "Over $195M total by Aug 2018 ($61M + $102M rounds in 2018)",
+   "profileSources": [
+    "https://www.edgepedia.org/dfinity"
    ]
   },
   {
    "name": "Filecoin",
    "symbol": "FIL",
    "launchDate": "2020-10",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 15600000000,
    "peakDate": "2021-04-01",
    "currentMarketCapUsd": 362957677,
@@ -400,13 +505,20 @@
    "sources": [
     "https://www.blockchain.com/explorer/assets/fil",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Juan Benet (Protocol Labs)",
+   "vc": "Sequoia Capital, Andreessen Horowitz, Union Square Ventures (presale)",
+   "funding": "$205.8M token sale total incl. $52M advisor presale, 2017",
+   "profileSources": [
+    "https://filecoin.tokyo/en/roadmap",
+    "https://www.coindesk.com/markets/2017/09/07/257-million-filecoin-breaks-all-time-record-for-ico-funding"
    ]
   },
   {
    "name": "EOS / Vaulta",
    "symbol": "A",
    "launchDate": "2017-07",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 20700000000,
    "peakDate": "2018-04-29",
    "currentMarketCapUsd": 91148845,
@@ -423,7 +535,7 @@
    "name": "VeChain",
    "symbol": "VET",
    "launchDate": "2017-08",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 18700000000,
    "peakDate": "2021-04-18",
    "currentMarketCapUsd": 350215045,
@@ -434,13 +546,19 @@
    "sources": [
     "https://cryptoslate.com/coins/vechain/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Sunny Lu, Jay/Zhen Zhang",
+   "vc": "Fenbushi Capital (early); PwC, DNV GL, Haitao Capital, BlockVC, IOSG Ventures (2018)",
+   "funding": "~$20M VEN ICO, 2017",
+   "profileSources": [
+    "https://forklog.com/en/what-is-vechain-and-the-vet-cryptocurrency/"
    ]
   },
   {
    "name": "NEM",
    "symbol": "XEM",
    "launchDate": "2015-03",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 16800000000,
    "peakDate": "2018-01-06",
    "currentMarketCapUsd": 2620000,
@@ -457,7 +575,7 @@
    "name": "IOTA",
    "symbol": "IOTA",
    "launchDate": "2017-06-12",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 14600000000,
    "peakDate": "2017-12-18",
    "currentMarketCapUsd": 110625802,
@@ -468,13 +586,19 @@
    "sources": [
     "https://cryptocoins.top/coin/iota",
     "https://www.coingecko.com/"
+   ],
+   "founder": "David Sønstebø, Dominik Schiener, Sergey Ivancheglo, Serguei Popov",
+   "vc": "Robert Bosch Venture Capital (token investor, amount undisclosed)",
+   "funding": "~1,300 BTC (~$500K) public crowdsale, 2015",
+   "profileSources": [
+    "https://en.wikipedia.org/wiki/IOTA_(technology)"
    ]
   },
   {
    "name": "NEO",
    "symbol": "NEO",
    "launchDate": "2016-10",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 12900000000,
    "peakDate": "2018-01-14",
    "currentMarketCapUsd": 98475019,
@@ -485,13 +609,18 @@
    "sources": [
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Da Hongfei, Erik Zhang (as Antshares)",
+   "funding": "$4.65M ICO, 2016",
+   "profileSources": [
+    "https://en.wikipedia.org/wiki/NEO_(cryptocurrency)"
    ]
   },
   {
    "name": "Ethereum Classic",
    "symbol": "ETC",
    "launchDate": "2016-07-20",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 14800000000,
    "peakDate": "2021-05-06",
    "currentMarketCapUsd": 749016461,
@@ -508,7 +637,7 @@
    "name": "Dash",
    "symbol": "DASH",
    "launchDate": "2014-01",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 11700000000,
    "peakDate": "2017-12-19",
    "currentMarketCapUsd": 368629365,
@@ -519,13 +648,18 @@
    "sources": [
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Evan Duffield",
+   "vc": "None — self-funded via on-chain treasury/block-reward budget",
+   "profileSources": [
+    "https://forklog.com/en/what-is-the-dash-cryptocurrency-and-how-does-it-work/"
    ]
   },
   {
    "name": "Qtum",
    "symbol": "QTUM",
    "launchDate": "2017-05",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 7400000000,
    "peakDate": "2018-01-05",
    "currentMarketCapUsd": 58397701,
@@ -542,7 +676,7 @@
    "name": "Nano",
    "symbol": "XNO",
    "launchDate": "2015-10",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 4490000000,
    "peakDate": "2018-01-01",
    "currentMarketCapUsd": 28000000,
@@ -559,14 +693,14 @@
    "name": "Theta Network",
    "symbol": "THETA",
    "launchDate": "2019-03-15",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 6951000000,
    "peakDate": "2021-08-26",
    "currentMarketCapUsd": 105062184,
    "category": "Media / edge compute",
    "chain": "Theta",
    "logo": "https://coin-images.coingecko.com/coins/images/2538/large/theta-token-logo.png?1696503349",
-   "basis": "Verified snapshot mcap; exact peak \u2014",
+   "basis": "Verified snapshot mcap; exact peak —",
    "sources": [
     "https://www.valuewalk.com/ten-top-nft-protocols-and-tokens/",
     "https://www.coingecko.com/"
@@ -576,7 +710,7 @@
    "name": "Axie Infinity",
    "symbol": "AXS",
    "launchDate": "2020",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 8580000000,
    "peakDate": "2021-11-06",
    "currentMarketCapUsd": 92403130,
@@ -593,7 +727,7 @@
    "name": "The Sandbox",
    "symbol": "SAND",
    "launchDate": "2020",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 7000000000,
    "peakDate": "2021-11-25",
    "currentMarketCapUsd": 79975269,
@@ -610,7 +744,7 @@
    "name": "Decentraland",
    "symbol": "MANA",
    "launchDate": "2017",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 6000000000,
    "peakDate": "2021-11-25",
    "currentMarketCapUsd": 89442099,
@@ -627,7 +761,7 @@
    "name": "Sui",
    "symbol": "SUI",
    "launchDate": "2023-05-03",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 15300000000,
    "peakDate": "2025-01-07",
    "currentMarketCapUsd": 2303565865,
@@ -638,13 +772,20 @@
    "sources": [
     "https://cryptonews.com.au/news/sui-makes-new-all-time-high-moves-to-twelfth-spot-in-market-cap-125587/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Evan Cheng, Sam Blackshear, Adeniyi Abiodun, George Danezis, Kostas Chalkias (Mysten Labs)",
+   "vc": "a16z (Series A lead), FTX Ventures (Series B lead), Jump Crypto, Lightspeed, Coinbase Ventures, Binance Labs, Circle Ventures, Franklin Templeton",
+   "funding": "$336M total: $36M Series A Dec 2021 + $300M Series B Sep 2022",
+   "profileSources": [
+    "https://thedefireport.com/research/the-watch-list-sui",
+    "https://matcha.fm/company/mysten-labs"
    ]
   },
   {
    "name": "Arbitrum",
    "symbol": "ARB",
    "launchDate": "2023-03",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 3900000000,
    "peakDate": "2024-04-02",
    "currentMarketCapUsd": 709741816,
@@ -655,13 +796,20 @@
    "sources": [
     "https://www.altcoinbuzz.io/price/arbitrum",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Steven Goldfeder, Ed Felten, Harry Kalodner (Offchain Labs)",
+   "vc": "Pantera Capital (seed lead), Lightspeed Venture Partners (Series B lead), Polychain Capital, Ribbit Capital, Redpoint Ventures",
+   "funding": "$3.7M seed 2019; $20M Series A 2021; $120M Series B 2021",
+   "profileSources": [
+    "https://forklog.com/en/what-is-arbitrum/",
+    "https://defillama.com/pre-ipo/offchain-labs"
    ]
   },
   {
    "name": "Optimism",
    "symbol": "OP",
    "launchDate": "2022-05-31",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 4510000000,
    "peakDate": "2024-03-06",
    "currentMarketCapUsd": 139259200,
@@ -678,7 +826,7 @@
    "name": "Aptos",
    "symbol": "APT",
    "launchDate": "2022-10",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 2930000000,
    "peakDate": "2023-01-26",
    "currentMarketCapUsd": 295070941,
@@ -689,13 +837,19 @@
    "sources": [
     "https://altcoincompare.com/sui-vs-apt",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Mo Shaikh, Avery Ching (Aptos Labs)",
+   "vc": "a16z, FTX Ventures, Jump Crypto, Multicoin Capital, Binance Labs, Coinbase Ventures",
+   "funding": "$350M in 2022: $200M Mar 2022 + $150M Series A Jul 2022",
+   "profileSources": [
+    "https://www.descubre.vc/en/aptos-labs"
    ]
   },
   {
    "name": "Sei",
    "symbol": "SEI",
    "launchDate": "2023-08",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 2780000000,
    "peakDate": "2024-03-15",
    "currentMarketCapUsd": 195995530,
@@ -706,13 +860,19 @@
    "sources": [
     "https://altcoincompare.com/sei-vs-bnb",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Jayendra Jog, Jeff Feng (Sei Labs)",
+   "vc": "Multicoin Capital, Coinbase Ventures, Delphi Digital, Jump Crypto, Distributed Global, Flow Traders",
+   "funding": "$35M total: $5M seed Aug 2022 + $30M Apr 2023",
+   "profileSources": [
+    "https://blockworks.com/news/sei-labs-crypto-funding-standout"
    ]
   },
   {
    "name": "Celestia",
    "symbol": "TIA",
    "launchDate": "2023-10-31",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 4099999999,
    "peakDate": "2024-02",
    "currentMarketCapUsd": 235198292,
@@ -723,13 +883,19 @@
    "sources": [
     "https://www.shironeko.gg/tia-price-prediction/",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Mustafa Al-Bassam, Ismail Khoffi, John Adler, Nick White",
+   "vc": "Bain Capital Crypto, Polychain Capital, Placeholder, Galaxy, Delphi Digital, Blockchain Capital",
+   "funding": "$55M Series A/B Oct 2022; $100M Sep 2024",
+   "profileSources": [
+    "https://blog.celestia.org/celestia-raises-55m-to-launch-modular-blockchain-network/"
    ]
   },
   {
    "name": "Injective",
    "symbol": "INJ",
    "launchDate": "2020",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 4250000000,
    "peakDate": "2024-03-14",
    "currentMarketCapUsd": 495695345,
@@ -740,13 +906,19 @@
    "sources": [
     "https://altcoincompare.com/inj-vs-ena",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Eric Chen, Albert Chon (Injective Labs, Binance Labs-incubated)",
+   "vc": "Binance Labs, Pantera Capital, Jump Crypto, BH Digital, BlockTower, Hashed, Mark Cuban",
+   "funding": "$2.6M seed 2020; $10M private sale 2021; $40M round Aug 2022",
+   "profileSources": [
+    "https://www.descubre.vc/en/injective-labs"
    ]
   },
   {
    "name": "Ethena",
    "symbol": "ENA",
    "launchDate": "2024-04-02",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 2080000000,
    "peakDate": "2024-04-11",
    "currentMarketCapUsd": 1678395140,
@@ -763,7 +935,7 @@
    "name": "World",
    "symbol": "WLD",
    "launchDate": "2023-07",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 1740000000,
    "peakDate": "2024-03-09",
    "currentMarketCapUsd": 947899681,
@@ -780,7 +952,7 @@
    "name": "Bittensor",
    "symbol": "TAO",
    "launchDate": "2023",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 4520000000,
    "peakDate": "2024-03-07",
    "currentMarketCapUsd": 2079661018,
@@ -797,7 +969,7 @@
    "name": "Mantle",
    "symbol": "MNT",
    "launchDate": "2023-07-17",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 8750000000,
    "peakDate": "2025-10-08",
    "currentMarketCapUsd": 612993551,
@@ -808,13 +980,18 @@
    "sources": [
     "https://altcoincompare.com/mnt-vs-hype",
     "https://www.coingecko.com/"
+   ],
+   "vc": "Bybit (largest backer), Founders Fund, Pantera Capital, Dragonfly Capital, Jump Capital",
+   "funding": "$230M BitDAO private token sale, Jun 2021 (BitDAO merged/rebranded to Mantle 2023)",
+   "profileSources": [
+    "https://www.bitstamp.net/learn/cryptocurrency-guide/what-is-mantle-mnt/"
    ]
   },
   {
    "name": "MANTRA",
    "symbol": "OM",
    "launchDate": "2020",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 6090000000,
    "peakDate": "2025-04",
    "currentMarketCapUsd": 440000000,
@@ -831,14 +1008,14 @@
    "name": "FTX Token",
    "symbol": "FTT",
    "launchDate": "2019",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": 5100000000,
    "peakDate": "2022-11-02",
    "currentMarketCapUsd": 80000000,
    "category": "Exchange token",
    "chain": "Ethereum / Solana",
    "logo": null,
-   "basis": "Circulating value reported pre-collapse; exact peak \u2014",
+   "basis": "Circulating value reported pre-collapse; exact peak —",
    "sources": [
     "https://en.wikipedia.org/wiki/FTX_(company)",
     "https://www.coingecko.com/"
@@ -848,48 +1025,59 @@
    "name": "Cosmos Hub",
    "symbol": "ATOM",
    "launchDate": "2019-03-13",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": null,
    "peakDate": "2021-09-20",
    "currentMarketCapUsd": 495632866,
    "category": "Interoperability",
    "chain": "Cosmos Hub",
    "logo": "https://coin-images.coingecko.com/coins/images/1481/large/cosmos_hub.png?1696502525",
-   "basis": "ATH $44.69 sourced; exact peak mcap \u2014",
+   "basis": "ATH $44.69 sourced; exact peak mcap —",
    "sources": [
     "https://en.wikipedia.org/wiki/Cosmos_(network)",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Jae Kwon, Ethan Buchman (Tendermint / Interchain Foundation)",
+   "funding": "~$17M ATOM ICO Apr 2017; $9M Tendermint Series A 2019",
+   "profileSources": [
+    "https://forklog.com/en/what-is-cosmos-atom/"
    ]
   },
   {
    "name": "Algorand",
    "symbol": "ALGO",
    "launchDate": "2019-06",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": null,
    "peakDate": null,
    "currentMarketCapUsd": 975726298,
    "category": "Smart-contract L1",
    "chain": "Algorand",
    "logo": "https://coin-images.coingecko.com/coins/images/4380/large/download.png?1696504978",
-   "basis": "Exact peak mcap \u2014; >$1B verified in research",
+   "basis": "Exact peak mcap —; >$1B verified in research",
    "sources": [
     "https://en.wikipedia.org/wiki/Algorand",
     "https://www.coingecko.com/"
+   ],
+   "founder": "Silvio Micali",
+   "vc": "Pillar, Union Square Ventures, Slow Ventures, Lemniscap, NGC Ventures",
+   "funding": "$4M seed Feb 2018; $62M Oct 2018; $60M token sale Jun 2019 ($126M total)",
+   "profileSources": [
+    "https://settervc.com/company/algorand"
    ]
   },
   {
    "name": "Starknet",
    "symbol": "STRK",
    "launchDate": "2024-02",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": null,
    "peakDate": "2024-02-20",
    "currentMarketCapUsd": 440402347,
    "category": "ZK L2",
    "chain": "Starknet",
    "logo": "https://coin-images.coingecko.com/coins/images/26433/large/starknet.png?1696525507",
-   "basis": "Exact peak \u2014; ATH price sources conflict",
+   "basis": "Exact peak —; ATH price sources conflict",
    "sources": [
     "https://www.coingecko.com/",
     "https://www.coingecko.com/"
@@ -899,14 +1087,14 @@
    "name": "Jupiter",
    "symbol": "JUP",
    "launchDate": "2024-01-31",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": null,
    "peakDate": "2024-01-31",
    "currentMarketCapUsd": 648569922,
    "category": "DEX aggregator",
    "chain": "Solana",
    "logo": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
-   "basis": "Exact peak \u2014; derived >$1B at launch float",
+   "basis": "Exact peak —; derived >$1B at launch float",
    "sources": [
     "https://gemjournal.de/en/crypto/jupiter/",
     "https://www.coingecko.com/"
@@ -916,14 +1104,14 @@
    "name": "Ondo",
    "symbol": "ONDO",
    "launchDate": "2024-01",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": null,
    "peakDate": "2024-12-15",
    "currentMarketCapUsd": 721391466,
    "category": "RWA",
    "chain": "Ethereum / Solana",
    "logo": "https://coin-images.coingecko.com/coins/images/26580/large/ONDO.png?1696525656",
-   "basis": "Exact peak \u2014; derived >$1B, unlock seam",
+   "basis": "Exact peak —; derived >$1B, unlock seam",
    "sources": [
     "https://marketorbs.com/coins/ondo-finance",
     "https://www.coingecko.com/"
@@ -933,14 +1121,14 @@
    "name": "Pyth Network",
    "symbol": "PYTH",
    "launchDate": "2023-11",
-   "crossedAt": "\u2014",
+   "crossedAt": "—",
    "peakMarketCapUsd": null,
    "peakDate": "2024-03-15",
    "currentMarketCapUsd": 294072373,
    "category": "Oracle",
    "chain": "Solana / multichain",
    "logo": "https://coin-images.coingecko.com/coins/images/31924/large/pyth.png?1701245725",
-   "basis": "Exact peak \u2014; derived >$1B",
+   "basis": "Exact peak —; derived >$1B",
    "sources": [
     "https://www.blockchain.com/explorer/assets/pyth",
     "https://www.coingecko.com/"
@@ -960,6 +1148,1451 @@
    "basis": "Launch float derived approx.",
    "sources": [
     "https://levex.com/en/blog/zk-price-prediction",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Hedera",
+   "symbol": "HBAR",
+   "launchDate": "2019",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 14400000000,
+   "peakDate": "2025-01",
+   "currentMarketCapUsd": 1990000000,
+   "category": "Layer 1",
+   "chain": "Hedera",
+   "logo": null,
+   "basis": "Reported peak mcap Jan 2025 (ATH price 2021, peak mcap later after unlocks)",
+   "sources": [
+    "https://coinpaprika.com/coin/hbar-hedera-hashgraph",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "MultiversX",
+   "symbol": "EGLD",
+   "launchDate": "2019",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 9810000000,
+   "peakDate": "2021-11-23",
+   "currentMarketCapUsd": 76480000,
+   "category": "Layer 1",
+   "chain": "MultiversX",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/multiversx-egld/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Fantom (Sonic)",
+   "symbol": "FTM",
+   "launchDate": "2018-10-30",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 8800000000,
+   "peakDate": "2021-10-28",
+   "currentMarketCapUsd": 69905300,
+   "category": "Layer 1",
+   "chain": "Fantom/Sonic",
+   "logo": null,
+   "basis": "Reported peak near $8.8B",
+   "sources": [
+    "https://coinpaprika.com/coin/ftm-fantom",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Bitcoin Gold",
+   "symbol": "BTG",
+   "launchDate": "2017-10-24",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 7668000000,
+   "peakDate": "2017-12-19",
+   "currentMarketCapUsd": 4530000,
+   "category": "Payments fork",
+   "chain": "Bitcoin Gold",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://digitalcoinprice.com/coins/bitcoin-gold",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Tezos",
+   "symbol": "XTZ",
+   "launchDate": "2018-06-30",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 7380000000,
+   "peakDate": "2021-10-04",
+   "currentMarketCapUsd": 197000000,
+   "category": "Layer 1",
+   "chain": "Tezos",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/tezos/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Bitcoin SV",
+   "symbol": "BSV",
+   "launchDate": "2018-11",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 6790000000,
+   "peakDate": "2021-04-16",
+   "currentMarketCapUsd": 278000000,
+   "category": "Payments fork",
+   "chain": "Bitcoin SV",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/bitcoin-sv/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Waves",
+   "symbol": "WAVES",
+   "launchDate": "2016-04-12",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 6130000000,
+   "peakDate": "2022-03-31",
+   "currentMarketCapUsd": 8190000,
+   "category": "Layer 1",
+   "chain": "Waves",
+   "logo": null,
+   "basis": "Derived ATH $61.30 x 100M circulating",
+   "sources": [
+    "https://coinpaprika.com/coin/waves-waves",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Maker (Sky)",
+   "symbol": "MKR",
+   "launchDate": "2017-01-30",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 5580000000,
+   "peakDate": "2021-05-03",
+   "currentMarketCapUsd": 1010000000,
+   "category": "DeFi governance",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating; current = SKY successor",
+   "sources": [
+    "https://cryptoslate.com/coins/maker/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Holo",
+   "symbol": "HOT",
+   "launchDate": "2018-04-30",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 5550000000,
+   "peakDate": "2021-04-05",
+   "currentMarketCapUsd": 46500000,
+   "category": "Distributed hosting",
+   "chain": "Ethereum/Holochain",
+   "logo": null,
+   "basis": "Derived ATH x near-fixed circulating",
+   "sources": [
+    "https://cryptoslate.com/coins/holo/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "ICON",
+   "symbol": "ICX",
+   "launchDate": "2018-01",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 5020000000,
+   "peakDate": "2018-01-08",
+   "currentMarketCapUsd": 3290000,
+   "category": "Layer 1",
+   "chain": "ICON",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://cryptoslate.com/coins/icon/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Helium",
+   "symbol": "HNT",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 4910000000,
+   "peakDate": "2021-11-12",
+   "currentMarketCapUsd": 30690000,
+   "category": "DePIN",
+   "chain": "Helium/Solana",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/helium/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "THORChain",
+   "symbol": "RUNE",
+   "launchDate": "2019",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 4840000000,
+   "peakDate": "2021-05-19",
+   "currentMarketCapUsd": 158990976,
+   "category": "Cross-chain DEX",
+   "chain": "THORChain",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/thorchain/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Enjin Coin",
+   "symbol": "ENJ",
+   "launchDate": "2017-10-02",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 4200000000,
+   "peakDate": "2021-11-25",
+   "currentMarketCapUsd": 30300000,
+   "category": "Gaming/NFT",
+   "chain": "Ethereum/Enjin",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://coinpaprika.com/coin/enj-enjin-coin",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Lisk",
+   "symbol": "LSK",
+   "launchDate": "2016-04-05",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 4110000000,
+   "peakDate": "2018-01-07",
+   "currentMarketCapUsd": 21900000,
+   "category": "Layer 1",
+   "chain": "Lisk",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://cryptoslate.com/coins/lisk/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Chiliz",
+   "symbol": "CHZ",
+   "launchDate": "2019-07-01",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 3900000000,
+   "peakDate": "2021-03-13",
+   "currentMarketCapUsd": 67110000,
+   "category": "Fan tokens",
+   "chain": "Chiliz Chain",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/chiliz/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Verge",
+   "symbol": "XVG",
+   "launchDate": "2014",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 3810000000,
+   "peakDate": "2017-12-23",
+   "currentMarketCapUsd": 24000000,
+   "category": "Privacy payments",
+   "chain": "Verge",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://coinpaprika.com/coin/xvg-verge",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Decred",
+   "symbol": "DCR",
+   "launchDate": "2016",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 3140000000,
+   "peakDate": "2021-04-16",
+   "currentMarketCapUsd": 134500000,
+   "category": "Layer 1",
+   "chain": "Decred",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/decred/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Siacoin",
+   "symbol": "SC",
+   "launchDate": "2015",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2990000000,
+   "peakDate": "2018-01-06",
+   "currentMarketCapUsd": 24000000,
+   "category": "Storage",
+   "chain": "Sia",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://coinpaprika.com/coin/sc-siacoin",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "OMG Network",
+   "symbol": "OMG",
+   "launchDate": "2017-06-23",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2890000000,
+   "peakDate": "2018-01-08",
+   "currentMarketCapUsd": 4370000,
+   "category": "Layer 2/payments",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://cryptoslate.com/coins/omg-network/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Basic Attention Token",
+   "symbol": "BAT",
+   "launchDate": "2017-05-31",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2850000000,
+   "peakDate": "2021-11-28",
+   "currentMarketCapUsd": 92100000,
+   "category": "Advertising",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Derived approx ATH x capped circulating",
+   "sources": [
+    "https://cryptoslate.com/coins/basic-attention-token/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Populous",
+   "symbol": "PPT",
+   "launchDate": "2017-04-12",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2783000000,
+   "peakDate": "2018-01-27",
+   "currentMarketCapUsd": 5170000,
+   "category": "Invoice financing",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://coinpaprika.com/coin/ppt-populous",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Zilliqa",
+   "symbol": "ZIL",
+   "launchDate": "2018-01-25",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2540000000,
+   "peakDate": "2021-05-06",
+   "currentMarketCapUsd": 19200000,
+   "category": "Layer 1",
+   "chain": "Zilliqa",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/zilliqa/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "BitShares",
+   "symbol": "BTS",
+   "launchDate": "2014-07-19",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2410000000,
+   "peakDate": "2018-01-03",
+   "currentMarketCapUsd": 263900,
+   "category": "DEX platform",
+   "chain": "BitShares",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Status",
+   "symbol": "SNT",
+   "launchDate": "2017-06-21",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2380000000,
+   "peakDate": "2018-01-03",
+   "currentMarketCapUsd": 23600000,
+   "category": "Messaging/wallet",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Stratis (Xertra)",
+   "symbol": "STRAT",
+   "launchDate": "2016-06-14",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2240000000,
+   "peakDate": "2018-01-08",
+   "currentMarketCapUsd": 12600000,
+   "category": "Layer 1",
+   "chain": "Stratis/Xertra",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://coinpaprika.com/coin/strax-stratis",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Nxt",
+   "symbol": "NXT",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2160000000,
+   "peakDate": "2017-12-23",
+   "currentMarketCapUsd": 1449117,
+   "category": "Layer 1",
+   "chain": "Nxt",
+   "logo": null,
+   "basis": "Derived approx ATH x genesis supply",
+   "sources": [
+    "https://awebanalysis.com/en/coin-details/nxt/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "DigiByte",
+   "symbol": "DGB",
+   "launchDate": "2014",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2150000000,
+   "peakDate": "2021-04-30",
+   "currentMarketCapUsd": 41210000,
+   "category": "Payments",
+   "chain": "DigiByte",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://altcoincompare.com/dgb-vs-eth",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Steem",
+   "symbol": "STEEM",
+   "launchDate": "2016-04-18",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2040000000,
+   "peakDate": "2018-01-03",
+   "currentMarketCapUsd": 23200000,
+   "category": "Social platform",
+   "chain": "Steem",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Ardor",
+   "symbol": "ARDR",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2040000000,
+   "peakDate": "2018-01-13",
+   "currentMarketCapUsd": 18000000,
+   "category": "Child chains",
+   "chain": "Ardor",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating",
+   "sources": [
+    "https://coinpaprika.com/coin/ardr-ardor",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Augur",
+   "symbol": "REP",
+   "launchDate": "2015-10-27",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1356000000,
+   "peakDate": "2018-01-11",
+   "currentMarketCapUsd": 1550000,
+   "category": "Prediction market",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Derived ATH x 11M supply",
+   "sources": [
+    "https://digitalcoinprice.com/coins/augur",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "0x Protocol",
+   "symbol": "ZRX",
+   "launchDate": "2017-08-15",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1260000000,
+   "peakDate": "2018-01-12",
+   "currentMarketCapUsd": 50900000,
+   "category": "DEX protocol",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Derived approx ATH x contemporaneous circulating (2018 basis)",
+   "sources": [
+    "https://cryptoslate.com/coins/0x/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Komodo",
+   "symbol": "KMD",
+   "launchDate": "2016-09-14",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1190000000,
+   "peakDate": "2017-12-21",
+   "currentMarketCapUsd": 762010,
+   "category": "Layer 1",
+   "chain": "Komodo",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/komodo/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Ravencoin",
+   "symbol": "RVN",
+   "launchDate": "2018-01-03",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1160000000,
+   "peakDate": "2021-02-20",
+   "currentMarketCapUsd": 8050000,
+   "category": "Asset issuance",
+   "chain": "Ravencoin",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/ravencoin/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Gala",
+   "symbol": "GALA",
+   "launchDate": "2020-09-01",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 5410000000,
+   "peakDate": "2021-11-26",
+   "currentMarketCapUsd": 43100000,
+   "category": "GameFi",
+   "chain": "Ethereum/GalaChain",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://coincodex.com/crypto/gala",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Sushi",
+   "symbol": "SUSHI",
+   "launchDate": "2020-08-28",
+   "crossedAt": "2021-01-31",
+   "peakMarketCapUsd": 2670000000,
+   "peakDate": "2021-03-13",
+   "currentMarketCapUsd": 36000000,
+   "category": "DeFi DEX",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Reported ATH mcap; crossed $1B Jan 2021 sourced",
+   "sources": [
+    "https://beincrypto.com/sushiswap-breaks-1-billion-market-cap-after-278-rally/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "yearn.finance",
+   "symbol": "YFI",
+   "launchDate": "2020-07",
+   "crossedAt": "2020-08-31",
+   "peakMarketCapUsd": 3200000000,
+   "peakDate": "2021-05-12",
+   "currentMarketCapUsd": 49930000,
+   "category": "DeFi yield",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Reported peak mcap May 2021",
+   "sources": [
+    "https://coin360.com/coin/yearn-finance-yfi",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Osmosis",
+   "symbol": "OSMO",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 3480000000,
+   "peakDate": null,
+   "currentMarketCapUsd": 14770000,
+   "category": "DeFi DEX",
+   "chain": "Osmosis",
+   "logo": null,
+   "basis": "Reported ATH mcap, peak date unverified",
+   "sources": [
+    "https://altcoincompare.com/osmo-vs-btc",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Harmony",
+   "symbol": "ONE",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 3720000000,
+   "peakDate": "2021-10-26",
+   "currentMarketCapUsd": 13070000,
+   "category": "Layer 1",
+   "chain": "Harmony",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://digitalassetdatabase.com/assets/harmony/price",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Illuvium",
+   "symbol": "ILV",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1100000000,
+   "peakDate": "2021-11-30",
+   "currentMarketCapUsd": 15380000,
+   "category": "GameFi",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Reported ATH mcap just above threshold",
+   "sources": [
+    "https://altcoincompare.com/ilv-vs-ltc",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "The Graph",
+   "symbol": "GRT",
+   "launchDate": "2020-12-17",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 3690000000,
+   "peakDate": "2024-03-04",
+   "currentMarketCapUsd": 154000000,
+   "category": "Indexing",
+   "chain": "Ethereum/Arbitrum",
+   "logo": null,
+   "basis": "Weekly mcap table peak",
+   "sources": [
+    "https://coinranking.com/coin/qhd1biQ7M+thegraph-grt/historical-data?unit=weeks&page=3",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Loopring",
+   "symbol": "LRC",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1332945656,
+   "peakDate": "2022-01-30",
+   "currentMarketCapUsd": null,
+   "category": "Layer 2 DEX",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Reported snapshot mcap lower bound",
+   "sources": [
+    "https://digitalassetdatabase.com/assets/loopring/price",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Curve DAO",
+   "symbol": "CRV",
+   "launchDate": "2020-08",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1200000000,
+   "peakDate": "2022-01-28",
+   "currentMarketCapUsd": 210000000,
+   "category": "DeFi DEX",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Reported >$1.2B snapshot lower bound",
+   "sources": [
+    "https://www.valuewalk.com/biggest-decentralized-exchange-cryptocurrencies/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Synthetix",
+   "symbol": "SNX",
+   "launchDate": "2017-09",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 3840000000,
+   "peakDate": "2021-02-13",
+   "currentMarketCapUsd": null,
+   "category": "DeFi derivatives",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://altcoincompare.com/snx-vs-btc",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Compound",
+   "symbol": "COMP",
+   "launchDate": "2020-06-15",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 4390000000,
+   "peakDate": "2021-05-11",
+   "currentMarketCapUsd": 97450000,
+   "category": "DeFi lending",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/compound/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Immutable",
+   "symbol": "IMX",
+   "launchDate": "2021-11-05",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 5000000000,
+   "peakDate": "2021-11-25",
+   "currentMarketCapUsd": 62980000,
+   "category": "Gaming zk-rollup",
+   "chain": "Ethereum/Immutable",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://coincodex.com/crypto/immutable-x/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "dYdX",
+   "symbol": "DYDX",
+   "launchDate": "2021-09-08",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 3000000000,
+   "peakDate": "2021-11",
+   "currentMarketCapUsd": 43690000,
+   "category": "DeFi perps",
+   "chain": "Ethereum/dYdX Chain",
+   "logo": null,
+   "basis": "Reported peak mcap Nov 2021",
+   "sources": [
+    "https://decrypt.co/price/dydx",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Ren",
+   "symbol": "REN",
+   "launchDate": "2018-02-22",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1500000000,
+   "peakDate": "2021-02-20",
+   "currentMarketCapUsd": 1380000,
+   "category": "Interoperability",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/republic-protocol/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "STEPN",
+   "symbol": "GMT",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2280000000,
+   "peakDate": "2022-04-27",
+   "currentMarketCapUsd": 13010000,
+   "category": "Move-to-earn",
+   "chain": "Solana",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://altcoincompare.com/gmt-vs-gomining",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Arweave",
+   "symbol": "AR",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 4010000000,
+   "peakDate": "2021-11-04",
+   "currentMarketCapUsd": 130520000,
+   "category": "Permanent storage",
+   "chain": "Arweave",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://coincodex.com/crypto/arweave",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Oasis",
+   "symbol": "ROSE",
+   "launchDate": "2020-11-19",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1970000000,
+   "peakDate": "2022-01-14",
+   "currentMarketCapUsd": 26500000,
+   "category": "Layer 1 privacy",
+   "chain": "Oasis",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://nowprice.io/crypto/oasis-network",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "PancakeSwap",
+   "symbol": "CAKE",
+   "launchDate": "2020-09",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 6750000000,
+   "peakDate": "2021-04-30",
+   "currentMarketCapUsd": 469620000,
+   "category": "DeFi DEX",
+   "chain": "BNB Chain",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://www.coinlore.com/coin/pancakeswap",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Kusama",
+   "symbol": "KSM",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 5190000000,
+   "peakDate": "2021-05-18",
+   "currentMarketCapUsd": 38340000,
+   "category": "Relay chain",
+   "chain": "Kusama",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/kusama/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Frax Share",
+   "symbol": "FXS",
+   "launchDate": "2020-12-21",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1240000000,
+   "peakDate": "2022-04-03",
+   "currentMarketCapUsd": 42220000,
+   "category": "Stablecoin governance",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://coincodex.com/crypto/frax-share/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "IoTeX",
+   "symbol": "IOTX",
+   "launchDate": "2018-05",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2020000000,
+   "peakDate": "2021-11-13",
+   "currentMarketCapUsd": 23520000,
+   "category": "DePIN Layer 1",
+   "chain": "IoTeX",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://coincodex.com/crypto/iotex/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Convex Finance",
+   "symbol": "CVX",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2170000000,
+   "peakDate": "2022-01-01",
+   "currentMarketCapUsd": 78890000,
+   "category": "DeFi yield",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/convex-finance/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Ankr",
+   "symbol": "ANKR",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1230000000,
+   "peakDate": "2021-03-28",
+   "currentMarketCapUsd": 24750000,
+   "category": "Infrastructure",
+   "chain": "Ethereum/Ankr",
+   "logo": null,
+   "basis": "Reported ATH mcap",
+   "sources": [
+    "https://cryptoslate.com/coins/ankr-network/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Toncoin (Gram)",
+   "symbol": "TON",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 19000000000,
+   "peakDate": "2024-06-15",
+   "currentMarketCapUsd": 2070000000,
+   "category": "Layer 1",
+   "chain": "TON",
+   "logo": null,
+   "basis": "Sourced exceeding $19B at ATH",
+   "sources": [
+    "https://cryptopotato.com/ton-blockchains-tvl-doubles-in-three-weeks-reaching-record-high/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Kaspa",
+   "symbol": "KAS",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 5000000000,
+   "peakDate": "2024-07-31",
+   "currentMarketCapUsd": 630000000,
+   "category": "PoW BlockDAG",
+   "chain": "Kaspa",
+   "logo": null,
+   "basis": "Sourced approx at ATH",
+   "sources": [
+    "https://www.theblock.co/price/kaspa",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Cronos",
+   "symbol": "CRO",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 13300000000,
+   "peakDate": "2025-08",
+   "currentMarketCapUsd": 1720000000,
+   "category": "Exchange token",
+   "chain": "Cronos",
+   "logo": null,
+   "basis": "Sourced nearly $13.3B, supply basis flagged (reserve re-mint)",
+   "sources": [
+    "https://www.thestreet.com/crypto/business/cronos-wipes-out-6-billion-after-trump-news",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "UNUS SED LEO",
+   "symbol": "LEO",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 9130000000,
+   "peakDate": "2025-11",
+   "currentMarketCapUsd": 8210000000,
+   "category": "Exchange token",
+   "chain": "Bitfinex",
+   "logo": null,
+   "basis": "Monthly mcap table",
+   "sources": [
+    "https://coinranking.com/coin/mqtUpyBxu8O8+leo-leo/historical-data?unit=months",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "WhiteBIT Coin",
+   "symbol": "WBT",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 12470000000,
+   "peakDate": "2025-11",
+   "currentMarketCapUsd": 5830000000,
+   "category": "Exchange token",
+   "chain": "Whitechain",
+   "logo": null,
+   "basis": "Monthly mcap table, low float flagged",
+   "sources": [
+    "https://coinranking.com/coin/GE4c3_TbB+whitebitcoin-wbt/historical-data?unit=months&page=1",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Bitget Token",
+   "symbol": "BGB",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 12700000000,
+   "peakDate": "2024-12-31",
+   "currentMarketCapUsd": 848000000,
+   "category": "Exchange token",
+   "chain": "Bitget/Morph",
+   "logo": null,
+   "basis": "Sourced above $12.7B, burn supply basis flagged",
+   "sources": [
+    "https://en.cryptonomist.ch/2025/04/17/bitget-completes-the-burn-of-30-million-bgb-tokens-approximately-130-million-dollars/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "OKB",
+   "symbol": "OKB",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 4800000000,
+   "peakDate": "2025-10-04",
+   "currentMarketCapUsd": 1780000000,
+   "category": "Exchange token",
+   "chain": "OKX/X Layer",
+   "logo": null,
+   "basis": "Derived ATH x 21M fixed supply, ATH conflict flagged",
+   "sources": [
+    "https://cryptoslate.com/coins/okb/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "GateToken",
+   "symbol": "GT",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2700000000,
+   "peakDate": "2025-01-25",
+   "currentMarketCapUsd": 652670000,
+   "category": "Exchange token",
+   "chain": "GateChain",
+   "logo": null,
+   "basis": "Derived ATH x approx supply range",
+   "sources": [
+    "https://coinpaprika.com/coin/gt-gatechain-token",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "KuCoin Token",
+   "symbol": "KCS",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1020000000,
+   "peakDate": "2026-10-26",
+   "currentMarketCapUsd": 388000000,
+   "category": "Exchange token",
+   "chain": "KuCoin/KCC",
+   "logo": null,
+   "basis": "Dated snapshot verifies crossing, exact peak unverified",
+   "sources": [
+    "https://www.cryptensive.com/projects/reviews/kucoin-token/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Quant",
+   "symbol": "QNT",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1660000000,
+   "peakDate": "2026-12-28",
+   "currentMarketCapUsd": 1660000000,
+   "category": "Interoperability",
+   "chain": "Ethereum/Overledger",
+   "logo": null,
+   "basis": "Current snapshot only, exact peak unverified",
+   "sources": [
+    "https://www.blockchain.com/explorer/assets/qnt",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Render",
+   "symbol": "RENDER",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 5000000000,
+   "peakDate": "2024-03-17",
+   "currentMarketCapUsd": 544000000,
+   "category": "DePIN GPU",
+   "chain": "Render Network",
+   "logo": null,
+   "basis": "Sourced past $5B at ATH",
+   "sources": [
+    "https://marketorbs.com/coins/render-token",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Fetch.ai / ASI",
+   "symbol": "FET",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 3600000000,
+   "peakDate": "2024-06",
+   "currentMarketCapUsd": 186000000,
+   "category": "AI agents",
+   "chain": "Fetch/Cosmos",
+   "logo": null,
+   "basis": "Sourced snapshot after ATH, exact peak unverified",
+   "sources": [
+    "https://blockbriefly.com/news/ai-tokens-see-significant-surge-led-by-fetchai-and-render-network",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Stacks",
+   "symbol": "STX",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2000000000,
+   "peakDate": "2023",
+   "currentMarketCapUsd": 360000000,
+   "category": "Bitcoin Layer 2",
+   "chain": "Stacks",
+   "logo": null,
+   "basis": "Sourced reached $2B Q4 2023, exact peak unverified",
+   "sources": [
+    "https://cryptobriefing.com/bitcoin-structure-stacks-14-growth-messari/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Lido DAO",
+   "symbol": "LDO",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1900000000,
+   "peakDate": "2024",
+   "currentMarketCapUsd": 176000000,
+   "category": "Liquid staking",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Sourced table approx Q1 2024",
+   "sources": [
+    "https://www.abcmoney.co.uk/2024/12/ldo-token-gains-traction-as-staking-solution-grows/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Flow",
+   "symbol": "FLOW",
+   "launchDate": "2020-05-15",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2010000000,
+   "peakDate": "2024",
+   "currentMarketCapUsd": 20000000,
+   "category": "Layer 1 consumer",
+   "chain": "Flow",
+   "logo": null,
+   "basis": "Sourced snapshot price x circulating",
+   "sources": [
+    "https://app.blockworks.com/report/state-of-flow-q4-2024",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Conflux",
+   "symbol": "CFX",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2000000000,
+   "peakDate": "2024-03",
+   "currentMarketCapUsd": 154000000,
+   "category": "Layer 1",
+   "chain": "Conflux",
+   "logo": null,
+   "basis": "Sourced highs of $2B",
+   "sources": [
+    "https://www.thecoinrepublic.com/2024/06/01/conflux-liquid-staking-pools-decline-along-with-the-price/?amp",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "XDC Network",
+   "symbol": "XDC",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1450000000,
+   "peakDate": "2025-02-05",
+   "currentMarketCapUsd": 520000000,
+   "category": "Enterprise RWA",
+   "chain": "XDC Network",
+   "logo": null,
+   "basis": "Sourced snapshot, exact peak unverified",
+   "sources": [
+    "https://www.rain.com/price/xdc-network",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Virtuals Protocol",
+   "symbol": "VIRTUAL",
+   "launchDate": "—",
+   "crossedAt": "2024-12",
+   "peakMarketCapUsd": 4610000000,
+   "peakDate": "2025-01-02",
+   "currentMarketCapUsd": 206000000,
+   "category": "AI-agent launchpad",
+   "chain": "Base/Ethereum",
+   "logo": null,
+   "basis": "Sourced record circulating mcap, not FDV",
+   "sources": [
+    "https://cryptorank.io/news/feed/fee48-virtual-reclaims-top-100-ai-agent-rally",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Wormhole",
+   "symbol": "W",
+   "launchDate": "2024-04-03",
+   "crossedAt": "2024-04-03",
+   "peakMarketCapUsd": 2980000000,
+   "peakDate": "2024-04-03",
+   "currentMarketCapUsd": 44000000,
+   "category": "Cross-chain messaging",
+   "chain": "Solana/multichain",
+   "logo": null,
+   "basis": "Sourced launch mcap, FDV separate",
+   "sources": [
+    "https://decrypt.co/224644/wormhole-airdrop-begins-solana-3-billion-market-cap",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Movement",
+   "symbol": "MOVE",
+   "launchDate": "2024-12-09",
+   "crossedAt": "2024-12-09",
+   "peakMarketCapUsd": 3150000000,
+   "peakDate": "2024-12-10",
+   "currentMarketCapUsd": 20000000,
+   "category": "Move Layer 2",
+   "chain": "Movement",
+   "logo": null,
+   "basis": "Sourced launch spike mcap, FDV separate",
+   "sources": [
+    "https://blockzeit.com/movement-move-accumulates-over-3b-market-cap-upon-launch/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Morpho",
+   "symbol": "MORPHO",
+   "launchDate": "—",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 3800000000,
+   "peakDate": "2025-01-18",
+   "currentMarketCapUsd": 1070000000,
+   "category": "Lending DeFi",
+   "chain": "Ethereum/Base",
+   "logo": null,
+   "basis": "Table peak supply basis suspect flagged; current >$1B independently verifies",
+   "sources": [
+    "https://coincodex.com/crypto/morpho/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Berachain",
+   "symbol": "BERA",
+   "launchDate": "2025-02-06",
+   "crossedAt": "2025-02-06",
+   "peakMarketCapUsd": 1500000000,
+   "peakDate": "2025-02-06",
+   "currentMarketCapUsd": 25000000,
+   "category": "Layer 1 PoL",
+   "chain": "Berachain",
+   "logo": null,
+   "basis": "Sourced first trading day mcap, FDV separate",
+   "sources": [
+    "https://www.cryptopolitan.com/berachain-1-5b-market-cap-first-trading-day/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Story Protocol",
+   "symbol": "IP",
+   "launchDate": "2025-02-13",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 4260000000,
+   "peakDate": "2025-09-23",
+   "currentMarketCapUsd": 122000000,
+   "category": "IP/AI Layer 1",
+   "chain": "Story",
+   "logo": null,
+   "basis": "Sourced snapshot range flagged",
+   "sources": [
+    "https://phemex.com/blogs/story-ip-crypto-price-prediction-2025",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Pi Network",
+   "symbol": "PI",
+   "launchDate": "2025-02-20",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 12260000000,
+   "peakDate": "2025-03-13",
+   "currentMarketCapUsd": 554000000,
+   "category": "Mobile mining Layer 1",
+   "chain": "Pi Network",
+   "logo": null,
+   "basis": "Sourced snapshot",
+   "sources": [
+    "https://arbiterz.com/pi-networks-pi-token-surges-13-ahead-of-pi-day-can-the-rally-sustain/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Aster",
+   "symbol": "ASTER",
+   "launchDate": "2025-09-17",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 2600000000,
+   "peakDate": "2025-09-24",
+   "currentMarketCapUsd": 1010000000,
+   "category": "Perpetual DEX",
+   "chain": "BNB Chain",
+   "logo": null,
+   "basis": "Sourced conservative float basis, conflict flagged",
+   "sources": [
+    "https://www.ccn.com/education/crypto/aster-defi-perpetual-futures-vs-hyperliquid-explained/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Plasma",
+   "symbol": "XPL",
+   "launchDate": "2025-09-25",
+   "crossedAt": "2025-09-25",
+   "peakMarketCapUsd": 2800000000,
+   "peakDate": "2025-09-25",
+   "currentMarketCapUsd": 179000000,
+   "category": "Stablecoin payments",
+   "chain": "Plasma",
+   "logo": null,
+   "basis": "Sourced debut peak over $2.8B, FDV separate",
+   "sources": [
+    "https://www.coinspeaker.com/plasmas-native-xpl-token-debuts-with-2-54-billion-market-cap/amp/",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "World Liberty Financial",
+   "symbol": "WLFI",
+   "launchDate": "2025-09-01",
+   "crossedAt": "2025-09-01",
+   "peakMarketCapUsd": 7600000000,
+   "peakDate": "2025-09-01",
+   "currentMarketCapUsd": 170000000,
+   "category": "DeFi governance",
+   "chain": "Ethereum",
+   "logo": null,
+   "basis": "Sourced launch mcap, FDV separate",
+   "sources": [
+    "https://decrypt.co/337519",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "LayerZero",
+   "symbol": "ZRO",
+   "launchDate": "2024-06-20",
+   "crossedAt": "2024-06-20",
+   "peakMarketCapUsd": 1867000000,
+   "peakDate": "2024-12-06",
+   "currentMarketCapUsd": 365000000,
+   "category": "Cross-chain messaging",
+   "chain": "Ethereum/multichain",
+   "logo": null,
+   "basis": "Derived ATH x 250M circulating at launch",
+   "sources": [
+    "https://app.blockworks.com/report/state-of-layerzero-q2-2024",
+    "https://www.coingecko.com/"
+   ]
+  },
+  {
+   "name": "Dymension",
+   "symbol": "DYM",
+   "launchDate": "2024-02-06",
+   "crossedAt": "—",
+   "peakMarketCapUsd": 1020000000,
+   "peakDate": "2024-02-14",
+   "currentMarketCapUsd": 6710000,
+   "category": "Modular Layer 1",
+   "chain": "Dymension",
+   "logo": null,
+   "basis": "Sourced mcap on 146M circulating, FDV separate",
+   "sources": [
+    "https://decrypt.co/216228/dymension-first-day-gains-big-brain-staking?amp=1",
     "https://www.coingecko.com/"
    ]
   }

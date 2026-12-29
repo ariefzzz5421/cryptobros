@@ -1,8 +1,95 @@
+import { canonicalChain } from './chain-brands.js';
 const $=id=>document.getElementById(id);
 const fmt=v=>v==null?'—':'$'+(v>=1e12?(v/1e12).toFixed(2)+'T':v>=1e9?(v/1e9).toFixed(2)+'B':v>=1e6?(v/1e6).toFixed(1)+'M':Math.round(v).toLocaleString());
 const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DATA=[],sort='peak',limit=30;
+const slugOf=r=>(r.slug||r.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const statusOf=r=>r.status||((r.currentMarketCapUsd||0)>=1e9?'Still ≥$1B':(r.currentMarketCapUsd||0)>=1e8?'Below now':'Dead / faded');
+
+/* Category glyphs: one relevant stroke icon per category family. */
+const CAT_ICONS={
+ layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+ exchange:'<path d="M4 7h13l-3-3M20 17H7l3 3"/>',
+ payments:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M2.5 10h19"/>',
+ defi:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/>',
+ game:'<path d="M6 9h12a4 4 0 0 1 4 4.6c0 2-1.6 3.4-3.4 3.4-1 0-1.9-.5-2.6-1.3H7.9c-.6.8-1.5 1.3-2.5 1.3C3.6 17 2 15.6 2 13.6A4 4 0 0 1 6 9Z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16" cy="12" r=".6"/><circle cx="18.5" cy="14.5" r=".6"/>',
+ oracle:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+ privacy:'<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6Z"/><path d="m9.5 12 2 2 3.5-4"/>',
+ storage:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6L12.5 17.5"/>',
+ ai:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 2.5V7M12 17v4.5M2.5 12H7M17 12h4.5M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ building:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1.5 1.5 0 0 1 1.5 1.5V21M2.5 21h19"/><path d="M8 7h2M8 11h2M8 15h2M12 7h.01M12 11h.01M12 15h.01"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>',
+ identity:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+ chart:'<path d="M4 4v16h16"/><path d="m7 14 4-4 3 3 5-6"/>',
+ users:'<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.6a3.5 3.5 0 0 1 0 5.8M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/>',
+ message:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 11h7M8.5 14h4"/>',
+ mega:'<path d="m3 11 14-5v12L3 13Z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5M20 9a4 4 0 0 1 0 6"/>',
+ heart:'<path d="M12 20.5S4 15.5 4 9.8A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z"/>',
+ box:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+ wifi:'<path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10 10 0 0 1 13 0M8.6 16a5.5 5.5 0 0 1 6.8 0"/><circle cx="12" cy="19.5" r="1"/>',
+ play:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10.5 9.5 5 2.5-5 2.5Z"/>',
+ dollar:'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 8.8c-.6-1-1.7-1.4-3-1.4-1.8 0-3 .9-3 2.2 0 3 6.2 1.5 6.2 4.2 0 1.4-1.4 2.3-3.2 2.3-1.4 0-2.6-.6-3.2-1.7"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+ droplet:'<path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5Z"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+ rocket:'<path d="M12 15c5-3.5 6.5-8.5 6.5-12.5C15 2.5 9.5 4 6 9.5L3.5 12l3.5-.5c.5 1.5 1.5 2.5 3 3l-.5 3.5Z"/><circle cx="14" cy="8" r="1.8"/><path d="M5 15c-1.5 1-2.5 3.5-2.5 6 2.5 0 5-1 6-2.5"/>',
+ activity:'<path d="M3 12h4l2.5-6 4 12L16 12h5"/>',
+ archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9M10 13h4"/>',
+ hub:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m6.5 6.5 3.5 3.5M17.5 6.5 14 10M6.5 17.5 10 14M17.5 17.5 14 14"/>',
+ branch:'<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M6 7.5v9M18 9.5c0 4-6 3.5-9 6"/>',
+ file:'<path d="M6 2.5h8L19 7.5v14H6Z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/>',
+ antenna:'<path d="M12 21v-8"/><circle cx="12" cy="10" r="1.6"/><path d="M7.5 5.5a6.5 6.5 0 0 0 0 9M16.5 5.5a6.5 6.5 0 0 1 0 9M5 3a10 10 0 0 0 0 14M19 3a10 10 0 0 1 0 14"/>',
+};
+function catIcon(cat){
+ const c=String(cat||'').toLowerCase();
+ const pick=/game|metaverse|move-to-earn/.test(c)?'game':/privacy/.test(c)?'privacy':/oracle/.test(c)?'oracle'
+ :/storage|hosting/.test(c)?'storage':/exchange/.test(c)?'exchange':/payment/.test(c)?'payments'
+ :/defi|dex|lending|yield|perps|derivative|liquid staking/.test(c)?'defi':/ai/.test(c)?'ai'
+ :/rwa|enterprise|supply|invoice/.test(c)?'building':/depin/.test(c)?'antenna':/identity/.test(c)?'identity'
+ :/prediction/.test(c)?'chart':/social/.test(c)?'users':/messaging|wallet/.test(c)?'message'
+ :/advertising/.test(c)?'mega':/fan/.test(c)?'heart':/iot/.test(c)?'wifi':/media/.test(c)?'play'
+ :/synthetic|stablecoin/.test(c)?'dollar':/indexing/.test(c)?'search':/mobile/.test(c)?'phone'
+ :/launchpad/.test(c)?'rocket':/permanent/.test(c)?'archive':/relay/.test(c)?'hub':/child/.test(c)?'branch'
+ :/interoperab|cross-chain|messaging/.test(c)?'link':/compute|modular|infrastructure|dag|layer|l1|l2|scaling|zk/.test(c)?'layers':'globe';
+ return `<svg class="case-btn-icon" viewBox="0 0 24 24" aria-hidden="true">${CAT_ICONS[pick]}</svg>`;
+}
+/* Chain cell: official chain mark from the shared registry; own-chain
+   coins wear their own official logo; never an empty box. */
+
+/* Verified official chain/coin marks for chains outside the shared
+   registry (DeFiLlama chain icons + CoinGecko coin images, HEAD-checked
+   29 Dec 2026; NXT via CoinMarketCap coin image). */
+const LL='https://icons.llamao.fi/icons/chains/rsz_',CG='https://coin-images.coingecko.com/coins/images/';
+const CHAIN_LOGOS={
+ 'NEM':LL+'nem.jpg','MANTRA':LL+'mantra.jpg','MultiversX':LL+'multiversx.jpg','Fantom':LL+'fantom.jpg',
+ 'Tezos':LL+'tezos.jpg','Waves':LL+'waves.jpg','ICON':LL+'icon.jpg','THORChain':LL+'thorchain.jpg',
+ 'Lisk':LL+'lisk.jpg','Zilliqa':LL+'zilliqa.jpg','Stratis':LL+'stratis.jpg','Ravencoin':LL+'ravencoin.jpg',
+ 'Osmosis':LL+'osmosis.jpg','Harmony':LL+'harmony.jpg','Arweave':LL+'arweave.jpg','Oasis':LL+'oasis.jpg',
+ 'Kusama':LL+'kusama.jpg','IoTeX':LL+'iotex.jpg','Kaspa':LL+'kaspa.png','Morph':LL+'morph.jpg',
+ 'KuCoin':LL+'kucoin.jpg','KCC':LL+'kcc.jpg','Cosmos':LL+'cosmos.jpg','Stacks':LL+'stacks.jpg',
+ 'Flow':LL+'flow.jpg','Conflux':LL+'conflux.jpg','Movement':LL+'movement.jpg','Story':LL+'story.jpg',
+ 'Pi Network':LL+'pi-network.jpg','Dymension':LL+'dymension.jpg','XDC Network':LL+'xdc.jpg',
+ 'Nano':CG+'756/large/nano.png?1696501910','Bitcoin SV':CG+'6799/large/BSV.png?1696507128',
+ 'Chiliz Chain':CG+'8834/large/CHZ_Token_updated.png?1696508986','Verge':CG+'203/large/Verge_Coin_%28native%29_icon_200x200.jpg?1699220755',
+ 'Decred':CG+'329/large/dcr.png?1762890696','Sia':CG+'289/large/shard_transparent_200.png?1752867579',
+ 'BitShares':CG+'95/large/bts.png?1696501477','DigiByte':CG+'63/large/digibyte.png?1696501454',
+ 'Steem':CG+'398/large/steem.png?1696501691','Ardor':CG+'525/large/Ardor_Vertical_1.png?1696501746',
+ 'Komodo':CG+'611/large/Icon-Light-500.png?1700052011','Bitfinex':CG+'8418/large/leo-token.png?1696508607',
+ 'Whitechain':CG+'27045/large/wbt_token.png?1696526096','Bitget':CG+'11610/large/Bitget_logo.png?1736925727',
+ 'OKX':CG+'4463/large/WeChat_Image_20220118095654.png?1696505053','GateChain':CG+'8183/large/200X200.png?1735246724',
+ 'Render Network':CG+'11636/large/rndr.png?1696511529','Fetch':CG+'5681/large/ASI.png?1719827289',
+ 'Helium':CG+'4284/large/helium_logo_use.png?1748092589',
+ 'Bitcoin Gold':'https://cdn.jsdelivr.net/gh/trustwallet/assets@master/blockchains/bitcoingold/info/logo.png',
+ 'Nxt':'https://s2.coinmarketcap.com/static/img/coins/64x64/66.png',
+};
+
+function chainCell(r){
+ const parts=String(r.chain||'').split('/').map(x=>x.trim());
+ const logo=parts.map(x=>canonicalChain(x).logo||CHAIN_LOGOS[x]).find(Boolean)||r.logo;
+ return `<span class="chain-badge">${logo?`<img class="chain-badge-logo" src="${esc(logo)}" alt="" width="18" height="18" loading="lazy" decoding="async" onerror="this.remove()">`:''}<span class="chain-badge-name">${esc(r.chain)}</span></span>`;
+}
+
 function rows(){
  const q=$('altSearch').value.trim().toLowerCase(),cat=$('altCategory').value,st=$('altStatus').value;
  let out=DATA.filter(r=>(!q||`${r.name} ${r.symbol} ${r.category} ${r.chain}`.toLowerCase().includes(q))&&(!cat||r.category===cat)&&(!st||statusOf(r)===st));
@@ -10,26 +97,39 @@ function rows(){
  return out;
 }
 function chart(){
- const by={};DATA.forEach(r=>{const y=(r.crossedAt||r.peakDate||'').slice(0,4);if(y)by[y]=(by[y]||0)+1});
- const years=Object.keys(by).sort();let cum=0;const pts=years.map(y=>({y,v:cum+=by[y],n:by[y]}));
+ const by={};DATA.forEach(r=>{const src=/^\d{4}/.test(r.crossedAt||'')?r.crossedAt:r.peakDate;const y=(src||'').slice(0,4);if(/^\d{4}$/.test(y))(by[y]=by[y]||[]).push(r)});
+ const years=Object.keys(by).sort();let cum=0;const pts=years.map(y=>({y,v:cum+=by[y].length,n:by[y].length,coins:by[y]}));
  const max=Math.max(...pts.map(p=>p.v),1),W=900,H=260,P=36;
  const X=i=>P+i*(W-2*P)/Math.max(pts.length-1,1),Y=v=>H-P-(v/max)*(H-2*P);
  const line=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
- $('altChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative altcoins crossing one billion dollars" style="width:100%;height:auto;display:block">
+ $('altChart').innerHTML=`<svg id="altChartSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative altcoins crossing one billion dollars by peak year" style="width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair">
  <path d="${line} L${X(pts.length-1)},${H-P} L${P},${H-P} Z" fill="var(--chart-1,#3b82f6)" opacity=".14"/>
  <path d="${line}" fill="none" stroke="var(--chart-1,#3b82f6)" stroke-width="3" stroke-linejoin="round"/>
- ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4" fill="var(--chart-1,#3b82f6)"><title>${p.y}: ${p.v} cumulative (+${p.n})</title></circle><text x="${X(i)}" y="${H-10}" text-anchor="middle" fill="var(--muted)" font-size="12">${p.y}</text><text x="${X(i)}" y="${Y(p.v)-10}" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">${p.v}</text>`).join('')}</svg>`;
- $('altChartNote').textContent=`Cumulative verified cases by crossing year (peak year where exact crossing is —). ${DATA.length} cases · snapshot ${window.__ALT_SNAPSHOT||''}`;
+ <line id="altChartGuide" y1="${P-8}" y2="${H-P}" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>
+ ${pts.map((p,i)=>`<circle data-pt="${i}" cx="${X(i)}" cy="${Y(p.v)}" r="5" fill="var(--chart-1,#3b82f6)"><title>${p.y}: ${p.v} cumulative (+${p.n})</title></circle><text x="${X(i)}" y="${H-10}" text-anchor="middle" fill="var(--muted)" font-size="12">${p.y}</text><text x="${X(i)}" y="${Y(p.v)-12}" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">${p.v}</text>`).join('')}
+ <circle id="altChartDot" r="8" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity="0"/></svg>
+ <div id="altChartTip" class="panel-sub" role="status" aria-live="polite" style="min-height:44px;padding-top:8px"></div>`;
+ const svg=$('altChartSvg'),tip=$('altChartTip'),guide=$('altChartGuide'),dot=$('altChartDot');
+ const show=i=>{const p=pts[i];guide.setAttribute('x1',X(i));guide.setAttribute('x2',X(i));guide.setAttribute('opacity','.7');
+  dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(p.v));dot.setAttribute('opacity','1');
+  tip.innerHTML=`<strong>${p.y}</strong> · <strong>${p.v}</strong> cumulative cases (+${p.n} that year): ${p.coins.map(r=>esc(r.symbol)).join(', ')}`;};
+ const pick=e=>{const rect=svg.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*W;
+  let best=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(X(i)-x);if(d<bd){bd=d;best=i}});show(best)};
+ svg.addEventListener('pointermove',pick);svg.addEventListener('pointerdown',pick);
+ svg.addEventListener('pointerleave',()=>{guide.setAttribute('opacity','0');dot.setAttribute('opacity','0')});
+ show(pts.length-1);
+ $('altChartNote').textContent=`Cumulative verified cases by peak year (exact $1B crossing year where sourced). ${pts[pts.length-1].v} dated of ${DATA.length} cases · snapshot ${window.__ALT_SNAPSHOT||''} · drag / hover / tap the chart`;
 }
 function detail(r){
  $('altDetail').innerHTML=`<button class="alt-close" aria-label="Close">×</button>
- <div style="display:flex;gap:14px;align-items:center">${r.logo?`<img src="${esc(r.logo)}" alt="" width="52" height="52" style="border-radius:50%">`:''}<div><h3 style="margin:0">${esc(r.name)} <small>$${esc(r.symbol)}</small></h3><p class="panel-sub">${esc(r.category)} · ${esc(r.chain)}</p></div></div>
+ <div style="display:flex;gap:14px;align-items:center">${r.logo?`<img src="${esc(r.logo)}" alt="" width="52" height="52" style="border-radius:50%">`:''}<div><h3 style="margin:0">${esc(r.name)} <small>$${esc(r.symbol)}</small></h3><p class="panel-sub"><span class="alt-cat">${catIcon(r.category)}<span>${esc(r.category)}</span></span> · ${chainCell(r)}</p></div></div>
  <dl class="alt-dl">
  <dt>Launch</dt><dd>${esc(r.launchDate)}</dd><dt>Crossed $1B</dt><dd>${esc(r.crossedAt)}</dd>
  <dt>Peak mcap</dt><dd>${fmt(r.peakMarketCapUsd)}${r.peakDate?` · ${esc(r.peakDate)}`:''}</dd>
  <dt>Current mcap</dt><dd>${fmt(r.currentMarketCapUsd)}</dd><dt>Status</dt><dd>${esc(statusOf(r))}</dd>
  <dt>Basis</dt><dd>${esc(r.basis||'Sourced peak market cap')}</dd></dl>
  ${r.note?`<p>${esc(r.note)}</p>`:''}
+ <p><a class="btn study-filter-done" href="/altcoin-cases/${slugOf(r)}/" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none">Open Case <svg class="case-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
  <p>${(r.sources||[]).map((s,i)=>`<a href="${esc(s)}" target="_blank" rel="noreferrer">Source ${i+1}</a>`).join(' · ')}</p>`;
  $('altDetailWrap').hidden=false;
  $('altDetail').querySelector('.alt-close').onclick=()=>$('altDetailWrap').hidden=true;
@@ -37,15 +137,15 @@ function detail(r){
 function render(){
  document.querySelectorAll('[data-alt-sort]').forEach(b=>{b.classList.toggle('is-active',b.dataset.altSort===sort);b.setAttribute('aria-pressed',b.dataset.altSort===sort)});
  const list=rows();$('altCount').textContent=`${list.length} altcoin cases`;
- $('altBoard').innerHTML=`<div class="study-board-wrap"><table class="data-table study-table"><thead><tr><th>#</th><th>Coin</th><th>Category</th><th>Chain</th><th>Crossed $1B</th><th class="r">Peak mcap</th><th class="r">Current</th><th>Status</th></tr></thead><tbody>
+ $('altBoard').innerHTML=`<div class="study-board-wrap"><table class="data-table study-table"><thead><tr><th>#</th><th>Coin</th><th>Category</th><th>Chain</th><th>Launch</th><th>Crossed $1B</th><th class="r">Peak mcap</th><th class="r">Current</th><th>Status</th></tr></thead><tbody>
  ${list.slice(0,limit).map((r,i)=>`<tr class="clickable" data-i="${DATA.indexOf(r)}" tabindex="0"><td class="muted num">${i+1}</td>
- <td><span class="coin-cell"><span class="coin-mark"><span class="coin-mono">${esc((r.symbol||'?')[0])}</span>${r.logo?`<img class="coin-mark-img" src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span><span><strong>${esc(r.name)}</strong><small>$${esc(r.symbol)}</small></span></span></td>
- <td>${esc(r.category)}</td><td>${esc(r.chain)}</td><td class="study-date">${esc(r.crossedAt)}</td>
+ <td><span class="coin-cell"><span class="coin-mark"><span class="coin-mono">${esc((r.symbol||'?')[0])}</span>${r.logo?`<img class="coin-mark-img" src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span><span><strong><a href="/altcoin-cases/${slugOf(r)}/">${esc(r.name)}</a></strong><small>$${esc(r.symbol)}</small></span></span></td>
+ <td><span class="alt-cat">${catIcon(r.category)}<span>${esc(r.category)}</span></span></td><td>${chainCell(r)}</td><td class="study-date">${esc(r.launchDate)}</td><td class="study-date">${esc(r.crossedAt)}</td>
  <td class="r num"><span class="study-peak-value">${fmt(r.peakMarketCapUsd)}</span>${r.peakDate?`<small class="study-peak-date">${esc(r.peakDate)}</small>`:''}</td>
  <td class="r num">${fmt(r.currentMarketCapUsd)}</td>
- <td><span class="study-status" data-status="${statusOf(r).startsWith('Still')?'still':statusOf(r).startsWith('Dead')?'dead':'below'}">${esc(statusOf(r))}</span></td></tr>`).join('')||'<tr><td class="study-empty" colspan="8">No match</td></tr>'}
+ <td><span class="study-status" data-status="${statusOf(r).startsWith('Still')?'still':statusOf(r).startsWith('Dead')?'dead':'below'}">${esc(statusOf(r))}</span></td></tr>`).join('')||'<tr><td class="study-empty" colspan="9">No match</td></tr>'}
  </tbody></table></div>${list.length>limit?`<div class="study-more"><span class="muted">Showing ${limit} of ${list.length}</span><button class="btn" id="altMore" type="button">Show more</button></div>`:''}`;
- $('altBoard').querySelectorAll('tr[data-i]').forEach(tr=>{const open=()=>detail(DATA[+tr.dataset.i]);tr.onclick=open;tr.onkeydown=e=>{if(e.key==='Enter')open()}});
+ $('altBoard').querySelectorAll('tr[data-i]').forEach(tr=>{const open=e=>{if(e&&e.target.closest('a'))return;detail(DATA[+tr.dataset.i])};tr.onclick=open;tr.onkeydown=e=>{if(e.key==='Enter')open()}});
  const more=$('altMore');if(more)more.onclick=()=>{limit+=50;render()};
 }
 async function init(){
@@ -58,9 +158,28 @@ async function init(){
  $('altCategory').innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
  const sts=[...new Set(DATA.map(statusOf))];
  $('altStatus').innerHTML='<option value="">All status</option>'+sts.map(c=>`<option>${esc(c)}</option>`).join('');
- $('altRejected').innerHTML=(d.rejected||[]).map(r=>`<li><strong>${esc(r.name)}</strong> — ${esc(r.reason)}</li>`).join('');
  chart();render();
 }
+
+const filterBtn=$('altFilterBtn'),filterSheet=$('altFilterSheet'),filterBackdrop=$('altFilterBackdrop');
+function syncFilterBadge(){
+ const n=($('altCategory').value?1:0)+($('altStatus').value?1:0);
+ const badge=$('altFilterCount');badge.textContent=n;badge.hidden=!n;
+}
+function setFilterOpen(open){
+ filterSheet.hidden=!open;filterBackdrop.hidden=!open;
+ filterBtn.setAttribute('aria-expanded',String(open));
+ document.body.classList.toggle('study-filter-open',open);
+ if(open)$('altCategory').focus();else filterBtn.focus();
+}
+filterBtn.addEventListener('click',()=>setFilterOpen(filterSheet.hidden));
+filterBackdrop.addEventListener('click',()=>setFilterOpen(false));
+$('altFilterClose').addEventListener('click',()=>setFilterOpen(false));
+$('altFilterDone').addEventListener('click',()=>setFilterOpen(false));
+$('altFilterReset').addEventListener('click',()=>{$('altCategory').value='';$('altStatus').value='';limit=30;syncFilterBadge();render()});
+filterSheet.addEventListener('keydown',e=>{if(e.key==='Escape')setFilterOpen(false)});
+['altCategory','altStatus'].forEach(id=>$(id).addEventListener('change',syncFilterBadge));
+
 ['altSearch','altCategory','altStatus'].forEach(id=>$(id).addEventListener('input',()=>{limit=30;render()}));
 document.querySelectorAll('[data-alt-sort]').forEach(b=>b.onclick=()=>{sort=b.dataset.altSort;limit=30;render()});
 $('altDetailWrap').addEventListener('click',e=>{if(e.target.id==='altDetailWrap')e.target.hidden=true});
