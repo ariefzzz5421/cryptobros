@@ -1,0 +1,261 @@
+/* Shared Price chart — same architecture/method as the Tokenomics
+   detail Price card: hand-rolled SVG area chart sized in real
+   container pixels, trend colour (green up / red down), dashed
+   gridlines, price axis left, dates below, terminal ringed dot +
+   clamped token chip, scrub tooltip, wheel/pinch zoom, drag pan
+   while zoomed, double-tap reset, keyboard scrub/zoom.
+   Data is passed in (snapshot-first on altcoin cases); this module
+   never fetches. */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const fmtPrice = n => !Number.isFinite(n) ? '—'
+  : '$' + n.toLocaleString('en', { minimumFractionDigits: Math.abs(n) >= 1 ? 0 : 4,
+      maximumFractionDigits: Math.abs(n) >= 1000 ? 0 : Math.abs(n) >= 1 ? 2 : Math.abs(n) >= 0.01 ? 4 : 6 });
+
+export function ensurePriceChartCss() {
+  if (document.getElementById('priceChartCss')) return;
+  const st = document.createElement('style');
+  st.id = 'priceChartCss';
+  st.textContent = `
+.range-select select{min-height:38px;padding:7px 34px 7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.readout{min-height:22px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:700;overflow-wrap:anywhere}
+.price-wrap{position:relative;margin-inline:-6px}
+.price-wrap.loading .price-svg{opacity:.35}
+.price-svg{width:100%;height:auto;display:block;touch-action:none;cursor:grab;outline:none}
+.price-svg:focus-visible{outline:2px solid #3B82F6;outline-offset:2px;border-radius:8px}
+.price-tip{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;line-height:1.45;white-space:nowrap;opacity:0;transition:opacity .12s ease;box-shadow:0 8px 24px rgb(0 0 0/.45)}
+.price-tip.on{opacity:1}
+.price-tip b{display:block;font-size:13.5px}
+.price-tip span{color:var(--muted)}
+.price-now-chip{position:absolute;z-index:4;pointer-events:none;display:inline-flex;align-items:center;gap:6px;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:4px 10px 4px 5px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgb(0 0 0/.45)}
+.price-now-chip img{width:18px;height:18px;border-radius:50%;flex:none}
+.chart-empty{display:grid;place-items:center;min-height:180px;text-align:center;color:var(--muted)}`;
+  document.head.appendChild(st);
+}
+
+/* points: [[epochMs, value], ...] ascending. label: '30D' | 'MAX' …
+   ath: { value, timeMs } optional milestone marker when in range. */
+export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath }) {
+  ensurePriceChartCss();
+  if (!box) return false;
+  const pts = (points || []).filter(p => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]));
+  if (sourceEl) sourceEl.innerHTML = `Source: <a href="${esc(sourceUrl || 'https://www.coingecko.com')}" target="_blank" rel="noopener">${esc(sourceName || 'CoinGecko')}</a>`;
+  if (pts.length < 2) {
+    box.innerHTML = '<div class="chart-empty">No price history for this range.</div>';
+    if (readout) readout.textContent = '—';
+    return false;
+  }
+  const W = Math.max(280, box.clientWidth || 720);
+  const H = W < 520 ? 300 : 380, L = 68, R = 14, T = 16, B = 34;
+  const plotW = W - L - R, plotH = H - T - B;
+  const x0 = pts[0][0], x1 = pts[pts.length - 1][0], fullSpan = Math.max(1, x1 - x0);
+  const viewKey = `${label}|${pts.length}|${x0}|${x1}`;
+  let vx0 = x0, vx1 = x1, y0 = 0, y1 = 1, idx = pts.length - 1;
+  if (box._priceView?.key === viewKey) { vx0 = box._priceView.vx0; vx1 = box._priceView.vx1; }
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const clampView = () => {
+    if (!Number.isFinite(vx0) || !Number.isFinite(vx1) || vx1 <= vx0) { vx0 = x0; vx1 = x1; }
+    const span = clamp(vx1 - vx0, fullSpan / 60, fullSpan);
+    vx0 = clamp(vx0, x0, x1 - span);
+    vx1 = vx0 + span;
+    box._priceView = { key: viewKey, vx0, vx1 };
+  };
+  clampView();
+  const X = v => L + (v - vx0) / (vx1 - vx0) * plotW;
+  const Y = v => T + (y1 - v) / (y1 - y0) * plotH;
+  const up = pts[pts.length - 1][1] >= pts[0][1], color = up ? '#26a17b' : '#f6465d';
+  const longRange = label === 'MAX' || label === '5Y' || label === '1Y';
+  const fmtDate = (ts, full) => {
+    const d = new Date(ts);
+    if (label === '1D') return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + (full ? ' · ' + d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+    if (full || longRange) return d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' });
+    return d.toLocaleDateString('en', { day: 'numeric', month: 'short' });
+  };
+  box.innerHTML = `<div class="price-wrap">
+    <svg class="price-svg" viewBox="0 0 ${W} ${H}" role="img" tabindex="0"
+      aria-label="${esc(symbol || '')} price chart, ${esc(label)}. Scroll or pinch to zoom, drag to pan, tap to inspect.">
+      <g class="price-grid"></g>
+      <g class="price-xlabels"></g>
+      <clipPath id="price-clip-${viewKey.replace(/[^a-z0-9]/gi, '')}"><rect x="${L}" y="${T}" width="${plotW}" height="${plotH}"></rect></clipPath>
+      <g clip-path="url(#price-clip-${viewKey.replace(/[^a-z0-9]/gi, '')})">
+        <path class="price-area" fill="${color}" opacity="0.09"></path>
+        <path class="price-line" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+        <g class="price-ath"></g>
+      </g>
+      <line class="cross-v" y1="${T}" y2="${H - B}" style="stroke:var(--ink)" stroke-width="1" opacity="0.5"></line>
+      <line class="cross-h" x1="${L}" x2="${W - R}" style="stroke:var(--ink)" stroke-width="1" opacity="0.3"></line>
+      <circle class="price-now-halo" r="11" fill="none" stroke="${color}" stroke-width="1.5" opacity="0.55"></circle>
+      <circle class="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5"></circle>
+    </svg>
+    <div class="price-now-chip" aria-hidden="true">${image ? `<img src="${esc(image)}" alt="">` : ''}${fmtPrice(pts[pts.length - 1][1])}</div>
+    <div class="price-tip" aria-hidden="true"></div>
+  </div>`;
+  const svg = box.querySelector('svg'), tip = box.querySelector('.price-tip');
+  const gridEl = box.querySelector('.price-grid'), xEl = box.querySelector('.price-xlabels');
+  const areaEl = box.querySelector('.price-area'), lineEl = box.querySelector('.price-line');
+  const athEl = box.querySelector('.price-ath');
+  const dot = box.querySelector('.price-dot'), cv = box.querySelector('.cross-v'), ch = box.querySelector('.cross-h');
+  const nowChip = box.querySelector('.price-now-chip'), nowHalo = box.querySelector('.price-now-halo');
+  const valueAt = ts => {
+    if (ts <= x0) return pts[0][1];
+    if (ts >= x1) return pts[pts.length - 1][1];
+    let lo = 0, hi = pts.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pts[mid][0] <= ts) lo = mid; else hi = mid; }
+    const [ax, ay] = pts[lo], [bx, by] = pts[hi];
+    return bx === ax ? ay : ay + (by - ay) * (ts - ax) / (bx - ax);
+  };
+  const visibleBounds = () => {
+    let first = pts.findIndex(p => p[0] >= vx0);
+    if (first < 0) first = pts.length - 1;
+    let last = first;
+    while (last + 1 < pts.length && pts[last + 1][0] <= vx1) last++;
+    return [first, Math.max(first, last)];
+  };
+  const show = (i, withTip) => {
+    const [first, last] = visibleBounds();
+    idx = clamp(Math.round(i), first, last);
+    const p = pts[idx];
+    const chg = (p[1] / pts[0][1] - 1) * 100;
+    if (readout) readout.textContent = `${fmtPrice(p[1])} · ${fmtDate(p[0], true)} · ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}% (${label})`;
+    dot.setAttribute('cx', X(p[0]).toFixed(1)); dot.setAttribute('cy', Y(p[1]).toFixed(1));
+    cv.setAttribute('x1', X(p[0]).toFixed(1)); cv.setAttribute('x2', X(p[0]).toFixed(1));
+    ch.setAttribute('y1', Y(p[1]).toFixed(1)); ch.setAttribute('y2', Y(p[1]).toFixed(1));
+    if (withTip) {
+      const r = svg.getBoundingClientRect();
+      tip.innerHTML = `<b>${fmtPrice(p[1])}</b><span>${fmtDate(p[0], true)} · ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
+      const half = (tip.offsetWidth || 144) / 2;
+      tip.style.left = clamp(X(p[0]) / W * r.width, L / W * r.width + half + 4, Math.max(L / W * r.width + half + 4, (W - R) / W * r.width - half - 4)) + 'px';
+      tip.style.top = clamp(Y(p[1]) / H * r.height, (tip.offsetHeight || 54) + 18, r.height) + 'px';
+      tip.classList.add('on');
+    } else tip.classList.remove('on');
+  };
+  const update = () => {
+    clampView();
+    const seg = [[vx0, valueAt(vx0)], ...pts.filter(p => p[0] > vx0 && p[0] < vx1), [vx1, valueAt(vx1)]];
+    const ys = seg.map(p => p[1]);
+    y0 = Math.min(...ys); y1 = Math.max(...ys);
+    const padY = Math.max((y1 - y0) * 0.14, Math.abs(y1) * 0.002, 1e-9);
+    y0 -= padY; y1 += padY;
+    const d = seg.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+    lineEl.setAttribute('d', d);
+    areaEl.setAttribute('d', `${d} L${X(vx1).toFixed(1)} ${H - B} L${X(vx0).toFixed(1)} ${H - B} Z`);
+    gridEl.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f).map(v =>
+      `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--ink)" stroke-width="1" opacity="0.08"></line><text x="${L - 8}" y="${Y(v).toFixed(1)}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${fmtPrice(v)}</text>`).join('');
+    const fractions = W < 440 ? [0, 0.5, 1] : [0, 0.33, 0.66, 1];
+    xEl.innerHTML = fractions.map((f, i) => {
+      const v = vx0 + (vx1 - vx0) * f;
+      return `<text x="${clamp(X(v), L, W - R).toFixed(1)}" y="${H - 12}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === fractions.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`;
+    }).join('');
+    /* ATH milestone: dashed vertical + dot + clamped label, only when
+       the sourced ATH date falls inside the visible window. */
+    if (ath?.timeMs >= vx0 && ath.timeMs <= vx1 && Number.isFinite(ath.value)) {
+      const ax = X(ath.timeMs), ay = clamp(Y(Math.min(ath.value, y1)), T + 6, H - B);
+      const anchor = ax < L + plotW * 0.25 ? 'start' : ax > L + plotW * 0.75 ? 'end' : 'middle';
+      const lx = anchor === 'start' ? ax + 6 : anchor === 'end' ? ax - 6 : ax;
+      athEl.innerHTML = `<line x1="${ax.toFixed(1)}" x2="${ax.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4 4" opacity="0.8"></line>
+        <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="4.5" fill="#f59e0b" stroke="#0b0e13" stroke-width="2"></circle>
+        <text x="${lx.toFixed(1)}" y="${T + 12}" fill="#f59e0b" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" text-anchor="${anchor}">ATH ${fmtPrice(ath.value)} · ${new Date(ath.timeMs).getUTCFullYear()}</text>`;
+    } else athEl.innerHTML = '';
+    const lastP = pts[pts.length - 1], nowVisible = lastP[0] >= vx0 && lastP[0] <= vx1;
+    nowHalo.style.display = nowVisible ? '' : 'none';
+    nowChip.style.display = nowVisible ? '' : 'none';
+    if (nowVisible) {
+      const nx = X(lastP[0]), ny = Y(lastP[1]);
+      nowHalo.setAttribute('cx', nx.toFixed(1)); nowHalo.setAttribute('cy', ny.toFixed(1));
+      const r = svg.getBoundingClientRect();
+      const chipHalf = (nowChip.offsetWidth || 96) / 2;
+      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, (r.width ? L / W * r.width : L) + chipHalf + 4, Math.max((r.width ? L / W * r.width : L) + chipHalf + 4, (r.width ? (W - R) / W * r.width : W - R) - chipHalf - 4)) + 'px';
+      nowChip.style.top = (r.height ? clamp(ny / H * r.height, (nowChip.offsetHeight || 28) + 18, r.height) : ny) + 'px';
+    }
+    show(idx, false);
+  };
+  const scrub = e => {
+    if (!Number.isFinite(e.clientX)) return;
+    const r = svg.getBoundingClientRect();
+    if (!r.width) return;
+    const ratio = clamp(((e.clientX - r.left) / r.width * W - L) / plotW, 0, 1);
+    const at = vx0 + ratio * (vx1 - vx0);
+    const [first, last] = visibleBounds();
+    let best = first;
+    for (let i = first + 1; i <= last; i++) if (Math.abs(pts[i][0] - at) < Math.abs(pts[best][0] - at)) best = i;
+    show(best, true);
+  };
+  const zoomAt = (clientX, factor) => {
+    if (!Number.isFinite(clientX) || !Number.isFinite(factor) || factor <= 0) return;
+    const r = svg.getBoundingClientRect();
+    if (!r.width) return;
+    const ratio = clamp(((clientX - r.left) / r.width * W - L) / plotW, 0, 1);
+    const at = vx0 + ratio * (vx1 - vx0);
+    const span = clamp((vx1 - vx0) * clamp(factor, 0.2, 5), fullSpan / 60, fullSpan);
+    vx0 = at - ratio * span; vx1 = vx0 + span; update();
+  };
+  const pointers = new Map(); let panStart = null, pinchStart = null;
+  svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.deltaY < 0 ? 0.82 : 1.22); }, { passive: false });
+  svg.addEventListener('dblclick', () => { vx0 = x0; vx1 = x1; idx = pts.length - 1; update(); });
+  svg.addEventListener('pointerdown', e => {
+    if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { svg.setPointerCapture(e.pointerId); } catch {}
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinchStart = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mid: (a.x + b.x) / 2, vx0, vx1 };
+      panStart = null; tip.classList.remove('on');
+    } else { panStart = { x: e.clientX, vx0, vx1, moved: false }; scrub(e); }
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
+    if (!pointers.has(e.pointerId)) { if (e.pointerType === 'mouse') scrub(e); return; }
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2 && pinchStart) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y), r = svg.getBoundingClientRect();
+      if (d > 0 && r.width) {
+        const span = clamp((pinchStart.vx1 - pinchStart.vx0) * clamp(pinchStart.d / d, 0.2, 5), fullSpan / 60, fullSpan);
+        const startRatio = clamp(((pinchStart.mid - r.left) / r.width * W - L) / plotW, 0, 1);
+        const midRatio = clamp((((a.x + b.x) / 2 - r.left) / r.width * W - L) / plotW, 0, 1);
+        const at = pinchStart.vx0 + startRatio * (pinchStart.vx1 - pinchStart.vx0);
+        vx0 = at - midRatio * span; vx1 = vx0 + span; update();
+      }
+      return;
+    }
+    if (panStart && vx1 - vx0 < fullSpan * 0.999) {
+      const dx = e.clientX - panStart.x;
+      if (Math.abs(dx) > 4) panStart.moved = true;
+      if (panStart.moved) {
+        const r = svg.getBoundingClientRect();
+        if (!r.width) return;
+        const shift = -dx / r.width * W / plotW * (panStart.vx1 - panStart.vx0);
+        vx0 = panStart.vx0 + shift; vx1 = panStart.vx1 + shift; update();
+        return;
+      }
+    }
+    scrub(e);
+  });
+  const endPointer = e => {
+    pointers.delete(e.pointerId);
+    pinchStart = null;
+    if (pointers.size === 1) {
+      const [p] = [...pointers.values()];
+      panStart = { x: p.x, vx0, vx1, moved: false };
+    } else if (!pointers.size) panStart = null;
+  };
+  svg.addEventListener('pointerup', endPointer);
+  svg.addEventListener('pointercancel', endPointer);
+  svg.addEventListener('pointerleave', () => { if (!pointers.size) show(idx, false); });
+  svg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1, true); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1, true); }
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, 0.7); }
+    if (e.key === '-') { e.preventDefault(); const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, 1.4); }
+    if (e.key === '0') { e.preventDefault(); vx0 = x0; vx1 = x1; idx = pts.length - 1; update(); }
+  });
+  update();
+  box._ro?.disconnect();
+  let lastW = W;
+  box._ro = new ResizeObserver(() => {
+    const w = box.clientWidth;
+    if (w && Math.abs(w - lastW) > 24) { lastW = w; drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath }); }
+  });
+  box._ro.observe(box);
+  return true;
+}

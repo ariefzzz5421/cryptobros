@@ -4,6 +4,7 @@
    invented. Live price/history: CoinGecko public API.
    Backer marks: official firm icons via vc-logos.js registry. */
 import { fundingSectionHtml, ensureFundingCss } from './funding-section.js';
+import { drawPriceChart, ensurePriceChartCss } from './price-chart.js';
 
 /* Sourced supply basis + official docs for tokenomics amounts.
    Amounts under each % are derived (pct × basis) and flagged as such
@@ -175,10 +176,12 @@ if (el && raw) {
       <div><small>${icon(ICONS.peak)}Peak market cap</small><div class="alt-price-val"><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.peakDate))})</span>` : ''}</strong></div></div>
       ${p.coingeckoId ? `<div><small>${icon(ICONS.trophy)}PRICE ALL-TIME HIGH</small><div class="alt-price-val"><strong id="altAthPrice">${athVal()}</strong></div></div>` : ''}
     </div>`;
+  ensurePriceChartCss();
   const priceHtml = p.coingeckoId
-    ? `<section class="panel doc-section"><div class="alt-price-title-row"><h2>Price history</h2><label class="alt-range-box">${icon(ICONS.clock)}<select id="altTfSelect" aria-label="Chart timeframe"><option value="7">1W</option><option value="30">30D</option><option value="90">90D</option><option value="365">1Y</option><option value="1825">5Y</option><option value="max" selected>MAX</option></select></label></div>${priceSummary}
+    ? `<section class="panel doc-section"><div class="chart-head"><h2>Price history</h2><label class="range-select"><span class="sr-only">Price timeframe</span><select id="altTfSelect" aria-label="Price timeframe"><option value="7">1W</option><option value="30" selected>30D</option><option value="90">90D</option><option value="365">1Y</option><option value="1825">5Y</option><option value="max">MAX</option></select></label></div>
+      <p class="readout" id="altPriceReadout">—</p>
       <div id="altPriceChart"><p class="panel-sub">Loading snapshot…</p></div>
-      <div class="alt-price-footer">${cgSource}</div></section>`
+      <p class="panel-sub" id="altPriceSource"></p>${priceSummary}</section>`
     : `<section class="panel doc-section"><h2>Price history</h2>${priceSummary}
       <p class="panel-sub">Live price unavailable — not listed on CoinGecko. Peak above is sourced.</p></section>`;
 
@@ -246,6 +249,7 @@ if (el && raw) {
   if (chartEl && p.coingeckoId) {
     const slug = location.pathname.split('/').filter(Boolean).pop();
     let snap = null;
+    const TF_LABEL = { 7:'1W', 30:'30D', 90:'90D', 365:'1Y', 1825:'5Y', max:'MAX' };
     const draw = async days => {
       try {
         if (!snap) {
@@ -253,8 +257,6 @@ if (el && raw) {
           if (!r.ok) throw 0;
           snap = await r.json();
         }
-        const srcEl = document.getElementById('altPriceSrc');
-        if (srcEl) srcEl.textContent = `Snapshot · ${String(snap.capturedAt||'').slice(0,10)} · Source · ${snap.source||'CoinGecko'}`;
         const daily = snap.seriesDaily?.length ? snap.seriesDaily : snap.series;
         let data = (days === 'max' || days > 365) ? snap.series : daily;
         if (days !== 'max') { const cut = new Date(Date.now() - days*864e5).toISOString().slice(0,10); data = data.filter(x => x.time >= cut); }
@@ -267,63 +269,24 @@ if (el && raw) {
         const fa = document.getElementById('altFactAth'); if (fa && p.athPriceUsd != null) fa.textContent = price(p.athPriceUsd);
         const ch = document.getElementById('altLiveChange');
         if (ch && Number.isFinite(snap.change24hPct)) { const v = snap.change24hPct; ch.textContent = `${v>=0?'+':''}${v.toFixed(2)}% 24h`; ch.style.color = v>=0 ? '#22c55e' : '#ef4444'; }
-        if (!window.LightweightCharts) {
-          await new Promise((res, rej) => { const sc = document.createElement('script');
-            sc.src = 'https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js';
-            sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
-        }
-        const LC = window.LightweightCharts;
-        chartEl.innerHTML = '<div id="altLwChart" style="width:100%;height:420px"></div>';
-        const cs = getComputedStyle(document.documentElement);
-        const muted = cs.getPropertyValue('--muted').trim() || '#8b93a7';
-        const border = cs.getPropertyValue('--border').trim() || 'rgba(255,255,255,.1)';
-        const accent = cs.getPropertyValue('--chart-1').trim() || '#3b82f6';
-        const chart = LC.createChart(document.getElementById('altLwChart'), {
-          autoSize: true,
-          layout: { background: { type: 'solid', color: 'transparent' }, textColor: muted,
-            fontFamily: "'JetBrains Mono', monospace", fontSize: 12, attributionLogo: true },
-          grid: { vertLines: { visible: false }, horzLines: { color: border, style: LC.LineStyle.Dashed } },
-          rightPriceScale: { borderColor: border },
-          timeScale: { visible: false, borderColor: border },
-          crosshair: { mode: LC.CrosshairMode.Normal,
-            vertLine: { color: muted, style: LC.LineStyle.Dashed, labelBackgroundColor: accent },
-            horzLine: { color: muted, style: LC.LineStyle.Dashed, labelBackgroundColor: accent } },
-          localization: { priceFormatter: v => price(v) },
-          handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
-          handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true },
+        const srcName = /kraken/i.test(snap.source||'') ? 'Kraken' : 'CoinGecko';
+        drawPriceChart({
+          box: chartEl,
+          readout: document.getElementById('altPriceReadout'),
+          sourceEl: document.getElementById('altPriceSource'),
+          points: data.map(x => [Date.parse(x.time + 'T00:00:00Z'), x.value]),
+          label: TF_LABEL[days] || days + 'D',
+          symbol: p.symbol || '', image: tokenLogo,
+          sourceName: srcName,
+          sourceUrl: srcName === 'Kraken' ? 'https://www.kraken.com' : 'https://www.coingecko.com',
+          ath: p.athDate && p.athPriceUsd ? { value: p.athPriceUsd, timeMs: Date.parse(p.athDate + 'T00:00:00Z') } : null,
         });
-        const series = chart.addSeries(LC.AreaSeries, {
-          lineColor: accent, lineWidth: 2,
-          topColor: accent + '55', bottomColor: accent + '08',
-          priceLineVisible: false, lastValueVisible: false,
-          priceFormat: { type: 'custom', formatter: v => price(v) },
-        });
-        series.setData(data);
-        const t0 = data[0].time, t1 = data[data.length-1].time;
-        const markers = [];
-        const athIn = p.athDate && p.athDate >= t0 && p.athDate <= t1;
-        if (athIn && p.athPriceUsd) {
-          markers.push({ time: data.reduce((a,b)=>Math.abs(Date.parse(b.time)-Date.parse(p.athDate))<Math.abs(Date.parse(a.time)-Date.parse(p.athDate))?b:a, data[0]).time, position: 'aboveBar', shape: 'circle', color: '#f59e0b',
-            text: `ATH ${price(p.athPriceUsd)} · ${p.athDate.slice(0,4)}` });
-        } else {
-          const pk = data.reduce((a,b)=>b.value>a.value?b:a, data[0]);
-          markers.push({ time: pk.time, position: 'aboveBar', shape: 'circle', color: '#f59e0b',
-            text: `Peak ${price(pk.value)} · ${pk.time.slice(0,4)}` });
-          if (p.athPriceUsd) series.createPriceLine({ price: p.athPriceUsd, color: '#f59e0b',
-            lineWidth: 1, lineStyle: LC.LineStyle.Dashed, axisLabelVisible: true,
-            title: `ATH ${price(p.athPriceUsd)}${p.athDate ? ' · ' + p.athDate.slice(0,4) : ''}` });
-        }
-        markers.push({ time: t1, position: 'aboveBar', shape: 'circle', color: '#22c55e' });
-        LC.createSeriesMarkers(series, markers);
-        series.createPriceLine({ price: livePx, color: '#22c55e', lineWidth: 1,
-          lineStyle: LC.LineStyle.Dotted, axisLabelVisible: true, title: 'Snapshot' });
-        chart.timeScale().fitContent();
       } catch { chartEl.innerHTML = '<p class="panel-sub">Price history unavailable right now — peak above is sourced.</p>';
         const lp = document.getElementById('altLivePrice'); if (lp && lp.textContent === '…') lp.textContent = '—';
         const fn = document.getElementById('altFactNow'); if (fn && fn.textContent === '…') fn.textContent = '—'; }
     };
     document.getElementById('altTfSelect')?.addEventListener('change', e => draw(e.target.value === 'max' ? 'max' : +e.target.value));
-    draw('max');
+    draw(30);
   }
 }
 
