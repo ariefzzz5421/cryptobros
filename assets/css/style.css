@@ -6726,14 +6726,14 @@ html.pt-enter main { animation: page-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) 
    Round 16 — standard footer bar, tidy case sources, allocation donut
    ============================================================ */
 
-/* --- standard footer: brand left, live WIB date/time right ------------- */
+/* --- standard footer: © brand centered ------------- */
 .foot-bar {
   /* Breathing room above the standard bar comes from the footer's own
      24px row gap (and the footer's 32px margin above the panel before
      it): the bar never hugs the provenance rows or the panel above. */
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: var(--space-3);
   flex: 1 1 100%;
   align-self: stretch;
@@ -8184,7 +8184,7 @@ html.theme-circle-reveal::view-transition-new(root){animation:theme-circle-revea
 .foot-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: nowrap;
   gap: 12px;
   min-height: 24px;

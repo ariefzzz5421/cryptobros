@@ -217,7 +217,7 @@ ${pnCard(next, 'next')}
 </nav>
 </main>
 <footer class="site-foot wrap"><p><a href="/altcoin-cases/">Altcoin Cases</a> · <a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">CoinGecko</a> · <a href="https://coinmarketcap.com/" target="_blank" rel="noreferrer">CoinMarketCap</a></p>
-<div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
+<div class="foot-bar"><a class="foot-brand" href="/"><span aria-hidden="true">©</span><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28"><span>Crypto Bros</span></a></div></footer>
 <script type="module" src="/assets/js/altcoin-case-detail.js"></script>
 <script type="module" src="/assets/js/theme.js"></script>
 </body></html>
