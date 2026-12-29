@@ -96,6 +96,7 @@ if (el && raw) {
 #altPieCenter{font-variant-numeric:tabular-nums;transform-box:fill-box;transform-origin:center;transition:opacity .22s ease,transform .22s ease}
 #altPieCenter.is-swapping{opacity:.3;transform:scale(.92)}
 @media(prefers-reduced-motion:reduce){.alt-pie-seg,#altPieCenter,.alt-tok-legend li{transition:none}}
+.alt-tok-readout{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}.alt-tok-readout img{width:34px;height:34px;border-radius:50%;object-fit:cover}.alt-tok-readout .alt-tok-r-ticker{font-weight:800;font-size:17px}.alt-tok-readout .alt-tok-r-label{color:var(--muted);font-weight:650}.alt-tok-readout .alt-tok-r-pct{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.alt-tok-readout .alt-tok-r-amt{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:650}
 .alt-tok-legend{list-style:none;margin:0;padding:0;display:grid;gap:7px;width:100%;max-width:560px;text-align:left}
 .alt-tok-legend li{display:flex;align-items:center;gap:9px;cursor:pointer;padding:7px 10px;border-radius:10px;transition:background .3s ease,transform .3s ease}
 .alt-tok-legend li.is-active{background:var(--surface-2,#1c2333);transform:translateX(2px)}
@@ -159,6 +160,7 @@ if (el && raw) {
       <div class="alt-tok-wrap"><svg viewBox="0 0 180 180" class="alt-pie alt-tok-pie" role="img" aria-label="Token allocation pie">${segs}
       <text id="altPieCenter" x="90" y="90" text-anchor="middle" dominant-baseline="central" fill="var(--ink)" font-size="21" font-weight="800">${total ? total.toFixed(total%1?1:0)+'%' : '—'}</text>
       </svg>
+      <div class="alt-tok-readout" id="altTokReadout" aria-live="polite"></div>
       <ul class="alt-pie-legend alt-tok-legend">${p.tokenomics.map((t,i)=>`<li data-i="${i}" tabindex="0"><span class="alt-dot" style="background:${COLORS[i%COLORS.length]}"></span><span>${esc(t.label)}</span><span class="alt-tok-vals"><strong>${t.pct}%</strong>${amountLine(t)}</span></li>`).join('')}</ul></div>
       ${docs ? `<div class="alt-tok-src"><a class="alt-source" href="${esc(docs.url)}" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=${esc(docs.domain)}&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>Official docs · ${esc(docs.domain)}</span></a></div>` : ''}
       </section>`;
@@ -212,7 +214,15 @@ if (el && raw) {
   if (center && p.tokenomics?.length) {
     const total = p.tokenomics.reduce((a,t)=>a+(t.pct||0),0);
     let swapToken = 0;
-    const set = i => { const next = i==null ? (total?total.toFixed(total%1?1:0)+'%':'—') : p.tokenomics[i].pct+'%';
+    const readout = document.getElementById('altTokReadout');
+    const logoSrc = document.querySelector('.doc-logo')?.src || '';
+    const setReadout = i => { if (!readout) return; const t = p.tokenomics[i ?? 0]; if (!t) { readout.innerHTML=''; return; }
+      const supply = p.tokenSupply || TOKEN_SUPPLY[p.coingeckoId];
+      const amtVal = Number.isFinite(t.amount) ? t.amount : (supply?.amount && Number.isFinite(t.pct) ? supply.amount * t.pct / 100 : null);
+      const amt = amtVal == null ? '' : `${Math.round(amtVal).toLocaleString('en-US')} Tokens`;
+      readout.innerHTML = `${logoSrc ? `<img src="${esc(logoSrc)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="alt-tok-r-ticker">$${esc(p.symbol||'')}</span><span class="alt-tok-r-label">${esc(t.label)}</span><span class="alt-tok-r-pct">${t.pct}%</span>${amt ? `<span class="alt-tok-r-amt">${esc(amt)}</span>` : ''}`; };
+    setReadout(0);
+    const set = i => { setReadout(i ?? 0); const next = i==null ? (total?total.toFixed(total%1?1:0)+'%':'—') : p.tokenomics[i].pct+'%';
       if (center.textContent !== next) { const tk = ++swapToken;
         center.classList.add('is-swapping');
         setTimeout(()=>{ if (tk !== swapToken) return; center.textContent = next;
