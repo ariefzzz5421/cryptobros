@@ -299,7 +299,12 @@
      "xUrl": "https://x.com/diiorioanthony",
      "photo": "https://unavatar.io/x/diiorioanthony",
      "educationOrgs": [],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "Ethereum",
+       "domain": "ethereum.org"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "Ethereum",
@@ -328,7 +333,12 @@
      "xUrl": null,
      "photo": null,
      "educationOrgs": [],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "Ethereum",
+       "domain": "ethereum.org"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "Ethereum",
@@ -351,7 +361,12 @@
      "xUrl": "https://x.com/jeffehh",
      "photo": "https://unavatar.io/x/jeffehh",
      "educationOrgs": [],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "Mastercoin",
+       "domain": "mastercoin.org"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "Ethereum",
@@ -575,7 +590,12 @@
      "xUrl": "https://x.com/ahbritto",
      "photo": null,
      "educationOrgs": [],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "XRP Ledger",
+       "domain": "xrpl.org"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "XRP Ledger",
@@ -607,7 +627,12 @@
        "domain": "uh.edu"
       }
      ],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "XRP Ledger",
+       "domain": "xrpl.org"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "XRP Ledger",
@@ -1489,7 +1514,12 @@
        "name": "Harvard University"
       }
      ],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "Chameleon Trading",
+       "domain": "chameleontrading.com"
+      }
+     ],
      "trackOrgs": [
       {
        "domain": "hyperliquid.xyz",
@@ -1898,7 +1928,11 @@
     }
    ],
    "foundedDate": "2014-04",
-   "tgeDate": "2014-04-18"
+   "tgeDate": "2014-04-18",
+   "former": {
+    "name": "BitMonero",
+    "domain": "getmonero.org"
+   }
   },
   {
    "name": "Zcash",
@@ -2886,7 +2920,12 @@
        "domain": "bg.ac.rs"
       }
      ],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "Polygon",
+       "domain": "polygon.technology"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "Polygon",
@@ -2896,7 +2935,11 @@
     }
    ],
    "foundedDate": "2017",
-   "tgeDate": "2019-04"
+   "tgeDate": "2019-04",
+   "former": {
+    "name": "Matic Network",
+    "domain": "polygon.technology"
+   }
   },
   {
    "name": "Aave",
@@ -2914,7 +2957,11 @@
     "https://coinpaprika.com/coin/aave-new",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "aave"
+   "coingeckoId": "aave",
+   "former": {
+    "name": "ETHLend",
+    "domain": "ethlend.io"
+   }
   },
   {
    "name": "Terra Classic",
@@ -3045,7 +3092,11 @@
     }
    ],
    "foundedDate": "2018",
-   "tgeDate": "2019-04-23"
+   "tgeDate": "2019-04-23",
+   "former": {
+    "name": "Terra (LUNA)",
+    "domain": "terra.money"
+   }
   },
   {
    "name": "Internet Computer",
@@ -3168,7 +3219,12 @@
        "domain": "kcl.ac.uk"
       }
      ],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "Fight My Monster",
+       "domain": "fightmymonster.com"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "DFINITY",
@@ -3325,7 +3381,12 @@
      "xUrl": "https://x.com/BrendanBlumer",
      "photo": "https://unavatar.io/x/BrendanBlumer",
      "educationOrgs": [],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "Okay.com",
+       "domain": "okay.com"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "EOS",
@@ -3388,7 +3449,11 @@
     }
    ],
    "foundedDate": "2017",
-   "tgeDate": "2018-06-01"
+   "tgeDate": "2018-06-01",
+   "former": {
+    "name": "EOS",
+    "domain": "eos.io"
+   }
   },
   {
    "name": "VeChain",
@@ -3487,7 +3552,11 @@
     }
    ],
    "foundedDate": "2015",
-   "tgeDate": "2017-08"
+   "tgeDate": "2017-08",
+   "former": {
+    "name": "VeChain VEN",
+    "domain": "vechain.org"
+   }
   },
   {
    "name": "NEM",
@@ -3549,7 +3618,12 @@
      "xUrl": "https://x.com/DavidSonstebo",
      "photo": "https://unavatar.io/x/DavidSonstebo",
      "educationOrgs": [],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "IOTA",
+       "domain": "iota.org"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "IOTA",
@@ -3572,7 +3646,12 @@
      "xUrl": "https://x.com/DomSchiener",
      "photo": "https://unavatar.io/x/DomSchiener",
      "educationOrgs": [],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "IOTA",
+       "domain": "iota.org"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "IOTA",
@@ -3595,7 +3674,12 @@
      "xUrl": "https://x.com/c___f___b",
      "photo": "https://unavatar.io/x/c___f___b",
      "educationOrgs": [],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "Nxt",
+       "domain": "nxt.org"
+      }
+     ],
      "trackOrgs": [
       {
        "domain": "qubic.org",
@@ -3642,7 +3726,11 @@
     }
    ],
    "foundedDate": "2015",
-   "tgeDate": "2016-07-11"
+   "tgeDate": "2016-07-11",
+   "former": {
+    "name": "MIOTA",
+    "domain": "iota.org"
+   }
   },
   {
    "name": "NEO",
@@ -3689,7 +3777,12 @@
        "domain": "scut.edu.cn"
       }
      ],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "NEO",
+       "domain": "neo.org"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "Neo",
@@ -3740,7 +3833,11 @@
     }
    ],
    "foundedDate": "2014",
-   "tgeDate": "2016-10-17"
+   "tgeDate": "2016-10-17",
+   "former": {
+    "name": "Antshares",
+    "domain": "antshares.org"
+   }
   },
   {
    "name": "Ethereum Classic",
@@ -3758,7 +3855,11 @@
     "https://www.bestchange.com/blog/ethereum-classic-coin",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "ethereum-classic"
+   "coingeckoId": "ethereum-classic",
+   "former": {
+    "name": "Ethereum Classic",
+    "domain": "ethereumclassic.org"
+   }
   },
   {
    "name": "Dash",
@@ -3817,7 +3918,11 @@
     }
    ],
    "foundedDate": "2014",
-   "tgeDate": "2014-01-18"
+   "tgeDate": "2014-01-18",
+   "former": {
+    "name": "Darkcoin",
+    "domain": "dash.org"
+   }
   },
   {
    "name": "Qtum",
@@ -3853,7 +3958,11 @@
     "https://digitalassetdatabase.com/assets/nano",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "nano"
+   "coingeckoId": "nano",
+   "former": {
+    "name": "RaiBlocks",
+    "domain": "nano.org"
+   }
   },
   {
    "name": "Theta Network",
@@ -4774,7 +4883,12 @@
        "domain": "nyu.edu"
       }
      ],
-     "priorOrgs": [],
+     "priorOrgs": [
+      {
+       "name": "Innovating Capital",
+       "domain": "innovating.capital"
+      }
+     ],
      "trackOrgs": [
       {
        "name": "Injective",
@@ -4857,7 +4971,11 @@
     "https://altcoincompare.com/wld-vs-tao",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "worldcoin-wld"
+   "coingeckoId": "worldcoin-wld",
+   "former": {
+    "name": "Worldcoin",
+    "domain": "world.org"
+   }
   },
   {
    "name": "Bittensor",
@@ -4916,7 +5034,11 @@
     "https://Cointelegraph.com/news/mantra-om-token-collapsed-24-hours",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "mantra"
+   "coingeckoId": "mantra",
+   "former": {
+    "name": "MANTRA",
+    "domain": "mantrachain.io"
+   }
   },
   {
    "name": "FTX Token",
@@ -5229,7 +5351,11 @@
     "https://cryptoslate.com/coins/multiversx-egld/",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "elrond-erd-2"
+   "coingeckoId": "elrond-erd-2",
+   "former": {
+    "name": "Elrond",
+    "domain": "multiversx.com"
+   }
   },
   {
    "name": "Fantom (Sonic)",
@@ -5247,7 +5373,11 @@
     "https://coinpaprika.com/coin/ftm-fantom",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "fantom"
+   "coingeckoId": "fantom",
+   "former": {
+    "name": "Fantom",
+    "domain": "fantom.foundation"
+   }
   },
   {
    "name": "Bitcoin Gold",
@@ -5264,7 +5394,11 @@
    "sources": [
     "https://digitalcoinprice.com/coins/bitcoin-gold",
     "https://www.coingecko.com/"
-   ]
+   ],
+   "former": {
+    "name": "Bitcoin Gold",
+    "domain": "bitcoingold.org"
+   }
   },
   {
    "name": "Tezos",
@@ -5300,7 +5434,11 @@
     "https://cryptoslate.com/coins/bitcoin-sv/",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "bitcoin-cash-sv"
+   "coingeckoId": "bitcoin-cash-sv",
+   "former": {
+    "name": "Bitcoin SV",
+    "domain": "bitcoinsv.com"
+   }
   },
   {
    "name": "Waves",
@@ -5336,7 +5474,11 @@
     "https://cryptoslate.com/coins/maker/",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "maker"
+   "coingeckoId": "maker",
+   "former": {
+    "name": "Maker",
+    "domain": "sky.money"
+   }
   },
   {
    "name": "Holo",
@@ -5372,7 +5514,11 @@
     "https://cryptoslate.com/coins/icon/",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "icon"
+   "coingeckoId": "icon",
+   "former": {
+    "name": "ICON",
+    "domain": "icon.foundation"
+   }
   },
   {
    "name": "Helium",
@@ -5390,7 +5536,11 @@
     "https://cryptoslate.com/coins/helium/",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "helium"
+   "coingeckoId": "helium",
+   "former": {
+    "name": "Helium",
+    "domain": "helium.com"
+   }
   },
   {
    "name": "THORChain",
@@ -5444,7 +5594,11 @@
     "https://cryptoslate.com/coins/lisk/",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "lisk"
+   "coingeckoId": "lisk",
+   "former": {
+    "name": "Lisk",
+    "domain": "lisk.com"
+   }
   },
   {
    "name": "Chiliz",
@@ -5516,7 +5670,11 @@
     "https://coinpaprika.com/coin/sc-siacoin",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "siacoin"
+   "coingeckoId": "siacoin",
+   "former": {
+    "name": "Siacoin",
+    "domain": "sia.tech"
+   }
   },
   {
    "name": "OMG Network",
@@ -5534,7 +5692,11 @@
     "https://cryptoslate.com/coins/omg-network/",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "omisego"
+   "coingeckoId": "omisego",
+   "former": {
+    "name": "OmiseGO",
+    "domain": "omg.network"
+   }
   },
   {
    "name": "Basic Attention Token",
@@ -5606,7 +5768,11 @@
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "bitshares"
+   "coingeckoId": "bitshares",
+   "former": {
+    "name": "BitShares",
+    "domain": "bitshares.org"
+   }
   },
   {
    "name": "Status",
@@ -5875,7 +6041,11 @@
     "https://digitalassetdatabase.com/assets/harmony/price",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "harmony"
+   "coingeckoId": "harmony",
+   "former": {
+    "name": "Harmony",
+    "domain": "harmony.one"
+   }
   },
   {
    "name": "Illuvium",
@@ -6042,7 +6212,11 @@
     "https://cryptoslate.com/coins/republic-protocol/",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "republic-protocol"
+   "coingeckoId": "republic-protocol",
+   "former": {
+    "name": "Republic Protocol",
+    "domain": "renproject.io"
+   }
   },
   {
    "name": "STEPN",
@@ -6096,7 +6270,11 @@
     "https://nowprice.io/crypto/oasis-network",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "oasis-network"
+   "coingeckoId": "oasis-network",
+   "former": {
+    "name": "Oasis Network",
+    "domain": "oasis.net"
+   }
   },
   {
    "name": "PancakeSwap",
@@ -6150,7 +6328,11 @@
     "https://coincodex.com/crypto/frax-share/",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "frax-share"
+   "coingeckoId": "frax-share",
+   "former": {
+    "name": "Frax Share",
+    "domain": "frax.finance"
+   }
   },
   {
    "name": "IoTeX",
@@ -6258,7 +6440,11 @@
     "https://www.thestreet.com/crypto/business/cronos-wipes-out-6-billion-after-trump-news",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "crypto-com-chain"
+   "coingeckoId": "crypto-com-chain",
+   "former": {
+    "name": "Crypto.com Coin",
+    "domain": "crypto.com"
+   }
   },
   {
    "name": "UNUS SED LEO",
@@ -6407,7 +6593,11 @@
    "tgeDate": "2017-10",
    "profileSources": [
     "https://en.wikipedia.org/wiki/Render_Network"
-   ]
+   ],
+   "former": {
+    "name": "RNDR",
+    "domain": "rendernetwork.com"
+   }
   },
   {
    "name": "Fetch.ai / ASI",
@@ -6430,7 +6620,11 @@
    "tgeDate": "2019-02-25",
    "profileSources": [
     "https://en.wikipedia.org/wiki/Fetch.ai"
-   ]
+   ],
+   "former": {
+    "name": "Fetch.ai",
+    "domain": "fetch.ai"
+   }
   },
   {
    "name": "Stacks",
@@ -6448,7 +6642,11 @@
     "https://cryptobriefing.com/bitcoin-structure-stacks-14-growth-messari/",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "blockstack"
+   "coingeckoId": "blockstack",
+   "former": {
+    "name": "Blockstack",
+    "domain": "stacks.co"
+   }
   },
   {
    "name": "Lido DAO",
@@ -6520,7 +6718,11 @@
     "https://www.rain.com/price/xdc-network",
     "https://www.coingecko.com/"
    ],
-   "coingeckoId": "xdce-crowd-sale"
+   "coingeckoId": "xdce-crowd-sale",
+   "former": {
+    "name": "XinFin",
+    "domain": "xdc.org"
+   }
   },
   {
    "name": "Virtuals Protocol",
