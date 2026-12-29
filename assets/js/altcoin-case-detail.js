@@ -167,6 +167,27 @@ if (el && raw) {
 .alt-fund-backer{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border:1px solid var(--border);border-radius:999px;font-size:13px;font-weight:650;background:rgba(10,14,24,.35)}
 .alt-fund-logo{width:20px;height:20px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
 .alt-fund-mono{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;flex:none;background:linear-gradient(135deg,#334155,#1e293b);color:#e2e8f0;font-size:9px;font-weight:800}
+.alt-fund2-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.alt-fund2-raised{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:5px 14px 5px 6px;font-size:13px;color:var(--muted);background:rgba(10,14,24,.35)}
+.alt-fund2-raised img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.alt-fund2-raised b{color:var(--ink);font-weight:800}
+.alt-fund2-stats{display:grid;grid-template-columns:1.4fr 1fr 1.4fr;gap:10px;margin:16px 0 14px}
+.alt-fund2-stats>div{border:1px solid var(--border);border-radius:14px;padding:12px 14px;background:linear-gradient(120deg,rgba(34,197,94,.14),rgba(59,130,246,.10))}
+.alt-fund2-stats small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.alt-fund2-stats b{display:block;font-size:24px;line-height:1.15;font-weight:850;font-variant-numeric:tabular-nums;margin-top:2px}
+.alt-fund2-stats span{color:var(--muted);font-size:12.5px}
+.alt-fund2-note{color:var(--muted);font-size:12.5px;margin:-6px 0 12px}
+.alt-fund2-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.alt-fund2-table th{text-align:left;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;background:rgba(148,163,184,.08);border-bottom:1px solid var(--border)}
+.alt-fund2-table td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.alt-fund2-table tr:last-child td{border-bottom:0}
+.alt-fund2-round{display:flex;gap:10px;align-items:flex-start;min-width:150px}
+.alt-fund2-amt{font-weight:850;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alt-fund2-amt span{display:block;color:var(--muted);font-size:12px;font-weight:650}
+@media(max-width:640px){.alt-fund2-stats{grid-template-columns:1fr 1fr}.alt-fund2-stats>div:first-child{grid-column:1/-1}
+.alt-fund2-table thead{display:none}.alt-fund2-table,.alt-fund2-table tbody,.alt-fund2-table tr,.alt-fund2-table td{display:block;width:100%}
+.alt-fund2-table tr{padding:12px 14px;border-bottom:1px solid var(--border)}.alt-fund2-table tr:last-child{border-bottom:0}
+.alt-fund2-table td{border:0;padding:0}.alt-fund2-table td:nth-child(2){margin:8px 0}.alt-fund2-round{min-width:0}}
 .alt-tok-title{text-align:center}
 .alt-tok-wrap{display:grid;justify-items:center;gap:18px;text-align:center}
 .alt-tok-pie{width:220px;height:220px}
@@ -208,26 +229,26 @@ if (el && raw) {
     const disclosed = rounds.filter(r => Number.isFinite(r.amountUsd));
     const total = disclosed.reduce((a, r) => a + r.amountUsd, 0);
     const latest = rounds[rounds.length - 1];
-    const backerCount = new Set(rounds.flatMap(r => r.backers || [])).size;
+    const projName = (document.querySelector('h1')?.textContent || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+    const projLogo = document.querySelector('.doc-logo')?.src || p.logo || '';
     html += `<section class="panel doc-section">
-      <div class="alt-fund-head"><span class="alt-fund-hic">${icon(ICONS.wallet)}</span><h2 style="margin:0">Funding rounds &amp; backers</h2></div>
-      <div class="alt-fund-total"><small>Total funding · overall</small><strong>${money(total)}</strong>
-      <span class="alt-fund-sub">Sum of ${disclosed.length} disclosed round${disclosed.length === 1 ? '' : 's'}${disclosed.length < rounds.length ? ` (${rounds.length - disclosed.length} undisclosed, excluded)` : ''} · sourced rounds only</span>
-      <div class="alt-fund-grid">
-        <div><small>Rounds</small><b>${rounds.length}</b></div>
-        <div><small>Backers</small><b>${backerCount || '—'}</b></div>
-        <div><small>Latest round</small><b>${esc(latest.round)}</b><span class="alt-fund-sub">${esc(latest.date)}</span></div>
-      </div></div>
-      <div class="alt-fund-list">` +
-      rounds.map(r => `<div class="alt-fund-row">
-        <div class="alt-fund-top"><span class="alt-fund-ric">${icon(roundIcon(r.round))}</span>
+      <div class="alt-fund2-head"><div class="alt-fund-head"><span class="alt-fund-hic">${icon(ICONS.wallet)}</span><h2 style="margin:0">Funding</h2></div>
+      ${projName ? `<span class="alt-fund2-raised">${projLogo ? `<img src="${esc(projLogo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}Raised by <b>${esc(projName)}</b></span>` : ''}</div>
+      <div class="alt-fund2-stats">
+        <div><small>Total Raised</small><b>${money(total)}</b><span>${disclosed.length} disclosed round${disclosed.length === 1 ? '' : 's'}</span></div>
+        <div><small>Rounds</small><b>${rounds.length}</b><span>sourced rounds</span></div>
+        <div><small>Latest</small><b>${esc(latest.round)}</b><span>${esc(latest.date)}</span></div>
+      </div>
+      ${disclosed.length < rounds.length ? `<p class="alt-fund2-note">${rounds.length - disclosed.length} round${rounds.length - disclosed.length === 1 ? '' : 's'} undisclosed, excluded from Total Raised.</p>` : ''}
+      <table class="alt-fund2-table"><thead><tr><th>Round</th><th>Amount</th><th>Backers</th></tr></thead><tbody>` +
+      rounds.map(r => `<tr>
+        <td><div class="alt-fund2-round"><span class="alt-fund-ric">${icon(roundIcon(r.round))}</span>
         <div><div class="alt-fund-name">${esc(r.round)}</div>
-        <div class="alt-fund-date">${icon(ICONS.calendar)}${esc(r.date)}</div></div>
-        <div class="alt-fund-amt">${money(r.amountUsd)}${total && Number.isFinite(r.amountUsd) ? `<span class="alt-fund-share">${(r.amountUsd / total * 100).toFixed(1)}% of total</span>` : ''}</div></div>
-        ${total && Number.isFinite(r.amountUsd) ? `<div class="alt-fund-bar"><i style="width:${Math.max(1.5, r.amountUsd / total * 100)}%"></i></div>` : ''}
-        <div class="alt-fund-backers">${(r.backers || []).map(backerPill).join('') || '<span class="muted">Backers —</span>'}</div>
-      </div>`).join('') +
-      `</div></section>`;
+        <div class="alt-fund-date">${icon(ICONS.calendar)}${esc(r.date)}</div></div></div></td>
+        <td><div class="alt-fund2-amt">${money(r.amountUsd)}${total && Number.isFinite(r.amountUsd) ? `<span>${(r.amountUsd / total * 100).toFixed(1)}% of total</span>` : ''}</div></td>
+        <td><div class="alt-fund-backers">${(r.backers || []).map(backerPill).join('') || '<span class="muted">Backers —</span>'}</div></td>
+      </tr>`).join('') +
+      `</tbody></table></section>`;
   }
   if (p.tokenomics?.length) {
     const total = p.tokenomics.reduce((a,t)=>a+(t.pct||0),0);
