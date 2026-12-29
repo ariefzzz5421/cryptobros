@@ -7,9 +7,12 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const root = new URL('..', import.meta.url);
 const dataset = JSON.parse(await readFile(new URL('assets/data/altcoin-cases.json', root), 'utf8'));
-const sitemap = await readFile(new URL('altcoin-cases/sitemap.xml', root), 'utf8');
-const slugs = [...sitemap.matchAll(/altcoin-cases\/([^/<]+)\//g)].map(m => m[1]);
-if (slugs.length !== dataset.cases.length) throw new Error(`slug/case count mismatch ${slugs.length}/${dataset.cases.length}`);
+// Slug MUST be derived from the case itself (same slugify as
+// generate-altcoin-case-pages.cjs). Pairing sitemap order with dataset
+// order by index silently swapped 134/140 snapshots.
+const slugify = r => (r.slug || r.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const seenSlugs = new Set();
+for (const c of dataset.cases) { c._slug = slugify(c); if (seenSlugs.has(c._slug)) c._slug += '-' + c.symbol.toLowerCase(); seenSlugs.add(c._slug); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const getJson = async (url, tries = 3) => {
   for (let i = 0; i < tries; i++) {
@@ -37,8 +40,8 @@ async function krakenSeries(symbol, interval) {
 }
 await mkdir(new URL('assets/data/price-snapshots/', root), { recursive: true });
 let ok = 0, empty = 0;
-for (const [i, c] of dataset.cases.entries()) {
-  const slug = slugs[i], m = mkt.get(c.coingeckoId);
+for (const c of dataset.cases) {
+  const slug = c._slug, m = mkt.get(c.coingeckoId);
   let series = c.coingeckoId ? await krakenSeries(c.symbol, 10080) : null; // weekly, full history
   let seriesDaily = c.coingeckoId ? await krakenSeries(c.symbol, 1440) : null; // daily, ~2y
   let source = 'Kraken';

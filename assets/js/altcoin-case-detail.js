@@ -96,7 +96,7 @@ if (el && raw) {
 #altPieCenter{font-variant-numeric:tabular-nums;transform-box:fill-box;transform-origin:center;transition:opacity .22s ease,transform .22s ease}
 #altPieCenter.is-swapping{opacity:.3;transform:scale(.92)}
 @media(prefers-reduced-motion:reduce){.alt-pie-seg,#altPieCenter,.alt-tok-legend li{transition:none}}
-.alt-tok-readout{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}.alt-tok-readout img{width:34px;height:34px;border-radius:50%;object-fit:cover}.alt-tok-readout .alt-tok-r-ticker{font-weight:800;font-size:17px}.alt-tok-readout .alt-tok-r-label{color:var(--muted);font-weight:650}.alt-tok-readout .alt-tok-r-pct{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.alt-tok-readout .alt-tok-r-amt{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:650}
+.alt-tok-readout{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}.alt-tok-r-top{display:flex;align-items:center;gap:8px}.alt-tok-readout img{width:34px;height:34px;border-radius:50%;object-fit:cover}.alt-tok-readout .alt-tok-r-ticker{font-weight:800;font-size:17px}.alt-tok-readout .alt-tok-r-label{font-weight:750;font-size:17px;margin-top:5px}.alt-tok-readout .alt-tok-r-pct{font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.alt-tok-readout .alt-tok-r-amt{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:650}
 .alt-tok-legend{list-style:none;margin:0;padding:0;display:grid;gap:7px;width:100%;max-width:560px;text-align:left}
 .alt-tok-legend li{display:flex;align-items:center;gap:9px;cursor:pointer;padding:7px 10px;border-radius:10px;transition:background .3s ease,transform .3s ease}
 .alt-tok-legend li.is-active{background:var(--surface-2,#1c2333);transform:translateX(2px)}
@@ -114,9 +114,9 @@ if (el && raw) {
 .alt-price-val img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 .alt-price-head strong{font-size:clamp(18px,5vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap}
 .alt-price-head strong .alt-ath-date{font-size:inherit;color:var(--muted);font-weight:400}
-.alt-range-box{display:flex;align-items:center;gap:8px;justify-self:end;border:1px solid var(--border);border-radius:12px;padding:4px 6px 4px 12px;background:rgba(10,14,24,.35)}
-.alt-range-box svg{width:16px;height:16px;color:var(--muted);flex:none}
-.alt-range-box select{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:750;padding:7px 22px 7px 2px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.alt-range-box{display:flex;align-items:center;gap:5px;justify-self:end;border:1px solid var(--border);border-radius:9px;padding:1px 4px 1px 8px;background:rgba(10,14,24,.35)}
+.alt-range-box svg{width:13px;height:13px;color:var(--muted);flex:none}
+.alt-range-box select{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:750;font-size:13px;padding:4px 18px 4px 1px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 11px) 55%,calc(100% - 7px) 55%;background-size:4px 4px;background-repeat:no-repeat}
 .alt-range-box select option{color:#111}
 .alt-price-src{display:flex;justify-content:flex-start;margin-top:8px}
 @media(max-width:560px){.alt-price-head{gap:12px}.alt-range-box{justify-self:start}}
@@ -149,7 +149,7 @@ if (el && raw) {
       return `<circle class="alt-pie-seg" data-i="${i}" cx="90" cy="90" r="${R}" fill="none" stroke="${COLORS[i%COLORS.length]}" stroke-width="34" stroke-dasharray="${Math.max(dash-2,0)} ${C-dash+2}" stroke-dashoffset="${off}" transform="rotate(-90 90 90)"><title>${esc(t.label)}: ${t.pct}%</title></circle>`;
     }).join('');
     const supply = p.tokenSupply || TOKEN_SUPPLY[p.coingeckoId];
-    const fmtTokens = v => v == null ? null : Math.round(v).toLocaleString('en-US');
+    const fmtTokens = v => v == null ? null : (v>=1e9?(v/1e9).toFixed(2).replace(/\.?0+$/,'')+'B':v>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,'')+'M':v>=1e3?(v/1e3).toFixed(1).replace(/\.0$/,'')+'K':Math.round(v).toLocaleString('en-US'));
     const amountLine = t => {
       if (Number.isFinite(t.amount)) return `<small>${fmtTokens(t.amount)} Tokens</small>`;
       if (supply?.amount && Number.isFinite(t.pct)) return `<small>${fmtTokens(supply.amount * t.pct / 100)} Tokens</small>`;
@@ -219,8 +219,8 @@ if (el && raw) {
     const setReadout = i => { if (!readout) return; const t = p.tokenomics[i ?? 0]; if (!t) { readout.innerHTML=''; return; }
       const supply = p.tokenSupply || TOKEN_SUPPLY[p.coingeckoId];
       const amtVal = Number.isFinite(t.amount) ? t.amount : (supply?.amount && Number.isFinite(t.pct) ? supply.amount * t.pct / 100 : null);
-      const amt = amtVal == null ? '' : `${Math.round(amtVal).toLocaleString('en-US')} Tokens`;
-      readout.innerHTML = `${logoSrc ? `<img src="${esc(logoSrc)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="alt-tok-r-ticker">$${esc(p.symbol||'')}</span><span class="alt-tok-r-label">${esc(t.label)}</span><span class="alt-tok-r-pct">${t.pct}%</span>${amt ? `<span class="alt-tok-r-amt">${esc(amt)}</span>` : ''}`; };
+      const amt = amtVal == null ? '' : `${amtVal>=1e9?(amtVal/1e9).toFixed(2).replace(/\.?0+$/,'')+'B':amtVal>=1e6?(amtVal/1e6).toFixed(1).replace(/\.0$/,'')+'M':amtVal>=1e3?(amtVal/1e3).toFixed(1).replace(/\.0$/,'')+'K':Math.round(amtVal).toLocaleString('en-US')} Tokens`;
+      readout.innerHTML = `<span class="alt-tok-r-top">${logoSrc ? `<img src="${esc(logoSrc)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="alt-tok-r-ticker">$${esc(p.symbol||'')}</span></span><span class="alt-tok-r-label">${esc(t.label)}</span><span class="alt-tok-r-pct">${t.pct}%</span>${amt ? `<span class="alt-tok-r-amt">${esc(amt)}</span>` : ''}`; };
     setReadout(0);
     const set = i => { setReadout(i ?? 0); const next = i==null ? (total?total.toFixed(total%1?1:0)+'%':'—') : p.tokenomics[i].pct+'%';
       if (center.textContent !== next) { const tk = ++swapToken;
@@ -249,7 +249,7 @@ if (el && raw) {
     const draw = async days => {
       try {
         if (!snap) {
-          const r = await fetch(`/assets/assets/data/price-snapshots/${slug}.json`, { signal: AbortSignal.timeout(10000) });
+          const r = await fetch(`/assets/data/price-snapshots/${slug}.json`, { signal: AbortSignal.timeout(10000) });
           if (!r.ok) throw 0;
           snap = await r.json();
         }
