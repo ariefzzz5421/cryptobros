@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<script>try{var cbPt=+sessionStorage.getItem('cb-pt');sessionStorage.removeItem('cb-pt');if(cbPt&&Date.now()-cbPt<10000&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pt-enter')}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altcoin Cases above $1B MCAP</title>
+<meta name="description" content="Altcoin projects verified to have ever crossed $1B market cap: peak and current market caps, crossing dates, status, category and sources. Excludes Bitcoin, stablecoins, wrapped assets and memecoins.">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261228odo2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
+<style>
+.alt-sort{display:inline-flex;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.alt-sort button{padding:0 16px;min-height:44px;background:var(--plane);color:var(--ink);border:0;font:inherit;font-weight:650;cursor:pointer}
+.alt-sort button.is-active{background:var(--chart-1,#2563eb);color:#fff}
+.alt-select{min-height:44px;border:1px solid var(--border);border-radius:12px;background:var(--plane);color:var(--ink);padding:0 10px;font:inherit}
+#altDetailWrap{position:fixed;inset:0;z-index:90;background:rgb(0 0 0/.55);display:grid;place-items:end center}
+#altDetailWrap[hidden]{display:none}
+#altDetail{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:20px 20px 0 0;padding:22px}
+@media(min-width:700px){#altDetailWrap{place-items:center}#altDetail{border-radius:20px}}
+.alt-close{position:absolute;right:12px;top:8px;border:0;background:none;color:var(--ink);font-size:28px;cursor:pointer}
+.alt-dl{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:18px 0}.alt-dl dt{color:var(--muted)}.alt-dl dd{margin:0;font-weight:600}
+</style></head><body>
+<a class="skip" href="#universe">Skip to altcoin cases</a>
+<header class="site-head"><div class="wrap head-inner">
+<a class="brand brand-link" href="/"><img class="brand-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="44" height="44"><div><h1>Crypto Bros</h1><p class="brand-sub">Altcoin market-cap research</p></div></a>
+<nav class="primary-nav"></nav><div class="head-actions"></div></div></header>
+<main class="wrap cases-main">
+<section class="route-hero cases-hero"><div><h2>Altcoin Cases above $1B MCAP</h2><p>Project altcoins verified to have ever crossed $1B market cap. Bitcoin, stablecoins, wrapped assets and memecoins excluded; unverified fields show —.</p></div>
+<div class="hero-kpis cases-kpi-hero">
+<article class="cases-kpi-primary"><span>Altcoin Cases</span><strong id="kpiCount" class="num">—</strong><small>Ever crossed $1B</small></article>
+<article class="cases-kpi-secondary"><span>Still ≥$1B</span><strong id="kpiStill" class="num">—</strong><small>At snapshot</small></article>
+<article class="cases-kpi-secondary"><span>Largest peak</span><strong id="kpiPeak" class="num">—</strong><small>Sourced peak mcap</small></article>
+</div></section>
+<section class="panel"><div class="panel-head"><div><h2>$1B crossings over time</h2></div></div>
+<div id="altChart"></div><p class="panel-sub" id="altChartNote"></p></section>
+<section class="panel" id="universe"><div class="panel-head"><div><h2>Altcoin Cases</h2></div></div>
+<div class="study-filters">
+<input class="study-search" id="altSearch" type="search" placeholder="Search coin, category, chain…" aria-label="Search altcoin cases">
+<div class="alt-sort" role="group" aria-label="Sort"><button type="button" data-alt-sort="peak" aria-pressed="true">Peak Mcap</button><button type="button" data-alt-sort="oldest" aria-pressed="false">Oldest</button></div>
+<select class="alt-select" id="altCategory" aria-label="Category"></select>
+<select class="alt-select" id="altStatus" aria-label="Status"></select>
+</div>
+<p class="study-count num" id="altCount"></p><div id="altBoard"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Method &amp; rejected</h2><p class="panel-sub">Peak = sourced historical market cap where available; derived values are flagged in each case detail. Exact $1B crossing dates are shown only when sourced, otherwise —. Current values are a dated snapshot, not live.</p></div></div>
+<ul id="altRejected"></ul></section>
+</main>
+<footer class="site-foot wrap"><p><a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">CoinGecko</a> · <a href="https://coinmarketcap.com/" target="_blank" rel="noreferrer">CoinMarketCap</a></p>
+<div class="foot-bar"><a class="foot-brand" href="/"><img class="foot-mark" src="/assets/img/brand/crypto-bros-hex.svg" alt="" width="28" height="28"><span>Crypto Bros</span></a><p class="foot-clock num" data-foot-clock>—</p></div></footer>
+<div id="altDetailWrap" hidden><div id="altDetail" role="dialog" aria-modal="true"></div></div>
+<script type="module" src="/assets/js/theme.js"></script>
+<script type="module" src="/assets/js/altcoin-cases-page.js"></script>
+</body></html>

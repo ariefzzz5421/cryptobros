@@ -81,7 +81,7 @@ function buildColumns(nav, current, routeColumns = ROUTE_COLUMNS) {
         '/': 'route.dashboard', '/globe/': 'route.globe', '/sentiment/': 'route.sentiment',
         '/heatmap/': 'route.heatmap', '/moment/': 'route.moment',
         '/projects/': 'route.projects', '/tokenomics/': 'route.tokenomics', '/developers/': 'route.api', '/upcoming-project/': 'route.upcomingProject',
-        '/launchpads/': 'route.launchpads', '/btc-halving/': 'route.btcHalving', '/cases/': 'route.cases', '/airdrops/': 'route.airdrops',
+        '/launchpads/': 'route.launchpads', '/btc-halving/': 'route.btcHalving', '/cases/': 'route.cases', '/altcoin-cases/': 'route.altcoinCases', '/airdrops/': 'route.airdrops',
         '/neobank/': 'route.neobank', '/2026-memecoins/': 'route.breakouts',
         '/nft/': 'route.nft',
       })[route.href];

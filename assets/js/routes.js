@@ -49,8 +49,8 @@ export const ROUTE_COLUMNS = [
   },
   {
     id: 'memecoin',
-    label: 'Memecoin',
-    labelId: 'Memecoin',
+    label: 'Cases',
+    labelId: 'Cases',
     routes: [
       {
         href: '/heatmap/',
@@ -64,6 +64,13 @@ export const ROUTE_COLUMNS = [
         label: 'Memecoin Cases',
         labelId: 'Memecoin Cases',
         /* article page with text lines */
+        icon: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7',
+      },
+      {
+        href: '/altcoin-cases/',
+        label: 'Altcoin Cases',
+        labelId: 'Altcoin Cases',
+        badge: 'New',
         icon: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7',
       },
       {
