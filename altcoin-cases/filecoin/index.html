@@ -17,8 +17,15 @@
 .alt-tl small{display:block;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:650}
 .alt-tl strong{display:block;font-size:19px;margin:3px 0 2px;font-variant-numeric:tabular-nums}
 .alt-tl span{color:var(--muted);font-size:13px}
-.alt-prevnext{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
-.alt-prevnext a{font-weight:650}
+.alt-sources{display:flex;flex-wrap:wrap;gap:8px}
+.alt-source{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 8px;border:1px solid var(--border);border-radius:999px;font-weight:600;font-size:13px;text-decoration:none}
+.alt-source img{width:18px;height:18px;border-radius:5px;background:#fff}
+.alt-prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 6px}
+.alt-pn{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;text-decoration:none;font-weight:750}
+.alt-pn.next{justify-content:flex-end}
+.alt-pn img,.alt-pn .mono{width:30px;height:30px;border-radius:50%;flex:none}
+.alt-pn .mono{display:grid;place-items:center;background:var(--surface-2,#1c2333);font-size:11px}
+.alt-pn-arrow{color:var(--muted)}
 </style></head><body>
 <a class="skip" href="#article">Skip to the case</a>
 <header class="site-head"><div class="wrap head-inner">
@@ -62,10 +69,10 @@
 
 <p class="doc-note">Current values are a dated snapshot (29 Dec 2026), not live. Derived peaks are flagged above; conflicting bases are flagged, not blended.</p></section>
 <section class="panel source-panel"><div><h2>Sources</h2><p class="panel-sub">Peak, identity and market references for this case.</p></div>
-<div class="source-links"><a href="https://www.blockchain.com/explorer/assets/fil" target="_blank" rel="noreferrer">Source 1 — blockchain.com</a><a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">Source 2 — coingecko.com</a><a href="https://filecoin.tokyo/en/roadmap" target="_blank" rel="noreferrer">Source 3 — filecoin.tokyo</a><a href="https://www.coindesk.com/markets/2017/09/07/257-million-filecoin-breaks-all-time-record-for-ico-funding" target="_blank" rel="noreferrer">Source 4 — coindesk.com</a></div></section>
+<div class="alt-sources"><a class="alt-source" href="https://www.blockchain.com/explorer/assets/fil" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=blockchain.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>blockchain.com</span></a><a class="alt-source" href="https://www.coingecko.com/" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coingecko.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>coingecko.com</span></a><a class="alt-source" href="https://filecoin.tokyo/en/roadmap" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=filecoin.tokyo&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>filecoin.tokyo</span></a><a class="alt-source" href="https://www.coindesk.com/markets/2017/09/07/257-million-filecoin-breaks-all-time-record-for-ico-funding" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coindesk.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>coindesk.com</span></a></div></section>
 <nav class="alt-prevnext" aria-label="More altcoin cases">
-<span><a href="/altcoin-cases/nem/">← NEM ($16.80B)</a></span>
-<span><a href="/altcoin-cases/sui/">Sui ($15.30B) →</a></span>
+<a class="alt-pn prev" href="/altcoin-cases/nem/" aria-label="Previous case NEM"><span class="alt-pn-arrow">←</span><span class="mono">XE</span><span>$XEM</span></a>
+<a class="alt-pn next" href="/altcoin-cases/sui/" aria-label="Next case Sui"><img src="https://coin-images.coingecko.com/coins/images/26375/large/sui-ocean-square.png?1727791290" alt="" width="30" height="30" loading="lazy" onerror="this.remove()"><span>$SUI</span><span class="alt-pn-arrow">→</span></a>
 </nav>
 </main>
 <footer class="site-foot wrap"><p><a href="/altcoin-cases/">Altcoin Cases</a> · <a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">CoinGecko</a> · <a href="https://coinmarketcap.com/" target="_blank" rel="noreferrer">CoinMarketCap</a></p>

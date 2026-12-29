@@ -11,6 +11,10 @@ const cases = [...data.cases].sort((a, b) => (b.peakMarketCapUsd || 0) - (a.peak
 const seen = new Set();
 for (const r of cases) { r._slug = slugify(r); if (seen.has(r._slug)) r._slug += '-' + r.symbol.toLowerCase(); seen.add(r._slug); }
 
+const hostOf = (s) => { try { return new URL(s).hostname.replace(/^www\./, ''); } catch { return s; } };
+const sourceChip = (s) => `<a class="alt-source" href="${esc(s)}" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=${esc(hostOf(s))}&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>${esc(hostOf(s))}</span></a>`;
+const pnCard = (c, dir) => c ? `<a class="alt-pn ${dir}" href="/altcoin-cases/${c._slug}/" aria-label="${dir === 'prev' ? 'Previous' : 'Next'} case ${esc(c.name)}">${dir === 'prev' ? '<span class="alt-pn-arrow">←</span>' : ''}${c.logo ? `<img src="${esc(c.logo)}" alt="" width="30" height="30" loading="lazy" onerror="this.remove()">` : `<span class="mono">${esc(String(c.symbol || '?').slice(0, 2))}</span>`}<span>$${esc(c.symbol)}</span>${dir === 'next' ? '<span class="alt-pn-arrow">→</span>' : ''}</a>` : '<span></span>';
+
 const template = (r, i) => {
   const prev = cases[i - 1], next = cases[i + 1];
   const dd = r.peakMarketCapUsd && r.currentMarketCapUsd != null ? ((r.currentMarketCapUsd / r.peakMarketCapUsd - 1) * 100).toFixed(1) + '%' : '—';
@@ -39,8 +43,15 @@ const template = (r, i) => {
 .alt-tl small{display:block;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:650}
 .alt-tl strong{display:block;font-size:19px;margin:3px 0 2px;font-variant-numeric:tabular-nums}
 .alt-tl span{color:var(--muted);font-size:13px}
-.alt-prevnext{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
-.alt-prevnext a{font-weight:650}
+.alt-sources{display:flex;flex-wrap:wrap;gap:8px}
+.alt-source{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 8px;border:1px solid var(--border);border-radius:999px;font-weight:600;font-size:13px;text-decoration:none}
+.alt-source img{width:18px;height:18px;border-radius:5px;background:#fff}
+.alt-prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 6px}
+.alt-pn{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;text-decoration:none;font-weight:750}
+.alt-pn.next{justify-content:flex-end}
+.alt-pn img,.alt-pn .mono{width:30px;height:30px;border-radius:50%;flex:none}
+.alt-pn .mono{display:grid;place-items:center;background:var(--surface-2,#1c2333);font-size:11px}
+.alt-pn-arrow{color:var(--muted)}
 </style></head><body>
 <a class="skip" href="#article">Skip to the case</a>
 <header class="site-head"><div class="wrap head-inner">
@@ -84,10 +95,10 @@ ${r.logo ? `<img class="doc-logo" src="${esc(r.logo)}" alt="${esc(r.name)} logo"
 ${r.note ? `<p>${esc(r.note)}</p>` : ''}
 <p class="doc-note">Current values are a dated snapshot (${esc(data.snapshot || '—')}), not live. Derived peaks are flagged above; conflicting bases are flagged, not blended.</p></section>
 <section class="panel source-panel"><div><h2>Sources</h2><p class="panel-sub">Peak, identity and market references for this case.</p></div>
-<div class="source-links">${[...(r.sources || []), ...(r.profileSources || [])].map((s, j) => `<a href="${esc(s)}" target="_blank" rel="noreferrer">Source ${j + 1} — ${esc((() => { try { return new URL(s).hostname.replace(/^www\./, ''); } catch { return s; } })())}</a>`).join('') || '<span>—</span>'}</div></section>
+<div class="alt-sources">${[...(r.sources || []), ...(r.profileSources || [])].map(sourceChip).join('') || '<span>—</span>'}</div></section>
 <nav class="alt-prevnext" aria-label="More altcoin cases">
-<span>${prev ? `<a href="/altcoin-cases/${prev._slug}/">← ${esc(prev.name)} (${fmt(prev.peakMarketCapUsd)})</a>` : ''}</span>
-<span>${next ? `<a href="/altcoin-cases/${next._slug}/">${esc(next.name)} (${fmt(next.peakMarketCapUsd)}) →</a>` : ''}</span>
+${pnCard(prev, 'prev')}
+${pnCard(next, 'next')}
 </nav>
 </main>
 <footer class="site-foot wrap"><p><a href="/altcoin-cases/">Altcoin Cases</a> · <a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">CoinGecko</a> · <a href="https://coinmarketcap.com/" target="_blank" rel="noreferrer">CoinMarketCap</a></p>
