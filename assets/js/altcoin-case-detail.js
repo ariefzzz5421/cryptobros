@@ -169,7 +169,7 @@ if (el && raw) {
   const tokenLogo = document.querySelector('.doc-logo')?.src || p.logo || '';
   const fmtParenDate = d => { const m = String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (m) return `${m[3]}-${m[2]}-${m[1]}`; const m2 = String(d||'').match(/^(\d{4})-(\d{2})$/); return m2 ? `${m2[2]}-${m2[1]}` : d; };
   const athVal = () => `${price(p.athPriceUsd)}${p.athDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.athDate))})</span>` : ''}`;
-  const cgSource = `<div class="alt-price-src"><a class="alt-source" href="https://www.coingecko.com" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coingecko.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>Source · CoinGecko</span></a></div>`;
+  const cgSource = `<div class="alt-price-src"><a class="alt-source" href="https://www.coingecko.com" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coingecko.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span id="altPriceSrc">Source · CoinGecko</span></a></div>`;
   const priceSummary = `<div class="alt-price-summary">
       <div class="alt-price-live-row"><small><span class="alt-live-dot"></span>${icon(ICONS.pulse)}Live</small><div class="alt-price-val">${tokenLogo ? `<img src="${esc(tokenLogo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<strong id="altLivePrice">${p.coingeckoId ? '…' : '—'}</strong><span id="altLiveChange" class="panel-sub"></span></div></div>
       <div><small>${icon(ICONS.peak)}Peak market cap</small><div class="alt-price-val"><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.peakDate))})</span>` : ''}</strong></div></div>
@@ -244,11 +244,35 @@ if (el && raw) {
     const draw = async days => {
       chartEl.innerHTML = '<p class="panel-sub">Loading price history…</p>';
       try {
+        /* MAX/5Y: CoinGecko public API caps history at 365d, so use Kraken
+           15-day candles (monthly-scale, back to listing) for the long view;
+           fall back to CoinGecko 365d honestly when the pair is not on Kraken. */
+        const krakenHist = async () => {
+          const pairMap = {BTC:'XBTUSD',DOGE:'XDGUSD'};
+          const pair = pairMap[p.symbol] || ((p.symbol||'') + 'USD');
+          const r = await fetch(`https://api.kraken.com/0/public/OHLC?pair=${pair}&interval=21600`);
+          if (!r.ok) throw 0;
+          const j = await r.json();
+          const rows = j.result && Object.values(j.result).find(Array.isArray);
+          if (!rows || rows.length < 24) throw 0;
+          let prices = rows.map(c=>[c[0]*1000, parseFloat(c[4])]).filter(x=>x[1]>0);
+          if (days !== 'max') { const cut = Date.now() - days*864e5; prices = prices.filter(x=>x[0]>=cut); }
+          if (prices.length < 12) throw 0;
+          return {prices, src:'Kraken'};
+        };
+        const cgHist = async d => {
+          const r = await fetch(`https://api.coingecko.com/api/v3/coins/${p.coingeckoId}/market_chart?vs_currency=usd&days=${d}`);
+          if (!r.ok) throw 0;
+          const j = await r.json();
+          return {prices:j.prices||[], src:'CoinGecko'};
+        };
         const [hist, live] = await Promise.all([
-          fetch(`https://api.coingecko.com/api/v3/coins/${p.coingeckoId}/market_chart?vs_currency=usd&days=${days}`).then(async r=>{if(r.ok)return r.json();if(days==='max'||days>365)return fetch(`https://api.coingecko.com/api/v3/coins/${p.coingeckoId}/market_chart?vs_currency=usd&days=365`).then(x=>{if(!x.ok)throw 0;return x.json()});throw 0}),
+          (days==='max'||days>365) ? krakenHist().catch(()=>cgHist(365)) : cgHist(days),
           fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${p.coingeckoId}`).then(r=>r.json()).catch(()=>null),
         ]);
-        const pts = (hist.prices||[]).filter((_,i,a)=>i%Math.ceil(a.length/240)===0||i===a.length-1);
+        const srcEl = document.getElementById('altPriceSrc');
+        if (srcEl) srcEl.textContent = 'Source · ' + hist.src;
+        const pts = (hist.prices||[]).filter((_,i,a)=>i%Math.ceil(a.length/360)===0||i===a.length-1);
         if (!pts.length) throw 0;
         const mkt = Array.isArray(live) ? live[0] : null;
         const livePx = mkt?.current_price;
@@ -260,19 +284,23 @@ if (el && raw) {
         const fa = document.getElementById('altFactAth'); if (fa && p.athPriceUsd != null) fa.textContent = price(p.athPriceUsd);
         const ch = document.getElementById('altLiveChange');
         if (ch && Number.isFinite(mkt?.price_change_percentage_24h)) { const v=mkt.price_change_percentage_24h; ch.textContent=`${v>=0?'+':''}${v.toFixed(2)}% 24h`; ch.style.color=v>=0?'#22c55e':'#ef4444'; }
-        const W=960,H=540,P=84, vals=pts.map(x=>x[1]);
+        const W=960,H=540,P=84,B=H-36, vals=pts.map(x=>x[1]), t0=pts[0][0], t1=pts[pts.length-1][0];
         const rawMax=Math.max(...vals), rawMin=Math.min(...vals), pad=(rawMax-rawMin)*0.08||rawMax*0.05||1, max=rawMax+pad, min=Math.max(0,rawMin-pad);
-        const X=i=>P+i*(W-2*P)/(pts.length-1), Y=v=>H-P-((v-min)/(max-min))*(H-2*P);
+        const XT=t=>P+(t-t0)/Math.max(1,t1-t0)*(W-2*P), X=i=>XT(pts[i][0]), Y=v=>B-((v-min)/(max-min))*(B-64);
         const line=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' ');
         chartEl.innerHTML=`<svg id="altPxSvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair" role="img" aria-label="Price history chart">
-          <path d="${line} L${X(pts.length-1)},${H-P} L${P},${H-P} Z" fill="var(--chart-1,#3b82f6)" opacity=".13"/>
+          <path d="${line} L${X(pts.length-1)},${B} L${P},${B} Z" fill="var(--chart-1,#3b82f6)" opacity=".13"/>
           <path d="${line}" fill="none" stroke="var(--chart-1,#3b82f6)" stroke-width="2.5" stroke-linejoin="round"/>
-          ${p.athPriceUsd&&p.athPriceUsd<=max&&p.athPriceUsd>=min?`<line x1="${P}" x2="${W-P}" y1="${Y(p.athPriceUsd)}" y2="${Y(p.athPriceUsd)}" stroke="#f59e0b" stroke-dasharray="6 5"/><text x="${W-P}" y="${Y(p.athPriceUsd)-8}" text-anchor="end" fill="#f59e0b" font-size="15" font-weight="800">ATH ${price(p.athPriceUsd)}</text>`:p.athPriceUsd?`<text x="${W-P}" y="${P-18}" text-anchor="end" fill="#f59e0b" font-size="15" font-weight="800">ATH ${price(p.athPriceUsd)} ↑</text>`:''}
+          ${(()=>{const at=p.athDate?Date.parse(p.athDate):NaN;return p.athPriceUsd&&!(at>=t0&&at<=t1)?`<text x="${W-P}" y="30" text-anchor="end" fill="#f59e0b" font-size="15" font-weight="800">ATH ${price(p.athPriceUsd)}${p.athDate?' · '+p.athDate.slice(0,4):''} ↑</text>`:''})()}
           ${[0,.25,.5,.75,1].map(f=>{const v=min+(max-min)*f;return `<line x1="${P}" x2="${W-P}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)" stroke-dasharray="3 5" opacity=".7"/><text x="${P-6}" y="${Y(v)+4}" text-anchor="end" fill="var(--muted)" font-size="17" font-weight="700">${price(v)}</text>`}).join('')}
-          ${[0,.25,.5,.75,1].map(f=>{const i=Math.round(f*(pts.length-1));return `<text x="${X(i)}" y="${H-12}" text-anchor="middle" fill="var(--muted)" font-size="17" font-weight="700">${new Date(pts[i][0]).toISOString().slice(0,10)}</text>`}).join('')}
-          ${(()=>{const pi=vals.indexOf(rawMax);return `<line x1="${X(pi)}" x2="${X(pi)}" y1="34" y2="${Y(rawMax)}" stroke="#f59e0b" stroke-dasharray="5 5"/><circle cx="${X(pi)}" cy="${Y(rawMax)}" r="7" fill="#f59e0b" stroke="var(--surface,#11141B)" stroke-width="2"/><text x="${Math.min(Math.max(X(pi),P+70),W-P-70)}" y="${Y(rawMax)-14}" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800">Peak ${price(rawMax)} · ${new Date(pts[pi][0]).getUTCFullYear()}</text>`})()}
-          ${(()=>{const lv=livePx??pts[pts.length-1][1],lx=X(pts.length-1),ly=Y(Math.min(max,Math.max(min,lv))),label=price(lv),bw=Math.max(96,label.length*11+28),bx=lx-bw-20,by=Math.min(Math.max(ly-21,8),H-P-42);return `<g id="altLiveMarker"><polygon points="${bx+bw},${by+12} ${lx-9},${ly} ${bx+bw},${by+30}" fill="#22c55e"/><rect x="${bx}" y="${by}" width="${bw}" height="42" rx="10" fill="#22c55e"/><text x="${bx+bw/2}" y="${by+28}" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-variant-numeric="tabular-nums">${label}</text><circle cx="${lx}" cy="${ly}" r="13" fill="#22c55e" opacity=".25"/><circle cx="${lx}" cy="${ly}" r="7" fill="#22c55e" stroke="var(--surface,#11141B)" stroke-width="2.5"/></g>`})()}
-          <line id="altPxGuide" y1="${P-10}" y2="${H-P}" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>
+          <line x1="${P}" x2="${P}" y1="40" y2="${B}" stroke="var(--muted)" stroke-width="1.5" opacity=".55"/><line x1="${P}" x2="${W-P}" y1="${B}" y2="${B}" stroke="var(--muted)" stroke-width="1.5" opacity=".55"/>
+          ${(()=>{const at=p.athDate?Date.parse(p.athDate):NaN;
+            if(p.athPriceUsd&&at>=t0&&at<=t1){let ni=0;pts.forEach((x,i)=>{if(Math.abs(x[0]-at)<Math.abs(pts[ni][0]-at))ni=i});
+              const ax=XT(at),ay=Y(Math.min(max,Math.max(min,pts[ni][1])));
+              return `<line x1="${ax}" x2="${ax}" y1="40" y2="${B}" stroke="#f59e0b" stroke-dasharray="5 5" opacity=".85"/><circle cx="${ax}" cy="${ay}" r="7" fill="#f59e0b" stroke="var(--surface,#11141B)" stroke-width="2"/><text x="${Math.min(Math.max(ax,P+110),W-P-110)}" y="30" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800">ATH ${price(p.athPriceUsd)} · ${p.athDate.slice(0,4)}</text>`}
+            const pi=vals.indexOf(rawMax);return `<line x1="${X(pi)}" x2="${X(pi)}" y1="40" y2="${Y(rawMax)}" stroke="#f59e0b" stroke-dasharray="5 5"/><circle cx="${X(pi)}" cy="${Y(rawMax)}" r="7" fill="#f59e0b" stroke="var(--surface,#11141B)" stroke-width="2"/><text x="${Math.min(Math.max(X(pi),P+90),W-P-90)}" y="30" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800">Peak ${price(rawMax)} · ${new Date(pts[pi][0]).getUTCFullYear()}</text>`})()}
+          ${(()=>{const lv=livePx??pts[pts.length-1][1],lx=X(pts.length-1),ly=Y(Math.min(max,Math.max(min,lv))),label=price(lv),bw=Math.max(96,label.length*11+28),bx=lx-bw-20,by=Math.min(Math.max(ly-21,8),B-42);return `<g id="altLiveMarker"><polygon points="${bx+bw},${by+12} ${lx-9},${ly} ${bx+bw},${by+30}" fill="#22c55e"/><rect x="${bx}" y="${by}" width="${bw}" height="42" rx="10" fill="#22c55e"/><text x="${bx+bw/2}" y="${by+28}" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-variant-numeric="tabular-nums">${label}</text><circle cx="${lx}" cy="${ly}" r="13" fill="#22c55e" opacity=".25"/><circle cx="${lx}" cy="${ly}" r="7" fill="#22c55e" stroke="var(--surface,#11141B)" stroke-width="2.5"/></g>`})()}
+          <line id="altPxGuide" y1="40" y2="${B}" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>
           <circle id="altPxDot" r="6" fill="var(--chart-1,#3b82f6)" stroke="var(--surface)" stroke-width="2" opacity="0"/>
 </svg>`;
         const svg=document.getElementById('altPxSvg'),
@@ -280,7 +308,7 @@ if (el && raw) {
         const show=i=>{guide.setAttribute('x1',X(i));guide.setAttribute('x2',X(i));guide.setAttribute('opacity','.7');
           dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(pts[i][1]));dot.setAttribute('opacity','1');};
         const pick=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;
-          show(Math.max(0,Math.min(pts.length-1,Math.round((x-P)/(W-2*P)*(pts.length-1)))))};
+          const t=t0+(x-P)/(W-2*P)*(t1-t0);let ni=0;pts.forEach((q,i)=>{if(Math.abs(q[0]-t)<Math.abs(pts[ni][0]-t))ni=i});show(ni)};
         svg.addEventListener('pointermove',pick); svg.addEventListener('pointerdown',pick);
         show(pts.length-1);
       } catch { chartEl.innerHTML='<p class="panel-sub">Price history unavailable right now — peak above is sourced.</p>'; }
