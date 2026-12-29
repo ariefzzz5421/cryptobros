@@ -48,6 +48,7 @@ function renderMapData(exchanges, btc) {
   renderGlobeVolume($('mapLegend'), { total: aggregate.knownTotal, label: t('map.reportedVolume') });
   renderRankings();
   renderTable();
+  renderTopExchanges(exchanges);
   renderSourceState();
 }
 
@@ -299,7 +300,44 @@ window.addEventListener('localechange', () => {
   if (!aggregate) return;
   renderRankings();
   renderTable();
+  renderTopExchanges(exchanges);
   renderSourceState();
   const selected = aggregate.rows.find((row) => row.name === map?.selectedName);
   if (selected) renderDetail(selected);
 });
+
+/* Top 20 exchanges globally by reported 24h volume, from the same live
+   exchange set that feeds the globe. Volume is the hero number of each
+   row; share is of the tracked set's total reported volume. */
+function renderTopExchanges(exchanges) {
+  const list = $('topExList');
+  if (!list) return;
+  const ranked = [...exchanges]
+    .filter((ex) => Number.isFinite(ex.volBtc) && ex.volBtc > 0)
+    .sort((a, b) => b.volBtc - a.volBtc);
+  const totalBtc = ranked.reduce((sum, ex) => sum + ex.volBtc, 0);
+  const top = ranked.slice(0, 20);
+  const maxBtc = top[0]?.volBtc || 1;
+  const meta = $('topExchangesMeta');
+  if (meta) meta.textContent = `reported 24h · ${fmtUsd(totalBtc * btcPrice, 1)} tracked`;
+  list.replaceChildren(...top.map((ex, i) => {
+    const image = /^https?:\/\//i.test(ex.image || '') ? ex.image : '';
+    const fallback = el('span', { class: 'exchange-logo-fallback top-ex-logo', 'aria-hidden': 'true' }, (ex.name || '?').slice(0, 1).toUpperCase());
+    const logo = image ? el('img', { class: 'exchange-logo top-ex-logo', src: image, alt: '', width: '34', height: '34', loading: 'lazy',
+      onerror: (e) => { e.currentTarget.hidden = true; fallback.hidden = false; } }) : null;
+    fallback.hidden = Boolean(logo);
+    const name = ex.url
+      ? el('a', { class: 'exchange-name-link top-ex-name', href: ex.url, target: '_blank', rel: 'noreferrer' }, ex.name)
+      : el('strong', { class: 'top-ex-name' }, ex.name);
+    const bar = el('span', { class: 'top-ex-bar', 'aria-hidden': 'true' });
+    bar.append(el('span', { style: { width: `${Math.max(1.5, (ex.volBtc / maxBtc) * 100)}%` } }));
+    return el('li', { class: `top-ex-row${i < 3 ? ' is-podium' : ''}` },
+      el('span', { class: 'top-ex-rank num' }, String(i + 1)),
+      logo, fallback,
+      el('span', { class: 'top-ex-main' }, name,
+        el('span', { class: 'top-ex-sub num' }, `${ex.country || '—'} · ${totalBtc ? ((ex.volBtc / totalBtc) * 100).toFixed(2) : '—'}% share`),
+        bar),
+      el('span', { class: 'top-ex-vol num' }, fmtUsd(ex.volBtc * btcPrice, 2)),
+    );
+  }));
+}
