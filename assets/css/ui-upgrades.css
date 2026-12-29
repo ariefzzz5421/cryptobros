@@ -214,3 +214,15 @@ tr:hover .detail-enter-link {
   }
   .primary-nav .site-search-panel { left: 0; right: 0; width: auto; top: calc(100% + 8px); }
 }
+
+/* Altcoin Cases Key dates: Launch / Crossed $1B labels bold */
+.alt-tl-label{font-weight:700}
+
+/* Altcoin Summary: Founded/TGE separate equal boxes above Category, same 8px gap */
+section:has(>.alt-founded-tge){display:flex;flex-direction:column}
+section:has(>.alt-founded-tge)>.alt-founded-tge{order:3}
+section:has(>.alt-founded-tge)>.detail-stats{order:4}
+section:has(>.alt-founded-tge)>.alt-transition{order:5}
+.alt-founded-tge{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;border-radius:0;overflow:visible;margin:0 0 8px}
+.alt-ftge-cell{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius-sm)}
+.alt-ftge-cell+.alt-ftge-cell{border-left:1px solid var(--border-2)}
