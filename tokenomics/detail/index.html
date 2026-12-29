@@ -25,7 +25,7 @@
   .card p { margin: 0 0 8px; line-height: 1.55; font-size: 14.5px; }
   .kv { display: grid; grid-template-columns: 1fr auto; gap: 9px 14px; font-size: 15px; }
   .kv b { font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
-  .alloc-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-top: 8px; }
+  .alloc-row { display: flex; justify-content: space-between; gap: 12px; min-width:0; font-size:14px; margin-top:8px; } .alloc-row span{min-width:0;overflow-wrap:anywhere} .alloc-row b{flex:none;white-space:nowrap}
   .alloc-row b { font-variant-numeric: tabular-nums; }
   .alloc-bar { height: 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border-2); overflow: hidden; margin-top: 4px; }
   .alloc-bar i { display: block; height: 100%; background: #3B82F6; border-radius: 999px; }
@@ -60,7 +60,7 @@
   .pie-svg path { cursor:pointer; stroke:var(--ambient-a); stroke-width:2; }
   .pie-svg path:focus { outline:none; stroke:var(--ink); stroke-width:3; }
   .legend { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:12px; }
-  .legend button { display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:7px 11px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink); cursor:pointer; font-weight:600; }
+  .legend button { display:inline-flex; align-items:center; gap:7px; min-height:38px; max-width:100%; box-sizing:border-box; overflow-wrap:anywhere; text-align:left; padding:7px 11px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink); cursor:pointer; font-weight:600; }
   .legend button[aria-pressed="true"] { border-color:#3B82F6; }
   .legend i { width:10px; height:10px; border-radius:50%; flex:none; }
   
@@ -325,7 +325,7 @@ function drawPrice(t, hist) {
       const r = svg.getBoundingClientRect();
       tip.innerHTML = `<b>${price(p[1])}</b><span>${fmtDate(p[0], true)} · ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
       const half = (tip.offsetWidth || 144) / 2;
-      tip.style.left = clamp(X(p[0]) / W * r.width, half + 4, Math.max(half + 4, r.width - half - 4)) + 'px';
+      tip.style.left = clamp(X(p[0]) / W * r.width, L / W * r.width + half + 4, Math.max(L / W * r.width + half + 4, (W - R) / W * r.width - half - 4)) + 'px';
       tip.style.top = clamp(Y(p[1]) / H * r.height, (tip.offsetHeight || 54) + 18, r.height) + 'px';
       tip.classList.add('on');
     } else tip.classList.remove('on');
@@ -362,7 +362,7 @@ function drawPrice(t, hist) {
       /* Chip centered directly above the mark, clamped by its own
          half-width so it never clips either edge. */
       const chipHalf = (nowChip.offsetWidth || 96) / 2;
-      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, chipHalf + 4, Math.max(chipHalf + 4, (r.width || nx) - chipHalf - 4)) + 'px';
+      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, (r.width ? L / W * r.width : L) + chipHalf + 4, Math.max((r.width ? L / W * r.width : L) + chipHalf + 4, (r.width ? (W - R) / W * r.width : W - R) - chipHalf - 4)) + 'px';
       nowChip.style.top = (r.height ? clamp(ny / H * r.height, (nowChip.offsetHeight || 28) + 18, r.height) : ny) + 'px';
     }
     show(idx, false);
