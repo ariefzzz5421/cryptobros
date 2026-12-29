@@ -71,7 +71,9 @@ export const ROUTE_COLUMNS = [
         label: 'Altcoin Cases',
         labelId: 'Altcoin Cases',
         badge: 'New',
-        icon: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7',
+        /* crown — altcoins that crossed $1B and peaked, distinct from the
+           Memecoin Cases article page */
+        icon: 'M2.5 5 5.5 16h13L21.5 5l-6 6.5L12 4.5l-3.5 7zM5.5 20h13',
       },
       {
         href: '/2026-memecoins/',
