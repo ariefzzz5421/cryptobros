@@ -550,9 +550,10 @@ function init() {
   map = new WorldMap($('mapCanvas'), {
     tooltip: $('mapTip'),
     onSelect: renderDetail,
-    /* The homepage globe is the door to the full playground: a plain tap
-       or click (dragging still rotates the teaser) opens /globe/. */
-    onTap: () => { location.href = '/globe/'; },
+    /* Play first: drag rotates, pinch/wheel zooms, tap selects a country
+       and flies to it in place. The Open chip below is the door to
+       /globe/; the top country/largest pills stay off the homepage. */
+    showSelectedPill: false,
   });
   wireControls();
   renderGlobalDeck();

@@ -702,3 +702,53 @@ html.globe-fullview-lock { overflow: hidden; }
 .top-ex-bar > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2f7bff, #22c58b); }
 .top-ex-vol { font-size: clamp(17px, 4.6vw, 21px); font-weight: 900; letter-spacing: -.01em; text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 420px) { .top-ex-row { grid-template-columns: 24px 30px minmax(0,1fr) auto; gap: 8px; } .top-ex-logo { width: 30px; height: 30px; } }
+
+/* Homepage play-first globe: no top country / largest pills, HUD back
+   to the top edge, and the Open chip carries the typography. */
+.dashboard-globe-panel .globe-selected-pill,
+.dashboard-globe-panel .top-marker-legend { display: none !important; }
+.dashboard-globe-panel .globe-holder .globe-hud { top: 14px; }
+@media (max-width: 680px) {
+  .dashboard-globe-panel .globe-holder .globe-hud { top: 10px; }
+}
+.dashboard-globe-panel .globe-open-chip {
+  gap: 10px;
+  padding: 7px 16px 7px 7px;
+  border-color: color-mix(in srgb, var(--seq-mid) 38%, var(--border));
+  box-shadow: 0 10px 28px rgba(2, 10, 26, .22);
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.dashboard-globe-panel .globe-open-chip:hover {
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 14px 34px rgba(2, 10, 26, .28);
+}
+.dashboard-globe-panel .globe-open-chip:active { transform: translateX(-50%) scale(.97); }
+.globe-open-chip-glyph {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--seq-mid), #7c3aed);
+  color: #fff;
+  flex: none;
+}
+.globe-open-chip-label {
+  font-family: var(--font-title);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.globe-open-chip-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--seq-mid);
+  transition: transform 160ms ease;
+}
+.dashboard-globe-panel .globe-open-chip:hover .globe-open-chip-arrow {
+  transform: translate(2px, -2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-globe-panel .globe-open-chip,
+  .globe-open-chip-arrow { transition: none; }
+}

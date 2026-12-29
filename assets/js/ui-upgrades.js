@@ -86,12 +86,6 @@ function enhanceDashboardGlobe() {
     canvas.before(hud);
   }
 
-  if (!holder.querySelector('.top-marker-legend')) {
-    const legend = document.createElement('div');
-    legend.className = 'top-marker-legend';
-    legend.innerHTML = `<span>#1</span> ${t('home.hudLargestVolume')}`;
-    holder.append(legend);
-  }
 
   if (!holder.querySelector('.globe-instruction')) {
     const instruction = document.createElement('div');
@@ -108,13 +102,18 @@ function enhanceDashboardGlobe() {
     const chip = document.createElement('a');
     chip.className = 'globe-open-chip';
     chip.href = '/globe/';
+    const glyph = document.createElement('span');
+    glyph.className = 'globe-open-chip-glyph';
+    glyph.setAttribute('aria-hidden', 'true');
+    glyph.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>';
     const label = document.createElement('span');
     label.className = 'globe-open-chip-label';
     label.textContent = t('globe.open', 'Open the interactive globe');
     const arrow = document.createElement('span');
     arrow.setAttribute('aria-hidden', 'true');
-    arrow.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>';
-    chip.append(label, arrow);
+    arrow.className = 'globe-open-chip-arrow';
+    arrow.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>';
+    chip.append(glyph, label, arrow);
     holder.append(chip);
   }
 
@@ -557,8 +556,6 @@ export function initUiUpgrades() {
     const hudSpans = document.querySelectorAll('.globe-hud span');
     if (hudSpans[0]) hudSpans[0].textContent = t('home.hudJurisdictionField');
     if (hudSpans[1]) hudSpans[1].textContent = t('home.hudLiveGlobe');
-    const markerLegend = document.querySelector('.top-marker-legend');
-    if (markerLegend) markerLegend.innerHTML = `<span>#1</span> ${t('home.hudLargestVolume')}`;
     const instruction = document.querySelector('.globe-instruction');
     if (instruction) instruction.textContent = t('home.hudInstruction');
     const trigger = document.querySelector('.site-search-trigger');

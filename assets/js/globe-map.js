@@ -29,6 +29,9 @@ export class GlobeMap {
     this.tooltip = opts.tooltip || null;
     this.onSelect = opts.onSelect || (() => {});
     this.onTap = opts.onTap || null;
+    /* Homepage teaser hides the top selected-country pill so the map
+       itself is the first thing to play with; /globe/ keeps it. */
+    this.showSelectedPill = opts.showSelectedPill !== false;
     this.viewLabel = opts.viewLabel || null;
     this.countries = [];
     this.data = null;
@@ -55,7 +58,7 @@ export class GlobeMap {
     this._texCanvas = document.createElement('canvas');
     this._discCache = null;
     this._buildFlyingOverlay();
-    this._buildSelectedPill();
+    if (this.showSelectedPill) this._buildSelectedPill();
     this._loadTexture();
     this._bind();
     this._animate = this._animate.bind(this);
