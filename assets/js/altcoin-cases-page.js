@@ -99,15 +99,15 @@ function rows(){
 function chart(){
  const by={};DATA.forEach(r=>{const src=/^\d{4}/.test(r.crossedAt||'')?r.crossedAt:r.peakDate;const y=(src||'').slice(0,4);if(/^\d{4}$/.test(y))(by[y]=by[y]||[]).push(r)});
  const years=Object.keys(by).sort();let cum=0;const pts=years.map(y=>({y,v:cum+=by[y].length,n:by[y].length,coins:by[y]}));
- const max=Math.max(...pts.map(p=>p.v),1),W=900,H=260,P=36;
+ const max=Math.max(...pts.map(p=>p.v),1),W=900,H=330,P=48;
  const X=i=>P+i*(W-2*P)/Math.max(pts.length-1,1),Y=v=>H-P-(v/max)*(H-2*P);
  const line=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
  $('altChart').innerHTML=`<svg id="altChartSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative altcoins crossing one billion dollars by peak year" style="width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair">
  <path d="${line} L${X(pts.length-1)},${H-P} L${P},${H-P} Z" fill="var(--chart-1,#3b82f6)" opacity=".14"/>
- <path d="${line}" fill="none" stroke="var(--chart-1,#3b82f6)" stroke-width="3" stroke-linejoin="round"/>
+ <path d="${line}" fill="none" stroke="var(--chart-1,#3b82f6)" stroke-width="4" stroke-linejoin="round"/>
  <line id="altChartGuide" y1="${P-8}" y2="${H-P}" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>
- ${pts.map((p,i)=>`<circle data-pt="${i}" cx="${X(i)}" cy="${Y(p.v)}" r="5" fill="var(--chart-1,#3b82f6)"><title>${p.y}: ${p.v} (+${p.n})</title></circle><text x="${X(i)}" y="${H-10}" text-anchor="middle" fill="var(--muted)" font-size="12">${p.y}</text><text x="${X(i)}" y="${Y(p.v)-12}" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">${p.v}</text>`).join('')}
- <circle id="altChartDot" r="8" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity="0"/></svg>
+ ${pts.map((p,i)=>`<circle data-pt="${i}" cx="${X(i)}" cy="${Y(p.v)}" r="7" fill="var(--chart-1,#3b82f6)"><title>${p.y}: ${p.v} (+${p.n})</title></circle><text x="${X(i)}" y="${H-12}" text-anchor="middle" fill="var(--muted)" font-size="25" font-weight="700">${p.y}</text><text x="${X(i)}" y="${Y(p.v)-18}" text-anchor="middle" fill="var(--ink)" font-size="27" font-weight="800">${p.v}</text>`).join('')}
+ <circle id="altChartDot" r="11" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity="0"/></svg>
  <div id="altChartTip" class="panel-sub" role="status" aria-live="polite" style="min-height:44px;padding-top:8px"></div>`;
  const svg=$('altChartSvg'),tip=$('altChartTip'),guide=$('altChartGuide'),dot=$('altChartDot');
  const show=i=>{const p=pts[i];guide.setAttribute('x1',X(i));guide.setAttribute('x2',X(i));guide.setAttribute('opacity','.7');
