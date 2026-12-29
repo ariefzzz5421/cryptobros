@@ -18,7 +18,12 @@ export function ensurePriceChartCss() {
   st.textContent = `
 .range-select select{min-height:38px;padding:7px 34px 7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
 .chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.readout{min-height:22px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:700;overflow-wrap:anywhere}
+.readout{min-height:22px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:700;overflow-wrap:anywhere}
+.readout .ro-item{display:inline-flex;align-items:center;gap:5px}
+.readout .ro-ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.readout .ro-sep{opacity:.45;font-weight:400}
+.pct-up{color:#16a34a}.pct-down{color:#dc2626}
+.price-tip .pct-up,.price-tip .pct-down{font-weight:700}
 .price-wrap{position:relative;margin-inline:-6px}
 .price-wrap.loading .price-svg{opacity:.35}
 .price-svg{width:100%;height:auto;display:block;touch-action:none;cursor:grab;outline:none}
@@ -120,13 +125,20 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     idx = clamp(Math.round(i), first, last);
     const p = pts[idx];
     const chg = (p[1] / pts[0][1] - 1) * 100;
-    if (readout) readout.textContent = `${fmtPrice(p[1])} · ${fmtDate(p[0], true)} · ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}% (${label})`;
+    if (readout) {
+      const upChg = chg >= 0;
+      const ic = d => `<svg class="ro-ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+      readout.innerHTML =
+        `<span class="ro-item">${image ? `<img src="${esc(image)}" alt="" width="18" height="18" style="width:18px;height:18px;border-radius:50%;object-fit:cover" onerror="this.remove()">` : ic('<path d="M12 2v20M17 6.5c-.8-1.2-2.6-2-5-2-3 0-5 1.6-5 3.8 0 5.4 10 3 10 7.4 0 2.2-2 3.8-5 3.8-2.4 0-4.2-.8-5-2"/>')}${fmtPrice(p[1])}</span>` +
+        `<span class="ro-sep">·</span><span class="ro-item">${ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')}${fmtDate(p[0], true)}</span>` +
+        `<span class="ro-sep">·</span><span class="ro-item ${upChg ? 'pct-up' : 'pct-down'}">${ic(upChg ? '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>' : '<path d="m3 7 6 6 4-4 8 8"/><path d="M15 17h6v-6"/>')}${upChg ? '+' : ''}${chg.toFixed(2)}% (${label})</span>`;
+    }
     dot.setAttribute('cx', X(p[0]).toFixed(1)); dot.setAttribute('cy', Y(p[1]).toFixed(1));
     cv.setAttribute('x1', X(p[0]).toFixed(1)); cv.setAttribute('x2', X(p[0]).toFixed(1));
     ch.setAttribute('y1', Y(p[1]).toFixed(1)); ch.setAttribute('y2', Y(p[1]).toFixed(1));
     if (withTip) {
       const r = svg.getBoundingClientRect();
-      tip.innerHTML = `<b>${fmtPrice(p[1])}</b><span>${fmtDate(p[0], true)} · ${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
+      tip.innerHTML = `<b>${fmtPrice(p[1])}</b><span>${fmtDate(p[0], true)} · </span><span class="${chg >= 0 ? 'pct-up' : 'pct-down'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
       const half = (tip.offsetWidth || 144) / 2;
       tip.style.left = clamp(X(p[0]) / W * r.width, L / W * r.width + half + 4, Math.max(L / W * r.width + half + 4, (W - R) / W * r.width - half - 4)) + 'px';
       tip.style.top = clamp(Y(p[1]) / H * r.height, (tip.offsetHeight || 54) + 18, r.height) + 'px';
