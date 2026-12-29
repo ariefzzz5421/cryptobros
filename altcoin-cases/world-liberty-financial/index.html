@@ -11,12 +11,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/assets/img/brand/crypto-bros-hex.svg">
 <style>
-.alt-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:6px 0 2px}
-.alt-tl{position:relative;padding:18px 14px 4px;border-top:2px solid var(--border)}
-.alt-tl::before{content:"";position:absolute;top:-7px;left:14px;width:12px;height:12px;border-radius:50%;background:var(--chart-1,#2563eb);box-shadow:0 0 0 4px var(--surface)}
-.alt-tl small{display:block;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:650}
-.alt-tl strong{display:block;font-size:19px;margin:3px 0 2px;font-variant-numeric:tabular-nums}
-.alt-tl span{color:var(--muted);font-size:13px}
+.alt-kd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.alt-kd-head h2{margin:0}
+.alt-snapshot-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--chart-1,#2563eb) 45%,var(--border));background:color-mix(in srgb,var(--chart-1,#2563eb) 12%,var(--surface));color:var(--ink);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.alt-snapshot-pill svg{width:15px;height:15px;color:var(--chart-1,#2563eb)}
+.alt-timeline{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0 4px;padding:0;position:relative}
+.alt-timeline::before{content:"";position:absolute;top:17px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,var(--chart-1,#2563eb),#7c3aed,#f59e0b,var(--chart-1,#2563eb));opacity:.55}
+.alt-tl{position:relative;text-align:center;padding:0 10px;min-width:0}
+.alt-node{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;margin:0 auto 12px;border-radius:50%;border:2px solid var(--chart-1,#2563eb);background:var(--surface);color:var(--chart-1,#2563eb);box-shadow:0 0 0 5px var(--surface)}
+.alt-node svg{width:17px;height:17px}
+.alt-tl.is-unverified .alt-node{border-style:dashed;border-color:var(--muted);color:var(--muted);background:var(--surface-2,#1c2333)}
+.alt-tl.is-peak .alt-node{width:42px;height:42px;margin-top:-3px;margin-bottom:9px;border-color:transparent;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;box-shadow:0 0 0 5px var(--surface),0 6px 18px rgb(249 115 22/.35)}
+.alt-tl.is-snapshot .alt-node{border-color:#0ea5a4;color:#0ea5a4}
+.alt-tl small{display:block;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.alt-tl strong{display:block;font-size:19px;margin:3px 0 2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.alt-tl.is-unverified strong{color:var(--muted)}
+.alt-tl .alt-tl-sub{color:var(--muted);font-size:13px}
+@media (max-width:640px){
+.alt-timeline{grid-template-columns:1fr;margin:18px 0 2px}
+.alt-timeline::before{top:18px;bottom:18px;left:17px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--chart-1,#2563eb),#7c3aed,#f59e0b,var(--chart-1,#2563eb))}
+.alt-tl{display:grid;grid-template-columns:36px 1fr;column-gap:14px;text-align:left;padding:0 0 20px}
+.alt-tl:last-child{padding-bottom:2px}
+.alt-node{margin:0}
+.alt-tl.is-peak .alt-node{margin:-3px 0 0 -3px}
+}
 .alt-sources{display:flex;flex-wrap:wrap;gap:8px}
 .alt-source{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 8px;border:1px solid var(--border);border-radius:999px;font-weight:600;font-size:13px;text-decoration:none}
 .alt-source img{width:18px;height:18px;border-radius:5px;background:#fff}
@@ -86,8 +104,8 @@
 <div class="doc-prose"><p>World Liberty Financial ($WLFI) is a defi governance project on Ethereum, launched 2025-09-01. It is in Altcoin Cases because its market cap verifiably crossed $1B, peaking at $7.60B in 2025-09-01 (Sourced launch mcap, FDV separate). At the 29 Dec 2026 snapshot it stood at $170.0M (-97.8% from peak), status Below now.</p></div>
 <div class="detail-stats case-facts"><div class="stat"><span class="stat-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg>Category</span><span class="stat-v">DeFi governance</span></div><div class="stat"><span class="stat-l"><img class="pill-logo" src="/assets/img/chains/ethereum.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Chain</span><span class="stat-v"><img class="pill-logo" src="/assets/img/chains/ethereum.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Ethereum</span></div><div class="stat"><span class="stat-l"><svg class="pill-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 6 6 4-4 6 7"/><path d="M14 16h6v-6"/></svg>Status</span><span class="stat-v">Below now</span></div></div></section>
 
-<section class="panel doc-section"><h2>Key dates</h2>
-<div class="alt-timeline"><div class="alt-tl"><small>Launch</small><strong>2025-09-01</strong><span>Project / token launch date</span></div><div class="alt-tl"><small>Crossed $1B</small><strong>2025-09-01</strong><span>First verified $1B market-cap crossing</span></div><div class="alt-tl"><small>Peak market cap</small><strong>2025-09-01</strong><span>$7.60B</span></div><div class="alt-tl"><small>Snapshot</small><strong>29 Dec 2026</strong><span>Current values dated, not live</span></div></div>
+<section class="panel doc-section"><div class="alt-kd-head"><h2>Key dates</h2><span class="alt-snapshot-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>Snapshot · 29 Dec 2026</span></div>
+<ol class="alt-timeline"><li class="alt-tl is-verified"><span class="alt-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><small>Launch</small><strong>2025-09-01</strong><span class="alt-tl-sub">Project / token launch date</span></div></li><li class="alt-tl is-verified"><span class="alt-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><small>Crossed $1B</small><strong>2025-09-01</strong><span class="alt-tl-sub">First verified $1B market-cap crossing</span></div></li><li class="alt-tl is-peak"><span class="alt-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6L3 8Z"/></svg></span><div><small>Peak market cap</small><strong>2025-09-01</strong><span class="alt-tl-sub">$7.60B</span></div></li><li class="alt-tl is-snapshot"><span class="alt-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span><div><small>Snapshot</small><strong>29 Dec 2026</strong><span class="alt-tl-sub">Current values dated, not live</span></div></li></ol>
 <p class="doc-note">Exact $1B crossing dates are shown only when sourced; otherwise —, never guessed.</p></section>
 <section class="panel doc-section"><h2>Key market facts</h2>
 <div class="detail-stats case-facts">
