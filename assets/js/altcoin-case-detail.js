@@ -233,15 +233,15 @@ if (el && raw) {
     const supply = p.tokenSupply || TOKEN_SUPPLY[p.coingeckoId];
     const fmtTokens = v => v == null ? null : Math.round(v).toLocaleString('en-US');
     const amountLine = t => {
-      if (Number.isFinite(t.amount)) return `<small>${fmtTokens(t.amount)} tokens</small>`;
-      if (supply?.amount && Number.isFinite(t.pct)) return `<small>${fmtTokens(supply.amount * t.pct / 100)} tokens · derived from ${esc(supply.basis)}</small>`;
+      if (Number.isFinite(t.amount)) return `<small>${fmtTokens(t.amount)} Tokens</small>`;
+      if (supply?.amount && Number.isFinite(t.pct)) return `<small>${fmtTokens(supply.amount * t.pct / 100)} Tokens</small>`;
       return '';
     };
     const docs = p.tokenomicsDocs || TOKEN_DOCS[p.coingeckoId];
     html += `<section class="panel doc-section"><h2>Tokenomics</h2>
       <div class="alt-tok-wrap"><svg viewBox="0 0 180 180" class="alt-pie alt-tok-pie" role="img" aria-label="Token allocation pie">${segs}
       <text id="altPieCenter" x="90" y="86" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="750">${total ? total.toFixed(total%1?1:0)+'%' : '—'}</text>
-      <text x="90" y="104" text-anchor="middle" fill="var(--muted)" font-size="10">allocated</text></svg>
+      </svg>
       <ul class="alt-pie-legend alt-tok-legend">${p.tokenomics.map((t,i)=>`<li data-i="${i}" tabindex="0"><span class="alt-dot" style="background:${COLORS[i%COLORS.length]}"></span><span>${esc(t.label)}</span><span class="alt-tok-vals"><strong>${t.pct}%</strong>${amountLine(t)}</span></li>`).join('')}</ul></div>
       ${docs ? `<div class="alt-tok-src"><a class="alt-source" href="${esc(docs.url)}" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=${esc(docs.domain)}&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>Official docs · ${esc(docs.domain)}</span></a></div>` : ''}
       </section>`;
