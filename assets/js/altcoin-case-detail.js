@@ -280,6 +280,7 @@ if (el && raw) {
           sourceName: srcName,
           sourceUrl: srcName === 'Kraken' ? 'https://www.kraken.com' : 'https://www.coingecko.com',
           ath: p.athDate && p.athPriceUsd ? { value: p.athPriceUsd, timeMs: Date.parse(p.athDate + 'T00:00:00Z') } : null,
+          peak: p.peakDate && p.peakMarketCapUsd ? { label: 'Peak ' + fmtMcap(p.peakMarketCapUsd), timeMs: Date.parse((p.peakDate.length === 7 ? p.peakDate + '-01' : p.peakDate) + 'T00:00:00Z') } : null,
         });
       } catch { chartEl.innerHTML = '<p class="panel-sub">Price history unavailable right now — peak above is sourced.</p>';
         const lp = document.getElementById('altLivePrice'); if (lp && lp.textContent === '…') lp.textContent = '—';

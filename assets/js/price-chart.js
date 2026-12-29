@@ -34,8 +34,10 @@ export function ensurePriceChartCss() {
 }
 
 /* points: [[epochMs, value], ...] ascending. label: '30D' | 'MAX' …
-   ath: { value, timeMs } optional milestone marker when in range. */
-export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath }) {
+   ath: { value, timeMs } and peak: { label, timeMs } optional
+   milestone markers when in range (Peak = peak market-cap date,
+   dot sits on the curve at that date). */
+export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak }) {
   ensurePriceChartCss();
   if (!box) return false;
   const pts = (points || []).filter(p => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]));
@@ -80,6 +82,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       <g clip-path="url(#price-clip-${viewKey.replace(/[^a-z0-9]/gi, '')})">
         <path class="price-area" fill="${color}" opacity="0.09"></path>
         <path class="price-line" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+        <g class="price-peak"></g>
         <g class="price-ath"></g>
       </g>
       <line class="cross-v" y1="${T}" y2="${H - B}" style="stroke:var(--ink)" stroke-width="1" opacity="0.5"></line>
@@ -94,6 +97,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   const gridEl = box.querySelector('.price-grid'), xEl = box.querySelector('.price-xlabels');
   const areaEl = box.querySelector('.price-area'), lineEl = box.querySelector('.price-line');
   const athEl = box.querySelector('.price-ath');
+  const peakEl = box.querySelector('.price-peak');
   const dot = box.querySelector('.price-dot'), cv = box.querySelector('.cross-v'), ch = box.querySelector('.cross-h');
   const nowChip = box.querySelector('.price-now-chip'), nowHalo = box.querySelector('.price-now-halo');
   const valueAt = ts => {
@@ -156,6 +160,18 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
         <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="4.5" fill="#f59e0b" stroke="#0b0e13" stroke-width="2"></circle>
         <text x="${lx.toFixed(1)}" y="${T + 12}" fill="#f59e0b" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" text-anchor="${anchor}">ATH ${fmtPrice(ath.value)} · ${new Date(ath.timeMs).getUTCFullYear()}</text>`;
     } else athEl.innerHTML = '';
+    /* Peak milestone (peak market-cap date): dashed vertical + dot on
+       the curve at that date + clamped label, only in visible window.
+       Label drops one row when ATH marker is near, so they never collide. */
+    if (peak?.timeMs >= vx0 && peak.timeMs <= vx1 && peak.label) {
+      const px = X(peak.timeMs), py = clamp(Y(valueAt(peak.timeMs)), T + 6, H - B);
+      const anchor = px < L + plotW * 0.25 ? 'start' : px > L + plotW * 0.75 ? 'end' : 'middle';
+      const lx = anchor === 'start' ? px + 6 : anchor === 'end' ? px - 6 : px;
+      const athNear = ath?.timeMs >= vx0 && ath.timeMs <= vx1 && Math.abs(X(ath.timeMs) - px) < 150;
+      peakEl.innerHTML = `<line x1="${px.toFixed(1)}" x2="${px.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="4 4" opacity="0.85"></line>
+        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="#8b5cf6" stroke="#0b0e13" stroke-width="2"></circle>
+        <text x="${lx.toFixed(1)}" y="${T + (athNear ? 27 : 12)}" fill="#8b5cf6" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" text-anchor="${anchor}">${esc(peak.label)} · ${new Date(peak.timeMs).getUTCFullYear()}</text>`;
+    } else peakEl.innerHTML = '';
     const lastP = pts[pts.length - 1], nowVisible = lastP[0] >= vx0 && lastP[0] <= vx1;
     nowHalo.style.display = nowVisible ? '' : 'none';
     nowChip.style.display = nowVisible ? '' : 'none';
@@ -254,7 +270,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   let lastW = W;
   box._ro = new ResizeObserver(() => {
     const w = box.clientWidth;
-    if (w && Math.abs(w - lastW) > 24) { lastW = w; drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath }); }
+    if (w && Math.abs(w - lastW) > 24) { lastW = w; drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak }); }
   });
   box._ro.observe(box);
   return true;
