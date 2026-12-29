@@ -167,11 +167,17 @@ if (el && raw) {
 .alt-fund-backer{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border:1px solid var(--border);border-radius:999px;font-size:13px;font-weight:650;background:rgba(10,14,24,.35)}
 .alt-fund-logo{width:20px;height:20px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
 .alt-fund-mono{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;flex:none;background:linear-gradient(135deg,#334155,#1e293b);color:#e2e8f0;font-size:9px;font-weight:800}
+.alt-tok-title{text-align:center}
 .alt-tok-wrap{display:grid;justify-items:center;gap:18px;text-align:center}
 .alt-tok-pie{width:220px;height:220px}
+.alt-pie-seg{cursor:pointer;transition:opacity .35s ease,stroke-width .35s ease}
+.alt-pie-seg.is-active{stroke-width:38}
+#altPieCenter{font-variant-numeric:tabular-nums;transform-box:fill-box;transform-origin:center;transition:opacity .22s ease,transform .22s ease}
+#altPieCenter.is-swapping{opacity:.3;transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){.alt-pie-seg,#altPieCenter,.alt-tok-legend li{transition:none}}
 .alt-tok-legend{list-style:none;margin:0;padding:0;display:grid;gap:7px;width:100%;max-width:560px;text-align:left}
-.alt-tok-legend li{display:flex;align-items:center;gap:9px;cursor:pointer;padding:7px 10px;border-radius:10px}
-.alt-tok-legend li.is-active{background:var(--surface-2,#1c2333)}
+.alt-tok-legend li{display:flex;align-items:center;gap:9px;cursor:pointer;padding:7px 10px;border-radius:10px;transition:background .3s ease,transform .3s ease}
+.alt-tok-legend li.is-active{background:var(--surface-2,#1c2333);transform:translateX(2px)}
 .alt-tok-legend .alt-tok-vals{margin-left:auto;text-align:right}
 .alt-tok-legend strong{display:block;font-variant-numeric:tabular-nums}
 .alt-tok-legend small{display:block;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -238,9 +244,9 @@ if (el && raw) {
       return '';
     };
     const docs = p.tokenomicsDocs || TOKEN_DOCS[p.coingeckoId];
-    html += `<section class="panel doc-section"><h2>Tokenomics</h2>
+    html += `<section class="panel doc-section"><h2 class="alt-tok-title">Tokenomics</h2>
       <div class="alt-tok-wrap"><svg viewBox="0 0 180 180" class="alt-pie alt-tok-pie" role="img" aria-label="Token allocation pie">${segs}
-      <text id="altPieCenter" x="90" y="86" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="750">${total ? total.toFixed(total%1?1:0)+'%' : '—'}</text>
+      <text id="altPieCenter" x="90" y="90" text-anchor="middle" dominant-baseline="central" fill="var(--ink)" font-size="21" font-weight="800">${total ? total.toFixed(total%1?1:0)+'%' : '—'}</text>
       </svg>
       <ul class="alt-pie-legend alt-tok-legend">${p.tokenomics.map((t,i)=>`<li data-i="${i}" tabindex="0"><span class="alt-dot" style="background:${COLORS[i%COLORS.length]}"></span><span>${esc(t.label)}</span><span class="alt-tok-vals"><strong>${t.pct}%</strong>${amountLine(t)}</span></li>`).join('')}</ul></div>
       ${docs ? `<div class="alt-tok-src"><a class="alt-source" href="${esc(docs.url)}" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=${esc(docs.domain)}&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>Official docs · ${esc(docs.domain)}</span></a></div>` : ''}
@@ -271,8 +277,14 @@ if (el && raw) {
   const center = document.getElementById('altPieCenter');
   if (center && p.tokenomics?.length) {
     const total = p.tokenomics.reduce((a,t)=>a+(t.pct||0),0);
-    const set = i => { center.textContent = i==null ? (total?total.toFixed(total%1?1:0)+'%':'—') : p.tokenomics[i].pct+'%';
-      el.querySelectorAll('.alt-pie-seg').forEach(s=>s.style.opacity = i==null||+s.dataset.i===i ? 1 : .25);
+    let swapToken = 0;
+    const set = i => { const next = i==null ? (total?total.toFixed(total%1?1:0)+'%':'—') : p.tokenomics[i].pct+'%';
+      if (center.textContent !== next) { const tk = ++swapToken;
+        center.classList.add('is-swapping');
+        setTimeout(()=>{ if (tk !== swapToken) return; center.textContent = next;
+          requestAnimationFrame(()=>center.classList.remove('is-swapping')); }, 110); }
+      el.querySelectorAll('.alt-pie-seg').forEach(s=>{ const on = i==null||+s.dataset.i===i;
+        s.style.opacity = on ? 1 : .22; s.classList.toggle('is-active', i!=null&&+s.dataset.i===i); });
       el.querySelectorAll('.alt-pie-legend li').forEach(s=>s.classList.toggle('is-active', i!=null&&+s.dataset.i===i)); };
     el.querySelectorAll('.alt-pie-seg,.alt-pie-legend li').forEach(n=>{
       n.addEventListener('pointerenter',()=>set(+n.dataset.i));
