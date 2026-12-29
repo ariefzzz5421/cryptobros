@@ -163,24 +163,39 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       const v = vx0 + (vx1 - vx0) * f;
       return `<text x="${clamp(X(v), L, W - R).toFixed(1)}" y="${H - 12}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === fractions.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`;
     }).join('');
-    /* ATH + Peak merged into ONE marker line (they sit in the same
-       era and two labels collide): single dashed line + dot, label
-       to the RIGHT of the line: ATH price · year · Peak mcap. */
-    const athIn = ath?.timeMs >= vx0 && ath.timeMs <= vx1 && Number.isFinite(ath.value);
-    const peakIn = peak?.timeMs >= vx0 && peak.timeMs <= vx1 && peak.label;
-    if (athIn || peakIn) {
-      const mt = athIn ? ath.timeMs : peak.timeMs;
-      const mx = X(mt), my = clamp(Y(athIn ? Math.min(ath.value, y1) : valueAt(peak.timeMs)), T + 6, H - B);
-      const parts = [];
-      if (athIn) parts.push(`<tspan fill="#f59e0b">ATH ${fmtPrice(ath.value)} · ${new Date(ath.timeMs).getUTCFullYear()}</tspan>`);
-      if (peakIn) parts.push(`<tspan fill="#8b5cf6">${athIn ? ' · ' : ''}${esc(peak.label)}${athIn ? '' : ' · ' + new Date(peak.timeMs).getUTCFullYear()}</tspan>`);
-      const plain = (athIn ? `ATH ${fmtPrice(ath.value)} · ${new Date(ath.timeMs).getUTCFullYear()}` : '') + (peakIn ? `${athIn ? ' · ' : ''}${peak.label}${athIn ? '' : ' · ' + new Date(peak.timeMs).getUTCFullYear()}` : '');
-      const estW = plain.length * 7.2;
-      const lx = clamp(mx + 8, L + 4, Math.max(L + 4, W - R - estW));
-      mileEl.innerHTML = `<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.85"></line>
-        <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4.5" fill="#f59e0b" stroke="#0b0e13" stroke-width="2"></circle>
-        <text x="${lx.toFixed(1)}" y="${T + 12}" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700">${parts.join('')}</text>`;
-    } else mileEl.innerHTML = '';
+    /* Milestone markers sit on EXACT chart vertices (real data
+       points), never interpolated on a slope: Peak dates are often
+       month-precision (parsed as the 1st), so the Peak dot snaps
+       to the highest vertex in the peak window; ATH snaps to the
+       nearest vertex to its date. Label reads "Peak MCap $…". */
+    const DAY = 86400000;
+    const vertexMax = (t, before, after) => {
+      let best = null;
+      for (const p of pts) if (p[0] >= t - before && p[0] <= t + after && (!best || p[1] > best[1])) best = p;
+      return best;
+    };
+    const vertexNear = t => pts.reduce((b, p) => Math.abs(p[0] - t) < Math.abs(b[0] - t) ? p : b, pts[0]);
+    const inView = p => p && p[0] >= vx0 && p[0] <= vx1;
+    const peakV = peak?.label && Number.isFinite(peak.timeMs) ? vertexMax(peak.timeMs, 15 * DAY, 62 * DAY) : null;
+    const athV = ath && Number.isFinite(ath.timeMs) && Number.isFinite(ath.value) ? vertexNear(ath.timeMs) : null;
+    const peakIn = inView(peakV), athIn = inView(athV);
+    const peakText = peakIn ? String(peak.label).replace(/^Peak\s+/i, 'Peak MCap ') + ' · ' + new Date(peakV[0]).getUTCFullYear() : '';
+    const athText = athIn ? `ATH ${fmtPrice(ath.value)} · ${new Date(athV[0]).getUTCFullYear()}` : '';
+    const marker = (v, color, text, labelY) => {
+      const mx = X(v[0]), my = Y(v[1]); /* exact vertex coordinates */
+      const estW = text.length * 7.2;
+      const lx = mx + 8 + estW <= W - R ? mx + 8 : Math.max(L + 4, mx - 8 - estW);
+      return `<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="${color}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.85"></line>
+        <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4.5" fill="${color}" stroke="#0b0e13" stroke-width="2"></circle>
+        <text x="${lx.toFixed(1)}" y="${labelY}" fill="${color}" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700">${esc(text)}</text>`;
+    };
+    if (peakIn && athIn && Math.abs(peakV[0] - athV[0]) <= 45 * DAY) {
+      /* Same era: one line at the exact Peak vertex, combined label. */
+      mileEl.innerHTML = marker(peakV, '#8b5cf6', `${athText} · ${peakText}`, T + 12);
+    } else {
+      mileEl.innerHTML = (athIn ? marker(athV, '#f59e0b', athText, T + 12) : '')
+        + (peakIn ? marker(peakV, '#8b5cf6', peakText, athIn ? T + 27 : T + 12) : '');
+    }
     const lastP = pts[pts.length - 1], nowVisible = lastP[0] >= vx0 && lastP[0] <= vx1;
     nowHalo.style.display = nowVisible ? '' : 'none';
     nowChip.style.display = nowVisible ? '' : 'none';
