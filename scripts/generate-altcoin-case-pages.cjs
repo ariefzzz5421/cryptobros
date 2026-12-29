@@ -123,9 +123,9 @@ const template = (r, i) => {
 .alt-sources{display:flex;flex-wrap:wrap;gap:8px}
 .alt-source{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 8px;border:1px solid var(--border);border-radius:999px;font-weight:600;font-size:13px;text-decoration:none}
 .alt-source img{width:18px;height:18px;border-radius:5px;background:#fff}
-.alt-prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 6px}
-.alt-pn{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;text-decoration:none;font-weight:750}
-.alt-pn.next{justify-content:flex-end}
+.alt-prevnext{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:620px;margin:18px auto 4px;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.alt-pn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;text-decoration:none;font-weight:750}
+.alt-pn.next{border-left:1px solid var(--border)}
 .alt-pn img,.alt-pn .mono{width:30px;height:30px;border-radius:50%;flex:none}
 .alt-pn .mono{display:grid;place-items:center;background:var(--surface-2,#1c2333);font-size:11px}
 .alt-pn-arrow{color:var(--muted)}
@@ -209,7 +209,7 @@ ${founderSection(r)}
 <p>${esc(r.basis || 'Sourced peak market cap')}</p>
 ${r.note ? `<p>${esc(r.note)}</p>` : ''}
 <p class="doc-note">Current values are a dated snapshot (${esc(data.snapshot || '—')}), not live. Derived peaks are flagged above; conflicting bases are flagged, not blended.</p></section>
-<section class="panel source-panel"><div><h2>Sources</h2><p class="panel-sub">Peak, identity and market references for this case.</p></div>
+<section class="panel source-panel"><div><h2>Sources</h2></div>
 <div class="alt-sources">${[...(r.sources || []), ...(r.profileSources || [])].map(sourceChip).join('') || '<span>—</span>'}</div></section>
 <nav class="alt-prevnext" aria-label="More altcoin cases">
 ${pnCard(prev, 'prev')}
