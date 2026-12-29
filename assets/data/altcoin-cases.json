@@ -564,7 +564,7 @@
    "currentMarketCapUsd": 2620000,
    "category": "Enterprise L1",
    "chain": "NEM",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/242/large/NEM_WC_Logo_200px.png?1696501595",
    "basis": "Derived ATH x 9B supply; CMC variant conflicts",
    "sources": [
     "https://coincodex.com/crypto/nem/",
@@ -682,7 +682,7 @@
    "currentMarketCapUsd": 28000000,
    "category": "Payments",
    "chain": "Nano",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/756/large/nano.png?1696501910",
    "basis": "Derived ATH x fixed supply",
    "sources": [
     "https://digitalassetdatabase.com/assets/nano",
@@ -997,7 +997,7 @@
    "currentMarketCapUsd": 440000000,
    "category": "RWA L1",
    "chain": "MANTRA",
-   "logo": null,
+   "logo": "https://icons.llamao.fi/icons/chains/rsz_mantra.jpg",
    "basis": "Pre-crash peak snapshot",
    "sources": [
     "https://Cointelegraph.com/news/mantra-om-token-collapsed-24-hours",
@@ -1014,7 +1014,7 @@
    "currentMarketCapUsd": 80000000,
    "category": "Exchange token",
    "chain": "Ethereum / Solana",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/9026/large/F.png?1696509161",
    "basis": "Circulating value reported pre-collapse; exact peak —",
    "sources": [
     "https://en.wikipedia.org/wiki/FTX_(company)",
@@ -1161,7 +1161,7 @@
    "currentMarketCapUsd": 1990000000,
    "category": "Layer 1",
    "chain": "Hedera",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/3688/large/hbar.png?1696504364",
    "basis": "Reported peak mcap Jan 2025 (ATH price 2021, peak mcap later after unlocks)",
    "sources": [
     "https://coinpaprika.com/coin/hbar-hedera-hashgraph",
@@ -1178,7 +1178,7 @@
    "currentMarketCapUsd": 76480000,
    "category": "Layer 1",
    "chain": "MultiversX",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/12335/large/egld-token-logo.png?1696512162",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/multiversx-egld/",
@@ -1195,7 +1195,7 @@
    "currentMarketCapUsd": 69905300,
    "category": "Layer 1",
    "chain": "Fantom/Sonic",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/4001/large/Fantom_round.png",
    "basis": "Reported peak near $8.8B",
    "sources": [
     "https://coinpaprika.com/coin/ftm-fantom",
@@ -1212,7 +1212,7 @@
    "currentMarketCapUsd": 4530000,
    "category": "Payments fork",
    "chain": "Bitcoin Gold",
-   "logo": null,
+   "logo": "https://cdn.jsdelivr.net/gh/trustwallet/assets@master/blockchains/bitcoingold/info/logo.png",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://digitalcoinprice.com/coins/bitcoin-gold",
@@ -1229,7 +1229,7 @@
    "currentMarketCapUsd": 197000000,
    "category": "Layer 1",
    "chain": "Tezos",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/976/large/Tezos-logo.png?1696502091",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/tezos/",
@@ -1246,7 +1246,7 @@
    "currentMarketCapUsd": 278000000,
    "category": "Payments fork",
    "chain": "Bitcoin SV",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/6799/large/BSV.png?1696507128",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/bitcoin-sv/",
@@ -1263,7 +1263,7 @@
    "currentMarketCapUsd": 8190000,
    "category": "Layer 1",
    "chain": "Waves",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/425/large/waves.png?1696501700",
    "basis": "Derived ATH $61.30 x 100M circulating",
    "sources": [
     "https://coinpaprika.com/coin/waves-waves",
@@ -1280,7 +1280,7 @@
    "currentMarketCapUsd": 1010000000,
    "category": "DeFi governance",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/1364/large/Mark_Maker.png?1696502423",
    "basis": "Derived approx ATH x contemporaneous circulating; current = SKY successor",
    "sources": [
     "https://cryptoslate.com/coins/maker/",
@@ -1297,7 +1297,7 @@
    "currentMarketCapUsd": 46500000,
    "category": "Distributed hosting",
    "chain": "Ethereum/Holochain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/3348/large/hot-mark-med.png?1747766692",
    "basis": "Derived ATH x near-fixed circulating",
    "sources": [
     "https://cryptoslate.com/coins/holo/",
@@ -1314,7 +1314,7 @@
    "currentMarketCapUsd": 3290000,
    "category": "Layer 1",
    "chain": "ICON",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/1060/large/ICON-symbol-coingecko_latest.png?1706638336",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://cryptoslate.com/coins/icon/",
@@ -1331,7 +1331,7 @@
    "currentMarketCapUsd": 30690000,
    "category": "DePIN",
    "chain": "Helium/Solana",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/4284/large/helium_logo_use.png?1748092589",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/helium/",
@@ -1348,7 +1348,7 @@
    "currentMarketCapUsd": 158990976,
    "category": "Cross-chain DEX",
    "chain": "THORChain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/6595/large/THORChain_RUNE_Token.png?1782452363",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/thorchain/",
@@ -1365,7 +1365,7 @@
    "currentMarketCapUsd": 30300000,
    "category": "Gaming/NFT",
    "chain": "Ethereum/Enjin",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/1102/large/Symbol_Only_-_Purple.png?1709725966",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://coinpaprika.com/coin/enj-enjin-coin",
@@ -1382,7 +1382,7 @@
    "currentMarketCapUsd": 21900000,
    "category": "Layer 1",
    "chain": "Lisk",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/385/large/LSK-logo.png?1788508326",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://cryptoslate.com/coins/lisk/",
@@ -1399,7 +1399,7 @@
    "currentMarketCapUsd": 67110000,
    "category": "Fan tokens",
    "chain": "Chiliz Chain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/8834/large/CHZ_Token_updated.png?1696508986",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/chiliz/",
@@ -1416,7 +1416,7 @@
    "currentMarketCapUsd": 24000000,
    "category": "Privacy payments",
    "chain": "Verge",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/203/large/Verge_Coin_%28native%29_icon_200x200.jpg?1699220755",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://coinpaprika.com/coin/xvg-verge",
@@ -1433,7 +1433,7 @@
    "currentMarketCapUsd": 134500000,
    "category": "Layer 1",
    "chain": "Decred",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/329/large/dcr.png?1762890696",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/decred/",
@@ -1450,7 +1450,7 @@
    "currentMarketCapUsd": 24000000,
    "category": "Storage",
    "chain": "Sia",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/289/large/shard_transparent_200.png?1752867579",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://coinpaprika.com/coin/sc-siacoin",
@@ -1467,7 +1467,7 @@
    "currentMarketCapUsd": 4370000,
    "category": "Layer 2/payments",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/776/large/OMG_Network.jpg?1696501928",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://cryptoslate.com/coins/omg-network/",
@@ -1484,7 +1484,7 @@
    "currentMarketCapUsd": 92100000,
    "category": "Advertising",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/677/large/basic-attention-token.png?1696501867",
    "basis": "Derived approx ATH x capped circulating",
    "sources": [
     "https://cryptoslate.com/coins/basic-attention-token/",
@@ -1501,7 +1501,7 @@
    "currentMarketCapUsd": 5170000,
    "category": "Invoice financing",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/753/large/populous.png?1696501907",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://coinpaprika.com/coin/ppt-populous",
@@ -1518,7 +1518,7 @@
    "currentMarketCapUsd": 19200000,
    "category": "Layer 1",
    "chain": "Zilliqa",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/2687/large/Zilliqa-logo.png?1696503475",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/zilliqa/",
@@ -1535,7 +1535,7 @@
    "currentMarketCapUsd": 263900,
    "category": "DEX platform",
    "chain": "BitShares",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/95/large/bts.png",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
@@ -1552,7 +1552,7 @@
    "currentMarketCapUsd": 23600000,
    "category": "Messaging/wallet",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/779/large/status.png?1696501931",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
@@ -1569,7 +1569,7 @@
    "currentMarketCapUsd": 12600000,
    "category": "Layer 1",
    "chain": "Stratis/Xertra",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/531/large/Xertra_Logo_200x200.png?1761277005",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://coinpaprika.com/coin/strax-stratis",
@@ -1586,7 +1586,7 @@
    "currentMarketCapUsd": 1449117,
    "category": "Layer 1",
    "chain": "Nxt",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/102173238/large/COIN_icon_nexst_green_%281%29.png?1778591992",
    "basis": "Derived approx ATH x genesis supply",
    "sources": [
     "https://awebanalysis.com/en/coin-details/nxt/",
@@ -1603,7 +1603,7 @@
    "currentMarketCapUsd": 41210000,
    "category": "Payments",
    "chain": "DigiByte",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/63/large/digibyte.png?1696501454",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://altcoincompare.com/dgb-vs-eth",
@@ -1620,7 +1620,7 @@
    "currentMarketCapUsd": 23200000,
    "category": "Social platform",
    "chain": "Steem",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/398/large/steem.png?1696501691",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://bitcoinwiki.org/wiki/List_of_cryptocurrencies",
@@ -1637,7 +1637,7 @@
    "currentMarketCapUsd": 18000000,
    "category": "Child chains",
    "chain": "Ardor",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/525/large/Ardor_Vertical_1.png?1696501746",
    "basis": "Derived approx ATH x contemporaneous circulating",
    "sources": [
     "https://coinpaprika.com/coin/ardr-ardor",
@@ -1654,7 +1654,7 @@
    "currentMarketCapUsd": 1550000,
    "category": "Prediction market",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/309/large/REPv2_Icon_-_Full_Color_over_Black.png",
    "basis": "Derived ATH x 11M supply",
    "sources": [
     "https://digitalcoinprice.com/coins/augur",
@@ -1671,7 +1671,7 @@
    "currentMarketCapUsd": 50900000,
    "category": "DEX protocol",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/863/large/0x.png?1696501996",
    "basis": "Derived approx ATH x contemporaneous circulating (2018 basis)",
    "sources": [
     "https://cryptoslate.com/coins/0x/",
@@ -1688,7 +1688,7 @@
    "currentMarketCapUsd": 762010,
    "category": "Layer 1",
    "chain": "Komodo",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/611/large/Icon-Light-500.png",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/komodo/",
@@ -1705,7 +1705,7 @@
    "currentMarketCapUsd": 8050000,
    "category": "Asset issuance",
    "chain": "Ravencoin",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/3412/large/ravencoin.png?1696504108",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/ravencoin/",
@@ -1722,7 +1722,7 @@
    "currentMarketCapUsd": 43100000,
    "category": "GameFi",
    "chain": "Ethereum/GalaChain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/12493/large/GALA_token_image_-_200PNG.png?1709725869",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://coincodex.com/crypto/gala",
@@ -1739,7 +1739,7 @@
    "currentMarketCapUsd": 36000000,
    "category": "DeFi DEX",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/12271/large/512x512_Logo_no_chop.png?1696512101",
    "basis": "Reported ATH mcap; crossed $1B Jan 2021 sourced",
    "sources": [
     "https://beincrypto.com/sushiswap-breaks-1-billion-market-cap-after-278-rally/",
@@ -1756,7 +1756,7 @@
    "currentMarketCapUsd": 49930000,
    "category": "DeFi yield",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/11849/large/yearn.jpg?1696511720",
    "basis": "Reported peak mcap May 2021",
    "sources": [
     "https://coin360.com/coin/yearn-finance-yfi",
@@ -1773,7 +1773,7 @@
    "currentMarketCapUsd": 14770000,
    "category": "DeFi DEX",
    "chain": "Osmosis",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/16724/large/osmo.png?1696516298",
    "basis": "Reported ATH mcap, peak date unverified",
    "sources": [
     "https://altcoincompare.com/osmo-vs-btc",
@@ -1790,7 +1790,7 @@
    "currentMarketCapUsd": 13070000,
    "category": "Layer 1",
    "chain": "Harmony",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/4344/large/Y88JAze.png?1696504947",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://digitalassetdatabase.com/assets/harmony/price",
@@ -1807,7 +1807,7 @@
    "currentMarketCapUsd": 15380000,
    "category": "GameFi",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/14468/large/logo-200x200.png?1696514154",
    "basis": "Reported ATH mcap just above threshold",
    "sources": [
     "https://altcoincompare.com/ilv-vs-ltc",
@@ -1824,7 +1824,7 @@
    "currentMarketCapUsd": 154000000,
    "category": "Indexing",
    "chain": "Ethereum/Arbitrum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/13397/large/Graph_Token.png?1696513159",
    "basis": "Weekly mcap table peak",
    "sources": [
     "https://coinranking.com/coin/qhd1biQ7M+thegraph-grt/historical-data?unit=weeks&page=3",
@@ -1841,7 +1841,7 @@
    "currentMarketCapUsd": null,
    "category": "Layer 2 DEX",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/913/large/LRC.png?1696502034",
    "basis": "Reported snapshot mcap lower bound",
    "sources": [
     "https://digitalassetdatabase.com/assets/loopring/price",
@@ -1858,7 +1858,7 @@
    "currentMarketCapUsd": 210000000,
    "category": "DeFi DEX",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/12124/large/Curve.png?1696511967",
    "basis": "Reported >$1.2B snapshot lower bound",
    "sources": [
     "https://www.valuewalk.com/biggest-decentralized-exchange-cryptocurrencies/",
@@ -1875,7 +1875,7 @@
    "currentMarketCapUsd": null,
    "category": "DeFi derivatives",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/3406/large/SNX.png?1696504103",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://altcoincompare.com/snx-vs-btc",
@@ -1892,7 +1892,7 @@
    "currentMarketCapUsd": 97450000,
    "category": "DeFi lending",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/10775/large/COMP.png?1696510737",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/compound/",
@@ -1909,7 +1909,7 @@
    "currentMarketCapUsd": 62980000,
    "category": "Gaming zk-rollup",
    "chain": "Ethereum/Immutable",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/17233/large/immutableX-symbol-BLK-RGB.png?1696516787",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://coincodex.com/crypto/immutable-x/",
@@ -1926,7 +1926,7 @@
    "currentMarketCapUsd": 43690000,
    "category": "DeFi perps",
    "chain": "Ethereum/dYdX Chain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/32594/large/dydx.png?1698673495",
    "basis": "Reported peak mcap Nov 2021",
    "sources": [
     "https://decrypt.co/price/dydx",
@@ -1943,7 +1943,7 @@
    "currentMarketCapUsd": 1380000,
    "category": "Interoperability",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/3139/large/REN.png?1696503862",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/republic-protocol/",
@@ -1960,7 +1960,7 @@
    "currentMarketCapUsd": 13010000,
    "category": "Move-to-earn",
    "chain": "Solana",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/23597/large/token-gmt-200x200.png?1703153841",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://altcoincompare.com/gmt-vs-gomining",
@@ -1977,7 +1977,7 @@
    "currentMarketCapUsd": 130520000,
    "category": "Permanent storage",
    "chain": "Arweave",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/4343/large/oRt6SiEN_400x400.jpg?1696504946",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://coincodex.com/crypto/arweave",
@@ -1994,7 +1994,7 @@
    "currentMarketCapUsd": 26500000,
    "category": "Layer 1 privacy",
    "chain": "Oasis",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/13162/large/200x200_%28Rounded%29.png?1743579893",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://nowprice.io/crypto/oasis-network",
@@ -2011,7 +2011,7 @@
    "currentMarketCapUsd": 469620000,
    "category": "DeFi DEX",
    "chain": "BNB Chain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/12632/large/pancakeswap-cake-logo_%281%29.png?1696512440",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://www.coinlore.com/coin/pancakeswap",
@@ -2028,7 +2028,7 @@
    "currentMarketCapUsd": 38340000,
    "category": "Relay chain",
    "chain": "Kusama",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/9568/large/m4zRhP5e_400x400.jpg?1696509648",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/kusama/",
@@ -2045,7 +2045,7 @@
    "currentMarketCapUsd": 42220000,
    "category": "Stablecoin governance",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/13423/large/FRAX_icon.png?1768982703",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://coincodex.com/crypto/frax-share/",
@@ -2062,7 +2062,7 @@
    "currentMarketCapUsd": 23520000,
    "category": "DePIN Layer 1",
    "chain": "IoTeX",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/3334/large/20250731-171811.png?1754021073",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://coincodex.com/crypto/iotex/",
@@ -2079,7 +2079,7 @@
    "currentMarketCapUsd": 78890000,
    "category": "DeFi yield",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/15585/large/convex.png?1696515221",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/convex-finance/",
@@ -2096,7 +2096,7 @@
    "currentMarketCapUsd": 24750000,
    "category": "Infrastructure",
    "chain": "Ethereum/Ankr",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/4324/large/Ankr_Blue_Symbol.png?1754623142",
    "basis": "Reported ATH mcap",
    "sources": [
     "https://cryptoslate.com/coins/ankr-network/",
@@ -2113,7 +2113,7 @@
    "currentMarketCapUsd": 2070000000,
    "category": "Layer 1",
    "chain": "TON",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/12260/large/D919x5-s_400x400.png?1696512091",
    "basis": "Sourced exceeding $19B at ATH",
    "sources": [
     "https://cryptopotato.com/ton-blockchains-tvl-doubles-in-three-weeks-reaching-record-high/",
@@ -2130,7 +2130,7 @@
    "currentMarketCapUsd": 630000000,
    "category": "PoW BlockDAG",
    "chain": "Kaspa",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/25751/large/kaspa-icon-exchanges.png?1696524837",
    "basis": "Sourced approx at ATH",
    "sources": [
     "https://www.theblock.co/price/kaspa",
@@ -2147,7 +2147,7 @@
    "currentMarketCapUsd": 1720000000,
    "category": "Exchange token",
    "chain": "Cronos",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/7310/large/CRO.png?1794186148",
    "basis": "Sourced nearly $13.3B, supply basis flagged (reserve re-mint)",
    "sources": [
     "https://www.thestreet.com/crypto/business/cronos-wipes-out-6-billion-after-trump-news",
@@ -2164,7 +2164,7 @@
    "currentMarketCapUsd": 8210000000,
    "category": "Exchange token",
    "chain": "Bitfinex",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/8418/large/leo-token.png?1696508607",
    "basis": "Monthly mcap table",
    "sources": [
     "https://coinranking.com/coin/mqtUpyBxu8O8+leo-leo/historical-data?unit=months",
@@ -2181,7 +2181,7 @@
    "currentMarketCapUsd": 5830000000,
    "category": "Exchange token",
    "chain": "Whitechain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/27045/large/wbt_token.png?1696526096",
    "basis": "Monthly mcap table, low float flagged",
    "sources": [
     "https://coinranking.com/coin/GE4c3_TbB+whitebitcoin-wbt/historical-data?unit=months&page=1",
@@ -2198,7 +2198,7 @@
    "currentMarketCapUsd": 848000000,
    "category": "Exchange token",
    "chain": "Bitget/Morph",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/11610/large/Bitget_logo.png?1736925727",
    "basis": "Sourced above $12.7B, burn supply basis flagged",
    "sources": [
     "https://en.cryptonomist.ch/2025/04/17/bitget-completes-the-burn-of-30-million-bgb-tokens-approximately-130-million-dollars/",
@@ -2215,7 +2215,7 @@
    "currentMarketCapUsd": 1780000000,
    "category": "Exchange token",
    "chain": "OKX/X Layer",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/4463/large/WeChat_Image_20220118095654.png?1696505053",
    "basis": "Derived ATH x 21M fixed supply, ATH conflict flagged",
    "sources": [
     "https://cryptoslate.com/coins/okb/",
@@ -2232,7 +2232,7 @@
    "currentMarketCapUsd": 652670000,
    "category": "Exchange token",
    "chain": "GateChain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/8183/large/200X200.png?1735246724",
    "basis": "Derived ATH x approx supply range",
    "sources": [
     "https://coinpaprika.com/coin/gt-gatechain-token",
@@ -2249,7 +2249,7 @@
    "currentMarketCapUsd": 388000000,
    "category": "Exchange token",
    "chain": "KuCoin/KCC",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/1047/large/sa9z79.png?1696502152",
    "basis": "Dated snapshot verifies crossing, exact peak unverified",
    "sources": [
     "https://www.cryptensive.com/projects/reviews/kucoin-token/",
@@ -2266,7 +2266,7 @@
    "currentMarketCapUsd": 1660000000,
    "category": "Interoperability",
    "chain": "Ethereum/Overledger",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/3370/large/5ZOu7brX_400x400.jpg?1696504070",
    "basis": "Current snapshot only, exact peak unverified",
    "sources": [
     "https://www.blockchain.com/explorer/assets/qnt",
@@ -2283,7 +2283,7 @@
    "currentMarketCapUsd": 544000000,
    "category": "DePIN GPU",
    "chain": "Render Network",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/11636/large/rndr.png?1696511529",
    "basis": "Sourced past $5B at ATH",
    "sources": [
     "https://marketorbs.com/coins/render-token",
@@ -2300,7 +2300,7 @@
    "currentMarketCapUsd": 186000000,
    "category": "AI agents",
    "chain": "Fetch/Cosmos",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/5681/large/ASI.png?1719827289",
    "basis": "Sourced snapshot after ATH, exact peak unverified",
    "sources": [
     "https://blockbriefly.com/news/ai-tokens-see-significant-surge-led-by-fetchai-and-render-network",
@@ -2317,7 +2317,7 @@
    "currentMarketCapUsd": 360000000,
    "category": "Bitcoin Layer 2",
    "chain": "Stacks",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/2069/large/Stacks_Logo_png.png?1709979332",
    "basis": "Sourced reached $2B Q4 2023, exact peak unverified",
    "sources": [
     "https://cryptobriefing.com/bitcoin-structure-stacks-14-growth-messari/",
@@ -2334,7 +2334,7 @@
    "currentMarketCapUsd": 176000000,
    "category": "Liquid staking",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/13573/large/Lido_DAO.png?1696513326",
    "basis": "Sourced table approx Q1 2024",
    "sources": [
     "https://www.abcmoney.co.uk/2024/12/ldo-token-gains-traction-as-staking-solution-grows/",
@@ -2351,7 +2351,7 @@
    "currentMarketCapUsd": 20000000,
    "category": "Layer 1 consumer",
    "chain": "Flow",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/13446/large/5f6294c0c7a8cda55cb1c936_Flow_Wordmark.png?1696513210",
    "basis": "Sourced snapshot price x circulating",
    "sources": [
     "https://app.blockworks.com/report/state-of-flow-q4-2024",
@@ -2368,7 +2368,7 @@
    "currentMarketCapUsd": 154000000,
    "category": "Layer 1",
    "chain": "Conflux",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/13079/large/3vuYMbjN.png?1696512867",
    "basis": "Sourced highs of $2B",
    "sources": [
     "https://www.thecoinrepublic.com/2024/06/01/conflux-liquid-staking-pools-decline-along-with-the-price/?amp",
@@ -2385,7 +2385,7 @@
    "currentMarketCapUsd": 520000000,
    "category": "Enterprise RWA",
    "chain": "XDC Network",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/2912/large/xdc-icon.png?1696503661",
    "basis": "Sourced snapshot, exact peak unverified",
    "sources": [
     "https://www.rain.com/price/xdc-network",
@@ -2402,7 +2402,7 @@
    "currentMarketCapUsd": 206000000,
    "category": "AI-agent launchpad",
    "chain": "Base/Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/34057/large/LOGOMARK.png?1708356054",
    "basis": "Sourced record circulating mcap, not FDV",
    "sources": [
     "https://cryptorank.io/news/feed/fee48-virtual-reclaims-top-100-ai-agent-rally",
@@ -2419,7 +2419,7 @@
    "currentMarketCapUsd": 44000000,
    "category": "Cross-chain messaging",
    "chain": "Solana/multichain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/35087/large/W_Token_%283%29.png?1758122686",
    "basis": "Sourced launch mcap, FDV separate",
    "sources": [
     "https://decrypt.co/224644/wormhole-airdrop-begins-solana-3-billion-market-cap",
@@ -2436,7 +2436,7 @@
    "currentMarketCapUsd": 20000000,
    "category": "Move Layer 2",
    "chain": "Movement",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/39345/large/movement-testnet-token.png?1721878759",
    "basis": "Sourced launch spike mcap, FDV separate",
    "sources": [
     "https://blockzeit.com/movement-move-accumulates-over-3b-market-cap-upon-launch/",
@@ -2453,7 +2453,7 @@
    "currentMarketCapUsd": 1070000000,
    "category": "Lending DeFi",
    "chain": "Ethereum/Base",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/29837/large/Morpho-token-icon.png?1726771230",
    "basis": "Table peak supply basis suspect flagged; current >$1B independently verifies",
    "sources": [
     "https://coincodex.com/crypto/morpho/",
@@ -2470,7 +2470,7 @@
    "currentMarketCapUsd": 25000000,
    "category": "Layer 1 PoL",
    "chain": "Berachain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/25235/large/BERA.png?1738822008",
    "basis": "Sourced first trading day mcap, FDV separate",
    "sources": [
     "https://www.cryptopolitan.com/berachain-1-5b-market-cap-first-trading-day/",
@@ -2487,7 +2487,7 @@
    "currentMarketCapUsd": 122000000,
    "category": "IP/AI Layer 1",
    "chain": "Story",
-   "logo": null,
+   "logo": "https://icons.llamao.fi/icons/chains/rsz_story.jpg",
    "basis": "Sourced snapshot range flagged",
    "sources": [
     "https://phemex.com/blogs/story-ip-crypto-price-prediction-2025",
@@ -2504,7 +2504,7 @@
    "currentMarketCapUsd": 554000000,
    "category": "Mobile mining Layer 1",
    "chain": "Pi Network",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/54342/large/pi_network.jpg?1739347576",
    "basis": "Sourced snapshot",
    "sources": [
     "https://arbiterz.com/pi-networks-pi-token-surges-13-ahead-of-pi-day-can-the-rally-sustain/",
@@ -2521,7 +2521,7 @@
    "currentMarketCapUsd": 1010000000,
    "category": "Perpetual DEX",
    "chain": "BNB Chain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/69040/large/_ASTER.png?1757326782",
    "basis": "Sourced conservative float basis, conflict flagged",
    "sources": [
     "https://www.ccn.com/education/crypto/aster-defi-perpetual-futures-vs-hyperliquid-explained/",
@@ -2538,7 +2538,7 @@
    "currentMarketCapUsd": 179000000,
    "category": "Stablecoin payments",
    "chain": "Plasma",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/66489/large/Plasma-symbol-green-1.png?1755142558",
    "basis": "Sourced debut peak over $2.8B, FDV separate",
    "sources": [
     "https://www.coinspeaker.com/plasmas-native-xpl-token-debuts-with-2-54-billion-market-cap/amp/",
@@ -2555,7 +2555,7 @@
    "currentMarketCapUsd": 170000000,
    "category": "DeFi governance",
    "chain": "Ethereum",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/50767/large/wlfi.png?1756438915",
    "basis": "Sourced launch mcap, FDV separate",
    "sources": [
     "https://decrypt.co/337519",
@@ -2572,7 +2572,7 @@
    "currentMarketCapUsd": 365000000,
    "category": "Cross-chain messaging",
    "chain": "Ethereum/multichain",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/28206/large/ftxG9_TJ_400x400.jpeg?1696527208",
    "basis": "Derived ATH x 250M circulating at launch",
    "sources": [
     "https://app.blockworks.com/report/state-of-layerzero-q2-2024",
@@ -2589,7 +2589,7 @@
    "currentMarketCapUsd": 6710000,
    "category": "Modular Layer 1",
    "chain": "Dymension",
-   "logo": null,
+   "logo": "https://coin-images.coingecko.com/coins/images/34182/large/dym.png?1704253006",
    "basis": "Sourced mcap on 146M circulating, FDV separate",
    "sources": [
     "https://decrypt.co/216228/dymension-first-day-gains-big-brain-staking?amp=1",

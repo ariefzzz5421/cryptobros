@@ -122,15 +122,14 @@ function chart(){
 }
 function detail(r){
  $('altDetail').innerHTML=`<button class="alt-close" aria-label="Close">×</button>
- <div style="display:flex;gap:14px;align-items:center">${r.logo?`<img src="${esc(r.logo)}" alt="" width="52" height="52" style="border-radius:50%">`:''}<div><h3 style="margin:0">${esc(r.name)} <small>$${esc(r.symbol)}</small></h3><p class="panel-sub"><span class="alt-cat">${catIcon(r.category)}<span>${esc(r.category)}</span></span> · ${chainCell(r)}</p></div></div>
+ <div style="display:flex;gap:14px;align-items:center"><span class="coin-mark" style="width:52px;height:52px;flex:none"><span class="coin-mono">${esc((r.symbol||'?')[0])}</span>${r.logo?`<img class="coin-mark-img" src="${esc(r.logo)}" alt="" onerror="this.remove()">`:''}</span><div style="min-width:0"><h3 style="margin:0">${esc(r.name)} <small>$${esc(r.symbol)}</small></h3><p class="panel-sub" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:6px 0 0"><span class="alt-cat" style="display:inline-flex;align-items:center;gap:6px">${catIcon(r.category)}<span>${esc(r.category)}</span></span><span aria-hidden="true">·</span><span style="display:inline-flex;align-items:center">${chainCell(r)}</span></p></div></div>
  <dl class="alt-dl">
  <dt>Launch</dt><dd>${esc(r.launchDate)}</dd><dt>Crossed $1B</dt><dd>${esc(r.crossedAt)}</dd>
  <dt>Peak mcap</dt><dd>${fmt(r.peakMarketCapUsd)}${r.peakDate?` · ${esc(r.peakDate)}`:''}</dd>
  <dt>Current mcap</dt><dd>${fmt(r.currentMarketCapUsd)}</dd><dt>Status</dt><dd>${esc(statusOf(r))}</dd>
  <dt>Basis</dt><dd>${esc(r.basis||'Sourced peak market cap')}</dd></dl>
  ${r.note?`<p>${esc(r.note)}</p>`:''}
- <p><a class="btn study-filter-done" href="/altcoin-cases/${slugOf(r)}/" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none">Open Case <svg class="case-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
- <p>${(r.sources||[]).map((s,i)=>`<a href="${esc(s)}" target="_blank" rel="noreferrer">Source ${i+1}</a>`).join(' · ')}</p>`;
+ <p><a class="btn study-filter-done" href="/altcoin-cases/${slugOf(r)}/" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none">Open Case <svg class="case-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>`;
  $('altDetailWrap').hidden=false;
  $('altDetail').querySelector('.alt-close').onclick=()=>$('altDetailWrap').hidden=true;
 }
