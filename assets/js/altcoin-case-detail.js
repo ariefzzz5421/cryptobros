@@ -239,7 +239,7 @@ if (el && raw) {
   }
 
   /* Price chart — snapshot-first: visitor loads read only the static
-     same-origin snapshot (data/price-snapshots/<slug>.json, refreshed
+     same-origin snapshot (assets/data/price-snapshots/<slug>.json, refreshed
      daily by scripts/refresh-price-snapshots.mjs). Zero runtime
      CoinGecko/Kraken calls, so a 429/hang can never stick the card. */
   const chartEl = document.getElementById('altPriceChart');
@@ -249,7 +249,7 @@ if (el && raw) {
     const draw = async days => {
       try {
         if (!snap) {
-          const r = await fetch(`/data/price-snapshots/${slug}.json`, { signal: AbortSignal.timeout(10000) });
+          const r = await fetch(`/assets/assets/data/price-snapshots/${slug}.json`, { signal: AbortSignal.timeout(10000) });
           if (!r.ok) throw 0;
           snap = await r.json();
         }

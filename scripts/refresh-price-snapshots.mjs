@@ -1,6 +1,6 @@
 // Snapshot-first price data for /altcoin-cases/[slug]/.
 // Visitor page loads NEVER call CoinGecko/Kraken: they read the static
-// per-slug JSON this script writes to data/price-snapshots/<slug>.json.
+// per-slug JSON this script writes to assets/data/price-snapshots/<slug>.json.
 // Run by .github/workflows/refresh-price-snapshots.yml (daily) or manually:
 //   node scripts/refresh-price-snapshots.mjs
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -35,7 +35,7 @@ async function krakenSeries(symbol, interval) {
   return rows.map(c => ({ time: new Date(c[0] * 1000).toISOString().slice(0, 10), value: parseFloat(c[4]) }))
     .filter(p => p.value > 0);
 }
-await mkdir(new URL('data/price-snapshots/', root), { recursive: true });
+await mkdir(new URL('assets/data/price-snapshots/', root), { recursive: true });
 let ok = 0, empty = 0;
 for (const [i, c] of dataset.cases.entries()) {
   const slug = slugs[i], m = mkt.get(c.coingeckoId);
@@ -59,7 +59,7 @@ for (const [i, c] of dataset.cases.entries()) {
     athDate: (m?.ath_date || c.athDate || '')?.slice(0, 10) || null,
     series: series || [], seriesDaily: seriesDaily || [],
   };
-  await writeFile(new URL(`data/price-snapshots/${slug}.json`, root), JSON.stringify(snap));
+  await writeFile(new URL(`assets/data/price-snapshots/${slug}.json`, root), JSON.stringify(snap));
   (snap.series.length ? ok++ : empty++);
   console.log(slug, snap.series.length, snap.seriesDaily.length, source);
 }
