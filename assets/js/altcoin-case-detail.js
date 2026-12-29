@@ -121,7 +121,7 @@ if (el && raw) {
 .alt-range-box select option{color:#111}
 .alt-price-src{display:flex;justify-content:flex-start;margin-top:8px}
 @media(max-width:560px){.alt-price-head{gap:12px}.alt-range-box{justify-self:start}}
-.alt-price-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.alt-price-title-row h2{margin:0}.alt-ath-date{font-size:1em;font-weight:400}.alt-price-summary{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:14px 0}
+.alt-price-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.alt-price-title-row h2{margin:0}.alt-ath-date{font-size:1em;font-weight:400}.alt-price-summary{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:0 0 12px}
 .alt-price-summary>div{padding:13px 18px;background:var(--surface,#11141B)}
 .alt-price-summary>div+div{border-top:1px solid var(--border)}
 .alt-price-summary .alt-price-live-row{background:rgba(100,116,139,.15)}
@@ -178,11 +178,11 @@ if (el && raw) {
     </div>`;
   ensurePriceChartCss();
   const priceHtml = p.coingeckoId
-    ? `<section class="panel doc-section"><div class="chart-head"><h2>Price history</h2><label class="range-select"><span class="sr-only">Price timeframe</span><select id="altTfSelect" aria-label="Price timeframe"><option value="7">1W</option><option value="30" selected>30D</option><option value="90">90D</option><option value="365">1Y</option><option value="1825">5Y</option><option value="max">MAX</option></select></label></div>
+    ? `<section class="panel doc-section">${priceSummary}<div class="chart-head"><h2>Price history</h2><label class="range-select"><span class="sr-only">Price timeframe</span><select id="altTfSelect" aria-label="Price timeframe"><option value="7">1W</option><option value="30">30D</option><option value="90">90D</option><option value="365">1Y</option><option value="1825">5Y</option><option value="max" selected>MAX</option></select></label></div>
       <p class="readout" id="altPriceReadout">—</p>
       <div id="altPriceChart"><p class="panel-sub">Loading snapshot…</p></div>
-      <p class="panel-sub" id="altPriceSource"></p>${priceSummary}</section>`
-    : `<section class="panel doc-section"><h2>Price history</h2>${priceSummary}
+      <p class="panel-sub" id="altPriceSource"></p></section>`
+    : `<section class="panel doc-section">${priceSummary}<h2>Price history</h2>
       <p class="panel-sub">Live price unavailable — not listed on CoinGecko. Peak above is sourced.</p></section>`;
 
   /* Key market facts: relevant icons + Price ATH / Price now above Peak mcap */
@@ -287,7 +287,7 @@ if (el && raw) {
         const fn = document.getElementById('altFactNow'); if (fn && fn.textContent === '…') fn.textContent = '—'; }
     };
     document.getElementById('altTfSelect')?.addEventListener('change', e => draw(e.target.value === 'max' ? 'max' : +e.target.value));
-    draw(30);
+    draw('max');
   }
 }
 
