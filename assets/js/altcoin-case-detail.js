@@ -67,6 +67,10 @@ if (el && raw) {
     calendar: '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
     chart: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
     doc: '<path d="M7 3h7l5 5v13H7Z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    pulse: '<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
+    trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/>',
+    peak: '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   };
   const roundIcon = name => {
     const n = String(name || '').toLowerCase();
@@ -172,7 +176,22 @@ if (el && raw) {
 .alt-tok-legend strong{display:block;font-variant-numeric:tabular-nums}
 .alt-tok-legend small{display:block;color:var(--muted);font-variant-numeric:tabular-nums}
 .alt-tok-src{display:flex;justify-content:center;margin-top:14px}
-@media(max-width:560px){.alt-fund-grid{grid-template-columns:1fr 1fr}.alt-fund-total strong{font-size:29px}.alt-fund-amt{font-size:17px}}`;
+@media(max-width:560px){.alt-fund-grid{grid-template-columns:1fr 1fr}.alt-fund-total strong{font-size:29px}.alt-fund-amt{font-size:17px}}
+.alt-price-head{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;align-items:end;margin-bottom:10px}
+.alt-price-head>div{min-width:0}
+.alt-price-head small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.alt-price-head small svg{width:14px;height:14px;flex:none}
+.alt-live-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.8);flex:none}
+.alt-price-val{display:flex;align-items:center;gap:9px;margin-top:3px}
+.alt-price-val img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
+.alt-price-head strong{font-size:clamp(18px,5vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.alt-price-head strong .alt-ath-date{font-size:inherit;color:var(--muted);font-weight:650}
+.alt-range-box{display:flex;align-items:center;gap:8px;justify-self:end;border:1px solid var(--border);border-radius:12px;padding:4px 6px 4px 12px;background:rgba(10,14,24,.35)}
+.alt-range-box svg{width:16px;height:16px;color:var(--muted);flex:none}
+.alt-range-box select{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:750;padding:7px 22px 7px 2px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.alt-range-box select option{color:#111}
+.alt-price-src{display:flex;justify-content:flex-start;margin-top:8px}
+@media(max-width:560px){.alt-price-head{gap:12px}.alt-range-box{justify-self:start}}`;
     document.head.appendChild(style);
   }
 
@@ -228,17 +247,21 @@ if (el && raw) {
       </section>`;
   }
   const fmtMcap = v => v == null ? '—' : '$' + (v >= 1e12 ? (v/1e12).toFixed(2)+'T' : v >= 1e9 ? (v/1e9).toFixed(2)+'B' : v >= 1e6 ? (v/1e6).toFixed(1)+'M' : Math.round(v).toLocaleString());
+  const tokenLogo = document.querySelector('.doc-logo')?.src || p.logo || '';
+  const athVal = () => `${price(p.athPriceUsd)}${p.athDate ? ` <span class="alt-ath-date">(${esc(p.athDate)})</span>` : ''}`;
+  const cgSource = `<div class="alt-price-src"><a class="alt-source" href="https://www.coingecko.com" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coingecko.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span>Source · CoinGecko</span></a></div>`;
   const priceHtml = p.coingeckoId
     ? `<section class="panel doc-section"><h2>Price history</h2>
-      <div class="alt-price-head"><div><small>Live</small><strong id="altLivePrice">…</strong></div>
-      <div><small>All-time high</small><strong id="altAthPrice">${price(p.athPriceUsd)}${p.athDate?` <span class="muted">${esc(p.athDate)}</span>`:''}</strong></div>
-      <div><small>Peak market cap</small><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate?` <span class="muted">${esc(p.peakDate)}</span>`:''}</strong></div>
-      <div class="alt-range" role="group" aria-label="Chart range">${[30,90,365].map(d=>`<button data-days="${d}" class="${d===365?'is-active':''}">${d===365?'1Y':d+'D'}</button>`).join('')}</div></div>
+      <div class="alt-price-head">
+      <div><small><span class="alt-live-dot"></span>${icon(ICONS.pulse)}Live</small><div class="alt-price-val">${tokenLogo ? `<img src="${esc(tokenLogo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<strong id="altLivePrice">…</strong></div></div>
+      <div><small>${icon(ICONS.trophy)}All-time high</small><div class="alt-price-val"><strong id="altAthPrice">${athVal()}</strong></div></div>
+      <div><small>${icon(ICONS.peak)}Peak market cap</small><div class="alt-price-val"><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate ? ` <span class="alt-ath-date">(${esc(p.peakDate)})</span>` : ''}</strong></div></div>
+      <label class="alt-range-box">${icon(ICONS.clock)}<select id="altRange" aria-label="Chart timeframe"><option value="30">30D</option><option value="90">90D</option><option value="365" selected>1Y</option></select></label></div>
       <div id="altPriceChart"><p class="panel-sub">Loading price history…</p></div>
-      <p class="doc-note">CoinGecko market chart; dashed line = all-time high. Scrub / hover / tap.</p></section>`
+      ${cgSource}</section>`
     : `<section class="panel doc-section"><h2>Price history</h2>
-      <div class="alt-price-head"><div><small>Live</small><strong>—</strong></div>
-      <div><small>Peak market cap</small><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate?` <span class="muted">${esc(p.peakDate)}</span>`:''}</strong></div></div>
+      <div class="alt-price-head"><div><small><span class="alt-live-dot"></span>${icon(ICONS.pulse)}Live</small><div class="alt-price-val">${tokenLogo ? `<img src="${esc(tokenLogo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<strong>—</strong></div></div>
+      <div><small>${icon(ICONS.peak)}Peak market cap</small><div class="alt-price-val"><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate ? ` <span class="alt-ath-date">(${esc(p.peakDate)})</span>` : ''}</strong></div></div></div>
       <p class="panel-sub">Live price unavailable — not listed on CoinGecko. Peak above is sourced.</p></section>`;
   el.innerHTML = html;
   const priceEl = document.getElementById('altPrice');
@@ -275,16 +298,18 @@ if (el && raw) {
         const livePx = mkt?.current_price;
         if (p.athPriceUsd == null && mkt?.ath != null) { p.athPriceUsd = mkt.ath; p.athDate = (mkt.ath_date||'').slice(0,10) || null;
           const ah = document.getElementById('altAthPrice');
-          if (ah) ah.innerHTML = price(p.athPriceUsd) + (p.athDate ? ` <span class="muted">${esc(p.athDate)}</span>` : ''); }
+          if (ah) ah.innerHTML = athVal(); }
         const lp = document.getElementById('altLivePrice'); if (lp) lp.textContent = price(livePx ?? pts[pts.length-1][1]);
         const W=900,H=280,P=44, vals=pts.map(x=>x[1]);
-        const max=Math.max(...vals, p.athPriceUsd||0)*1.05, min=Math.min(...vals)*0.95;
+        const rawMax=Math.max(...vals), rawMin=Math.min(...vals), pad=(rawMax-rawMin)*0.08||rawMax*0.05||1, max=rawMax+pad, min=Math.max(0,rawMin-pad);
         const X=i=>P+i*(W-2*P)/(pts.length-1), Y=v=>H-P-((v-min)/(max-min))*(H-2*P);
         const line=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' ');
         chartEl.innerHTML=`<svg id="altPxSvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair" role="img" aria-label="Price history chart">
           <path d="${line} L${X(pts.length-1)},${H-P} L${P},${H-P} Z" fill="var(--chart-1,#3b82f6)" opacity=".13"/>
           <path d="${line}" fill="none" stroke="var(--chart-1,#3b82f6)" stroke-width="2.5" stroke-linejoin="round"/>
-          ${p.athPriceUsd?`<line x1="${P}" x2="${W-P}" y1="${Y(p.athPriceUsd)}" y2="${Y(p.athPriceUsd)}" stroke="#f59e0b" stroke-dasharray="6 5"/><text x="${W-P}" y="${Y(p.athPriceUsd)-8}" text-anchor="end" fill="#f59e0b" font-size="12" font-weight="700">ATH ${price(p.athPriceUsd)}</text>`:''}
+          ${p.athPriceUsd&&p.athPriceUsd<=max&&p.athPriceUsd>=min?`<line x1="${P}" x2="${W-P}" y1="${Y(p.athPriceUsd)}" y2="${Y(p.athPriceUsd)}" stroke="#f59e0b" stroke-dasharray="6 5"/><text x="${W-P}" y="${Y(p.athPriceUsd)-8}" text-anchor="end" fill="#f59e0b" font-size="12" font-weight="700">ATH ${price(p.athPriceUsd)}</text>`:p.athPriceUsd?`<text x="${W-P}" y="${P-18}" text-anchor="end" fill="#f59e0b" font-size="12" font-weight="700">ATH ${price(p.athPriceUsd)} ↑</text>`:''}
+          <line x1="${P}" x2="${W-P}" y1="${Y(rawMax)}" y2="${Y(rawMax)}" stroke="var(--border)" stroke-dasharray="3 5"/><text x="${P}" y="${Y(rawMax)-7}" fill="var(--muted)" font-size="12">${price(rawMax)}</text>
+          <line x1="${P}" x2="${W-P}" y1="${Y(rawMin)}" y2="${Y(rawMin)}" stroke="var(--border)" stroke-dasharray="3 5"/><text x="${P}" y="${Y(rawMin)+17}" fill="var(--muted)" font-size="12">${price(rawMin)}</text>
           <line id="altPxGuide" y1="${P-10}" y2="${H-P}" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>
           <circle id="altPxDot" r="6" fill="var(--chart-1,#3b82f6)" stroke="var(--surface)" stroke-width="2" opacity="0"/>
           <text x="${P}" y="${H-12}" fill="var(--muted)" font-size="12">${new Date(pts[0][0]).toISOString().slice(0,10)}</text>
@@ -301,8 +326,7 @@ if (el && raw) {
         show(pts.length-1);
       } catch { chartEl.innerHTML='<p class="panel-sub">Price history unavailable right now — peak above is sourced.</p>'; }
     };
-    document.querySelectorAll('.alt-range button').forEach(b=>b.onclick=()=>{
-      document.querySelectorAll('.alt-range button').forEach(x=>x.classList.toggle('is-active',x===b)); draw(+b.dataset.days);});
+    document.getElementById('altRange')?.addEventListener('change', e => draw(+e.target.value));
     draw(365);
   }
 }
