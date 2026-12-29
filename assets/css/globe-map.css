@@ -794,3 +794,7 @@ html.globe-fullview-lock { overflow: hidden; }
     padding: 14px; background: var(--plane);
   }
 }
+.hero-kpis .kpi-label { display: inline-flex; align-items: center; gap: 6px; }
+.hero-kpis .kpi-label svg { color: var(--seq-mid); flex: none; }
+.hero-kpis .kpi-country { display: inline-flex; align-items: center; gap: 8px; }
+.hero-kpis .kpi-country img { border-radius: 3px; flex: none; }

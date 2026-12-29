@@ -173,7 +173,10 @@ function exchangeTable(row) {
 function renderRankings() {
   if (!aggregate) return;
   const top = aggregate.rows.find((row) => row.lat != null && row.lon != null) || aggregate.rows[0];
-  $('topLocation').textContent = top?.name || '—';
+  const topLocation = $('topLocation');
+  topLocation.replaceChildren();
+  if (top) { const flag = flagImage(top.name); if (flag) topLocation.append(flag); topLocation.append(top.name); }
+  else topLocation.textContent = '—';
   $('topVolume').textContent = top ? fmtUsd(top.volUsd) : '—';
   $('topShare').textContent = top ? t('map.ofMappedVolume').replace('{share}', `${(top.share * 100).toFixed(1)}%`) : '—';
   $('mapCoverage').textContent = t('map.coverageLine')
