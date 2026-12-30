@@ -75,6 +75,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   const x0 = pts[0][0], x1 = pts[pts.length - 1][0], fullSpan = Math.max(1, x1 - x0);
   const viewKey = `${label}|${pts.length}|${x0}|${x1}`;
   let vx0 = x0, vx1 = x1, y0 = 0, y1 = 1, idx = pts.length - 1, padLeft = 0;
+  let fly = null; /* active flyover camera: x window + y domain tween together */
   if (box._priceView?.key === viewKey) { vx0 = box._priceView.vx0; vx1 = box._priceView.vx1; }
   /* Phone redraws (URL-bar resize) must not reset a landed
      flyover readout back to the last point. */
@@ -97,6 +98,24 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     if (label === '1D') return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + (full ? ' · ' + d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
     if (full || longRange) return d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' });
     return d.toLocaleDateString('en', { day: 'numeric', month: 'short' });
+  };
+  /* Adaptive axes: date labels follow the VISIBLE span (years on
+     MAX, months mid-zoom, days close-up) and price labels gain
+     decimals when the visible range is narrow, so both axes
+     visibly rescale while the flyover camera moves. */
+  const fmtAxisDate = ts => {
+    const span = vx1 - vx0, d = new Date(ts), DAY = 86400000;
+    if (span > 730 * DAY) return d.toLocaleDateString('en', { month: 'short', year: 'numeric' });
+    if (span > 120 * DAY) return d.toLocaleDateString('en', { month: 'short', year: '2-digit' });
+    if (span > 2 * DAY) return d.toLocaleDateString('en', { day: 'numeric', month: 'short' });
+    return d.toLocaleDateString('en', { day: 'numeric', month: 'short' }) + ' ' +
+      d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  };
+  const fmtAxisPrice = (v, range) => {
+    if (!Number.isFinite(v)) return '—';
+    const step = Math.abs(range) / 4;
+    const dec = step >= 1 ? 2 : step >= 0.01 ? 4 : step >= 0.0001 ? 6 : 8;
+    return '$' + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   };
   box.innerHTML = `<div class="price-wrap">
     <svg class="price-svg" style="width:${W}px;min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" tabindex="0"
@@ -179,18 +198,28 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     const ys = seg.map(p => p[1]);
     const liveColor = pts[pts.length-1][1] >= pts[0][1] ? '#26a17b' : '#f6465d';
     lineEl.setAttribute('stroke', liveColor); areaEl.setAttribute('fill', liveColor); dot.setAttribute('fill', liveColor); nowHalo.setAttribute('stroke', liveColor);
-    y0 = Math.min(...ys); y1 = Math.max(...ys);
-    const padY = Math.max((y1 - y0) * 0.14, Math.abs(y1) * 0.002, 1e-9);
-    y0 -= padY; y1 += padY;
+    let ty0 = Math.min(...ys), ty1 = Math.max(...ys);
+    const padY = Math.max((ty1 - ty0) * 0.14, Math.abs(ty1) * 0.002, 1e-9);
+    ty0 -= padY; ty1 += padY;
+    if (fly) {
+      /* Camera move: price axis rescales smoothly (geometric
+         interpolation, prices are positive) instead of jumping
+         each time a point enters/leaves the window. */
+      const e = fly.e, geo = (a, b) => (a > 0 && b > 0)
+        ? Math.exp(Math.log(a) + (Math.log(b) - Math.log(a)) * e)
+        : a + (b - a) * e;
+      y0 = geo(fly.fromY0, fly.toY0); y1 = geo(fly.fromY1, fly.toY1);
+      if (!(y1 > y0)) { y0 = ty0; y1 = ty1; }
+    } else { y0 = ty0; y1 = ty1; }
     const d = seg.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
     lineEl.setAttribute('d', d);
     areaEl.setAttribute('d', `${d} L${X(Math.min(vx1, x1)).toFixed(1)} ${H - B} L${X(Math.max(vx0, x0)).toFixed(1)} ${H - B} Z`);
     gridEl.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f).map(v =>
-      `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--ink)" stroke-width="1" opacity="0.08"></line><text x="${L - 8}" y="${Y(v).toFixed(1)}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${fmtPrice(v)}</text>`).join('');
+      `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--ink)" stroke-width="1" opacity="0.08"></line><text x="${L - 8}" y="${Y(v).toFixed(1)}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${fmtAxisPrice(v, y1 - y0)}</text>`).join('');
     const fractions = W < 440 ? [0, 0.5, 1] : [0, 0.33, 0.66, 1];
     xEl.innerHTML = fractions.map((f, i) => {
       const v = vx0 + (vx1 - vx0) * f;
-      return `<text x="${clamp(X(v), L, W - R).toFixed(1)}" y="${H - 12}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === fractions.length - 1 ? 'end' : 'middle'}">${fmtDate(v)}</text>`;
+      return `<text x="${clamp(X(v), L, W - R).toFixed(1)}" y="${H - 12}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="${i === 0 ? 'start' : i === fractions.length - 1 ? 'end' : 'middle'}">${fmtAxisDate(v)}</text>`;
     }).join('');
     /* Milestone markers sit on EXACT chart vertices (real data
        points), never interpolated on a slope: Peak dates are often
@@ -278,9 +307,10 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     vx0 = at - ratio * span; vx1 = vx0 + span; update();
   };
   const pointers = new Map(); let panStart = null, pinchStart = null;
-  svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.deltaY < 0 ? 0.82 : 1.22); }, { passive: false });
-  svg.addEventListener('dblclick', () => { padLeft = 0; vx0 = x0; vx1 = x1; idx = pts.length - 1; update(); });
+  svg.addEventListener('wheel', e => { e.preventDefault(); fly = null; zoomAt(e.clientX, e.deltaY < 0 ? 0.82 : 1.22); }, { passive: false });
+  svg.addEventListener('dblclick', () => { fly = null; padLeft = 0; vx0 = x0; vx1 = x1; idx = pts.length - 1; update(); });
   svg.addEventListener('pointerdown', e => {
+    fly = null; /* user grabs the chart: camera yields instantly */
     if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { svg.setPointerCapture(e.pointerId); } catch {}
@@ -363,12 +393,32 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       }
     };
     if (reduced) { vx0 = t1.vx0; vx1 = t1.vx1; land(); return true; }
-    const start = performance.now(), dur = 950;
+    /* Adaptive camera: x window, y domain, axis labels and the
+       phone's horizontal scroll all move together in one
+       ease-in-out flight, landing on the exact vertex. */
+    const segTo = [[Math.max(t1.vx0, x0), valueAt(Math.max(t1.vx0, x0))],
+      ...pts.filter(p => p[0] > t1.vx0 && p[0] < t1.vx1),
+      [Math.min(t1.vx1, x1), valueAt(Math.min(t1.vx1, x1))]];
+    let toY0 = Math.min(...segTo.map(p => p[1])), toY1 = Math.max(...segTo.map(p => p[1]));
+    const padTo = Math.max((toY1 - toY0) * 0.14, Math.abs(toY1) * 0.002, 1e-9);
+    toY0 -= padTo; toY1 += padTo;
+    const cam = { e: 0, fromY0: y0, fromY1: y1, toY0, toY1 };
+    fly = cam;
+    const start = performance.now(), dur = 1150;
     const step = now => {
-      const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
+      if (fly !== cam) return; /* superseded or user grabbed chart */
+      const k = Math.min(1, (now - start) / dur);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      cam.e = e;
       vx0 = t0.vx0 + (t1.vx0 - t0.vx0) * e; vx1 = t0.vx1 + (t1.vx1 - t0.vx1) * e;
       idx = bestI; update();
-      if (k < 1) requestAnimationFrame(step); else land();
+      const wrap = box.querySelector('.price-wrap');
+      if (wrap && wrap.scrollWidth > wrap.clientWidth) {
+        const r = svg.getBoundingClientRect();
+        wrap.scrollLeft = Math.max(0, X(best[0]) / W * r.width - wrap.clientWidth / 2);
+      }
+      if (k < 1) requestAnimationFrame(step);
+      else { fly = null; vx0 = t1.vx0; vx1 = t1.vx1; land(); }
     };
     requestAnimationFrame(step);
     return true;
