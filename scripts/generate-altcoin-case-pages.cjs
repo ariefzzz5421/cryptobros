@@ -159,7 +159,7 @@ const template = (r, i) => {
 .alt-tl:not(:last-child)::after{content:"";position:absolute;top:13.5px;left:calc(50% + 14px);right:calc(-50% + 14px);border-top:1.5px dashed rgba(255,255,255,.2)}
 .alt-tl:nth-child(2):not(:last-child)::after{border-top-color:rgba(59,130,246,.65)}
 .alt-tl.is-verified:nth-child(2)::after{border-top-style:solid;border-top-color:#3B82F6}
-.alt-tl-body{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;min-height:28px}
+.alt-tl-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:28px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);padding:10px 8px;box-sizing:border-box;flex:1}
 .alt-tl-body strong{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
 .alt-tl.is-unverified .alt-tl-body strong{color:var(--muted)}
 .alt-tl-label{font-family:Inter,sans-serif;color:var(--muted);font-size:13.5px;font-weight:700;white-space:nowrap}
@@ -170,6 +170,7 @@ const template = (r, i) => {
 .alt-peak-pill{border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(11,15,23,.7);padding:4px 10px;font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:767px){.alt-tl-body strong{font-size:13px}.alt-tl-label{font-size:12px;white-space:normal}.alt-peak-pill{font-size:12.5px}}
 :root[data-theme="light"] .alt-snapshot-pill{background:#fff;border-color:rgba(0,0,0,.1)}
+:root[data-theme="light"] .alt-tl-body{border-color:rgba(0,0,0,.1);background:rgba(0,0,0,.03)}
 :root[data-theme="light"] .alt-node{background:#fff;border-color:rgba(0,0,0,.15)}
 :root[data-theme="light"] .alt-dot{background:#1D4ED8;box-shadow:0 0 10px rgba(29,78,216,.5)}
 :root[data-theme="light"] .alt-tl.is-unverified .alt-node{border-color:rgba(0,0,0,.25);background:transparent}
