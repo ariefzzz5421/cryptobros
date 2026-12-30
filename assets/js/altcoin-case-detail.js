@@ -127,7 +127,9 @@ if (el && raw) {
 .alt-price-summary .alt-price-live-row{background:rgba(100,116,139,.15)}
 .alt-price-summary small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
 .alt-price-summary small svg{width:14px;height:14px}
-.alt-peak-row .alt-price-val{justify-content:space-between}
+.alt-peak-row .alt-price-val,.alt-fly-row .alt-price-val{justify-content:space-between}
+.alt-peak-fly.is-ath{color:#f59e0b}.alt-peak-fly.is-ath:hover,.alt-peak-fly.is-ath:focus-visible{background:rgba(245,158,11,.16)}
+.alt-peak-fly.is-launch{color:#22c55e}.alt-peak-fly.is-launch:hover,.alt-peak-fly.is-launch:focus-visible{background:rgba(34,197,94,.16)}
 .alt-peak-fly{margin-left:auto;flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border);background:transparent;color:#8b5cf6;cursor:pointer;transition:transform .25s ease,background .25s ease,color .25s ease}
 .alt-peak-fly svg{width:19px;height:19px}
 .alt-peak-fly:hover,.alt-peak-fly:focus-visible{background:rgba(139,92,246,.16);transform:translateY(-1px) scale(1.06);outline:none}
@@ -175,12 +177,14 @@ if (el && raw) {
   const fmtMcap = v => v == null ? '—' : '$' + (v >= 1e12 ? (v/1e12).toFixed(2)+'T' : v >= 1e9 ? (v/1e9).toFixed(2)+'B' : v >= 1e6 ? (v/1e6).toFixed(1)+'M' : Math.round(v).toLocaleString());
   const tokenLogo = document.querySelector('.doc-logo')?.src || p.logo || '';
   const fmtParenDate = d => { const m = String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (m) return `${m[3]}-${m[2]}-${m[1]}`; const m2 = String(d||'').match(/^(\d{4})-(\d{2})$/); return m2 ? `${m2[2]}-${m2[1]}` : d; };
+  const launchDate = (() => { const st = [...document.querySelectorAll('.stat')].find(x => /launch date/i.test(x.querySelector('.stat-l')?.textContent || '')); const v = st?.querySelector('.stat-v')?.textContent.trim(); return v && v !== '—' ? v : null; })();
   const athVal = () => `${price(p.athPriceUsd)}${p.athDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.athDate))})</span>` : ''}`;
   const cgSource = `<div class="alt-price-src"><a class="alt-source" href="https://www.coingecko.com" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coingecko.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span id="altPriceSrc">Source · CoinGecko</span></a></div>`;
   const priceSummary = `<div class="alt-price-summary">
       <div class="alt-price-live-row"><small aria-label="Live price">${icon(ICONS.pulse)}</small><div class="alt-price-val">${tokenLogo ? `<img src="${esc(tokenLogo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<strong id="altLivePrice">${p.coingeckoId ? '…' : '—'}</strong><span id="altLiveChange" class="panel-sub"></span></div></div>
       <div class="alt-peak-row"><small>${icon(ICONS.peak)}Peak market cap</small><div class="alt-price-val"><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.peakDate))})</span>` : ''}</strong>${p.coingeckoId && p.peakDate && p.peakMarketCapUsd ? `<button type="button" class="alt-peak-fly" id="altPeakFly" aria-label="Fly to Peak market cap on chart" title="Fly to Peak on chart">${icon(ICONS.target)}</button>` : ''}</div></div>
-      ${p.coingeckoId ? `<div><small>${icon(ICONS.trophy)}PRICE ALL-TIME HIGH</small><div class="alt-price-val"><strong id="altAthPrice">${athVal()}</strong></div></div>` : ''}
+      ${p.coingeckoId ? `<div class="alt-fly-row"><small>${icon(ICONS.trophy)}PRICE ALL-TIME HIGH</small><div class="alt-price-val"><strong id="altAthPrice">${athVal()}</strong><button type="button" class="alt-peak-fly is-ath" id="altAthFly" aria-label="Fly to price all-time high on chart" title="Fly to ATH on chart">${icon(ICONS.target)}</button></div></div>` : ''}
+      ${launchDate ? `<div class="alt-fly-row"><small>${icon(ICONS.rocket)}Launch</small><div class="alt-price-val"><strong>${esc(fmtParenDate(launchDate))}</strong>${p.coingeckoId ? `<button type="button" class="alt-peak-fly is-launch" id="altLaunchFly" aria-label="Fly to launch on chart" title="Fly to Launch on chart">${icon(ICONS.target)}</button>` : ''}</div></div>` : ''}
     </div>`;
   ensurePriceChartCss();
   const priceHtml = p.coingeckoId
@@ -287,6 +291,7 @@ if (el && raw) {
           sourceUrl: srcName === 'Kraken' ? 'https://www.kraken.com' : 'https://www.coingecko.com',
           ath: p.athDate && p.athPriceUsd ? { value: p.athPriceUsd, timeMs: Date.parse(p.athDate + 'T00:00:00Z') } : null,
           peak: p.peakDate && p.peakMarketCapUsd ? { label: 'Peak ' + fmtMcap(p.peakMarketCapUsd), timeMs: Date.parse((p.peakDate.length === 7 ? p.peakDate + '-01' : p.peakDate) + 'T00:00:00Z') } : null,
+          launch: launchDate ? { timeMs: Date.parse((launchDate.length === 7 ? launchDate + '-01' : launchDate.length === 4 ? launchDate + '-01-01' : launchDate) + 'T00:00:00Z') } : null,
         });
       } catch { chartEl.innerHTML = '<p class="panel-sub">Price history unavailable right now — peak above is sourced.</p>';
         const lp = document.getElementById('altLivePrice'); if (lp && lp.textContent === '…') lp.textContent = '—';
@@ -294,12 +299,15 @@ if (el && raw) {
     };
     document.getElementById('altTfSelect')?.addEventListener('change', e => draw(e.target.value === 'max' ? 'max' : +e.target.value));
     draw('max');
-    document.getElementById('altPeakFly')?.addEventListener('click', async () => {
+    const flyTo = fn => async () => {
       const sel = document.getElementById('altTfSelect');
       if (sel && sel.value !== 'max') { sel.value = 'max'; await draw('max'); }
       chartEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => chartEl._focusPeak?.(), 520);
-    });
+      setTimeout(() => chartEl[fn]?.(), 520);
+    };
+    document.getElementById('altPeakFly')?.addEventListener('click', flyTo('_focusPeak'));
+    document.getElementById('altAthFly')?.addEventListener('click', flyTo('_focusAth'));
+    document.getElementById('altLaunchFly')?.addEventListener('click', flyTo('_focusLaunch'));
   }
 }
 

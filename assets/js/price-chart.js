@@ -43,7 +43,7 @@ export function ensurePriceChartCss() {
    ath: { value, timeMs } and peak: { label, timeMs } optional
    milestone markers when in range (Peak = peak market-cap date,
    dot sits on the curve at that date). */
-export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak }) {
+export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak, launch }) {
   ensurePriceChartCss();
   if (!box) return false;
   const pts = (points || []).filter(p => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]));
@@ -181,6 +181,9 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     const peakV = peak?.label && Number.isFinite(peak.timeMs) ? vertexMax(peak.timeMs, 15 * DAY, 62 * DAY) : null;
     const athV = ath && Number.isFinite(ath.timeMs) && Number.isFinite(ath.value) ? vertexNear(ath.timeMs) : null;
     const peakIn = inView(peakV), athIn = inView(athV);
+    const launchV = launch && Number.isFinite(launch.timeMs) ? (pts.find(p => p[0] >= launch.timeMs) || (launch.timeMs > x1 ? null : pts[0])) : null;
+    const launchIn = inView(launchV);
+    const launchText = launchIn ? `Launch · ${new Date(launch.timeMs).getUTCFullYear()}` : '';
     const peakText = peakIn ? String(peak.label).replace(/^Peak\s+/i, 'Peak MCap ') + ' · ' + new Date(peakV[0]).getUTCFullYear() : '';
     const athText = athIn ? `ATH ${fmtPrice(ath.value)} · ${new Date(athV[0]).getUTCFullYear()}` : '';
     const marker = (v, color, text, labelY) => {
@@ -196,7 +199,8 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       mileEl.innerHTML = marker(peakV, '#8b5cf6', `${athText} · ${peakText}`, T + 12);
     } else {
       mileEl.innerHTML = (athIn ? marker(athV, '#f59e0b', athText, T + 12) : '')
-        + (peakIn ? marker(peakV, '#8b5cf6', peakText, athIn ? T + 27 : T + 12) : '');
+        + (peakIn ? marker(peakV, '#8b5cf6', peakText, athIn ? T + 27 : T + 12) : '')
+        + (launchIn ? marker(launchV, '#22c55e', launchText, T + 42) : '');
     }
     const lastP = pts[pts.length - 1], nowVisible = lastP[0] >= vx0 && lastP[0] <= vx1;
     nowHalo.style.display = nowVisible ? '' : 'none';
@@ -293,11 +297,8 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   });
   /* Flyover: animate the view window to the exact Peak vertex,
      land the scrub dot + tooltip on it, pulse a ring there. */
-  box._focusPeak = () => {
+  const focusVertex = (best, bestI, pulseColor) => {
     const DAY = 86400000;
-    if (!peak?.label || !Number.isFinite(peak.timeMs)) return false;
-    let best = null, bestI = -1;
-    pts.forEach((p, i) => { if (p[0] >= peak.timeMs - 15 * DAY && p[0] <= peak.timeMs + 62 * DAY && (!best || p[1] > best[1])) { best = p; bestI = i; } });
     if (!best) return false;
     const span = Math.max(fullSpan / 14, 120 * DAY);
     padLeft = span * 0.5; /* Peak near series start still lands centre-frame */
@@ -309,6 +310,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     const land = () => {
       idx = bestI; update(); show(bestI, true); setTimeout(() => tip.classList.remove('on'), 2800);
       if (pulse && !reduced) {
+        pulse.setAttribute('stroke', pulseColor || '#8b5cf6');
         pulse.setAttribute('cx', X(best[0]).toFixed(1)); pulse.setAttribute('cy', Y(best[1]).toFixed(1));
         pulse.animate([{ r: 8, opacity: .95 }, { r: 34, opacity: 0 }], { duration: 950, easing: 'cubic-bezier(.2,.7,.3,1)', iterations: 2 });
       }
@@ -329,12 +331,31 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     requestAnimationFrame(step);
     return true;
   };
+  box._focusPeak = () => {
+    const DAY = 86400000;
+    if (!peak?.label || !Number.isFinite(peak.timeMs)) return false;
+    let best = null, bestI = -1;
+    pts.forEach((p, i) => { if (p[0] >= peak.timeMs - 15 * DAY && p[0] <= peak.timeMs + 62 * DAY && (!best || p[1] > best[1])) { best = p; bestI = i; } });
+    return focusVertex(best, bestI, '#8b5cf6');
+  };
+  box._focusAth = () => {
+    if (!ath || !Number.isFinite(ath.timeMs)) return false;
+    let bestI = 0;
+    pts.forEach((p, i) => { if (Math.abs(p[0] - ath.timeMs) < Math.abs(pts[bestI][0] - ath.timeMs)) bestI = i; });
+    return focusVertex(pts[bestI], bestI, '#f59e0b');
+  };
+  box._focusLaunch = () => {
+    if (!launch || !Number.isFinite(launch.timeMs)) return false;
+    let bestI = pts.findIndex(p => p[0] >= launch.timeMs);
+    if (bestI < 0) { if (launch.timeMs > x1) return false; bestI = 0; }
+    return focusVertex(pts[bestI], bestI, '#22c55e');
+  };
   update();
   box._ro?.disconnect();
   let lastW = clientW;
   box._ro = new ResizeObserver(() => {
     const w = box.clientWidth;
-    if (w && Math.abs(w - lastW) > 24) { lastW = w; drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak }); }
+    if (w && Math.abs(w - lastW) > 24) { lastW = w; drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak, launch }); }
   });
   box._ro.observe(box);
   return true;
