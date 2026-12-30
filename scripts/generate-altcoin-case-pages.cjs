@@ -99,12 +99,24 @@ const founderSection=(r)=>{const tl=r.founderTimeline||[];const people=r.founder
   const low=seg.toLowerCase();const hit=list.filter(o=>{const nm=String(o.name||'').toLowerCase();const root=String(o.domain).split('.')[0].toLowerCase();
    return (nm&&low.includes(nm.split(/[ /]/)[0]))||(root.length>2&&low.includes(root));});
   if(hit.length)return hit;if(list.length===n)return [list[i]];return n===1?list:[];};
- const fact=(label,orgs,text,extra='')=>{const segs=String(text||'—').split(';').map(x=>x.trim()).filter(Boolean);
-  const rows=(segs.length?segs:['—']).map((seg,i)=>`<dd class="alt-fact-row">${orgIc(segOrgs(orgs,seg,i,segs.length))}<span>${esc(seg).replace(/\((\d{4}[^)]*)\)/g,'<span class="alt-fact-year">($1)</span>')}</span></dd>`).join('');
+ const FALLBACK={tv:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="m8 3 4 4 4-4"/>',brief:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/>',grad:'<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/>'};
+ const fact=(label,orgs,text,extra='')=>{const raw=String(text||'—').split(';').map(x=>x.trim()).filter(Boolean);
+  const segs=[];for(const seg of raw){if(segs.length&&/^[a-z]/.test(seg))segs[segs.length-1]+='; '+seg;else segs.push(seg);}
+  const rows=(segs.length?segs:['—']).map((seg,i)=>{const orgsHtml=orgIc(segOrgs(orgs,seg,i,segs.length));
+   const fb=/tv|television|host|media|broadcast/i.test(seg)?FALLBACK.tv:/track/i.test(label)?FALLBACK.trophy:/education/i.test(label)?FALLBACK.grad:FALLBACK.brief;
+   const icHtml=orgsHtml||`<span class="alt-orgs"><span class="alt-org alt-org-fallback">${svgIc(fb)}</span></span>`;
+   return `<dd class="alt-fact-row">${icHtml}<span>${esc(seg).replace(/\((\d{4}[^)]*)\)/g,'<span class="alt-fact-year">($1)</span>')}</span></dd>`;}).join('');
   return `<div><dt>${label}</dt>${rows}${extra}</div>`;};
  const cards=people.length?`<div class="alt-founder-grid">${people.map(f=>`<article class="alt-founder-card"><div class="alt-founder-person"><span class="alt-founder-photo"><span class="alt-founder-mono">${esc(initials(f.name))}</span>${f.photo?`<img src="${esc(f.photo)}" alt="${esc(f.name)}" width="52" height="52" loading="lazy" onerror="this.remove()">`:''}</span><div class="alt-founder-id"><strong>${esc(f.name)}</strong><small>${esc(f.role||('Founder · '+r.name))}</small><span class="alt-founder-socials">${f.xHandle?`<a class="alt-founder-x" href="${esc(f.xUrl||('https://x.com/'+f.xHandle))}" target="_blank" rel="noreferrer">${X_IC}<span>@${esc(f.xHandle)}</span></a>`:''}${f.linkedinUrl?`<a class="alt-founder-x alt-founder-li" href="${esc(f.linkedinUrl)}" target="_blank" rel="noreferrer">${LI_IC}<span>LinkedIn</span></a>`:''}</span></div></div><dl class="alt-founder-facts">${fact('🎓 Education',f.educationOrgs,f.education)}${fact('💼 Before',f.priorOrgs,f.priorWork)}${fact('🏆 Track record',f.trackOrgs,f.trackRecord,transition(r))}</dl></article>`).join('')}</div>`
   :(r.founder?`<div class="alt-founder-person"><span class="alt-founder-mono">${esc(String(r.founder||'F').trim()[0].toUpperCase())}</span><div><strong>${esc(r.founder||'Founder')}</strong><small>Founder · ${esc(r.name)}</small></div></div>`:'<dl class="alt-founder-facts"><div><dt>🏆 Track record</dt>'+transition(r)+'</div></dl>');
- const rows=tl.length?`<p class="alt-ft-label">Timeline</p><div class="alt-ft">${tl.map((x,j)=>`<div class="alt-ft-row"><span class="alt-ft-ic">${j===tl.length-1&&r.logo?`<img src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:svgIc(USER_IC)}</span><div class="alt-ft-card"><div><strong>${esc(x.event)}</strong><small>${esc(x.date)}</small></div>${j===tl.length-1?'<span class="alt-ft-now">Now</span>':''}</div></div>`).join('')}</div>`:'';
+ const tlIcon=(x)=>{const e=String(x.event||'').toLowerCase();
+  if(/migrat|moves? (from|to)|swap|rebrand|renam/.test(e))return svgIc('<path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 12 4 4-4 4"/><path d="M21 16H8"/>');
+  if(/ico|ido|ieo|launch|mainnet|exchange opens|goes live|token sale|tge/.test(e))return svgIc(CAT_ICONS.rocket);
+  if(/found|co-found|establish|incorporat/.test(e))return svgIc(CAT_ICONS.building);
+  if(/acqui|merger|partner|invest|fund|rais/.test(e))return svgIc(CAT_ICONS.users);
+  if(r.logo&&(e.includes(String(r.symbol||'').toLowerCase())||e.includes(String(r.name||'').toLowerCase())))return `<img src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`;
+  return svgIc('<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>');};
+ const rows=tl.length?`<p class="alt-ft-label">Timeline</p><div class="alt-ft">${tl.map((x,j)=>`<div class="alt-ft-row"><span class="alt-ft-ic">${tlIcon(x)}</span><div class="alt-ft-card"><div><strong>${esc(x.event)}</strong><small>${esc(x.date)}</small></div>${j===tl.length-1?'<span class="alt-ft-now">Now</span>':''}</div></div>`).join('')}</div>`:'';
  return `<section class="panel doc-section"><div class="alt-founder-head"><span class="alt-fh-ic">${svgIc(USER_IC)}</span><h2 style="margin:0">Founder &amp; Track Record</h2></div>${cards}${rows}</section>\n`;};
 
 const template = (r, i) => {
@@ -241,7 +253,7 @@ const template = (r, i) => {
 .alt-founder-x{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;color:var(--ink);font-size:12.5px;font-weight:650;text-decoration:none}
 .alt-founder-x svg{width:12px;height:12px;flex:none}
 .alt-founder-x:hover{border-color:var(--chart-1,#3b82f6);color:var(--chart-1,#3b82f6)}
-.alt-fact-row{padding:2px 0}
+.alt-fact-row{display:flex;align-items:flex-start;gap:8px;padding:2px 0}.alt-org-fallback{background:var(--surface-2,#1c2333);color:var(--muted)}.alt-org-fallback svg{width:15px;height:15px}
 .alt-fact-year{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .alt-founder-socials{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:10px}
 .alt-founder-socials .alt-founder-x{margin-top:0}
