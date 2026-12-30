@@ -209,10 +209,10 @@ if (el && raw) {
   /* Extra flyover bar below the readout (originals above stay):
      one divided, titled column per available flyover. */
   const flyCols = [
-    { key: '_focusNow', title: 'Now', cls: 'is-now', ic: ICONS.pulse, show: !!p.coingeckoId, label: 'Fly to current price on chart' },
-    { key: '_focusPeak', title: 'Peak', cls: '', ic: ICONS.peak, show: !!(p.coingeckoId && p.peakDate && p.peakMarketCapUsd), label: 'Fly to Peak market cap on chart' },
-    { key: '_focusAth', title: 'ATH', cls: 'is-ath', ic: ICONS.trophy, show: !!p.coingeckoId, label: 'Fly to price all-time high on chart' },
     { key: '_focusLaunch', title: 'Launch', cls: 'is-launch', ic: ICONS.rocket, show: !!(p.coingeckoId && launchDate), label: 'Fly to launch on chart' },
+    { key: '_focusAth', title: 'ATH', cls: 'is-ath', ic: ICONS.trophy, show: !!p.coingeckoId, label: 'Fly to price all-time high on chart' },
+    { key: '_focusPeak', title: 'Peak', cls: '', ic: ICONS.peak, show: !!(p.coingeckoId && p.peakDate && p.peakMarketCapUsd), label: 'Fly to Peak market cap on chart' },
+    { key: '_focusNow', title: 'Now', cls: 'is-now', ic: ICONS.pulse, show: !!p.coingeckoId, label: 'Fly to current price on chart' },
   ].filter(c => c.show);
   const flyBar = flyCols.length ? `<div class="alt-fly-bar" role="group" aria-label="Fly to chart point">${flyCols.map(c => `<div class="alt-fly-col"><small>${icon(c.ic)}${c.title}</small><button type="button" class="alt-peak-fly ${c.cls}" data-fly="${c.key}" aria-label="${c.label}" title="${c.label}">${icon(ICONS.target)}</button></div>`).join('')}</div>` : '';
   ensurePriceChartCss();
