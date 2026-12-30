@@ -287,7 +287,13 @@
      "xHandle": "MihaiAlisie",
      "xUrl": "https://x.com/MihaiAlisie",
      "photo": "https://unavatar.io/x/MihaiAlisie",
-     "educationOrgs": [],
+     "educationOrgs": [
+      {
+       "name": "Lucian Blaga University of Sibiu",
+       "domain": "ulbsibiu.ro",
+       "match": "Lucian Blaga University of Sibiu, Cybernetics/Economic Infor"
+      }
+     ],
      "priorOrgs": [
       {
        "name": "Bitcoin Magazine",
@@ -323,7 +329,13 @@
      "xHandle": "diiorioanthony",
      "xUrl": "https://x.com/diiorioanthony",
      "photo": "https://unavatar.io/x/diiorioanthony",
-     "educationOrgs": [],
+     "educationOrgs": [
+      {
+       "name": "Ryerson University (now Toronto Metropolitan University)",
+       "domain": "torontomu.ca",
+       "match": "Ryerson University, B.Comm Marketing (1994–1998)"
+      }
+     ],
      "priorOrgs": [
       {
        "name": "Ethereum",
@@ -390,7 +402,13 @@
      "xHandle": "jeffehh",
      "xUrl": "https://x.com/jeffehh",
      "photo": "https://unavatar.io/x/jeffehh",
-     "educationOrgs": [],
+     "educationOrgs": [
+      {
+       "name": "HKU University of the Arts Utrecht",
+       "domain": "hku.nl",
+       "match": "HKU University of the Arts Utrecht (2003–2006)"
+      }
+     ],
      "priorOrgs": [
       {
        "name": "Mastercoin",
@@ -565,6 +583,11 @@
       {
        "name": "Ripple",
        "domain": "ripple.com"
+      },
+      {
+       "name": "XRP Ledger",
+       "domain": "xrpl.org",
+       "match": "Co-developed XRP Ledger"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/jed-mccaleb-4052a4"
@@ -634,7 +657,7 @@
      ],
      "xHandle": "ahbritto",
      "xUrl": "https://x.com/ahbritto",
-     "photo": null,
+     "photo": "https://unavatar.io/x/ahbritto",
      "educationOrgs": [],
      "priorOrgs": [
       {
@@ -1185,6 +1208,11 @@
       {
        "name": "IOHK",
        "domain": "iog.io"
+      },
+      {
+       "name": "Input Output (IOHK)",
+       "domain": "iohk.io",
+       "match": "Co-founded Input Output 2015"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/charleshoskinson"
@@ -1418,6 +1446,11 @@
       {
        "name": "Bitcoin Cash",
        "domain": "bitcoincash.org"
+      },
+      {
+       "name": "Bitcoin Cash",
+       "domain": "bitcoincash.org",
+       "match": "Built fork software Aug 2017"
       }
      ]
     },
@@ -1646,7 +1679,8 @@
        "domain": "hyperliquid.xyz",
        "name": "Hyperliquid"
       }
-     ]
+     ],
+     "anonymous": true
     }
    ],
    "foundedDate": "2022",
@@ -2058,7 +2092,8 @@
        "name": "CryptoNote",
        "domain": "cryptonote.org"
       }
-     ]
+     ],
+     "anonymous": true
     },
     {
      "name": "thankful_for_today",
@@ -2080,7 +2115,8 @@
        "domain": "getmonero.org",
        "name": "Monero"
       }
-     ]
+     ],
+     "anonymous": true
     }
    ],
    "foundedDate": "2014-04",
@@ -2213,6 +2249,11 @@
       {
        "name": "Zcash",
        "domain": "z.cash"
+      },
+      {
+       "name": "Electric Coin Company",
+       "domain": "electriccoin.co",
+       "match": "Founded ECC 2015"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/zooko"
@@ -2363,6 +2404,11 @@
       {
        "domain": "parity.io",
        "name": "Parity Technologies"
+      },
+      {
+       "name": "Rust",
+       "domain": "rust-lang.org",
+       "match": "Rust contributor"
       }
      ],
      "trackOrgs": [
@@ -2377,6 +2423,16 @@
       {
        "name": "Polkadot",
        "domain": "polkadot.network"
+      },
+      {
+       "name": "Polkadot",
+       "domain": "polkadot.com",
+       "match": "Co-designed relay chain"
+      },
+      {
+       "name": "Thiel Fellowship",
+       "domain": "thielfellowship.org",
+       "match": "Thiel Fellow 2018"
       }
      ]
     },
@@ -2403,6 +2459,11 @@
       {
        "name": "Parity Technologies",
        "domain": "parity.io"
+      },
+      {
+       "name": "Web3 Foundation",
+       "domain": "web3.foundation",
+       "match": "Web3 Foundation Executive Director (2017–2020); defense/fina"
       }
      ],
      "trackOrgs": [
@@ -2863,6 +2924,11 @@
       {
        "name": "NEAR",
        "domain": "near.org"
+      },
+      {
+       "name": "Google Research",
+       "domain": "research.google.com",
+       "match": "Co-author 'Attention Is All You Need' 2017"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/illia-polosukhin-77b6538"
@@ -2900,6 +2966,16 @@
       {
        "name": "NEAR Protocol",
        "domain": "near.org"
+      },
+      {
+       "name": "MemSQL (now SingleStore)",
+       "domain": "singlestore.com",
+       "match": "Built production distributed database"
+      },
+      {
+       "name": "NEAR Protocol",
+       "domain": "near.org",
+       "match": "Nightshade co-author"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/skidanovalex"
@@ -3087,6 +3163,16 @@
       {
        "name": "Polygon",
        "domain": "polygon.technology"
+      },
+      {
+       "name": "Polygon (formerly Matic)",
+       "domain": "polygon.technology",
+       "match": "Co-founded Matic 2017"
+      },
+      {
+       "name": "Crypto Relief (India Crypto Covid Relief Fund)",
+       "domain": "cryptorelief.in",
+       "match": "India Crypto Covid Relief 2021"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/sandeep-nailwal-60709a33"
@@ -3224,7 +3310,23 @@
        "name": "Aave",
        "domain": "aave.com"
       }
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Castrén & Snellman",
+       "domain": "castren.fi",
+       "match": "Interned at law firms Castrén & Snellman and Bird & Bird bef"
+      },
+      {
+       "name": "Bird & Bird",
+       "domain": "twobirds.com",
+       "match": "Interned at law firms Castrén & Snellman and Bird & Bird bef"
+      }
+     ],
+     "xHandle": "StaniKulechov",
+     "xUrl": "https://x.com/StaniKulechov",
+     "photo": "https://unavatar.io/x/StaniKulechov",
+     "linkedinUrl": "https://www.linkedin.com/in/stani-kulechov"
     }
    ],
    "profileSources": [
@@ -3517,6 +3619,11 @@
       {
        "name": "DFINITY",
        "domain": "dfinity.org"
+      },
+      {
+       "name": "Internet Computer",
+       "domain": "internetcomputer.org",
+       "match": "Internet Computer launched 2021"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/thedwilliams"
@@ -3735,6 +3842,11 @@
       {
        "name": "Steem",
        "domain": "steemit.com"
+      },
+      {
+       "name": "Invictus Innovations",
+       "domain": "invictus-innovations.com",
+       "match": "Invictus Innovations CEO (2013–2015)"
       }
      ],
      "trackOrgs": [
@@ -3914,6 +4026,13 @@
        "name": "NEM",
        "domain": "nem.io"
       }
+     ],
+     "priorOrgs": [
+      {
+       "name": "marimari.com",
+       "domain": "marimari.com",
+       "match": "Executive Director roles in Malaysia incl. Sebas, Bizsurf, m"
+      }
      ]
     },
     {
@@ -3937,6 +4056,11 @@
       {
        "name": "Keimyung University",
        "domain": "kmu.ac.kr"
+      },
+      {
+       "name": "Peace Corps",
+       "domain": "peacecorps.gov",
+       "match": "US Peace Corps Volunteer in Lesotho for two years before tha"
       }
      ],
      "trackOrgs": [
@@ -4231,6 +4355,11 @@
       {
        "name": "NEO",
        "domain": "neo.org"
+      },
+      {
+       "name": "NEO",
+       "domain": "neo.org",
+       "match": "Created dBFT consensus"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/erik-zhang-5a6b14ab"
@@ -4492,7 +4621,11 @@
        "name": "Nano",
        "domain": "nano.org"
       }
-     ]
+     ],
+     "xHandle": "ColinLeMahieu",
+     "xUrl": "https://x.com/ColinLeMahieu",
+     "photo": "https://unavatar.io/x/ColinLeMahieu",
+     "linkedinUrl": "https://www.linkedin.com/in/clemahieu"
     }
    ],
    "profileSources": [
@@ -4555,8 +4688,17 @@
       {
        "name": "Theta Network",
        "domain": "thetatoken.org"
+      },
+      {
+       "name": "Theta Network",
+       "domain": "thetatoken.org",
+       "match": "$20M private token sale 2018, mainnet 2019"
       }
-     ]
+     ],
+     "xHandle": "mitchliu",
+     "xUrl": "https://x.com/mitchliu",
+     "photo": "https://unavatar.io/x/mitchliu",
+     "linkedinUrl": "https://www.linkedin.com/in/mitchliutheta"
     },
     {
      "name": "Jieyi Long",
@@ -4584,7 +4726,18 @@
        "name": "Theta Network",
        "domain": "thetatoken.org"
       }
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "THETA.tv",
+       "domain": "theta.tv",
+       "match": "Co-founded SLIVER.tv/THETA.tv with Liu (2015)"
+      }
+     ],
+     "xHandle": "jieyilong",
+     "xUrl": "https://x.com/jieyilong",
+     "photo": "https://unavatar.io/x/jieyilong",
+     "linkedinUrl": "https://www.linkedin.com/in/jieyilong"
     }
    ],
    "profileSources": [
@@ -4636,8 +4789,28 @@
       {
        "name": "Sky Mavis",
        "domain": "skymavis.com"
+      },
+      {
+       "name": "Axie Infinity",
+       "domain": "axieinfinity.com",
+       "match": "AXS launched Nov 2020"
+      },
+      {
+       "name": "Ronin",
+       "domain": "roninchain.com",
+       "match": "Ronin sidechain Feb-Apr 2021"
       }
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Lozi",
+       "domain": "lozi.vn",
+       "match": "Co-founded Vietnamese e-commerce startup Lozi (CTO, from 201"
+      }
+     ],
+     "xHandle": "trungfinity",
+     "xUrl": "https://x.com/trungfinity",
+     "photo": "https://unavatar.io/x/trungfinity"
     },
     {
      "name": "Aleksander Leonard Larsen",
@@ -4654,7 +4827,18 @@
        "name": "Axie Infinity",
        "domain": "axieinfinity.com"
       }
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Norwegian Government Security and Service Organisation",
+       "domain": "dss.dep.no",
+       "match": "Executive security officer, Norwegian Government Security an"
+      }
+     ],
+     "xHandle": "Psycheout86",
+     "xUrl": "https://x.com/Psycheout86",
+     "photo": "https://unavatar.io/x/Psycheout86",
+     "linkedinUrl": "https://www.linkedin.com/in/psycheout86"
     },
     {
      "name": "Jeffrey Zirlin",
@@ -4678,7 +4862,11 @@
        "name": "Axie Infinity",
        "domain": "axieinfinity.com"
       }
-     ]
+     ],
+     "xHandle": "Jihoz_Axie",
+     "xUrl": "https://x.com/Jihoz_Axie",
+     "photo": "https://unavatar.io/x/Jihoz_Axie",
+     "linkedinUrl": "https://www.linkedin.com/in/jeffzirlin"
     }
    ],
    "profileSources": [
@@ -4732,7 +4920,34 @@
        "name": "Animoca Brands",
        "domain": "animocabrands.com"
       }
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Université Paris Dauphine-PSL",
+       "domain": "dauphine.psl.eu",
+       "match": "Université Paris Dauphine — degree in economics, 2000"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Eurogroup Consulting",
+       "domain": "eurogroupconsulting.com",
+       "match": "Consultant at Eurogroup Consulting France; founded software "
+      },
+      {
+       "name": "Wixi Inc.",
+       "domain": "wixi.com",
+       "match": "Consultant at Eurogroup Consulting France; founded software "
+      },
+      {
+       "name": "1-Click Media",
+       "domain": "1-click.com",
+       "match": "Consultant at Eurogroup Consulting France; founded software "
+      }
+     ],
+     "xHandle": "arthurmadrid",
+     "xUrl": "https://x.com/arthurmadrid",
+     "photo": "https://unavatar.io/x/arthurmadrid"
     },
     {
      "name": "Sébastien Borget",
@@ -4749,6 +4964,11 @@
       {
        "name": "Chinese University of Hong Kong",
        "domain": "cuhk.edu.hk"
+      },
+      {
+       "name": "Télécom SudParis",
+       "domain": "telecom-sudparis.eu",
+       "match": "Télécom SudParis (Institut National des Télécommunications) "
       }
      ],
      "trackOrgs": [
@@ -4756,7 +4976,17 @@
        "name": "The Sandbox",
        "domain": "sandbox.game"
       }
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "1-Click Media",
+       "domain": "1-click.com",
+       "match": "Project lead/manager at 1-Click Media from mid-2000s, workin"
+      }
+     ],
+     "xHandle": "borgetsebastien",
+     "xUrl": "https://x.com/borgetsebastien",
+     "photo": "https://unavatar.io/x/borgetsebastien"
     }
    ],
    "profileSources": [
@@ -4823,7 +5053,10 @@
        "name": "Decentraland",
        "domain": "decentraland.org"
       }
-     ]
+     ],
+     "xHandle": "arimeilich",
+     "xUrl": "https://x.com/arimeilich",
+     "photo": "https://unavatar.io/x/arimeilich"
     },
     {
      "name": "Esteban Ordano",
@@ -4856,7 +5089,10 @@
        "name": "Decentraland",
        "domain": "decentraland.org"
       }
-     ]
+     ],
+     "xHandle": "eordano",
+     "xUrl": "https://x.com/eordano",
+     "photo": "https://unavatar.io/x/eordano"
     }
    ],
    "profileSources": [
@@ -5035,6 +5271,11 @@
       {
        "name": "Oracle",
        "domain": "oracle.com"
+      },
+      {
+       "name": "VMware",
+       "domain": "vmware.com",
+       "match": "VMware (2019)"
       }
      ],
      "trackOrgs": [
@@ -5095,6 +5336,16 @@
       {
        "name": "Sui",
        "domain": "sui.io"
+      },
+      {
+       "name": "Chainspace",
+       "domain": "chainspace.io",
+       "match": "Chainspace acquired Meta 2019"
+      },
+      {
+       "name": "Meta (Facebook)",
+       "domain": "meta.com",
+       "match": "Chainspace acquired Meta 2019"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/gdanezis"
@@ -5145,6 +5396,21 @@
       {
        "name": "Sui",
        "domain": "sui.io"
+      },
+      {
+       "name": "Sui (zkLogin)",
+       "domain": "sui.io",
+       "match": "zkLogin co-author"
+      },
+      {
+       "name": "Diem",
+       "domain": "diem.com",
+       "match": "Diem/WhatsApp payments crypto"
+      },
+      {
+       "name": "WhatsApp",
+       "domain": "whatsapp.com",
+       "match": "Diem/WhatsApp payments crypto"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/chalkiaskostas"
@@ -5253,6 +5519,16 @@
       {
        "name": "University of Washington",
        "domain": "washington.edu"
+      },
+      {
+       "name": "University of Washington",
+       "domain": "washington.edu",
+       "match": "UW, MS (1991)"
+      },
+      {
+       "name": "University of Washington",
+       "domain": "washington.edu",
+       "match": "UW, PhD CS (1993)"
       }
      ],
      "priorOrgs": [
@@ -5273,6 +5549,11 @@
       {
        "name": "Arbitrum",
        "domain": "arbitrum.io"
+      },
+      {
+       "name": "Offchain Labs",
+       "domain": "offchainlabs.com",
+       "match": "Offchain Labs 2018"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/ed-felten-275171"
@@ -5295,12 +5576,22 @@
       {
        "name": "Princeton University",
        "domain": "princeton.edu"
+      },
+      {
+       "name": "Bowdoin College",
+       "domain": "bowdoin.edu",
+       "match": "Bowdoin, Mathematics/CS"
       }
      ],
      "priorOrgs": [
       {
        "name": "Apple",
        "domain": "apple.com"
+      },
+      {
+       "name": "Princeton University",
+       "domain": "princeton.edu",
+       "match": "Princeton researcher"
       }
      ],
      "trackOrgs": [
@@ -5370,7 +5661,11 @@
        "name": "Optimism",
        "domain": "optimism.io"
       }
-     ]
+     ],
+     "xHandle": "jinglejamOP",
+     "xUrl": "https://x.com/jinglejamOP",
+     "photo": "https://unavatar.io/x/jinglejamOP",
+     "linkedinUrl": "https://www.linkedin.com/in/jinglan-wang-576a3772"
     },
     {
      "name": "Karl Floersch",
@@ -5397,7 +5692,10 @@
        "name": "Optimism",
        "domain": "optimism.io"
       }
-     ]
+     ],
+     "xHandle": "karl_dot_tech",
+     "xUrl": "https://x.com/karl_dot_tech",
+     "photo": "https://unavatar.io/x/karl_dot_tech"
     },
     {
      "name": "Kevin Ho",
@@ -5437,7 +5735,10 @@
        "name": "Optimism",
        "domain": "optimism.io"
       }
-     ]
+     ],
+     "xHandle": "ben_chain",
+     "xUrl": "https://x.com/ben_chain",
+     "photo": "https://unavatar.io/x/ben_chain"
     }
    ],
    "profileSources": [
@@ -5787,6 +6088,16 @@
       {
        "name": "EPFL",
        "domain": "epfl.ch"
+      },
+      {
+       "name": "Interchain Foundation",
+       "domain": "interchain.io",
+       "match": "Interchain Foundation (2019–2020)"
+      },
+      {
+       "name": "Informal Systems",
+       "domain": "informal.systems",
+       "match": "Informal Systems (2020–2021)"
       }
      ],
      "trackOrgs": [
@@ -5869,6 +6180,11 @@
       {
        "name": "Celestia",
        "domain": "celestia.org"
+      },
+      {
+       "name": "Harmony",
+       "domain": "harmony.one",
+       "match": "Harmony 2018"
       }
      ],
      "linkedinUrl": "https://www.linkedin.com/in/nickwh8te"
@@ -5981,6 +6297,11 @@
       {
        "name": "OpenZeppelin",
        "domain": "openzeppelin.com"
+      },
+      {
+       "name": "Stanford University",
+       "domain": "stanford.edu",
+       "match": "Stanford PPDL"
       }
      ],
      "trackOrgs": [
@@ -6040,7 +6361,11 @@
        "name": "Ethena",
        "domain": "ethena.fi"
       }
-     ]
+     ],
+     "xHandle": "gdog97_",
+     "xUrl": "https://x.com/gdog97_",
+     "photo": "https://unavatar.io/x/gdog97_",
+     "linkedinUrl": "https://www.linkedin.com/in/guy-young-a11914279"
     }
    ],
    "profileSources": [
@@ -6112,7 +6437,10 @@
        "name": "Tools for Humanity",
        "domain": "toolsforhumanity.com"
       }
-     ]
+     ],
+     "xHandle": "sama",
+     "xUrl": "https://x.com/sama",
+     "photo": "https://unavatar.io/x/sama"
     },
     {
      "name": "Alex Blania",
@@ -6133,7 +6461,10 @@
        "name": "Tools for Humanity",
        "domain": "toolsforhumanity.com"
       }
-     ]
+     ],
+     "xHandle": "alexblania",
+     "xUrl": "https://x.com/alexblania",
+     "photo": "https://unavatar.io/x/alexblania"
     },
     {
      "name": "Max Novendstern",
@@ -6149,7 +6480,10 @@
        "name": "Tools for Humanity",
        "domain": "toolsforhumanity.com"
       }
-     ]
+     ],
+     "xHandle": "mnovendstern",
+     "xUrl": "https://x.com/mnovendstern",
+     "photo": "https://unavatar.io/x/mnovendstern"
     }
    ],
    "profileSources": [
@@ -6202,6 +6536,11 @@
       {
        "name": "Google",
        "domain": "google.com"
+      },
+      {
+       "name": "Knowm Inc.",
+       "domain": "knowm.org",
+       "match": "ML researcher at Knowm Inc."
       }
      ],
      "trackOrgs": [
@@ -6209,7 +6548,11 @@
        "name": "Bittensor",
        "domain": "bittensor.com"
       }
-     ]
+     ],
+     "xHandle": "const_reborn",
+     "xUrl": "https://x.com/const_reborn",
+     "photo": "https://unavatar.io/x/const_reborn",
+     "linkedinUrl": "https://www.linkedin.com/in/jacob-robert-steeves-7b0629b8"
     },
     {
      "name": "Ala Shaabana",
@@ -6239,7 +6582,10 @@
        "name": "Bittensor",
        "domain": "bittensor.com"
       }
-     ]
+     ],
+     "xHandle": "shibshib89",
+     "xUrl": "https://x.com/shibshib89",
+     "photo": "https://unavatar.io/x/shibshib89"
     }
    ],
    "profileSources": [
@@ -6352,7 +6698,11 @@
        "name": "Bybit",
        "domain": "bybit.com"
       }
-     ]
+     ],
+     "xHandle": "benbybit",
+     "xUrl": "https://x.com/benbybit",
+     "photo": "https://unavatar.io/x/benbybit",
+     "linkedinUrl": "https://www.linkedin.com/in/ben-zhou-b979ba28"
     }
    ],
    "projectSummary": "Mantle (MNT) is a decentralized layer-2 scaling solution built on Ethereum, designed to enhance transaction speeds and reduce gas fees for users and developers. It aims to provide a seamless experience for decentralized applications and blockchain interactions.",
@@ -6409,7 +6759,27 @@
        "name": "MANTRA",
        "domain": "mantrachain.io"
       }
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Guotai Junan Securities",
+       "domain": "gtja.com",
+       "match": "Research associate at Guotai Junan (China); guest lecturer a"
+      },
+      {
+       "name": "HKUST Business School",
+       "domain": "hkust.edu.hk",
+       "match": "Research associate at Guotai Junan (China); guest lecturer a"
+      },
+      {
+       "name": "Tongji University",
+       "domain": "tongji.edu.cn",
+       "match": "Research associate at Guotai Junan (China); guest lecturer a"
+      }
+     ],
+     "xHandle": "jp_mullin888",
+     "xUrl": "https://x.com/jp_mullin888",
+     "photo": "https://unavatar.io/x/jp_mullin888"
     },
     {
      "name": "Rodrigo Quan Miranda",
@@ -6497,7 +6867,17 @@
        "name": "Jane Street",
        "domain": "janestreet.com"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "FTX",
+       "domain": "ftx.com",
+       "match": "Co-founded FTX May 2019, grew to major exchange; convicted N"
+      }
+     ],
+     "xHandle": "SBF_FTX",
+     "xUrl": "https://x.com/SBF_FTX",
+     "photo": "https://unavatar.io/x/SBF_FTX"
     },
     {
      "name": "Gary Wang",
@@ -6519,6 +6899,18 @@
       {
        "name": "Google",
        "domain": "google.com"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Alameda Research",
+       "domain": "alamedaresearch.com",
+       "match": "Co-founded Alameda (2017) and FTX (2019) as CTO, wrote much "
+      },
+      {
+       "name": "FTX",
+       "domain": "ftx.com",
+       "match": "Co-founded Alameda (2017) and FTX (2019) as CTO, wrote much "
       }
      ]
     }
@@ -6591,6 +6983,11 @@
       {
        "name": "iDoneThis",
        "domain": "idonethis.com"
+      },
+      {
+       "name": "Alexa Internet",
+       "domain": "alexa.com",
+       "match": "Alexa (2005–2007)"
       }
      ],
      "trackOrgs": [
@@ -6724,6 +7121,11 @@
       {
        "domain": "algorand.co",
        "name": "Algorand"
+      },
+      {
+       "name": "Association for Computing Machinery",
+       "domain": "acm.org",
+       "match": "Turing Award 2012"
       }
      ]
     }
@@ -6785,7 +7187,10 @@
        "name": "Zcash",
        "domain": "z.cash"
       }
-     ]
+     ],
+     "xHandle": "EliBenSasson",
+     "xUrl": "https://x.com/EliBenSasson",
+     "photo": "https://unavatar.io/x/EliBenSasson"
     },
     {
      "name": "Uri Kolodny",
@@ -6795,6 +7200,18 @@
      "trackRecord": "Co-founded StarkWare in 2018; CEO until Jan 2024",
      "sources": [
       "https://app.blockworks.com/projects/starknet/about"
+     ],
+     "trackOrgs": [
+      {
+       "name": "StarkWare",
+       "domain": "starkware.co",
+       "match": "Co-founded StarkWare in 2018"
+      },
+      {
+       "name": "StarkWare",
+       "domain": "starkware.co",
+       "match": "CEO until Jan 2024"
+      }
      ]
     },
     {
@@ -6814,6 +7231,13 @@
       {
        "name": "Zcash",
        "domain": "z.cash"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Zcash",
+       "domain": "z.cash",
+       "match": "Co-inventor of Zerocash/STARK research"
       }
      ]
     },
@@ -6836,6 +7260,18 @@
       {
        "name": "Technion",
        "domain": "technion.ac.il"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "StarkWare",
+       "domain": "starkware.co",
+       "match": "STARK research"
+      },
+      {
+       "name": "StarkWare",
+       "domain": "starkware.co",
+       "match": "StarkWare chief architect"
       }
      ]
     }
@@ -6880,7 +7316,7 @@
       "https://iq.wiki/wiki/meow",
       "https://www.theblock.co/news/ecosystems/2024-01-16-jupiter-jup-token-launch-date-memecoin-drop-planned-272800"
      ],
-     "xHandle": "@weremeow",
+     "xHandle": "weremeow",
      "xUrl": "https://x.com/weremeow",
      "priorOrgs": [
       {
@@ -6892,7 +7328,20 @@
        "domain": "blockfolio.com"
       }
      ],
-     "photo": "https://unavatar.io/x/@weremeow"
+     "photo": "https://unavatar.io/x/@weremeow",
+     "trackOrgs": [
+      {
+       "name": "Jupiter",
+       "domain": "jup.ag",
+       "match": "Built Jupiter into Solana's largest DEX aggregator"
+      },
+      {
+       "name": "Jupiter (Jupuary)",
+       "domain": "jup.ag",
+       "match": "Jupuary airdrops"
+      }
+     ],
+     "anonymous": true
     },
     {
      "name": "Siong Ong",
@@ -6916,7 +7365,22 @@
        "name": "Meteora",
        "domain": "meteora.ag"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Jupiter",
+       "domain": "jup.ag",
+       "match": "Co-founded Jupiter and Meteora"
+      },
+      {
+       "name": "Meteora",
+       "domain": "meteora.ag",
+       "match": "Co-founded Jupiter and Meteora"
+      }
+     ],
+     "xHandle": "sssionggg",
+     "xUrl": "https://x.com/sssionggg",
+     "photo": "https://unavatar.io/x/sssionggg"
     }
    ],
    "profileSources": [
@@ -6969,8 +7433,28 @@
       {
        "name": "Goldman Sachs",
        "domain": "goldmansachs.com"
+      },
+      {
+       "name": "Prospect Capital Management",
+       "domain": "prospectcap.com",
+       "match": "Prospect Capital Management"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ondo Finance",
+       "domain": "ondo.finance",
+       "match": "Founded Ondo"
+      },
+      {
+       "name": "Ondo Finance",
+       "domain": "ondo.finance",
+       "match": "OUSG/USDY tokenized Treasuries"
+      }
+     ],
+     "xHandle": "nathanlallman",
+     "xUrl": "https://x.com/nathanlallman",
+     "photo": "https://unavatar.io/x/nathanlallman"
     },
     {
      "name": "Pinku Surana",
@@ -6990,6 +7474,18 @@
       {
        "name": "Symbiont",
        "domain": "symbiont.io"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ondo Finance",
+       "domain": "ondo.finance",
+       "match": "Led Ondo technical build; later KAIO CTO"
+      },
+      {
+       "name": "KAIO",
+       "domain": "kaio.xyz",
+       "match": "Led Ondo technical build; later KAIO CTO"
       }
      ]
     }
@@ -7034,7 +7530,7 @@
       "https://iq.wiki/wiki/michael-cahill",
       "https://www.bitstamp.net/learn/cryptocurrency-guide/what-is-pyth-network-pyth/"
      ],
-     "xHandle": "@mdomcahill",
+     "xHandle": "mdomcahill",
      "xUrl": "https://x.com/mdomcahill",
      "educationOrgs": [
       {
@@ -7056,7 +7552,24 @@
        "domain": "nomura.com"
       }
      ],
-     "photo": "https://unavatar.io/x/@mdomcahill"
+     "photo": "https://unavatar.io/x/@mdomcahill",
+     "trackOrgs": [
+      {
+       "name": "Pyth Network",
+       "domain": "pyth.network",
+       "match": "Spun Pyth out of Jump into Douro Labs (2023)"
+      },
+      {
+       "name": "Jump Trading",
+       "domain": "jumptrading.com",
+       "match": "Spun Pyth out of Jump into Douro Labs (2023)"
+      },
+      {
+       "name": "Douro Labs",
+       "domain": "dourolabs.xyz",
+       "match": "Spun Pyth out of Jump into Douro Labs (2023)"
+      }
+     ]
     },
     {
      "name": "Jayant Krishnamurthy",
@@ -7090,6 +7603,18 @@
        "name": "Allen Institute for AI",
        "domain": "allenai.org"
       }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Pyth Network",
+       "domain": "pyth.network",
+       "match": "Built Pyth oracle infrastructure at Jump"
+      },
+      {
+       "name": "Jump Trading",
+       "domain": "jumptrading.com",
+       "match": "Built Pyth oracle infrastructure at Jump"
+      }
      ]
     },
     {
@@ -7105,6 +7630,13 @@
       {
        "name": "Jump Trading",
        "domain": "jumptrading.com"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Douro Labs",
+       "domain": "dourolabs.xyz",
+       "match": "Co-founded Douro Labs 2023"
       }
      ]
     }
@@ -7160,7 +7692,17 @@
        "name": "PaulCamper",
        "domain": "paulcamper.com"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "ZKsync",
+       "domain": "zksync.io",
+       "match": "Shipped ZKsync Lite (2020) and Era zkEVM (2023)"
+      }
+     ],
+     "xHandle": "gluk64",
+     "xUrl": "https://x.com/gluk64",
+     "photo": "https://unavatar.io/x/gluk64"
     },
     {
      "name": "Alexander Vlasov",
@@ -7171,6 +7713,13 @@
      "sources": [
       "https://www.coingecko.com/learn/what-is-zksync",
       "https://levex.com/en/blog/zksync-zk-guide"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Matter Labs",
+       "domain": "matter-labs.io",
+       "match": "Co-founded Matter Labs Dec 2018"
+      }
      ]
     }
    ],
@@ -7229,7 +7778,18 @@
        "name": "US Air Force",
        "domain": "af.mil"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Hedera",
+       "domain": "hedera.com",
+       "match": "Invented hashgraph consensus"
+      }
+     ],
+     "xHandle": "leemonbaird",
+     "xUrl": "https://x.com/leemonbaird",
+     "photo": "https://unavatar.io/x/leemonbaird",
+     "linkedinUrl": "https://www.linkedin.com/in/leemon-baird"
     },
     {
      "name": "Mance Harmon",
@@ -7258,8 +7818,24 @@
       {
        "name": "US Air Force",
        "domain": "af.mil"
+      },
+      {
+       "name": "Missile Defense Agency",
+       "domain": "mda.mil",
+       "match": "Missile Defense Agency"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Hedera",
+       "domain": "hedera.com",
+       "match": "Co-founded Swirlds and Hedera; two prior security startups"
+      }
+     ],
+     "xHandle": "ManceHarmon",
+     "xUrl": "https://x.com/ManceHarmon",
+     "photo": "https://unavatar.io/x/ManceHarmon",
+     "linkedinUrl": "https://www.linkedin.com/in/manceharmon"
     }
    ],
    "profileSources": [
@@ -7317,7 +7893,18 @@
        "name": "NEM",
        "domain": "nem.io"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "MultiversX",
+       "domain": "multiversx.com",
+       "match": "Led Elrond→MultiversX; early investor Binance/Tezos/Polkadot"
+      }
+     ],
+     "xHandle": "beniaminmincu",
+     "xUrl": "https://x.com/beniaminmincu",
+     "photo": "https://unavatar.io/x/beniaminmincu",
+     "linkedinUrl": "https://www.linkedin.com/in/beniaminmincu"
     },
     {
      "name": "Lucian Mincu",
@@ -7327,7 +7914,25 @@
      "trackRecord": "Technical/network architecture of MultiversX",
      "sources": [
       "https://help.multiversx.com/en/articles/6976420-who-is-building-multiversx"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "MetaChain Capital",
+       "domain": "metachain.capital",
+       "match": "MetaChain Capital"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "MultiversX",
+       "domain": "multiversx.com",
+       "match": "Technical/network architecture of MultiversX"
+      }
+     ],
+     "xHandle": "lucianmincu",
+     "xUrl": "https://x.com/lucianmincu",
+     "photo": "https://unavatar.io/x/lucianmincu",
+     "linkedinUrl": "https://www.linkedin.com/in/lucianmincu"
     },
     {
      "name": "Lucian Todea",
@@ -7343,7 +7948,8 @@
        "name": "Soft32",
        "domain": "soft32.com"
       }
-     ]
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/luciantodea"
     }
    ],
    "profileSources": [
@@ -7401,6 +8007,18 @@
        "name": "SikSin",
        "domain": "siksin.co.kr"
       }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Fantom",
+       "domain": "fantom.foundation",
+       "match": "Founded Fantom"
+      },
+      {
+       "name": "SikSin",
+       "domain": "siksinhot.com",
+       "match": "SikSin 3.5M+ downloads reported"
+      }
      ]
     },
     {
@@ -7416,8 +8034,28 @@
       {
        "name": "Block8",
        "domain": "block8.com.au"
+      },
+      {
+       "name": "Ethereum",
+       "domain": "ethereum.org",
+       "match": "Ethereum smart-contract developer"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Fantom",
+       "domain": "fantom.foundation",
+       "match": "Led Fantom Opera era and Sonic transition"
+      },
+      {
+       "name": "Sonic",
+       "domain": "soniclabs.com",
+       "match": "Led Fantom Opera era and Sonic transition"
+      }
+     ],
+     "xHandle": "michaelfkong",
+     "xUrl": "https://x.com/michaelfkong",
+     "photo": "https://unavatar.io/x/michaelfkong"
     }
    ],
    "profileSources": [
@@ -7468,6 +8106,13 @@
        "name": "LightningASIC",
        "domain": "lightningasic.com"
       }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Bitcoin Gold",
+       "domain": "bitcoingold.org",
+       "match": "Initiated Bitcoin Gold fork for GPU mining"
+      }
      ]
     },
     {
@@ -7489,6 +8134,13 @@
       {
        "name": "Google",
        "domain": "google.com"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Bitcoin Gold",
+       "domain": "bitcoingold.org",
+       "match": "Lead developer of BTG; revealed identity 2018"
       }
      ]
     }
@@ -7533,7 +8185,7 @@
       "https://phemex.com/academy/who-is-arthur-breitman-tezos-co-founder",
       "https://www.wearedevelopers.com/@arthur-breitman"
      ],
-     "xHandle": "@ArthurB",
+     "xHandle": "ArthurB",
      "xUrl": "https://x.com/ArthurB",
      "linkedinUrl": "https://www.linkedin.com/in/arthur-breitman-7b04aa308",
      "educationOrgs": [
@@ -7564,7 +8216,14 @@
        "domain": "waymo.com"
       }
      ],
-     "photo": "https://unavatar.io/x/@ArthurB"
+     "photo": "https://unavatar.io/x/@ArthurB",
+     "trackOrgs": [
+      {
+       "name": "Tezos",
+       "domain": "tezos.com",
+       "match": "Authored Tezos papers as L.M. Goodman; on-chain governance d"
+      }
+     ]
     },
     {
      "name": "Kathleen Breitman",
@@ -7588,8 +8247,23 @@
       {
        "name": "Bridgewater Associates",
        "domain": "bridgewater.com"
+      },
+      {
+       "name": "The Wall Street Journal",
+       "domain": "wsj.com",
+       "match": "Wall Street Journal"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Tezos",
+       "domain": "tezos.com",
+       "match": "Ran Tezos strategy/comms and 2017 fundraiser (~$232M)"
+      }
+     ],
+     "xHandle": "breitwoman",
+     "xUrl": "https://x.com/breitwoman",
+     "photo": "https://unavatar.io/x/breitwoman"
     }
    ],
    "profileSources": [
@@ -7638,7 +8312,7 @@
       "https://en.wikipedia.org/wiki/Craig_Steven_Wright",
       "https://www.shironeko.gg/what-is-bitcoin-sv/"
      ],
-     "xHandle": "@Dr_CSWright",
+     "xHandle": "Dr_CSWright",
      "xUrl": "https://x.com/Dr_CSWright",
      "educationOrgs": [
       {
@@ -7652,7 +8326,14 @@
        "domain": "nchain.com"
       }
      ],
-     "photo": "https://unavatar.io/x/@Dr_CSWright"
+     "photo": "https://unavatar.io/x/@Dr_CSWright",
+     "trackOrgs": [
+      {
+       "name": "UK High Court / Courts and Tribunals Judiciary",
+       "domain": "judiciary.uk",
+       "match": "UK High Court ruled 2024 he is not Satoshi"
+      }
+     ]
     },
     {
      "name": "Calvin Ayre",
@@ -7673,7 +8354,17 @@
        "name": "Bodog",
        "domain": "bodog.com"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Bitcoin SV",
+       "domain": "bitcoinsv.com",
+       "match": "Funded/backed BSV camp in 2018 hash war"
+      }
+     ],
+     "xHandle": "CalvinAyre",
+     "xUrl": "https://x.com/CalvinAyre",
+     "photo": "https://unavatar.io/x/CalvinAyre"
     }
    ],
    "profileSources": [
@@ -7717,7 +8408,7 @@
       "https://www.fintechprofile.com/sasha-ivanov-waves-platform/",
       "https://zebpay.com/blog/what-is-waves-how-does-it-work"
      ],
-     "xHandle": "@sasha35625",
+     "xHandle": "sasha35625",
      "xUrl": "https://x.com/sasha35625",
      "educationOrgs": [
       {
@@ -7735,7 +8426,14 @@
        "domain": "coinomat.com"
       }
      ],
-     "photo": "https://unavatar.io/x/@sasha35625"
+     "photo": "https://unavatar.io/x/@sasha35625",
+     "trackOrgs": [
+      {
+       "name": "Waves",
+       "domain": "waves.tech",
+       "match": "Waves ICO ~30,000 BTC; later Vostok and Units Network"
+      }
+     ]
     }
    ],
    "profileSources": [
@@ -7780,7 +8478,7 @@
      "sources": [
       "https://cointelegraph.com/magazine/makerdao-defi-summer-2024-rune-christensen-interview"
      ],
-     "xHandle": "@RuneKek",
+     "xHandle": "RuneKek",
      "xUrl": "https://x.com/RuneKek",
      "educationOrgs": [
       {
@@ -7798,7 +8496,14 @@
        "domain": "bitshares.org"
       }
      ],
-     "photo": "https://unavatar.io/x/@RuneKek"
+     "photo": "https://unavatar.io/x/@RuneKek",
+     "trackOrgs": [
+      {
+       "name": "Sky (MakerDAO)",
+       "domain": "sky.money",
+       "match": "Created MakerDAO/DAI; led Sky rebrand 2024"
+      }
+     ]
     },
     {
      "name": "Nikolai Mushegian",
@@ -7824,7 +8529,32 @@
        "name": "Balancer",
        "domain": "balancer.fi"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "MakerDAO (Sky)",
+       "domain": "sky.money",
+       "match": "Built Single-Collateral Dai"
+      },
+      {
+       "name": "Ethereum",
+       "domain": "ethereum.org",
+       "match": "WETH"
+      },
+      {
+       "name": "Balancer",
+       "domain": "balancer.fi",
+       "match": "Balancer whitepaper"
+      },
+      {
+       "name": "Reflexer (RAI)",
+       "domain": "reflexer.finance",
+       "match": "RAI"
+      }
+     ],
+     "xHandle": "delete_shitcoin",
+     "xUrl": "https://x.com/delete_shitcoin",
+     "photo": "https://unavatar.io/x/delete_shitcoin"
     }
    ],
    "profileSources": [
@@ -7880,7 +8610,15 @@
        "name": "Chrysler",
        "domain": "chrysler.com"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Holochain",
+       "domain": "holochain.org",
+       "match": "Holochain agent-centric design"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/artbrock"
     },
     {
      "name": "Eric Harris-Braun",
@@ -7897,7 +8635,27 @@
        "name": "Yale University",
        "domain": "yale.edu"
       }
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "MetaCurrency Project",
+       "domain": "metacurrency.org",
+       "match": "Founded Glass Bead Software (P2P); co-founded MetaCurrency; "
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Holochain",
+       "domain": "holochain.org",
+       "match": "Holochain core engineering"
+      },
+      {
+       "name": "Holochain Foundation",
+       "domain": "holochain.org",
+       "match": "Holochain Foundation executive director"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/zippy"
     }
    ],
    "profileSources": [
@@ -7963,8 +8721,28 @@
       {
        "name": "Tapas Media",
        "domain": "tapas.io"
+      },
+      {
+       "name": "DAYLI Financial Group",
+       "domain": "daylifg.com",
+       "match": "CSO DAYLI Financial Group; founded IVELA Global"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "ICON",
+       "domain": "icon.foundation",
+       "match": "Founded ICON"
+      },
+      {
+       "name": "ICON",
+       "domain": "icon.foundation",
+       "match": "ICO raised 150,000 ETH (~$43M)"
+      }
+     ],
+     "xHandle": "minhokim",
+     "xUrl": "https://x.com/minhokim",
+     "photo": "https://unavatar.io/x/minhokim"
     },
     {
      "name": "Jonghyup (JH) Kim",
@@ -7979,6 +8757,25 @@
       {
        "name": "POSTECH",
        "domain": "postech.ac.kr"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "ICONLOOP",
+       "domain": "iconloop.com",
+       "match": "CEO ICONLOOP since 2017 (Loopchain developer)"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "ICONLOOP",
+       "domain": "iconloop.com",
+       "match": "Built ICON core technology via ICONLOOP"
+      },
+      {
+       "name": "ICON",
+       "domain": "icon.foundation",
+       "match": "Built ICON core technology via ICONLOOP"
       }
      ]
     }
@@ -8026,7 +8823,27 @@
      "sources": [
       "https://entropikaizen.com/en/library/helium/",
       "https://solana.com/news/case-study-helium"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Helium",
+       "domain": "helium.com",
+       "match": "Led Helium from IoT hardware to DePIN"
+      },
+      {
+       "name": "Nova Labs",
+       "domain": "nova.xyz",
+       "match": "Nova Labs/Helium Mobile"
+      },
+      {
+       "name": "Helium Mobile",
+       "domain": "helium.com",
+       "match": "Nova Labs/Helium Mobile"
+      }
+     ],
+     "xHandle": "amirhaleem",
+     "xUrl": "https://x.com/amirhaleem",
+     "photo": "https://unavatar.io/x/amirhaleem"
     },
     {
      "name": "Shawn Fanning",
@@ -8064,6 +8881,13 @@
      "trackRecord": "Co-founded Helium Systems 2013",
      "sources": [
       "https://solana.com/news/case-study-helium"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Helium Systems (now Nova Labs)",
+       "domain": "helium.com",
+       "match": "Co-founded Helium Systems 2013"
+      }
      ]
     }
    ],
@@ -8112,7 +8936,17 @@
        "name": "Royal Australian Air Force",
        "domain": "airforce.gov.au"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "THORChain",
+       "domain": "thorchain.org",
+       "match": "Built THORChain pseudonymously for ~6 years"
+      }
+     ],
+     "xHandle": "jpthor",
+     "xUrl": "https://x.com/jpthor",
+     "photo": "https://unavatar.io/x/jpthor"
     },
     {
      "name": "Chad Barraford",
@@ -8123,7 +8957,23 @@
      "sources": [
       "https://www.coindesk.com/tech/2021/04/13/thorchain-is-ready-to-grease-the-wheels-of-crypto-to-crypto-trading",
       "https://entropikaizen.com/en/library/thorchain/"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "THORChain",
+       "domain": "thorchain.org",
+       "match": "Public technical face of THORChain"
+      },
+      {
+       "name": "THORChain",
+       "domain": "thorchain.org",
+       "match": "MCCN launch"
+      }
+     ],
+     "xHandle": "CBarraford",
+     "xUrl": "https://x.com/CBarraford",
+     "photo": "https://unavatar.io/x/CBarraford",
+     "linkedinUrl": "https://www.linkedin.com/in/chadbarraford"
     }
    ],
    "profileSources": [
@@ -8175,6 +9025,13 @@
        "name": "University of Sydney",
        "domain": "sydney.edu.au"
       }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Enjin",
+       "domain": "enjin.io",
+       "match": "Built Enjin gaming community (20M users reported); pivoted t"
+      }
      ]
     },
     {
@@ -8191,6 +9048,13 @@
       {
        "name": "Ethereum",
        "domain": "ethereum.org"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Enjin",
+       "domain": "enjin.io",
+       "match": "Enjin technical lead; introduced Bitcoin payments to Enjin 2"
       }
      ]
     }
@@ -8245,7 +9109,17 @@
        "name": "Lightcurve",
        "domain": "lightcurve.io"
       }
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Nxt (Jelurida)",
+       "domain": "jelurida.com",
+       "match": "CEO of Nxt Organization; contributor to Crypti; mining Litec"
+      }
+     ],
+     "xHandle": "MaxKordek",
+     "xUrl": "https://x.com/MaxKordek",
+     "photo": "https://unavatar.io/x/MaxKordek"
     },
     {
      "name": "Oliver Beddows",
@@ -8254,7 +9128,17 @@
      "trackRecord": "Co-founded Lisk; full-stack developer",
      "sources": [
       "https://www.prnewswire.com/news-releases/ethereum-alternative-lisk-announces-ico-with-shapeshift---new-open-source-dapp--sidechain-platform-300220099.html"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Lisk",
+       "domain": "lisk.com",
+       "match": "Co-founded Lisk; full-stack developer"
+      }
+     ],
+     "xHandle": "Karmacrypto",
+     "xUrl": "https://x.com/Karmacrypto",
+     "photo": "https://unavatar.io/x/Karmacrypto"
     }
    ],
    "profileSources": [
@@ -8300,6 +9184,16 @@
       {
        "name": "Winamax",
        "domain": "winamax.fr"
+      },
+      {
+       "name": "Global Poker Index",
+       "domain": "globalpokerindex.com",
+       "match": "CEO/owner Chiligaming (Chilipoker); acquired Global Poker In"
+      },
+      {
+       "name": "The Hendon Mob",
+       "domain": "thehendonmob.com",
+       "match": "CEO/owner Chiligaming (Chilipoker); acquired Global Poker In"
       }
      ],
      "trackOrgs": [
@@ -8307,7 +9201,10 @@
        "name": "Socios.com",
        "domain": "socios.com"
       }
-     ]
+     ],
+     "xHandle": "alex_dreyfus",
+     "xUrl": "https://x.com/alex_dreyfus",
+     "photo": "https://unavatar.io/x/alex_dreyfus"
     }
    ],
    "profileSources": [
@@ -8348,7 +9245,15 @@
      "sources": [
       "https://cryptoslate.com/verge-founder-justin-sunerok-future-potential-xvg-interview/",
       "https://www.rootdata.com/projects/detail/Verge?k=OTE%3D"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Verge",
+       "domain": "vergecurrency.com",
+       "match": "Created DogeCoinDark/Verge fair launch 2014, led development"
+      }
+     ],
+     "anonymous": true
     }
    ],
    "profileSources": [
@@ -8399,6 +9304,40 @@
        "name": "University of Chicago",
        "domain": "uchicago.edu"
       }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Conformal Systems",
+       "domain": "conformal.com",
+       "match": "Founded Conformal Systems (Cyphertite encrypted backup); fun"
+      },
+      {
+       "name": "Cyphertite",
+       "domain": "cyphertite.com",
+       "match": "Founded Conformal Systems (Cyphertite encrypted backup); fun"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Lightning Network",
+       "domain": "lightning.network",
+       "match": "btcsuite code used in Lightning Network, Ethereum, Factom pe"
+      },
+      {
+       "name": "Ethereum",
+       "domain": "ethereum.org",
+       "match": "btcsuite code used in Lightning Network, Ethereum, Factom pe"
+      },
+      {
+       "name": "Factom",
+       "domain": "factom.com",
+       "match": "btcsuite code used in Lightning Network, Ethereum, Factom pe"
+      },
+      {
+       "name": "Decred",
+       "domain": "decred.org",
+       "match": "btcsuite code used in Lightning Network, Ethereum, Factom pe"
+      }
      ]
     },
     {
@@ -8415,7 +9354,15 @@
        "name": "Monero",
        "domain": "getmonero.org"
       }
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Monero",
+       "domain": "getmonero.org",
+       "match": "Proposed Memcoin2 hybrid PoW/PoS design Apr 2013; later foun"
+      }
+     ],
+     "anonymous": true
     },
     {
      "name": "_ingsoc",
@@ -8424,7 +9371,15 @@
      "sources": [
       "https://docs.decred.org/getting-started/project-history/",
       "https://tokeninsight.com/en/coins/2561/rating"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Decred",
+       "domain": "decred.org",
+       "match": "Worked with tacotime and Yocom-Piatt to implement Memcoin2 a"
+      }
+     ],
+     "anonymous": true
     }
    ],
    "profileSources": [
@@ -8476,7 +9431,22 @@
        "name": "Rensselaer Polytechnic Institute",
        "domain": "rpi.edu"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Nebulous / Sia",
+       "domain": "sia.tech",
+       "match": "Co-founded Nebulous/Sia; later led Skynet Labs after 2021 sp"
+      },
+      {
+       "name": "Skynet Labs",
+       "domain": "skynetlabs.com",
+       "match": "Co-founded Nebulous/Sia; later led Skynet Labs after 2021 sp"
+      }
+     ],
+     "xHandle": "DavidVorick",
+     "xUrl": "https://x.com/DavidVorick",
+     "photo": "https://unavatar.io/x/DavidVorick"
     },
     {
      "name": "Luke Champine",
@@ -8499,7 +9469,10 @@
        "name": "Sia Foundation",
        "domain": "sia.tech"
       }
-     ]
+     ],
+     "xHandle": "lukechampine",
+     "xUrl": "https://x.com/lukechampine",
+     "photo": "https://unavatar.io/x/lukechampine"
     }
    ],
    "profileSources": [
@@ -8550,7 +9523,10 @@
        "name": "Omise",
        "domain": "omise.co"
       }
-     ]
+     ],
+     "xHandle": "JUN_Omise",
+     "xUrl": "https://x.com/JUN_Omise",
+     "photo": "https://unavatar.io/x/JUN_Omise"
     },
     {
      "name": "Ezra Don Harinsut (Donnie Harinsut)",
@@ -8624,6 +9600,11 @@
       {
        "name": "Mozilla",
        "domain": "mozilla.org"
+      },
+      {
+       "name": "Silicon Graphics",
+       "domain": "sgi.com",
+       "match": "Silicon Graphics (7 years OS/network code)"
       }
      ],
      "trackOrgs": [
@@ -8635,7 +9616,11 @@
        "name": "Brave Software",
        "domain": "brave.com"
       }
-     ]
+     ],
+     "xHandle": "BrendanEich",
+     "xUrl": "https://x.com/BrendanEich",
+     "photo": "https://unavatar.io/x/BrendanEich",
+     "linkedinUrl": "https://www.linkedin.com/in/brendaneich"
     },
     {
      "name": "Brian Bondy",
@@ -8668,7 +9653,11 @@
        "name": "Brave Software",
        "domain": "brave.com"
       }
-     ]
+     ],
+     "xHandle": "brianbondy",
+     "xUrl": "https://x.com/brianbondy",
+     "photo": "https://unavatar.io/x/brianbondy",
+     "linkedinUrl": "https://www.linkedin.com/in/bbondy"
     }
    ],
    "profileSources": [
@@ -8709,6 +9698,13 @@
      "sources": [
       "https://coinranking.com/coin/B9IldRcqMUZ2Z+populous-ppt/about",
       "https://www.pymnts.com/news/b2b-payments/2017/populous-invoice-finance-supplier-sme-small-business-alternative-lending-blockchain-smart-contracts/"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Populous",
+       "domain": "populous.world",
+       "match": "Founded Populous; raised ~$10M ICO 2017"
+      }
      ]
     }
    ],
@@ -8771,6 +9767,18 @@
        "name": "Microsoft Research",
        "domain": "microsoft.com"
       }
+     ],
+     "trackOrgs": [
+      {
+       "name": "National University of Singapore",
+       "domain": "nus.edu.sg",
+       "match": "Co-authored 2016 sharding/Elastico research"
+      },
+      {
+       "name": "UC Berkeley",
+       "domain": "berkeley.edu",
+       "match": "David J. Sakrison Memorial Prize UC Berkeley 2012"
+      }
      ]
     },
     {
@@ -8794,6 +9802,13 @@
        "name": "National University of Singapore",
        "domain": "nus.edu.sg"
       }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Zilliqa Research",
+       "domain": "zilliqa.com",
+       "match": "First CEO of Zilliqa Research"
+      }
      ]
     },
     {
@@ -8810,6 +9825,20 @@
        "name": "National University of Singapore",
        "domain": "nus.edu.sg"
       }
+     ],
+     "educationOrgs": [
+      {
+       "name": "National University of Singapore",
+       "domain": "nus.edu.sg",
+       "match": "Former NUS research fellow"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Zilliqa",
+       "domain": "zilliqa.com",
+       "match": "CSO of Zilliqa"
+      }
      ]
     },
     {
@@ -8825,6 +9854,20 @@
       {
        "name": "National University of Singapore",
        "domain": "nus.edu.sg"
+      }
+     ],
+     "educationOrgs": [
+      {
+       "name": "National University of Singapore",
+       "domain": "nus.edu.sg",
+       "match": "Former NUS research fellow"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Zilliqa",
+       "domain": "zilliqa.com",
+       "match": "CTO of Zilliqa"
       }
      ]
     }
@@ -8883,7 +9926,32 @@
        "name": "Torc Robotics",
        "domain": "torc.ai"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "BitShares",
+       "domain": "bitshares.org",
+       "match": "Invented DPoS and Graphene; co-founded BitShares, Steem/Stee"
+      },
+      {
+       "name": "Steem",
+       "domain": "steem.com",
+       "match": "Invented DPoS and Graphene; co-founded BitShares, Steem/Stee"
+      },
+      {
+       "name": "Steemit",
+       "domain": "steemit.com",
+       "match": "Invented DPoS and Graphene; co-founded BitShares, Steem/Stee"
+      },
+      {
+       "name": "Block.one",
+       "domain": "block.one",
+       "match": "Invented DPoS and Graphene; co-founded BitShares, Steem/Stee"
+      }
+     ],
+     "xHandle": "bytemaster7",
+     "xUrl": "https://x.com/bytemaster7",
+     "photo": "https://unavatar.io/x/bytemaster7"
     },
     {
      "name": "Charles Hoskinson",
@@ -8914,7 +9982,17 @@
        "name": "Input Output",
        "domain": "iohk.io"
       }
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Bitcoin Foundation",
+       "domain": "bitcoinfoundation.org",
+       "match": "Consulting job quit 2013 to found Bitcoin Education Project;"
+      }
+     ],
+     "xHandle": "IOHK_Charles",
+     "xUrl": "https://x.com/IOHK_Charles",
+     "photo": "https://unavatar.io/x/IOHK_Charles"
     }
    ],
    "profileSources": [
@@ -8955,7 +10033,15 @@
      "sources": [
       "https://www.iq.wiki/wiki/status",
       "https://forklog.com/en/even-vitalik-fell-for-it-how-phishers-targeted-ethereum/"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Status",
+       "domain": "status.app",
+       "match": "Co-founded Status; self-funded until ICO"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/jarradhope"
     },
     {
      "name": "Carl Bennetts",
@@ -8965,7 +10051,15 @@
      "sources": [
       "https://www.iq.wiki/wiki/status",
       "https://coinbureau.com/review/status-snt"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Status",
+       "domain": "status.app",
+       "match": "Co-founded Status"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/carlbennetts"
     }
    ],
    "profileSources": [
@@ -9005,6 +10099,13 @@
      "sources": [
       "https://coincentral.com/stratis-beginner-guide/",
       "https://www.rootdata.com/projects/detail/xertra?k=MTM4MQ%3D%3D"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Stratis (now Xertra)",
+       "domain": "xertra.com",
+       "match": "Founded Stratis (2016), led through STRAX and Xertra rebrand"
+      }
      ]
     }
    ],
@@ -9045,7 +10146,15 @@
      "sources": [
       "https://en.wikipedia.org/wiki/Nxt",
       "https://www.nxter.org/nxt-core-proof-of-stake-coin-token/"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Nxt (Jelurida)",
+       "domain": "jelurida.com",
+       "match": "Created Nxt, handed over to community/Jelurida"
+      }
+     ],
+     "anonymous": true
     }
    ],
    "profileSources": [
@@ -9096,7 +10205,39 @@
        "name": "College of Idaho",
        "domain": "collegeofidaho.edu"
       }
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Bitcoin",
+       "domain": "bitcoin.org",
+       "match": "Involved with Bitcoin since 2012; founded Antum Technologies"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "DigiByte",
+       "domain": "digibyte.org",
+       "match": "Created DigiByte and DigiShield difficulty algorithm (adopte"
+      },
+      {
+       "name": "Dogecoin",
+       "domain": "dogecoin.com",
+       "match": "Created DigiByte and DigiShield difficulty algorithm (adopte"
+      },
+      {
+       "name": "Zcash",
+       "domain": "z.cash",
+       "match": "Created DigiByte and DigiShield difficulty algorithm (adopte"
+      },
+      {
+       "name": "Bitcoin Cash",
+       "domain": "bitcoincash.org",
+       "match": "Created DigiByte and DigiShield difficulty algorithm (adopte"
+      }
+     ],
+     "xHandle": "jaredctate",
+     "xUrl": "https://x.com/jaredctate",
+     "photo": "https://unavatar.io/x/jaredctate"
     }
    ],
    "profileSources": [
@@ -9144,6 +10285,23 @@
        "name": "Bates College",
        "domain": "bates.edu"
       }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Steemit",
+       "domain": "steemit.com",
+       "match": "Co-founded Steem/Steemit; sold Steemit Inc. to TRON Foundati"
+      },
+      {
+       "name": "Steem",
+       "domain": "steem.com",
+       "match": "Co-founded Steem/Steemit; sold Steemit Inc. to TRON Foundati"
+      },
+      {
+       "name": "TRON",
+       "domain": "tron.network",
+       "match": "Co-founded Steem/Steemit; sold Steemit Inc. to TRON Foundati"
+      }
      ]
     },
     {
@@ -9166,7 +10324,28 @@
        "name": "BitShares",
        "domain": "bitshares.org"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "BitShares",
+       "domain": "bitshares.org",
+       "match": "Co-founded BitShares, Steem, later EOS"
+      },
+      {
+       "name": "Steem",
+       "domain": "steem.com",
+       "match": "Co-founded BitShares, Steem, later EOS"
+      },
+      {
+       "name": "EOS",
+       "domain": "eosnetwork.com",
+       "match": "Co-founded BitShares, Steem, later EOS"
+      }
+     ],
+     "xHandle": "bytemaster7",
+     "xUrl": "https://x.com/bytemaster7",
+     "photo": "https://unavatar.io/x/bytemaster7",
+     "linkedinUrl": "https://www.linkedin.com/in/daniel-larimer-0a367089"
     }
    ],
    "profileSources": [
@@ -9221,6 +10400,18 @@
        "name": "Software AG",
        "domain": "softwareag.com"
       }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Jelurida",
+       "domain": "jelurida.com",
+       "match": "Co-founded Jelurida; lead developer Nxt/Ardor"
+      },
+      {
+       "name": "Ardor",
+       "domain": "ardorplatform.org",
+       "match": "Co-founded Jelurida; lead developer Nxt/Ardor"
+      }
      ]
     },
     {
@@ -9237,6 +10428,13 @@
        "name": "Sofia University",
        "domain": "uni-sofia.bg"
       }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Jelurida",
+       "domain": "jelurida.com",
+       "match": "Co-founded Jelurida"
+      }
      ]
     },
     {
@@ -9247,6 +10445,23 @@
      "sources": [
       "https://www.jelurida.com/team/lior-yaffe",
       "https://coinstats.app/coins/ardor/"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Jelurida",
+       "domain": "jelurida.com",
+       "match": "Co-founded Jelurida"
+      },
+      {
+       "name": "Nxt",
+       "domain": "jelurida.com",
+       "match": "Nxt/Ardor core developer"
+      },
+      {
+       "name": "Ardor",
+       "domain": "ardorplatform.org",
+       "match": "Nxt/Ardor core developer"
+      }
      ]
     }
    ],
@@ -9291,6 +10506,13 @@
      "sources": [
       "https://www.coindesk.com/markets/2018/05/25/the-record-breaking-152-million-battle-over-the-blockchain-betting-tool-augur",
       "https://en.wikipedia.org/wiki/Augur_%28software%29"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Augur / Forecast Foundation",
+       "domain": "augur.net",
+       "match": "Co-founded Augur/Forecast Foundation"
+      }
      ]
     },
     {
@@ -9303,7 +10525,7 @@
       "https://unchainedcrypto.com/joey-krug-on-how-augur-is-like-any-other-tool-ep-79/",
       "https://www.fundersclub.com/blog/2017/02/09/joey-krug/"
      ],
-     "xHandle": "@joeykrug",
+     "xHandle": "joeykrug",
      "xUrl": "https://x.com/joeykrug",
      "educationOrgs": [
       {
@@ -9321,7 +10543,20 @@
        "domain": "foundersfund.com"
       }
      ],
-     "photo": "https://unavatar.io/x/@joeykrug"
+     "photo": "https://unavatar.io/x/@joeykrug",
+     "priorOrgs": [
+      {
+       "name": "Pomona College",
+       "domain": "pomona.edu",
+       "match": "Built Bitcoin point-of-sale app at Pomona; mining Bitcoin fr"
+      },
+      {
+       "name": "Bitcoin",
+       "domain": "bitcoin.org",
+       "match": "Built Bitcoin point-of-sale app at Pomona; mining Bitcoin fr"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/joeykrug"
     },
     {
      "name": "Jeremy Gardner",
@@ -9331,6 +10566,13 @@
      "sources": [
       "https://en.wikipedia.org/wiki/Augur_%28software%29",
       "https://decrypt.co/3690/augur-ico-prediction-market"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Augur",
+       "domain": "augur.net",
+       "match": "Co-founded Augur; later Ausum Ventures / Blockchain Educatio"
+      }
      ]
     }
    ],
@@ -9381,14 +10623,34 @@
       {
        "name": "University of California, San Diego",
        "domain": "ucsd.edu"
+      },
+      {
+       "name": "University of California San Diego",
+       "domain": "ucsd.edu",
+       "match": "B.S. Mechanical Engineering, UC San Diego (2013)"
       }
      ],
      "priorOrgs": [
       {
        "name": "Los Alamos National Laboratory",
        "domain": "lanl.gov"
+      },
+      {
+       "name": "University of California San Diego",
+       "domain": "ucsd.edu",
+       "match": "UCSD Coordinated Robotics Lab researcher"
       }
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "0x",
+       "domain": "0x.org",
+       "match": "Co-founded 0x/0x Labs"
+      }
+     ],
+     "xHandle": "willwarren89",
+     "xUrl": "https://x.com/willwarren89",
+     "photo": "https://unavatar.io/x/willwarren89"
     },
     {
      "name": "Amir Bandeali",
@@ -9410,6 +10672,13 @@
       {
        "name": "DRW",
        "domain": "drw.com"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "0x",
+       "domain": "0x.org",
+       "match": "Co-founded 0x/0x Labs"
       }
      ]
     }
@@ -9454,7 +10723,22 @@
      "sources": [
       "https://docs.wixstatic.com/ugd/7ab8e1_c820e1481792422aa414f31fd59839de.pdf",
       "https://coinbureau.com/review/komodo-platform"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "SuperNET",
+       "domain": "supernet.org",
+       "match": "Lead developer of SuperNET on NXT; earlier BitcoinDark"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Komodo",
+       "domain": "komodoplatform.com",
+       "match": "Left NXT after fee-structure changes broke SuperNET backend;"
+      }
+     ],
+     "anonymous": true
     }
    ],
    "profileSources": [
@@ -9494,7 +10778,34 @@
      "trackRecord": "Conceived Ravencoin as a Bitcoin fork specialised for asset transfer; co-authored the whitepaper",
      "sources": [
       "https://coinmarketcap.com/currencies/ravencoin/"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Morgan Stanley",
+       "domain": "morganstanley.com",
+       "match": "Vice president at Morgan Stanley in the 1990s; managing dire"
+      },
+      {
+       "name": "Bitcoin Foundation",
+       "domain": "bitcoinfoundation.org",
+       "match": "Vice president at Morgan Stanley in the 1990s; managing dire"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ravencoin",
+       "domain": "ravencoin.org",
+       "match": "Conceived Ravencoin as a Bitcoin fork specialised for asset "
+      },
+      {
+       "name": "Bitcoin",
+       "domain": "bitcoin.org",
+       "match": "Conceived Ravencoin as a Bitcoin fork specialised for asset "
+      }
+     ],
+     "xHandle": "brucefenton",
+     "xUrl": "https://x.com/brucefenton",
+     "photo": "https://unavatar.io/x/brucefenton"
     },
     {
      "name": "Tron Black",
@@ -9504,7 +10815,29 @@
      "sources": [
       "https://coinmarketcap.com/currencies/ravencoin/",
       "https://kriptomat.io/cryptocurrency-prices/ravencoin-rvn-price/what-is/"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "tZERO",
+       "domain": "tzero.com",
+       "match": "Principal software developer with 30+ years' experience, inc"
+      },
+      {
+       "name": "Medici Ventures",
+       "domain": "mediciventures.com",
+       "match": "Principal software developer with 30+ years' experience, inc"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ravencoin",
+       "domain": "ravencoin.org",
+       "match": "Led Ravencoin development; later president of the Ravencoin "
+      }
+     ],
+     "xHandle": "tronblack",
+     "xUrl": "https://x.com/tronblack",
+     "photo": "https://unavatar.io/x/tronblack"
     },
     {
      "name": "Joel Weight",
@@ -9514,6 +10847,25 @@
      "trackRecord": "Veteran software developer since the dot-com era; co-authored the Ravencoin whitepaper",
      "sources": [
       "https://coinmarketcap.com/currencies/ravencoin/"
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Utah",
+       "domain": "utah.edu",
+       "match": "University of Utah, graduated 1998 (field not stated in sour"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Overstock.com",
+       "domain": "overstock.com",
+       "match": "Chief technology officer at Overstock.com; previously COO an"
+      },
+      {
+       "name": "Medici Ventures",
+       "domain": "mediciventures.com",
+       "match": "Chief technology officer at Overstock.com; previously COO an"
+      }
      ]
     }
    ],
@@ -9555,6 +10907,37 @@
      "sources": [
       "https://www.iq.wiki/wiki/eric-schiermeyer",
       "https://pitchbook.com/profiles/investor/127721-35"
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of California, Santa Cruz",
+       "domain": "ucsc.edu",
+       "match": "BA Philosophy, University of California, Santa Cruz (1993–97"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Zynga",
+       "domain": "zynga.com",
+       "match": "Co-founder of Zynga (FarmVille); former CTO of MySpace and I"
+      },
+      {
+       "name": "MySpace",
+       "domain": "myspace.com",
+       "match": "Co-founder of Zynga (FarmVille); former CTO of MySpace and I"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Zynga",
+       "domain": "zynga.com",
+       "match": "One of six Zynga co-founders; built its analytics/data syste"
+      },
+      {
+       "name": "Gala Games",
+       "domain": "gala.com",
+       "match": "One of six Zynga co-founders; built its analytics/data syste"
+      }
      ]
     },
     {
@@ -9565,6 +10948,25 @@
      "sources": [
       "https://entropikaizen.com/en/library/gala/",
       "https://cointelegraph.com/learn/gala-games-how-to-buy-gala-coin"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Zynga",
+       "domain": "zynga.com",
+       "match": "Creative director at Zynga (FarmVille 2); earlier Interplay "
+      },
+      {
+       "name": "Interplay Entertainment",
+       "domain": "interplay.com",
+       "match": "Creative director at Zynga (FarmVille 2); earlier Interplay "
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Gala",
+       "domain": "gala.com",
+       "match": "Led creative/product design at Gala as studio director"
+      }
      ]
     },
     {
@@ -9575,6 +10977,13 @@
      "sources": [
       "https://www.bitstamp.net/learn/cryptocurrency-guide/what-is-gala-games/",
       "https://legalclarity.org/wright-thurston-sec-case-gala-games-dispute-and-lawsuits/"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Gala",
+       "domain": "gala.com",
+       "match": "Equal shareholder with Schiermeyer at founding; described as"
+      }
      ]
     }
    ],
@@ -9617,7 +11026,23 @@
      "sources": [
       "https://1inch.com/tokens/sushi",
       "https://www.onchainatlas.org/sushiswap/history/"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Uniswap",
+       "domain": "uniswap.org",
+       "match": "Forked Uniswap and added the SUSHI reward token ('vampire at"
+      },
+      {
+       "name": "Sushi",
+       "domain": "sushi.com",
+       "match": "Forked Uniswap and added the SUSHI reward token ('vampire at"
+      }
+     ],
+     "xHandle": "NomiChef",
+     "xUrl": "https://x.com/NomiChef",
+     "photo": "https://unavatar.io/x/NomiChef",
+     "anonymous": true
     },
     {
      "name": "0xMaki (pseudonymous)",
@@ -9626,7 +11051,18 @@
      "sources": [
       "https://1inch.com/tokens/sushi",
       "https://altfins.com/crypto-screener/sushi-sushiswap"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Sushi",
+       "domain": "sushi.com",
+       "match": "Co-created Sushi in Aug 2020; led the project until moving t"
+      }
+     ],
+     "xHandle": "0xMaki",
+     "xUrl": "https://x.com/0xMaki",
+     "photo": "https://unavatar.io/x/0xMaki",
+     "anonymous": true
     }
    ],
    "profileSources": [
@@ -9667,7 +11103,71 @@
      "sources": [
       "https://www.iq.wiki/wiki/andre-cronje",
       "https://tokeninsight.com/en/research/miscellaneous/the-crypto-journey-of-defi-godfather-andre-cronje"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Stellenbosch University",
+       "domain": "sun.ac.za",
+       "match": "Law at Stellenbosch University; computer science at CTI Educ"
+      },
+      {
+       "name": "CTI Education Group",
+       "domain": "cti.ac.za",
+       "match": "Law at Stellenbosch University; computer science at CTI Educ"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Computer Training Institute",
+       "domain": "cti.ac.za",
+       "match": "Lecturer at Computer Training Institute; technical team lead"
+      },
+      {
+       "name": "Vodacom",
+       "domain": "vodacom.co.za",
+       "match": "Lecturer at Computer Training Institute; technical team lead"
+      },
+      {
+       "name": "Fusion Foundation",
+       "domain": "fusion.org",
+       "match": "Lecturer at Computer Training Institute; technical team lead"
+      },
+      {
+       "name": "Fantom Foundation",
+       "domain": "fantom.foundation",
+       "match": "Lecturer at Computer Training Institute; technical team lead"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Yearn Finance",
+       "domain": "yearn.fi",
+       "match": "Built iEarn/Yearn solo"
+      },
+      {
+       "name": "Yearn Finance",
+       "domain": "yearn.fi",
+       "match": "YFI fair launch distributed all 30,000 tokens to liquidity p"
+      },
+      {
+       "name": "Keep3r Network",
+       "domain": "keep3r.network",
+       "match": "YFI fair launch distributed all 30,000 tokens to liquidity p"
+      },
+      {
+       "name": "Fantom",
+       "domain": "fantom.foundation",
+       "match": "YFI fair launch distributed all 30,000 tokens to liquidity p"
+      },
+      {
+       "name": "Sonic Labs",
+       "domain": "soniclabs.com",
+       "match": "YFI fair launch distributed all 30,000 tokens to liquidity p"
+      }
+     ],
+     "xHandle": "AndreCronjeTech",
+     "xUrl": "https://x.com/AndreCronjeTech",
+     "photo": "https://unavatar.io/x/AndreCronjeTech"
     }
    ],
    "profileSources": [
@@ -9712,7 +11212,33 @@
      ],
      "xHandle": "sunnya97",
      "xUrl": "https://x.com/sunnya97",
-     "photo": "https://unavatar.io/x/sunnya97"
+     "photo": "https://unavatar.io/x/sunnya97",
+     "educationOrgs": [
+      {
+       "name": "University of California, Berkeley",
+       "domain": "berkeley.edu",
+       "match": "Electrical Engineering and Computer Science, UC Berkeley (le"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "ConsenSys",
+       "domain": "consensys.io",
+       "match": "Ethereum developer intern at ConsenSys (2017); among first 1"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Cosmos",
+       "domain": "cosmos.network",
+       "match": "Helped build and launch Cosmos Hub and IBC; co-founded Block"
+      },
+      {
+       "name": "Forbes",
+       "domain": "forbes.com",
+       "match": "Forbes 30 Under 30 (2025 list, named Dec 2024)"
+      }
+     ]
     },
     {
      "name": "Dev Ojha",
@@ -9722,7 +11248,24 @@
      "sources": [
       "https://global.bitlo.com/guide/what-is-osmosis-osmo",
       "https://app.blockworks.com/projects/osmosis/about"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Tendermint",
+       "domain": "tendermint.com",
+       "match": "Former Tendermint developer; co-founded Sikka with Sunny Agg"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Forbes",
+       "domain": "forbes.com",
+       "match": "Forbes 30 Under 30 (2025 list, named Dec 2024) alongside Agg"
+      }
+     ],
+     "xHandle": "valardragon",
+     "xUrl": "https://x.com/valardragon",
+     "photo": "https://unavatar.io/x/valardragon"
     },
     {
      "name": "Josh Lee",
@@ -9732,7 +11275,24 @@
      "sources": [
       "https://www.onchainatlas.org/osmosis/history/",
       "https://global.bitlo.com/guide/what-is-osmosis-osmo"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Keplr",
+       "domain": "keplr.app",
+       "match": "Co-creator of the Keplr wallet; built a Cosmos SDK DEX MVP a"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Keplr",
+       "domain": "keplr.app",
+       "match": "Keplr became the main Cosmos wallet; hackathon DEX MVP seede"
+      }
+     ],
+     "xHandle": "dogemos",
+     "xUrl": "https://x.com/dogemos",
+     "photo": "https://unavatar.io/x/dogemos"
     },
     {
      "name": "Tony Yun",
@@ -9742,6 +11302,20 @@
      "sources": [
       "https://www.gate.com/learn/articles/what-is-osmosis/584",
       "https://celebrity-biography.pages.dev/sunny-aggarwal-biography"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Keplr",
+       "domain": "keplr.app",
+       "match": "Co-creator of the Keplr wallet with Josh Lee"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Keplr",
+       "domain": "keplr.app",
+       "match": "Keplr wallet co-creator; joined Osmosis founding team from K"
+      }
      ]
     }
    ],
@@ -9791,7 +11365,32 @@
      "sources": [
       "https://www.binance.bh/en/research/projects/harmony",
       "https://harmony-site.netlify.app/team/"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Pennsylvania",
+       "domain": "upenn.edu",
+       "match": "PhD in security protocols / cryptography, University of Penn"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Microsoft Research",
+       "domain": "microsoft.com",
+       "match": "Researcher at Microsoft Research; senior infrastructure engi"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Harmony",
+       "domain": "harmony.one",
+       "match": "Founded Harmony after Spotsetter's acquisition by Apple; led"
+      }
+     ],
+     "xHandle": "stse",
+     "xUrl": "https://x.com/stse",
+     "photo": "https://unavatar.io/x/stse",
+     "linkedinUrl": "https://www.linkedin.com/in/tsestephen"
     },
     {
      "name": "Rongjian Lan",
@@ -9801,7 +11400,24 @@
      "trackRecord": "Published 10+ academic papers on spatio-temporal querying and map-based visualisation; co-chair of ABC Blockchain Foundation",
      "sources": [
       "https://harmony-site.netlify.app/team/"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Maryland, College Park",
+       "domain": "umd.edu",
+       "match": "Doctoral candidate in computer science, University of Maryla"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Google",
+       "domain": "google.com",
+       "match": "Search infrastructure engineer for Google Play Store"
+      }
+     ],
+     "xHandle": "RongjianLan",
+     "xUrl": "https://x.com/RongjianLan",
+     "photo": "https://unavatar.io/x/RongjianLan"
     },
     {
      "name": "Nick White",
@@ -9812,6 +11428,32 @@
      "sources": [
       "https://harmony-site.netlify.app/team/",
       "https://cryptoassassin4.medium.com/harmony-one-of-the-top-ieos-of-2019-9e63665898cd"
+     ],
+     "educationOrgs": [
+      {
+       "name": "Stanford University",
+       "domain": "stanford.edu",
+       "match": "Bachelor's and master's in electrical engineering, Stanford "
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Stanford University",
+       "domain": "stanford.edu",
+       "match": "Graduate teaching assistant at Stanford researching AI and a"
+      },
+      {
+       "name": "Zeroth",
+       "domain": "zeroth.ai",
+       "match": "AI specialist at Zeroth"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Stanford University",
+       "domain": "stanford.edu",
+       "match": "Founding team member from Stanford EE background"
+      }
      ]
     },
     {
@@ -9823,7 +11465,31 @@
      "sources": [
       "https://harmony-site.netlify.app/team/",
       "https://blockmanity.com/interview/harmony-protocol-co-founder-sahil-dewan-shares-expansion-plans-in-india/"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Harvard Business School",
+       "domain": "hbs.edu",
+       "match": "MBA, Harvard Business School (president of its blockchain an"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Draper Dragon",
+       "domain": "draperdragon.com",
+       "match": "Worked at Draper Dragon Fund; founded FuturEd, an ed-tech al"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Harmony",
+       "domain": "harmony.one",
+       "match": "Led product at Harmony; advised several blockchain projects "
+      }
+     ],
+     "xHandle": "SahilDewan",
+     "xUrl": "https://x.com/SahilDewan",
+     "photo": "https://unavatar.io/x/SahilDewan"
     }
    ],
    "profileSources": [
@@ -9867,7 +11533,29 @@
      "sources": [
       "https://cointelegraph.com/magazine/better-than-axie-kieran-warwicks-plans-keep-illuvium-gamers-happy-until-2032",
       "https://ipfs.io/ipfs/QmY7xnYzyRDcqnsfMcDChT8sx3TeanvkZWm5sCGDjrEUob"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Harvey Norman",
+       "domain": "harveynorman.com.au",
+       "match": "Harvey Norman franchisee; co-founded Audio Invasion online r"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Synthetix",
+       "domain": "synthetix.io",
+       "match": "Serial entrepreneur; brother of Synthetix founder Kain Warwi"
+      },
+      {
+       "name": "Illuvium",
+       "domain": "illuvium.io",
+       "match": "Serial entrepreneur; brother of Synthetix founder Kain Warwi"
+      }
+     ],
+     "xHandle": "KieranWarwick",
+     "xUrl": "https://x.com/KieranWarwick",
+     "photo": "https://unavatar.io/x/KieranWarwick"
     },
     {
      "name": "Aaron Warwick",
@@ -9878,6 +11566,20 @@
      "sources": [
       "https://ipfs.io/ipfs/QmY7xnYzyRDcqnsfMcDChT8sx3TeanvkZWm5sCGDjrEUob",
       "https://coindcx.com/blog/listings/what-is-illuvium"
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Wollongong",
+       "domain": "uow.edu.au",
+       "match": "Studied Computer Engineering and Physics at the University o"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Illuvium",
+       "domain": "illuvium.io",
+       "match": "Designed Illuvium's auto-battler game mechanics and story"
+      }
      ]
     },
     {
@@ -9887,6 +11589,13 @@
      "trackRecord": "Designed Illuvium's initial characters/art direction",
      "sources": [
       "https://ipfs.io/ipfs/QmY7xnYzyRDcqnsfMcDChT8sx3TeanvkZWm5sCGDjrEUob"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Illuvium",
+       "domain": "illuvium.io",
+       "match": "Designed Illuvium's initial characters/art direction"
+      }
      ]
     }
    ],
@@ -9936,7 +11645,51 @@
      "sources": [
       "https://ptpwallet.com/cryptocurrency-list/what-is-the-graph-grt/?utm_source=rss&utm_medium=rss&utm_campaign=what-is-the-graph-grt",
       "https://app.blockworks.com/projects/the-graph/disclosures"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Southern California",
+       "domain": "usc.edu",
+       "match": "BSc Electrical Engineering, University of Southern Californi"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "MuleSoft",
+       "domain": "mulesoft.com",
+       "match": "Worked with Brandon Ramirez at MuleSoft (API developer tools"
+      },
+      {
+       "name": "Salesforce",
+       "domain": "salesforce.com",
+       "match": "Worked with Brandon Ramirez at MuleSoft (API developer tools"
+      },
+      {
+       "name": "Datomic",
+       "domain": "datomic.com",
+       "match": "CEO of Workflo; co-founded a developer-tools startup using i"
+      },
+      {
+       "name": "Hewlett-Packard",
+       "domain": "hp.com",
+       "match": "CEO of Workflo; co-founded a developer-tools startup using i"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "The Graph",
+       "domain": "thegraph.com",
+       "match": "Led The Graph from hosted service to decentralised network l"
+      },
+      {
+       "name": "Edge & Node",
+       "domain": "edgeandnode.com",
+       "match": "Led The Graph from hosted service to decentralised network l"
+      }
+     ],
+     "xHandle": "yanivgraph",
+     "xUrl": "https://x.com/yanivgraph",
+     "photo": "https://unavatar.io/x/yanivgraph"
     },
     {
      "name": "Brandon Ramirez",
@@ -9947,7 +11700,31 @@
      "sources": [
       "https://ptpwallet.com/cryptocurrency-list/what-is-the-graph-grt/?utm_source=rss&utm_medium=rss&utm_campaign=what-is-the-graph-grt",
       "https://app.blockworks.com/projects/the-graph/disclosures"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Southern California",
+       "domain": "usc.edu",
+       "match": "BSc Electrical Engineering (robotics and controls), Universi"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "MuleSoft",
+       "domain": "mulesoft.com",
+       "match": "Product owner and software engineer on data-intensive applic"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Edge & Node",
+       "domain": "edgeandnode.com",
+       "match": "Led research/product at Edge & Node; later interim CEO after"
+      }
+     ],
+     "xHandle": "RezBrandon",
+     "xUrl": "https://x.com/RezBrandon",
+     "photo": "https://unavatar.io/x/RezBrandon"
     },
     {
      "name": "Jannis Pohlmann",
@@ -9958,6 +11735,25 @@
      "sources": [
       "https://ptpwallet.com/cryptocurrency-list/what-is-the-graph-grt/?utm_source=rss&utm_medium=rss&utm_campaign=what-is-the-graph-grt",
       "https://hive.blog/hive-167922/@mikezillo/token-review-the-graph-grt"
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Lübeck",
+       "domain": "uni-luebeck.de",
+       "match": "BSc Computer Science and Human-Computer Interaction, Univers"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "The Graph",
+       "domain": "thegraph.com",
+       "match": "Technical lead for The Graph protocol; co-founder/engineerin"
+      },
+      {
+       "name": "Edge & Node",
+       "domain": "edgeandnode.com",
+       "match": "Technical lead for The Graph protocol; co-founder/engineerin"
+      }
      ]
     }
    ],
@@ -9994,6 +11790,47 @@
      "sources": [
       "https://coinmarketcap.com/currencies/loopring/",
       "https://kriptomat.io/cryptocurrency-prices/loopring-lrc-price/what-is/"
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Science and Technology of China",
+       "domain": "ustc.edu.cn",
+       "match": "Bachelor's in computer science, University of Science and Te"
+      },
+      {
+       "name": "Arizona State University",
+       "domain": "asu.edu",
+       "match": "Bachelor's in computer science, University of Science and Te"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Boston Scientific",
+       "domain": "bostonscientific.com",
+       "match": "Lead software engineer at Boston Scientific; tech lead/senio"
+      },
+      {
+       "name": "Google",
+       "domain": "google.com",
+       "match": "Lead software engineer at Boston Scientific; tech lead/senio"
+      },
+      {
+       "name": "JD.com",
+       "domain": "jd.com",
+       "match": "Lead software engineer at Boston Scientific; tech lead/senio"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Loopring",
+       "domain": "loopring.org",
+       "match": "Shipped Loopring 3.0 in Dec 2019, among the first production"
+      },
+      {
+       "name": "Ethereum",
+       "domain": "ethereum.org",
+       "match": "Shipped Loopring 3.0 in Dec 2019, among the first production"
+      }
      ]
     }
    ],
@@ -10035,7 +11872,51 @@
      "sources": [
       "https://altfins.com/crypto-screener/crv-curve_dao_token",
       "https://forklog.com/en/what-is-curve/"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Moscow Institute of Physics and Technology",
+       "domain": "mipt.ru",
+       "match": "Moscow Institute of Physics and Technology"
+      },
+      {
+       "name": "Swinburne University of Technology",
+       "domain": "swinburne.edu.au",
+       "match": "PhD in physics, Swinburne University of Technology; bronze m"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Monash University",
+       "domain": "monash.edu",
+       "match": "Postdoctoral physicist at Monash University (2011–2014); inf"
+      },
+      {
+       "name": "LinkedIn",
+       "domain": "linkedin.com",
+       "match": "Postdoctoral physicist at Monash University (2011–2014); inf"
+      },
+      {
+       "name": "NuCypher",
+       "domain": "nucypher.com",
+       "match": "Postdoctoral physicist at Monash University (2011–2014); inf"
+      },
+      {
+       "name": "Y Combinator",
+       "domain": "ycombinator.com",
+       "match": "Postdoctoral physicist at Monash University (2011–2014); inf"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Curve Finance",
+       "domain": "curve.finance",
+       "match": "Authored StableSwap invariant and veCRV vote-escrow model; l"
+      }
+     ],
+     "xHandle": "newmichwill",
+     "xUrl": "https://x.com/newmichwill",
+     "photo": "https://unavatar.io/x/newmichwill"
     }
    ],
    "profileSources": [
@@ -10076,7 +11957,37 @@
      "sources": [
       "https://www.iq.wiki/wiki/kain-warwick",
       "https://cryptoslate.com/people/kain-warwick/"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of New South Wales",
+       "domain": "unsw.edu.au",
+       "match": "Studied Genetics at University of New South Wales for ~18 mo"
+      },
+      {
+       "name": "Waverley College",
+       "domain": "waverley.nsw.edu.au",
+       "match": "Waverley College 1996–98"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Blueshyft",
+       "domain": "blueshyft.com.au",
+       "match": "IT manager at Whatcard.com; founded Pouncer live-auction sit"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Synthetix",
+       "domain": "synthetix.io",
+       "match": "Founded Havven/Synthetix; handed control to elected councils"
+      }
+     ],
+     "xHandle": "kaiynne",
+     "xUrl": "https://x.com/kaiynne",
+     "photo": "https://unavatar.io/x/kaiynne",
+     "linkedinUrl": "https://www.linkedin.com/in/kainwarwick"
     }
    ],
    "profileSources": [
@@ -10118,7 +12029,37 @@
      "sources": [
       "https://cryptoslate.com/people/robert-leshner/",
       "https://www.iq.wiki/wiki/robert-leshner"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Pennsylvania",
+       "domain": "upenn.edu",
+       "match": "BA Economics, University of Pennsylvania (2007)"
+      },
+      {
+       "name": "CFA Institute",
+       "domain": "cfainstitute.org",
+       "match": "Chartered Financial Analyst (CFA)"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Discover Financial Services",
+       "domain": "discover.com",
+       "match": "Project manager at Discover Financial Services; principal at"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Compound",
+       "domain": "compound.finance",
+       "match": "COMP liquidity-mining launch credited with igniting DeFi Sum"
+      }
+     ],
+     "xHandle": "rleshner",
+     "xUrl": "https://x.com/rleshner",
+     "photo": "https://unavatar.io/x/rleshner",
+     "linkedinUrl": "https://www.linkedin.com/in/rleshner"
     },
     {
      "name": "Geoffrey Hayes",
@@ -10128,6 +12069,20 @@
      "sources": [
       "https://forklog.com/en/what-is-compound-comp/",
       "https://seedlist.com/investors/robert-leshner"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Safe Shepherd",
+       "domain": "safeshepherd.com",
+       "match": "Co-founded Safe Shepherd with Robert Leshner (2011); long-ti"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Compound",
+       "domain": "compound.finance",
+       "match": "Built Compound protocol as CTO from 2017 founding to 2018 ma"
+      }
      ]
     }
    ],
@@ -10171,7 +12126,44 @@
      "sources": [
       "https://startup.talk/australia/immutable/",
       "https://www.clay.com/dossier/immutable-ceo"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Sydney",
+       "domain": "sydney.edu.au",
+       "match": "Commerce and law at University of Sydney (Bachelor of Commer"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "League of Legends",
+       "domain": "leagueoflegends.com",
+       "match": "Took a year off in San Francisco to learn coding; built earl"
+      },
+      {
+       "name": "Shopify",
+       "domain": "shopify.com",
+       "match": "Took a year off in San Francisco to learn coding; built earl"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Fuel Games / Immutable",
+       "domain": "immutable.com",
+       "match": "Co-founded Fuel Games/Immutable"
+      },
+      {
+       "name": "Gods Unchained",
+       "domain": "godsunchained.com",
+       "match": "Gods Unchained pre-sale Jul 2018"
+      },
+      {
+       "name": "Forbes",
+       "domain": "forbes.com",
+       "match": "Forbes 30 Under 30"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/jamesanthonyferguson"
     },
     {
      "name": "Robbie Ferguson",
@@ -10182,7 +12174,41 @@
      "sources": [
       "https://www.fotisgeorgiadis.com/meet-the-disruptors-robbie-ferguson-of-immutable-on-the-five-things-you-need-to-shake-up-your/",
       "https://celebrity-biography.pages.dev/robbie-ferguson-biography"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Sydney",
+       "domain": "sydney.edu.au",
+       "match": "Computer science and law double degree, University of Sydney"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "KPMG Australia",
+       "domain": "kpmg.com.au",
+       "match": "Over a year in data analytics and blockchain at KPMG Austral"
+      },
+      {
+       "name": "Thiel Fellowship",
+       "domain": "thielfellowship.org",
+       "match": "Thiel Fellow; built startups and crypto trading bots with Ja"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Immutable",
+       "domain": "immutable.com",
+       "match": "Co-founded Immutable"
+      },
+      {
+       "name": "Forbes",
+       "domain": "forbes.com",
+       "match": "Forbes 30 Under 30 Asia (2019); equal-highest ATAR in Austra"
+      }
+     ],
+     "xHandle": "0xferg",
+     "xUrl": "https://x.com/0xferg",
+     "photo": "https://unavatar.io/x/0xferg"
     },
     {
      "name": "Alex Connolly",
@@ -10193,7 +12219,34 @@
      "sources": [
       "https://theblockchain.digital/how-web3-gives-power-back-to-the-players-with-alex-connolly-cto-of-immutable-x-cryptoslateirl-22/",
       "https://www.airtree.vc/open-source-vc/scaling-yourself-as-a-founder-while-scaling-your-business-advice-from-immutables-robbie-ferguson"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Sydney",
+       "domain": "sydney.edu.au",
+       "match": "Studied law and computer science at University of Sydney"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Steam",
+       "domain": "steampowered.com",
+       "match": "Ran trading bots and websites for CS:GO items on Steam (per "
+      },
+      {
+       "name": "Counter-Strike: Global Offensive",
+       "domain": "counter-strike.net",
+       "match": "Ran trading bots and websites for CS:GO items on Steam (per "
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Immutable X",
+       "domain": "immutable.com",
+       "match": "Joined as co-founder about a month into the business; led Im"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/alex-connolly"
     }
    ],
    "profileSources": [
@@ -10239,7 +12292,52 @@
      "sources": [
       "https://dealroom.co/people/antonio-juliano/",
       "https://www.coindesk.com/consensus-magazine/2023/12/04/antonio-juliano-uprooting-a-successful-exchange-to-explore-the-cosmos"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Princeton University",
+       "domain": "princeton.edu",
+       "match": "Computer Science, Princeton University (graduated 2015)"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Coinbase",
+       "domain": "coinbase.com",
+       "match": "Software engineer at Coinbase (2015–2016, ~100th employee) a"
+      },
+      {
+       "name": "Uber",
+       "domain": "uber.com",
+       "match": "Software engineer at Coinbase (2015–2016, ~100th employee) a"
+      },
+      {
+       "name": "MongoDB",
+       "domain": "mongodb.com",
+       "match": "Software engineer at Coinbase (2015–2016, ~100th employee) a"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "dYdX",
+       "domain": "dydx.exchange",
+       "match": "Built dYdX from Ethereum margin protocol to StarkEx perps ve"
+      },
+      {
+       "name": "Ethereum",
+       "domain": "ethereum.org",
+       "match": "Built dYdX from Ethereum margin protocol to StarkEx perps ve"
+      },
+      {
+       "name": "Cosmos",
+       "domain": "cosmos.network",
+       "match": "Built dYdX from Ethereum margin protocol to StarkEx perps ve"
+      }
+     ],
+     "xHandle": "AntonioMJuliano",
+     "xUrl": "https://x.com/AntonioMJuliano",
+     "photo": "https://unavatar.io/x/AntonioMJuliano",
+     "linkedinUrl": "https://www.linkedin.com/in/antoniojuliano"
     }
    ],
    "profileSources": [
@@ -10285,6 +12383,25 @@
      "sources": [
       "https://www.iq.wiki/wiki/taiyang-zhang",
       "https://kriptomat.io/cryptocurrency-prices/ren-price/what-is/"
+     ],
+     "educationOrgs": [
+      {
+       "name": "Australian National University",
+       "domain": "anu.edu.au",
+       "match": "Studied Computer Science at Australian National University f"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ren",
+       "domain": "renproject.io",
+       "match": "Led Ren until team joined Alameda Research in Feb 2021 and f"
+      },
+      {
+       "name": "Alameda Research",
+       "domain": "alamedaresearch.com",
+       "match": "Led Ren until team joined Alameda Research in Feb 2021 and f"
+      }
      ]
     },
     {
@@ -10296,6 +12413,27 @@
      "sources": [
       "https://www.iq.wiki/wiki/loong-wang",
       "https://systems.anu.edu.au/news/we-tell-people-how-atoms-move-interview-loong-wang"
+     ],
+     "educationOrgs": [
+      {
+       "name": "Australian National University",
+       "domain": "anu.edu.au",
+       "match": "Computer Science (Advanced Research and Development, Honours"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Australian National University (ANU)",
+       "domain": "anu.edu.au",
+       "match": "Academic tutor (2014) and researcher (2015–2016) at ANU; sof"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ren",
+       "domain": "renproject.io",
+       "match": "Ren CTO 2017–2021; later co-founded Automera and QDX computa"
+      }
      ]
     }
    ],
@@ -10340,6 +12478,20 @@
      "sources": [
       "https://cryptotvplus.com/2022/03/stepn-move-around-earn-in-this-socialfi-gamefi-project/",
       "https://forklog.com/en/investors-money-funds-stepn-how-the-move-to-earn-app-monetises-running/"
+     ],
+     "educationOrgs": [
+      {
+       "name": "Zhejiang University",
+       "domain": "zju.edu.cn",
+       "match": "Degree in Computer Science, Zhejiang University, China"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "STEPN",
+       "domain": "stepn.com",
+       "match": "Serial entrepreneur in gaming since 2008; built STEPN produc"
+      }
      ]
     },
     {
@@ -10351,7 +12503,34 @@
      "sources": [
       "https://www.iq.wiki/wiki/yawn-rong",
       "https://forklog.com/en/investors-money-funds-stepn-how-the-move-to-earn-app-monetises-running/"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of South Africa (Unisa)",
+       "domain": "unisa.ac.za",
+       "match": "Master's in Advertising, Public Relations and E-Marketing, U"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Algorand",
+       "domain": "algorand.com",
+       "match": "Algorand business ambassador"
+      },
+      {
+       "name": "Blockchain Australia",
+       "domain": "blockchainaustralia.org",
+       "match": "Blockchain Australia SA representative"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "STEPN",
+       "domain": "stepn.com",
+       "match": "STEPN was his first crypto project as builder"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/yawn-rong-4b4b1861"
     }
    ],
    "profileSources": [
@@ -10394,7 +12573,36 @@
      "sources": [
       "https://www.okx.com/learn/what-is-arweave",
       "https://www.ababnews.com/en/depth/arweavesam-williams"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Nottingham",
+       "domain": "nottingham.ac.uk",
+       "match": "BSc Computer Science, University of Nottingham (2011–2014, f"
+      },
+      {
+       "name": "University of Kent",
+       "domain": "kent.ac.uk",
+       "match": "PhD candidate in distributed systems/computer science at Uni"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "University of Kent",
+       "domain": "kent.ac.uk",
+       "match": "University assistant / doctoral researcher at University of "
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Arweave",
+       "domain": "arweave.org",
+       "match": "Conceived permanent-storage 'blockweave'; led Arweave throug"
+      }
+     ],
+     "xHandle": "samecwilliams",
+     "xUrl": "https://x.com/samecwilliams",
+     "photo": "https://unavatar.io/x/samecwilliams"
     },
     {
      "name": "William Jones",
@@ -10405,6 +12613,27 @@
      "sources": [
       "https://www.okx.com/learn/what-is-arweave",
       "https://www.shironeko.gg/what-is-arweave/"
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Kent",
+       "domain": "kent.ac.uk",
+       "match": "PhD candidate in computer science at University of Kent"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "University of Kent",
+       "domain": "kent.ac.uk",
+       "match": "Doctoral researcher at University of Kent; early director of"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Arweave",
+       "domain": "arweave.org",
+       "match": "Helped with technical design of Archain/Arweave; left after "
+      }
      ]
     }
    ],
@@ -10453,7 +12682,46 @@
       "https://en.wikipedia.org/wiki/Dawn_Song",
       "https://www2.eecs.berkeley.edu/Faculty/Homepages/song.html",
       "https://crypto.com/en-ae/price/oasis-network"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Tsinghua University",
+       "domain": "tsinghua.edu.cn",
+       "match": "B.S. Physics Tsinghua 1996"
+      },
+      {
+       "name": "Carnegie Mellon University",
+       "domain": "cmu.edu",
+       "match": "M.S. CS Carnegie Mellon 1999"
+      },
+      {
+       "name": "UC Berkeley",
+       "domain": "berkeley.edu",
+       "match": "Ph.D. CS UC Berkeley 2002"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Carnegie Mellon University",
+       "domain": "cmu.edu",
+       "match": "Assistant Professor Carnegie Mellon 2002-2007"
+      },
+      {
+       "name": "UC Berkeley",
+       "domain": "berkeley.edu",
+       "match": "Professor UC Berkeley from 2007"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "MacArthur Foundation",
+       "domain": "macfound.org",
+       "match": "MacArthur Fellow; co-director Berkeley RDI; serial security "
+      }
+     ],
+     "xHandle": "dawnsongtweets",
+     "xUrl": "https://x.com/dawnsongtweets",
+     "photo": "https://unavatar.io/x/dawnsongtweets"
     }
    ],
    "profileSources": [
@@ -10493,7 +12761,20 @@
      "sources": [
       "https://coinstats.app/ai/a/fundamental-analysis-pancakeswap-token",
       "https://www.blockchain.com/learning-portal/tokens/cake-explained"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "PancakeSwap",
+       "domain": "pancakeswap.finance",
+       "match": "Built dominant BNB Chain DEX; identities/prior work not disc"
+      },
+      {
+       "name": "BNB Chain",
+       "domain": "bnbchain.org",
+       "match": "Built dominant BNB Chain DEX; identities/prior work not disc"
+      }
+     ],
+     "anonymous": true
     }
    ],
    "profileSources": [
@@ -10534,7 +12815,61 @@
      "sources": [
       "https://en.m.wikipedia.org/wiki/Gavin_Wood",
       "https://blog.cex.io/spotlight/cex-io-spotlight-kusama-29605"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of York",
+       "domain": "york.ac.uk",
+       "match": "MEng Computer Systems & Software Engineering, Univ. of York "
+      },
+      {
+       "name": "University of York",
+       "domain": "york.ac.uk",
+       "match": "PhD York 2005"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Microsoft",
+       "domain": "microsoft.com",
+       "match": "Research scientist/consultant Microsoft"
+      },
+      {
+       "name": "Ethereum",
+       "domain": "ethereum.org",
+       "match": "Ethereum co-founder & CTO"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ethereum",
+       "domain": "ethereum.org",
+       "match": "Ethereum Yellow Paper, Solidity, Polkadot, Parity, Web3 Foun"
+      },
+      {
+       "name": "Solidity",
+       "domain": "soliditylang.org",
+       "match": "Ethereum Yellow Paper, Solidity, Polkadot, Parity, Web3 Foun"
+      },
+      {
+       "name": "Polkadot",
+       "domain": "polkadot.network",
+       "match": "Ethereum Yellow Paper, Solidity, Polkadot, Parity, Web3 Foun"
+      },
+      {
+       "name": "Parity Technologies",
+       "domain": "parity.io",
+       "match": "Ethereum Yellow Paper, Solidity, Polkadot, Parity, Web3 Foun"
+      },
+      {
+       "name": "Web3 Foundation",
+       "domain": "web3.foundation",
+       "match": "Ethereum Yellow Paper, Solidity, Polkadot, Parity, Web3 Foun"
+      }
+     ],
+     "xHandle": "gavofyork",
+     "xUrl": "https://x.com/gavofyork",
+     "photo": "https://unavatar.io/x/gavofyork"
     },
     {
      "name": "Robert Habermeier",
@@ -10543,7 +12878,24 @@
      "trackRecord": "Rust/blockchain distributed-systems researcher; Polkadot co-founder",
      "sources": [
       "https://www.iq.wiki/wiki/gavin-wood"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Thiel Fellowship",
+       "domain": "thielfellowship.org",
+       "match": "Thiel Fellow (degree not verified in sources)"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Polkadot",
+       "domain": "polkadot.network",
+       "match": "Polkadot co-founder"
+      }
+     ],
+     "xHandle": "rphmeier",
+     "xUrl": "https://x.com/rphmeier",
+     "photo": "https://unavatar.io/x/rphmeier"
     },
     {
      "name": "Peter Czaban",
@@ -10553,6 +12905,27 @@
      "trackRecord": "Polkadot co-founder",
      "sources": [
       "https://www.iq.wiki/wiki/gavin-wood"
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Oxford",
+       "domain": "ox.ac.uk",
+       "match": "Master's in Engineering, University of Oxford"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Web3 Foundation",
+       "domain": "web3.foundation",
+       "match": "Technology Director, Web3 Foundation; background defense/fin"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Polkadot",
+       "domain": "polkadot.network",
+       "match": "Polkadot co-founder"
+      }
      ]
     }
    ],
@@ -10598,7 +12971,36 @@
      "sources": [
       "https://www.gate.com/learn/articles/frax-finance-in-depth-research-report/920",
       "https://www.countere.com/home/sam-kazemian-frax-interview"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "UCLA",
+       "domain": "ucla.edu",
+       "match": "UCLA, neuroscience & philosophy double major, alumnus 2015"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Everipedia (now IQ.wiki)",
+       "domain": "iq.wiki",
+       "match": "Co-founded Everipedia (2014)"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Everipedia / IQ.wiki",
+       "domain": "iq.wiki",
+       "match": "Everipedia/IQ.wiki co-founder"
+      },
+      {
+       "name": "Frax Finance",
+       "domain": "frax.finance",
+       "match": "Frax fractional-algorithmic stablecoin"
+      }
+     ],
+     "xHandle": "samkazemian",
+     "xUrl": "https://x.com/samkazemian",
+     "photo": "https://unavatar.io/x/samkazemian"
     },
     {
      "name": "Travis Moore",
@@ -10608,6 +13010,37 @@
      "trackRecord": "Everipedia CTO; Frax CTO",
      "sources": [
       "https://phemex.com/academy/what-is-frax-fxs"
+     ],
+     "educationOrgs": [
+      {
+       "name": "UCLA",
+       "domain": "ucla.edu",
+       "match": "UCLA degrees in molecular biology, biochemistry, neuroscienc"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Anthem",
+       "domain": "anthem.com",
+       "match": "Anthem (insurance)"
+      },
+      {
+       "name": "Everipedia (now IQ.wiki)",
+       "domain": "iq.wiki",
+       "match": "CTO/co-founder Everipedia"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Everipedia (now IQ.wiki)",
+       "domain": "iq.wiki",
+       "match": "Everipedia CTO"
+      },
+      {
+       "name": "Frax Finance",
+       "domain": "frax.finance",
+       "match": "Frax CTO"
+      }
      ]
     },
     {
@@ -10618,6 +13051,27 @@
      "trackRecord": "Frax development lead",
      "sources": [
       "https://www.gate.com/learn/articles/frax-finance-in-depth-research-report/920"
+     ],
+     "educationOrgs": [
+      {
+       "name": "UCLA",
+       "domain": "ucla.edu",
+       "match": "UCLA B.S. Computer Science 2021"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "UCLA",
+       "domain": "ucla.edu",
+       "match": "TA/instructor first UCLA blockchain course"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Frax Finance",
+       "domain": "frax.finance",
+       "match": "Frax development lead"
+      }
      ]
     }
    ],
@@ -10660,7 +13114,46 @@
      "sources": [
       "https://coinbureau.com/review/iotex-iotx",
       "https://iq.wiki/wiki/dr-raullen-chai"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Waterloo",
+       "domain": "uwaterloo.ca",
+       "match": "PhD cryptography/electrical & computer engineering, Univ. of"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Oracle",
+       "domain": "oracle.com",
+       "match": "Oracle"
+      },
+      {
+       "name": "Google",
+       "domain": "google.com",
+       "match": "Google Senior SWE/Tech Lead 2013-2016"
+      },
+      {
+       "name": "Uber",
+       "domain": "uber.com",
+       "match": "Uber Lead Crypto R&D & Engineering Security"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Google Cloud",
+       "domain": "cloud.google.com",
+       "match": "Google Cloud Load Balancer founder per profile"
+      },
+      {
+       "name": "IoTeX",
+       "domain": "iotex.io",
+       "match": "IoTeX CEO"
+      }
+     ],
+     "xHandle": "Raullen",
+     "xUrl": "https://x.com/Raullen",
+     "photo": "https://unavatar.io/x/Raullen"
     },
     {
      "name": "Qevan Guo",
@@ -10670,6 +13163,27 @@
      "trackRecord": "IoTeX co-founder",
      "sources": [
       "https://coinbureau.com/review/iotex-iotx"
+     ],
+     "educationOrgs": [
+      {
+       "name": "National University of Singapore",
+       "domain": "nus.edu.sg",
+       "match": "PhD machine learning/computer vision, National University of"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Facebook",
+       "domain": "facebook.com",
+       "match": "Facebook research scientist & engineering manager"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "IoTeX",
+       "domain": "iotex.io",
+       "match": "IoTeX co-founder"
+      }
      ]
     },
     {
@@ -10679,6 +13193,13 @@
      "trackRecord": "VC in security/blockchain/IoT",
      "sources": [
       "https://coinbureau.com/review/iotex-iotx"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Sparkland Capital",
+       "domain": "sparkland-capital.com",
+       "match": "Founding/managing partner Sparkland Capital; led 40+ investm"
+      }
      ]
     },
     {
@@ -10689,7 +13210,22 @@
      "trackRecord": "IoT cryptography researcher",
      "sources": [
       "https://hackernoon.com/iotex-the-people-behind-the-project-7f2a89c7f383"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Waterloo",
+       "domain": "uwaterloo.ca",
+       "match": "PhD, University of Waterloo"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Bosch",
+       "domain": "bosch.com",
+       "match": "Senior research engineer, Bosch"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/xinxin-fan-crypto"
     }
    ],
    "profileSources": [
@@ -10730,7 +13266,15 @@
      "sources": [
       "https://app.blockworks.com/projects/convex-finance-2/disclosures",
       "https://news.dextools.io/article/what-is-convex-finance-cvx-curve-booster-defi-guide-2026"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Convex Finance",
+       "domain": "convexfinance.com",
+       "match": "Built Convex; became dominant veCRV holder/Curve Wars actor"
+      }
+     ],
+     "anonymous": true
     },
     {
      "name": "Winthorpe",
@@ -10738,7 +13282,15 @@
      "trackRecord": "Convex co-founder (pseudonym only)",
      "sources": [
       "https://app.blockworks.com/projects/convex-finance-2/disclosures"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Convex Finance",
+       "domain": "convexfinance.com",
+       "match": "Convex co-founder (pseudonym only)"
+      }
+     ],
+     "anonymous": true
     }
    ],
    "profileSources": [
@@ -10779,6 +13331,27 @@
      "sources": [
       "https://coinbureau.com/review/ankr-network",
       "https://www.kraken.com/learn/what-is-ankr"
+     ],
+     "educationOrgs": [
+      {
+       "name": "UC Berkeley",
+       "domain": "berkeley.edu",
+       "match": "UC Berkeley Electrical Engineering & Computer Science"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Amazon",
+       "domain": "amazon.com",
+       "match": "Amazon/AWS engineer"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ankr",
+       "domain": "ankr.com",
+       "match": "Ankr CEO"
+      }
      ]
     },
     {
@@ -10789,6 +13362,27 @@
      "trackRecord": "Ankr COO",
      "sources": [
       "https://coinbureau.com/review/ankr-network"
+     ],
+     "educationOrgs": [
+      {
+       "name": "UC Berkeley",
+       "domain": "berkeley.edu",
+       "match": "UC Berkeley Statistics & Business Administration"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Credit Suisse",
+       "domain": "credit-suisse.com",
+       "match": "Credit Suisse & Morgan Stanley (data science/investment bank"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ankr",
+       "domain": "ankr.com",
+       "match": "Ankr COO"
+      }
      ]
     },
     {
@@ -10798,6 +13392,20 @@
      "trackRecord": "Ankr CTO",
      "sources": [
       "https://coinbureau.com/review/ankr-network"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Amazon",
+       "domain": "amazon.com",
+       "match": "Amazon technology lead (~10 years per CoinBureau)"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ankr",
+       "domain": "ankr.com",
+       "match": "Ankr CTO"
+      }
      ]
     }
    ],
@@ -10838,6 +13446,52 @@
      "sources": [
       "https://en.wikipedia.org/wiki/TON_%28blockchain%29?utm_source=chatgpt.com",
       "https://decrypt.co/resources/what-is-toncoin-the-cryptocurrency-conceived-by-telegram"
+     ],
+     "educationOrgs": [
+      {
+       "name": "Saint Petersburg State University",
+       "domain": "spbu.ru",
+       "match": "Saint Petersburg State University (mathematics"
+      },
+      {
+       "name": "International Mathematical Olympiad",
+       "domain": "imo-official.org",
+       "match": "IMO/IOI medalist)"
+      },
+      {
+       "name": "International Olympiad in Informatics",
+       "domain": "ioinformatics.org",
+       "match": "IMO/IOI medalist)"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "VK",
+       "domain": "vk.com",
+       "match": "Co-developed VK; designed Telegram MTProto"
+      },
+      {
+       "name": "Telegram",
+       "domain": "telegram.org",
+       "match": "Co-developed VK; designed Telegram MTProto"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "VK",
+       "domain": "vk.com",
+       "match": "VK & Telegram technical co-founder"
+      },
+      {
+       "name": "Telegram",
+       "domain": "telegram.org",
+       "match": "VK & Telegram technical co-founder"
+      },
+      {
+       "name": "TON",
+       "domain": "ton.org",
+       "match": "TON design"
+      }
      ]
     },
     {
@@ -10848,7 +13502,41 @@
      "trackRecord": "VK & Telegram founder/CEO",
      "sources": [
       "https://en.m.wikipedia.org/wiki/Pavel_Durov"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Saint Petersburg State University",
+       "domain": "spbu.ru",
+       "match": "BA English & Translation, Saint Petersburg State University "
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "VK",
+       "domain": "vk.com",
+       "match": "Founded VK 2006 (CEO to 2014); co-founded Telegram 2013"
+      },
+      {
+       "name": "Telegram",
+       "domain": "telegram.org",
+       "match": "Founded VK 2006 (CEO to 2014); co-founded Telegram 2013"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "VK",
+       "domain": "vk.com",
+       "match": "VK & Telegram founder/CEO"
+      },
+      {
+       "name": "Telegram",
+       "domain": "telegram.org",
+       "match": "VK & Telegram founder/CEO"
+      }
+     ],
+     "xHandle": "durov",
+     "xUrl": "https://x.com/durov",
+     "photo": "https://unavatar.io/x/durov"
     },
     {
      "name": "Anatoliy Makosov",
@@ -10857,7 +13545,29 @@
      "trackRecord": "TON Foundation stewardship",
      "sources": [
       "https://decrypt.co/resources/what-is-toncoin-the-cryptocurrency-conceived-by-telegram"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "TON",
+       "domain": "ton.org",
+       "match": "Independent developer who continued TON after Telegram exit"
+      },
+      {
+       "name": "Telegram",
+       "domain": "telegram.org",
+       "match": "Independent developer who continued TON after Telegram exit"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "TON Foundation",
+       "domain": "ton.org",
+       "match": "TON Foundation stewardship"
+      }
+     ],
+     "xHandle": "anatoly_makosov",
+     "xUrl": "https://x.com/anatoly_makosov",
+     "photo": "https://unavatar.io/x/anatoly_makosov"
     },
     {
      "name": "Kirill Emelyanenko",
@@ -10867,6 +13577,20 @@
      "trackRecord": "TON Foundation stewardship",
      "sources": [
       "https://decrypt.co/resources/what-is-toncoin-the-cryptocurrency-conceived-by-telegram"
+     ],
+     "priorOrgs": [
+      {
+       "name": "TON",
+       "domain": "ton.org",
+       "match": "Programmer; continued TON codebase"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "TON Foundation",
+       "domain": "ton.org",
+       "match": "TON Foundation stewardship"
+      }
      ]
     }
    ],
@@ -10909,7 +13633,36 @@
      "sources": [
       "https://en.wikipedia.org/wiki/Yonatan_Sompolinsky",
       "https://hellokaspa.com/"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Hebrew University of Jerusalem",
+       "domain": "huji.ac.il",
+       "match": "B.Sc. Mathematics, M.Sc. & PhD Computer Science (2021), Hebr"
+      },
+      {
+       "name": "Harvard University",
+       "domain": "harvard.edu",
+       "match": "B.Sc. Mathematics, M.Sc. & PhD Computer Science (2021), Hebr"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "DAGLabs",
+       "domain": "daglabs.com",
+       "match": "Academic researcher; co-founded DAGLabs 2018"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Kaspa",
+       "domain": "kaspa.org",
+       "match": "GHOST (2013), SPECTRE, PHANTOM/GHOSTDAG, DAGKnight"
+      }
+     ],
+     "xHandle": "hashdag",
+     "xUrl": "https://x.com/hashdag",
+     "photo": "https://unavatar.io/x/hashdag"
     }
    ],
    "profileSources": [
@@ -10954,7 +13707,24 @@
      "sources": [
       "https://coinstats.app/news/431f764fc3479da824ee06bdb244288b2e7c8e59e4ae65e9ee8cc4419871f9e3_Kris-Marszalek-Early-Life-and-Net-Worth--The-Cryptocom-CEO-Driving-Global-Crypto-Adoption/",
       "https://en.wikipedia.org/wiki/Crypto.com"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Adam Mickiewicz University",
+       "domain": "amu.edu.pl",
+       "match": "Adam Mickiewicz University, Poznan 1998-2001"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "BEECRAZY",
+       "domain": "beecrazy.com",
+       "match": "Starline Polska, YIYI, BEECRAZY (sold to iBuy ~$21M 2013), E"
+      }
+     ],
+     "xHandle": "kris",
+     "xUrl": "https://x.com/kris",
+     "photo": "https://unavatar.io/x/kris"
     },
     {
      "name": "Rafael Melo",
@@ -10963,6 +13733,13 @@
      "trackRecord": "Crypto.com CFO",
      "sources": [
       "https://legalclarity.org/who-owns-crypto-com-founders-structure-shareholders/"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Crypto.com",
+       "domain": "crypto.com",
+       "match": "Crypto.com CFO"
+      }
      ]
     },
     {
@@ -10972,6 +13749,25 @@
      "trackRecord": "Founding CTO; Cronos Labs",
      "sources": [
       "https://legalclarity.org/who-owns-crypto-com-founders-structure-shareholders/"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Cronos Labs",
+       "domain": "cronoslabs.org",
+       "match": "Software engineer, 9+ years full-stack (per profile); later "
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Crypto.com",
+       "domain": "crypto.com",
+       "match": "Founding CTO"
+      },
+      {
+       "name": "Cronos Labs",
+       "domain": "cronoslabs.org",
+       "match": "Cronos Labs"
+      }
      ]
     },
     {
@@ -10981,6 +13777,30 @@
      "trackRecord": "Head of corporate development / Crypto.com Capital",
      "sources": [
       "https://legalclarity.org/who-owns-crypto-com-founders-structure-shareholders/"
+     ],
+     "priorOrgs": [
+      {
+       "name": "China Renaissance",
+       "domain": "huaxing.com",
+       "match": "Investment banking: China Renaissance, Deloitte, Merrill Lyn"
+      },
+      {
+       "name": "Deloitte",
+       "domain": "deloitte.com",
+       "match": "Investment banking: China Renaissance, Deloitte, Merrill Lyn"
+      },
+      {
+       "name": "Merrill Lynch",
+       "domain": "ml.com",
+       "match": "Investment banking: China Renaissance, Deloitte, Merrill Lyn"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Crypto.com",
+       "domain": "crypto.com",
+       "match": "Head of corporate development / Crypto.com Capital"
+      }
      ]
     }
    ],
@@ -11023,6 +13843,20 @@
      "sources": [
       "https://corpdigest.com/company/bitfinex/founders",
       "https://en.wikipedia.org/wiki/Bitfinex"
+     ],
+     "educationOrgs": [
+      {
+       "name": "Université Lyon 1",
+       "domain": "univ-lyon1.fr",
+       "match": "DUT biological engineering, Universite Lyon 1 IUT A 2004-200"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Bitfinex",
+       "domain": "bitfinex.com",
+       "match": "Launched Bitfinex Dec 2012; developer until early 2017"
+      }
      ]
     },
     {
@@ -11034,6 +13868,25 @@
      "sources": [
       "https://corpdigest.com/company/bitfinex/founders",
       "https://www.edgepedia.org/giancarlo-devasini"
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Milan",
+       "domain": "unimi.it",
+       "match": "Medicine, University of Milan 1990; plastic surgery"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Bitfinex",
+       "domain": "bitfinex.com",
+       "match": "CFO Bitfinex & Tether; largest shareholder per reports"
+      },
+      {
+       "name": "Tether",
+       "domain": "tether.to",
+       "match": "CFO Bitfinex & Tether; largest shareholder per reports"
+      }
      ]
     },
     {
@@ -11044,6 +13897,25 @@
      "trackRecord": "CEO Bitfinex/Tether/iFinex",
      "sources": [
       "https://forklog.com/en/bitfinex-history-features-and-leadership/"
+     ],
+     "educationOrgs": [
+      {
+       "name": "National Taiwan Normal University",
+       "domain": "ntnu.edu.tw",
+       "match": "Studied at National Taiwan Normal University (per ForkLog)"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Bitfinex",
+       "domain": "bitfinex.com",
+       "match": "CEO Bitfinex/Tether/iFinex"
+      },
+      {
+       "name": "Tether",
+       "domain": "tether.to",
+       "match": "CEO Bitfinex/Tether/iFinex"
+      }
      ]
     }
    ],
@@ -11087,7 +13959,18 @@
       "https://en.wikipedia.org/wiki/WhiteBIT_(company)",
       "https://www.volodymyr-nosov.com/biography",
       "https://yellow.com/asset/wbt"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "WhiteBIT",
+       "domain": "whitebit.com",
+       "match": "Built WhiteBIT/W Group from 2018"
+      }
+     ],
+     "xHandle": "volodymyr_nosov",
+     "xUrl": "https://x.com/volodymyr_nosov",
+     "photo": "https://unavatar.io/x/volodymyr_nosov",
+     "linkedinUrl": "https://www.linkedin.com/in/volodymyr-nosov-600103241"
     }
    ],
    "profileSources": [
@@ -11129,6 +14012,13 @@
       "https://forklog.com/en/bitget-the-second-largest-cex-ecosystem-by-users/",
       "https://indodax.com/academy/en/bitget-token-bgb-is-now-listed-on-indodax/",
       "https://coinstats.app/ai/a/fundamental-analysis-bitget-token"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Bitget",
+       "domain": "bitget.com",
+       "match": "Bitget CEO until May 2024, succeeded by Gracy Chen (joined 2"
+      }
      ]
     }
    ],
@@ -11171,7 +14061,46 @@
      "sources": [
       "https://en.wikipedia.org/wiki/Star_Xu",
       "https://micwyn.com/t/6268/okb-okx-exchange-token"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Science and Technology Beijing",
+       "domain": "ustb.edu.cn",
+       "match": "BSc Applied Physics, Univ. of Science & Technology Beijing 2"
+      },
+      {
+       "name": "Renmin University of China",
+       "domain": "ruc.edu.cn",
+       "match": "BSc Applied Physics, Univ. of Science & Technology Beijing 2"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Yahoo",
+       "domain": "yahoo.com",
+       "match": "Yahoo China engineer; co-founded Docin.com, CTO to 2012"
+      },
+      {
+       "name": "Docin.com",
+       "domain": "docin.com",
+       "match": "Yahoo China engineer; co-founded Docin.com, CTO to 2012"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "OKCoin",
+       "domain": "okcoin.com",
+       "match": "Founded OKCoin 2013, OKEx/OKX"
+      },
+      {
+       "name": "OKX",
+       "domain": "okx.com",
+       "match": "Founded OKCoin 2013, OKEx/OKX"
+      }
+     ],
+     "xHandle": "star_okx",
+     "xUrl": "https://x.com/star_okx",
+     "photo": "https://unavatar.io/x/star_okx"
     }
    ],
    "profileSources": [
@@ -11212,7 +14141,24 @@
      "sources": [
       "https://wublockchain.medium.com/interview-with-gate-io-18c77297f8d2",
       "https://en.wikipedia.org/wiki/Gate.com"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Shandong University",
+       "domain": "sdu.edu.cn",
+       "match": "BSc/MSc Electronic Science & Technology, Shandong University"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Gate",
+       "domain": "gate.com",
+       "match": "Wrote early Gate code; ran exchange since 2013 through 2015 "
+      }
+     ],
+     "xHandle": "han_gate",
+     "xUrl": "https://x.com/han_gate",
+     "photo": "https://unavatar.io/x/han_gate"
     }
    ],
    "profileSources": [
@@ -11254,7 +14200,31 @@
      "sources": [
       "https://en.wikipedia.org/wiki/KuCoin",
       "https://corpdigest.com/company/kucoin/founders"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Chengdu University of Technology",
+       "domain": "cdut.edu.cn",
+       "match": "Chengdu University of Technology (third-party, not officiall"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Ant Financial (Ant Group)",
+       "domain": "antgroup.com",
+       "match": "Ant Financial (Alibaba) AI technical expert"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "KuCoin",
+       "domain": "kucoin.com",
+       "match": "KuCoin first CEO, KuGroup chairman 2020; stepped away Jan 20"
+      }
+     ],
+     "xHandle": "MichaelKuCoin",
+     "xUrl": "https://x.com/MichaelKuCoin",
+     "photo": "https://unavatar.io/x/MichaelKuCoin"
     },
     {
      "name": "Ke 'Eric' Tang (Eric Don)",
@@ -11265,6 +14235,20 @@
      "sources": [
       "https://en.wikipedia.org/wiki/KuCoin",
       "https://www.publish0x.com/investments/is-kucoin-shares-kcs-a-good-investment-in-depth-analysis-and-xgoqxq"
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Electronic Science and Technology of China",
+       "domain": "uestc.edu.cn",
+       "match": "University of Electronic Science and Technology of China (th"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "KuCoin",
+       "domain": "kucoin.com",
+       "match": "KuCoin technical architect/COO; stepped away Jan 2025"
+      }
      ]
     },
     {
@@ -11276,7 +14260,31 @@
      "sources": [
       "https://corpdigest.com/company/kucoin/founders",
       "http://www.prnewswire.com/news-releases/kucoin-announces-the-establishment-of-kugroup-with-michael-gan-appointed-as-chairman-and-johnny-lyu-appointed-as-kucoin-global-ceo-301025361.html"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Chengdu Neusoft University",
+       "domain": "nsu.edu.cn",
+       "match": "E-commerce, Chengdu Neusoft University 2004-2008 (third-part"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Milanoo",
+       "domain": "milanoo.com",
+       "match": "Hongkong Milanoo technical supervisor"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "KuCoin",
+       "domain": "kucoin.com",
+       "match": "KuCoin Global CEO Mar 2020-Jan 2025"
+      }
+     ],
+     "xHandle": "lyu_johnny",
+     "xUrl": "https://x.com/lyu_johnny",
+     "photo": "https://unavatar.io/x/lyu_johnny"
     }
    ],
    "profileSources": [
@@ -11319,7 +14327,66 @@
      "sources": [
       "https://iq.wiki/wiki/gilbert-verdian",
       "https://quant.network/assets/uploads/2022/11/Gilbert_Verdian_Quant_Bio_15-Nov-22.pdf"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Technology Sydney",
+       "domain": "uts.edu.au",
+       "match": "Bachelor of Business E-Business 2002 & MBA Strategic Managem"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "EY",
+       "domain": "ey.com",
+       "match": "EY, DXC/CSC, HM Treasury CSO/deputy CTO, HSBC, BP, Ministry "
+      },
+      {
+       "name": "DXC Technology",
+       "domain": "dxc.com",
+       "match": "EY, DXC/CSC, HM Treasury CSO/deputy CTO, HSBC, BP, Ministry "
+      },
+      {
+       "name": "HM Treasury",
+       "domain": "gov.uk",
+       "match": "EY, DXC/CSC, HM Treasury CSO/deputy CTO, HSBC, BP, Ministry "
+      },
+      {
+       "name": "HSBC",
+       "domain": "hsbc.com",
+       "match": "EY, DXC/CSC, HM Treasury CSO/deputy CTO, HSBC, BP, Ministry "
+      },
+      {
+       "name": "BP",
+       "domain": "bp.com",
+       "match": "EY, DXC/CSC, HM Treasury CSO/deputy CTO, HSBC, BP, Ministry "
+      },
+      {
+       "name": "PwC",
+       "domain": "pwc.com",
+       "match": "EY, DXC/CSC, HM Treasury CSO/deputy CTO, HSBC, BP, Ministry "
+      },
+      {
+       "name": "eHealth NSW",
+       "domain": "ehealth.nsw.gov.au",
+       "match": "EY, DXC/CSC, HM Treasury CSO/deputy CTO, HSBC, BP, Ministry "
+      },
+      {
+       "name": "VocaLink",
+       "domain": "vocalink.com",
+       "match": "EY, DXC/CSC, HM Treasury CSO/deputy CTO, HSBC, BP, Ministry "
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "ISO",
+       "domain": "iso.org",
+       "match": "Initiated ISO TC307 blockchain standard 2015"
+      }
+     ],
+     "xHandle": "gverdian",
+     "xUrl": "https://x.com/gverdian",
+     "photo": "https://unavatar.io/x/gverdian"
     },
     {
      "name": "Colin Paterson",
@@ -11329,6 +14396,33 @@
      "trackRecord": "Cybersecurity/CTO",
      "sources": [
       "https://withtap.com/lv-en/blog/what-is-quant-qnt"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Deutsche Bank",
+       "domain": "db.com",
+       "match": "Deutsche Bank, VocaLink, CIO NSW Ambulance, CISO eHealth NSW"
+      },
+      {
+       "name": "VocaLink",
+       "domain": "vocalink.com",
+       "match": "Deutsche Bank, VocaLink, CIO NSW Ambulance, CISO eHealth NSW"
+      },
+      {
+       "name": "NSW Ambulance",
+       "domain": "ambulance.nsw.gov.au",
+       "match": "Deutsche Bank, VocaLink, CIO NSW Ambulance, CISO eHealth NSW"
+      },
+      {
+       "name": "eHealth NSW",
+       "domain": "ehealth.nsw.gov.au",
+       "match": "Deutsche Bank, VocaLink, CIO NSW Ambulance, CISO eHealth NSW"
+      },
+      {
+       "name": "UK Ministry of Justice",
+       "domain": "gov.uk",
+       "match": "Deutsche Bank, VocaLink, CIO NSW Ambulance, CISO eHealth NSW"
+      }
      ]
     },
     {
@@ -11339,6 +14433,23 @@
      "trackRecord": "Digital economist, DLT researcher",
      "sources": [
       "https://withtap.com/lv-en/blog/what-is-quant-qnt"
+     ],
+     "priorOrgs": [
+      {
+       "name": "UCL Centre for Blockchain Technologies",
+       "domain": "ucl.ac.uk",
+       "match": "Executive Director UCL Centre for Blockchain Technologies; a"
+      },
+      {
+       "name": "European Parliament",
+       "domain": "europarl.europa.eu",
+       "match": "Executive Director UCL Centre for Blockchain Technologies; a"
+      },
+      {
+       "name": "United Nations",
+       "domain": "un.org",
+       "match": "Executive Director UCL Centre for Blockchain Technologies; a"
+      }
      ]
     }
    ],
@@ -11392,7 +14503,29 @@
      "sources": [
       "https://phemex.com/academy/jules-urbach-otoy-founder-render-network",
       "https://www.edgeofshow.com/podcasts/jules-urbach-of-rndr-network-providing-distributed-gpu-rendering-on-the-blockchain-plus-6b-jan-all-time-high-nft-trading-volume-and-more/"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Harvard University",
+       "domain": "harvard.edu",
+       "match": "Accepted to Harvard, deferred indefinitely to develop games"
+      },
+      {
+       "name": "Harvard-Westlake School",
+       "domain": "hw.com",
+       "match": "Harvard-Westlake school (no degree)"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "OTOY",
+       "domain": "otoy.com",
+       "match": "Founded OTOY 2008 (OctaneRender), Render Network"
+      }
+     ],
+     "xHandle": "JulesUrbach",
+     "xUrl": "https://x.com/JulesUrbach",
+     "photo": "https://unavatar.io/x/JulesUrbach"
     },
     {
      "name": "Malcolm Taylor",
@@ -11400,6 +14533,13 @@
      "trackRecord": "OTOY co-founder/CTO since 2008",
      "sources": [
       "https://phemex.com/academy/jules-urbach-otoy-founder-render-network"
+     ],
+     "trackOrgs": [
+      {
+       "name": "OTOY",
+       "domain": "otoy.com",
+       "match": "OTOY co-founder/CTO since 2008"
+      }
      ]
     }
    ],
@@ -11446,7 +14586,24 @@
      "sources": [
       "https://coinmarketcap.com/academy/article/what-is-fetch-ai-fet-features-tokenomics-and-price-prediction",
       "https://www.htx.com/tokens/fet/"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "DeepMind",
+       "domain": "deepmind.google",
+       "match": "Early investor in DeepMind; founder of uVue and itzMe (per H"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Fetch.ai",
+       "domain": "fetch.ai",
+       "match": "Early DeepMind investor before Google acquisition; led Fetch"
+      }
+     ],
+     "xHandle": "HMsheikh4",
+     "xUrl": "https://x.com/HMsheikh4",
+     "photo": "https://unavatar.io/x/HMsheikh4"
     },
     {
      "name": "Toby Simpson",
@@ -11456,6 +14613,13 @@
      "sources": [
       "https://coinmarketcap.com/academy/article/what-is-fetch-ai-fet-features-tokenomics-and-price-prediction",
       "https://www.htx.com/tokens/fet/"
+     ],
+     "priorOrgs": [
+      {
+       "name": "DeepMind",
+       "domain": "deepmind.google",
+       "match": "Software design lead at DeepMind"
+      }
      ]
     },
     {
@@ -11466,6 +14630,13 @@
      "trackRecord": "20+ years AI research per CMC",
      "sources": [
       "https://coinmarketcap.com/academy/article/what-is-fetch-ai-fet-features-tokenomics-and-price-prediction"
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Sheffield",
+       "domain": "sheffield.ac.uk",
+       "match": "Professor of speech/audio technology, University of Sheffiel"
+      }
      ]
     }
    ],
@@ -11506,7 +14677,41 @@
      "sources": [
       "https://en.wikipedia.org/wiki/Muneeb_Ali",
       "https://en.wikipedia.org/wiki/Stacks_blockchain"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Princeton University",
+       "domain": "princeton.edu",
+       "match": "PhD Computer Science, Princeton University (2017)"
+      },
+      {
+       "name": "Lahore University of Management Sciences (LUMS)",
+       "domain": "lums.edu.pk",
+       "match": "CS at LUMS"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Y Combinator",
+       "domain": "ycombinator.com",
+       "match": "Y Combinator S14"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Stacks",
+       "domain": "stacks.co",
+       "match": "Doctoral thesis basis for Stacks; first SEC-qualified Reg A+"
+      },
+      {
+       "name": "U.S. Securities and Exchange Commission",
+       "domain": "sec.gov",
+       "match": "Doctoral thesis basis for Stacks; first SEC-qualified Reg A+"
+      }
+     ],
+     "xHandle": "muneeb",
+     "xUrl": "https://x.com/muneeb",
+     "photo": "https://unavatar.io/x/muneeb"
     },
     {
      "name": "Ryan Shea",
@@ -11516,6 +14721,25 @@
      "sources": [
       "https://en.wikipedia.org/wiki/Stacks_blockchain",
       "https://fool.com/terms/s/stacks"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Princeton University",
+       "domain": "princeton.edu",
+       "match": "Princeton CS department collaborator"
+      },
+      {
+       "name": "Y Combinator",
+       "domain": "ycombinator.com",
+       "match": "Y Combinator S14"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Blockstack / Stacks",
+       "domain": "stacks.co",
+       "match": "Co-founded Blockstack (later Stacks) 2013"
+      }
      ]
     }
    ],
@@ -11557,7 +14781,35 @@
      "sources": [
       "https://app.blockworks.com/projects/lido-dao/faq",
       "https://altfins.com/crypto-screener/ldo-lido_dao"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "P2P.org",
+       "domain": "p2p.org",
+       "match": "Founder/CEO P2P Validator (P2P.org); co-founder/CEO Satoshi "
+      },
+      {
+       "name": "Parity Technologies",
+       "domain": "parity.io",
+       "match": "Founder/CEO P2P Validator (P2P.org); co-founder/CEO Satoshi "
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "P2P.org",
+       "domain": "p2p.org",
+       "match": "Built staking provider P2P; co-founded largest liquid stakin"
+      },
+      {
+       "name": "Lido",
+       "domain": "lido.fi",
+       "match": "Built staking provider P2P; co-founded largest liquid stakin"
+      }
+     ],
+     "xHandle": "Lomashuk",
+     "xUrl": "https://x.com/Lomashuk",
+     "photo": "https://unavatar.io/x/Lomashuk",
+     "linkedinUrl": "https://www.linkedin.com/in/lomashuk"
     },
     {
      "name": "Vasiliy Shapovalov",
@@ -11568,7 +14820,24 @@
      "sources": [
       "https://app.blockworks.com/projects/lido-dao/faq",
       "https://www.thecrypto.wiki/crypto-ogs/vasily-shapovalov"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Southern Federal University",
+       "domain": "sfedu.ru",
+       "match": "Master's Applied Mathematics, Southern Federal University"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "P2P.org",
+       "domain": "p2p.org",
+       "match": "CTO P2P Validator/P2P.org"
+      }
+     ],
+     "xHandle": "_vshapovalov",
+     "xUrl": "https://x.com/_vshapovalov",
+     "photo": "https://unavatar.io/x/_vshapovalov"
     },
     {
      "name": "Jordan Fish",
@@ -11582,7 +14851,39 @@
      ],
      "xHandle": "cobie",
      "xUrl": "https://x.com/cobie",
-     "photo": "https://unavatar.io/x/cobie"
+     "photo": "https://unavatar.io/x/cobie",
+     "educationOrgs": [
+      {
+       "name": "University of Bristol",
+       "domain": "bristol.ac.uk",
+       "match": "Computer Science, University of Bristol (until 2013)"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Monzo",
+       "domain": "monzo.com",
+       "match": "Monzo, Enki head of growth, CYOA technical director"
+      },
+      {
+       "name": "Enki",
+       "domain": "enki.com",
+       "match": "Monzo, Enki head of growth, CYOA technical director"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "UpOnly",
+       "domain": "uponly.tv",
+       "match": "UpOnly co-host; later Echo founder"
+      },
+      {
+       "name": "Echo",
+       "domain": "echo.xyz",
+       "match": "UpOnly co-host; later Echo founder"
+      }
+     ],
+     "anonymous": true
     }
    ],
    "profileSources": [
@@ -11625,7 +14926,46 @@
      "sources": [
       "https://www.bitstamp.net/en-gb/learn/people-profiles/roham-gharegozlou/",
       "https://www.coingecko.com/en/coins/flow?ref=rarible.ghost.io"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Stanford University",
+       "domain": "stanford.edu",
+       "match": "BA Economics, BS/MS Biological Sciences, Stanford University"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Axiom Zen",
+       "domain": "axiomzen.co",
+       "match": "Founder/CEO Axiom Zen (2012)"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "CryptoKitties",
+       "domain": "cryptokitties.co",
+       "match": "CryptoKitties via Axiom Zen"
+      },
+      {
+       "name": "Axiom Zen",
+       "domain": "axiomzen.co",
+       "match": "CryptoKitties via Axiom Zen"
+      },
+      {
+       "name": "Dapper Labs",
+       "domain": "dapperlabs.com",
+       "match": "Dapper Labs NBA Top Shot"
+      },
+      {
+       "name": "NBA Top Shot",
+       "domain": "nbatopshot.com",
+       "match": "Dapper Labs NBA Top Shot"
+      }
+     ],
+     "xHandle": "roham",
+     "xUrl": "https://x.com/roham",
+     "photo": "https://unavatar.io/x/roham"
     },
     {
      "name": "Dieter Shirley",
@@ -11636,6 +14976,32 @@
      "sources": [
       "https://www.masterworks.com/academy/artists/dapper-labs",
       "https://coinmarketcap.com/currencies/flow/"
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Waterloo",
+       "domain": "uwaterloo.ca",
+       "match": "BMath Computer Science, University of Waterloo"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Apple",
+       "domain": "apple.com",
+       "match": "Senior software engineer Apple; development director Atimi S"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ethereum (ERC-721)",
+       "domain": "ethereum.org",
+       "match": "Co-author ERC-721 NFT standard; designed Flow"
+      },
+      {
+       "name": "Flow",
+       "domain": "onflow.org",
+       "match": "Co-author ERC-721 NFT standard; designed Flow"
+      }
      ]
     },
     {
@@ -11646,6 +15012,20 @@
      "sources": [
       "https://www.chaincatcher.com/en/article/2071423",
       "https://www.coingecko.com/en/coins/flow?ref=rarible.ghost.io"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Animoca Brands",
+       "domain": "animocabrands.com",
+       "match": "Sold mobile game platform-as-a-service startup to Animoca Br"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Dapper Labs",
+       "domain": "dapperlabs.com",
+       "match": "Business/co-founder Dapper Labs"
+      }
      ]
     }
    ],
@@ -11691,6 +15071,37 @@
      "sources": [
       "https://www.rootdata.com/projects/detail/Conflux?k=MjYy",
       "https://www.coindaro.com/projects/conflux-network-cfx/"
+     ],
+     "educationOrgs": [
+      {
+       "name": "MIT",
+       "domain": "mit.edu",
+       "match": "PhD Computer Science MIT"
+      },
+      {
+       "name": "Tsinghua University",
+       "domain": "tsinghua.edu.cn",
+       "match": "Yao Class Tsinghua University"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "University of Toronto",
+       "domain": "utoronto.ca",
+       "match": "Associate/assistant professor CS University of Toronto"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "ACM",
+       "domain": "acm.org",
+       "match": "ACM SIGSOFT Outstanding Dissertation, ICSE Best Paper per Ro"
+      },
+      {
+       "name": "Conflux",
+       "domain": "confluxnetwork.org",
+       "match": "Tree-Graph paper co-author 2018"
+      }
      ]
     },
     {
@@ -11701,6 +15112,20 @@
      "sources": [
       "https://bingx.io/en/price/conflux-token",
       "https://entropikaizen.com/en/library/conflux/"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Microsoft Research",
+       "domain": "microsoft.com",
+       "match": "Microsoft Research 10+ years (CTO background per interview, "
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Conflux",
+       "domain": "confluxnetwork.org",
+       "match": "Co-founded Conflux 2018"
+      }
      ]
     },
     {
@@ -11710,6 +15135,13 @@
      "sources": [
       "https://bingx.io/en/price/conflux-token",
       "https://altrookie.com/coin/conflux"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Conflux Foundation",
+       "domain": "confluxnetwork.org",
+       "match": "Co-founded Conflux Foundation 2018"
+      }
      ]
     },
     {
@@ -11719,6 +15151,20 @@
      "trackRecord": "Turing Award winner; co-author 2018 scaling paper",
      "sources": [
       "https://www.coindaro.com/projects/conflux-network-cfx/"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Tsinghua University",
+       "domain": "tsinghua.edu.cn",
+       "match": "Tsinghua University lab"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "ACM Turing Award",
+       "domain": "acm.org",
+       "match": "Turing Award winner; co-author 2018 scaling paper"
+      }
      ]
     }
    ],
@@ -11765,7 +15211,24 @@
      "sources": [
       "https://xdcnetwork.org/xdc-network-timeline/",
       "https://bingx.com/en/learn/article/what-is-xdc-network-enterprise-blockchain-trade-finance"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "MonetaGo",
+       "domain": "monetago.com",
+       "match": "MonetaGo permissioned blockchain for trade finance consortiu"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "XinFin",
+       "domain": "xinfin.org",
+       "match": "Co-founded XinFin Fintech Singapore 2017"
+      }
+     ],
+     "xHandle": "atulkhekade",
+     "xUrl": "https://x.com/atulkhekade",
+     "photo": "https://unavatar.io/x/atulkhekade"
     },
     {
      "name": "Ritesh Kakkad",
@@ -11775,7 +15238,18 @@
      "sources": [
       "https://xdcnetwork.org/xdc-network-timeline/",
       "https://bingx.com/en/learn/article/what-is-xdc-network-enterprise-blockchain-trade-finance"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "XinFin",
+       "domain": "xinfin.org",
+       "match": "Co-founded XinFin 2017"
+      }
+     ],
+     "xHandle": "riteshkakkad",
+     "xUrl": "https://x.com/riteshkakkad",
+     "photo": "https://unavatar.io/x/riteshkakkad",
+     "linkedinUrl": "https://www.linkedin.com/in/ritesh-kakkad"
     }
    ],
    "profileSources": [
@@ -11815,7 +15289,32 @@
      "sources": [
       "https://pintu.co.id/en/academy/post/what-is-virtuals-protocol",
       "https://coinstats.app/ai/a/fundamental-analysis-virtual-protocol"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Imperial College London",
+       "domain": "imperial.ac.uk",
+       "match": "Imperial College London graduate"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Boston Consulting Group",
+       "domain": "bcg.com",
+       "match": "Boston Consulting Group consultant; co-founded CIPTA and Thi"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Virtuals Protocol",
+       "domain": "virtuals.io",
+       "match": "PathDAO $16M seed Dec 2021, pivoted to Virtuals AI agents"
+      }
+     ],
+     "xHandle": "ethermage",
+     "xUrl": "https://x.com/ethermage",
+     "photo": "https://unavatar.io/x/ethermage",
+     "linkedinUrl": "https://www.linkedin.com/in/jansenteng"
     },
     {
      "name": "Wee Kee Tiew",
@@ -11826,7 +15325,32 @@
      "sources": [
       "https://altfins.com/crypto-screener/virtual-virtuals_protocol",
       "https://www.onchainatlas.org/virtuals-protocol/history/"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Imperial College London",
+       "domain": "imperial.ac.uk",
+       "match": "Imperial College London graduate"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Boston Consulting Group",
+       "domain": "bcg.com",
+       "match": "Boston Consulting Group consultant"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Virtuals Protocol",
+       "domain": "virtuals.io",
+       "match": "Co-founded PathDAO/Virtuals"
+      }
+     ],
+     "xHandle": "everythingempt0",
+     "xUrl": "https://x.com/everythingempt0",
+     "photo": "https://unavatar.io/x/everythingempt0",
+     "linkedinUrl": "https://www.linkedin.com/in/weekeee"
     }
    ],
    "profileSources": [
@@ -11865,6 +15389,35 @@
      "trackRecord": "Built first Ethereum-Solana bridge 2020; Jump bought Certus One Aug 2021",
      "sources": [
       "https://www.bogusapy.com/2026/10/wormhole-review-it-moves-blackrocks.html"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Certus One",
+       "domain": "certus.one",
+       "match": "Berlin infrastructure firm Certus One"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Ethereum",
+       "domain": "ethereum.org",
+       "match": "Built first Ethereum-Solana bridge 2020"
+      },
+      {
+       "name": "Solana",
+       "domain": "solana.com",
+       "match": "Built first Ethereum-Solana bridge 2020"
+      },
+      {
+       "name": "Jump Trading",
+       "domain": "jumptrading.com",
+       "match": "Jump bought Certus One Aug 2021"
+      },
+      {
+       "name": "Certus One",
+       "domain": "certus.one",
+       "match": "Jump bought Certus One Aug 2021"
+      }
      ]
     },
     {
@@ -11879,7 +15432,27 @@
      ],
      "xHandle": "RobinsonBurkey",
      "xUrl": "https://x.com/RobinsonBurkey",
-     "photo": "https://unavatar.io/x/RobinsonBurkey"
+     "photo": "https://unavatar.io/x/RobinsonBurkey",
+     "priorOrgs": [
+      {
+       "name": "Acala",
+       "domain": "acala.network",
+       "match": "Business Development/Ecosystem at Acala; early leader DoorDa"
+      },
+      {
+       "name": "DoorDash",
+       "domain": "doordash.com",
+       "match": "Business Development/Ecosystem at Acala; early leader DoorDa"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Wormhole Foundation",
+       "domain": "wormhole.com",
+       "match": "Wormhole Foundation co-lead"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/robinsonburkey"
     },
     {
      "name": "Saeed Badreg",
@@ -11889,6 +15462,25 @@
      "sources": [
       "https://ababpedia.com/saeed-badreg",
       "https://www.bogusapy.com/2026/10/wormhole-review-it-moves-blackrocks.html"
+     ],
+     "priorOrgs": [
+      {
+       "name": "Jump Trading",
+       "domain": "jumptrading.com",
+       "match": "Strategic partnerships Jump Trading/Jump Crypto 2021-2023"
+      },
+      {
+       "name": "Jump Crypto",
+       "domain": "jumpcrypto.com",
+       "match": "Strategic partnerships Jump Trading/Jump Crypto 2021-2023"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Wormhole Labs",
+       "domain": "wormhole.com",
+       "match": "Co-founded Wormhole Labs Nov 2023 after $225M raise at $2.5B"
+      }
      ]
     }
    ],
@@ -11932,7 +15524,36 @@
      "sources": [
       "https://news.dextools.io/article/what-is-movement-labs-move-ethereum-l2-guide-2026",
       "https://followin.io/en/feed/10192573"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Vanderbilt University",
+       "domain": "vanderbilt.edu",
+       "match": "Vanderbilt dropout per secondary report"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Aptos Labs",
+       "domain": "aptoslabs.com",
+       "match": "Software engineer Aptos per secondary; founder Ensemble"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Movement Labs",
+       "domain": "movementlabs.xyz",
+       "match": "Co-founded Movement Labs 2022"
+      },
+      {
+       "name": "Movement Labs",
+       "domain": "movementlabs.xyz",
+       "match": "$38M Series A Apr 2024"
+      }
+     ],
+     "xHandle": "rushimanche",
+     "xUrl": "https://x.com/rushimanche",
+     "photo": "https://unavatar.io/x/rushimanche"
     },
     {
      "name": "Cooper Scanlon",
@@ -11942,7 +15563,24 @@
      "trackRecord": "Co-founded Movement Labs 2022",
      "sources": [
       "https://news.dextools.io/article/what-is-movement-labs-move-ethereum-l2-guide-2026"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Vanderbilt University",
+       "domain": "vanderbilt.edu",
+       "match": "Vanderbilt dropout per secondary report"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Movement Labs",
+       "domain": "movementlabs.xyz",
+       "match": "Co-founded Movement Labs 2022"
+      }
+     ],
+     "xHandle": "coopsmoves",
+     "xUrl": "https://x.com/coopsmoves",
+     "photo": "https://unavatar.io/x/coopsmoves"
     }
    ],
    "profileSources": [
@@ -11984,7 +15622,29 @@
       "https://coinshares.com/insights/knowledge/morpho-the-platform-taking-defi-by-storm/",
       "https://panteracapital.com/blog-investing-in-morpho/"
      ],
-     "linkedinUrl": "https://www.linkedin.com/in/paul-frambot/"
+     "linkedinUrl": "https://www.linkedin.com/in/paul-frambot/",
+     "educationOrgs": [
+      {
+       "name": "Institut Polytechnique de Paris",
+       "domain": "ip-paris.fr",
+       "match": "Master's Parallel & Distributed Systems, Institut Polytechni"
+      },
+      {
+       "name": "Télécom Paris",
+       "domain": "telecom-paris.fr",
+       "match": "Télécom Paris"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Morpho",
+       "domain": "morpho.org",
+       "match": "Morpho Blue Jan 2024"
+      }
+     ],
+     "xHandle": "PaulFrambot",
+     "xUrl": "https://x.com/PaulFrambot",
+     "photo": "https://unavatar.io/x/PaulFrambot"
     },
     {
      "name": "Merlin Egalité",
@@ -11996,7 +15656,29 @@
       "https://panteracapital.com/blog-investing-in-morpho/",
       "https://www.coinlive.com/news/morpho-labs-secures-50-million-the-story-of-how-schoolroom"
      ],
-     "linkedinUrl": "https://www.linkedin.com/in/merlin-egalite/"
+     "linkedinUrl": "https://www.linkedin.com/in/merlin-egalite/",
+     "educationOrgs": [
+      {
+       "name": "CentraleSupélec",
+       "domain": "centralesupelec.fr",
+       "match": "Computer science diploma CentraleSupélec"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Commons Stack",
+       "domain": "commonsstack.org",
+       "match": "Software engineer Commons Stack"
+      },
+      {
+       "name": "Kleros",
+       "domain": "kleros.io",
+       "match": "Kleros, Blockpulse; white-hat security"
+      }
+     ],
+     "xHandle": "merlinegalite",
+     "xUrl": "https://x.com/merlinegalite",
+     "photo": "https://unavatar.io/x/merlinegalite"
     },
     {
      "name": "Mathis Gontier Delaunay",
@@ -12007,7 +15689,19 @@
      "sources": [
       "https://panteracapital.com/blog-investing-in-morpho/"
      ],
-     "linkedinUrl": "https://www.linkedin.com/in/mathis-gontier-delaunay/"
+     "linkedinUrl": "https://www.linkedin.com/in/mathis-gontier-delaunay/",
+     "educationOrgs": [
+      {
+       "name": "Télécom SudParis",
+       "domain": "telecom-sudparis.eu",
+       "match": "Engineering Télécom SudParis"
+      },
+      {
+       "name": "Institut Polytechnique de Paris",
+       "domain": "ip-paris.fr",
+       "match": "Master's Parallel & Distributed Systems Institut Polytechniq"
+      }
+     ]
     },
     {
      "name": "Julien Thomas",
@@ -12018,7 +15712,19 @@
      "sources": [
       "https://www.coinlive.com/news/morpho-labs-secures-50-million-the-story-of-how-schoolroom"
      ],
-     "linkedinUrl": "https://www.linkedin.com/in/julien-thomas-48b227173/"
+     "linkedinUrl": "https://www.linkedin.com/in/julien-thomas-48b227173/",
+     "educationOrgs": [
+      {
+       "name": "Télécom Paris",
+       "domain": "telecom-paris.fr",
+       "match": "Diplôme d'ingénieur Télécom Paris"
+      },
+      {
+       "name": "Polytechnique Montréal",
+       "domain": "polymtl.ca",
+       "match": "Master's Data Polytechnique Montréal"
+      }
+     ]
     }
    ],
    "profileSources": [
@@ -12059,16 +15765,29 @@
      "sources": [
       "https://avoid.net/berachain/audit",
       "https://epicchain.io/blog/berachain-coin-bera"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Berachain",
+       "domain": "berachain.com",
+       "match": "Public pseudonymous spokesperson; raised $142M total per rep"
+      }
+     ],
+     "xHandle": "SmokeyTheBera",
+     "xUrl": "https://x.com/SmokeyTheBera",
+     "photo": "https://unavatar.io/x/SmokeyTheBera",
+     "anonymous": true
     },
     {
      "name": "Dev Bear",
      "role": "Co-founder",
      "education": "— pseudonymous",
      "priorWork": "Bong Bears co-creator",
-     "trackRecord": [
-      "https://avoid.net/berachain/audit"
-     ]
+     "trackRecord": "Berachain co-founder (pseudonymous)",
+     "xHandle": "itsdevbear",
+     "xUrl": "https://x.com/itsdevbear",
+     "photo": "https://unavatar.io/x/itsdevbear",
+     "anonymous": true
     },
     {
      "name": "Homme Bera",
@@ -12077,7 +15796,18 @@
      "trackRecord": "Named in four-person founding team",
      "sources": [
       "https://www.ainvest.com/news/berachain-evm-l1-mainnet-launches-pol-consensus-triple-token-system-unveiled-2502"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Berachain",
+       "domain": "berachain.com",
+       "match": "Named in four-person founding team"
+      }
+     ],
+     "xHandle": "homme0x",
+     "xUrl": "https://x.com/homme0x",
+     "photo": "https://unavatar.io/x/homme0x",
+     "anonymous": true
     },
     {
      "name": "Papa Bear",
@@ -12086,7 +15816,15 @@
      "trackRecord": "Named in four-person founding team",
      "sources": [
       "https://www.ainvest.com/news/berachain-evm-l1-mainnet-launches-pol-consensus-triple-token-system-unveiled-2502"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "Berachain",
+       "domain": "berachain.com",
+       "match": "Named in four-person founding team"
+      }
+     ],
+     "anonymous": true
     }
    ],
    "profileSources": [
@@ -12126,7 +15864,22 @@
      "sources": [
       "https://www.onchainatlas.org/story-protocol/history/",
       "https://startup.genisisiq.com/story-protocol-fa508f/"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of Oxford",
+       "domain": "ox.ac.uk",
+       "match": "BA Oxford per secondary"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Radish Fiction",
+       "domain": "radishfiction.com",
+       "match": "Co-founded Radish Fiction, acquired by Kakao ~$440M 2021"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/s-y-seung-yoon-lee-8205a444"
     },
     {
      "name": "Jason Zhao",
@@ -12135,7 +15888,24 @@
      "trackRecord": "Protocol lead",
      "sources": [
       "https://www.onchainatlas.org/story-protocol/history/"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Google DeepMind",
+       "domain": "deepmind.google",
+       "match": "AI research/product at Google DeepMind"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Story Protocol",
+       "domain": "story.foundation",
+       "match": "Protocol lead"
+      }
+     ],
+     "xHandle": "jasonjzhao",
+     "xUrl": "https://x.com/jasonjzhao",
+     "photo": "https://unavatar.io/x/jasonjzhao"
     },
     {
      "name": "Jason Levy",
@@ -12145,7 +15915,17 @@
      "sources": [
       "https://www.onchainatlas.org/story-protocol/history/",
       "https://startup.genisisiq.com/story-protocol-fa508f/"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Pocket Gems",
+       "domain": "pocketgems.com",
+       "match": "Executive Pocket Gems; roles Apple and Amazon"
+      }
+     ],
+     "xHandle": "JasonLLevy",
+     "xUrl": "https://x.com/JasonLLevy",
+     "photo": "https://unavatar.io/x/JasonLLevy"
     }
    ],
    "profileSources": [
@@ -12186,7 +15966,31 @@
      "sources": [
       "https://www.bybit.com/en/wiki/article/pi-network-mobile-mining-2025-mainnet/",
       "https://www.bitgetapp.com/news/detail/12560605215370"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Stanford University",
+       "domain": "stanford.edu",
+       "match": "PhD Computer Science Stanford University"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Stanford University",
+       "domain": "stanford.edu",
+       "match": "Stanford instructor distributed systems/decentralized apps; "
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Pi Network",
+       "domain": "minepi.com",
+       "match": "Designed Pi technical architecture"
+      }
+     ],
+     "xHandle": "nkokkalis",
+     "xUrl": "https://x.com/nkokkalis",
+     "photo": "https://unavatar.io/x/nkokkalis"
     },
     {
      "name": "Chengdiao Fan",
@@ -12196,7 +16000,24 @@
      "trackRecord": "Product lead",
      "sources": [
       "https://www.bybit.com/en/wiki/article/pi-network-mobile-mining-2025-mainnet/"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "Stanford University",
+       "domain": "stanford.edu",
+       "match": "PhD Computational Anthropology Stanford University"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Pi Network",
+       "domain": "minepi.com",
+       "match": "Product lead"
+      }
+     ],
+     "xHandle": "chengdiao",
+     "xUrl": "https://x.com/chengdiao",
+     "photo": "https://unavatar.io/x/chengdiao"
     }
    ],
    "profileSources": [
@@ -12237,7 +16058,30 @@
      "sources": [
       "https://coinstats.app/ai/a/fundamental-analysis-aster-2",
       "https://www.thecrypto.wiki/exchanges/aster"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Binance",
+       "domain": "binance.com",
+       "match": "Traditional finance HFT infrastructure and Binance project m"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "APX Finance",
+       "domain": "apx.finance",
+       "match": "Led merged Astherus+APX Finance relaunch as Aster Mar 2025"
+      },
+      {
+       "name": "Aster",
+       "domain": "asterdex.com",
+       "match": "Led merged Astherus+APX Finance relaunch as Aster Mar 2025"
+      }
+     ],
+     "xHandle": "Leonard_Aster",
+     "xUrl": "https://x.com/Leonard_Aster",
+     "photo": "https://unavatar.io/x/Leonard_Aster",
+     "anonymous": true
     }
    ],
    "profileSources": [
@@ -12276,7 +16120,35 @@
      "sources": [
       "https://altfins.com/crypto-screener/xpl-plasma",
       "https://stablecoininsider.org/paul-faecks-plasma/"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Alloy",
+       "domain": "alloy.capital",
+       "match": "Co-founder/CEO Alloy; research analyst Deribit 2020-21 per s"
+      },
+      {
+       "name": "Deribit",
+       "domain": "deribit.com",
+       "match": "Co-founder/CEO Alloy; research analyst Deribit 2020-21 per s"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Alloy",
+       "domain": "alloy.capital",
+       "match": "Alloy raised $3M pre-seed 2022"
+      },
+      {
+       "name": "Plasma",
+       "domain": "plasma.to",
+       "match": "Plasma public sale $373M commitments Jul 2025"
+      }
+     ],
+     "xHandle": "pauliepunt",
+     "xUrl": "https://x.com/pauliepunt",
+     "photo": "https://unavatar.io/x/pauliepunt",
+     "linkedinUrl": "https://www.linkedin.com/in/paul-f-540895a4"
     },
     {
      "name": "Christian Angermayer",
@@ -12286,7 +16158,24 @@
      "sources": [
       "https://altfins.com/crypto-screener/xpl-plasma",
       "https://levex.com/en/blog/plasma-xpl-guide"
-     ]
+     ],
+     "priorOrgs": [
+      {
+       "name": "Apeiron Investment Group",
+       "domain": "apeiron-investments.com",
+       "match": "Runs Apeiron Investment Group family office"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "Plasma",
+       "domain": "plasma.to",
+       "match": "Investor co-founder per altFINS/LeveX"
+      }
+     ],
+     "xHandle": "C_Angermayer",
+     "xUrl": "https://x.com/C_Angermayer",
+     "photo": "https://unavatar.io/x/C_Angermayer"
     }
    ],
    "profileSources": [
@@ -12325,6 +16214,18 @@
      "sources": [
       "https://thedispatch.com/article/trump-family-world-liberty-financial-crypto-tokens/",
       "https://decentralized-finance.io/article/world-liberty-financial/"
+     ],
+     "trackOrgs": [
+      {
+       "name": "World Liberty Financial",
+       "domain": "worldlibertyfinancial.com",
+       "match": "Executive officer/director per Oct 2024 SEC filing"
+      },
+      {
+       "name": "U.S. Securities and Exchange Commission (SEC)",
+       "domain": "sec.gov",
+       "match": "Executive officer/director per Oct 2024 SEC filing"
+      }
      ]
     },
     {
@@ -12334,6 +16235,18 @@
      "trackRecord": "Executive officer/director per SEC filing",
      "sources": [
       "https://thedispatch.com/article/trump-family-world-liberty-financial-crypto-tokens/"
+     ],
+     "trackOrgs": [
+      {
+       "name": "World Liberty Financial",
+       "domain": "worldlibertyfinancial.com",
+       "match": "Executive officer/director per SEC filing"
+      },
+      {
+       "name": "U.S. Securities and Exchange Commission (SEC)",
+       "domain": "sec.gov",
+       "match": "Executive officer/director per SEC filing"
+      }
      ]
     },
     {
@@ -12344,7 +16257,17 @@
      "sources": [
       "https://coinstats.app/ai/a/fundamental-analysis-world-liberty-financial",
       "https://en.wikipedia.org/wiki/World_Liberty_Financial"
-     ]
+     ],
+     "trackOrgs": [
+      {
+       "name": "World Liberty Financial",
+       "domain": "worldlibertyfinancial.com",
+       "match": "Runs company per reports"
+      }
+     ],
+     "xHandle": "ZachWitkoff",
+     "xUrl": "https://x.com/ZachWitkoff",
+     "photo": "https://unavatar.io/x/ZachWitkoff"
     },
     {
      "name": "Alex Witkoff",
@@ -12353,6 +16276,13 @@
      "trackRecord": "Listed co-founder",
      "sources": [
       "https://en.wikipedia.org/wiki/World_Liberty_Financial"
+     ],
+     "trackOrgs": [
+      {
+       "name": "World Liberty Financial",
+       "domain": "worldlibertyfinancial.com",
+       "match": "Listed co-founder"
+      }
      ]
     }
    ],
@@ -12394,7 +16324,24 @@
      "sources": [
       "https://sequoiacap.com/article/bryan-pellegrino-spotlight-layerzero",
       "https://en.wikipedia.org/wiki/LayerZero_Labs"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of New Hampshire",
+       "domain": "unh.edu",
+       "match": "Computer Science University of New Hampshire (2008 per profi"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "Major League Baseball",
+       "domain": "mlb.com",
+       "match": "ML tool sold to MLB teams"
+      }
+     ],
+     "xHandle": "PrimordialAA",
+     "xUrl": "https://x.com/PrimordialAA",
+     "photo": "https://unavatar.io/x/PrimordialAA"
     },
     {
      "name": "Ryan Zarick",
@@ -12405,7 +16352,29 @@
      "sources": [
       "https://www.iq.wiki/wiki/ryan-zarick",
       "https://en.wikipedia.org/wiki/LayerZero_Labs"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of New Hampshire",
+       "domain": "unh.edu",
+       "match": "BS CS 2009, MS CS 2011 University of New Hampshire"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "UNH InterOperability Lab",
+       "domain": "unh.edu",
+       "match": "UNH InterOperability Lab"
+      }
+     ],
+     "trackOrgs": [
+      {
+       "name": "LayerZero",
+       "domain": "layerzero.network",
+       "match": "OFT standard engineering"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/ryanzarick"
     },
     {
      "name": "Caleb Banister",
@@ -12416,7 +16385,22 @@
      "sources": [
       "https://teletype.in/@chainbaseintern/p6uDBz7LSIb",
       "https://en.wikipedia.org/wiki/LayerZero_Labs"
-     ]
+     ],
+     "educationOrgs": [
+      {
+       "name": "University of New Hampshire",
+       "domain": "unh.edu",
+       "match": "Computer Science University of New Hampshire"
+      }
+     ],
+     "priorOrgs": [
+      {
+       "name": "UNH InterOperability Lab",
+       "domain": "unh.edu",
+       "match": "Software developer UNH Interoperability Lab"
+      }
+     ],
+     "linkedinUrl": "https://www.linkedin.com/in/caleb-banister-240b1142"
     }
    ],
    "profileSources": [
@@ -12458,6 +16442,18 @@
      "sources": [
       "https://www.okx.com/learn/what-is-dymension",
       "https://assets-cms.kraken.com/files/51n36hrp/facade/522d3a26ac518df9de033f47e176f9778082590a.pdf"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Dymension",
+       "domain": "dymension.xyz",
+       "match": "Founded Dymension 2022"
+      },
+      {
+       "name": "Dymension",
+       "domain": "dymension.xyz",
+       "match": "$6.7M seed Feb 2023"
+      }
      ]
     },
     {
@@ -12466,6 +16462,13 @@
      "trackRecord": "Co-founded Apr 2022",
      "sources": [
       "https://assets-cms.kraken.com/files/51n36hrp/facade/522d3a26ac518df9de033f47e176f9778082590a.pdf"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Dymension",
+       "domain": "dymension.xyz",
+       "match": "Co-founded Apr 2022"
+      }
      ]
     },
     {
@@ -12475,6 +16478,13 @@
      "sources": [
       "https://www.htx.com/tokens/DYM",
       "https://www.gate.com/learn/articles/lego-components-for-modular-blockchain-dymension/1854"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Dymension",
+       "domain": "dymension.xyz",
+       "match": "Listed founding team 2022 — discrepancy vs Barry Kuts list f"
+      }
      ]
     },
     {
@@ -12483,6 +16493,13 @@
      "trackRecord": "Listed founding team 2022",
      "sources": [
       "https://www.htx.com/tokens/DYM"
+     ],
+     "trackOrgs": [
+      {
+       "name": "Dymension",
+       "domain": "dymension.xyz",
+       "match": "Listed founding team 2022"
+      }
      ]
     }
    ],
