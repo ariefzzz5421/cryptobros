@@ -28,6 +28,10 @@ export function ensurePriceChartCss() {
 .price-wrap.loading .price-svg{opacity:.35}
 .price-yaxis{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);background:linear-gradient(90deg,var(--surface) 84%,transparent)}
 .price-yaxis span{position:absolute;right:8px;transform:translateY(-50%);white-space:nowrap;text-align:right}
+.price-axis-tag{position:absolute;left:0;top:0;z-index:4;pointer-events:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.price-axis-tag span{position:absolute;right:5px;transform:translateY(-50%);white-space:nowrap;background:var(--tag-bg,#26a17b);color:#fff;font-size:11.5px;font-weight:800;line-height:1;padding:5px 7px;border-radius:6px;box-shadow:0 4px 14px rgb(0 0 0/.35);opacity:0;transition:opacity .12s ease}
+.price-axis-tag span::after{content:'';position:absolute;left:100%;top:50%;transform:translateY(-50%);border:5px solid transparent;border-right:0;border-left-color:var(--tag-bg,#26a17b)}
+.price-axis-tag.on span{opacity:1}
 .price-svg{width:100%;height:auto;display:block;touch-action:pan-x pan-y;cursor:grab;outline:none}
 .price-svg:focus-visible{outline:2px solid #3B82F6;outline-offset:2px;border-radius:8px}
 .price-tip{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;line-height:1.45;white-space:nowrap;opacity:0;transition:opacity .12s ease;box-shadow:0 8px 24px rgb(0 0 0/.45)}
@@ -140,6 +144,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       <circle class="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5"></circle>
     </svg>
     <div class="price-yaxis" aria-hidden="true" style="width:${L}px;height:${H}px"></div>
+    <div class="price-axis-tag" aria-hidden="true" style="width:${L}px;height:${H}px"><span></span></div>
     <div class="price-now-chip" aria-hidden="true">${image ? `<img src="${esc(image)}" alt="">` : ''}${fmtPrice(pts[pts.length - 1][1])}</div>
     <div class="price-tip" aria-hidden="true"></div>
   </div>${launch && Number.isFinite(launch.timeMs) && launch.timeMs < x0 ? `<span class="price-launch-note">Launched ${new Date(launch.timeMs).toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})} · chart starts ${new Date(x0).toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})}</span>` : ''}`;
@@ -154,7 +159,8 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   });
   const gridEl = box.querySelector('.price-grid'), xEl = box.querySelector('.price-xlabels');
   const yAxisEl = box.querySelector('.price-yaxis');
-  const pinAxis = () => { if (yAxisEl && wrapEl) yAxisEl.style.transform = `translateX(${wrapEl.scrollLeft}px)`; };
+  const axisTag = box.querySelector('.price-axis-tag'), axisTagText = axisTag?.querySelector('span');
+  const pinAxis = () => { if (wrapEl) { const t = `translateX(${wrapEl.scrollLeft}px)`; if (yAxisEl) yAxisEl.style.transform = t; if (axisTag) axisTag.style.transform = t; } };
   let scrollEndT = null;
   if (wrapEl) wrapEl.addEventListener('scroll', () => {
     pinAxis();
@@ -201,6 +207,17 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     const cxp = clamp(X(p[0]), L, W - R), cyp = clamp(Y(p[1]), T, H - B);
     cv.setAttribute('x1', cxp.toFixed(1)); cv.setAttribute('x2', cxp.toFixed(1));
     ch.setAttribute('y1', cyp.toFixed(1)); ch.setAttribute('y2', cyp.toFixed(1));
+    /* Live price label pinned on the left axis, exactly level
+       with the clicked/scrubbed point (crosshair height), in the
+       trend colour; hides when inspection ends. */
+    if (axisTag && axisTagText) {
+      if (withTip) {
+        axisTagText.textContent = fmtAxisPrice(p[1], y1 - y0);
+        axisTagText.style.top = cyp.toFixed(1) + 'px';
+        axisTagText.style.setProperty('--tag-bg', pts[pts.length - 1][1] >= pts[0][1] ? '#26a17b' : '#f6465d');
+        axisTag.classList.add('on'); pinAxis();
+      } else axisTag.classList.remove('on');
+    }
     if (withTip) {
       const r = svg.getBoundingClientRect();
       tip.innerHTML = `<b>${fmtPrice(p[1])}</b><span>${fmtDate(p[0], true)} · </span><span class="${chg >= 0 ? 'pct-up' : 'pct-down'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
@@ -345,7 +362,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
       pinchStart = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mid: (a.x + b.x) / 2, vx0, vx1 };
-      panStart = null; tip.classList.remove('on');
+      panStart = null; tip.classList.remove('on'); axisTag?.classList.remove('on');
     } else { panStart = { x: e.clientX, vx0, vx1, moved: false }; scrub(e); }
   });
   svg.addEventListener('pointermove', e => {
@@ -408,7 +425,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pulse = box.querySelector('.price-peak-pulse');
     const land = () => {
-      idx = bestI; update(); show(bestI, true); setTimeout(() => tip.classList.remove('on'), 2800);
+      idx = bestI; update(); show(bestI, true); setTimeout(() => { tip.classList.remove('on'); axisTag?.classList.remove('on'); }, 2800);
       if (pulse && !reduced) {
         pulse.setAttribute('stroke', pulseColor || '#8b5cf6');
         pulse.setAttribute('cx', clamp(X(best[0]), L, W - R).toFixed(1)); pulse.setAttribute('cy', clamp(Y(best[1]), T, H - B).toFixed(1));
