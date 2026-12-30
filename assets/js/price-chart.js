@@ -201,15 +201,27 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     };
     const vertexNear = t => pts.reduce((b, p) => Math.abs(p[0] - t) < Math.abs(b[0] - t) ? p : b, pts[0]);
     const inView = p => p && p[0] >= vx0 && p[0] <= vx1;
-    const peakV = peak?.label && Number.isFinite(peak.timeMs) ? vertexMax(peak.timeMs, 15 * DAY, 62 * DAY) : null;
+    /* Peak window can be empty when the snapshot series starts
+       years after the peak (POL/THETA/OM/FTT/HBAR/REP/WBT/CFX/XDC):
+       fall back to the vertex nearest in time to the peak date so
+       the Peak box + flyover exist on every case, never a dead
+       button. The box label still carries the sourced peak year. */
+    const peakV = peak?.label && Number.isFinite(peak.timeMs)
+      ? (vertexMax(peak.timeMs, 15 * DAY, 62 * DAY) || vertexNear(peak.timeMs)) : null;
     const athV = ath && Number.isFinite(ath.timeMs) && Number.isFinite(ath.value) ? vertexNear(ath.timeMs) : null;
-    /* In view by the milestone's own date, not the snapped
-       vertex: a 2021 ATH must not render on a 2022-start series
-       window (it did, labelled with the wrong year). */
+    /* ATH vertex is exact (inserted), so its own date gates it.
+       Launch/Peak often predate the snapshot series (Launch box
+       showed on only 15/137 cases in MAX): their dot sits on the
+       first/nearest real vertex, so in MAX (default + flyover)
+       the box shows whenever that vertex is in view, labelled
+       with the sourced milestone year. In shorter ranges the
+       milestone's own date must be in view, so a 2013 launch
+       never renders on a 30D window. */
     const timeIn = t => Number.isFinite(t) && t >= vx0 && t <= vx1;
-    const peakIn = inView(peakV) && timeIn(peak?.timeMs), athIn = inView(athV) && timeIn(ath?.timeMs);
+    const mileIn = t => timeIn(t) || label === 'MAX';
+    const peakIn = inView(peakV) && mileIn(peak?.timeMs), athIn = inView(athV) && timeIn(ath?.timeMs);
     const launchV = launch && Number.isFinite(launch.timeMs) ? (pts.find(p => p[0] >= launch.timeMs) || (launch.timeMs > x1 ? null : pts[0])) : null;
-    const launchIn = inView(launchV) && timeIn(launch?.timeMs);
+    const launchIn = inView(launchV) && mileIn(launch?.timeMs);
     const launchText = launchIn ? `Launch · ${new Date(launch.timeMs).getUTCFullYear()}` : '';
     const peakText = peakIn ? String(peak.label).replace(/^Peak\s+/i, 'Peak MCap ') + ' · ' + new Date(peak.timeMs).getUTCFullYear() : '';
     const athText = athIn ? `ATH ${fmtPrice(ath.value)} · ${new Date(ath.timeMs).getUTCFullYear()}` : '';
@@ -387,6 +399,8 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     if (!peak?.label || !Number.isFinite(peak.timeMs)) return false;
     let best = null, bestI = -1;
     pts.forEach((p, i) => { if (p[0] >= peak.timeMs - 15 * DAY && p[0] <= peak.timeMs + 62 * DAY && (!best || p[1] > best[1])) { best = p; bestI = i; } });
+    if (!best) /* series starts after the peak window: nearest vertex in time, same fallback as the marker */
+      pts.forEach((p, i) => { if (!best || Math.abs(p[0] - peak.timeMs) < Math.abs(best[0] - peak.timeMs)) { best = p; bestI = i; } });
     return focusVertex(best, bestI, '#8b5cf6');
   };
   box._focusAth = () => {
