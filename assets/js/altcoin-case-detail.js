@@ -137,6 +137,14 @@ if (el && raw) {
 .alt-peak-fly:hover,.alt-peak-fly:focus-visible{background:rgba(139,92,246,.16);transform:translateY(-1px) scale(1.06);outline:none}
 .alt-peak-fly:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.alt-peak-fly{transition:none}}
+/* Flyover bar below the price readout: divided titled columns */
+.alt-fly-bar{display:flex;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:8px 0 12px;background:var(--surface,#11141B)}
+.alt-fly-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 6px 12px;text-align:center}
+.alt-fly-col+.alt-fly-col{border-left:1px solid var(--border)}
+.alt-fly-col small{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.alt-fly-col small svg{width:13px;height:13px;flex:none}
+.alt-fly-col .alt-peak-fly{margin-left:0}
+@media(max-width:420px){.alt-fly-col small{font-size:9.5px;letter-spacing:.04em;gap:4px}.alt-fly-col{padding:10px 3px 11px}}
 .alt-tf-bar{display:flex;gap:6px;margin:0 0 12px}
 .alt-tf-bar button{flex:1;padding:9px 0;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:750;cursor:pointer;font-variant-numeric:tabular-nums}
 .alt-tf-bar button.is-active{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
@@ -195,10 +203,20 @@ if (el && raw) {
       ${p.coingeckoId ? `<div class="alt-fly-row"><small>${icon(ICONS.trophy)}PRICE ALL-TIME HIGH</small><div class="alt-price-val"><strong id="altAthPrice">${athVal()}</strong><button type="button" class="alt-peak-fly is-ath" id="altAthFly" aria-label="Fly to price all-time high on chart" title="Fly to ATH on chart">${icon(ICONS.target)}</button></div></div>` : ''}
       ${launchDate ? `<div class="alt-fly-row"><small>${icon(ICONS.rocket)}Launch</small><div class="alt-price-val"><strong>${esc(fmtParenDate(launchDate))}</strong>${p.coingeckoId ? `<button type="button" class="alt-peak-fly is-launch" id="altLaunchFly" aria-label="Fly to launch on chart" title="Fly to Launch on chart">${icon(ICONS.target)}</button>` : ''}</div></div>` : ''}
     </div>`;
+  /* Extra flyover bar below the readout (originals above stay):
+     one divided, titled column per available flyover. */
+  const flyCols = [
+    { key: '_focusNow', title: 'Now', cls: 'is-now', ic: ICONS.pulse, show: !!p.coingeckoId, label: 'Fly to current price on chart' },
+    { key: '_focusPeak', title: 'Peak', cls: '', ic: ICONS.peak, show: !!(p.coingeckoId && p.peakDate && p.peakMarketCapUsd), label: 'Fly to Peak market cap on chart' },
+    { key: '_focusAth', title: 'ATH', cls: 'is-ath', ic: ICONS.trophy, show: !!p.coingeckoId, label: 'Fly to price all-time high on chart' },
+    { key: '_focusLaunch', title: 'Launch', cls: 'is-launch', ic: ICONS.rocket, show: !!(p.coingeckoId && launchDate), label: 'Fly to launch on chart' },
+  ].filter(c => c.show);
+  const flyBar = flyCols.length ? `<div class="alt-fly-bar" role="group" aria-label="Fly to chart point">${flyCols.map(c => `<div class="alt-fly-col"><small>${icon(c.ic)}${c.title}</small><button type="button" class="alt-peak-fly ${c.cls}" data-fly="${c.key}" aria-label="${c.label}" title="${c.label}">${icon(ICONS.target)}</button></div>`).join('')}</div>` : '';
   ensurePriceChartCss();
   const priceHtml = p.coingeckoId
     ? `<section class="panel doc-section">${priceSummary}<div class="chart-head"><h2>Price history</h2><label class="range-select"><span class="sr-only">Price timeframe</span><select id="altTfSelect" aria-label="Price timeframe"><option value="7">1W</option><option value="30">30D</option><option value="90">90D</option><option value="365">1Y</option><option value="1825">5Y</option><option value="max" selected>MAX</option></select></label></div>
       <p class="readout" id="altPriceReadout">—</p>
+      ${flyBar}
       <div id="altPriceChart"><p class="panel-sub">Loading snapshot…</p></div>
       <p class="panel-sub" id="altPriceSource"></p></section>`
     : `<section class="panel doc-section">${priceSummary}<h2>Price history</h2>
@@ -320,6 +338,7 @@ if (el && raw) {
       chartEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       setTimeout(() => chartEl[fn]?.(), 520);
     };
+    document.querySelectorAll('[data-fly]').forEach(b => b.addEventListener('click', flyTo(b.dataset.fly)));
     document.getElementById('altPeakFly')?.addEventListener('click', flyTo('_focusPeak'));
     document.getElementById('altAthFly')?.addEventListener('click', flyTo('_focusAth'));
     document.getElementById('altLaunchFly')?.addEventListener('click', flyTo('_focusLaunch'));
