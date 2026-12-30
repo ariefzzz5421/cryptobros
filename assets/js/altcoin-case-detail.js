@@ -91,9 +91,9 @@ if (el && raw) {
     style.textContent = `
 .alt-tok-section{padding-top:26px;padding-bottom:26px}.alt-tok-section .alt-tok-title{display:block;text-align:center;margin:0 auto 10px!important;width:100%!important;max-width:none!important}
 .alt-tok-wrap{display:grid;justify-items:center;gap:22px;text-align:center;max-width:640px;margin:0 auto;width:100%}
-.alt-tok-pie{width:220px;height:220px;display:block;margin:4px auto 0}
+.alt-tok-pie{width:220px;height:220px;display:block;margin:4px auto 0;outline:none}.alt-tok-pie:focus,.alt-tok-pie:focus-visible,.alt-pie-seg:focus,.alt-pie-seg:focus-visible,.alt-tok-legend li:focus,.alt-tok-legend li:focus-visible{outline:none}
 .alt-pie-seg{cursor:pointer;transition:opacity .35s ease,stroke-width .35s ease}
-.alt-pie-seg.is-active{stroke-width:38}
+.alt-pie-seg.is-active{stroke-width:38}.alt-pie-seg.is-held{stroke-width:42;filter:brightness(1.18) drop-shadow(0 0 6px rgba(255,255,255,.35))}.alt-pie-hatch{pointer-events:none;opacity:0;transition:opacity .3s ease}.alt-pie-hatch.is-held{opacity:1}
 #altPieCenter{font-variant-numeric:tabular-nums;transform-box:fill-box;transform-origin:center;transition:opacity .22s ease,transform .22s ease}
 #altPieCenter.is-swapping{opacity:.3;transform:scale(.92)}
 @media(prefers-reduced-motion:reduce){.alt-pie-seg,#altPieCenter,.alt-tok-legend li{transition:none}}
@@ -157,7 +157,8 @@ if (el && raw) {
     let acc = 0; const R = 70, C = 2*Math.PI*R;
     const segs = p.tokenomics.map((t,i)=>{
       const frac = total ? t.pct/total : 0, dash = frac*C, off = -acc*C; acc += frac;
-      return `<circle class="alt-pie-seg" data-i="${i}" cx="90" cy="90" r="${R}" fill="none" stroke="${COLORS[i%COLORS.length]}" stroke-width="34" stroke-dasharray="${Math.max(dash-2,0)} ${C-dash+2}" stroke-dashoffset="${off}" transform="rotate(-90 90 90)"><title>${esc(t.label)}: ${t.pct}%</title></circle>`;
+      const dashAttr = `stroke-dasharray="${Math.max(dash-2,0)} ${C-dash+2}" stroke-dashoffset="${off}" transform="rotate(-90 90 90)"`;
+      return `<circle class="alt-pie-seg" data-i="${i}" cx="90" cy="90" r="${R}" fill="none" stroke="${COLORS[i%COLORS.length]}" stroke-width="34" ${dashAttr}><title>${esc(t.label)}: ${t.pct}%</title></circle><circle class="alt-pie-hatch" data-i="${i}" cx="90" cy="90" r="${R}" fill="none" stroke="url(#altPieHatch)" stroke-width="42" ${dashAttr}></circle>`;
     }).join('');
     const supply = p.tokenSupply || TOKEN_SUPPLY[p.coingeckoId];
     const fmtTokens = v => v == null ? null : (v>=1e9?(v/1e9).toFixed(2).replace(/\.?0+$/,'')+'B':v>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,'')+'M':v>=1e3?(v/1e3).toFixed(1).replace(/\.0$/,'')+'K':Math.round(v).toLocaleString('en-US'));
@@ -168,7 +169,7 @@ if (el && raw) {
     };
     const docs = p.tokenomicsDocs || TOKEN_DOCS[p.coingeckoId];
     html += `<section class="panel doc-section alt-tok-section"><h2 class="alt-tok-title">Tokenomics</h2>
-      <div class="alt-tok-wrap"><svg viewBox="0 0 180 180" class="alt-pie alt-tok-pie" role="img" aria-label="Token allocation pie">${segs}
+      <div class="alt-tok-wrap"><svg viewBox="0 0 180 180" class="alt-pie alt-tok-pie" role="img" aria-label="Token allocation pie"><defs><pattern id="altPieHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(255,255,255,.10)"/><rect width="2.4" height="6" fill="rgba(255,255,255,.55)"/></pattern></defs>${segs}
       <text id="altPieCenter" x="90" y="90" text-anchor="middle" dominant-baseline="central" fill="var(--ink)" font-size="21" font-weight="800">${total ? total.toFixed(total%1?1:0)+'%' : '—'}</text>
       </svg>
       <div class="alt-tok-readout" id="altTokReadout" aria-live="polite"></div>
@@ -245,12 +246,20 @@ if (el && raw) {
       el.querySelectorAll('.alt-pie-seg').forEach(s=>{ const on = i==null||+s.dataset.i===i;
         s.style.opacity = on ? 1 : .22; s.classList.toggle('is-active', i!=null&&+s.dataset.i===i); });
       el.querySelectorAll('.alt-pie-legend li').forEach(s=>s.classList.toggle('is-active', i!=null&&+s.dataset.i===i)); };
+    let held = null;
+    const applyHeld = () => {
+      el.querySelectorAll('.alt-pie-seg').forEach(s=>s.classList.toggle('is-held', held!=null&&+s.dataset.i===held));
+      el.querySelectorAll('.alt-pie-hatch').forEach(s=>s.classList.toggle('is-held', held!=null&&+s.dataset.i===held));
+    };
     el.querySelectorAll('.alt-pie-seg,.alt-pie-legend li').forEach(n=>{
       n.addEventListener('pointerenter',()=>set(+n.dataset.i));
-      n.addEventListener('click',()=>set(+n.dataset.i));
+      n.addEventListener('click',()=>{ held = +n.dataset.i; applyHeld(); set(held); });
       n.addEventListener('focus',()=>set(+n.dataset.i));
+      n.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); held=+n.dataset.i; applyHeld(); set(held); } });
     });
-    el.querySelector('.alt-tok-wrap')?.addEventListener('pointerleave',()=>set(null));
+    const wrap = el.querySelector('.alt-tok-wrap');
+    wrap?.addEventListener('pointerleave',()=>set(held));
+    wrap?.addEventListener('dblclick',e=>{ e.preventDefault(); held=null; applyHeld(); set(null); });
   }
 
   /* Price chart — snapshot-first: visitor loads read only the static
