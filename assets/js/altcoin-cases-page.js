@@ -99,21 +99,23 @@ function rows(){
 function chart(){
  const by={};DATA.forEach(r=>{const src=/^\d{4}/.test(r.crossedAt||'')?r.crossedAt:r.peakDate;const y=(src||'').slice(0,4);if(/^\d{4}$/.test(y))(by[y]=by[y]||[]).push(r)});
  const years=Object.keys(by).sort();let cum=0;const pts=years.map(y=>({y,v:cum+=by[y].length,n:by[y].length,coins:by[y]}));
- const max=Math.max(...pts.map(p=>p.v),1),W=900,H=342,P=56;
+ const max=Math.max(...pts.map(p=>p.v),1),W=900,H=342,P=56,PX=14;
  /* One column per year: equal bands with divider lines, point + labels
-    centered in their own column so nothing collides with neighbours. */
- const colW=(W-2*P)/Math.max(pts.length,1);
- const X=i=>P+colW*(i+.5),Y=v=>H-P-(v/max)*(H-2*P);
+    centered in their own column so nothing collides with neighbours.
+    PX is slim so columns use the side space; edge tabs keep a 17-unit
+    margin and never touch the outer column lines. */
+ const colW=(W-2*PX)/Math.max(pts.length,1);
+ const X=i=>PX+colW*(i+.5),Y=v=>H-P-(v/max)*(H-2*P);
  const line=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
- const cols=pts.map((p,i)=>`${i%2?`<rect x="${(P+colW*i).toFixed(1)}" y="${P-14}" width="${colW.toFixed(1)}" height="${H-2*P+14}" fill="var(--chart-1,#3b82f6)" opacity=".05"/>`:''}<line x1="${(P+colW*i).toFixed(1)}" y1="${P-14}" x2="${(P+colW*i).toFixed(1)}" y2="${H-P}" stroke="var(--border)" stroke-width="1.5"/>`).join('')
-  +`<line x1="${W-P}" y1="${P-14}" x2="${W-P}" y2="${H-P}" stroke="var(--border)" stroke-width="1.5"/>`
-  +`<line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="var(--axis,var(--border))" stroke-width="2"/>`;
+ const cols=pts.map((p,i)=>`${i%2?`<rect x="${(PX+colW*i).toFixed(1)}" y="${P-14}" width="${colW.toFixed(1)}" height="${H-2*P+14}" fill="var(--chart-1,#3b82f6)" opacity=".05"/>`:''}<line x1="${(PX+colW*i).toFixed(1)}" y1="${P-14}" x2="${(PX+colW*i).toFixed(1)}" y2="${H-P}" stroke="var(--border)" stroke-width="1.5"/>`).join('')
+  +`<line x1="${W-PX}" y1="${P-14}" x2="${W-PX}" y2="${H-P}" stroke="var(--border)" stroke-width="1.5"/>`
+  +`<line x1="${PX}" y1="${H-P}" x2="${W-PX}" y2="${H-P}" stroke="var(--axis,var(--border))" stroke-width="2"/>`;
  $('altChart').innerHTML=`<svg id="altChartSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative altcoins crossing one billion dollars by peak year" style="width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair">
  ${cols}
  <path d="${line} L${X(pts.length-1)},${H-P} L${X(0)},${H-P} Z" fill="var(--chart-1,#3b82f6)" opacity=".14"/>
  <path d="${line}" fill="none" stroke="var(--chart-1,#3b82f6)" stroke-width="4" stroke-linejoin="round"/>
  <line id="altChartGuide" y1="${P-8}" y2="${H-P}" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>
- ${pts.map((p,i)=>`<circle data-pt="${i}" cx="${X(i)}" cy="${Y(p.v)}" r="7" fill="var(--chart-1,#3b82f6)"><title>${p.y}: ${p.v} (+${p.n})</title></circle><g data-tab="${i}" style="cursor:pointer"><rect data-tab-box="${i}" x="${(P+colW*i+3).toFixed(1)}" y="${H-P+8}" width="${(colW-6).toFixed(1)}" height="42" rx="11" fill="var(--chart-1,#3b82f6)" fill-opacity=".1" stroke="var(--muted)" stroke-opacity=".45" stroke-width="2"/><text x="${X(i)}" y="${H-14}" text-anchor="middle" fill="var(--ink)" font-size="23" font-weight="800" letter-spacing=".2" textLength="${Math.min(52,colW-14).toFixed(1)}" lengthAdjust="spacingAndGlyphs">${p.y}</text></g><text x="${X(i)}" y="${Y(p.v)-18}" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="800">${p.v}</text>`).join('')}
+ ${pts.map((p,i)=>`<circle data-pt="${i}" cx="${X(i)}" cy="${Y(p.v)}" r="7" fill="var(--chart-1,#3b82f6)"><title>${p.y}: ${p.v} (+${p.n})</title></circle><g data-tab="${i}" style="cursor:pointer"><rect data-tab-box="${i}" x="${(PX+colW*i+3).toFixed(1)}" y="${H-P+8}" width="${(colW-6).toFixed(1)}" height="42" rx="11" fill="var(--chart-1,#3b82f6)" fill-opacity=".1" stroke="var(--muted)" stroke-opacity=".45" stroke-width="2"/><text x="${X(i)}" y="${H-14}" text-anchor="middle" fill="var(--ink)" font-size="23" font-weight="800" letter-spacing=".2" textLength="${Math.min(58,colW-14).toFixed(1)}" lengthAdjust="spacingAndGlyphs">${p.y}</text></g><text x="${X(i)}" y="${Y(p.v)-18}" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="800">${p.v}</text>`).join('')}
  <circle id="altChartDot" r="11" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity="0"/></svg>
  <div id="altChartTip" class="panel-sub" role="status" aria-live="polite" style="min-height:44px;padding-top:8px"></div>`;
  const svg=$('altChartSvg'),tip=$('altChartTip'),guide=$('altChartGuide'),dot=$('altChartDot');
