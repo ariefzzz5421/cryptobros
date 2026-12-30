@@ -344,6 +344,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     pts.forEach((p, i) => { if (Math.abs(p[0] - ath.timeMs) < Math.abs(pts[bestI][0] - ath.timeMs)) bestI = i; });
     return focusVertex(pts[bestI], bestI, '#f59e0b');
   };
+  box._focusNow = () => focusVertex(pts[pts.length - 1], pts.length - 1, '#38bdf8');
   box._focusLaunch = () => {
     if (!launch || !Number.isFinite(launch.timeMs)) return false;
     let bestI = pts.findIndex(p => p[0] >= launch.timeMs);

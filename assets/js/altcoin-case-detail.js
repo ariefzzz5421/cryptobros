@@ -130,6 +130,8 @@ if (el && raw) {
 .alt-peak-row .alt-price-val,.alt-fly-row .alt-price-val{justify-content:space-between}
 .alt-peak-fly.is-ath{color:#f59e0b}.alt-peak-fly.is-ath:hover,.alt-peak-fly.is-ath:focus-visible{background:rgba(245,158,11,.16)}
 .alt-peak-fly.is-launch{color:#22c55e}.alt-peak-fly.is-launch:hover,.alt-peak-fly.is-launch:focus-visible{background:rgba(34,197,94,.16)}
+.alt-peak-fly.is-now{color:#38bdf8}.alt-peak-fly.is-now:hover,.alt-peak-fly.is-now:focus-visible{background:rgba(56,189,248,.16)}
+.alt-price-live-row .alt-price-val{justify-content:flex-start}.alt-price-live-row .alt-peak-fly{margin-left:auto}
 .alt-peak-fly{margin-left:auto;flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border);background:transparent;color:#8b5cf6;cursor:pointer;transition:transform .25s ease,background .25s ease,color .25s ease}
 .alt-peak-fly svg{width:19px;height:19px}
 .alt-peak-fly:hover,.alt-peak-fly:focus-visible{background:rgba(139,92,246,.16);transform:translateY(-1px) scale(1.06);outline:none}
@@ -181,7 +183,7 @@ if (el && raw) {
   const athVal = () => `${price(p.athPriceUsd)}${p.athDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.athDate))})</span>` : ''}`;
   const cgSource = `<div class="alt-price-src"><a class="alt-source" href="https://www.coingecko.com" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coingecko.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span id="altPriceSrc">Source · CoinGecko</span></a></div>`;
   const priceSummary = `<div class="alt-price-summary">
-      <div class="alt-price-live-row"><small aria-label="Live price">${icon(ICONS.pulse)}</small><div class="alt-price-val">${tokenLogo ? `<img src="${esc(tokenLogo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<strong id="altLivePrice">${p.coingeckoId ? '…' : '—'}</strong><span id="altLiveChange" class="panel-sub"></span></div></div>
+      <div class="alt-price-live-row"><div class="alt-price-val">${tokenLogo ? `<img src="${esc(tokenLogo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<strong id="altLivePrice">${p.coingeckoId ? '…' : '—'}</strong><span id="altLiveChange" class="panel-sub"></span>${p.coingeckoId ? `<button type="button" class="alt-peak-fly is-now" id="altNowFly" aria-label="Fly to current price on chart" title="Fly to current price on chart">${icon(ICONS.target)}</button>` : ''}</div></div>
       <div class="alt-peak-row"><small>${icon(ICONS.peak)}Peak market cap</small><div class="alt-price-val"><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.peakDate))})</span>` : ''}</strong>${p.coingeckoId && p.peakDate && p.peakMarketCapUsd ? `<button type="button" class="alt-peak-fly" id="altPeakFly" aria-label="Fly to Peak market cap on chart" title="Fly to Peak on chart">${icon(ICONS.target)}</button>` : ''}</div></div>
       ${p.coingeckoId ? `<div class="alt-fly-row"><small>${icon(ICONS.trophy)}PRICE ALL-TIME HIGH</small><div class="alt-price-val"><strong id="altAthPrice">${athVal()}</strong><button type="button" class="alt-peak-fly is-ath" id="altAthFly" aria-label="Fly to price all-time high on chart" title="Fly to ATH on chart">${icon(ICONS.target)}</button></div></div>` : ''}
       ${launchDate ? `<div class="alt-fly-row"><small>${icon(ICONS.rocket)}Launch</small><div class="alt-price-val"><strong>${esc(fmtParenDate(launchDate))}</strong>${p.coingeckoId ? `<button type="button" class="alt-peak-fly is-launch" id="altLaunchFly" aria-label="Fly to launch on chart" title="Fly to Launch on chart">${icon(ICONS.target)}</button>` : ''}</div></div>` : ''}
@@ -308,6 +310,7 @@ if (el && raw) {
     document.getElementById('altPeakFly')?.addEventListener('click', flyTo('_focusPeak'));
     document.getElementById('altAthFly')?.addEventListener('click', flyTo('_focusAth'));
     document.getElementById('altLaunchFly')?.addEventListener('click', flyTo('_focusLaunch'));
+    document.getElementById('altNowFly')?.addEventListener('click', flyTo('_focusNow'));
   }
 }
 
