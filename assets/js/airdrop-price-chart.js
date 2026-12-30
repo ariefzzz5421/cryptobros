@@ -111,7 +111,8 @@ function fmtTick(value) {
   if (value >= 100) return `$${Math.round(value).toLocaleString(localeTag())}`;
   if (value >= 1) return `$${Number(value.toFixed(2))}`;
   if (value >= 0.01) return `$${Number(value.toFixed(4))}`;
-  return `$${Number(value.toPrecision(2))}`;
+  if (value >= 0.001) return `$${Number(value.toPrecision(2))}`;
+  return `$${value.toExponential(0)}`; /* $2e-5 fits the axis gutter */
 }
 
 function niceScale(max) {

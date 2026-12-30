@@ -96,7 +96,7 @@ export function renderCaseChart(holder, caseDef, m, weekly, tip) {
     const xx = x(t);
     root.append(svg('line', { x1: xx, x2: xx, y1: M.top, y2: M.top + ih, stroke: PALETTE.grid, 'stroke-width': 1 }));
     const lbl = svg('text', {
-      x: xx + 4, y: M.top + ih + 16, fill: PALETTE.ink2, 'font-size': 10,
+      x: Math.min(xx + 4, W - 34), y: M.top + ih + 16, fill: PALETTE.ink2, 'font-size': 10,
       style: 'font-variant-numeric: tabular-nums',
     });
     lbl.textContent = String(yr);
@@ -107,7 +107,7 @@ export function renderCaseChart(holder, caseDef, m, weekly, tip) {
       const d = new Date(r.t);
       if (d.getUTCDate() <= 7 && d.getUTCMonth() % 3 === 0) {
         const lbl = svg('text', {
-          x: x(r.t), y: M.top + ih + 16, 'text-anchor': 'middle', fill: PALETTE.ink2, 'font-size': 10,
+          x: Math.min(Math.max(x(r.t), M.left + 30), W - M.right - 30), y: M.top + ih + 16, 'text-anchor': 'middle', fill: PALETTE.ink2, 'font-size': 10,
         });
         lbl.textContent = `${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
         root.append(lbl);
@@ -131,9 +131,10 @@ export function renderCaseChart(holder, caseDef, m, weekly, tip) {
     : `Chart high ${fmtPrice(athRow.h)} · ${fmtDate(athRow.t)}`;
 
   root.append(svg('circle', { cx: athX, cy: athY, r: 4.5, fill: PALETTE.seq[12], stroke: PALETTE.plane, 'stroke-width': 2 }));
-  const anchorEnd = athX > M.left + iw * 0.6;
+  const athW = athLabel.length * 6.2; /* approx 11px label width */
+  const anchorEnd = athX + 9 + athW > W - 4;
   const athText = svg('text', {
-    x: anchorEnd ? athX - 9 : athX + 9,
+    x: anchorEnd ? Math.max(M.left + athW, athX - 9) : athX + 9,
     y: Math.max(M.top + 10, athY - 8),
     'text-anchor': anchorEnd ? 'end' : 'start',
     fill: PALETTE.ink, 'font-size': 11, 'font-weight': 600,

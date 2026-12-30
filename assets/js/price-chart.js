@@ -114,7 +114,10 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   const fmtAxisPrice = (v, range) => {
     if (!Number.isFinite(v)) return '—';
     const step = Math.abs(range) / 4;
-    const dec = step >= 1 ? 2 : step >= 0.01 ? 4 : step >= 0.0001 ? 6 : 8;
+    /* Compact axis labels: never wider than the left gutter
+       (BTC $97,000 not $97,000.00; micro prices $1.2e-5). */
+    if (Math.abs(v) > 0 && Math.abs(v) < 0.001) return '$' + v.toExponential(1).replace('e-', 'e-');
+    const dec = step >= 100 ? 0 : step >= 10 ? 1 : step >= 1 ? 2 : step >= 0.01 ? 4 : 6;
     return '$' + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   };
   box.innerHTML = `<div class="price-wrap">
@@ -181,8 +184,9 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
         `<span class="ro-sep">·</span><span class="ro-item ${upChg ? 'pct-up' : 'pct-down'}">${ic(upChg ? '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>' : '<path d="m3 7 6 6 4-4 8 8"/><path d="M15 17h6v-6"/>')}${upChg ? '+' : ''}${chg.toFixed(2)}% (${label})</span>`;
     }
     dot.setAttribute('cx', clamp(X(p[0]),L,W-R).toFixed(1)); dot.setAttribute('cy', clamp(Y(p[1]),T,H-B).toFixed(1)); mileEl.classList.toggle('scrubbing', !!withTip);
-    cv.setAttribute('x1', X(p[0]).toFixed(1)); cv.setAttribute('x2', X(p[0]).toFixed(1));
-    ch.setAttribute('y1', Y(p[1]).toFixed(1)); ch.setAttribute('y2', Y(p[1]).toFixed(1));
+    const cxp = clamp(X(p[0]), L, W - R), cyp = clamp(Y(p[1]), T, H - B);
+    cv.setAttribute('x1', cxp.toFixed(1)); cv.setAttribute('x2', cxp.toFixed(1));
+    ch.setAttribute('y1', cyp.toFixed(1)); ch.setAttribute('y2', cyp.toFixed(1));
     if (withTip) {
       const r = svg.getBoundingClientRect();
       tip.innerHTML = `<b>${fmtPrice(p[1])}</b><span>${fmtDate(p[0], true)} · </span><span class="${chg >= 0 ? 'pct-up' : 'pct-down'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
@@ -383,7 +387,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       idx = bestI; update(); show(bestI, true); setTimeout(() => tip.classList.remove('on'), 2800);
       if (pulse && !reduced) {
         pulse.setAttribute('stroke', pulseColor || '#8b5cf6');
-        pulse.setAttribute('cx', X(best[0]).toFixed(1)); pulse.setAttribute('cy', Y(best[1]).toFixed(1));
+        pulse.setAttribute('cx', clamp(X(best[0]), L, W - R).toFixed(1)); pulse.setAttribute('cy', clamp(Y(best[1]), T, H - B).toFixed(1));
         pulse.animate([{ r: 8, opacity: .95 }, { r: 34, opacity: 0 }], { duration: 950, easing: 'cubic-bezier(.2,.7,.3,1)', iterations: 2 });
       }
       const wrap = box.querySelector('.price-wrap');
