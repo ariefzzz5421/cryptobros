@@ -34,6 +34,7 @@ export function ensurePriceChartCss() {
 .price-tip span{color:var(--muted)}
 .price-now-chip{position:absolute;z-index:4;pointer-events:none;display:inline-flex;align-items:center;gap:6px;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:4px 10px 4px 5px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgb(0 0 0/.45)}
 .price-now-chip img{width:18px;height:18px;border-radius:50%;flex:none}
+.price-peak-pulse{fill:none;stroke:#8b5cf6;stroke-width:2.5;pointer-events:none;opacity:0}
 .chart-empty{display:grid;place-items:center;min-height:180px;text-align:center;color:var(--muted)}`;
   document.head.appendChild(st);
 }
@@ -59,13 +60,13 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   const plotW = W - L - R, plotH = H - T - B;
   const x0 = pts[0][0], x1 = pts[pts.length - 1][0], fullSpan = Math.max(1, x1 - x0);
   const viewKey = `${label}|${pts.length}|${x0}|${x1}`;
-  let vx0 = x0, vx1 = x1, y0 = 0, y1 = 1, idx = pts.length - 1;
+  let vx0 = x0, vx1 = x1, y0 = 0, y1 = 1, idx = pts.length - 1, padLeft = 0;
   if (box._priceView?.key === viewKey) { vx0 = box._priceView.vx0; vx1 = box._priceView.vx1; }
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const clampView = () => {
     if (!Number.isFinite(vx0) || !Number.isFinite(vx1) || vx1 <= vx0) { vx0 = x0; vx1 = x1; }
     const span = clamp(vx1 - vx0, fullSpan / 60, fullSpan);
-    vx0 = clamp(vx0, x0, x1 - span);
+    vx0 = clamp(vx0, x0 - padLeft, x1 - span);
     vx1 = vx0 + span;
     box._priceView = { key: viewKey, vx0, vx1 };
   };
@@ -94,6 +95,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       <line class="cross-v" y1="${T}" y2="${H - B}" style="stroke:var(--ink)" stroke-width="1" opacity="0.5"></line>
       <line class="cross-h" x1="${L}" x2="${W - R}" style="stroke:var(--ink)" stroke-width="1" opacity="0.3"></line>
       <circle class="price-now-halo" r="11" fill="none" stroke="${color}" stroke-width="1.5" opacity="0.55"></circle>
+      <circle class="price-peak-pulse" r="8"></circle>
       <circle class="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5"></circle>
     </svg>
     <div class="price-now-chip" aria-hidden="true">${image ? `<img src="${esc(image)}" alt="">` : ''}${fmtPrice(pts[pts.length - 1][1])}</div>
@@ -148,14 +150,14 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   };
   const update = () => {
     clampView();
-    const seg = [[vx0, valueAt(vx0)], ...pts.filter(p => p[0] > vx0 && p[0] < vx1), [vx1, valueAt(vx1)]];
+    const seg = [[Math.max(vx0, x0), valueAt(Math.max(vx0, x0))], ...pts.filter(p => p[0] > vx0 && p[0] < vx1), [Math.min(vx1, x1), valueAt(Math.min(vx1, x1))]];
     const ys = seg.map(p => p[1]);
     y0 = Math.min(...ys); y1 = Math.max(...ys);
     const padY = Math.max((y1 - y0) * 0.14, Math.abs(y1) * 0.002, 1e-9);
     y0 -= padY; y1 += padY;
     const d = seg.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
     lineEl.setAttribute('d', d);
-    areaEl.setAttribute('d', `${d} L${X(vx1).toFixed(1)} ${H - B} L${X(vx0).toFixed(1)} ${H - B} Z`);
+    areaEl.setAttribute('d', `${d} L${X(Math.min(vx1, x1)).toFixed(1)} ${H - B} L${X(Math.max(vx0, x0)).toFixed(1)} ${H - B} Z`);
     gridEl.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f).map(v =>
       `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--ink)" stroke-width="1" opacity="0.08"></line><text x="${L - 8}" y="${Y(v).toFixed(1)}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${fmtPrice(v)}</text>`).join('');
     const fractions = W < 440 ? [0, 0.5, 1] : [0, 0.33, 0.66, 1];
@@ -231,7 +233,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   };
   const pointers = new Map(); let panStart = null, pinchStart = null;
   svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.deltaY < 0 ? 0.82 : 1.22); }, { passive: false });
-  svg.addEventListener('dblclick', () => { vx0 = x0; vx1 = x1; idx = pts.length - 1; update(); });
+  svg.addEventListener('dblclick', () => { padLeft = 0; vx0 = x0; vx1 = x1; idx = pts.length - 1; update(); });
   svg.addEventListener('pointerdown', e => {
     if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -287,8 +289,46 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1, true); }
     if (e.key === '+' || e.key === '=') { e.preventDefault(); const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, 0.7); }
     if (e.key === '-') { e.preventDefault(); const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, 1.4); }
-    if (e.key === '0') { e.preventDefault(); vx0 = x0; vx1 = x1; idx = pts.length - 1; update(); }
+    if (e.key === '0') { e.preventDefault(); padLeft = 0; vx0 = x0; vx1 = x1; idx = pts.length - 1; update(); }
   });
+  /* Flyover: animate the view window to the exact Peak vertex,
+     land the scrub dot + tooltip on it, pulse a ring there. */
+  box._focusPeak = () => {
+    const DAY = 86400000;
+    if (!peak?.label || !Number.isFinite(peak.timeMs)) return false;
+    let best = null, bestI = -1;
+    pts.forEach((p, i) => { if (p[0] >= peak.timeMs - 15 * DAY && p[0] <= peak.timeMs + 62 * DAY && (!best || p[1] > best[1])) { best = p; bestI = i; } });
+    if (!best) return false;
+    const span = Math.max(fullSpan / 14, 120 * DAY);
+    padLeft = span * 0.5; /* Peak near series start still lands centre-frame */
+    const t0 = { vx0, vx1 };
+    let t1x0 = best[0] - span * 0.42; t1x0 = clamp(t1x0, x0 - padLeft, Math.max(x0 - padLeft, x1 - span));
+    const t1 = { vx0: t1x0, vx1: t1x0 + span };
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pulse = box.querySelector('.price-peak-pulse');
+    const land = () => {
+      idx = bestI; update(); show(bestI, true); setTimeout(() => tip.classList.remove('on'), 2800);
+      if (pulse && !reduced) {
+        pulse.setAttribute('cx', X(best[0]).toFixed(1)); pulse.setAttribute('cy', Y(best[1]).toFixed(1));
+        pulse.animate([{ r: 8, opacity: .95 }, { r: 34, opacity: 0 }], { duration: 950, easing: 'cubic-bezier(.2,.7,.3,1)', iterations: 2 });
+      }
+      const wrap = box.querySelector('.price-wrap');
+      if (wrap && wrap.scrollWidth > wrap.clientWidth) {
+        const r = svg.getBoundingClientRect();
+        wrap.scrollTo({ left: Math.max(0, X(best[0]) / W * r.width - wrap.clientWidth / 2), behavior: reduced ? 'auto' : 'smooth' });
+      }
+    };
+    if (reduced) { vx0 = t1.vx0; vx1 = t1.vx1; land(); return true; }
+    const start = performance.now(), dur = 950;
+    const step = now => {
+      const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
+      vx0 = t0.vx0 + (t1.vx0 - t0.vx0) * e; vx1 = t0.vx1 + (t1.vx1 - t0.vx1) * e;
+      idx = bestI; update();
+      if (k < 1) requestAnimationFrame(step); else land();
+    };
+    requestAnimationFrame(step);
+    return true;
+  };
   update();
   box._ro?.disconnect();
   let lastW = clientW;

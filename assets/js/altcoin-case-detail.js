@@ -89,22 +89,22 @@ if (el && raw) {
     const style = document.createElement('style');
     style.id = 'altFundCss';
     style.textContent = `
-.alt-tok-title{text-align:center}
-.alt-tok-wrap{display:grid;justify-items:center;gap:18px;text-align:center}
-.alt-tok-pie{width:220px;height:220px}
+.alt-tok-section{padding-top:26px;padding-bottom:26px}.alt-tok-section .alt-tok-title{display:block;text-align:center;margin:0 auto 10px!important;width:100%!important;max-width:none!important}
+.alt-tok-wrap{display:grid;justify-items:center;gap:22px;text-align:center;max-width:640px;margin:0 auto;width:100%}
+.alt-tok-pie{width:220px;height:220px;display:block;margin:4px auto 0}
 .alt-pie-seg{cursor:pointer;transition:opacity .35s ease,stroke-width .35s ease}
 .alt-pie-seg.is-active{stroke-width:38}
 #altPieCenter{font-variant-numeric:tabular-nums;transform-box:fill-box;transform-origin:center;transition:opacity .22s ease,transform .22s ease}
 #altPieCenter.is-swapping{opacity:.3;transform:scale(.92)}
 @media(prefers-reduced-motion:reduce){.alt-pie-seg,#altPieCenter,.alt-tok-legend li{transition:none}}
 .alt-tok-readout{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}.alt-tok-r-top{display:flex;align-items:center;gap:8px}.alt-tok-readout img{width:34px;height:34px;border-radius:50%;object-fit:cover}.alt-tok-readout .alt-tok-r-ticker{font-weight:800;font-size:17px}.alt-tok-readout .alt-tok-r-label{font-weight:750;font-size:17px;margin-top:5px}.alt-tok-readout .alt-tok-r-pct{font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.alt-tok-readout .alt-tok-r-amt{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:650}
-.alt-tok-legend{list-style:none;margin:0;padding:0;display:grid;gap:7px;width:100%;max-width:560px;text-align:left}
+.alt-tok-legend{list-style:none;margin:2px auto 0;padding:0;display:grid;gap:8px;width:100%;max-width:560px;text-align:left}
 .alt-tok-legend li{display:flex;align-items:center;gap:9px;cursor:pointer;padding:7px 10px;border-radius:10px;transition:background .3s ease,transform .3s ease}
 .alt-tok-legend li.is-active{background:var(--surface-2,#1c2333);transform:translateX(2px)}
 .alt-tok-legend .alt-tok-vals{margin-left:auto;text-align:right}
 .alt-tok-legend strong{display:block;font-variant-numeric:tabular-nums}
 .alt-tok-legend small{display:block;color:var(--muted);font-variant-numeric:tabular-nums}
-.alt-tok-src{display:flex;justify-content:center;margin-top:14px}
+.alt-tok-src{display:flex;justify-content:center;margin-top:18px}
 
 .alt-price-head{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;align-items:end;margin-bottom:10px}
 .alt-price-head>div{min-width:0}
@@ -127,6 +127,12 @@ if (el && raw) {
 .alt-price-summary .alt-price-live-row{background:rgba(100,116,139,.15)}
 .alt-price-summary small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
 .alt-price-summary small svg{width:14px;height:14px}
+.alt-peak-row .alt-price-val{justify-content:space-between}
+.alt-peak-fly{margin-left:auto;flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border);background:transparent;color:#8b5cf6;cursor:pointer;transition:transform .25s ease,background .25s ease,color .25s ease}
+.alt-peak-fly svg{width:19px;height:19px}
+.alt-peak-fly:hover,.alt-peak-fly:focus-visible{background:rgba(139,92,246,.16);transform:translateY(-1px) scale(1.06);outline:none}
+.alt-peak-fly:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.alt-peak-fly{transition:none}}
 .alt-tf-bar{display:flex;gap:6px;margin:0 0 12px}
 .alt-tf-bar button{flex:1;padding:9px 0;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:750;cursor:pointer;font-variant-numeric:tabular-nums}
 .alt-tf-bar button.is-active{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
@@ -157,7 +163,7 @@ if (el && raw) {
       return '';
     };
     const docs = p.tokenomicsDocs || TOKEN_DOCS[p.coingeckoId];
-    html += `<section class="panel doc-section"><h2 class="alt-tok-title">Tokenomics</h2>
+    html += `<section class="panel doc-section alt-tok-section"><h2 class="alt-tok-title">Tokenomics</h2>
       <div class="alt-tok-wrap"><svg viewBox="0 0 180 180" class="alt-pie alt-tok-pie" role="img" aria-label="Token allocation pie">${segs}
       <text id="altPieCenter" x="90" y="90" text-anchor="middle" dominant-baseline="central" fill="var(--ink)" font-size="21" font-weight="800">${total ? total.toFixed(total%1?1:0)+'%' : '—'}</text>
       </svg>
@@ -172,8 +178,8 @@ if (el && raw) {
   const athVal = () => `${price(p.athPriceUsd)}${p.athDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.athDate))})</span>` : ''}`;
   const cgSource = `<div class="alt-price-src"><a class="alt-source" href="https://www.coingecko.com" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coingecko.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span id="altPriceSrc">Source · CoinGecko</span></a></div>`;
   const priceSummary = `<div class="alt-price-summary">
-      <div class="alt-price-live-row"><small><span class="alt-live-dot"></span>${icon(ICONS.pulse)}Live</small><div class="alt-price-val">${tokenLogo ? `<img src="${esc(tokenLogo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<strong id="altLivePrice">${p.coingeckoId ? '…' : '—'}</strong><span id="altLiveChange" class="panel-sub"></span></div></div>
-      <div><small>${icon(ICONS.peak)}Peak market cap</small><div class="alt-price-val"><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.peakDate))})</span>` : ''}</strong></div></div>
+      <div class="alt-price-live-row"><small aria-label="Live price">${icon(ICONS.pulse)}</small><div class="alt-price-val">${tokenLogo ? `<img src="${esc(tokenLogo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<strong id="altLivePrice">${p.coingeckoId ? '…' : '—'}</strong><span id="altLiveChange" class="panel-sub"></span></div></div>
+      <div class="alt-peak-row"><small>${icon(ICONS.peak)}Peak market cap</small><div class="alt-price-val"><strong>${fmtMcap(p.peakMarketCapUsd)}${p.peakDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.peakDate))})</span>` : ''}</strong>${p.coingeckoId && p.peakDate && p.peakMarketCapUsd ? `<button type="button" class="alt-peak-fly" id="altPeakFly" aria-label="Fly to Peak market cap on chart" title="Fly to Peak on chart">${icon(ICONS.target)}</button>` : ''}</div></div>
       ${p.coingeckoId ? `<div><small>${icon(ICONS.trophy)}PRICE ALL-TIME HIGH</small><div class="alt-price-val"><strong id="altAthPrice">${athVal()}</strong></div></div>` : ''}
     </div>`;
   ensurePriceChartCss();
@@ -288,6 +294,12 @@ if (el && raw) {
     };
     document.getElementById('altTfSelect')?.addEventListener('change', e => draw(e.target.value === 'max' ? 'max' : +e.target.value));
     draw('max');
+    document.getElementById('altPeakFly')?.addEventListener('click', async () => {
+      const sel = document.getElementById('altTfSelect');
+      if (sel && sel.value !== 'max') { sel.value = 'max'; await draw('max'); }
+      chartEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => chartEl._focusPeak?.(), 520);
+    });
   }
 }
 
