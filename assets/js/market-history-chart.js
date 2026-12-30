@@ -317,12 +317,13 @@ export function renderMarketHistoryChart(holder, payload, options = {}) {
       tip.hidden = clientX == null;
       if (clientX != null) {
         const box = stage.getBoundingClientRect();
+        const tipW = tip.offsetWidth || 170, tipH = tip.offsetHeight || 70;
         let left = clientX - box.left + 14;
         let top = clientY - box.top + 14;
-        if (left + 170 > box.width) left = clientX - box.left - 174;
-        if (top + 70 > box.height) top = clientY - box.top - 74;
-        tip.style.left = `${Math.max(6, left)}px`;
-        tip.style.top = `${Math.max(6, top)}px`;
+        if (left + tipW > box.width - 8) left = clientX - box.left - tipW - 14;
+        if (top + tipH > box.height - 8) top = clientY - box.top - tipH - 14;
+        tip.style.left = `${Math.min(Math.max(8, left), Math.max(8, box.width - tipW - 8))}px`;
+        tip.style.top = `${Math.min(Math.max(8, top), Math.max(8, box.height - tipH - 8))}px`;
       }
     };
 

@@ -772,13 +772,17 @@ function updateTip() {
   tip.style.left = `${xPct}%`;
   tip.style.top = `${yPct}%`;
   const shiftFrac = xPct < 20 ? -0.14 : xPct > 80 ? -0.86 : -0.5;
+  /* Clamp the shift in px so neither tooltip edge crosses the
+     stage border, even for wide tips near the right edge. */
+  let shiftPx = tipWidth ? shiftFrac * tipWidth : 0;
+  if (tipWidth) shiftPx = Math.min(Math.max(shiftPx, 8 - xy.x), Math.max(8 - xy.x, geom.width - 8 - tipWidth - xy.x));
   tip.style.transform = below
-    ? `translate(${shiftFrac * 100}%, 20px)`
-    : `translate(${shiftFrac * 100}%, calc(-100% - 20px))`;
+    ? `translate(${tipWidth ? shiftPx + 'px' : shiftFrac * 100 + '%'}, 20px)`
+    : `translate(${tipWidth ? shiftPx + 'px' : shiftFrac * 100 + '%'}, calc(-100% - 20px))`;
   /* Arrow aims at the marker: computed from the cached tip width,
      no layout reads during a drag. */
   if (tipWidth) {
-    const arrowPx = Math.min(Math.max(-shiftFrac * tipWidth, 12), tipWidth - 12);
+    const arrowPx = Math.min(Math.max(-shiftPx, 12), tipWidth - 12);
     tip.style.setProperty('--tip-arrow-x', `${arrowPx}px`);
   }
 }

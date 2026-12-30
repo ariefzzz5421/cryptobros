@@ -177,8 +177,8 @@ export function renderCaseChart(holder, caseDef, m, weekly, tip) {
     let tx = evt.clientX - hostBox.left + 16;
     let ty = evt.clientY - hostBox.top + 14;
     if (tx + tip.offsetWidth > hostBox.width - 8) tx = evt.clientX - hostBox.left - tip.offsetWidth - 16;
-    tip.style.left = `${Math.max(4, tx)}px`;
-    tip.style.top = `${Math.max(4, ty)}px`;
+    tip.style.left = `${Math.min(Math.max(8, tx), Math.max(8, hostBox.width - tip.offsetWidth - 8))}px`;
+    tip.style.top = `${Math.min(Math.max(8, ty), Math.max(8, hostBox.height - tip.offsetHeight - 8))}px`;
   });
   overlay.addEventListener('mouseleave', () => {
     cross.setAttribute('visibility', 'hidden');

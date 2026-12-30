@@ -344,7 +344,7 @@ function renderChart(holder, section, item, series, counter, livePrice) {
        The y-domain's >=18% headroom keeps room above the dot. */
     const chipWidth = refs.chip.offsetWidth || 110;
     const chipHeight = refs.chip.offsetHeight || 22;
-    const left = Math.min(Math.max(refs.mx - chipWidth / 2, 4), Math.max(4, refs.width - chipWidth - 4));
+    const left = Math.min(Math.max(refs.mx - chipWidth / 2, 8), Math.max(8, refs.width - chipWidth - 8));
     const top = my - chipHeight - 12;
     refs.chip.style.left = `${left}px`;
     refs.chip.style.top = `${Math.min(Math.max(top, 4), Math.max(4, refs.height - chipHeight - 4))}px`;
@@ -518,7 +518,7 @@ function renderChart(holder, section, item, series, counter, livePrice) {
       const chip = el('span', { class: `price-marker-chip is-${chipInfo.kind}` }, chipInfo.labelText);
       stage.append(chip);
       const chipWidth = chip.offsetWidth || 120;
-      const left = Math.min(Math.max(chipInfo.x - chipWidth / 2, 4), Math.max(4, width - chipWidth - 4));
+      const left = Math.min(Math.max(chipInfo.x - chipWidth / 2, 8), Math.max(8, width - chipWidth - 8));
       chip.style.left = `${left}px`;
       chip.style.top = '2px';
     }
@@ -542,11 +542,11 @@ function renderChart(holder, section, item, series, counter, livePrice) {
       );
       tip.hidden = false;
       const box = stage.getBoundingClientRect();
-      const tipWidth = Math.min(232, box.width - 12);
+      const tipWidth = Math.min(tip.offsetWidth || 232, box.width - 16);
       const tipHeight = onMarker ? 76 : 56;
       let left = clientX - box.left + 14;
       if (left + tipWidth > box.width - 6) left = clientX - box.left - tipWidth - 10;
-      left = Math.min(Math.max(6, left), Math.max(6, box.width - tipWidth - 6));
+      left = Math.min(Math.max(8, left), Math.max(8, box.width - tipWidth - 8));
       let topPos = clientY - box.top + 14;
       if (topPos + tipHeight > box.height - 6) topPos = box.height - tipHeight - 6;
       tip.style.left = `${left}px`;

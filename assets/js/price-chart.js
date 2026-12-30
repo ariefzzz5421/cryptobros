@@ -45,13 +45,13 @@ export function ensurePriceChartCss() {
 .price-axis-tag.on span{opacity:1}
 .price-svg{width:100%;height:auto;display:block;touch-action:pan-x pan-y;cursor:grab;outline:none}
 .price-svg:focus-visible{outline:2px solid #3B82F6;outline-offset:2px;border-radius:8px}
-.price-tip{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;line-height:1.45;white-space:nowrap;opacity:0;transition:opacity .12s ease;box-shadow:0 8px 24px rgb(0 0 0/.45)}
+.price-tip{max-width:min(340px,calc(100vw - 56px));position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;line-height:1.45;white-space:nowrap;opacity:0;transition:opacity .12s ease;box-shadow:0 8px 24px rgb(0 0 0/.45)}
 .price-tip.on{opacity:1}
 .price-tip b{display:block;font-size:13.5px}
 .price-tip .tip-sep{opacity:.45;font-weight:400}
 .price-tip .tip-mcap{font-weight:700}
 .price-tip span{color:var(--muted)}
-.price-now-chip{position:absolute;z-index:4;pointer-events:none;display:inline-flex;align-items:center;gap:6px;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:4px 10px 4px 5px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgb(0 0 0/.45)}
+.price-now-chip{max-width:min(320px,calc(100vw - 56px));position:absolute;z-index:4;pointer-events:none;display:inline-flex;align-items:center;gap:6px;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:4px 10px 4px 5px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgb(0 0 0/.45)}
 .price-now-chip img{width:18px;height:18px;border-radius:50%;flex:none}
 .price-peak-pulse{fill:none;stroke:#8b5cf6;stroke-width:2.5;pointer-events:none;opacity:0}
 .price-launch-note{display:inline-flex;margin:6px 0 0;padding:4px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:12px}
@@ -172,6 +172,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       ? Math.max(0, X(pts[idx][0]) - wrapEl.clientWidth / 2)
       : wrapEl.scrollWidth;
   });
+  if (document.fonts?.ready) document.fonts.ready.then(() => { placeChip(); if (tipPt != null && tip.classList.contains('on')) placePinned(tip, tipPt); }).catch(() => {});
   const gridEl = box.querySelector('.price-grid'), xEl = box.querySelector('.price-xlabels');
   const yAxisEl = box.querySelector('.price-yaxis');
   const axisTag = box.querySelector('.price-axis-tag'), axisTagText = axisTag?.querySelector('span');
@@ -182,9 +183,30 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     /* Chip/tooltip are clamped to the visible viewport, so after
        any horizontal scroll (initial auto-scroll, flyover, manual
        drag) re-clamp them once scrolling settles. */
+    placeChip(); if (tipPt != null && tip.classList.contains('on')) placePinned(tip, tipPt);
     clearTimeout(scrollEndT);
     scrollEndT = setTimeout(() => { const tipOn = tip.classList.contains('on'); update(); if (tipOn) show(idx, true); }, 140);
   }, { passive: true });
+  /* Chip + tooltip are pinned to the VISIBLE column (like the
+     y-axis), never to scroll-content coordinates measured once at
+     draw time: horizontal scroll, flyover auto-scroll and font
+     swap after measuring used to push the price chip past the
+     card's outer border. Left is a visible-viewport coordinate,
+     translateX(scrollLeft) carries it with the pinned axis, and
+     the clamp keeps an 8px inset from both column edges. */
+  let chipPt = null, tipPt = null;
+  const placePinned = (el, contentX) => {
+    if (!el) return;
+    const viewL = wrapEl ? wrapEl.scrollLeft : 0;
+    const viewW = wrapEl ? wrapEl.clientWidth : (svg.getBoundingClientRect().width || W);
+    const half = (el.offsetWidth || 96) / 2;
+    const lo = Math.min(L + half + 6, Math.max(half + 8, viewW / 2));
+    const hi = Math.max(lo, viewW - half - 8);
+    el.style.left = clamp(contentX - viewL, lo, hi) + 'px';
+    el.style.transform = `translateX(${viewL}px) translate(-50%,calc(-100% - 14px))`;
+  };
+  const placeChip = () => { if (chipPt) placePinned(nowChipEl(), chipPt); };
+  const nowChipEl = () => box.querySelector('.price-now-chip');
   const areaEl = box.querySelector('.price-area'), lineEl = box.querySelector('.price-line');
   const mileEl = box.querySelector('.price-milestone');
   const dot = box.querySelector('.price-dot'), cv = box.querySelector('.cross-v'), ch = box.querySelector('.cross-h');
@@ -272,12 +294,11 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       const r = svg.getBoundingClientRect();
       const mc = mcapAt(p[0], p[1]);
       tip.innerHTML = `<b>${fmtPrice(p[1])}${mc ? ` <span class="tip-sep">|</span> <span class="tip-mcap">MCap ${mc}</span>` : ''}</b><span>${fmtDate(p[0], true)} · </span><span class="${chg >= 0 ? 'pct-up' : 'pct-down'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
-      const half = (tip.offsetWidth || 144) / 2;
-      const viewL = wrapEl ? wrapEl.scrollLeft : 0, viewW = wrapEl ? wrapEl.clientWidth : r.width;
-      tip.style.left = clamp(X(p[0]) / W * r.width, viewL + L + half + 2, Math.max(viewL + L + half + 2, viewL + viewW - half - 2)) + 'px';
+      tipPt = X(p[0]) / W * r.width;
+      placePinned(tip, tipPt);
       tip.style.top = clamp(Y(p[1]) / H * r.height, (tip.offsetHeight || 54) + 18, r.height) + 'px';
       tip.classList.add('on');
-    } else tip.classList.remove('on');
+    } else { tip.classList.remove('on'); tipPt = null; }
   };
   const update = () => {
     clampView();
@@ -375,11 +396,10 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       const nx = X(lastP[0]), ny = Y(lastP[1]);
       nowHalo.setAttribute('cx', nx.toFixed(1)); nowHalo.setAttribute('cy', ny.toFixed(1));
       const r = svg.getBoundingClientRect();
-      const chipHalf = (nowChip.offsetWidth || 96) / 2;
-      const viewL = wrapEl ? wrapEl.scrollLeft : 0, viewW = wrapEl ? wrapEl.clientWidth : r.width;
-      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, viewL + L + chipHalf + 2, Math.max(viewL + L + chipHalf + 2, viewL + viewW - chipHalf - 2)) + 'px';
+      chipPt = r.width ? nx / W * r.width : nx;
+      placePinned(nowChip, chipPt);
       nowChip.style.top = (r.height ? clamp(ny / H * r.height, (nowChip.offsetHeight || 28) + 18, r.height) : ny) + 'px';
-    }
+    } else chipPt = null;
     show(idx, false);
   };
   const scrub = e => {
