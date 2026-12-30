@@ -93,7 +93,6 @@ if (el && raw) {
 .alt-tok-wrap{display:grid;justify-items:center;gap:22px;text-align:center;max-width:640px;margin:0 auto;width:100%}
 .alt-tok-pie{width:220px;height:220px;display:block;margin:4px auto 0;outline:none}.alt-tok-pie:focus,.alt-tok-pie:focus-visible,.alt-pie-seg:focus,.alt-pie-seg:focus-visible,.alt-tok-legend li:focus,.alt-tok-legend li:focus-visible{outline:none}
 .alt-pie-seg{cursor:pointer;transition:opacity .35s ease}
-.alt-pie-outline{pointer-events:none;opacity:0;transition:opacity .3s ease}.alt-pie-outline.is-on{opacity:1}
 #altPieCenter{font-variant-numeric:tabular-nums;transform-box:fill-box;transform-origin:center;transition:opacity .22s ease,transform .22s ease}
 #altPieCenter.is-swapping{opacity:.3;transform:scale(.92)}
 @media(prefers-reduced-motion:reduce){.alt-pie-seg,#altPieCenter,.alt-tok-legend li{transition:none}}
@@ -166,13 +165,7 @@ if (el && raw) {
     const segs = p.tokenomics.map((t,i)=>{
       const frac = total ? t.pct/total : 0, dash = frac*C, off = -acc*C; acc += frac;
       const dashAttr = `stroke-dasharray="${Math.max(dash-2,0)} ${C-dash+2}" stroke-dashoffset="${off}" transform="rotate(-90 90 90)"`;
-      /* Selected slice keeps its normal colour; only an outer
-         outline arc marks it (r 88.5, just outside the slice's
-         outer edge at 87). Dash scaled to that radius so the
-         outline spans the exact same angle as the slice. */
-      const OR = 88.5, OC = 2*Math.PI*OR, odash = frac*OC;
-      const oDashAttr = `stroke-dasharray="${Math.max(odash-2,0)} ${OC-odash+2}" stroke-dashoffset="${-(acc-frac)*OC}" transform="rotate(-90 90 90)"`;
-      return `<circle class="alt-pie-seg" data-i="${i}" cx="90" cy="90" r="${R}" fill="none" stroke="${COLORS[i%COLORS.length]}" stroke-width="34" ${dashAttr}><title>${esc(t.label)}: ${t.pct}%</title></circle><circle class="alt-pie-outline" data-i="${i}" cx="90" cy="90" r="${OR}" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round" ${oDashAttr}></circle>`;
+      return `<circle class="alt-pie-seg" data-i="${i}" cx="90" cy="90" r="${R}" fill="none" stroke="${COLORS[i%COLORS.length]}" stroke-width="34" ${dashAttr}><title>${esc(t.label)}: ${t.pct}%</title></circle>`;
     }).join('');
     const supply = p.tokenSupply || TOKEN_SUPPLY[p.coingeckoId];
     const fmtTokens = v => v == null ? null : (v>=1e9?(v/1e9).toFixed(2).replace(/\.?0+$/,'')+'B':v>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,'')+'M':v>=1e3?(v/1e3).toFixed(1).replace(/\.0$/,'')+'K':Math.round(v).toLocaleString('en-US'));
@@ -195,6 +188,16 @@ if (el && raw) {
   const tokenLogo = document.querySelector('.doc-logo')?.src || p.logo || '';
   const fmtParenDate = d => { const m = String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (m) return `${m[3]}-${m[2]}-${m[1]}`; const m2 = String(d||'').match(/^(\d{4})-(\d{2})$/); return m2 ? `${m2[2]}-${m2[1]}` : d; };
   const launchDate = (() => { const st = [...document.querySelectorAll('.stat')].find(x => /launch date/i.test(x.querySelector('.stat-l')?.textContent || '')); const v = st?.querySelector('.stat-v')?.textContent.trim(); return v && v !== '—' ? v : null; })();
+  /* Current market cap stat (snapshot) anchors the chart tooltip's
+     MCap figure alongside the sourced peak; unparseable = omitted. */
+  const currentMcapUsd = (() => {
+    const st = [...document.querySelectorAll('.stat')].find(x => /current market cap/i.test(x.querySelector('.stat-l')?.textContent || ''));
+    const m = (st?.querySelector('.stat-v')?.textContent || '').replace(/,/g, '').match(/\$\s*([\d.]+)\s*([TBMK])?/i);
+    if (!m) return null;
+    const mult = { T: 1e12, B: 1e9, M: 1e6, K: 1e3 }[(m[2] || '').toUpperCase()] || 1;
+    const v = parseFloat(m[1]) * mult;
+    return Number.isFinite(v) && v > 0 ? v : null;
+  })();
   const athVal = () => `${price(p.athPriceUsd)}${p.athDate ? ` <span class="alt-ath-date">(${esc(fmtParenDate(p.athDate))})</span>` : ''}`;
   const cgSource = `<div class="alt-price-src"><a class="alt-source" href="https://www.coingecko.com" target="_blank" rel="noreferrer"><img src="https://www.google.com/s2/favicons?domain=coingecko.com&sz=64" alt="" width="18" height="18" loading="lazy" onerror="this.remove()"><span id="altPriceSrc">Source · CoinGecko</span></a></div>`;
   const priceSummary = `<div class="alt-price-summary">
@@ -269,8 +272,6 @@ if (el && raw) {
           requestAnimationFrame(()=>center.classList.remove('is-swapping')); }, 110); }
       el.querySelectorAll('.alt-pie-seg').forEach(s=>{ const on = i==null||+s.dataset.i===i;
         s.style.opacity = on ? 1 : .22; });
-      /* Normal slice colour always; outer outline only marks it. */
-      el.querySelectorAll('.alt-pie-outline').forEach(s=>s.classList.toggle('is-on', i!=null&&+s.dataset.i===i));
       el.querySelectorAll('.alt-pie-legend li').forEach(s=>s.classList.toggle('is-active', i!=null&&+s.dataset.i===i)); };
     let held = null;
     el.querySelectorAll('.alt-pie-seg,.alt-pie-legend li').forEach(n=>{
@@ -325,6 +326,12 @@ if (el && raw) {
           ath: p.athDate && p.athPriceUsd ? { value: p.athPriceUsd, timeMs: Date.parse(p.athDate + 'T00:00:00Z') } : null,
           peak: p.peakDate && p.peakMarketCapUsd ? { label: 'Peak ' + fmtMcap(p.peakMarketCapUsd), timeMs: Date.parse((p.peakDate.length === 7 ? p.peakDate + '-01' : p.peakDate) + 'T00:00:00Z') } : null,
           launch: launchDate ? { timeMs: Date.parse((launchDate.length === 7 ? launchDate + '-01' : launchDate.length === 4 ? launchDate + '-01-01' : launchDate) + 'T00:00:00Z') } : null,
+          mcap: {
+            currentUsd: currentMcapUsd,
+            currentPriceUsd: snap.currentPriceUsd ?? null,
+            peakUsd: p.peakMarketCapUsd ?? null,
+            peakTimeMs: p.peakDate ? Date.parse((p.peakDate.length === 7 ? p.peakDate + '-01' : p.peakDate) + 'T00:00:00Z') : null,
+          },
         });
       } catch { chartEl.innerHTML = '<p class="panel-sub">Price history unavailable right now — peak above is sourced.</p>';
         const lp = document.getElementById('altLivePrice'); if (lp && lp.textContent === '…') lp.textContent = '—';

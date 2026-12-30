@@ -10,6 +10,17 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 export const fmtPrice = n => !Number.isFinite(n) ? '—'
   : '$' + n.toLocaleString('en-US', { minimumFractionDigits: Math.abs(n) >= 1 ? 2 : 4,
       maximumFractionDigits: Math.abs(n) >= 1 ? 2 : Math.abs(n) >= 0.01 ? 4 : 6 });
+/* Compact market cap for the tooltip: $1.3B / $192.59B / $42.2M
+   (en-US decimals, trailing zeros trimmed). */
+export const fmtMcap = n => {
+  if (!Number.isFinite(n) || n <= 0) return null;
+  const trim = s => s.replace(/\.?0+$/, '');
+  if (n >= 1e12) return '$' + trim((n / 1e12).toFixed(2)) + 'T';
+  if (n >= 1e9) return '$' + trim((n / 1e9).toFixed(2)) + 'B';
+  if (n >= 1e6) return '$' + trim((n / 1e6).toFixed(1)) + 'M';
+  if (n >= 1e3) return '$' + trim((n / 1e3).toFixed(1)) + 'K';
+  return '$' + Math.round(n).toLocaleString('en-US');
+};
 
 export function ensurePriceChartCss() {
   if (document.getElementById('priceChartCss')) return;
@@ -37,6 +48,8 @@ export function ensurePriceChartCss() {
 .price-tip{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;line-height:1.45;white-space:nowrap;opacity:0;transition:opacity .12s ease;box-shadow:0 8px 24px rgb(0 0 0/.45)}
 .price-tip.on{opacity:1}
 .price-tip b{display:block;font-size:13.5px}
+.price-tip .tip-sep{opacity:.45;font-weight:400}
+.price-tip .tip-mcap{font-weight:700}
 .price-tip span{color:var(--muted)}
 .price-now-chip{position:absolute;z-index:4;pointer-events:none;display:inline-flex;align-items:center;gap:6px;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:4px 10px 4px 5px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgb(0 0 0/.45)}
 .price-now-chip img{width:18px;height:18px;border-radius:50%;flex:none}
@@ -50,8 +63,10 @@ export function ensurePriceChartCss() {
 /* points: [[epochMs, value], ...] ascending. label: '30D' | 'MAX' …
    ath: { value, timeMs } and peak: { label, timeMs } optional
    milestone markers when in range (Peak = peak market-cap date,
-   dot sits on the curve at that date). */
-export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak, launch }) {
+   dot sits on the curve at that date).
+   mcap: { currentUsd, currentPriceUsd, peakUsd, peakTimeMs } optional
+   sourced market-cap anchors for the tooltip's MCap figure. */
+export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak, launch, mcap }) {
   ensurePriceChartCss();
   if (!box) return false;
   let pts = (points || []).filter(p => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]));
@@ -182,6 +197,41 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     const [ax, ay] = pts[lo], [bx, by] = pts[hi];
     return bx === ax ? ay : ay + (by - ay) * (ts - ax) / (bx - ax);
   };
+  /* Tooltip MCap: price × circulating supply at that date. Supply
+     is anchored to the sourced figures the page already shows —
+     peak market cap at the Peak vertex and current market cap at
+     the latest price — and log-interpolated between them, so the
+     tooltip agrees with the Peak pill and the current stat at both
+     ends instead of applying today's supply to early prices.
+     One anchor only = that supply throughout; none = no MCap. */
+  const supplyAnchors = (() => {
+    const out = [], DAY = 86400000;
+    if (mcap && Number.isFinite(mcap.peakUsd) && mcap.peakUsd > 0 && Number.isFinite(mcap.peakTimeMs)) {
+      let best = null;
+      for (const p of pts) if (p[0] >= mcap.peakTimeMs - 15 * DAY && p[0] <= mcap.peakTimeMs + 62 * DAY && (!best || p[1] > best[1])) best = p;
+      const px = best ? best[1] : valueAt(mcap.peakTimeMs);
+      if (px > 0) out.push([best ? best[0] : mcap.peakTimeMs, mcap.peakUsd / px]);
+    }
+    if (mcap && Number.isFinite(mcap.currentUsd) && mcap.currentUsd > 0) {
+      const px = Number.isFinite(mcap.currentPriceUsd) && mcap.currentPriceUsd > 0
+        ? mcap.currentPriceUsd : pts[pts.length - 1][1];
+      if (px > 0) out.push([pts[pts.length - 1][0], mcap.currentUsd / px]);
+    }
+    return out.sort((a, b) => a[0] - b[0]);
+  })();
+  const mcapAt = (ts, price) => {
+    if (!supplyAnchors.length || !(price > 0)) return null;
+    let supply;
+    if (ts <= supplyAnchors[0][0]) supply = supplyAnchors[0][1];
+    else if (ts >= supplyAnchors[supplyAnchors.length - 1][0]) supply = supplyAnchors[supplyAnchors.length - 1][1];
+    else {
+      const i = supplyAnchors.findIndex(a => a[0] >= ts);
+      const [ax, ay] = supplyAnchors[i - 1], [bx, by] = supplyAnchors[i];
+      supply = bx === ax ? by
+        : Math.exp(Math.log(ay) + (Math.log(by) - Math.log(ay)) * (ts - ax) / (bx - ax));
+    }
+    return fmtMcap(price * supply);
+  };
   const visibleBounds = () => {
     let first = pts.findIndex(p => p[0] >= vx0);
     if (first < 0) first = pts.length - 1;
@@ -220,7 +270,8 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     }
     if (withTip) {
       const r = svg.getBoundingClientRect();
-      tip.innerHTML = `<b>${fmtPrice(p[1])}</b><span>${fmtDate(p[0], true)} · </span><span class="${chg >= 0 ? 'pct-up' : 'pct-down'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
+      const mc = mcapAt(p[0], p[1]);
+      tip.innerHTML = `<b>${fmtPrice(p[1])}${mc ? ` <span class="tip-sep">|</span> <span class="tip-mcap">MCap ${mc}</span>` : ''}</b><span>${fmtDate(p[0], true)} · </span><span class="${chg >= 0 ? 'pct-up' : 'pct-down'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
       const half = (tip.offsetWidth || 144) / 2;
       const viewL = wrapEl ? wrapEl.scrollLeft : 0, viewW = wrapEl ? wrapEl.clientWidth : r.width;
       tip.style.left = clamp(X(p[0]) / W * r.width, viewL + L + half + 2, Math.max(viewL + L + half + 2, viewL + viewW - half - 2)) + 'px';
@@ -495,7 +546,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   let lastW = clientW;
   box._ro = new ResizeObserver(() => {
     const w = box.clientWidth;
-    if (w && Math.abs(w - lastW) > 24) { lastW = w; drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak, launch }); }
+    if (w && Math.abs(w - lastW) > 24) { lastW = w; drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak, launch, mcap }); }
   });
   box._ro.observe(box);
   return true;
