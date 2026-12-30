@@ -26,6 +26,8 @@ export function ensurePriceChartCss() {
 .price-tip .pct-up,.price-tip .pct-down{font-weight:700}
 .price-wrap{position:relative;margin-inline:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .price-wrap.loading .price-svg{opacity:.35}
+.price-yaxis{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);background:linear-gradient(90deg,var(--surface) 84%,transparent)}
+.price-yaxis span{position:absolute;right:8px;transform:translateY(-50%);white-space:nowrap;text-align:right}
 .price-svg{width:100%;height:auto;display:block;touch-action:pan-x pan-y;cursor:grab;outline:none}
 .price-svg:focus-visible{outline:2px solid #3B82F6;outline-offset:2px;border-radius:8px}
 .price-tip{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--overlay-tooltip,#11141B);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12.5px;line-height:1.45;white-space:nowrap;opacity:0;transition:opacity .12s ease;box-shadow:0 8px 24px rgb(0 0 0/.45)}
@@ -137,6 +139,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       <circle class="price-peak-pulse" r="8"></circle>
       <circle class="price-dot" r="5.5" fill="${color}" stroke="#0b0e13" stroke-width="2.5"></circle>
     </svg>
+    <div class="price-yaxis" aria-hidden="true" style="width:${L}px;height:${H}px"></div>
     <div class="price-now-chip" aria-hidden="true">${image ? `<img src="${esc(image)}" alt="">` : ''}${fmtPrice(pts[pts.length - 1][1])}</div>
     <div class="price-tip" aria-hidden="true"></div>
   </div>${launch && Number.isFinite(launch.timeMs) && launch.timeMs < x0 ? `<span class="price-launch-note">Launched ${new Date(launch.timeMs).toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})} · chart starts ${new Date(x0).toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})}</span>` : ''}`;
@@ -150,6 +153,17 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       : wrapEl.scrollWidth;
   });
   const gridEl = box.querySelector('.price-grid'), xEl = box.querySelector('.price-xlabels');
+  const yAxisEl = box.querySelector('.price-yaxis');
+  const pinAxis = () => { if (yAxisEl && wrapEl) yAxisEl.style.transform = `translateX(${wrapEl.scrollLeft}px)`; };
+  let scrollEndT = null;
+  if (wrapEl) wrapEl.addEventListener('scroll', () => {
+    pinAxis();
+    /* Chip/tooltip are clamped to the visible viewport, so after
+       any horizontal scroll (initial auto-scroll, flyover, manual
+       drag) re-clamp them once scrolling settles. */
+    clearTimeout(scrollEndT);
+    scrollEndT = setTimeout(() => { const tipOn = tip.classList.contains('on'); update(); if (tipOn) show(idx, true); }, 140);
+  }, { passive: true });
   const areaEl = box.querySelector('.price-area'), lineEl = box.querySelector('.price-line');
   const mileEl = box.querySelector('.price-milestone');
   const dot = box.querySelector('.price-dot'), cv = box.querySelector('.cross-v'), ch = box.querySelector('.cross-h');
@@ -191,7 +205,8 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       const r = svg.getBoundingClientRect();
       tip.innerHTML = `<b>${fmtPrice(p[1])}</b><span>${fmtDate(p[0], true)} · </span><span class="${chg >= 0 ? 'pct-up' : 'pct-down'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
       const half = (tip.offsetWidth || 144) / 2;
-      tip.style.left = clamp(X(p[0]) / W * r.width, L / W * r.width + half + 2, Math.max(L / W * r.width + half + 2, (W - R) / W * r.width - half - 2)) + 'px';
+      const viewL = wrapEl ? wrapEl.scrollLeft : 0, viewW = wrapEl ? wrapEl.clientWidth : r.width;
+      tip.style.left = clamp(X(p[0]) / W * r.width, viewL + L + half + 2, Math.max(viewL + L + half + 2, viewL + viewW - half - 2)) + 'px';
       tip.style.top = clamp(Y(p[1]) / H * r.height, (tip.offsetHeight || 54) + 18, r.height) + 'px';
       tip.classList.add('on');
     } else tip.classList.remove('on');
@@ -218,8 +233,16 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     const d = seg.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
     lineEl.setAttribute('d', d);
     areaEl.setAttribute('d', `${d} L${X(Math.min(vx1, x1)).toFixed(1)} ${H - B} L${X(Math.max(vx0, x0)).toFixed(1)} ${H - B} Z`);
-    gridEl.innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f).map(v =>
-      `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--ink)" stroke-width="1" opacity="0.08"></line><text x="${L - 8}" y="${Y(v).toFixed(1)}" style="fill:var(--muted)" font-family="'JetBrains Mono',monospace" font-size="12" text-anchor="end" dominant-baseline="middle">${fmtAxisPrice(v, y1 - y0)}</text>`).join('');
+    const ticks = [0, 0.25, 0.5, 0.75, 1].map(f => y0 + (y1 - y0) * f);
+    gridEl.innerHTML = ticks.map(v =>
+      `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--ink)" stroke-width="1" opacity="0.08"></line>`).join('');
+    /* Price axis labels live in a pinned overlay, NOT inside the
+       horizontally scrolling SVG: on phone the 640px chart is
+       scrolled right (latest/flyover), which used to push the
+       whole left axis gutter off-screen. The overlay is shifted
+       by scrollLeft so labels stay visible at the left edge. */
+    if (yAxisEl) { yAxisEl.innerHTML = ticks.map(v =>
+      `<span style="top:${Y(v).toFixed(1)}px">${fmtAxisPrice(v, y1 - y0)}</span>`).join(''); pinAxis(); }
     const fractions = W < 440 ? [0, 0.5, 1] : [0, 0.33, 0.66, 1];
     xEl.innerHTML = fractions.map((f, i) => {
       const v = vx0 + (vx1 - vx0) * f;
@@ -285,7 +308,8 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
       nowHalo.setAttribute('cx', nx.toFixed(1)); nowHalo.setAttribute('cy', ny.toFixed(1));
       const r = svg.getBoundingClientRect();
       const chipHalf = (nowChip.offsetWidth || 96) / 2;
-      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, (r.width ? L / W * r.width : L) + chipHalf + 2, Math.max((r.width ? L / W * r.width : L) + chipHalf + 2, (r.width ? (W - R) / W * r.width : W - R) - chipHalf - 2)) + 'px';
+      const viewL = wrapEl ? wrapEl.scrollLeft : 0, viewW = wrapEl ? wrapEl.clientWidth : r.width;
+      nowChip.style.left = clamp(r.width ? nx / W * r.width : nx, viewL + L + chipHalf + 2, Math.max(viewL + L + chipHalf + 2, viewL + viewW - chipHalf - 2)) + 'px';
       nowChip.style.top = (r.height ? clamp(ny / H * r.height, (nowChip.offsetHeight || 28) + 18, r.height) : ny) + 'px';
     }
     show(idx, false);
