@@ -99,34 +99,41 @@ function rows(){
 function chart(){
  const by={};DATA.forEach(r=>{const src=/^\d{4}/.test(r.crossedAt||'')?r.crossedAt:r.peakDate;const y=(src||'').slice(0,4);if(/^\d{4}$/.test(y))(by[y]=by[y]||[]).push(r)});
  const years=Object.keys(by).sort();let cum=0;const pts=years.map(y=>({y,v:cum+=by[y].length,n:by[y].length,coins:by[y]}));
- const max=Math.max(...pts.map(p=>p.v),1),W=900,H=342,P=56,PX=14;
- /* One column per year: equal bands with divider lines, point + labels
-    centered in their own column so nothing collides with neighbours.
-    PX is slim so columns use the side space; edge tabs keep a 17-unit
-    margin and never touch the outer column lines. */
- const colW=(W-2*PX)/Math.max(pts.length,1);
+ const max=Math.max(...pts.map(p=>p.v),1),W=900,H=342,P=56,PX=8,IN=3;
+ /* One precise column per year: the upper band is trimmed by the same
+    IN inset as the year tab below, so band and tab share the exact same
+    x and width (bandW) and line up edge to edge. PX slimmed 14->8 to
+    expand into the side space; edge tabs still clear the card edge. */
+ const colW=(W-2*PX)/Math.max(pts.length,1),bandW=colW-2*IN;
  const X=i=>PX+colW*(i+.5),Y=v=>H-P-(v/max)*(H-2*P);
  const line=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
- const cols=pts.map((p,i)=>`${i%2?`<rect x="${(PX+colW*i).toFixed(1)}" y="${P-14}" width="${colW.toFixed(1)}" height="${H-2*P+14}" fill="var(--chart-1,#3b82f6)" opacity=".05"/>`:''}<line x1="${(PX+colW*i).toFixed(1)}" y1="${P-14}" x2="${(PX+colW*i).toFixed(1)}" y2="${H-P}" stroke="var(--border)" stroke-width="1.5"/>`).join('')
-  +`<line x1="${W-PX}" y1="${P-14}" x2="${W-PX}" y2="${H-P}" stroke="var(--border)" stroke-width="1.5"/>`
-  +`<line x1="${PX}" y1="${H-P}" x2="${W-PX}" y2="${H-P}" stroke="var(--axis,var(--border))" stroke-width="2"/>`;
- $('altChart').innerHTML=`<svg id="altChartSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative altcoins crossing one billion dollars by peak year" style="width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair">
+ const cols=pts.map((p,i)=>`<rect data-col="${i}" x="${(PX+colW*i+IN).toFixed(1)}" y="${P-14}" width="${bandW.toFixed(1)}" height="${H-2*P+14}" rx="9" fill="var(--chart-1,#3b82f6)" fill-opacity="${i%2?'.08':'.035'}" stroke="var(--border)" stroke-width="1.5"/>`).join('')
+  +`<line x1="${PX+IN}" y1="${H-P}" x2="${W-PX-IN}" y2="${H-P}" stroke="var(--axis,var(--border))" stroke-width="2"/>`;
+ $('altChart').innerHTML=`<svg id="altChartSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative altcoins crossing one billion dollars by peak year" style="width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair"><style>[data-tab],[data-col],[data-pt],#altChartDot{transform-box:fill-box;transform-origin:center}[data-col]{transform-origin:50% 100%;transition:fill-opacity .25s ease,stroke .25s ease}[data-tab-box]{transition:fill-opacity .25s ease,stroke .25s ease}</style>
  ${cols}
  <path d="${line} L${X(pts.length-1)},${H-P} L${X(0)},${H-P} Z" fill="var(--chart-1,#3b82f6)" opacity=".14"/>
  <path d="${line}" fill="none" stroke="var(--chart-1,#3b82f6)" stroke-width="4" stroke-linejoin="round"/>
  <line id="altChartGuide" y1="${P-8}" y2="${H-P}" stroke="var(--muted)" stroke-dasharray="4 4" opacity="0"/>
- ${pts.map((p,i)=>`<circle data-pt="${i}" cx="${X(i)}" cy="${Y(p.v)}" r="7" fill="var(--chart-1,#3b82f6)"><title>${p.y}: ${p.v} (+${p.n})</title></circle><g data-tab="${i}" style="cursor:pointer"><rect data-tab-box="${i}" x="${(PX+colW*i+3).toFixed(1)}" y="${H-P+8}" width="${(colW-6).toFixed(1)}" height="42" rx="11" fill="var(--chart-1,#3b82f6)" fill-opacity=".1" stroke="var(--muted)" stroke-opacity=".45" stroke-width="2"/><text x="${X(i)}" y="${H-14}" text-anchor="middle" fill="var(--ink)" font-size="23" font-weight="800" letter-spacing=".2" textLength="${Math.min(58,colW-14).toFixed(1)}" lengthAdjust="spacingAndGlyphs">${p.y}</text></g><text x="${X(i)}" y="${Y(p.v)-18}" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="800">${p.v}</text>`).join('')}
+ ${pts.map((p,i)=>`<circle data-pt="${i}" cx="${X(i)}" cy="${Y(p.v)}" r="7" fill="var(--chart-1,#3b82f6)"><title>${p.y}: ${p.v} (+${p.n})</title></circle><g data-tab="${i}" style="cursor:pointer"><rect data-tab-box="${i}" x="${(PX+colW*i+IN).toFixed(1)}" y="${H-P+8}" width="${bandW.toFixed(1)}" height="42" rx="11" fill="var(--chart-1,#3b82f6)" fill-opacity=".1" stroke="var(--muted)" stroke-opacity=".45" stroke-width="2"/><text x="${X(i)}" y="${H-14}" text-anchor="middle" fill="var(--ink)" font-size="23" font-weight="800" letter-spacing=".2" textLength="${Math.min(60,bandW-8).toFixed(1)}" lengthAdjust="spacingAndGlyphs">${p.y}</text></g><text x="${X(i)}" y="${Y(p.v)-18}" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="800">${p.v}</text>`).join('')}
  <circle id="altChartDot" r="11" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity="0"/></svg>
  <div id="altChartTip" class="panel-sub" role="status" aria-live="polite" style="min-height:44px;padding-top:8px"></div>`;
  const svg=$('altChartSvg'),tip=$('altChartTip'),guide=$('altChartGuide'),dot=$('altChartDot');
- const tabs=[...svg.querySelectorAll('[data-tab-box]')];
- const show=i=>{const p=pts[i];guide.setAttribute('x1',X(i));guide.setAttribute('x2',X(i));guide.setAttribute('opacity','.7');
-  tabs.forEach((t,j)=>{const on=j===i;t.setAttribute('fill-opacity',on?'.2':'.1');t.setAttribute('stroke',on?'var(--chart-1,#3b82f6)':'var(--muted)');t.setAttribute('stroke-opacity',on?'1':'.45');t.setAttribute('stroke-width',on?'2.5':'2')});
+ const tabs=[...svg.querySelectorAll('[data-tab-box]')],tabGs=[...svg.querySelectorAll('[data-tab]')],colEls=[...svg.querySelectorAll('[data-col]')],ptEls=[...svg.querySelectorAll('[data-pt]')];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=-1;
+ const show=(i,animate)=>{const p=pts[i],changed=i!==cur;cur=i;guide.setAttribute('x1',X(i));guide.setAttribute('x2',X(i));guide.setAttribute('opacity','.7');
+  tabs.forEach((t,j)=>{const on=j===i;t.setAttribute('fill-opacity',on?'.22':'.1');t.setAttribute('stroke',on?'var(--chart-1,#3b82f6)':'var(--muted)');t.setAttribute('stroke-opacity',on?'1':'.45');t.setAttribute('stroke-width',on?'2.5':'2')});
+  colEls.forEach((c,j)=>{const on=j===i;c.setAttribute('fill-opacity',on?'.16':(j%2?'.08':'.035'));c.setAttribute('stroke',on?'var(--chart-1,#3b82f6)':'var(--border)');c.setAttribute('stroke-width',on?'2.5':'1.5')});
   dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(p.v));dot.setAttribute('opacity','1');
-  tip.innerHTML=`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><strong>${p.y}</strong><strong>${p.v}</strong><span>(+${p.n})</span>${p.coins.map(r=>`<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:999px">${r.logo?`<img src="${esc(r.logo)}" alt="" width="18" height="18" loading="lazy" decoding="async" style="width:18px;height:18px;border-radius:50%;object-fit:cover" onerror="this.remove()">`:''}<span>${esc(r.symbol)}</span></span>`).join('')}</div>`;};
- const pick=e=>{const rect=svg.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*W;
-  let best=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(X(i)-x);if(d<bd){bd=d;best=i}});show(best)};
- svg.addEventListener('pointermove',pick);svg.addEventListener('pointerdown',pick);
+  if(animate&&!reduced){const ease='cubic-bezier(.22,1,.36,1)';
+   tabGs[i].animate([{transform:'scale(1)'},{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:380,easing:ease});
+   colEls[i].animate([{transform:'scaleY(.96)',opacity:.55},{transform:'scaleY(1)',opacity:1}],{duration:420,easing:ease});
+   ptEls[i].animate([{transform:'scale(1)'},{transform:'scale(1.9)'},{transform:'scale(1)'}],{duration:420,easing:ease});
+   dot.animate([{transform:'scale(.4)',opacity:.4},{transform:'scale(1.5)',opacity:1},{transform:'scale(1)',opacity:1}],{duration:460,easing:ease});}
+  tip.innerHTML=`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><strong>${p.y}</strong><strong>${p.v}</strong><span>(+${p.n})</span>${p.coins.map(r=>`<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:999px">${r.logo?`<img src="${esc(r.logo)}" alt="" width="18" height="18" loading="lazy" decoding="async" style="width:18px;height:18px;border-radius:50%;object-fit:cover" onerror="this.remove()">`:''}<span>${esc(r.symbol)}</span></span>`).join('')}</div>`;
+  if(animate&&changed&&!reduced)[...tip.firstElementChild.children].forEach((el,k)=>el.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,delay:Math.min(k*28,280),easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));};
+ const pick=(e,animate)=>{const rect=svg.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*W;
+  let best=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(X(i)-x);if(d<bd){bd=d;best=i}});show(best,animate)};
+ svg.addEventListener('pointermove',e=>pick(e,false));svg.addEventListener('pointerdown',e=>pick(e,true));
  svg.addEventListener('pointerleave',()=>{guide.setAttribute('opacity','0');dot.setAttribute('opacity','0')});
  show(pts.length-1);
  const note=$('altChartNote');if(note){note.textContent='';note.hidden=true;note.style.display='none'}
