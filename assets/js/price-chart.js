@@ -46,7 +46,19 @@ export function ensurePriceChartCss() {
 export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, image, sourceName, sourceUrl, ath, peak, launch }) {
   ensurePriceChartCss();
   if (!box) return false;
-  const pts = (points || []).filter(p => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]));
+  let pts = (points || []).filter(p => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]));
+  /* Exact ATH vertex: snapshot series often start AFTER the ATH
+     (e.g. ICP series begins 2022-03-17, ATH $700.65 on
+     2021-05-10) or only have a weekly point near it, so snapping
+     landed on a wrong date/price/readout. Insert the sourced
+     ATH date+price as a real vertex (MAX, or when inside the
+     shown range) so marker, flyover and readout are exact. */
+  if (ath && Number.isFinite(ath.timeMs) && Number.isFinite(ath.value) && pts.length >= 2
+      && (label === 'MAX' || (ath.timeMs >= pts[0][0] && ath.timeMs <= pts[pts.length - 1][0]))) {
+    const same = pts.findIndex(p => p[0] === ath.timeMs);
+    if (same >= 0) pts = pts.map((p, i) => i === same ? [p[0], ath.value] : p);
+    else pts = [...pts, [ath.timeMs, ath.value]].sort((a, b) => a[0] - b[0]);
+  }
   if (sourceEl) { const su = sourceUrl || 'https://www.coingecko.com'; let fav = ''; try { fav = new URL(su).origin + '/favicon.ico'; } catch {}
     sourceEl.innerHTML = `<a href="${esc(su)}" target="_blank" rel="noopener" title="Source: ${esc(sourceName || 'CoinGecko')}" aria-label="Source: ${esc(sourceName || 'CoinGecko')}" style="display:inline-flex;align-items:center"><img src="${esc(fav)}" alt="${esc(sourceName || 'CoinGecko')}" width="22" height="22" style="width:22px;height:22px;border-radius:6px;object-fit:contain" onerror="this.parentElement.textContent='${esc(sourceName || 'CoinGecko')}'"></a>`; }
   if (pts.length < 2) {
@@ -56,12 +68,15 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   }
   const clientW = box.clientWidth || 720;
   const W = clientW < 520 ? 640 : Math.max(280, clientW); /* wide on phone: dates never overlap, drag/scroll sideways */
-  const H = W < 520 ? 300 : 380, L = 68, R = 64, T = 16, B = 34; /* wide right gutter: terminal dot + price chip never touch the column border */
+  const H = clientW < 520 ? 300 : 380, L = 68, R = 64, T = 16, B = 34; /* wide right gutter: terminal dot + price chip never touch the column border */
   const plotW = W - L - R, plotH = H - T - B;
   const x0 = pts[0][0], x1 = pts[pts.length - 1][0], fullSpan = Math.max(1, x1 - x0);
   const viewKey = `${label}|${pts.length}|${x0}|${x1}`;
   let vx0 = x0, vx1 = x1, y0 = 0, y1 = 1, idx = pts.length - 1, padLeft = 0;
   if (box._priceView?.key === viewKey) { vx0 = box._priceView.vx0; vx1 = box._priceView.vx1; }
+  /* Phone redraws (URL-bar resize) must not reset a landed
+     flyover readout back to the last point. */
+  if (box._priceIdx?.key === viewKey && box._priceIdx.idx < pts.length) idx = box._priceIdx.idx;
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const clampView = () => {
     if (!Number.isFinite(vx0) || !Number.isFinite(vx1) || vx1 <= vx0) { vx0 = x0; vx1 = x1; }
@@ -102,7 +117,14 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     <div class="price-tip" aria-hidden="true"></div>
   </div>`;
   const svg = box.querySelector('svg'), tip = box.querySelector('.price-tip');
-  const wrapEl = box.querySelector('.price-wrap'); if (wrapEl && W > clientW) requestAnimationFrame(() => { wrapEl.scrollLeft = wrapEl.scrollWidth; });
+  const wrapEl = box.querySelector('.price-wrap');
+  if (wrapEl && W > clientW) requestAnimationFrame(() => {
+    /* Zoomed/flyover view: keep the landed vertex centred on
+       phone instead of snapping back to the right edge. */
+    wrapEl.scrollLeft = (vx1 - vx0) < fullSpan * 0.999
+      ? Math.max(0, X(pts[idx][0]) - wrapEl.clientWidth / 2)
+      : wrapEl.scrollWidth;
+  });
   const gridEl = box.querySelector('.price-grid'), xEl = box.querySelector('.price-xlabels');
   const areaEl = box.querySelector('.price-area'), lineEl = box.querySelector('.price-line');
   const mileEl = box.querySelector('.price-milestone');
@@ -126,6 +148,7 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
   const show = (i, withTip) => {
     const [first, last] = visibleBounds();
     idx = clamp(Math.round(i), first, last);
+    box._priceIdx = { key: viewKey, idx };
     const p = pts[idx];
     const chg = (p[1] / pts[0][1] - 1) * 100;
     if (readout) {
@@ -180,28 +203,56 @@ export function drawPriceChart({ box, readout, sourceEl, points, label, symbol, 
     const inView = p => p && p[0] >= vx0 && p[0] <= vx1;
     const peakV = peak?.label && Number.isFinite(peak.timeMs) ? vertexMax(peak.timeMs, 15 * DAY, 62 * DAY) : null;
     const athV = ath && Number.isFinite(ath.timeMs) && Number.isFinite(ath.value) ? vertexNear(ath.timeMs) : null;
-    const peakIn = inView(peakV), athIn = inView(athV);
+    /* In view by the milestone's own date, not the snapped
+       vertex: a 2021 ATH must not render on a 2022-start series
+       window (it did, labelled with the wrong year). */
+    const timeIn = t => Number.isFinite(t) && t >= vx0 && t <= vx1;
+    const peakIn = inView(peakV) && timeIn(peak?.timeMs), athIn = inView(athV) && timeIn(ath?.timeMs);
     const launchV = launch && Number.isFinite(launch.timeMs) ? (pts.find(p => p[0] >= launch.timeMs) || (launch.timeMs > x1 ? null : pts[0])) : null;
-    const launchIn = inView(launchV);
+    const launchIn = inView(launchV) && timeIn(launch?.timeMs);
     const launchText = launchIn ? `Launch · ${new Date(launch.timeMs).getUTCFullYear()}` : '';
-    const peakText = peakIn ? String(peak.label).replace(/^Peak\s+/i, 'Peak MCap ') + ' · ' + new Date(peakV[0]).getUTCFullYear() : '';
-    const athText = athIn ? `ATH ${fmtPrice(ath.value)} · ${new Date(athV[0]).getUTCFullYear()}` : '';
-    const marker = (v, color, text, labelY) => {
-      const mx = X(v[0]), my = Y(v[1]); /* exact vertex coordinates */
-      const estW = text.length * 7.2;
-      const lx = mx + 8 + estW <= W - R ? mx + 8 : Math.max(L + 4, mx - 8 - estW);
-      return `<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="${color}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.85"></line>
-        <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4.5" fill="${color}" stroke="#0b0e13" stroke-width="2"></circle>
-        <text x="${lx.toFixed(1)}" y="${labelY}" fill="${color}" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700">${esc(text)}</text>`;
-    };
-    if (peakIn && athIn && Math.abs(peakV[0] - athV[0]) <= 45 * DAY) {
-      /* Same era: one line at the exact Peak vertex, combined label. */
-      mileEl.innerHTML = marker(peakV, '#8b5cf6', `${athText} · ${peakText}`, T + 12);
-    } else {
-      mileEl.innerHTML = (athIn ? marker(athV, '#f59e0b', athText, T + 12) : '')
-        + (peakIn ? marker(peakV, '#8b5cf6', peakText, athIn ? T + 27 : T + 12) : '')
-        + (launchIn ? marker(launchV, '#22c55e', launchText, T + 42) : '');
-    }
+    const peakText = peakIn ? String(peak.label).replace(/^Peak\s+/i, 'Peak MCap ') + ' · ' + new Date(peak.timeMs).getUTCFullYear() : '';
+    const athText = athIn ? `ATH ${fmtPrice(ath.value)} · ${new Date(ath.timeMs).getUTCFullYear()}` : '';
+    /* Each milestone gets its OWN boxed label anchored directly
+       above its exact vertex (Launch box above the Launch dot,
+       ATH box above the ATH dot, Peak box above the Peak dot),
+       centred on the marker line and clamped inside the plot.
+       Boxes never overlap: when two markers sit close (e.g.
+       Launch flyover zoom with ATH at the top), the later box
+       staggers down/up in 24px steps to the first free slot,
+       still tied to its own dashed line. */
+    const marks = [];
+    if (athIn) marks.push({ key: 'ath', v: athV, color: '#f59e0b', text: athText });
+    if (peakIn) marks.push({ key: 'peak', v: peakV, color: '#8b5cf6', text: peakText });
+    if (launchIn) marks.push({ key: 'launch', v: launchV, color: '#22c55e', text: launchText });
+    const BOX_H = 20, placed = [];
+    /* Highest dot first so ATH/Peak keep the top slot; Launch
+       (usually lower) then sits above its own dot below them. */
+    marks.sort((a, b) => Y(a.v[1]) - Y(b.v[1]));
+    mileEl.innerHTML = marks.map(m => {
+      const mx = X(m.v[0]), my = Y(m.v[1]); /* exact vertex */
+      const bw = Math.min(W - L - R - 4, m.text.length * 7 + 18);
+      const bx = clamp(mx - bw / 2, L + 2, Math.max(L + 2, W - R - bw - 2));
+      const topMax = H - B - BOX_H - 2;
+      const cands = [my - BOX_H - 10, T + 2, my + 12];
+      for (let s = 1; s <= 8; s++) { cands.push(my - BOX_H - 10 + s * 24, my - BOX_H - 10 - s * 24, T + 2 + s * 24); }
+      let by = clamp(cands[0], T + 2, topMax), bestScore = Infinity;
+      for (const c of cands) {
+        const y = clamp(c, T + 2, topMax);
+        const clash = placed.reduce((n, p) =>
+          n + (bx < p.x + p.w + 4 && bx + bw + 4 > p.x && y < p.y + BOX_H + 4 && y + BOX_H + 4 > p.y ? 1 : 0), 0);
+        const score = clash * 1000 + Math.abs(y - (my - BOX_H - 10));
+        if (score < bestScore) { bestScore = score; by = y; }
+        if (!clash && Math.abs(y - (my - BOX_H - 10)) < 1) break;
+      }
+      placed.push({ x: bx, y: by, w: bw });
+      return `<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="${m.color}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.85"></line>
+        <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4.5" fill="${m.color}" stroke="#0b0e13" stroke-width="2"></circle>
+        <g class="price-marker-box" data-marker="${m.key}">
+          <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${BOX_H}" rx="7" style="fill:var(--surface)" fill-opacity="0.94" stroke="${m.color}" stroke-width="1.2"></rect>
+          <text x="${(bx + bw / 2).toFixed(1)}" y="${(by + BOX_H / 2 + 0.5).toFixed(1)}" fill="${m.color}" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" text-anchor="middle" dominant-baseline="middle">${esc(m.text)}</text>
+        </g>`;
+    }).join('');
     const lastP = pts[pts.length - 1], nowVisible = lastP[0] >= vx0 && lastP[0] <= vx1;
     nowHalo.style.display = nowVisible ? '' : 'none';
     nowChip.style.display = nowVisible ? '' : 'none';
