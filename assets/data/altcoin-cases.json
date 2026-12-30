@@ -410,7 +410,9 @@
     }
    ],
    "foundedDate": "2013",
-   "tgeDate": "2015-07-30"
+   "tgeDate": "2015-07-30",
+   "projectSummary": "Ethereum (ETH) is a decentralized platform that enables developers to build and deploy smart contracts and decentralized applications (dApps) using blockchain technology. It facilitates peer-to-peer transactions and applications without a central authority.",
+   "projectSummarySource": "https://coinpaprika.com/coin/eth-ethereum/"
   },
   {
    "name": "XRP",
@@ -687,7 +689,9 @@
     }
    ],
    "foundedDate": "2012-09",
-   "tgeDate": "2012-06"
+   "tgeDate": "2012-06",
+   "projectSummary": "XRP is a digital currency designed for fast and low-cost international money transfers, primarily used by the Ripple payment network. It aims to facilitate secure cross-border transactions and improve the efficiency of global banking systems.",
+   "projectSummarySource": "https://coinpaprika.com/coin/xrp-xrp/"
   },
   {
    "name": "BNB",
@@ -843,7 +847,9 @@
     }
    ],
    "foundedDate": "2017",
-   "tgeDate": "2017-07"
+   "tgeDate": "2017-07",
+   "projectSummary": "BNB is the native cryptocurrency of the Binance exchange, used for trading fee discounts and various decentralized applications within the Binance ecosystem. Additionally, it plays a key role in the Binance Smart Chain, supporting smart contracts and decentralized finance (DeFi) applications.",
+   "projectSummarySource": "https://coinpaprika.com/coin/bnb-binance-coin/"
   },
   {
    "name": "Solana",
@@ -1062,7 +1068,9 @@
     }
    ],
    "foundedDate": "2017",
-   "tgeDate": "2020-03-16"
+   "tgeDate": "2020-03-16",
+   "projectSummary": "Solana (SOL) is a high-performance blockchain platform designed for decentralized applications and crypto projects, featuring fast transaction speeds and low costs. It aims to provide scalable solutions for developers while maintaining high security and decentralization.",
+   "projectSummarySource": "https://coinpaprika.com/coin/sol-solana/"
   },
   {
    "name": "Cardano",
@@ -1219,7 +1227,9 @@
     }
    ],
    "foundedDate": "2015",
-   "tgeDate": "2017-09-23"
+   "tgeDate": "2017-09-23",
+   "projectSummary": "Cardano (ADA) is a decentralized platform that enables the development and execution of smart contracts and decentralized applications with a focus on scalability, sustainability, and interoperability. It utilizes a unique proof-of-stake consensus mechanism called Ouroboros to enhance energy efficiency.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ada-cardano/"
   },
   {
    "name": "TRON",
@@ -1331,7 +1341,9 @@
     }
    ],
    "foundedDate": "2017-07",
-   "tgeDate": "2017-08"
+   "tgeDate": "2017-08",
+   "projectSummary": "TRON (TRX) is a decentralized platform designed to build and deploy decentralized applications (dApps) and smart contracts on its blockchain. It aims to revolutionize the digital content ecosystem by enabling direct sharing and distribution without intermediaries.",
+   "projectSummarySource": "https://coinpaprika.com/coin/trx-tron/"
   },
   {
    "name": "Bitcoin Cash",
@@ -1495,7 +1507,9 @@
     }
    ],
    "foundedDate": "2017",
-   "tgeDate": "2017-08-01"
+   "tgeDate": "2017-08-01",
+   "projectSummary": "Bitcoin Cash (BCH) is a cryptocurrency that was created as a fork of Bitcoin in 2017, aiming to enable faster and cheaper transactions by increasing block size limits. It seeks to provide a more practical digital cash solution for everyday transactions.",
+   "projectSummarySource": "https://coinpaprika.com/coin/bch-bitcoin-cash/"
   },
   {
    "name": "Hyperliquid",
@@ -1636,7 +1650,9 @@
     }
    ],
    "foundedDate": "2022",
-   "tgeDate": "2024-11-29"
+   "tgeDate": "2024-11-29",
+   "projectSummary": "Hyperliquid (HYPE) is a decentralized perpetual exchange designed for trading cryptocurrency derivatives with high efficiency and low latency. It aims to provide users with a seamless trading experience while ensuring liquidity and security.",
+   "projectSummarySource": "https://coinpaprika.com/coin/hype-hyperliquid/"
   },
   {
    "name": "Chainlink",
@@ -1782,7 +1798,9 @@
     }
    ],
    "foundedDate": "2014-09",
-   "tgeDate": "2017-09"
+   "tgeDate": "2017-09",
+   "projectSummary": "Chainlink (LINK) is a decentralized oracle network that enables smart contracts to securely interact with real-world data and off-chain resources. It aims to bridge the gap between blockchain technology and external data sources for enhanced functionality.",
+   "projectSummarySource": "https://coinpaprika.com/coin/link-chainlink/"
   },
   {
    "name": "Litecoin",
@@ -1865,7 +1883,9 @@
     }
    ],
    "foundedDate": "2011-10",
-   "tgeDate": "2011-10-13"
+   "tgeDate": "2011-10-13",
+   "projectSummary": "Litecoin (LTC) is a peer-to-peer cryptocurrency designed for fast and low-cost transactions, often referred to as the \"silver to Bitcoin's gold.\" It was created in 2011 by Charlie Lee to improve upon Bitcoin's technology with faster block generation times.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ltc-litecoin/"
   },
   {
    "name": "Stellar",
@@ -1984,7 +2004,9 @@
     }
    ],
    "foundedDate": "2014",
-   "tgeDate": "2014-07-31"
+   "tgeDate": "2014-07-31",
+   "projectSummary": "Stellar (XLM) is a decentralized blockchain platform designed to facilitate cross-border transactions and provide financial services to the unbanked. It uses its native cryptocurrency, Lumens (XLM), to enable fast and low-cost transfers.",
+   "projectSummarySource": "https://coinpaprika.com/coin/xlm-stellar/"
   },
   {
    "name": "Monero",
@@ -2066,7 +2088,9 @@
    "former": {
     "name": "BitMonero",
     "domain": "getmonero.org"
-   }
+   },
+   "projectSummary": "Monero (XMR) is a privacy-focused cryptocurrency that utilizes advanced cryptographic techniques to ensure secure and anonymous transactions. It aims to provide users with complete control over their financial privacy.",
+   "projectSummarySource": "https://coinpaprika.com/coin/xmr-monero/"
   },
   {
    "name": "Zcash",
@@ -2195,7 +2219,9 @@
     }
    ],
    "foundedDate": "2015",
-   "tgeDate": "2016-10-28"
+   "tgeDate": "2016-10-28",
+   "projectSummary": "Zcash (ZEC) is a cryptocurrency that offers enhanced privacy features through zero-knowledge proofs, allowing users to make transactions without revealing their identities. It aims to provide secure and anonymous digital transactions while maintaining the transparency of the blockchain.",
+   "projectSummarySource": "https://coinpaprika.com/coin/zec-zcash/"
   },
   {
    "name": "Polkadot",
@@ -2392,7 +2418,9 @@
     }
    ],
    "foundedDate": "2016",
-   "tgeDate": "2020-05-26"
+   "tgeDate": "2020-05-26",
+   "projectSummary": "Polkadot (DOT) is a next-generation blockchain protocol that enables interconnectivity between multiple blockchains, allowing them to share information and transactions in a secure and scalable manner. This ecosystem promotes seamless communication and innovation across various blockchain networks.",
+   "projectSummarySource": "https://coinpaprika.com/coin/dot-polkadot/"
   },
   {
    "name": "Avalanche",
@@ -2640,7 +2668,9 @@
     }
    ],
    "foundedDate": "2018",
-   "tgeDate": "2020-09-21"
+   "tgeDate": "2020-09-21",
+   "projectSummary": "Avalanche (AVAX) is a decentralized platform designed for launching applications and custom blockchain networks, integrating high throughput with sub-second finality. It aims to provide a scalable and efficient solution for DeFi, enterprise applications, and more.",
+   "projectSummarySource": "https://coinpaprika.com/coin/avax-avalanche/"
   },
   {
    "name": "Uniswap",
@@ -2767,7 +2797,9 @@
     }
    ],
    "foundedDate": "2018",
-   "tgeDate": "2020-09-16"
+   "tgeDate": "2020-09-16",
+   "projectSummary": "Uniswap (UNI) is a decentralized exchange protocol enabling users to swap various cryptocurrencies without the need for a centralized intermediary. It operates on the Ethereum blockchain and uses an automated liquidity protocol.",
+   "projectSummarySource": "https://coinpaprika.com/coin/uni-uniswap/"
   },
   {
    "name": "NEAR Protocol",
@@ -2874,7 +2906,9 @@
     }
    ],
    "foundedDate": "2018",
-   "tgeDate": "2020-04-22"
+   "tgeDate": "2020-04-22",
+   "projectSummary": "Near Protocol (NEAR) is a scalable, developer-friendly blockchain platform designed to provide high-performance decentralized applications and smart contracts. It utilizes a unique sharding technology to optimize throughput and user experience.",
+   "projectSummarySource": "https://coinpaprika.com/coin/near-near-protocol/"
   },
   {
    "name": "Polygon",
@@ -3139,7 +3173,9 @@
    "former": {
     "name": "Matic Network",
     "domain": "polygon.technology"
-   }
+   },
+   "projectSummary": "Polygon Ecosystem Token (POL) is the native utility token designed to facilitate transactions and interactions within the Polygon ecosystem, supporting various blockchain solutions and applications. It aims to enhance scalability and usability across decentralized applications (dApps).",
+   "projectSummarySource": "https://coinpaprika.com/coin/pol-polygon-ecosystem-token/"
   },
   {
    "name": "Aave",
@@ -3195,7 +3231,9 @@
     "https://forklog.com/en/what-is-aave/",
     "https://en.wikipedia.org/wiki/Aave",
     "https://coinmarketcap.com/currencies/aave-old/"
-   ]
+   ],
+   "projectSummary": "Aave (AAVE) is a decentralized finance (DeFi) protocol that allows users to lend and borrow cryptocurrencies without intermediaries, utilizing smart contracts on the Ethereum blockchain. Its native token, AAVE, is used for governance and incentivizing the platform's ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/aave-new/"
   },
   {
    "name": "Terra Classic",
@@ -3340,7 +3378,9 @@
    "former": {
     "name": "Terra (LUNA)",
     "domain": "terra.money"
-   }
+   },
+   "projectSummary": "Terra Classic (LUNC) is a cryptocurrency that operates on the Terra blockchain, originally designed for stablecoin issuance and decentralized finance applications. It came into prominence following the collapse of its algorithmic stablecoin, UST, leading to a restructuring of the ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/luna-terra/"
   },
   {
    "name": "Internet Computer",
@@ -3483,7 +3523,9 @@
     }
    ],
    "foundedDate": "2016-10",
-   "tgeDate": "2021-05-10"
+   "tgeDate": "2021-05-10",
+   "projectSummary": "Internet Computer (ICP) is a blockchain-based platform that enables developers to build and deploy decentralized applications and services on the internet, aiming to extend the functionality of the web. It provides a scalable and efficient environment for running smart contracts and hosting software.",
+   "projectSummarySource": "https://coinpaprika.com/coin/icp-internet-computer/"
   },
   {
    "name": "Filecoin",
@@ -3561,7 +3603,9 @@
     }
    ],
    "foundedDate": "2014-05",
-   "tgeDate": "2020-10-15"
+   "tgeDate": "2020-10-15",
+   "projectSummary": "Filecoin (FIL) is a decentralized storage network that enables users to rent out their unused hard drive space in exchange for Filecoin tokens. It incentivizes file storage and retrieval on the blockchain, ensuring data can be stored reliably and efficiently.",
+   "projectSummarySource": "https://coinpaprika.com/coin/fil-filecoin/"
   },
   {
    "name": "EOS / Vaulta",
@@ -3715,7 +3759,9 @@
    "former": {
     "name": "EOS",
     "domain": "eos.io"
-   }
+   },
+   "projectSummary": "Vaulta (A) is a digital asset designed to facilitate secure and efficient transactions within its ecosystem. Its innovative approach aims to enhance user accessibility and financial inclusivity.",
+   "projectSummarySource": "https://coinpaprika.com/coin/a-vaulta/"
   },
   {
    "name": "VeChain",
@@ -3821,7 +3867,9 @@
    "former": {
     "name": "VeChain VEN",
     "domain": "vechain.org"
-   }
+   },
+   "projectSummary": "VeChain (VET) is a blockchain platform designed to enhance supply chain and business processes by providing secure data sharing and tracking through its decentralized applications. It aims to improve transparency and efficiency in various industries using smart contracts and IoT technology.",
+   "projectSummarySource": "https://coinpaprika.com/coin/vet-vechain/"
   },
   {
    "name": "NEM",
@@ -3905,7 +3953,9 @@
     "https://cryptoslate.com/nem/",
     "https://www.crunchbase.com/person/jeff-mcdonald-2",
     "https://www.einpresswire.com/article/674935329/waterfall-network-announces-jeff-mcdonald-as-director-of-community"
-   ]
+   ],
+   "projectSummary": "NEM (XEM) is a blockchain platform designed for enterprise use, featuring a unique proof-of-importance algorithm and smart asset system. It aims to provide a secure and efficient infrastructure for digital transactions and applications.",
+   "projectSummarySource": "https://coinpaprika.com/coin/xem-nem/"
   },
   {
    "name": "IOTA",
@@ -4071,7 +4121,9 @@
    "former": {
     "name": "MIOTA",
     "domain": "iota.org"
-   }
+   },
+   "projectSummary": "IOTA is a cryptocurrency designed for the Internet of Things (IoT), utilizing a unique Tangle technology that enables feeless transactions and infinite scalability. It aims to facilitate data transfer and micropayments between devices securely and efficiently.",
+   "projectSummarySource": "https://coinpaprika.com/coin/miota-iota/"
   },
   {
    "name": "NEO",
@@ -4189,7 +4241,9 @@
    "former": {
     "name": "Antshares",
     "domain": "antshares.org"
-   }
+   },
+   "projectSummary": "NEO is a blockchain platform designed to build decentralized applications and manage digital assets using smart contracts. It aims to create a smart economy by integrating digital identity and asset management.",
+   "projectSummarySource": "https://coinpaprika.com/coin/neo-neo/"
   },
   {
    "name": "Ethereum Classic",
@@ -4214,7 +4268,9 @@
     "domain": "ethereumclassic.org"
    },
    "foundedDate": "2016-07",
-   "tgeDate": "2016-07-20"
+   "tgeDate": "2016-07-20",
+   "projectSummary": "Ethereum Classic (ETC) is a decentralized blockchain platform that enables smart contracts and decentralized applications, originating from a split of the original Ethereum network in 2016. It maintains the original Ethereum blockchain's principles, promoting immutability and resistance to censorship.",
+   "projectSummarySource": "https://coinpaprika.com/coin/etc-ethereum-classic/"
   },
   {
    "name": "Dash",
@@ -4282,7 +4338,9 @@
    "former": {
     "name": "Darkcoin",
     "domain": "dash.org"
-   }
+   },
+   "projectSummary": "Dash (DASH) is a digital currency that enables fast, low-cost transactions and enhanced privacy features through its unique two-tier network. It aims to provide a user-friendly experience for everyday transactions.",
+   "projectSummarySource": "https://coinpaprika.com/coin/dash-dash/"
   },
   {
    "name": "Qtum",
@@ -4379,7 +4437,9 @@
     "https://coincentral.com/interview-qtum-patrick-dai/",
     "https://www.gate.com/learn/articles/what-is-qtum-all-you-need-to-know-about-qtum/2415",
     "https://www.shironeko.gg/what-is-qtum/"
-   ]
+   ],
+   "projectSummary": "Qtum is a blockchain platform that combines the strengths of Bitcoin and Ethereum, allowing for the creation of smart contracts and decentralized applications while maintaining a proof-of-stake consensus mechanism. It aims to bridge the gap between the traditional financial system and blockchain technology.",
+   "projectSummarySource": "https://coinpaprika.com/coin/qtum-qtum/"
   },
   {
    "name": "Nano",
@@ -4439,7 +4499,9 @@
     "https://en.wikipedia.org/wiki/Nano_%28cryptocurrency%29",
     "https://coindcx.com/blog/listings/what-is-nano-crypto-token-used-for",
     "https://cryptohighlander.com/blog/nano-built-to-never-need-anything-from-you-again/"
-   ]
+   ],
+   "projectSummary": "Nano (XNO) is a digital currency designed for fast and feeless transactions, utilizing a unique block-lattice architecture to enable instant payments. It aims to provide a scalable and eco-friendly alternative to traditional blockchain systems.",
+   "projectSummarySource": "https://coinpaprika.com/coin/xno-nano/"
   },
   {
    "name": "Theta Network",
@@ -4530,7 +4592,9 @@
     "https://www.calebandbrown.com/what-is-theta/",
     "https://crypto.com/en/price/theta-network",
     "https://www.bybit.com/en/price/theta-token/"
-   ]
+   ],
+   "projectSummary": "THETA is a blockchain-based video delivery network designed to improve the streaming of video content by enabling users to share bandwidth and resources. It aims to decentralize the video streaming industry and enhance the quality of service for users.",
+   "projectSummarySource": "https://coinpaprika.com/coin/theta-theta-token/"
   },
   {
    "name": "Axie Infinity",
@@ -4623,7 +4687,9 @@
     "https://app.blockworks.com/projects/axie-infinity/about",
     "https://files.bitscreener.com/whitepaper/axie-infinity-whitepaper.pdf",
     "https://coinstats.app/coins/axie-infinity/"
-   ]
+   ],
+   "projectSummary": "Axie Infinity (AXS) is a blockchain-based gaming platform where players collect, breed, and battle fantasy creatures called Axies, leveraging play-to-earn mechanics. It integrates NFTs and cryptocurrency to enhance gameplay and invest in a virtual ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/axs-axie-infinity/"
   },
   {
    "name": "The Sandbox",
@@ -4700,7 +4766,9 @@
     "https://cryptoslate.com/people/sebastian-borget/",
     "https://humansofhistory.com/person/sebastien-borget",
     "https://80.lv/articles/the-sandbox-developing-an-nft-powered-game"
-   ]
+   ],
+   "projectSummary": "The Sandbox (SAND) is a decentralized virtual gaming world where users can create, own, and monetize their gaming experiences using blockchain technology. It empowers players and developers with tools to build and manage gaming assets and experiences.",
+   "projectSummarySource": "https://coinpaprika.com/coin/sand-the-sandbox/"
   },
   {
    "name": "Decentraland",
@@ -4795,7 +4863,9 @@
     "https://academy.youngplatform.com/en/crypto-heroes/who-are-esteban-ordano-ari-meilich-creators-decentraland/",
     "https://en.wikipedia.org/wiki/Decentraland",
     "https://virgoaustralia.zendesk.com/hc/en-us/articles/10372848917147-MANA"
-   ]
+   ],
+   "projectSummary": "Decentraland (MANA) is a virtual reality platform built on the Ethereum blockchain, allowing users to create, experience, and monetize content and applications in a decentralized virtual environment. Users can buy, sell, and trade virtual real estate and assets using MANA, the platform's native cryptocurrency.",
+   "projectSummarySource": "https://coinpaprika.com/coin/mana-decentraland/"
   },
   {
    "name": "Sui",
@@ -5081,7 +5151,9 @@
     }
    ],
    "foundedDate": "2021-09",
-   "tgeDate": "2023-05-03"
+   "tgeDate": "2023-05-03",
+   "projectSummary": "Sui (SUI) is a scalable Layer 1 blockchain designed for secure and fast transactions, facilitating new decentralized applications and opportunities in the Web3 ecosystem. Its innovative architecture aims to optimize both performance and user experience.",
+   "projectSummarySource": "https://coinpaprika.com/coin/sui-sui/"
   },
   {
    "name": "Arbitrum",
@@ -5245,7 +5317,9 @@
     }
    ],
    "foundedDate": "2018",
-   "tgeDate": "2023-03-23"
+   "tgeDate": "2023-03-23",
+   "projectSummary": "Arbitrum (ARB) is a layer-2 scaling solution for Ethereum that enhances transaction speed and reduces costs by utilizing optimistic rollups. It enables decentralized applications to operate more efficiently on the Ethereum network.",
+   "projectSummarySource": "https://coinpaprika.com/coin/arb-arbitrum/"
   },
   {
    "name": "Optimism",
@@ -5371,7 +5445,9 @@
     "https://forklog.com/en/what-is-optimism-op/",
     "https://entropikaizen.com/en/library/optimism/",
     "https://www.bitstamp.net/learn/cryptocurrency-guide/what-is-optimism-op/"
-   ]
+   ],
+   "projectSummary": "Optimism (OP) is a Layer 2 scaling solution for Ethereum that enhances transaction speed and reduces costs by utilizing Optimistic Rollups. It aims to provide a seamless experience for decentralized applications while maintaining Ethereum's security.",
+   "projectSummarySource": "https://coinpaprika.com/coin/op-optimism/"
   },
   {
    "name": "Aptos",
@@ -5495,7 +5571,9 @@
     }
    ],
    "foundedDate": "2021",
-   "tgeDate": "2022-10-17"
+   "tgeDate": "2022-10-17",
+   "projectSummary": "Aptos (APT) is a Layer 1 blockchain designed for high scalability and safety, utilizing a novel programming language and parallel execution to enhance transaction speed and efficiency. It aims to deliver a user-friendly environment for developers and end-users alike.",
+   "projectSummarySource": "https://coinpaprika.com/coin/apt-aptos/"
   },
   {
    "name": "Sei",
@@ -5602,7 +5680,9 @@
     }
    ],
    "foundedDate": "2022",
-   "tgeDate": "2023-08-15"
+   "tgeDate": "2023-08-15",
+   "projectSummary": "Sei (SEI) is a specialized layer-1 blockchain designed for trading applications, prioritizing performance, security, and user experience. It aims to provide a fast and scalable environment for decentralized exchanges and financial applications.",
+   "projectSummarySource": "https://coinpaprika.com/coin/sei-sei/"
   },
   {
    "name": "Celestia",
@@ -5795,7 +5875,9 @@
     }
    ],
    "foundedDate": "2019",
-   "tgeDate": "2023-10-31"
+   "tgeDate": "2023-10-31",
+   "projectSummary": "Celestia (TIA) is a modular blockchain network designed to separate the consensus and data availability layers, enabling developers to create customized blockchains without the complexities of building their own infrastructure. It aims to improve scalability and flexibility for decentralized applications.",
+   "projectSummarySource": "https://coinpaprika.com/coin/tia-celestia/"
   },
   {
    "name": "Injective",
@@ -5911,7 +5993,9 @@
     }
    ],
    "foundedDate": "2018",
-   "tgeDate": "2020-10-21"
+   "tgeDate": "2020-10-21",
+   "projectSummary": "Injective Protocol (INJ) is a decentralized exchange protocol that enables the trading of any financial market without front-running, offering users advanced features like cross-chain trading and a fully customizable trading experience.",
+   "projectSummarySource": "https://coinpaprika.com/coin/inj-injective-protocol/"
   },
   {
    "name": "Ethena",
@@ -5963,7 +6047,9 @@
     "https://stablecoininsider.org/guy-young-ethena/",
     "https://www.iq.wiki/wiki/guy-young",
     "https://paragraph.com/@ethena-labs/ena-token-launch"
-   ]
+   ],
+   "projectSummary": "Ethena (ENA) is a blockchain-based platform that aims to provide decentralized and secure financial services through smart contracts. It focuses on enabling efficient transactions and fostering a collaborative ecosystem for users.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ena-ethena/"
   },
   {
    "name": "World",
@@ -6070,7 +6156,9 @@
     "https://en.wikipedia.org/wiki/World_(blockchain)",
     "https://en.wikipedia.org/wiki/Sam_Altman",
     "https://www.binance.com/en/academy/articles/what-is-worldcoin"
-   ]
+   ],
+   "projectSummary": "Worldcoin (WLD) is a cryptocurrency designed to create a globally inclusive financial network by distributing digital currency to individuals through a unique biometric identification system. It aims to promote economic equity and secure identities in the digital economy.",
+   "projectSummarySource": "https://coinpaprika.com/coin/wld-worldcoin/"
   },
   {
    "name": "Bittensor",
@@ -6159,7 +6247,9 @@
     "https://entropikaizen.com/en/library/bittensor/",
     "https://whatisbittensor.com/",
     "https://neuralteq.com/bittensor-founders"
-   ]
+   ],
+   "projectSummary": "BitTensor (TAO) is a decentralized ecosystem that enables artificial intelligence training by allowing users to contribute computing power and be rewarded in TAO tokens. It aims to create a collaborative network for machine learning with enhanced scalability and efficiency.",
+   "projectSummarySource": "https://coinpaprika.com/coin/tao-bittensor/"
   },
   {
    "name": "Mantle",
@@ -6264,7 +6354,9 @@
       }
      ]
     }
-   ]
+   ],
+   "projectSummary": "Mantle (MNT) is a decentralized layer-2 scaling solution built on Ethereum, designed to enhance transaction speeds and reduce gas fees for users and developers. It aims to provide a seamless experience for decentralized applications and blockchain interactions.",
+   "projectSummarySource": "https://coinpaprika.com/coin/mnt-mantle/"
   },
   {
    "name": "MANTRA",
@@ -6358,7 +6450,9 @@
     "https://iq.wiki/revision/f2ecfa29-2713-4677-89a8-341a599eef6e",
     "https://entropikaizen.com/en/library/mantra-old/",
     "https://www.shironeko.gg/what-is-mantra/"
-   ]
+   ],
+   "projectSummary": "MANTRA (OM) is a decentralized finance token that aims to facilitate access to various DeFi services while promoting a community-driven ecosystem. It provides users with tools to navigate the digital economy with enhanced security and governance.",
+   "projectSummarySource": "https://coinpaprika.com/coin/om-mantra-dao/"
   },
   {
    "name": "FTX Token",
@@ -6435,7 +6529,9 @@
     "https://fasterthannormal.co/people/sam-bankman-fried",
     "https://en.wikipedia.org/wiki/Gary_Wang_(American_businessman)",
     "https://www.nasdaq.com/articles/who-is-gary-wang-the-mysterious-co-founder-of-ftx-and-alameda"
-   ]
+   ],
+   "projectSummary": "FTX Token (FTT) is the native cryptocurrency of the FTX exchange, used for trading fee discounts, staking, and participating in token sales on the platform. It enhances users' trading experience and incentivizes engagement within the FTX ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ftt-ftx-token/"
   },
   {
    "name": "Cosmos Hub",
@@ -6556,7 +6652,9 @@
     }
    ],
    "foundedDate": "2014",
-   "tgeDate": "2019-03-13"
+   "tgeDate": "2019-03-13",
+   "projectSummary": "Cosmos (ATOM) is a decentralized network enabling multiple blockchains to interoperate and communicate through a shared protocol. It aims to create an \"Internet of Blockchains\" for scalable, secure, and efficient blockchain ecosystems.",
+   "projectSummarySource": "https://coinpaprika.com/coin/atom-cosmos/"
   },
   {
    "name": "Algorand",
@@ -6631,7 +6729,9 @@
     }
    ],
    "foundedDate": "2017",
-   "tgeDate": "2019-06"
+   "tgeDate": "2019-06",
+   "projectSummary": "Algorand (ALGO) is a decentralized blockchain platform designed for speed and efficiency, enabling the creation of secure and scalable applications. It uses a unique consensus mechanism called Pure Proof-of-Stake to facilitate fast transactions and maintain network security.",
+   "projectSummarySource": "https://coinpaprika.com/coin/algo-algorand/"
   },
   {
    "name": "Starknet",
@@ -6745,7 +6845,9 @@
     "https://www.bitstamp.net/en-gb/learn/cryptocurrency-guide/what-is-starknet-strk/",
     "https://en.wikipedia.org/wiki/Eli_Ben-Sasson",
     "https://www.edgepedia.org/starkware-industries"
-   ]
+   ],
+   "projectSummary": "Starknet (STRK) is a decentralized, scalable Layer 2 solution for Ethereum that utilizes zero-knowledge rollups to enhance transaction speed and reduce costs. It aims to provide a secure and efficient environment for building decentralized applications.",
+   "projectSummarySource": "https://coinpaprika.com/coin/strk-starknet/"
   },
   {
    "name": "Jupiter",
@@ -6822,7 +6924,9 @@
     "https://moneywiki.app/wiki/j/jupiter-jup",
     "https://iq.wiki/wiki/meow",
     "https://phemex.com/academy/siong-ong-solana-jupiter-co-founder"
-   ]
+   ],
+   "projectSummary": "Jupiter (JUP) is a cryptocurrency designed for the decentralized creation and management of user-focused applications, emphasizing interoperability and user-friendliness. It aims to connect various blockchain ecosystems while providing tools for developers and users alike.",
+   "projectSummarySource": "https://coinpaprika.com/coin/jup-jupiter/"
   },
   {
    "name": "Ondo",
@@ -6895,7 +6999,9 @@
     "https://www.coindesk.com/price/ondo",
     "https://events.coindesk.com/speaker/-nathan-allman",
     "https://www.danews.top/the-computer-scientist-behind-ondo-understanding-pinku-surana-s-contribution-to-the-rwa-industry-72191.html"
-   ]
+   ],
+   "projectSummary": "Ondo (ONDO) is a decentralized finance protocol designed to optimize yield generation through innovative staking and liquidity solutions. It aims to empower users with greater control and flexibility over their assets.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ondo-ondo/"
   },
   {
    "name": "Pyth Network",
@@ -7008,7 +7114,9 @@
     "https://bingx.com/en/price/pyth-network",
     "https://iq.wiki/wiki/michael-cahill",
     "https://iq.wiki/wiki/jayant-krishnamurthy"
-   ]
+   ],
+   "projectSummary": "Pyth Network is a decentralized oracle solution that provides real-time data feeds for cryptocurrencies and other financial assets, empowering developers to build reliable DeFi applications.",
+   "projectSummarySource": "https://coinpaprika.com/coin/pyth-pyth-network/"
   },
   {
    "name": "ZKsync",
@@ -7071,7 +7179,9 @@
     "https://DROPSTAB.COM/coins/zksync",
     "https://www.iq.wiki/wiki/alex-gluchowski",
     "https://levex.com/en/blog/zksync-zk-guide"
-   ]
+   ],
+   "projectSummary": "zkSync is a layer-2 scaling solution for Ethereum that utilizes zero-knowledge rollups to enhance transaction throughput and reduce costs while maintaining security. It aims to make blockchain more accessible by enabling faster and cheaper transactions for users and developers.",
+   "projectSummarySource": "https://coinpaprika.com/coin/zk-zksync/"
   },
   {
    "name": "Hedera",
@@ -7157,7 +7267,9 @@
     "https://mudrex.com/learn/what-is-hedera-hbar-hashgraph-rwa-and-ai-explained/",
     "https://hiddenforces.io/podcasts/hedera-hashgraph-goes-public-leemon-baird-mance-harmon/",
     "https://www.iq.wiki/wiki/leemon-baird"
-   ]
+   ],
+   "projectSummary": "Hedera Hashgraph (HBAR) is a decentralized public network that enables fast, secure, and low-cost transactions through its unique consensus algorithm known as Hashgraph. It is designed for a variety of applications, including decentralized finance, digital identity, and supply chain management.",
+   "projectSummarySource": "https://coinpaprika.com/coin/hbar-hedera-hashgraph/"
   },
   {
    "name": "MultiversX",
@@ -7239,7 +7351,9 @@
     "https://forklog.com/en/what-is-elrond-egld/",
     "https://cryptoslate.com/people/beniamin-mincu/",
     "https://help.multiversx.com/en/articles/6976420-who-is-building-multiversx"
-   ]
+   ],
+   "projectSummary": "MultiversX (Elrond) (EGLD) is a blockchain platform designed for high-speed transactions and scalability, utilizing a unique Adaptive State Sharding mechanism. It aims to enhance the decentralized economy by providing secure smart contracts and a user-friendly experience.",
+   "projectSummarySource": "https://coinpaprika.com/coin/egld-elrond/"
   },
   {
    "name": "Fantom (Sonic)",
@@ -7311,7 +7425,9 @@
     "https://entropikaizen.com/en/library/sonic/",
     "https://ourcryptotalk.com/founders-corner/ahn-byung-ik",
     "https://www.bitstamp.net/en-gb/learn/cryptocurrency-guide/what-is-fantom-ftm/"
-   ]
+   ],
+   "projectSummary": "Fantom (FTM) is a high-performance, scalable blockchain platform for DeFi, crypto dApps, and enterprise applications, designed to provide instant transaction finality. It utilizes a unique consensus mechanism known as Lachesis to ensure security and speed.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ftm-fantom/"
   },
   {
    "name": "Bitcoin Gold",
@@ -7382,7 +7498,9 @@
     "https://bitcoin-takeover.com/wiki/bitcoin-gold/",
     "http://www.bitcoingold.org/leadership-for-another-year/",
     "https://www.nasdaq.com/articles/bitcoin-gold-is-about-to-trial-an-asic-resistant-bitcoin-fork-2017-10-11"
-   ]
+   ],
+   "projectSummary": "Bitcoin Gold (BTG) is a decentralized cryptocurrency that aims to make Bitcoin mining decentralized and accessible to everyone by changing the proof-of-work algorithm to facilitate GPU mining. It is a hard fork of Bitcoin that was created to allow more users to participate in the mining process.",
+   "projectSummarySource": "https://coinpaprika.com/coin/btg-bitcoin-gold/"
   },
   {
    "name": "Tezos",
@@ -7481,7 +7599,9 @@
     "https://www.wearedevelopers.com/@arthur-breitman",
     "https://blockcast.cc/coinbase-speaker-series-kathleen-and-arthur-breitman/",
     "https://humansofhistory.com/person/arthur-breitman"
-   ]
+   ],
+   "projectSummary": "Tezos (XTZ) is a decentralized blockchain platform that enables smart contracts and decentralized applications while allowing users to participate in its governance through a formal voting process. Its self-amending protocol facilitates upgrades without the need for hard forks.",
+   "projectSummarySource": "https://coinpaprika.com/coin/xtz-tezos/"
   },
   {
    "name": "Bitcoin SV",
@@ -7562,7 +7682,9 @@
     "https://en.wikipedia.org/wiki/Craig_Steven_Wright",
     "https://www.shironeko.gg/what-is-bitcoin-sv/",
     "https://cryptowiki.net/bitcoin-sv/"
-   ]
+   ],
+   "projectSummary": "Bitcoin SV (BSV) is a cryptocurrency that emerged from a hard fork of Bitcoin Cash (BCH) aimed at restoring the original Bitcoin protocol and increasing its scaling capabilities. It emphasizes larger block sizes and aims to fulfill Bitcoin's original vision as a peer-to-peer electronic cash system.",
+   "projectSummarySource": "https://coinpaprika.com/coin/bsv-bitcoin-sv/"
   },
   {
    "name": "Waves",
@@ -7620,7 +7742,9 @@
     "https://zebpay.com/blog/what-is-waves-how-does-it-work",
     "https://coinbureau.com/review/waves-protocol",
     "https://www.fintechprofile.com/sasha-ivanov-waves-platform/"
-   ]
+   ],
+   "projectSummary": "Waves (WAVES) is a blockchain platform that enables users to create, transfer, and trade various digital assets and applications through custom tokens. It offers a user-friendly interface and tools for developers, enhancing the overall blockchain experience.",
+   "projectSummarySource": "https://coinpaprika.com/coin/waves-waves/"
   },
   {
    "name": "Maker (Sky)",
@@ -7707,7 +7831,9 @@
     "https://www.binance.bh/en-AE/square/post/370165380172532",
     "https://en.wikipedia.org/wiki/Nikolai_Mushegian",
     "https://cointelegraph.com/magazine/makerdao-defi-summer-2024-rune-christensen-interview"
-   ]
+   ],
+   "projectSummary": "Maker (MKR) is a decentralized governance token designed to manage the MakerDAO ecosystem, enabling users to participate in decision-making related to the stability of the DAI stablecoin. It plays a crucial role in maintaining the stability of the Maker Protocol by allowing holders to vote on important governance proposals.",
+   "projectSummarySource": "https://coinpaprika.com/coin/mkr-maker/"
   },
   {
    "name": "Holo",
@@ -7780,7 +7906,9 @@
     "https://IQ.wiki/wiki/arthur-brock",
     "https://IQ.wiki/wiki/eric-harris-braun",
     "https://centerforneweconomics.org/people/eric-harris-braun/"
-   ]
+   ],
+   "projectSummary": "Holo (HOT) is a decentralized platform that allows users to host their own applications and content using peer-to-peer technology, enabling a fully distributed internet experience. It leverages Holochain to create a new kind of distributed application that operates without a centralized server.",
+   "projectSummarySource": "https://coinpaprika.com/coin/hot-holo/"
   },
   {
    "name": "ICON",
@@ -7860,7 +7988,9 @@
     "https://app.blockworks.com/report/icon-more-than-an-ico-relic?utm_source=twitter_peterhorton&utm_medium=organic_social&utm_campaign=icon_ico_relic",
     "https://theicon.ist/2022/03/16/guide-to-fundamental-analysis-part-3-the-icon-team-part-1/",
     "https://www.koreasociety.org/signature-events/young-professionals/ypn-blockchain-the-revolution-in-decentralization/"
-   ]
+   ],
+   "projectSummary": "ICON (ICX) is a decentralized network that aims to connect different blockchain communities, enabling them to interact and share data seamlessly. It utilizes a unique consensus algorithm called Loop Fault Tolerance to enhance scalability and interoperability.",
+   "projectSummarySource": "https://coinpaprika.com/coin/icx-icon/"
   },
   {
    "name": "Helium",
@@ -7942,7 +8072,9 @@
     "https://forklog.com/en/what-is-helium-hnt/",
     "https://entropikaizen.com/en/library/helium/",
     "https://en.wikipedia.org/wiki/Shawn_Fanning"
-   ]
+   ],
+   "projectSummary": "Helium (HNT) is a decentralized blockchain-based network that aims to provide low-cost wireless communication for Internet of Things (IoT) devices through a global network of community-operated hotspots. It incentivizes users to deploy hotspots that earn HNT tokens for contributing to network coverage and data transfer.",
+   "projectSummarySource": "https://coinpaprika.com/coin/hnt-helium/"
   },
   {
    "name": "THORChain",
@@ -7999,7 +8131,9 @@
     "https://assets-cms.kraken.com/files/51n36hrp/facade/817b50cc688f7f42fe26ea5822775c856975584e.pdf",
     "https://cointelegraph.com/magazine/thorchain-founder-jp-thor-vampire-attack-defi",
     "https://www.coindesk.com/tech/2021/04/13/thorchain-is-ready-to-grease-the-wheels-of-crypto-to-crypto-trading"
-   ]
+   ],
+   "projectSummary": "THORChain (RUNE) is a decentralized liquidity network that enables users to swap assets across different blockchains without relying on custodians. It facilitates seamless cross-chain transactions while maintaining the security of the underlying assets.",
+   "projectSummarySource": "https://coinpaprika.com/coin/rune-thorchain/"
   },
   {
    "name": "Enjin Coin",
@@ -8067,7 +8201,9 @@
     "https://www.highperformr.ai/people/maxim-blagov",
     "https://app.blockworks.com/projects/enjin/about",
     "https://www.nasdaq.com/articles/enjin-coin-cto-creates-erc-1155-a-new-token-standard-for-ethereum-2018-06-25"
-   ]
+   ],
+   "projectSummary": "Enjin Coin (ENJ) is a cryptocurrency designed for the gaming industry, enabling developers to create and manage virtual goods on the blockchain. It allows for the backing of digital assets with real value while enhancing gaming experiences through asset ownership and interoperability.",
+   "projectSummarySource": "https://coinpaprika.com/coin/enj-enjin-coin/"
   },
   {
    "name": "Lisk",
@@ -8125,7 +8261,9 @@
     "https://medium.com/on-the-origin-of-smart-contract-platforms/on-the-origin-of-lisk-de1be29271be",
     "https://www.prnewswire.com/news-releases/ethereum-alternative-lisk-announces-ico-with-shapeshift---new-open-source-dapp--sidechain-platform-300220099.html",
     "https://beincrypto.com/profile/max-kordek/"
-   ]
+   ],
+   "projectSummary": "Lisk (LSK) is a blockchain platform that enables developers to build decentralized applications using JavaScript, offering a user-friendly environment for creating and connecting sidechains. Its goal is to enhance the adoption of blockchain technology by simplifying the development process.",
+   "projectSummarySource": "https://coinpaprika.com/coin/lsk-lisk/"
   },
   {
    "name": "Chiliz",
@@ -8177,7 +8315,9 @@
     "https://forklog.com/en/what-is-chiliz-chz-a-guide-to-the-leading-cryptocurrency-for-sports-fans/",
     "https://cryptoslate.com/people/alexandre-dreyfus/",
     "https://podcast.marcusluer.com/e/alex-dreyfus/"
-   ]
+   ],
+   "projectSummary": "Chiliz (CHZ) is a blockchain-based platform designed for sports and entertainment, allowing fans to engage and interact with their favorite teams through tokenized voting and rewards. It aims to enhance fan experiences by enabling participation in club decisions and accessing exclusive content.",
+   "projectSummarySource": "https://coinpaprika.com/coin/chz-chiliz/"
   },
   {
    "name": "Verge",
@@ -8215,7 +8355,9 @@
     "https://prifi.info/protocols/verge/",
     "https://cryptoslate.com/verge-founder-justin-sunerok-future-potential-xvg-interview/",
     "https://www.rootdata.com/projects/detail/Verge?k=OTE%3D"
-   ]
+   ],
+   "projectSummary": "Verge (XVG) is a privacy-focused cryptocurrency that enhances transaction anonymity by leveraging multiple anonymity-centric networks, including Tor and I2P. It aims to provide secure and untraceable transactions for users.",
+   "projectSummarySource": "https://coinpaprika.com/coin/xvg-verge/"
   },
   {
    "name": "Decred",
@@ -8290,7 +8432,9 @@
     "https://decrypt.co/8801/decred-project-lead-jake-yocom-piatt-interview-profile?amp=1",
     "https://www.iq.wiki/wiki/jake-yocom-piatt",
     "https://tokeninsight.com/en/coins/2561/rating"
-   ]
+   ],
+   "projectSummary": "Decred (DCR) is a decentralized cryptocurrency that emphasizes community involvement and sustainable funding through a hybrid consensus mechanism combining proof-of-work and proof-of-stake. Its governance model allows stakeholders to vote on proposals, ensuring continuous improvement and adaptability.",
+   "projectSummarySource": "https://coinpaprika.com/coin/dcr-decred/"
   },
   {
    "name": "Siacoin",
@@ -8363,7 +8507,9 @@
     "https://coinranking.com/coin/y9op7QPvbLERt+siacoin-sc/about",
     "https://blockonomi.com/sia-guide/",
     "https://iq.wiki/wiki/sia"
-   ]
+   ],
+   "projectSummary": "Siacoin (SC) is the native cryptocurrency of the Sia decentralized storage platform, allowing users to rent out their unused hard drive space to others on the network. It aims to provide a secure, efficient, and cost-effective alternative to traditional cloud storage services.",
+   "projectSummarySource": "https://coinpaprika.com/coin/sc-siacoin/"
   },
   {
    "name": "OMG Network",
@@ -8430,7 +8576,9 @@
     "https://techcrunch.com/author/jun-hasegawa/",
     "https://dealroom.co/companies/omisego/",
     "https://www.scb.co.th/en/personal-banking/stories/success-story/the-reinvention-seminar-episode-two.html"
-   ]
+   ],
+   "projectSummary": "OMG Network is a layer-2 scaling solution for Ethereum designed to facilitate faster and cheaper transactions. It aims to improve scalability and reduce transaction costs for decentralized applications.",
+   "projectSummarySource": "https://coinpaprika.com/coin/omg-omg-network/"
   },
   {
    "name": "Basic Attention Token",
@@ -8528,7 +8676,9 @@
     "https://brianbondy.com/resume",
     "https://en.wikipedia.org/wiki/Brendan_Eich",
     "https://brianbondy.com/career"
-   ]
+   ],
+   "projectSummary": "Basic Attention Token (BAT) is a cryptocurrency designed to enhance digital advertising by providing a blockchain-based platform for users to earn tokens for their attention while browsing the web. It aims to improve the efficiency of ad spending and enhance user privacy.",
+   "projectSummarySource": "https://coinpaprika.com/coin/bat-basic-attention-token/"
   },
   {
    "name": "Populous",
@@ -8567,7 +8717,9 @@
     "https://cryptobriefing.com/what-is-populous-introduction-to-ppt/",
     "https://coinbureau.com/review/populous-ppt",
     "https://www.pymnts.com/news/b2b-payments/2017/populous-invoice-finance-supplier-sme-small-business-alternative-lending-blockchain-smart-contracts/"
-   ]
+   ],
+   "projectSummary": "Populous (PPT) is a blockchain-based platform designed for invoice financing, allowing businesses to sell their invoices to investors for immediate cash flow. It aims to streamline the process and reduce the costs associated with traditional lending.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ppt-populous/"
   },
   {
    "name": "Zilliqa",
@@ -8682,7 +8834,9 @@
     "https://coinmarketcap.com/currencies/zilliqa/",
     "https://www.comp.nus.edu.sg/cs/people/prateeks/",
     "https://hackernoon.com/zilliqa-zil-review-what-you-should-know-d4a37rs"
-   ]
+   ],
+   "projectSummary": "Zilliqa (ZIL) is a high-performance, scalable blockchain platform designed for decentralized applications and smart contracts, utilizing sharding technology for improved transaction throughput. It aims to provide a secure and efficient environment for developers and users alike.",
+   "projectSummarySource": "https://coinpaprika.com/coin/zil-zilliqa/"
   },
   {
    "name": "BitShares",
@@ -8768,7 +8922,9 @@
     "https://www.onchainatlas.org/bitshares/history/",
     "https://coincentral.com/dan-larimer-guide/",
     "https://en.wikipedia.org/wiki/Charles_Hoskinson"
-   ]
+   ],
+   "projectSummary": "BitShares (BTS) is a decentralized platform designed for the creation and exchange of digital assets, utilizing blockchain technology to enable fast, secure transactions and facilitate the operation of decentralized exchanges. It aims to provide a robust financial infrastructure for users to trade assets without relying on traditional financial intermediaries.",
+   "projectSummarySource": "https://coinpaprika.com/coin/bts-bitshares/"
   },
   {
    "name": "Status",
@@ -8816,7 +8972,9 @@
     "https://www.iq.wiki/wiki/status",
     "https://coinbureau.com/review/status-snt",
     "https://forklog.com/en/even-vitalik-fell-for-it-how-phishers-targeted-ethereum/"
-   ]
+   ],
+   "projectSummary": "Status (SNT) is a decentralized messaging platform and mobile browser that enables users to interact with decentralized applications (dApps) on the Ethereum blockchain. It aims to provide a secure and private communication experience while facilitating access to the Ethereum ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/snt-status/"
   },
   {
    "name": "Stratis (Xertra)",
@@ -8855,7 +9013,9 @@
     "https://crypto.news/what-is-stratis-and-is-it-a-good-investment/",
     "https://www.rootdata.com/projects/detail/xertra?k=MTM4MQ%3D%3D",
     "https://coincentral.com/stratis-beginner-guide/"
-   ]
+   ],
+   "projectSummary": "Stratis (STRAT), now Xertra, is a blockchain platform for building decentralized applications and sidechains, originally focused on C#/.NET development for enterprises.",
+   "projectSummarySource": "https://www.stratisplatform.com/"
   },
   {
    "name": "Nxt",
@@ -8892,7 +9052,9 @@
     "https://en.wikipedia.org/wiki/Nxt",
     "https://old.nxtplatform.org/wp-content/themes/nxt_wordpress/downloads/nxt-timeline.pdf",
     "https://www.nxter.org/nxt-core-proof-of-stake-coin-token/"
-   ]
+   ],
+   "projectSummary": "Nxt (NXT) is a blockchain platform designed to provide a range of features including asset creation, messaging, and voting without the need for mining. It operates on a proof-of-stake consensus mechanism, focusing on decentralization and scalability.",
+   "projectSummarySource": "https://coinpaprika.com/coin/nxt-nxt/"
   },
   {
    "name": "DigiByte",
@@ -8942,7 +9104,9 @@
     "https://guarda.com/academy/crypto/what-is-digibyte/",
     "https://lifeboat.com/ex/bios.jared.tate",
     "https://solofury.com/blog/digibyte-dgb-explained-for-miners/"
-   ]
+   ],
+   "projectSummary": "DigiByte (DGB) is a decentralized blockchain platform that enables fast, secure, and scalable digital transactions, designed for both consumers and businesses. It utilizes multiple algorithms to enhance security and efficiency in its mining process.",
+   "projectSummarySource": "https://coinpaprika.com/coin/dgb-digibyte/"
   },
   {
    "name": "Steem",
@@ -9011,7 +9175,9 @@
     "https://steemit.com/introduceyourself/@atikulislam/biography-of-ned-scott-and-dan-larimer?sort=votes",
     "https://slideslive.com/s/ned-scott-7110/content?content=about",
     "https://coincentral.com/dan-larimer-guide/"
-   ]
+   ],
+   "projectSummary": "Steem is a blockchain-based social media platform that rewards users for creating and curating content, utilizing its native cryptocurrency, STEEM. It aims to democratize content creation and promote a decentralized ecosystem of user-generated content.",
+   "projectSummarySource": "https://coinpaprika.com/coin/steem-steem/"
   },
   {
    "name": "Ardor",
@@ -9092,7 +9258,9 @@
     "https://bitnxt.io/crypto-founders/lior-yaffe",
     "https://www.jelurida.com/team/kristina-kalcheva",
     "https://coinstats.app/coins/ardor/"
-   ]
+   ],
+   "projectSummary": "Ardor (ARDR) is a multi-chain platform that enables users to create and manage their own customized blockchain applications. It aims to improve scalability and reduce blockchain congestion by utilizing a unique parent-child chain architecture.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ardr-ardor/"
   },
   {
    "name": "Augur",
@@ -9174,7 +9342,9 @@
     "https://unchainedcrypto.com/joey-krug-on-how-augur-is-like-any-other-tool-ep-79/",
     "https://www.fundersclub.com/blog/2017/02/09/joey-krug/",
     "https://decrypt.co/3690/augur-ico-prediction-market"
-   ]
+   ],
+   "projectSummary": "Augur (REP) is a decentralized prediction market platform that allows users to create and trade in markets based on real-world events. It leverages blockchain technology to ensure transparency and reliability in betting outcomes.",
+   "projectSummarySource": "https://coinpaprika.com/coin/rep-augur/"
   },
   {
    "name": "0x Protocol",
@@ -9251,7 +9421,9 @@
     "https://www.iq.wiki/wiki/will-warren",
     "https://podscripts.co/podcasts/epicenter-learn-about-crypto-blockchain-ethereum-bitcoin-and-distributed-technologies/amir-bandeali-will-warren-0x-protocol-and-the-decentralized-exchange-frontier",
     "https://usethebitcoin.com/crypto-personalities/all-you-need-to-know-about-amir-bandeali-the-co-founder-of-0x-labs/"
-   ]
+   ],
+   "projectSummary": "0x (ZRX) is an open protocol that enables the peer-to-peer exchange of assets on the Ethereum blockchain through the use of decentralized applications (dApps). It aims to facilitate the trading of ERC20 tokens in a secure and efficient manner.",
+   "projectSummarySource": "https://coinpaprika.com/coin/zrx-0x/"
   },
   {
    "name": "Komodo",
@@ -9290,7 +9462,9 @@
     "https://decrypt.co/11393/komodo-cto-kadan-stadelmann-markets-arent-a-true-reflection-of-projects-with-the-most-promise",
     "https://docs.wixstatic.com/ugd/7ab8e1_c820e1481792422aa414f31fd59839de.pdf",
     "https://coinbureau.com/review/komodo-platform"
-   ]
+   ],
+   "projectSummary": "Komodo (KMD) is a blockchain platform that enables developers to create and launch their own cryptocurrencies while offering features like atomic swaps and multi-coin wallets. It focuses on security and privacy through the use of its unique Delayed Proof of Work mechanism.",
+   "projectSummarySource": "https://coinpaprika.com/coin/kmd-komodo/"
   },
   {
    "name": "Ravencoin",
@@ -9347,7 +9521,9 @@
     "https://coinmarketcap.com/currencies/ravencoin/",
     "https://www.nasdaq.com/articles/cryptocurrency-project-ravencoin-gets-back-to-p2p-asset-transfer-basics-2018-04-11",
     "https://kriptomat.io/cryptocurrency-prices/ravencoin-rvn-price/what-is/"
-   ]
+   ],
+   "projectSummary": "Ravencoin (RVN) is a blockchain platform designed for the creation and transfer of digital assets, allowing users to issue tokens that represent real-world assets. It aims to provide a secure and efficient way to share and manage ownership of these assets.",
+   "projectSummarySource": "https://coinpaprika.com/coin/rvn-ravencoin/"
   },
   {
    "name": "Gala",
@@ -9410,7 +9586,9 @@
     "https://entropikaizen.com/en/library/gala/",
     "https://cointelegraph.com/learn/gala-games-how-to-buy-gala-coin",
     "https://legalclarity.org/wright-thurston-sec-case-gala-games-dispute-and-lawsuits/"
-   ]
+   ],
+   "projectSummary": "Gala (GALA) is a decentralized gaming ecosystem that empowers developers to create blockchain-based games while giving players control over their in-game assets. It aims to revolutionize the gaming industry by utilizing blockchain technology for transparency and ownership.",
+   "projectSummarySource": "https://coinpaprika.com/coin/gala-gala/"
   },
   {
    "name": "Sushi",
@@ -9456,7 +9634,9 @@
     "https://www.bitstamp.net/learn/cryptocurrency-guide/what-is-sushiswap-sushi/",
     "https://www.onchainatlas.org/sushiswap/history/",
     "https://altfins.com/crypto-screener/sushi-sushiswap"
-   ]
+   ],
+   "projectSummary": "Sushi (SUSHI) is a decentralized finance (DeFi) token used primarily in the SushiSwap ecosystem for trading and providing liquidity on decentralized exchanges. It also offers governance features allowing holders to vote on platform decisions.",
+   "projectSummarySource": "https://coinpaprika.com/coin/sushi-sushi/"
   },
   {
    "name": "yearn.finance",
@@ -9495,7 +9675,9 @@
     "https://www.shironeko.gg/what-is-yearn/",
     "https://www.iq.wiki/wiki/andre-cronje",
     "https://tokeninsight.com/en/research/miscellaneous/the-crypto-journey-of-defi-godfather-andre-cronje"
-   ]
+   ],
+   "projectSummary": "Yearn.finance (YFI) is a decentralized finance (DeFi) protocol that automates yield farming strategies to optimize returns on cryptocurrency assets. It enables users to earn the highest yield on their investments by utilizing various DeFi platforms.",
+   "projectSummarySource": "https://coinpaprika.com/coin/yfi-yearnfinance/"
   },
   {
    "name": "Osmosis",
@@ -9571,7 +9753,9 @@
     "https://global.bitlo.com/guide/what-is-osmosis-osmo",
     "https://www.gate.com/learn/articles/what-is-osmosis/584",
     "https://celebrity-biography.pages.dev/sunny-aggarwal-biography"
-   ]
+   ],
+   "projectSummary": "Osmosis (OSMO) is a decentralized exchange and automated market maker built on the Cosmos network, enabling users to provide liquidity and earn rewards through staking. It facilitates custom liquidity pools with minimal fees and user-friendly governance.",
+   "projectSummarySource": "https://coinpaprika.com/coin/osmo-osmosis/"
   },
   {
    "name": "Harmony",
@@ -9649,7 +9833,9 @@
     "https://harmony-site.netlify.app/team/",
     "https://cryptoassassin4.medium.com/harmony-one-of-the-top-ieos-of-2019-9e63665898cd",
     "https://blockmanity.com/interview/harmony-protocol-co-founder-sahil-dewan-shares-expansion-plans-in-india/"
-   ]
+   ],
+   "projectSummary": "Harmony (ONE) is a decentralized blockchain platform designed to facilitate the creation and use of decentralized applications with high throughput and low latency. Its unique sharding technology aims to enhance scalability and efficiency in transaction processing.",
+   "projectSummarySource": "https://coinpaprika.com/coin/one-harmony/"
   },
   {
    "name": "Illuvium",
@@ -9709,7 +9895,9 @@
     "https://aws.amazon.com/startups/learn/illuvium-offers-players-a-aaa-gaming-experience-complete-ownership-of-in-game-assets-and-a-cryptocurrency-primer",
     "https://cointelegraph.com/magazine/better-than-axie-kieran-warwicks-plans-keep-illuvium-gamers-happy-until-2032",
     "https://ipfs.io/ipfs/QmY7xnYzyRDcqnsfMcDChT8sx3TeanvkZWm5sCGDjrEUob"
-   ]
+   ],
+   "projectSummary": "Illuvium (ILV) is a decentralized role-playing game (RPG) built on the Ethereum blockchain, where players can capture and battle creatures called Illuvials in an open world. It combines elements of blockchain technology and gaming to create a play-to-earn model for players.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ilv-illuvium/"
   },
   {
    "name": "The Graph",
@@ -9772,7 +9960,9 @@
       "https://hive.blog/hive-167922/@mikezillo/token-review-the-graph-grt"
      ]
     }
-   ]
+   ],
+   "projectSummary": "The Graph (GRT) is a decentralized indexing protocol that enables the querying and indexing of data from blockchains, facilitating the development of decentralized applications (dApps). It allows developers to easily access blockchain data through GraphQL APIs.",
+   "projectSummarySource": "https://coinpaprika.com/coin/grt-the-graph/"
   },
   {
    "name": "Loopring",
@@ -9811,7 +10001,9 @@
     "https://coinmarketcap.com/currencies/loopring/",
     "https://beincrypto.com/learn/loopring-lrc/",
     "https://kriptomat.io/cryptocurrency-prices/loopring-lrc-price/what-is/"
-   ]
+   ],
+   "projectSummary": "Loopring (LRC) is a Layer-2 scaling solution for Ethereum that enables decentralized trading protocols and high-frequency transactions with low fees. It utilizes zk-rollup technology to enhance scalability and security in the DeFi space.",
+   "projectSummarySource": "https://coinpaprika.com/coin/lrc-loopring/"
   },
   {
    "name": "Curve DAO",
@@ -9850,7 +10042,9 @@
     "https://forklog.com/en/what-is-curve/",
     "https://defi-intel.com/guides/curve-finance-explained-2026/",
     "https://altfins.com/crypto-screener/crv-curve_dao_token"
-   ]
+   ],
+   "projectSummary": "Curve DAO Token (CRV) is the native governance token of the Curve Finance platform, which is designed for efficient stablecoin trading and liquidity provision. It enables users to participate in decision-making processes and earn rewards within the Curve ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/crv-curve-dao-token/"
   },
   {
    "name": "Synthetix",
@@ -9890,7 +10084,9 @@
     "https://www.onchainatlas.org/havven/",
     "https://www.iq.wiki/wiki/kain-warwick",
     "https://cryptoslate.com/people/kain-warwick/"
-   ]
+   ],
+   "projectSummary": "Synthetix Network (SNX) is a decentralized liquidity protocol that enables the creation and trading of synthetic assets on the Ethereum blockchain. These assets mimic the value of real-world assets, allowing users to gain exposure to various markets without needing to hold the underlying assets.",
+   "projectSummarySource": "https://coinpaprika.com/coin/snx-synthetix-network-token/"
   },
   {
    "name": "Compound",
@@ -9941,7 +10137,9 @@
     "https://cryptoslate.com/people/robert-leshner/",
     "https://www.iq.wiki/wiki/robert-leshner",
     "https://seedlist.com/investors/robert-leshner"
-   ]
+   ],
+   "projectSummary": "Compound (COMP) is a decentralized finance protocol that allows users to lend and borrow cryptocurrencies, earning interest on their assets. It utilizes smart contracts on the Ethereum blockchain to automate the lending process.",
+   "projectSummarySource": "https://coinpaprika.com/coin/comp-compoundd/"
   },
   {
    "name": "Immutable",
@@ -10007,7 +10205,9 @@
     "https://celebrity-biography.pages.dev/robbie-ferguson-biography",
     "https://theblockchain.digital/how-web3-gives-power-back-to-the-players-with-alex-connolly-cto-of-immutable-x-cryptoslateirl-22/",
     "https://www.airtree.vc/open-source-vc/scaling-yourself-as-a-founder-while-scaling-your-business-advice-from-immutables-robbie-ferguson"
-   ]
+   ],
+   "projectSummary": "Immutable X (IMX) is a layer-2 scaling solution for Ethereum that enables fast and secure trading of non-fungible tokens (NFTs) without gas fees. It leverages zero-knowledge rollups to ensure scalability and sustainability for digital asset transactions.",
+   "projectSummarySource": "https://coinpaprika.com/coin/imx-immutable-x/"
   },
   {
    "name": "dYdX",
@@ -10047,7 +10247,9 @@
     "https://entropikaizen.com/en/library/dydx/",
     "https://dealroom.co/people/antonio-juliano/",
     "https://www.coindesk.com/consensus-magazine/2023/12/04/antonio-juliano-uprooting-a-successful-exchange-to-explore-the-cosmos"
-   ]
+   ],
+   "projectSummary": "DYDX Chain is a decentralized layer-1 blockchain designed for perpetual trading and offers advanced financial products while leveraging the security and scalability of the Cosmos ecosystem. It aims to provide a user-friendly and efficient trading experience.",
+   "projectSummarySource": "https://coinpaprika.com/coin/dydx-dydx-chain/"
   },
   {
    "name": "Ren",
@@ -10104,7 +10306,9 @@
     "https://kriptomat.io/cryptocurrency-prices/ren-price/what-is/",
     "https://www.iq.wiki/wiki/loong-wang",
     "https://systems.anu.edu.au/news/we-tell-people-how-atoms-move-interview-loong-wang"
-   ]
+   ],
+   "projectSummary": "Ren (REN) is a decentralized protocol that enables the transfer of value between different blockchain networks without the need for intermediaries. It aims to enhance interoperability by allowing users to seamlessly move digital assets across various platforms.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ren-republic-protocol/"
   },
   {
    "name": "STEPN",
@@ -10156,7 +10360,9 @@
     "https://cryptotvplus.com/2022/03/stepn-move-around-earn-in-this-socialfi-gamefi-project/",
     "https://forklog.com/en/investors-money-funds-stepn-how-the-move-to-earn-app-monetises-running/",
     "https://www.iq.wiki/wiki/yawn-rong"
-   ]
+   ],
+   "projectSummary": "GMT is a cryptocurrency that serves as the native utility token of the Good Man Tech platform, aimed at enhancing digital asset management and investment. It facilitates various platform services, including staking and governance.",
+   "projectSummarySource": "https://coinpaprika.com/coin/gmt-stepn/"
   },
   {
    "name": "Arweave",
@@ -10208,7 +10414,9 @@
     "https://www.okx.com/learn/what-is-arweave",
     "https://www.ababnews.com/en/depth/arweavesam-williams",
     "https://www.shironeko.gg/what-is-arweave/"
-   ]
+   ],
+   "projectSummary": "Arweave (AR) is a decentralized storage network that enables users to store data permanently and immutably on a blockchain-like structure called the \"blockweave.\" This allows for open access and archival of information in a way that prioritizes long-term data preservation.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ar-arweave/"
   },
   {
    "name": "Oasis",
@@ -10253,7 +10461,9 @@
     "https://en.wikipedia.org/wiki/Dawn_Song",
     "https://www2.eecs.berkeley.edu/Faculty/Homepages/song.html",
     "https://crypto.com/en-ae/price/oasis-network"
-   ]
+   ],
+   "projectSummary": "Oasis Network (ROSE) is a privacy-enabled blockchain platform designed for decentralized finance (DeFi) and data tokenization, focusing on secure and scalable applications. Its unique architecture allows for confidential smart contracts and data privacy while facilitating efficient transactions.",
+   "projectSummarySource": "https://coinpaprika.com/coin/rose-oasis-network/"
   },
   {
    "name": "PancakeSwap",
@@ -10290,7 +10500,9 @@
     "https://www.canhav.co/networks/pancakeswap?tab=research",
     "https://coinstats.app/ai/a/fundamental-analysis-pancakeswap-token",
     "https://www.blockchain.com/learning-portal/tokens/cake-explained"
-   ]
+   ],
+   "projectSummary": "PancakeSwap (CAKE) is a decentralized exchange built on the Binance Smart Chain, allowing users to swap BEP-20 tokens, provide liquidity, and earn rewards through yield farming and staking. It features an automated market maker (AMM) model, making trading accessible without a central authority.",
+   "projectSummarySource": "https://coinpaprika.com/coin/cake-pancakeswap/"
   },
   {
    "name": "Kusama",
@@ -10349,7 +10561,9 @@
     "https://en.m.wikipedia.org/wiki/Gavin_Wood",
     "https://blog.cex.io/spotlight/cex-io-spotlight-kusama-29605",
     "https://www.iq.wiki/wiki/gavin-wood"
-   ]
+   ],
+   "projectSummary": "Kusama (KSM) is a scalable multichain network that serves as a testing ground for projects intending to launch on the Polkadot network, offering developers a space to experiment and innovate. It features adaptable governance and a unique architecture aimed at facilitating rapid deployment and development.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ksm-kusama/"
   },
   {
    "name": "Frax Share",
@@ -10412,7 +10626,9 @@
     "https://www.gate.com/learn/articles/frax-finance-in-depth-research-report/920",
     "https://www.countere.com/home/sam-kazemian-frax-interview",
     "https://phemex.com/academy/what-is-frax-fxs"
-   ]
+   ],
+   "projectSummary": "Frax Share (FXS) is the governance and value-accrual token of the Frax ecosystem, whose protocols issue the FRAX stablecoin and related DeFi products.",
+   "projectSummarySource": "https://frax.finance/"
   },
   {
    "name": "IoTeX",
@@ -10482,7 +10698,9 @@
     "https://coinbureau.com/review/iotex-iotx",
     "https://iq.wiki/wiki/dr-raullen-chai",
     "https://hackernoon.com/iotex-the-people-behind-the-project-7f2a89c7f383"
-   ]
+   ],
+   "projectSummary": "IoTeX (IOTX) is a blockchain platform designed for the Internet of Things (IoT), enabling secure, open, and scalable interactions between devices and users. It focuses on privacy and data ownership while fostering a decentralized ecosystem for IoT applications.",
+   "projectSummarySource": "https://coinpaprika.com/coin/iotx-iotex/"
   },
   {
    "name": "Convex Finance",
@@ -10527,7 +10745,9 @@
     "https://www.canhav.co/networks/convex-finance?tab=research",
     "https://app.blockworks.com/projects/convex-finance-2/disclosures",
     "https://news.dextools.io/article/what-is-convex-finance-cvx-curve-booster-defi-guide-2026"
-   ]
+   ],
+   "projectSummary": "Convex Finance (CVX) is a platform built on the Ethereum blockchain that allows users to earn rewards by providing liquidity to Curve Finance and participating in their tokenomics. It enhances Curve users' yields while facilitating governance through the CVX token.",
+   "projectSummarySource": "https://coinpaprika.com/coin/cvx-convex-finance/"
   },
   {
    "name": "Ankr",
@@ -10585,7 +10805,9 @@
     "https://www.gate.com/learn/articles/what-is-ankr/330",
     "https://coinbureau.com/review/ankr-network",
     "https://www.kraken.com/learn/what-is-ankr"
-   ]
+   ],
+   "projectSummary": "Ankr (ANKR) is a blockchain-based platform that aims to simplify Web3 infrastructure by providing decentralized cloud computing services. It enables developers to build, deploy, and manage decentralized applications with ease.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ankr-ankr-network/"
   },
   {
    "name": "Toncoin (Gram)",
@@ -10653,7 +10875,9 @@
     "https://en.wikipedia.org/wiki/TON_%28blockchain%29?utm_source=chatgpt.com",
     "https://decrypt.co/resources/what-is-toncoin-the-cryptocurrency-conceived-by-telegram",
     "https://en.m.wikipedia.org/wiki/Pavel_Durov"
-   ]
+   ],
+   "projectSummary": "The Open Network (TON) is a blockchain platform designed for fast and scalable decentralized applications, enabling seamless transactions and unique features like smart contracts. It aims to create a decentralized internet that enhances user privacy and security.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ton-the-open-network/"
   },
   {
    "name": "Kaspa",
@@ -10692,7 +10916,9 @@
     "https://www.shironeko.gg/what-is-kaspa/",
     "https://en.wikipedia.org/wiki/Yonatan_Sompolinsky",
     "https://hellokaspa.com/"
-   ]
+   ],
+   "projectSummary": "Kaspa (KAS) is a high-performance blockchain that utilizes a blockDAG architecture, enabling fast and secure transactions with a unique consensus mechanism. Its design aims to provide scalability and efficiency for decentralized applications.",
+   "projectSummarySource": "https://coinpaprika.com/coin/kas-kaspa/"
   },
   {
    "name": "Cronos",
@@ -10763,7 +10989,9 @@
     "https://coinstats.app/news/431f764fc3479da824ee06bdb244288b2e7c8e59e4ae65e9ee8cc4419871f9e3_Kris-Marszalek-Early-Life-and-Net-Worth--The-Cryptocom-CEO-Driving-Global-Crypto-Adoption/",
     "https://en.wikipedia.org/wiki/Crypto.com",
     "https://legalclarity.org/who-owns-crypto-com-founders-structure-shareholders/"
-   ]
+   ],
+   "projectSummary": "Cronos (CRO) is the native cryptocurrency of the Cronos blockchain, designed to facilitate fast and efficient transactions in the Crypto.com ecosystem. It aims to provide a seamless experience for users engaging in decentralized finance and payments.",
+   "projectSummarySource": "https://coinpaprika.com/coin/cro-cryptocom-chain/"
   },
   {
    "name": "UNUS SED LEO",
@@ -10825,7 +11053,9 @@
     "https://en.wikipedia.org/wiki/Bitfinex",
     "https://www.edgepedia.org/giancarlo-devasini",
     "https://forklog.com/en/bitfinex-history-features-and-leadership/"
-   ]
+   ],
+   "projectSummary": "LEO Token is a utility token used on the Bitfinex exchange to reduce trading fees and access various services within the platform. It aims to enhance liquidity and support the overall ecosystem of Bitfinex and its users.",
+   "projectSummarySource": "https://coinpaprika.com/coin/leo-leo-token/"
   },
   {
    "name": "WhiteBIT Coin",
@@ -10865,7 +11095,9 @@
     "https://en.wikipedia.org/wiki/WhiteBIT_(company)",
     "https://www.volodymyr-nosov.com/biography",
     "https://yellow.com/asset/wbt"
-   ]
+   ],
+   "projectSummary": "WhiteBIT Coin (WBT) is the native cryptocurrency of the WhiteBIT exchange, designed to enhance trading on the platform and provide users with various benefits. It serves as a utility token for fee discounts, staking, and other features within the WhiteBIT ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/wbt-whitebit/"
   },
   {
    "name": "Bitget Token",
@@ -10905,7 +11137,9 @@
     "https://forklog.com/en/bitget-the-second-largest-cex-ecosystem-by-users/",
     "https://indodax.com/academy/en/bitget-token-bgb-is-now-listed-on-indodax/",
     "https://coinstats.app/ai/a/fundamental-analysis-bitget-token"
-   ]
+   ],
+   "projectSummary": "Bitget Token (BGB) is the native utility token of the Bitget exchange, used for fee discounts, trading rewards, and participating in token sales. It aims to enhance user experience and engagement on the platform.",
+   "projectSummarySource": "https://coinpaprika.com/coin/bgb-bitget-token/"
   },
   {
    "name": "OKB",
@@ -10944,7 +11178,9 @@
     "https://www.cryptensive.com/projects/reviews/okb/",
     "https://en.wikipedia.org/wiki/Star_Xu",
     "https://micwyn.com/t/6268/okb-okx-exchange-token"
-   ]
+   ],
+   "projectSummary": "OKB is a utility token issued by the OK Blockchain Foundation, primarily used within the OKEx exchange ecosystem for trading fee discounts, participation in token sales, and other services. It aims to enhance user engagement and provide a variety of benefits for its holders.",
+   "projectSummarySource": "https://coinpaprika.com/coin/okb-okb/"
   },
   {
    "name": "GateToken",
@@ -10984,7 +11220,9 @@
     "https://www.coindesk.com/markets/2019/04/17/gateio-raises-64-million-for-launch-of-new-exchange-cryptocurrency",
     "https://wublockchain.medium.com/interview-with-gate-io-18c77297f8d2",
     "https://en.wikipedia.org/wiki/Gate.com"
-   ]
+   ],
+   "projectSummary": "GateToken (GT) is the native utility token of the Gate.io exchange, designed to be used for trading fee discounts, participation in token sales, and other platform perks. It aims to enhance user experience and promote engagement within the Gate.io ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/gt-gatechain-token/"
   },
   {
    "name": "KuCoin Token",
@@ -11047,7 +11285,9 @@
     "https://corpdigest.com/company/kucoin/founders",
     "https://www.publish0x.com/investments/is-kucoin-shares-kcs-a-good-investment-in-depth-analysis-and-xgoqxq",
     "http://www.prnewswire.com/news-releases/kucoin-announces-the-establishment-of-kugroup-with-michael-gan-appointed-as-chairman-and-johnny-lyu-appointed-as-kucoin-global-ceo-301025361.html"
-   ]
+   ],
+   "projectSummary": "KuCoin Token (KCS) is the native cryptocurrency of the KuCoin exchange, enabling users to receive trading fee discounts, participate in token sales, and earn rewards. Holding KCS also allows users to benefit from the exchange's profit-sharing model.",
+   "projectSummarySource": "https://coinpaprika.com/coin/kcs-kucoin-token/"
   },
   {
    "name": "Quant",
@@ -11108,7 +11348,9 @@
     "https://iq.wiki/wiki/gilbert-verdian",
     "https://quant.network/assets/uploads/2022/11/Gilbert_Verdian_Quant_Bio_15-Nov-22.pdf",
     "https://withtap.com/lv-en/blog/what-is-quant-qnt"
-   ]
+   ],
+   "projectSummary": "Quant (QNT) is a blockchain platform designed to enable interoperability between various blockchains and networks, facilitating the seamless transfer of data and assets. It aims to connect different systems and improve their functionality through its Overledger technology.",
+   "projectSummarySource": "https://coinpaprika.com/coin/qnt-quant/"
   },
   {
    "name": "Render",
@@ -11160,7 +11402,9 @@
       "https://phemex.com/academy/jules-urbach-otoy-founder-render-network"
      ]
     }
-   ]
+   ],
+   "projectSummary": "Render (RENDER) is a decentralized rendering network that connects users who require rendering services with miners who provide computing power for rendering graphics and visual content. It aims to facilitate efficient and cost-effective rendering solutions in the digital space.",
+   "projectSummarySource": "https://coinpaprika.com/coin/rndr-render-token/"
   },
   {
    "name": "Fetch.ai / ASI",
@@ -11224,7 +11468,9 @@
       "https://coinmarketcap.com/academy/article/what-is-fetch-ai-fet-features-tokenomics-and-price-prediction"
      ]
     }
-   ]
+   ],
+   "projectSummary": "Artificial Superintelligence Alliance (FET) aims to advance research and development in artificial superintelligence, promoting collaboration among experts to ensure its safe and beneficial implementation.",
+   "projectSummarySource": "https://coinpaprika.com/coin/fetch-ai/"
   },
   {
    "name": "Stacks",
@@ -11278,7 +11524,9 @@
     "https://coinstats.app/ai/a/fundamental-analysis-blockstack",
     "https://en.wikipedia.org/wiki/Muneeb_Ali",
     "https://fool.com/terms/s/stacks"
-   ]
+   ],
+   "projectSummary": "Stacks (STX) is a blockchain network that aims to bring smart contracts and decentralized applications to Bitcoin, allowing developers to create applications while leveraging Bitcoin's security. It utilizes a unique consensus mechanism called Proof of Transfer (PoX) to enable this functionality.",
+   "projectSummarySource": "https://coinpaprika.com/coin/stx-stacks/"
   },
   {
    "name": "Lido DAO",
@@ -11343,7 +11591,9 @@
     "https://altfins.com/crypto-screener/ldo-lido_dao",
     "https://www.thecrypto.wiki/crypto-ogs/vasily-shapovalov",
     "https://cointelegraph-projects.com/top100/2023/cobie/"
-   ]
+   ],
+   "projectSummary": "Lido DAO (LDO) is a decentralized autonomous organization that governs the Lido protocol, enabling users to stake their assets on Ethereum and other PoS networks with liquidity. It allows participants to earn staking rewards while maintaining the flexibility to trade their staked assets.",
+   "projectSummarySource": "https://coinpaprika.com/coin/ldo-lido-dao/"
   },
   {
    "name": "Flow",
@@ -11407,7 +11657,9 @@
     "https://www.masterworks.com/academy/artists/dapper-labs",
     "https://coinmarketcap.com/currencies/flow/",
     "https://www.chaincatcher.com/en/article/2071423"
-   ]
+   ],
+   "projectSummary": "Flow (FLOW) is a blockchain designed for building decentralized applications and digital assets, with a focus on user-friendly experiences and scalability. It supports various applications, including gaming and NFTs, facilitating seamless interactions within its ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/flow-flow/"
   },
   {
    "name": "Conflux",
@@ -11476,7 +11728,9 @@
     "https://www.coindaro.com/projects/conflux-network-cfx/",
     "https://entropikaizen.com/en/library/conflux/",
     "https://altrookie.com/coin/conflux"
-   ]
+   ],
+   "projectSummary": "Conflux Network (CFX) is a blockchain platform designed to provide high throughput and low transaction fees while ensuring scalability and decentralization. It aims to create a user-friendly environment for developers and users alike, facilitating the adoption of blockchain technology.",
+   "projectSummarySource": "https://coinpaprika.com/coin/cfx-conflux-network/"
   },
   {
    "name": "XDC Network",
@@ -11528,7 +11782,9 @@
     "https://xdcnetwork.org/xdc-network-timeline/",
     "https://revain.org/projects/xdc/",
     "https://bingx.com/en/learn/article/what-is-xdc-network-enterprise-blockchain-trade-finance"
-   ]
+   ],
+   "projectSummary": "XDC Network (XDC) is a hybrid blockchain platform designed for enterprise use, enabling fast and low-cost transactions while providing smart contract functionalities. It aims to improve cross-border trade and streamline processes in various industries.",
+   "projectSummarySource": "https://coinpaprika.com/coin/xdc-xdc-network/"
   },
   {
    "name": "Virtuals Protocol",
@@ -11578,7 +11834,9 @@
     "https://pintu.co.id/en/academy/post/what-is-virtuals-protocol",
     "https://coinstats.app/ai/a/fundamental-analysis-virtual-protocol",
     "https://www.onchainatlas.org/virtuals-protocol/history/"
-   ]
+   ],
+   "projectSummary": "Virtuals Protocol (VIRTUAL) is a decentralized platform that enables the creation, trading, and management of virtual assets within a blockchain ecosystem. It aims to streamline the process of asset tokenization and ensure secure, efficient transactions.",
+   "projectSummarySource": "https://coinpaprika.com/coin/virtual-virtual-protocol/"
   },
   {
    "name": "Wormhole",
@@ -11641,7 +11899,9 @@
     "https://cfc-stmoritz.com/profiles/profile-15c33ac7-f4fc-5415-8206-db2163c7e5d1",
     "https://blockworks.com/author/robinson-burkey",
     "https://ababpedia.com/saeed-badreg"
-   ]
+   ],
+   "projectSummary": "Wormhole (W) is a decentralized cross-chain messaging protocol that enables seamless interoperability between different blockchain networks. It allows users to transfer assets and data across various platforms, enhancing liquidity and user experience.",
+   "projectSummarySource": "https://coinpaprika.com/coin/w-wormhole/"
   },
   {
    "name": "Movement",
@@ -11689,7 +11949,9 @@
     "https://news.dextools.io/article/what-is-movement-labs-move-ethereum-l2-guide-2026",
     "https://www.bybit.com/en/learn/web3/what-is-movement-labs-move",
     "https://followin.io/en/feed/10192573"
-   ]
+   ],
+   "projectSummary": "Movement (MOVE) is a cryptocurrency designed to facilitate transactions within the Movement ecosystem, promoting fitness and a healthy lifestyle through rewarding users for physical activities. It aims to create a community-centered approach to health and wellness using blockchain technology.",
+   "projectSummarySource": "https://coinpaprika.com/coin/move-movement/"
   },
   {
    "name": "Morpho",
@@ -11764,7 +12026,9 @@
     "https://1inch.com/tokens/morpho",
     "https://panteracapital.com/blog-investing-in-morpho/",
     "https://www.coinlive.com/news/morpho-labs-secures-50-million-the-story-of-how-schoolroom"
-   ]
+   ],
+   "projectSummary": "Morpho (MORPHO) is a decentralized platform designed to enhance user privacy and security in digital transactions and communications. It utilizes innovative cryptographic techniques to empower individuals while maintaining transparency and decentralization.",
+   "projectSummarySource": "https://coinpaprika.com/coin/morpho-morpho/"
   },
   {
    "name": "Berachain",
@@ -11829,7 +12093,9 @@
     "https://avoid.net/berachain/audit",
     "https://epicchain.io/blog/berachain-coin-bera",
     "https://www.ainvest.com/news/berachain-evm-l1-mainnet-launches-pol-consensus-triple-token-system-unveiled-2502"
-   ]
+   ],
+   "projectSummary": "Berachain (BERA) is a blockchain protocol designed for decentralized finance (DeFi) applications, enabling flexible asset management and interoperability across various ecosystems. It aims to enhance scalability and performance while providing users with robust financial services.",
+   "projectSummarySource": "https://coinpaprika.com/coin/bera-berachain/"
   },
   {
    "name": "Story Protocol",
@@ -11886,7 +12152,9 @@
     "https://www.onchainatlas.org/story-protocol/history/",
     "https://app.coinpedia.org/company/storyprotocol/",
     "https://startup.genisisiq.com/story-protocol-fa508f/"
-   ]
+   ],
+   "projectSummary": "Story (IP) is a layer-1 blockchain built for intellectual property, letting creators register, license and monetize IP assets on-chain.",
+   "projectSummarySource": "https://www.story.foundation/"
   },
   {
    "name": "Pi Network",
@@ -11935,7 +12203,9 @@
     "https://www.bybit.com/en/wiki/article/pi-network-mobile-mining-2025-mainnet/",
     "https://cryptowiki.net/pi-network/",
     "https://www.bitgetapp.com/news/detail/12560605215370"
-   ]
+   ],
+   "projectSummary": "Pi Network is a digital currency that aims to provide users with an accessible way to mine cryptocurrency on their mobile devices without consuming significant resources. It leverages a unique consensus algorithm to secure the network while enabling users to earn Pi coins through participation.",
+   "projectSummarySource": "https://coinpaprika.com/coin/pi2-pi-network/"
   },
   {
    "name": "Aster",
@@ -11974,7 +12244,9 @@
     "https://coinstats.app/ai/a/fundamental-analysis-aster-2",
     "https://www.weusecoins.com/what-is-aster/",
     "https://www.thecrypto.wiki/exchanges/aster"
-   ]
+   ],
+   "projectSummary": "Aster (ASTER) is a decentralized platform designed to enable the easy development and deployment of decentralized applications (dApps) and smart contracts. It aims to enhance scalability and interoperability within the blockchain ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/aster-aster/"
   },
   {
    "name": "Plasma",
@@ -12021,7 +12293,9 @@
     "https://altfins.com/crypto-screener/xpl-plasma",
     "https://stablecoininsider.org/paul-faecks-plasma/",
     "https://levex.com/en/blog/plasma-xpl-guide"
-   ]
+   ],
+   "projectSummary": "Plasma (XPL) is a cryptocurrency designed to facilitate fast and secure transactions while providing a decentralized platform for developers to build applications. It aims to enhance scalability and privacy within the blockchain ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/xpl-plasma/"
   },
   {
    "name": "World Liberty Financial",
@@ -12087,7 +12361,9 @@
     "https://thedispatch.com/article/trump-family-world-liberty-financial-crypto-tokens/",
     "https://decentralized-finance.io/article/world-liberty-financial/",
     "https://coinstats.app/ai/a/fundamental-analysis-world-liberty-financial"
-   ]
+   ],
+   "projectSummary": "World Liberty Financial (WLFI) is a financial technology platform aimed at enhancing global commerce through blockchain-based solutions and services. It focuses on providing innovative financial tools to facilitate transactions and promote financial inclusion.",
+   "projectSummarySource": "https://coinpaprika.com/coin/wlfi6-world-liberty-financial/"
   },
   {
    "name": "LayerZero",
@@ -12149,7 +12425,9 @@
     "https://sequoiacap.com/article/bryan-pellegrino-spotlight-layerzero",
     "https://www.iq.wiki/wiki/ryan-zarick",
     "https://teletype.in/@chainbaseintern/p6uDBz7LSIb"
-   ]
+   ],
+   "projectSummary": "LayerZero (ZRO) is an omnichain interoperability protocol that enables seamless communication between different blockchain networks, allowing dApps to operate across diverse ecosystems. It aims to enhance the user experience by facilitating cross-chain interactions without sacrificing security or performance.",
+   "projectSummarySource": "https://coinpaprika.com/coin/zro-layerzero/"
   },
   {
    "name": "Dymension",
@@ -12213,7 +12491,9 @@
     "https://www.htx.com/tokens/DYM",
     "https://www.okx.com/learn/what-is-dymension",
     "https://www.gate.com/learn/articles/lego-components-for-modular-blockchain-dymension/1854"
-   ]
+   ],
+   "projectSummary": "Dymension (DYM) is a blockchain platform designed for the efficient deployment and operation of decentralized applications. It aims to enhance scalability and flexibility within the blockchain ecosystem.",
+   "projectSummarySource": "https://coinpaprika.com/coin/dym-dymension-iou/"
   }
  ]
 }

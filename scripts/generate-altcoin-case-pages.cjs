@@ -293,6 +293,9 @@ ${r.logo ? `<img class="doc-logo" src="${esc(r.logo)}" alt="${esc(r.name)} logo"
 <p class="doc-standfirst">${esc(r.category)} · ${esc(r.chain)} — verified to have crossed <strong>$1B market cap</strong>, peaking at <strong>${fmt(r.peakMarketCapUsd)}</strong>${r.peakDate ? ' in ' + esc(r.peakDate) : ''}.</p>
 ${metaPills(r, i)}
 </header>
+${r.projectSummary ? `<section class="panel doc-section"><h2>Project summary</h2>
+<div class="doc-prose"><p>${esc(r.projectSummary)}</p></div>
+${r.projectSummarySource ? `<p class="alt-proj-src">${sourceChip(r.projectSummarySource)}</p>` : ''}</section>` : ''}
 <section class="panel doc-section"><h2>Summary</h2>
 <div class="doc-prose"><p>${esc(r.summary || `${r.name} ($${r.symbol}) is a ${String(r.category).toLowerCase()} project on ${r.chain}, launched ${r.launchDate || '—'}. It is in Altcoin Cases because its market cap verifiably crossed $1B, peaking at ${fmt(r.peakMarketCapUsd)}${r.peakDate ? ' in ' + r.peakDate : ''} (${r.basis || 'sourced peak market cap'}). At the ${data.snapshot || '—'} snapshot it stood at ${fmt(r.currentMarketCapUsd)} (${dd} from peak), status ${statusOf(r)}.`)}</p></div>
 ${summaryStats(r)}</section>
